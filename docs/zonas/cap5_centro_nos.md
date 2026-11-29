@@ -92,9 +92,11 @@ Cada conexión bidireccional se implementa como dos puertas enfrentadas. Los IDs
 | `door_nos_atrio_nos_celdas` | Abierta; acceso al Ala C |
 | `door_nos_celdas_nos_control_contencion` | Abierta |
 | `door_nos_control_contencion_nos_transferencia` | Abierta |
-| `door_nos_transferencia_nos_anden_vagon` | Cerrada; exige `unlocked:nos_vagon_desbloqueado` |
-| `door_nos_anden_vagon_nos_celdas` | Cerrada; exige también `unlocked:nos_vagon_desbloqueado`; al abrirse cierra el bucle C |
-| `door_nos_control_contencion_nos_anden_vagon` | Cerrada; exige también `unlocked:nos_vagon_desbloqueado`; ruta alternativa de inspección |
+| `door_nos_transferencia_nos_anden_vagon` | Abierta; conecta el pasillo con el andén, no abre el vagón |
+| `door_nos_celdas_nos_anden_vagon` | Abierta; ruta alternativa entre Celdas y Andén |
+| `door_nos_anden_vagon_nos_celdas` | Abierta; retorno y cierre del bucle C |
+| `door_nos_control_contencion_nos_anden_vagon` | Abierta; ruta alternativa de inspección entre Control y Andén |
+| `door_nos_anden_vagon_nos_control_contencion` | Abierta; permite llegar al Control desde la ruta larga por Andén |
 | `door_nos_control_contencion_nos_pasillo_tecnico` | **Atajo 2, un solo lado:** se abre desde Control hacia el pasillo técnico; no existe puerta directa previa entre estas salas |
 | `door_nos_pasillo_tecnico_nos_atrio` | Abierta; retorno al hub |
 | `door_nos_atrio_nos_preaislamiento` | Cerrada hasta `unlocked:nos_tres_llaves` |
@@ -136,11 +138,11 @@ Recorrido principal: Atrio → Enfermería → Quirófano → Mortuorio; la Cám
 
 ### Ala C — Contención
 
-Recorrido principal: Atrio → Celdas → Control de contención → Transferencia → Andén del vagón. Control y Andén se conectan también por una puerta de inspección. Todas las entradas al Andén exigen `unlocked:nos_vagon_desbloqueado`; al abrirse, Andén conecta con Celdas y cierra el bucle C.
+Recorrido principal: Atrio → Celdas → Control de contención → Transferencia → Andén del vagón. Control, Celdas, Transferencia y Andén son salas conectadas aunque el vagón permanezca sellado. El precinto del vagón es un interactuable independiente dentro del Andén; solo se abre al activar `unlocked:nos_vagon_desbloqueado`. Andén conecta con Celdas y cierra el bucle C.
 
-- **Ruta corta y peligrosa:** Celdas → Control → Transferencia → Andén; el paso directo por Transferencia tiene mayor exposición.
-- **Ruta larga y segura:** Celdas → Control → Andén por la puerta de inspección; se puede volver a Transferencia después de restablecer el enclavamiento.
-- **Vagón:** el precinto se abre solo desde el Ala C, después de resolver el enclavamiento. Dentro hay únicamente un contenedor roto registrable con `nos_muestra_vagon`. No hay pasajero, cadáver, documentos, munición ni otros objetos dentro del vagón.
+- **Ruta corta y peligrosa hacia la llave:** Celdas → Control por el corredor de celdas, con exposición directa.
+- **Ruta larga y segura hacia la llave:** Celdas → Andén → Control por la galería de inspección; el recorrido evita el corredor expuesto. Ambas rutas llegan al mismo Control y no requieren objetos de otra ala.
+- **Vagón:** el precinto (interactuable dentro del Andén, no puerta de sala) se abre solo desde el Ala C, después de resolver el enclavamiento. Dentro hay únicamente un contenedor roto registrable con `nos_muestra_vagon`. No hay pasajero, cadáver, documentos, munición ni otros objetos dentro del vagón.
 - **Llave:** la llave de Contención se obtiene en el Control al resolver la secuencia de enclavamiento con las pistas de C. El vagón y su muestra no son requisitos para conseguir la llave, evitando una cadena circular.
 
 ### Bucles
@@ -268,7 +270,7 @@ La lista de los guardados se encuentra en un cajón registrable del Mortuorio, a
 | `nos_c3_acoplador_transferencia` | Transferencia / contenedor registrable | Pista 1: etiqueta de repuesto «ACOPLADOR». Pista 2: diagrama de transferencia muestra una pieza faltante en el cable de calibración. | REGISTRAR el armario de repuestos; entrega `nos_acoplador`. Combinar `nos_cinta_codigo` + `nos_acoplador` para obtener `nos_cinta_calibrada`. | La combinación solo acepta esa receta; combinación inválida no consume ingredientes. |
 | `nos_c4_secuencia_enclavamiento` | Control / secuencia de palancas por ID | Pista 1: diagrama de servicio en Transferencia indica «aislar → liberar → confirmar». Pista 2: tres pilotos físicos del Control están rotulados «AISLAR», «LIBERAR» y «CONFIRMAR». | Instalar `nos_modulo_enclavamiento` y `nos_cinta_calibrada` en el tablero (tablero de objetos); luego accionar palancas `aislar` → `liberar` → `confirmar`. Activa `unlocked:nos_vagon_desbloqueado` y libera `nos_llave_paso_contencion`; registrar la llave activa `unlocked:nos_llave_contencion`. | Orden erróneo reinicia la secuencia sin daño. El módulo y la cinta permanecen instalados; reintento ilimitado. |
 
-**Apertura del vagón:** al activar `unlocked:nos_vagon_desbloqueado`, la puerta Transferencia–Andén permite abrir el vagón. Se registra el contenedor roto dentro y se obtiene solo `nos_muestra_vagon`. El vagón no contiene la llave de Contención, porque esta ya se obtiene en el Control; no hay dependencia circular.
+**Apertura del vagón:** al activar `unlocked:nos_vagon_desbloqueado`, se habilita el interactuable del precinto dentro del Andén. Al abrirlo, se registra el contenedor roto y se obtiene solo `nos_muestra_vagon`. El vagón no contiene la llave de Contención, porque esta ya se obtiene en el Control; no hay dependencia circular.
 
 ### Panel del Atrio — instalación de las tres llaves
 
@@ -290,8 +292,8 @@ El **Preaislamiento** (`nos_preaislamiento`) es una sala de transición segura y
 
 | Orden | Ala A — Investigación | Ala B — Atención | Ala C — Contención | Acceso final |
 |---|---|---|---|---|
-| A → B → C | Desde Atrio: Laboratorio → Archivo (llave propia) → Sala de muestras (bucle al Laboratorio); código 1708, sello y tubo; custodia, muestra y llave A. Instalar llave A. | Regresar al Atrio; Enfermería → Quirófano → Cámara frigorífica con llave propia; obtener fusible y completar tablero; Mortuorio se visita desde Quirófano o Cámara. Instalar llave B. | Regresar al Atrio; Celdas → Control (llave propia) → Transferencia; obtener acoplador, combinar, instalar módulo y resolver palancas. Abrir vagón desde C y registrar solo la muestra. Instalar llave C. | Contador 3/3 activa `unlocked:nos_tres_llaves`; Atrio → Preaislamiento → Sala de aislamiento. |
-| C → B → A | La cadena A permanece disponible sin ninguna bandera de B/C. Código y todos los objetos son propios de A. | La cadena B permanece disponible sin ninguna bandera de A/C. La puerta de Cámara frigorífica usa `nos_llave_frio`, obtenida en Enfermería. | La cadena C permanece disponible sin ninguna bandera de A/B. El vagón requiere solo la bandera propia `unlocked:nos_vagon_desbloqueado`. | Tras instalar las tres llaves en cualquier orden, se activa la misma bandera derivada y se abre el mismo acceso. |
+| A → B → C | Desde Atrio: Laboratorio → Archivo (llave propia) → Sala de muestras (bucle al Laboratorio); código 1708, sello y tubo; custodia, muestra y llave A. Instalar llave A. | Regresar al Atrio; Enfermería → Quirófano → Cámara frigorífica con llave propia; obtener fusible y completar tablero; Mortuorio se visita desde Quirófano o Cámara. Instalar llave B. | Regresar al Atrio; Celdas → Control por la ruta corta (o Celdas → Andén → Control por la ruta larga); obtener acoplador, combinar, instalar módulo y resolver palancas. Abrir el precinto del vagón desde C y registrar solo la muestra. Instalar llave C. | Contador 3/3 activa `unlocked:nos_tres_llaves`; Atrio → Preaislamiento → Sala de aislamiento. |
+| C → B → A | La cadena A permanece disponible sin ninguna bandera de B/C. Código y todos los objetos son propios de A. | La cadena B permanece disponible sin ninguna bandera de A/C. La puerta de Cámara frigorífica usa `nos_llave_frio`, obtenida en Enfermería. | La cadena C permanece disponible sin ninguna bandera de A/B. El precinto del vagón requiere solo la bandera propia `unlocked:nos_vagon_desbloqueado`; las salas del Andén se alcanzan antes y por dos rutas. | Tras instalar las tres llaves en cualquier orden, se activa la misma bandera derivada y se abre el mismo acceso. |
 
 **Rutas corta y larga:** cada ala tiene dos recorridos descritos en §3. Los desvíos cambian el riesgo y la cantidad de recursos, no las dependencias de llaves. Las puertas de cada ala permiten regresar al hub; ningún jugador queda encerrado al obtener una llave.
 
