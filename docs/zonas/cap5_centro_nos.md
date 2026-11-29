@@ -37,11 +37,10 @@ Son **14 salas jugables**, sin contar la arena. El preaislamiento es una sala pr
 | `nos_celdas` | Galería de celdas | C; entrada y control visual del vagón | Atrio, control de contención, andén del vagón |
 | `nos_control_contencion` | Control de contención | C; panel de enclavamientos | Celdas, transferencia, andén del vagón |
 | `nos_transferencia` | Pasillo de transferencia | C; palancas y acceso técnico | Control, andén del vagón |
-| `nos_and en_vagon` | Andén del vagón sellado | C; apertura del vagón y muestra única | Celdas, control, transferencia |
+| `nos_anden_vagon` | Andén del vagón sellado | C; apertura del vagón y muestra única | Celdas, control, transferencia |
 | `nos_pasillo_tecnico` | Pasillo técnico | Conexión de servicio; bucle entre Atrio y Contención | Atrio, control de contención |
 | `nos_preaislamiento` | Preaislamiento | Acceso controlado a la arena | Atrio, Sala de aislamiento |
 
-**Corrección del ID de la tabla:** la sala del vagón se identifica de forma estable como `nos_anden_vagon` (snake_case, sin espacios). La grafía anterior es solo una errata tipográfica y no debe implementarse.
 
 ### 2.2 Mapa ASCII
 
@@ -80,20 +79,22 @@ Cada conexión bidireccional se implementa como dos puertas enfrentadas. Los IDs
 | `door_nos_atrio_nos_laboratorio_humedo` | Abierta; acceso al Ala A |
 | `door_nos_laboratorio_humedo_nos_archivo` | Abierta |
 | `door_nos_archivo_nos_sala_muestras` | Cerrada; exige `nos_llave_archivo` |
-| `door_nos_sala_muestras_nos_laboratorio_humedo` | Abierta; cierra el bucle A |
+| `door_nos_laboratorio_humedo_nos_sala_muestras` | Cerrada; exige también `nos_llave_archivo`; ruta alternativa hacia Sala de muestras |
+| `door_nos_sala_muestras_nos_laboratorio_humedo` | Abierta solo desde Sala de muestras; retorno que cierra el bucle A |
 | `door_nos_atrio_nos_enfermeria` | Abierta; acceso al Ala B |
 | `door_nos_enfermeria_nos_quirofano` | Abierta |
 | `door_nos_quirofano_nos_mortuorio` | Abierta |
 | `door_nos_enfermeria_nos_camara_fria` | Cerrada; exige `nos_llave_frio` |
-| `door_nos_quirofano_nos_camara_fria` | Abierta desde quirófano; retorno alternativo |
-| `door_nos_camara_fria_nos_mortuorio` | Abierta; cierra el bucle B |
+| `door_nos_quirofano_nos_camara_fria` | Cerrada; exige también `nos_llave_frio` |
+| `door_nos_mortuorio_nos_camara_fria` | Cerrada; exige también `nos_llave_frio`; ruta alternativa hacia Cámara frigorífica |
+| `door_nos_camara_fria_nos_mortuorio` | Abierta solo desde Cámara frigorífica; retorno que cierra el bucle B |
 | `door_nos_mortuorio_nos_atrio` | **Atajo 1, un solo lado:** se abre desde el mortuorio; desde el Atrio no se puede abrir |
 | `door_nos_atrio_nos_celdas` | Abierta; acceso al Ala C |
 | `door_nos_celdas_nos_control_contencion` | Abierta |
 | `door_nos_control_contencion_nos_transferencia` | Abierta |
 | `door_nos_transferencia_nos_anden_vagon` | Cerrada; exige `unlocked:nos_vagon_desbloqueado` |
-| `door_nos_anden_vagon_nos_celdas` | Abierta; cierra el bucle C |
-| `door_nos_control_contencion_nos_anden_vagon` | Abierta; ruta alternativa de inspección |
+| `door_nos_anden_vagon_nos_celdas` | Cerrada; exige también `unlocked:nos_vagon_desbloqueado`; al abrirse cierra el bucle C |
+| `door_nos_control_contencion_nos_anden_vagon` | Cerrada; exige también `unlocked:nos_vagon_desbloqueado`; ruta alternativa de inspección |
 | `door_nos_control_contencion_nos_pasillo_tecnico` | **Atajo 2, un solo lado:** se abre desde Control hacia el pasillo técnico; no existe puerta directa previa entre estas salas |
 | `door_nos_pasillo_tecnico_nos_atrio` | Abierta; retorno al hub |
 | `door_nos_atrio_nos_preaislamiento` | Cerrada hasta `unlocked:nos_tres_llaves` |
@@ -119,7 +120,7 @@ El panel de tres alojamientos recibe las llaves de paso. Al instalar cada llave 
 Recorrido principal: Atrio → Laboratorio húmedo → Archivo → Sala de muestras. La puerta Archivo–Sala de muestras exige `nos_llave_archivo`, que se obtiene en el propio Laboratorio. La Sala de muestras tiene una puerta de retorno al Laboratorio, formando el bucle A.
 
 - **Ruta corta y peligrosa:** Atrio → Laboratorio → Archivo; el camino por el área de centrifugado tiene exposición a infectados y obliga a resolver el código en el Archivo antes de llegar al objetivo.
-- **Ruta larga y segura:** Atrio → Laboratorio → Sala de muestras por la puerta de servicio abierta; desde allí se inspecciona el retorno al Laboratorio y se llega al Archivo con recursos opcionales. La puerta con llave al archivo de documentos permanece como progresión de la ruta principal, no como salida del ala.
+- **Ruta larga y segura:** Atrio → Laboratorio → Sala de muestras por la puerta de servicio abierta; desde allí se inspecciona el retorno al Laboratorio y se llega al Archivo con recursos opcionales. La ruta de servicio Laboratorio–Sala de muestras exige la misma llave de archivo que la puerta Archivo–Sala de muestras; no permite saltarse el candado.
 - **Objetivo:** recuperar el registro del asiento 15, descubrir al Dr. Elías (muerto o convertido; Claude decidirá su puesta en escena sin alterar el dato) y asegurar su muestra. El registro no revela el origen.
 - **Llave:** la llave de Investigación se obtiene al completar el tablero de custodia de la Sala de muestras, usando solo objetos y banderas de A.
 
@@ -128,14 +129,14 @@ Recorrido principal: Atrio → Laboratorio húmedo → Archivo → Sala de muest
 Recorrido principal: Atrio → Enfermería → Quirófano → Mortuorio; la Cámara frigorífica conecta con Enfermería, Quirófano y Mortuorio y cierra el bucle B.
 
 - **Ruta corta y peligrosa:** Enfermería → Quirófano → Mortuorio, atravesando el área de camillas y el acceso más expuesto.
-- **Ruta larga y segura:** Enfermería → Cámara frigorífica (con la llave propia del ala) → Mortuorio; el paso por Quirófano permite recoger una pieza de preparación y evitar el corredor más expuesto.
+- **Ruta larga y segura:** Enfermería → Quirófano → Mortuorio → Cámara frigorífica; la puerta desde Mortuorio exige la misma llave de frío obtenida en Enfermería. La ruta directa Enfermería–Cámara también exige esa llave.
 - **Objetivo:** registrar la lista de los guardados; Rosa aparece como «guardada» con activación pendiente «al cese del anterior». La anotación permite inferir la sucesión, pero no identifica a Rosa con el jefe ni explica el fenómeno.
 - **Cámara frigorífica:** contiene un fusible nuevo de esta zona y un arma pesada opcional existente: `grenade_launcher`. Es un único ejemplar opcional, no un arma nueva ni duplicada. El fusible es necesario para la cadena de Atención; el arma no.
 - **Llave:** la llave de Atención se obtiene al completar el tablero de cierre clínico en la Cámara frigorífica.
 
 ### Ala C — Contención
 
-Recorrido principal: Atrio → Celdas → Control de contención → Transferencia → Andén del vagón. Control y Andén se conectan también por una puerta de inspección, y Andén vuelve a Celdas para cerrar el bucle C.
+Recorrido principal: Atrio → Celdas → Control de contención → Transferencia → Andén del vagón. Control y Andén se conectan también por una puerta de inspección. Todas las entradas al Andén exigen `unlocked:nos_vagon_desbloqueado`; al abrirse, Andén conecta con Celdas y cierra el bucle C.
 
 - **Ruta corta y peligrosa:** Celdas → Control → Transferencia → Andén; el paso directo por Transferencia tiene mayor exposición.
 - **Ruta larga y segura:** Celdas → Control → Andén por la puerta de inspección; se puede volver a Transferencia después de restablecer el enclavamiento.
@@ -200,7 +201,7 @@ Los ítems de capítulos 1–4 no se reutilizan. Todos los ítems específicos d
 | `nos_ficha_fecha_1` | NUEVO — «Ficha de ingreso 17/08» | Bandeja registrable del Laboratorio | Primera fecha del código de archivo |
 | `nos_ficha_fecha_2` | NUEVO — «Ficha de traslado 04/11» | Clasificador registrable del Archivo | Segunda fecha; completa la deducción del código |
 | `nos_sello_custodia` | NUEVO — «Sello de custodia» | Cajón del Archivo, abierto por el código | Requerido por el tablero de muestras |
-| `nos_tubo_estéril` | NUEVO — «Tubo estéril vacío» | Armario de preparación del Laboratorio, REGISTRAR | Se combina con el sello en el tablero de custodia |
+| `nos_tubo_esteril` | NUEVO — «Tubo estéril vacío» | Armario de preparación del Laboratorio, REGISTRAR | Se combina con el sello en el tablero de custodia |
 | `nos_muestra_elias` | NUEVO — «Muestra del Dr. Elías» | Contenedor de bioseguridad tras el tablero de custodia | Evidencia de Investigación; no abre puertas |
 | `nos_llave_paso_investigacion` | NUEVO — «Llave de paso de Investigación» | Cajón de seguridad de Sala de muestras, tras asegurar la muestra | Se instala en el panel del Atrio |
 | `nos_llave_frio` | NUEVO — «Llave de cámara frigorífica» | Casillero registrable de Enfermería | Abre Enfermería–Cámara frigorífica |
@@ -211,6 +212,7 @@ Los ítems de capítulos 1–4 no se reutilizan. Todos los ítems específicos d
 | `nos_llave_celda` | NUEVO — «Llave de celda de control» | Consola registrable de Celdas | Abre el armario de enclavamiento del Control |
 | `nos_cinta_codigo` | NUEVO — «Cinta de calibración» | Contenedor registrable del Control | Se combina con el acoplador del pasillo para completar el panel |
 | `nos_acoplador` | NUEVO — «Acoplador de transferencia» | Armario registrable de Transferencia | Se combina con la cinta de calibración |
+| `nos_cinta_calibrada` | NUEVO — «Cinta de calibración acoplada» | Resultado de combinar `nos_cinta_codigo` + `nos_acoplador` | Se instala en el tablero de enclavamiento |
 | `nos_modulo_enclavamiento` | NUEVO — «Módulo de enclavamiento» | Armario del Control, abierto con la llave de celda | Requerido para el tablero de contención |
 | `nos_muestra_vagon` | NUEVO — «Muestra en contenedor roto» | Único objeto del interior del vagón; REGISTRAR el contenedor roto | Evidencia narrativa; no es requisito de la llave |
 | `nos_llave_paso_contencion` | NUEVO — «Llave de paso de Contención» | Cajón de seguridad del Control, tras resolver el enclavamiento | Se instala en el panel del Atrio |
@@ -241,7 +243,7 @@ Al insertar una llave en el panel del Atrio se activa su bandera de ala. Claude 
 |---|---|---|---|---|
 | `nos_a1_tablero_llaves` | Laboratorio / contenedor registrable | El tablero tiene un casillero con la etiqueta «ARCHIVO CLÍNICO». Pista 1: placa de identificación del tablero. Pista 2: libro físico de entrega en el mesón de recepción del laboratorio. | REGISTRAR el casillero marcado; entrega `nos_llave_archivo`. | Si se registra otro casillero, solo aparece instrumental común; se puede revisar el correcto sin penalización. |
 | `nos_a2_codigo_fechas` | Archivo / código numérico de 4 dígitos | Pista 1: `nos_ficha_fecha_1`, ingresada el 17/08, en bandeja del Laboratorio. Pista 2: `nos_ficha_fecha_2`, traslado 04/11, en el clasificador del Archivo; una etiqueta del teclado indica «día y mes de ingreso». | Código **1708** (día y mes de la ficha de ingreso). Abre el cajón de custodia y entrega `nos_sello_custodia`. | Código incorrecto: «La cerradura emite un tono grave»; reintento ilimitado. Las fichas siguen disponibles. |
-| `nos_a3_armario_preparacion` | Laboratorio / contenedor registrable | Pista 1: etiqueta del armario «TUBOS ESTÉRILES». Pista 2: diagrama de preparación pegado junto al lavadero indica que la muestra debe ir en tubo sellado. | REGISTRAR el armario; entrega `nos_tubo_estéril`. | Si se registra sin haber leído la etiqueta, el texto indica que el material no corresponde; no consume nada. |
+| `nos_a3_armario_preparacion` | Laboratorio / contenedor registrable | Pista 1: etiqueta del armario «TUBOS ESTÉRILES». Pista 2: diagrama de preparación pegado junto al lavadero indica que la muestra debe ir en tubo sellado. | REGISTRAR el armario; entrega `nos_tubo_esteril`. | Si se registra sin haber leído la etiqueta, el texto indica que el material no corresponde; no consume nada. |
 | `nos_a4_tablero_custodia` | Sala de muestras / tablero de objetos | Pista 1: placa del tablero indica «SELLO + RECIPIENTE». Pista 2: protocolo de bioseguridad del Laboratorio repite la pareja de requisitos. | Entregar `nos_sello_custodia` y `nos_tubo_estéril`; activa `unlocked:nos_muestra_custodiada`, libera el contenedor de `nos_muestra_elias` y habilita el cajón de `nos_llave_paso_investigacion`. Al registrar el cajón se activa `unlocked:nos_llave_investigacion`. | Si falta un objeto, el tablero indica exactamente cuál. Los objetos no se consumen hasta validar ambos. |
 
 El registro del asiento 15 está en el cajón de custodia del Archivo, que se abre con el mismo código de A2. Es un objetivo narrativo, no un objeto que desbloquee otra ala. La muestra del Dr. Elías se obtiene en A4, no se confunde con la muestra del vagón.
@@ -263,7 +265,7 @@ La lista de los guardados se encuentra en un cajón registrable del Mortuorio, a
 |---|---|---|---|---|
 | `nos_c1_llave_celda` | Celdas / contenedor registrable | Pista 1: placa de la consola identifica el casillero «CONTROL». Pista 2: plano de evacuación en el muro de Celdas señala el mismo casillero. | REGISTRAR la consola/casillero; entrega `nos_llave_celda`. | Contenedor equivocado: no entrega la llave; se puede registrar el correcto. |
 | `nos_c2_modulo_control` | Control / contenedor con llave | Pista 1: etiqueta del armario «MÓDULO DE ENCLAVAMIENTO». Pista 2: esquema del tablero de Control muestra que el módulo se retira para mantenimiento. | Abrir el armario con `nos_llave_celda`; REGISTRAR y obtener `nos_modulo_enclavamiento` y `nos_cinta_codigo`. | Sin llave: «El armario requiere la llave del control»; no se consume. |
-| `nos_c3_acoplador_transferencia` | Transferencia / contenedor registrable | Pista 1: etiqueta de repuesto «ACOPLADOR». Pista 2: diagrama de transferencia muestra una pieza faltante en el cable de calibración. | REGISTRAR el armario de repuestos; entrega `nos_acoplador`. Combinar `nos_cinta_codigo` + `nos_acoplador` para obtener `nos_cinta_calibrada` (ítem NUEVO `nos_*`, nombre «Cinta de calibración acoplada»). | La combinación solo acepta esa receta; combinación inválida no consume ingredientes. |
+| `nos_c3_acoplador_transferencia` | Transferencia / contenedor registrable | Pista 1: etiqueta de repuesto «ACOPLADOR». Pista 2: diagrama de transferencia muestra una pieza faltante en el cable de calibración. | REGISTRAR el armario de repuestos; entrega `nos_acoplador`. Combinar `nos_cinta_codigo` + `nos_acoplador` para obtener `nos_cinta_calibrada`. | La combinación solo acepta esa receta; combinación inválida no consume ingredientes. |
 | `nos_c4_secuencia_enclavamiento` | Control / secuencia de palancas por ID | Pista 1: diagrama de servicio en Transferencia indica «aislar → liberar → confirmar». Pista 2: tres pilotos físicos del Control están rotulados «AISLAR», «LIBERAR» y «CONFIRMAR». | Instalar `nos_modulo_enclavamiento` y `nos_cinta_calibrada` en el tablero (tablero de objetos); luego accionar palancas `aislar` → `liberar` → `confirmar`. Activa `unlocked:nos_vagon_desbloqueado` y libera `nos_llave_paso_contencion`; registrar la llave activa `unlocked:nos_llave_contencion`. | Orden erróneo reinicia la secuencia sin daño. El módulo y la cinta permanecen instalados; reintento ilimitado. |
 
 **Apertura del vagón:** al activar `unlocked:nos_vagon_desbloqueado`, la puerta Transferencia–Andén permite abrir el vagón. Se registra el contenedor roto dentro y se obtiene solo `nos_muestra_vagon`. El vagón no contiene la llave de Contención, porque esta ya se obtiene en el Control; no hay dependencia circular.
