@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "maestranza_jorge_diary_2"
+title = "Diario de Jorge — Parte II"
+pages = PackedStringArray("Sábado, 13:35.\n\nEl desvío de la vía no quedó como lo dejamos en el último turno. La palanca principal estaba dura y el mecanismo no terminaba de encajar. Tuvimos que revisar las uniones antes de mover cualquier vagón. Desde entonces nadie debería accionar el desvío sin comprobar la posición de los rieles. Dejé anotado el procedimiento para que el próximo maquinista no improvise.", "El patio tiene más de una salida, aunque desde la caseta no se distinguen todas. La vía lateral permite rodear la zona de maniobras y volver hacia los talleres. No sé quién estuvo trabajando después de mi turno. Me preocupa que hayan dejado el desvío en una posición distinta. Si regreso, quiero revisar todo antes de poner un tren en movimiento.")

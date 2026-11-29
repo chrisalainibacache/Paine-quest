@@ -1271,8 +1271,8 @@ func _zone_maps() -> void:
         "P12: mapa de vías contiene diez salas y un grafo válido")
     _check(buin != null and buin.is_valid() and buin.rooms.size() == 11,
         "P12: mapa de Buin contiene once salas y un grafo válido")
-    _check(maestranza != null and maestranza.is_valid() and maestranza.rooms.size() == 7,
-        "P12: mapa de Maestranza contiene siete salas y un grafo válido")
+    _check(maestranza != null and maestranza.is_valid() and maestranza.rooms.size() == 13,
+        "P12: mapa de Maestranza contiene trece salas y un grafo válido")
 
     GameState.flags.erase("visited:platform")
     _check(station.room_state("platform") == ZoneMapData.RoomState.NOT_VISITED,

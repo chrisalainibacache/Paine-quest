@@ -83,6 +83,20 @@ static func set_flag(flag: String, value: Variant = true) -> void:
     flags[flag] = value
     if previous != value and _is_progress_flag(flag):
         register_progress()
+    if previous != value and flag.begins_with("unlocked:maestranza_sello_"):
+        _update_maestranza_seals()
+
+
+## Sellos de la Maestranza: dos cualesquiera abren el puesto sanitario; los tres, el portón del patio de maniobras.
+static func _update_maestranza_seals() -> void:
+    var count := 0
+    for seal: String in ["azul", "rojo", "verde"]:
+        if flags.has("unlocked:maestranza_sello_" + seal):
+            count += 1
+    if count >= 2:
+        flags["unlocked:maestranza_dos_sellos"] = true
+    if count >= 3:
+        flags["unlocked:maestranza_tres_sellos"] = true
 
 
 static func register_progress() -> void:

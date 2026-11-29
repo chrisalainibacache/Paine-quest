@@ -664,7 +664,7 @@ required_flag = "unlocked:buin_pump"
 [node name="Enemies" type="Node3D" parent="."]
 
 [node name="Flooded" parent="Enemies" instance=ExtResource("21_infected")]
-position = Vector3(-0.8, 0.05, 0.9)
+position = Vector3(0.3, 0.05, 0.2)
 rotation = Vector3(0, 0.8, 0)
 data = ExtResource("20_infected_pal")
 start_state = "lying"

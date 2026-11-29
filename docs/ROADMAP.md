@@ -6,7 +6,7 @@ código termina con «Pruebas en PR» verde. Chris prueba el APK en su teléfono
 ## Estado general
 
 - **Capítulos completos (base):** 1 (Estación de Paine), 2 (vías y tren destruido) y 3 (Buin). El capítulo 1 está en rediseño P15 como hub de diez salas.
-- **Capítulo 4:** diseño aprobado (APROBADO D); implementación de La Maestranza en curso en PR #13. Las siete salas jugables se separan del patio de maniobras y la escena del aplauso, a cargo de Claude.
+- **Capítulo 4:** La Maestranza rehecha (no lineal, 13 salas, jefe del patio y aplauso); ver Hito 10.
 - **Capítulo 5 y epílogo:** diseño narrativo documentado; implementación posterior a la fusión de P6.
 - **Sistemas:** P1 (créditos, opciones, sonidos y anuncios de prueba) fusionado; audio por sala y director de audio integrados. Los OGG definitivos y sus ajustes de mezcla se incorporan por Claude.
 - **Trenes:** locomotora, coche de pasajeros y vagón de carga CC0 importados; Vía norte y Tren descarrilado tienen fondos prerenderizados. El campo abierto de Buin usa cerco, portones y continuidad visual exterior.
@@ -166,9 +166,12 @@ y pasarela de la viña.
 - [x] APROBADO D por Chris: Rosa muere en paz; Paz es sanitaria de apoyo; se conservan las semillas A y D.
 - [x] Recorrido definido en siete salas: acceso, guardia, enfermería, taller, vestuario, pasillo de cuarentena y puesto sanitario.
 - [x] Ocho documentos, diálogos y pistas de Leo definidos en docs/cap4_notas.md y docs/cap4_dialogos.md.
-- [ ] P6 — implementación: generadores, recursos de documentos, conexiones, pruebas y limpieza en PR #13. Claude ejecuta los generadores y revisa cámaras/renders.
-- [ ] Patio de maniobras (encuentro con Skull) y escena del aplauso: responsabilidad de Claude; fuera del alcance de P6.
-- [ ] El vagón del Centro de Nos permanece sellado y sin interior visible.
+- [x] **Rehecho el 2026-11-29 (no lineal):** 13 salas con hub en el patio de herramientas, tres sellos independientes (azul/guardia, rojo/enfermería, verde/talleres),
+  atajos de un solo lado (Tomás→hub, fosa→hub), puesto sanitario con dos sellos, portón del patio de maniobras con tres. Detalle en `docs/zonas/cap4_maestranza.md`.
+- [x] Patio de maniobras con el jefe (`boss_encounter`) y la escena del aplauso (`levels/kit/applause_scene.gd`); la salida a la vía exige haber vencido al jefe y visto a Paz.
+- [x] El vagón del Centro de Nos permanece sellado y sin interior visible (la puerta del precinto no lleva a ninguna sala).
+- [x] Pruebas: `tests/chapter4_test.gd` (sellos en su ala, alcanzabilidad, contador de sellos, salida).
+- [ ] Pendiente: palanca de desvío y barril de combustible como daño de entorno al jefe (hoy solo la embestida contra un vagón); aspecto de Tomás (figura); re-render si se quiere fondo prerenderizado.
 
 ## Hito 11 — Capítulo 5, epílogo y pulido
 

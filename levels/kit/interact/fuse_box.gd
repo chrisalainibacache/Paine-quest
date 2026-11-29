@@ -6,6 +6,9 @@ extends Interactable
 @export var puzzle: PuzzleData
 @export var fuse_item: ItemData
 @export var unlock_id: String = ""
+## Bandera que debe estar activa antes de poder usar el tablero (vacío = siempre).
+@export var required_flag: String = ""
+@export_multiline var blocked_text: String = "Todavía no puedo usar esto."
 @export_multiline var missing_text: String = "Todavía faltan fusibles."
 @export_multiline var solved_text: String = "La energía volvió."
 
@@ -24,6 +27,10 @@ func interact(_player: Player) -> void:
         return
     if _is_solved():
         await Dialogue.say(["El tablero ya tiene energía."])
+        return
+    if not required_flag.is_empty() and not GameState.has_flag(required_flag):
+        Sfx.play("locked", global_position, -4.0)
+        await Dialogue.say([blocked_text])
         return
 
     var requirements: Array[ItemData] = []

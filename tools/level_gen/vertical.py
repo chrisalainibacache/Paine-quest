@@ -1,5 +1,5 @@
 """Verticalidad para salas hechas con roomkit.Kit: escaleras, balcones/entrepisos, pasarelas y tabiques.
-TODAS las medidas son REALES (metros), aunque la sala use el espacio normalizado de maestranza_common (se evita el escalado).
+TODAS las medidas son REALES (metros), aunque la sala use el espacio normalizado de mz.py (se evita el escalado).
 
     import vertical
     vertical.stairs(k, "Stairs", x=-2.0, z=3.0, direction="+x", width=1.3, rise=2.7)        # sube hacia +X desde (x, z)

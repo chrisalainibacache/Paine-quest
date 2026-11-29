@@ -30,7 +30,7 @@ k.label("Gauge", "Details", (-3.96, 1.7, 1.6), "PRESIÓN", 20, (0.85, 0.82, 0.7)
 k.note("PumpLog", (-3.6, 1.0, 1.2), "buin_pump_log", paper_scale=0.7, reach=1.4)
 k.note("BatteryNote", (0.4, 1.0, -0.4), "buin_radio_battery_note", paper_scale=0.7, reach=1.4)
 k.container("BatteryCabinet", (0.9, 0, 2.4), "buin_pump_cabinet", item_ids=("radio_cell",), counts=(1,), required_flag="unlocked:buin_pump", reach=1.3)
-k.infected("Flooded", (-0.8, 0.05, 0.9), yaw=0.8, state="lying", kind="infected_pale")
+k.infected("Flooded", (0.3, 0.05, 0.2), yaw=0.8, state="lying", kind="infected_pale")
 k.camera("West", (-2.0, 2.1, 0.0), (4.0, 4.2, 5.8), (1.1, 3.9, 2.3), (-2.4, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 2.1, -1.2), (4.0, 4.2, 3.6), (0.6, 3.9, 2.4), (2.6, 0.5, -1.4), fov=64)
 k.leo_hint("LeoPump", (-1.4, 0, 0.4), [

@@ -7,60 +7,110 @@ script = ExtResource("1_map")
 id = "maestranza"
 display_name = "MAESTRANZA"
 map_item_id = "map_maestranza"
-grid_size = Vector2i(7, 1)
-rooms = Array[Dictionary]([{
+grid_size = Vector2i(5, 4)
+rooms = Array[Dictionary]([
+{
 "id": "maestranza_acceso",
-"name": "Acceso",
+"name": "Acceso ferroviario",
 "scene_path": "res://levels/maestranza/maestranza_acceso.tscn",
-"grid_position": Vector2i(0, 0),
+"grid_position": Vector2i(0, 1),
 "connections": PackedStringArray("maestranza_guardia"),
-"doors": Array[Dictionary]([{"label": "Guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Garita de guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
 "id": "maestranza_guardia",
-"name": "Guardia",
+"name": "Garita de guardia",
 "scene_path": "res://levels/maestranza/maestranza_guardia.tscn",
+"grid_position": Vector2i(1, 1),
+"connections": PackedStringArray("maestranza_acceso", "patio_herramientas", "maestranza_oficina"),
+"doors": Array[Dictionary]([{"label": "Acceso ferroviario", "target": "maestranza_acceso", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "maestranza_oficina",
+"name": "Administración",
+"scene_path": "res://levels/maestranza/maestranza_oficina.tscn",
 "grid_position": Vector2i(1, 0),
-"connections": PackedStringArray("maestranza_acceso", "maestranza_enfermeria"),
-"doors": Array[Dictionary]([{"label": "Acceso", "target": "maestranza_acceso", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}])
+"connections": PackedStringArray("patio_herramientas", "maestranza_guardia"),
+"doors": Array[Dictionary]([{"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Garita de guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
-"id": "maestranza_enfermeria",
-"name": "Enfermería",
-"scene_path": "res://levels/maestranza/maestranza_enfermeria.tscn",
-"grid_position": Vector2i(2, 0),
-"connections": PackedStringArray("maestranza_guardia", "maestranza_taller"),
-"doors": Array[Dictionary]([{"label": "Guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Taller", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "maestranza_taller",
-"name": "Taller",
-"scene_path": "res://levels/maestranza/maestranza_taller.tscn",
-"grid_position": Vector2i(3, 0),
-"connections": PackedStringArray("maestranza_enfermeria", "maestranza_vestuario"),
-"doors": Array[Dictionary]([{"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Vestuario", "target": "maestranza_vestuario", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "maestranza_vestuario",
-"name": "Vestuario",
-"scene_path": "res://levels/maestranza/maestranza_vestuario.tscn",
-"grid_position": Vector2i(4, 0),
-"connections": PackedStringArray("maestranza_taller", "maestranza_pasillo_cuarentena"),
-"doors": Array[Dictionary]([{"label": "Taller", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo de cuarentena", "target": "maestranza_pasillo_cuarentena", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "maestranza_pasillo_cuarentena",
-"name": "Pasillo de cuarentena",
-"scene_path": "res://levels/maestranza/maestranza_pasillo_cuarentena.tscn",
-"grid_position": Vector2i(5, 0),
-"connections": PackedStringArray("maestranza_vestuario", "maestranza_puesto_sanitario"),
-"doors": Array[Dictionary]([{"label": "Vestuario", "target": "maestranza_vestuario", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Puesto sanitario", "target": "maestranza_puesto_sanitario", "key_item_id": "", "lock_id": "", "one_way": false}])
+"id": "patio_herramientas",
+"name": "Patio de herramientas",
+"scene_path": "res://levels/maestranza/patio_herramientas.tscn",
+"grid_position": Vector2i(2, 1),
+"connections": PackedStringArray("maestranza_guardia", "maestranza_oficina", "maestranza_enfermeria", "maestranza_taller", "maestranza_puesto_sanitario", "patio_maniobras"),
+"doors": Array[Dictionary]([{"label": "Garita de guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Taller principal", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Puesto sanitario", "target": "maestranza_puesto_sanitario", "key_item_id": "", "lock_id": "maestranza_dos_sellos", "one_way": false}, {"label": "Patio de maniobras", "target": "patio_maniobras", "key_item_id": "", "lock_id": "maestranza_tres_sellos", "one_way": false}])
 },
 {
 "id": "maestranza_puesto_sanitario",
 "name": "Puesto sanitario",
 "scene_path": "res://levels/maestranza/maestranza_puesto_sanitario.tscn",
-"grid_position": Vector2i(6, 0),
-"connections": PackedStringArray("maestranza_pasillo_cuarentena"),
-"doors": Array[Dictionary]([{"label": "Pasillo de cuarentena", "target": "maestranza_pasillo_cuarentena", "key_item_id": "", "lock_id": "", "one_way": false}])
-}])
+"grid_position": Vector2i(2, 0),
+"connections": PackedStringArray("patio_herramientas"),
+"doors": Array[Dictionary]([{"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "patio_maniobras",
+"name": "Patio de maniobras",
+"scene_path": "res://levels/maestranza/patio_maniobras.tscn",
+"grid_position": Vector2i(3, 0),
+"connections": PackedStringArray("patio_herramientas"),
+"doors": Array[Dictionary]([{"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "maestranza_jefe", "one_way": false}])
+},
+{
+"id": "maestranza_taller",
+"name": "Taller principal",
+"scene_path": "res://levels/maestranza/maestranza_taller.tscn",
+"grid_position": Vector2i(3, 1),
+"connections": PackedStringArray("patio_herramientas", "maestranza_cuarto_herramientas", "maestranza_fosa"),
+"doors": Array[Dictionary]([{"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cuarto de herramientas", "target": "maestranza_cuarto_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Fosa de mantenimiento", "target": "maestranza_fosa", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "maestranza_cuarto_herramientas",
+"name": "Cuarto de herramientas",
+"scene_path": "res://levels/maestranza/maestranza_cuarto_herramientas.tscn",
+"grid_position": Vector2i(4, 1),
+"connections": PackedStringArray("maestranza_taller", "maestranza_fosa"),
+"doors": Array[Dictionary]([{"label": "Taller principal", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Fosa de mantenimiento", "target": "maestranza_fosa", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "maestranza_fosa",
+"name": "Fosa de mantenimiento",
+"scene_path": "res://levels/maestranza/maestranza_fosa.tscn",
+"grid_position": Vector2i(4, 2),
+"connections": PackedStringArray("maestranza_cuarto_herramientas", "maestranza_taller", "patio_herramientas"),
+"doors": Array[Dictionary]([{"label": "Cuarto de herramientas", "target": "maestranza_cuarto_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Taller principal", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "maestranza_atajo_fosa", "one_way": true}])
+},
+{
+"id": "maestranza_enfermeria",
+"name": "Enfermería",
+"scene_path": "res://levels/maestranza/maestranza_enfermeria.tscn",
+"grid_position": Vector2i(2, 2),
+"connections": PackedStringArray("patio_herramientas", "maestranza_vestuario", "maestranza_pasillo_cuarentena"),
+"doors": Array[Dictionary]([{"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Vestuario", "target": "maestranza_vestuario", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo de cuarentena", "target": "maestranza_pasillo_cuarentena", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "maestranza_vestuario",
+"name": "Vestuario",
+"scene_path": "res://levels/maestranza/maestranza_vestuario.tscn",
+"grid_position": Vector2i(1, 2),
+"connections": PackedStringArray("maestranza_enfermeria", "maestranza_pasillo_cuarentena"),
+"doors": Array[Dictionary]([{"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo de cuarentena", "target": "maestranza_pasillo_cuarentena", "key_item_id": "", "lock_id": "", "one_way": false}])
+},
+{
+"id": "maestranza_pasillo_cuarentena",
+"name": "Pasillo de cuarentena",
+"scene_path": "res://levels/maestranza/maestranza_pasillo_cuarentena.tscn",
+"grid_position": Vector2i(1, 3),
+"connections": PackedStringArray("maestranza_vestuario", "maestranza_enfermeria", "maestranza_cuarentena_tomas"),
+"doors": Array[Dictionary]([{"label": "Vestuario", "target": "maestranza_vestuario", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cuarentena de Tomás", "target": "maestranza_cuarentena_tomas", "key_item_id": "maestranza_llave_rejilla", "lock_id": "maestranza_rejilla", "one_way": false}])
+},
+{
+"id": "maestranza_cuarentena_tomas",
+"name": "Cuarentena de Tomás",
+"scene_path": "res://levels/maestranza/maestranza_cuarentena_tomas.tscn",
+"grid_position": Vector2i(2, 3),
+"connections": PackedStringArray("maestranza_pasillo_cuarentena", "patio_herramientas"),
+"doors": Array[Dictionary]([{"label": "Pasillo de cuarentena", "target": "maestranza_pasillo_cuarentena", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "maestranza_atajo_tomas", "one_way": true}])
+}
+])

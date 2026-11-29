@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "maestranza_paz_tape_2"
+title = "Grabación de Paz (2)"
+pages = PackedStringArray("Sábado, 15:05. Grabación de radio.\n\nLa enfermería sigue en pie, aunque ya no queda mucho material. He tenido que atender a personas que llegaron sin poder explicar qué les pasó. Hay un niño bajo observación. Su estado se mantiene estable por ahora. No voy a dejarlo solo mientras pueda hacer algo por él. Si alguien escucha esto, mantenga la calma y no se acerque a las vías sin mirar.")

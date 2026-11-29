@@ -34,6 +34,8 @@ const LABELS := {
     "station": "ESTACIÓN DE BUIN", "warehouse": "BODEGA AGRÍCOLA", "vineyard": "VIÑA", "shed": "GALPÓN",
     "sala_locomotora": "SALA DE LA LOCOMOTORA", "galpon_carga": "GALPÓN DE CARGA", "pasarela_convoy": "PASARELA DEL CONVOY",
     "cuarto_drenaje": "CUARTO DE DRENAJE",
+    "patio_herramientas": "PATIO DE HERRAMIENTAS", "maestranza_oficina": "ADMINISTRACIÓN", "maestranza_cuarentena_tomas": "CUARENTENA DE TOMÁS",
+    "maestranza_cuarto_herramientas": "CUARTO DE HERRAMIENTAS", "maestranza_fosa": "FOSA DE MANTENIMIENTO", "patio_maniobras": "PATIO DE MANIOBRAS",
     "canal_riego": "CANAL DE RIEGO", "caseta_bomba": "CASETA DE BOMBAS", "patio_cosecha": "PATIO DE COSECHA", "pasarela_vina": "PASARELA DE LA VIÑA",
     "maestranza_acceso": "ACCESO A LA MAESTRANZA", "maestranza_guardia": "PUESTO DE GUARDIA",
     "maestranza_enfermeria": "ENFERMERÍA", "maestranza_taller": "TALLER DE MANTENIMIENTO",

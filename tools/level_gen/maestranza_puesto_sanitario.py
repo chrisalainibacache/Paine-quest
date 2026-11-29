@@ -1,31 +1,32 @@
-import sys, os
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path: sys.path.insert(0, HERE)
-from maestranza_common import *
-
-k = create_room("MaestranzaPuestoSanitario", "Puesto sanitario", "military", final=True, theme="infirmary", size=(14.0, 10.0), height=4.4)
-k.door("ToQuarantine", (-7.8, 0.0, 0.0), PREV % "maestranza_pasillo_cuarentena", "from_next",
-       prompt="VOLVER", reach=1.4, metal_door=True)
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mz import *
+import math
+# Puesto sanitario (14 x 10, techo 4,8): sala segura. Reencuentro con Paz (se abre con dos sellos). Balcón de almacenamiento a 1,8 m.
+k = new_room("MaestranzaPuestoSanitario", "Puesto sanitario", 14.0, 10.0, 4.8, ambience="military", wall="plaster_wall", wainscot="tiles_wall")
+me = "maestranza_puesto_sanitario"
+link(k, me, "N", -5.5, "patio_herramientas", prompt="VOLVER")
 k.prop("MedicalDesk", "Props", "typewriter_desk", (-3.2, 0.0, -2.0), rot=(0.0, 0.2, 0.0))
 k.prop("Radio", "Props", "field_radio", (-3.2, 0.8, -2.0))
-k.block("Bed", "Props", (2.8, 0.42, 1.2), (2.6, 0.84, 1.1), "metal")
-k.block("Mattress", "Props", (2.8, 0.92, 1.2), (2.3, 0.16, 0.9), "canvas", solid=False)
-k.label("SafeSign", "Details", (0.0, 3.0, -4.82), "PUESTO SANITARIO", 28, (0.76, 0.9, 0.82))
-k.note("RadioTranscript", (-3.0, 0.9, -1.8), "maestranza_radio_transcript", paper_scale=0.72)
-k.examine("PazMeeting", (0.0, 0.0, 1.0), [
-    "Paz: Te escuché por la radio. Pensé que no ibas a llegar.",
-    "Paz: ¿Viste a otros sobrevivientes en el camino?",
-    "Paz: Tengo una credencial de acceso al Centro de Nos. No sé qué vamos a encontrar, pero es la única ruta que sigue abierta. Vamos juntas."
-])
-k.pickup("MedicalSupplies", (2.8, 1.0, 1.2), "handroll")
-k.interact("ContinueToNos", "chapter_exit", (0.0, 0.0, 3.7), chapter="4",
-    question='"¿Seguirás con Paz hacia el Centro de Nos? No podrás volver a La Maestranza."',
-    accept_text='"CONTINUAR"',
-    before_lines='PackedStringArray("Paz: Vamos juntas, Isabella. La credencial debería abrir el acceso exterior.", "Leo: Ya están juntas. Cuando estés lista, sigue con Paz hacia el norte.")')
-k.leo_hint("LeoPaz", (0.0, 0.0, 2.5), [
-    "Leo: Paz está aquí. Deja que cierre la puerta y descansa un momento.",
-    "Leo: La radio dejó un registro de su turno. Léelo antes de irte.",
-    "Leo: Habla con Paz y acepta continuar cuando estés lista."
-])
-save_room(k, "maestranza_puesto_sanitario")
-print("maestranza_puesto_sanitario: generador listo")
+k.block("Bed", "Props", (-3.0, 0.42, 2.8), (2.6, 0.84, 1.1), "metal")
+k.block("Mattress", "Props", (-3.0, 0.92, 2.8), (2.3, 0.16, 0.9), "canvas", solid=False)
+k.label("SafeSign", "Details", (-1.5, 3.0, -4.9), "PUESTO SANITARIO", 28, (0.76, 0.9, 0.82))
+k.note("PazTape3", (-3.9, 0.9, -2.0), "maestranza_paz_tape_3", paper_scale=0.65)
+k.interact("PazMeeting", "voice_door", (0.0, 0.0, 0.8), reach="1.6", sets_flag='"talked:paz"', prompt='"HABLAR CON PAZ"',
+    lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
+        "Paz: Isabella...", "Isabella: Paz.", "Paz: Pensé que no iba a volver a verte.", "Isabella: Yo también pensé que no llegaría hasta aquí.",
+        "(Paz se acerca y las dos se abrazan.)", "Paz: Estás aquí... estás viva.", "Isabella: No estaba sola.", "(Leo se acerca a Paz y maúlla.)",
+        "Paz: Tenías la gata. Siempre la tenías.", "Isabella: No me dejó sola ni un momento.", "(Paz se separa suavemente y le entrega una credencial.)",
+        "Paz: Toma. Quiero que la tengas.", "(Isabella recibe la credencial del Centro de Nos. Paz no explica qué significa.)", "(Leo vuelve a maullar. Paz la acaricia.)"]),
+    repeat_lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
+        "Paz: Descansa un momento. Cuando tengas los tres sellos, el portón del patio de maniobras se abrirá. Yo te espero aquí."]))
+k.pickup("MedicalSupplies", (3.0, 1.0, 1.2), "handroll")
+k.pickup("SafeAmmo", (4.8, 0.0, 3.4), "ammo_9mm", 12)
+hint(k, "LeoPaz", (0.0, 0.0, 2.6),
+     "Leo se echa junto a la camilla.",
+     "Aquí podemos respirar un momento.",
+     "Habla con Paz para recibir la credencial; vuelve al hub cuando tengas el tercer sello.")
+vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.2, y=1.8, rail_sides="SW", gap=("W", -4.5, -3.5))
+vertical.stairs(k, "StorageStairs", 0.0, -4.0, "+x", width=1.0, rise=1.8)
+k.pickup("StorageShells", (5.5, 1.8, -4.0), "ammo_shells", 4)
+cams(k, 2, 1, top=1.8)
+finish(k, me, "infirmary", 812, extra=14, avoid_rects=[(2.8, 7.1, -5.1, -3.0), (-0.3, 3.2, -4.6, -3.4)])

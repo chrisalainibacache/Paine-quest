@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "maestranza_paz_tape_3"
+title = "Grabación de Paz (3)"
+pages = PackedStringArray("Sábado, 16:10. Grabación de radio.\n\nNo sé cuánto tiempo más va a durar esta batería. La gente dejó de responder y el ruido de fondo no me permite distinguir las señales. He preparado el puesto sanitario para recibir a quien consiga llegar. Si encuentran la entrada, no tengan miedo de llamar. Voy a estar esperando.")

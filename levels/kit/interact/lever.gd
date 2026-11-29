@@ -5,6 +5,9 @@ extends Interactable
 @export var puzzle: PuzzleData
 @export var lever_id: String = ""
 @export var unlock_id: String = ""
+## Bandera que debe estar activa para poder accionar la palanca (vacío = siempre).
+@export var required_flag: String = ""
+@export_multiline var blocked_text: String = "La palanca no se mueve. Falta algo antes."
 
 func _init() -> void:
     prompt = "ACCIONAR"
@@ -18,6 +21,10 @@ func can_interact() -> bool:
 func interact(_player: Player) -> void:
     if puzzle == null or not puzzle.is_valid() or lever_id.is_empty():
         await Dialogue.say(["La palanca está suelta."])
+        return
+    if not required_flag.is_empty() and not GameState.has_flag(required_flag):
+        Sfx.play("locked", global_position, -4.0)
+        await Dialogue.say([blocked_text])
         return
     var result: int = LeverSequence.register_lever(puzzle, lever_id, unlock_id)
     match result:

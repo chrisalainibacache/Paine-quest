@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "maestranza_yard_plan"
+title = "Plano del patio de la Maestranza"
+pages = PackedStringArray("PLANO GENERAL — PATIO DE LA MAESTRANZA\n\n• Acceso norte: entrada desde la vía principal y caseta de guardia.\n• Sector administrativo: oficina y dependencias de registro.\n• Sector sanitario: enfermería, vestuario y pasillo de cuarentena.\n• Sector de mantenimiento: taller, cuarto de herramientas y fosa.\n• Sector ferroviario: patio de maniobras, vías de servicio y zona de vagones.\n• Puesto sanitario: dependencia habilitada para atención y descanso.")
