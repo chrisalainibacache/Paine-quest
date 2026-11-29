@@ -370,7 +370,7 @@ Máximo 28 enemigos en el capítulo. Ninguno aparece a menos de 3 m de una puert
 |---|---|---|
 | `nos_atrio` | 1 `infected_pale` (tumbado), 1 `infected` (comiendo) | Mapa `map_nos` en archivador; sin munición suelta |
 | `nos_laboratorio_humedo` | 1 `infected_worker` (de pie), 1 `infected_pale` (tumbado) | Ficha 17/08; tubo estéril en armario; retroceso tras llave: `ammo_9mm` y `handroll` |
-| `nos_archivo` | 1 `infected` (comiendo) | Ficha 04/11; registro asiento 15; sello de custodia; munición `ammo_rifle` en contenedor previsto |
+| `nos_archivo` | 1 `infected` (comiendo) | Ficha 04/11; registro asiento 15 y sello de custodia; sin recursos de combate |
 | `nos_sala_muestras` | 1 `infected_pale` (tumbado), 1 `infected_worker` (de pie) | Muestra del Dr. Elías; llave de Investigación; contenedor opcional `sushi` |
 | `nos_enfermeria` | 1 `infected` (de pie), 1 `infected_fast` (de pie) | Llave de cámara frigorífica; retroceso tras activar tablero: `ammo_shells` |
 | `nos_quirofano` | 1 `infected_soldier` (cadáver) | Pinza quirúrgica y tarjeta de cierre en bandeja |
