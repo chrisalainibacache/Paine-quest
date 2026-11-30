@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Escena de detalle SOLO para el render del Control militar (no se carga en el teléfono).
+El muro oeste de «cielo» se reemplaza por una reja y el campo que sigue afuera: pasto, árboles y cerros lejanos con cielo de
+amanecer. Mantiene el detalle repartido de room_details.py. Uso: python3 tools/prerender/buin_checkpoint_scene.py
+"""
+import math, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from room_details import ROOT, PH, scatter_items
+from tscn import Scene, v3, col
+
+PI = math.pi
+LITE = "res://render_src/polyhaven_lite/%s.glb"
+rng = random.Random(23)
+X0, X1, Z0, Z1 = -9.0, 9.0, -5.0, 5.0
+s = Scene()
+s.node("CheckpointDetail", "Node3D", **{"metadata/hide": '["Walls/WestWall"]', "metadata/sky": "true", "metadata/fog": "0.006"})
+
+
+def box(name, pos, size, mat, yaw=0.0):
+    s.node(name, "MeshInstance3D", ".", position=v3(pos), rotation=v3((0, yaw, 0)), mesh=s.subres("BoxMesh", {"size": v3(size)}), material_override=mat)
+
+
+def ph(name, pos, yaw=0.0, sc=1.0):
+    path = (LITE % name) if name in ("tree_small_02", "island_tree_01", "island_tree_02", "shrub_01") else (PH % (name, name))
+    s.node("%s_%d" % (name, len(s.nodes)), None, ".", instance=s.res(path, "PackedScene"),
+           position=v3(pos), rotation=v3((0, yaw, 0)), scale=v3((sc,) * 3))
+
+
+grass = s.subres("StandardMaterial3D", {"albedo_color": col((0.24, 0.27, 0.1)), "roughness": "1.0"})
+metal = s.res("res://levels/kit/materials/metal.tres", "Material")
+box("OuterGround", (0, -0.56, 0), (240, 0.1, 240), grass)
+# Reja de alambre en el costado oeste (donde antes había una caja de cielo), con postes y dos travesaños.
+for i in range(int((Z1 - Z0) / 1.25) + 1):
+    box("WPost%d" % i, (X0 - 0.12, 1.0, Z0 + i * 1.25), (0.1, 2.0, 0.1), metal)
+for j, y in enumerate((0.5, 1.0, 1.5, 1.95)):
+    box("WRail%d" % j, (X0 - 0.12, y, 0), (0.05, 0.05, Z1 - Z0), metal)
+trees = ["tree_small_02", "island_tree_01", "island_tree_02"]
+for i in range(26):  # árboles por fuera: al oeste (el campo que sigue), y algunos al norte y al sur detrás de los muros
+    ph(rng.choice(trees), (-rng.uniform(12, 34), -0.5, rng.uniform(-18, 18)), rng.uniform(0, 2 * PI), rng.uniform(1.5, 2.4))
+for sz in (-1, 1):
+    for i in range(10):
+        ph(rng.choice(trees), (rng.uniform(-30, 30), -0.5, sz * rng.uniform(9, 20)), rng.uniform(0, 2 * PI), rng.uniform(1.5, 2.4))
+for i in range(60):
+    ph(rng.choice(["grass_medium_01", "grass_bermuda_01", "shrub_01", "weed_plant_02", "nettle_plant"]),
+       (-rng.uniform(9.5, 22), -0.5, rng.uniform(-8, 8)), rng.uniform(0, 2 * PI), rng.uniform(0.9, 1.7))
+for i in range(5):
+    s.node("Hills%d" % i, None, ".", instance=s.res(PH % ("mountainside", "mountainside"), "PackedScene"),
+           position=v3((-75, -3.0, -70 + i * 35)), rotation=v3((0, PI / 2, 0)), scale=v3((9, 9, 9)))
+for i, (m, pos, yaw, sc) in enumerate(scatter_items("checkpoint")):
+    ph(m, pos, yaw, sc)
+s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 7.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="4.0", omni_range="30.0", shadow_enabled="false")
+s.node("SkyFill", "DirectionalLight3D", ".", rotation=v3((-1.2, 0.8, 0.0)), light_color=col((0.85, 0.9, 1.0)), light_energy="0.9", shadow_enabled="false")
+os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
+s.save(ROOT + "/render_src/scenes/checkpoint_detail.tscn")
+print("detalle checkpoint:", len(s.nodes), "nodos")
