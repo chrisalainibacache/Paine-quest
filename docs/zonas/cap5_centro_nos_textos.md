@@ -54,10 +54,10 @@ Los documentos son legibles; las fichas fechadas son notas y no ítems de mochil
 
 > **REGISTRO DE OBSERVACIÓN — ESTADO: GUARDADO**
 >
-> Identificador | Estado | Observación  
-> R-04 | guardado | Sin respuesta a estímulos verbales.  
-> R-07 | guardado | Permanece estable mientras continúa el ciclo anterior.  
-> R-11 | guardado | No trasladar sin autorización de supervisión.  
+> Identificador | Nombre / procedencia | Estado | Observación  
+> R-04 | — | guardado | Sin respuesta a estímulos verbales.  
+> R-07 | — | guardado | Permanece estable mientras continúa el ciclo anterior.  
+> R-11 | — | guardado | No trasladar sin autorización de supervisión.  
 > R-15 | Rosa, boletería de Paine | guardada | Activación al cese del anterior.  
 >
 > **Nota:** no interpretar «guardado» como alta clínica. Mantener las unidades separadas.
