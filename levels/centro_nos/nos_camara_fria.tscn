@@ -399,7 +399,7 @@ position = Vector3(-3.1, 0, -2.4)
 position = Vector3(3.1, 0, -2.4)
 
 [node name="Ladder" parent="Props" instance=ExtResource("20_ladder")]
-position = Vector3(3.3, 0, -0.5)
+position = Vector3(2.2, 0, -2.6)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="Locker" parent="Props" instance=ExtResource("21_locker_row")]
