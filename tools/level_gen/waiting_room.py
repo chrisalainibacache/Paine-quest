@@ -47,8 +47,6 @@ block("SouthWall", "Shell", (0, H / 2, D / 2 + 0.15), (W + 0.6, H, 0.3), "plaste
 block("WestWall", "Shell", (-W / 2 - 0.15, H / 2, 0), (0.3, H, D), "plaster_wall")
 block("EastWall", "Shell", (W / 2 + 0.15, H / 2, 0), (0.3, H, D), "plaster_wall")
 # L interior: un recodo de servicios y una línea de visión corta hacia la boletería.
-block("LPartition", "Shell", (1.4, 0.75, 1.15), (0.18, 1.5, 3.8), "old_bricks_wall")
-block("LPartitionReturn", "Shell", (0.0, 0.75, -0.75), (2.8, 1.5, 0.18), "plaster_wall")
 # Zócalo de azulejos y guardapolvo en todo el perímetro.
 for name, pos, size in [("N", (0, 0.6, -D / 2 + 0.02), (W, 1.2, 0.04)), ("S", (0, 0.6, D / 2 - 0.02), (W, 1.2, 0.04)),
                         ("W", (-W / 2 + 0.02, 0.6, 0), (0.04, 1.2, D)), ("E", (W / 2 - 0.02, 0.6, 0), (0.04, 1.2, D))]:
@@ -95,7 +93,7 @@ prop("Clock", "SouthDetails", "wall_clock", (0.6, 2.45, D / 2 - 0.03), rot=(0, m
 
 # --- Bancas, máquina de bebidas, basurero ---------------------------------
 s.node("Props", "Node3D", ".")
-for i, (x, z) in enumerate([(-3.4, 0.7), (-1.5, 0.7), (-3.4, -1.0), (-1.5, -1.0)]):
+for i, (x, z) in enumerate([(-3.4, 0.7), (-1.5, 0.7), (-1.5, -1.0)]):
     prop("Bench%d" % i, "Props", "bench", (x, 0, z))
 prop("Vending", "Props", "vending_machine", (-4.08, 0, -2.6), rot=(0, math.pi / 2, 0))
 block("TrashBin", "Props", (-4.15, 0.4, 2.9), (0.42, 0.8, 0.42), "rust")

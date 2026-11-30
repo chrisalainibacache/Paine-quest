@@ -8,8 +8,6 @@ H = 3.2
 k.shell(-3.5, 3.5, -3.0, 3.0, H, floor="concrete_floor", wall="bricks_wall", ceiling="concrete_wall")
 k.door_frame("ToCorridor", -3.5, 1.6, "z", width=1.1, wall_side=1, panel="metal")
 # Recodo interior: la bodega no es una caja vacía; el pesado protege la zona de carga.
-k.block("LPartition", "Architecture", (1.1, 0.75, -1.4), (4.4, 1.5, 0.18), "old_bricks_wall")
-k.block("LReturn", "Architecture", (3.2, 0.75, -1.4), (0.18, 1.5, 1.2), "concrete_wall")
 # Ventanuco alto con luz de luna (muro norte).
 k.mesh("HighWindow", "Details", (1.6, 0.4, 0.02), k.emissive((0.35, 0.42, 0.55), 0.6), (-0.5, 2.7, -2.99))
 for j in range(6):
@@ -24,8 +22,6 @@ for r, x0 in enumerate((-2.9, 0.1)):
         k.block("Rack%d_Box%d" % (r, i), "Racks", (x0 + dx, y + 0.025 + s / 2, -2.6), (s, s, s), "planks", solid=False)
 # Cajas apiladas y sacos sobre un pallet (obstáculos).
 k.prop("CrateA", "Props", "crate", (2.75, 0, -0.3), rot=(0, 0.1, 0))
-k.prop("CrateB", "Props", "crate", (2.8, 0, 0.65), rot=(0, -0.2, 0))
-k.prop("CrateC", "Props", "crate", (2.75, 0.9, 0.2), rot=(0, 0.3, 0))
 k.block("Pallet", "Props", (0.0, 0.08, 0.7), (1.3, 0.16, 1.1), "wood")
 k.block("Sacks", "Props", (0.0, 0.45, 0.7), (1.1, 0.6, 0.9), "gravel")
 # Mesa con la llave del portón y el diario (rincón sureste).
@@ -76,7 +72,7 @@ own_props = [
     ("LockerRow", "locker_row", (-3.0, 0.0, -0.4)), ("ShelfA", "shelf_unit", (-1.6, 0.0, 2.6)),
     ("ShelfB", "shelf_unit", (-0.3, 0.0, 2.6)), ("OilBarrel", "oil_barrel", (-3.0, 0.0, -1.8)),
     ("CableDrum", "cable_drum", (-2.4, 0.0, -1.8)), ("Ladder", "ladder", (2.8, 0.0, -2.5)),
-    ("NoticeBoard", "notice_board", (-3.3, 0.0, 0.6)), ("Extinguisher", "extinguisher", (-3.2, 0.0, -2.2)),
+    ("Extinguisher", "extinguisher", (-3.2, 0.0, -2.2)),
     ("PipeRack", "pipe_rack", (2.8, 0.0, -1.2)), ("WallClock", "wall_clock", (0.0, 2.2, 2.8)),
     ("Radio", "field_radio", (-1.8, 0.9, 2.4)), ("TravelPoster", "travel_poster", (-3.3, 1.5, 1.5)),
     ("StationSign", "station_sign", (3.2, 1.8, 2.2)), ("Plant", "plant_pot", (2.8, 0.0, 2.4)),

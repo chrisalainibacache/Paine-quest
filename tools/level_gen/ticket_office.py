@@ -7,8 +7,6 @@ k.env((0.02, 0.02, 0.025), (0.34, 0.32, 0.3), 0.5, (0.04, 0.035, 0.03), 0.05)
 H = 2.9
 k.shell(-4.0, 4.0, -3.5, 3.5, H, floor="planks", wall="plaster_wall", ceiling="concrete_wall", wainscot="wood")
 # Planta en U: el mostrador divide la entrada y la caja fuerte queda en un rincón.
-k.block("UPartition", "Architecture", (1.8, 0.65, 0.15), (0.16, 1.3, 3.6), "old_bricks_wall")
-k.block("UReturn", "Architecture", (-0.2, 0.65, -1.8), (3.6, 1.3, 0.16), "plaster_wall")
 # Mesón de atención con las ventanillas (muro sur, mirando a la sala de espera).
 k.block("Counter", "Office", (-0.8, 0.5, 2.7), (4.2, 1.0, 0.5), "wood")
 k.block("CounterTop", "Office", (-0.8, 1.02, 2.68), (4.3, 0.05, 0.6), "planks", solid=False)
@@ -75,7 +73,7 @@ detail.dress(k, -3.7, 3.7, -3.2, 3.2, H, theme="office", seed=507,
              avoid=[(-0.8, 2.7, 1.3), (-3.25, -0.3, 1.2), (2.8, -2.5, 1.1),
                     (1.7, 3.1, 0.9), (3.6, -0.6, 0.9), (-3.6, -1.2, 0.9)])
 own_props = [
-    ("DeskRadio", "field_radio", (-3.2, 0.9, -0.3)), ("Filing", "filing_cabinet", (-3.6, 0.0, -2.8)),
+    ("Filing", "filing_cabinet", (-3.6, 0.0, -2.8)),
     ("Shelf", "shelf_unit", (-2.8, 0.0, -2.8)), ("NoticeBoard", "notice_board", (3.6, 0.0, 2.8)),
     ("PipeRack", "pipe_rack", (-3.6, 0.0, 1.2)), ("Extinguisher", "extinguisher", (3.6, 0.0, -2.8)),
     ("WallClock", "wall_clock", (0.0, 2.3, 3.4)), ("Plant", "plant_pot", (3.2, 0.0, 2.4)),

@@ -10,10 +10,6 @@ H = 3.1
 k.shell(-4.5, 4.5, -4.0, 4.0, H, floor="concrete_floor", wall="concrete_wall",
         ceiling="concrete_wall", wainscot="tiles_wall", walls={"E": "old_bricks_wall"})
 # Planta en U: dos brazos técnicos y un tablero central protegido.
-k.block("UWallNorth", "Architecture", (0.0, 0.75, -2.1), (7.0, 1.5, 0.18), "old_bricks_wall")
-k.block("UWallWest", "Architecture", (-3.4, 0.75, -0.1), (0.18, 1.5, 4.0), "concrete_wall")
-k.block("UWallEast", "Architecture", (3.4, 0.75, -0.1), (0.18, 1.5, 4.0), "concrete_wall")
-k.block("UWallReturn", "Architecture", (0.0, 0.75, 1.8), (3.0, 1.5, 0.18), "concrete_wall")
 # Tablero de señales, transformadores y canaletas.
 k.block("PowerBoard", "Electrical", (0.0, 1.5, -3.75), (2.4, 2.2, 0.18), "metal")
 for index, x in enumerate((-0.85, 0.0, 0.85)):
@@ -65,7 +61,7 @@ own_props = [
     ("CrateB", "crate", (3.7, 0.0, -2.0)), ("OfficeDesk", "office_desk", (2.8, 0.0, 2.0)),
     ("Filing", "filing_cabinet", (2.6, 0.0, -1.0)), ("Radio", "field_radio", (-2.0, 0.9, 2.8)),
     ("LampA", "hanging_lamp", (-1.8, 2.7, 0.5)), ("LampB", "hanging_lamp", (1.8, 2.7, 0.5)),
-    ("PipeRack", "pipe_rack", (-4.0, 0.0, 0.8)), ("Extinguisher", "extinguisher", (4.0, 0.0, -2.8)),
+    ("Extinguisher", "extinguisher", (4.0, 0.0, -2.8)),
     ("WallClock", "wall_clock", (2.2, 2.3, 3.8)), ("Sign", "station_sign", (-1.0, 2.3, 3.8)),
     ]
 for prop_name, scene_name, prop_pos in own_props:

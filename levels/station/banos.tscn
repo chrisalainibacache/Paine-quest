@@ -44,12 +44,11 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="42_hanging_lamp"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/plant_pot.tscn" id="43_plant_pot"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/park_bench.tscn" id="44_park_bench"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="45_travel_poste"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/station_sign.tscn" id="46_station_sign"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/typewriter_desk.tscn" id="47_typewriter_d"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/vending_machine.tscn" id="48_vending_mach"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="49_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="50_flicker_ligh"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/station_sign.tscn" id="45_station_sign"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/typewriter_desk.tscn" id="46_typewriter_d"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/vending_machine.tscn" id="47_vending_mach"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="48_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="49_flicker_ligh"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -77,10 +76,10 @@ size = Vector3(1.3, 1, 0.03)
 size = Vector3(1.3, 1, 0.03)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(5.5, 3, 7.75)
+size = Vector3(5.5, 3.3, 9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(5.5, 3, 7.75)
+size = Vector3(5.5, 3.3, 9)
 
 [node name="Bathrooms" type="Node3D"]
 script = ExtResource("1_room")
@@ -157,24 +156,6 @@ surface = ExtResource("3_tiles_wall")
 solid = false
 
 [node name="Architecture" type="Node3D" parent="."]
-
-[node name="LPartition" type="StaticBody3D" parent="Architecture"]
-position = Vector3(1.9, 1.35, -2.15)
-script = ExtResource("2_kit_block")
-size = Vector3(5.2, 2.7, 0.18)
-surface = ExtResource("3_tiles_wall")
-
-[node name="PartitionReturnNorth" type="StaticBody3D" parent="Architecture"]
-position = Vector3(4.35, 1.35, -2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(0.18, 2.7, 1)
-surface = ExtResource("3_tiles_wall")
-
-[node name="PartitionReturnSouth" type="StaticBody3D" parent="Architecture"]
-position = Vector3(4.35, 1.35, 2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(0.18, 2.7, 1)
-surface = ExtResource("3_tiles_wall")
 
 [node name="CubicleSide0" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-2.5, 1.2, -2.8)
@@ -970,15 +951,11 @@ scale = Vector3(0.48, 0.48, 0.48)
 position = Vector3(2.9, 0, 2)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Poster" parent="Props" instance=ExtResource("45_travel_poste")]
-position = Vector3(-4.2, 1.4, 0.5)
-scale = Vector3(0.48, 0.48, 0.48)
-
-[node name="Sign" parent="Props" instance=ExtResource("46_station_sign")]
+[node name="Sign" parent="Props" instance=ExtResource("45_station_sign")]
 position = Vector3(4.2, 1.8, 0.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Desk" parent="Props" instance=ExtResource("47_typewriter_d")]
+[node name="Desk" parent="Props" instance=ExtResource("46_typewriter_d")]
 position = Vector3(-1.8, 0, -3.2)
 scale = Vector3(0.48, 0.48, 0.48)
 
@@ -990,7 +967,7 @@ scale = Vector3(0.48, 0.48, 0.48)
 position = Vector3(3.4, 0, -3.2)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Vending" parent="Props" instance=ExtResource("48_vending_mach")]
+[node name="Vending" parent="Props" instance=ExtResource("47_vending_mach")]
 position = Vector3(4, 0, 2.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
@@ -1007,39 +984,39 @@ position = Vector3(3, 2.4, -2.5)
 light_color = Color(0.58, 0.72, 1, 1)
 light_energy = 0.75
 omni_range = 4
-script = ExtResource("50_flicker_ligh")
+script = ExtResource("49_flicker_ligh")
 
 [node name="BathroomEmergency" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 2.2, 0)
 light_color = Color(0.65, 0.08, 0.05, 1)
 light_energy = 0.5
 omni_range = 3
-script = ExtResource("50_flicker_ligh")
+script = ExtResource("49_flicker_ligh")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
-position = Vector3(-2.25, 1.5, 0.625)
-script = ExtResource("49_camera_zone")
+position = Vector3(-2.25, 1.35, 0)
+script = ExtResource("48_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_7")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
-position = Vector3(6.05, 0.9, 1.925)
-rotation = Vector3(-0.2973, 1.2369, 0)
+position = Vector3(6.05, 1.05, 2.3)
+rotation = Vector3(-0.3008, 1.2777, 0)
 fov = 56
 near = 0.1
 far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
-position = Vector3(2.25, 1.5, 0.625)
-script = ExtResource("49_camera_zone")
+position = Vector3(2.25, 1.35, 0)
+script = ExtResource("48_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_8")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
-position = Vector3(-5.45, 0.9, -0.075)
-rotation = Vector3(-0.3481, -1.6364, 0)
-fov = 56
+position = Vector3(-5.45, 0.45, 3.3)
+rotation = Vector3(-0.1989, -0.9828, 0)
+fov = 62
 near = 0.1
 far = 60.0

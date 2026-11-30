@@ -14,8 +14,6 @@ k.s.node("Track", "Node3D", "Ground", position=v3((0, -1.0, -3.3)), script=k.s.r
 k.block("BackWall", "Walls", (0, 2.0, 5.05), (12.6, 4.0, 0.3), "old_bricks_wall")
 k.block("RetainingWall", "Walls", (0, 1.25, -5.45), (12.6, 4.5, 0.3), "old_bricks_wall")
 # Ala de servicios que forma la L y separa el túnel de la zona de carga.
-k.block("LPartition", "Walls", (-3.8, 0.75, 1.0), (0.18, 1.5, 4.0), "old_bricks_wall")
-k.block("LPartitionReturn", "Walls", (-2.0, 0.75, -0.8), (3.6, 1.5, 0.18), "concrete_wall")
 # Túneles de la vía: al este sigue hacia el norte, con un resplandor rojo al fondo.
 from tunnels import carve
 carve(k.block, k.prop, -1, -6.0, -3.3, -1.0, -1.0, 3.6, -5.4, 5.4, "bricks_wall", prefix="WestTunnel")
@@ -42,8 +40,6 @@ k.block("GateFrame", "Walls", (-6.0, 1.4, 2.0), (0.1, 2.8, 2.6), "rust", solid=F
 for j in range(7):
     k.block("GateBar%d" % j, "Walls", (-5.95, 1.4, 0.85 + j * 0.38), (0.04, 2.6, 0.04), "metal", solid=False)
 # Utilería.
-k.prop("Bench", "Props", "park_bench", (-2.0, 0, 4.4), rot=(0, math.pi, 0))
-k.prop("Plant", "Props", "plant_pot", (0.2, 0, 4.55))
 for i, x in enumerate((-4.6, 2.4)):
     k.prop("Lantern%d" % i, "Props", "wall_lantern", (x, 2.4, 4.89), rot=(0, math.pi, 0))
 k.prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
@@ -104,10 +100,10 @@ detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
                     (4.6, 1.0, 1.0), (5.0, -0.75, 1.2), (1.6, 3.6, 1.2),
                     (3.4, 1.2, 1.1), (-0.8, 1.0, 1.0)])
 own_props = [
-    ("PipeRack", "pipe_rack", (-4.8, 0.0, 3.8)), ("Extinguisher", "extinguisher", (-4.6, 0.0, 2.8)),
-    ("NoticeBoard", "notice_board", (-3.6, 0.0, 4.5)), ("WallClock", "wall_clock", (0.0, 2.5, 4.8)),
-    ("Plant", "plant_pot", (3.2, 0.0, 4.2)), ("TravelPoster", "travel_poster", (-4.8, 1.5, 3.8)),
-    ("Radio", "field_radio", (2.4, 0.9, 4.2)), ("Crate", "crate", (4.8, 0.0, 3.8)),
+    ("Extinguisher", "extinguisher", (-4.6, 0.0, 2.8)),
+    ("WallClock", "wall_clock", (0.0, 2.5, 4.8)),
+    ("TravelPoster", "travel_poster", (-4.8, 1.5, 3.8)),
+    ("Crate", "crate", (4.8, 0.0, 3.8)),
 ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.45, 0.45, 0.45)))
