@@ -9,6 +9,7 @@ const CHAPTER_STARTS := {
     2: "res://levels/tracks/track_north.tscn",
     3: "res://levels/buin/bridge.tscn",
     4: "res://levels/maestranza/maestranza_acceso.tscn",
+    5: "res://levels/centro_nos/nos_atrio.tscn",
 }
 
 const TEXTS := {
@@ -24,6 +25,9 @@ const TEXTS := {
     4: ["FIN DEL CAPÍTULO 4", "La Maestranza",
         "El del patio cayó. Alguien lo vio caer, y aplaudió.\nIsabella tiene la credencial de Paz, que abre el camino hacia el Centro de Nos. El vagón sellado sigue siendo un misterio.",
         "El viaje hacia Santiago continúa."],
+    5: ["FIN DEL CAPÍTULO 5", "Centro de Nos",
+        "Terminó. O eso dijeron.",
+        "Gracias por jugar."],
 }
 
 var chapter := 1

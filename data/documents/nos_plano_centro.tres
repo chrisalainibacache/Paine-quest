@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "nos_plano_centro"
+title = "Plano del Centro de Nos"
+pages = PackedStringArray("CENTRO DE NOS — PLANO DE EVACUACIÓN\n\nA — Investigación: Laboratorio húmedo / Archivo clínico / Sala de muestras.\nB — Atención: Enfermería / Quirófano / Mortuorio / Cámara frigorífica.\nC — Contención: Celdas / Control / Transferencia / Andén.\nServicios: Pasillo técnico.\nAcceso restringido: Preaislamiento.\nLas rutas de servicio pueden permanecer cerradas por presión diferencial.")

@@ -363,3 +363,14 @@ El **Preaislamiento** (`nos_preaislamiento`) es una sala de transición segura y
 | Salas de más de 18 m por lado | 1 (Atrio) + arena aparte |
 
 **Pendiente de revisión de Claude:** validar nombres de IDs contra el motor, la semántica de combinación de dos ítems, el contador de tres llaves y la existencia de los interactuables descritos. Este documento define diseño; no afirma que el capítulo esté implementado ni probado.
+
+---
+
+## IMPLEMENTACIÓN DE CLAUDE (2026-11-30)
+Construido y probado (`tests/chapter5_test.gd` + auditoría de detalle + las 10 pruebas del repositorio en verde). Generadores: `tools/level_gen/nos_*.py` (una sala por archivo, con `mz.py`: entrepisos, ranuras de pared y enemigos lejos de las puertas), `data_nos.py` (ítems, receta, documentos, puzzles), `zone_nos.py`.
+- **15 salas** (14 + arena) en `levels/centro_nos/`; atrio reducido a 18 × 14; el control a 13 × 9 (el diseño original de 10 × 8 no daba el detalle mínimo). Entrepisos reales en todas salvo la arena.
+- **Alas:** A (llave del archivo → ficha 17/08 → código 1708 → sello → tubo → tablero de custodia → muestra y llave de paso), B (casillero 03 → llave de frío → fusible en el armario con llave; pinza y tarjeta en el quirófano → tablero clínico → llave de paso; lista de los guardados con Rosa), C (llave de celda → módulo y cinta; acoplador + cinta = cinta acoplada → tablero de enclavamiento → palancas aislar→liberar→confirmar → llave de paso y precinto del vagón).
+- **Atrio:** Paz (`state_talk.gd`) cambia de frase según las llaves conseguidas y da una pista por ala pendiente; el panel exige las tres llaves y da `unlocked:nos_tres_llaves`. El arma pesada opcional es el `bazooka` (el lanzagranadas ya estaba en la Maestranza).
+- **Jefe final** (`levels/kit/final_boss.gd`, datos `rosa_skull.tres`): fase 1 Rosa humana (8 líneas), decisión «cortar el gas» si se leyó la lista (jefe con 70 % de vida), fase 2 transformación (luz roja), fase 3 la criatura con **respiro de Leo cada 20 s**, Paz la duerme si se ayudó a Tomás, y tres palancas de compuerta (`boss_hazard.gd`) que la hieren una vez cada una. La salida exige `unlocked:nos_jefe_derrotado` y lleva a la pantalla de fin del capítulo 5 («Terminó. O eso dijeron.»). **Sin epílogo.**
+- **Pendiente:** radio de Paz solo en 4 salas (las otras tres transmisiones del diseño van como texto de Paz en el atrio); afinar la dificultad del jefe jugándolo.
+

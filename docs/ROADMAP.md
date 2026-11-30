@@ -176,7 +176,8 @@ y pasarela de la viña.
 ## Hito 11 — Capítulo 5, epílogo y pulido
 
 - [x] Diseño de capítulo 5 / Centro de Nos y epílogo Para Leo documentado en P3.
-- [ ] Implementación del capítulo 5 (sin epílogo: el juego termina con la pantalla de fin del capítulo 5 y los créditos).
+- [x] **Capítulo 5 implementado (2026-11-30):** 15 salas, tres alas, panel de tres llaves, jefe final Rosa-Skull en tres fases y pantalla de fin (sin epílogo). Ver `docs/zonas/cap5_centro_nos.md`.
+- [ ] Pulido final: afinar el jefe jugándolo, créditos, APK de prueba.
 - [x] Menú de opciones con controles de efectos, música y ambiente; etiquetas alineadas junto a sus deslizadores.
 - [ ] Balance de munición y dificultad tras jugar los capítulos completos.
 - [ ] Ícono y nombre definitivo de la app.

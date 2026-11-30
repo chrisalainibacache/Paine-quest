@@ -55,6 +55,7 @@ jobs:
           "$GODOT" --headless --path . -s res://tests/chapter2_test.gd
           "$GODOT" --headless --path . -s res://tests/chapter3_test.gd
           "$GODOT" --headless --path . -s res://tests/chapter4_test.gd
+          "$GODOT" --headless --path . -s res://tests/chapter5_test.gd
           python3 tools/audit_detail.py --check
 
       - name: Capturar el arma en juego y al disparar

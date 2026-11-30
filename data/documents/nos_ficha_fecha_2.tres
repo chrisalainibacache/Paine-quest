@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "nos_ficha_fecha_2"
+title = "Ficha de traslado 04/11"
+pages = PackedStringArray("FICHA DE TRASLADO\n\nFecha de traslado: 04/11.\nDestino: observación interna.\nEl número de traslado no reemplaza la fecha de ingreso.\nPara el cajón de custodia se solicita día y mes de ingreso.")

@@ -13,6 +13,7 @@ const CHAPTERS := [
     ["res://levels/tracks/", "res://levels/tracks/track_north.tscn", "engineer_key"],
     ["res://levels/buin/", "res://levels/buin/bridge.tscn", "shed_key"],
     ["res://levels/maestranza/", "res://levels/maestranza/maestranza_acceso.tscn", "maestranza_llave_rejilla"],
+    ["res://levels/centro_nos/", "res://levels/centro_nos/nos_atrio.tscn", "nos_llave_archivo"],
 ]
 
 

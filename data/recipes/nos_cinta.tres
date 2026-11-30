@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://data/recipes/recipe_data.gd" id="1_recipe"]
+[ext_resource type="Resource" path="res://data/items/nos_cinta_codigo.tres" id="2_a"]
+[ext_resource type="Resource" path="res://data/items/nos_acoplador.tres" id="3_b"]
+[ext_resource type="Resource" path="res://data/items/nos_cinta_calibrada.tres" id="4_r"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = "nos_cinta_acoplada"
+ingredient_a = ExtResource("2_a")
+ingredient_b = ExtResource("3_b")
+result_item = ExtResource("4_r")
+result_count = 1

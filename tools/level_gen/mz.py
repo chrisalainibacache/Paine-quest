@@ -16,6 +16,9 @@ def new_room(root, name, w, d, h, ambience="military", floor="concrete_floor", w
     k.XR, k.ZR, k.H = w / 2, d / 2, h
     k.shell(-k.XR, k.XR, -k.ZR, k.ZR, h, floor=floor, wall=wall, ceiling="concrete_wall", wainscot=wainscot)
     k._links = []
+    k._doors = []
+    k._used = []
+    k._rects = []
     k._top = 0.0
     return k
 
@@ -39,6 +42,8 @@ def link(k, me, wall, along, other, prompt="ENTRAR", marker=None, key=None, lock
     sx, sz = x + dx * 2.3, z + dz * 2.3
     k.spawn("from_" + other, (sx, base_y + 0.05, sz), sp)
     k._links.append((sx, sz, 2.3)); k._links.append((x + dx, z + dz, 1.6))
+    k._doors.append((wall, along))
+    k._spawns = getattr(k, '_spawns', []) + [(sx, sz)]
 
 
 def lever(k, name, pos, puzzle, lever_id, unlock_id="", required_flag="", blocked="La palanca no se mueve. Falta algo antes."):
@@ -113,7 +118,7 @@ def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestran
     lamps(k, base=base)
     avoid = list(avoid) + list(k._links)
     detail.dress(k, -k.XR + 0.3, k.XR - 0.3, -k.ZR + 0.3, k.ZR - 0.3, k.H, theme=theme, seed=seed, extra=extra,
-                 avoid_rects=list(avoid_rects), avoid=avoid)
+                 avoid_rects=list(avoid_rects) + list(k._rects), avoid=avoid)
     if fill:
         fill_walls(k, list(avoid_rects), fill, seed)
         for side in (-1, 1):                                    # ductos y soportes en los muros este y oeste
@@ -122,5 +127,93 @@ def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestran
             for q in range(5):
                 z = -k.ZR + 0.8 + q * (2 * k.ZR - 1.6) / 4
                 k.block("Bracket%d_%d" % (side > 0, q), "Details", (side * (k.XR - 0.12), k.H - 0.62, z), (0.12, 0.5, 0.1), "metal", solid=False)
+    os.makedirs(REPO + "/levels/%s" % dir, exist_ok=True)
     k.save(REPO + "/levels/%s/%s.tscn" % (dir, rid))
     print(rid + " ok")
+
+
+# ---------------- Mobiliario de pared con ranuras (capítulo 5) ----------------
+def loft(k, rise, side="E", depth=1.7, slab=3.0, name="Loft"):
+    """Entrepiso pegado al muro norte (esquina `side`) con su escalera por el mismo muro. Devuelve el rango X que ocupa (el muro norte queda sin ranuras ahí)."""
+    run = round(rise / 0.18) * 0.3
+    z0 = -k.ZR + 0.1
+    z1 = z0 + depth
+    zc = (z0 + z1) / 2
+    if side == "E":
+        x1 = k.XR - 0.1
+        x0 = x1 - slab
+        vertical.balcony(k, name, x0, x1, z0, z1, y=rise, rail_sides="SW", gap=("W", zc - 0.55, zc + 0.55))
+        vertical.stairs(k, name + "Stairs", x0 - run, zc, "+x", width=1.1, rise=rise)
+        lo, hi = x0 - run - 0.8, x1
+    else:
+        x0 = -k.XR + 0.1
+        x1 = x0 + slab
+        vertical.balcony(k, name, x0, x1, z0, z1, y=rise, rail_sides="SE", gap=("E", zc - 0.55, zc + 0.55))
+        vertical.stairs(k, name + "Stairs", x1 + run, zc, "-x", width=1.1, rise=rise)
+        lo, hi = x0, x1 + run + 0.8
+    k._top = max(k._top, rise)
+    k._rects.append((lo, hi, z0 - 0.2, z1 + 0.6))
+    k._loft = (lo, hi, (x0 + x1) / 2, rise, zc)
+    return (lo, hi)
+
+
+class Slots:
+    """Ranuras a lo largo de los muros (sur, norte sin entrepiso, oeste y este) que no chocan con puertas."""
+    def __init__(self, k, skip_n=None, step=1.9):
+        self.k = k
+        self.list = []
+        for wall in "SNWE":
+            along_len = k.XR if wall in "NS" else k.ZR
+            doors = [a for (w, a) in k._doors if w == wall]
+            pos = -along_len + 1.3
+            while pos <= along_len - 1.3:
+                ok = all(abs(pos - d) > 1.7 for d in doors)
+                if wall == "N" and skip_n and skip_n[0] <= pos <= skip_n[1]:
+                    ok = False
+                if ok:
+                    self.list.append((wall, pos))
+                pos += step
+        self.i = 0
+
+    def next(self):
+        item = self.list[self.i % len(self.list)]
+        self.i += 1
+        return item
+
+
+def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True):
+    """Mueble contra el muro con rótulo; devuelve la posición (suelo) frente a él, donde va el interactuable."""
+    zr, xr = k.ZR, k.XR
+    if wall == "N":   b, l, o, r = (pos, h / 2, -zr + 0.3), (pos, h * 0.8, -zr + 0.58), (pos, 0.0, -zr + 1.0), 0.0
+    elif wall == "S": b, l, o, r = (pos, h / 2, zr - 0.3), (pos, h * 0.8, zr - 0.58), (pos, 0.0, zr - 1.0), math.pi
+    elif wall == "W": b, l, o, r = (-xr + 0.3, h / 2, pos), (-xr + 0.58, h * 0.8, pos), (-xr + 1.0, 0.0, pos), math.pi / 2
+    else:             b, l, o, r = (xr - 0.3, h / 2, pos), (xr - 0.58, h * 0.8, pos), (xr - 1.0, 0.0, pos), -math.pi / 2
+    size = (w, h, 0.5) if wall in "NS" else (0.5, h, w)
+    k.block(name + "Body", "Props", b, size, mat)
+    if label:
+        k.label(name + "Label", "Details", l, label, 16, (0.88, 0.84, 0.66), rot=(0, r, 0))
+    k._used.append((o[0], o[2]))
+    return o
+
+
+def foe(k, name, kind=None, state="idle", i=0, yaw=None):
+    """Enemigo en el interior de la sala, a más de 3 m de cualquier entrada y lejos de lo ya colocado."""
+    import random
+    cands = []
+    gx = -k.XR + 2.0
+    while gx <= k.XR - 2.0:
+        gz = -k.ZR + 2.0
+        while gz <= k.ZR - 2.0:
+            far = all(math.hypot(gx - sx, gz - sz) > 3.2 for sx, sz in getattr(k, "_spawns", []))
+            clear = all(not (r0 - 0.5 < gx < r1 + 0.5 and q0 - 0.5 < gz < q1 + 0.5) for r0, r1, q0, q1 in k._rects)
+            free = all(math.hypot(gx - ux, gz - uz) > 1.8 for ux, uz in k._used) and all(math.hypot(gx - ex, gz - ez) > 2.4 for ex, ez in getattr(k, "_foes", []))
+            if far and clear and free:
+                cands.append((gx, gz))
+            gz += 1.5
+        gx += 1.5
+    if not cands:
+        return
+    rnd = random.Random(i * 31 + len(name))
+    x, z = cands[rnd.randrange(len(cands))]
+    k._foes = getattr(k, "_foes", []) + [(x, z)]
+    k.infected(name, (x, 0.05, z), yaw=yaw if yaw is not None else rnd.uniform(-3, 3), state=state, kind=kind)

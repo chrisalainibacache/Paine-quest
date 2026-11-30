@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/key.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+id = "nos_llave_celda"
+display_name = "Llave de celda de control"
+description = "Llave de seguridad con una etiqueta de metal que dice «Control»."
+kind = 3
+max_stack = 1
+heal_amount = 0
+lock_ids = PackedStringArray("nos_armario_control")
+model = ExtResource("2_model")

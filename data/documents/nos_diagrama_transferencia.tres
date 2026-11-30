@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "nos_diagrama_transferencia"
+title = "Diagrama de transferencia"
+pages = PackedStringArray("SECUENCIA DE ENCLAVAMIENTO\n\n1. AISLAR.\n2. LIBERAR.\n3. CONFIRMAR.\n\nNo invertir el orden. Si la secuencia falla, volver al primer paso.")
