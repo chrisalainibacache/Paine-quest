@@ -27,6 +27,8 @@ Pega todo esto como primer mensaje de un chat nuevo de Claude Code (repo `chrisa
 - Mis cámaras hechas a mano en cap. 3–5 eran malas; el planificador nuevo las rehizo (spawns malos 0; peor sala ~11 %).
 - **Pendiente de feedback de Chris**: si las puertas se distinguen (hoy son marco de madera + panel; flechas/letreros opcionales en Opciones), si el jefe final es jugable/justo, y si quedan muebles o paredes atravesables (pedir sala y objeto).
 
+- Salas «vacías» revisadas: puente (14 restos/cajas a los costados) y casa de cambios (props `detail.dress`) ya vestidas; campo, tren descarrilado y convoy ya traen decorado horneado en el fondo (árboles, cercas, rocas, etc.), no hace falta re-renderizar.
+
 ## Pendientes sugeridos (en orden)
 1. Pedir a Chris el feedback del APK más nuevo; arreglar lo que reporte (cada reporte: sala + objeto).
 2. Reducir puntos «malos» de cámara: `nos_celdas` ~11 %, `patio_maniobras` ~9 %, `warehouse` ~7,5 %, `sala_locomotora` ~7 %; y los «NO ALCANZABLE» del `audit_cameras` (válvulas del cap. 2, tablero de fusibles del cap. 1, etc.).
