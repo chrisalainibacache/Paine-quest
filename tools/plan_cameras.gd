@@ -11,7 +11,7 @@ const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/bu
 var OUT := "res://tools/level_gen/cameras.json"
 const STEP := 0.25
 ## Cantidad de zonas (en X, en Z) que se prueba, de menos a más cámaras.
-const LAYOUTS := [[1, 1], [2, 1], [1, 2], [3, 1], [2, 2], [4, 1], [3, 2], [4, 2], [5, 2], [3, 3], [4, 3], [5, 3], [6, 2], [6, 3]]
+const LAYOUTS := [[1, 1], [2, 1], [1, 2], [3, 1], [2, 2], [4, 1], [3, 2], [4, 2], [5, 2], [3, 3], [4, 3], [5, 3], [6, 2], [6, 3], [4, 4], [5, 4], [6, 4]]
 const HEIGHTS := [1.8, 2.1, 2.4, 2.8, 3.2, 3.7, 4.3, 4.9, 5.6, 6.4, 7.2]
 const FOVS := [56.0, 62.0, 68.0]
 ## Las zonas se solapan un poco para que el corte de cámara no parpadee en el borde.

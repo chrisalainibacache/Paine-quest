@@ -1001,8 +1001,8 @@ script = ExtResource("27_camera_zone")
 shape = SubResource("BoxShape3D_5")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
-position = Vector3(-1.575, 1.05, 6.55)
-rotation = Vector3(-0.2743, -0.3304, 0)
+position = Vector3(-1.575, 0.75, 6.55)
+rotation = Vector3(-0.2304, -0.3304, 0)
 fov = 56
 near = 0.1
 far = 60.0
