@@ -200,7 +200,7 @@ func _refresh() -> void:
     _refresh_map_tab()
     if map_panel.visible:
         var zone := _current_zone_map()
-        if zone != null and GameState.inventory.has_id(zone.map_item_id):
+        if zone != null:
             map_view.render(zone)
     if keys_panel.visible:
         _fill_keys()
@@ -476,7 +476,7 @@ func _refresh_map_tab() -> void:
     if map_tab == null:
         return
     var zone := _current_zone_map()
-    map_tab.disabled = zone == null or not GameState.inventory.has_id(zone.map_item_id)
+    map_tab.disabled = zone == null    # el mapa de la zona está disponible desde que se entra a ella
 
 
 func _show_map() -> void:
@@ -484,7 +484,7 @@ func _show_map() -> void:
         map_tab.button_pressed = false
         return
     var zone := _current_zone_map()
-    if zone == null or not GameState.inventory.has_id(zone.map_item_id):
+    if zone == null:
         map_tab.button_pressed = false
         return
     _chest_mode = false
