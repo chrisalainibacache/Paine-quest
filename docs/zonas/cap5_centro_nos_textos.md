@@ -342,37 +342,7 @@ Variantes cortas; Leo no habla:
 
 ## 7. Epílogo — «Para Leo» — OMITIDO
 
-> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** El texto queda solo como registro histórico; no se implementa.
-
-
-Escena al amanecer, sin combate. La salida del Centro da a una vía tranquila. La luz del día cae sobre los rieles húmedos. Isabella lleva el collar de Leo y una caja pequeña; no hay una gata en sus brazos. Paz camina a su lado y no intenta llenar el silencio. Leo aparece unos pasos más adelante. Camina hacia la luz, se detiene, gira, maúlla una vez y se aleja. Isabella no la sigue.
-
-### Diálogo
-
-- **Paz:** «¿Quieres que nos quedemos un momento?»
-- **Isabella:** «Sí.»
-- **Paz:** «No tienes que decir nada.»
-- **Isabella:** «Lo sé.»
-- Paz le toma la mano.
-- Isabella mira la vía. No vuelve a llamar a Leo.
-
-### Variante A — ayudó a Tomás en el capítulo 4
-
-**Condición:** `unlocked:maestranza_tomas_ayudado`.
-
-- **Paz:** «Hay alguien a quien le vamos a escribir.»
-
-### Variante B — recogió las tres cintas de Paz del capítulo 4
-
-**Condición:** las tres cintas opcionales de Paz están registradas.
-
-- **Voz de Paz (grabación, de fondo):** «Isabella, si me escuchas…»
-
-Las variantes no alteran la escena de Leo ni agregan combate. Si ambas condiciones están activas, se reproducen ambas de forma breve, sin superponer voces.
-
-### Dedicatoria final
-
-> **Para Leo**
+> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** Esta sección es solo una nota de alcance; no implementar escena, diálogos, variantes ni dedicatoria.
 
 ## 8. Enemigos por sala y recursos
 
