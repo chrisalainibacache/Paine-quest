@@ -67,8 +67,8 @@ k.spawn("from_corridor", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_office", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_signal_cabin", (-2.4, 0.05, -1.7), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio de don Héctor. Rosa dejó aquí sus balas.', 'Leo: No me gusta ese ruido, Isabella. Pero es mejor que lo tengas tú.'], hide_if='found:pistol')
-k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: La llave del portón está en la bodega. Este pasillo lleva allá.', 'Leo: Yo voy adelante. Si me erizo y bufo, es que alguien nos espera.', 'Leo: Sal por la puerta PASILLO DE SERVICIO; allí sigue la puerta BODEGA para buscar la llave del portón.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio de don Héctor. Rosa dejó aquí sus balas.', 'Leo: No me gusta ese ruido, Isabella.'], hide_if='found:pistol')
+k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: La llave del portón está en la bodega. Este pasillo lleva allá.', 'Leo: Yo voy adelante.', 'Leo: Sal por la puerta PASILLO DE SERVICIO; allí sigue la puerta BODEGA para buscar la llave del portón.'], show_if='found:pistol', hide_item='gate_key')
 detail.dress(k, -3.7, 3.7, -3.2, 3.2, H, theme="office", seed=507,
              avoid=[(-0.8, 2.7, 1.3), (-3.25, -0.3, 1.2), (2.8, -2.5, 1.1),
                     (1.7, 3.1, 0.9), (3.6, -0.6, 0.9), (-3.6, -1.2, 0.9)])

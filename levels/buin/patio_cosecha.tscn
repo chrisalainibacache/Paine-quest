@@ -755,7 +755,7 @@ model_rotation = Vector3(0, 0.2, 0)
 [node name="LeoYard" type="Marker3D" parent="."]
 position = Vector3(-4, 0, 1.2)
 script = ExtResource("22_leo_hint")
-lines = PackedStringArray("Leo: Hay marcas de ruedas en el suelo y una plataforma alta.", "Leo: Arriba se ve una marca; abajo, la caja que no se abre sola.", "Leo: Sube a la plataforma, acciona la marca y luego el portón; después registra la caja.")
+lines = PackedStringArray("Leo: Hay marcas de ruedas en el suelo y una plataforma alta.", "Leo: Arriba hay una marca; abajo, una caja cerrada.", "Leo: Sube a la plataforma, acciona la marca y luego el portón; después registra la caja.")
 
 [node name="Detail" type="Node3D" parent="."]
 

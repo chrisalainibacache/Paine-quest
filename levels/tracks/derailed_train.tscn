@@ -458,7 +458,7 @@ rotation = Vector3(0, -1.5708, 0)
 [node name="LeoWagon" type="Marker3D" parent="."]
 position = Vector3(4.6, 0, 1.25)
 script = ExtResource("31_leo_hint")
-lines = PackedStringArray("Leo: Por fuera no se pasa: el vagón de carga cerró el túnel.", "Leo: Hay que subirse al coche de pasajeros y cruzarlo por dentro. Se sube por el estribo.")
+lines = PackedStringArray("Leo: Por fuera no se pasa: el vagón de carga cerró el túnel.", "Leo: Hay que subirse al coche de pasajeros y cruzarlo por dentro.")
 
 [node name="FrameLocoPanel" type="StaticBody3D" parent="Interactables"]
 position = Vector3(-3.2, 1.1, -0.41)

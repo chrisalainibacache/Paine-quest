@@ -38,7 +38,7 @@ k.camera("West", (-3.0, 2.3, 0.0), (7.0, 4.6, 7.8), (2.4, 4.8, 3.4), (-4.0, 0.6,
 k.camera("East", (3.5, 2.3, 0.0), (7.0, 4.6, 7.8), (-2.0, 4.8, 3.4), (4.2, 1.0, -1.0), fov=62)
 k.leo_hint("LeoYard", (-4.0, 0, 1.2), [
     "Leo: Hay marcas de ruedas en el suelo y una plataforma alta.",
-    "Leo: Arriba se ve una marca; abajo, la caja que no se abre sola.",
+    "Leo: Arriba hay una marca; abajo, una caja cerrada.",
     "Leo: Sube a la plataforma, acciona la marca y luego el portón; después registra la caja."])
 detail.dress(k, -6.7, 6.7, -3.7, 3.7, H, theme="storage", seed=703, extra=20, avoid_rects=[(-7.0, -4.0, -4.1, -1.5), (2.4, 7.0, -4.0, -0.8)], avoid=[(-6.0, 1.2, 1.4), (-1.5, 3.0, 1.4), (-1.5, 3.6, 1.2)])
 k.save(REPO + "/levels/buin/patio_cosecha.tscn")

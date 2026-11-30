@@ -611,7 +611,7 @@ rotation = Vector3(0, 0, 0)
 [node name="LeoGate" type="Marker3D" parent="."]
 position = Vector3(11.4, 0, 1.6)
 script = ExtResource("30_leo_hint")
-lines = PackedStringArray("Leo: La reja del paso bajo nivel. La llave del maquinista la abre.", "Leo: Abajo está oscuro. No importa: yo veo en la oscuridad. Tú sigue mis ojos.", "Leo: Acércate a la reja del paso bajo nivel y usa la llave del maquinista.")
+lines = PackedStringArray("Leo: La reja del paso bajo nivel. La llave del maquinista la abre.", "Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.", "Leo: Acércate a la reja del paso bajo nivel y usa la llave del maquinista.")
 hide_if_flag = "unlocked:underpass_gate"
 
 [node name="FrameShedPanel" type="StaticBody3D" parent="Interactables"]

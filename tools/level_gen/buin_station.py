@@ -53,7 +53,7 @@ k.camera("East", (2.5, 1.7, 0.0), (5.0, 3.4, 7.0), (-2.0, 3.2, -3.0), (3.4, 0.4,
 k.spawn("from_checkpoint", (-4.1, 0.05, 1.6), (1, 0))
 k.spawn("from_warehouse", (-1.5, 0.05, -2.6), (0, 1))
 k.spawn("from_field", (4.1, 0.05, -1.4), (-1, 0))
-k.leo_hint("LeoWarehouse", (-1.5, 0, -2.5), ["Leo: La lista en el mesón dice quiénes subieron al tren. Léela.", "Leo: Y por esa puerta huele a tierra mojada y a tractor. Ahí guardan las llaves del campo.", "Leo: Entra por la puerta ENTRAR a la bodega agrícola y busca la llave del campo."], hide_item="shed_key")
+k.leo_hint("LeoWarehouse", (-1.5, 0, -2.5), ["Leo: La lista en el mesón dice quiénes subieron al tren. Léela.", "Leo: Y por esa puerta huele a tierra mojada y a tractor.", "Leo: Entra por la puerta ENTRAR a la bodega agrícola y busca la llave del campo."], hide_item="shed_key")
 k.leo_hint("LeoVineyard", (4.0, 0, -1.4), ["Leo: Ya tienes la llave del galpón. La viña está por aquí.", "Leo: Rosa está allá, Isabella. La huelo desde aquí.", "Leo: Sal por la puerta SALIR hacia el potrero; desde allí cruza a la viña."], show_item="shed_key")
 detail.dress(k, -4.7, 4.7, -3.2, 3.2, H, theme="office", seed=711, extra=22, avoid_rects=[(-1.8, 5.0, 2.0, 3.5)])
 k.save(REPO + "/levels/buin/station.tscn")

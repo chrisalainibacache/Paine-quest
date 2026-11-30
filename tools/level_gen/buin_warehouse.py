@@ -49,7 +49,7 @@ k.infected("Body", (0.6, 0.05, -2.8), yaw=0.4, state="corpse", kind="infected_wo
 k.camera("West", (-3.0, 2.2, 0.0), (6.0, 4.4, 8.0), (1.6, 3.8, 3.4), (-3.4, 0.3, -1.0), fov=62)
 k.camera("East", (3.0, 1.5, 0.0), (6.0, 3.0, 8.0), (-1.4, 3.8, 3.4), (3.6, 0.3, -1.2), fov=62)
 k.spawn("from_station", (-1.5, 0.05, 3.1), (0, -1))
-k.leo_hint("LeoTractor", (2.2, 0, -0.4), ["Leo: Aquí adentro no ves nada. Yo sí: sígueme.", "Leo: En el tractor cuelga una llave grande... y hay una carta. Alguien la dejó para nosotras.", "Leo: Revisa el tractor, recoge la llave grande y lee la carta que dejaron para nosotras."], hide_item="shed_key")
+k.leo_hint("LeoTractor", (2.2, 0, -0.4), ["Leo: Aquí adentro no ves nada. Yo sí: sígueme.", "Leo: En el tractor cuelga una llave grande... y hay una carta.", "Leo: Revisa el tractor, recoge la llave grande y lee la carta que dejaron para nosotras."], hide_item="shed_key")
 k.leo_hint("LeoOut", (-1.5, 0, 2.9), ["Leo: Ya la tienes. Salgamos de aquí, que esos corren.", "Leo: Sal por la puerta SALIR; volverás a la ESTACIÓN DE BUIN."], show_item="shed_key")
 detail.dress(k, -5.7, 5.7, -3.7, 3.7, H, theme="storage", seed=712, extra=8, avoid_rects=[(-6.0, -3.5, -4.0, -0.5), (-0.6, 3.2, -2.0, -0.7)])
 k.save(REPO + "/levels/buin/warehouse.tscn")

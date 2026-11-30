@@ -732,7 +732,7 @@ hide_if_flag = "talked:rosa"
 [node name="LeoRadio" type="Marker3D" parent="."]
 position = Vector3(0.6, 0, 1.2)
 script = ExtResource("28_leo_hint")
-lines = PackedStringArray("Leo: La radio. Alguien te está llamando, Isabella.", "Leo: Acércate a la radio y escucha el mensaje de Paz antes de salir.")
+lines = PackedStringArray("Leo: La radio. Alguien te está llamando, Isabella.", "Leo: Acércate a la radio y escucha a Paz.")
 show_if_flag = "talked:rosa"
 
 [node name="Detail" type="Node3D" parent="."]

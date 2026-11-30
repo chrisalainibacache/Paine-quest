@@ -94,7 +94,7 @@ k.spawn("from_storeroom", (-4.4, 0.05, 3.7), (0, -1))
 k.spawn("from_machine_room", (-1.6, 0.05, 3.7), (0, -1))
 k.spawn("from_signal_cabin", (3.3, 0.05, 3.7), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren. Pero yo camino rápido, y tú también.', 'Leo: Avanza por el andén hasta el túnel del extremo este, donde brilla el resplandor rojo, y toca SEGUIR para bajar a la vía.'])
+k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren.', 'Leo: Avanza por el andén hasta el túnel del extremo este, donde brilla el resplandor rojo, y toca SEGUIR para bajar a la vía.'])
 detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
              avoid=[(-5.6, 2.0, 1.2), (-4.4, 1.0, 1.0), (1.0, 1.0, 1.0),
                     (4.6, 1.0, 1.0), (5.0, -0.75, 1.2), (1.6, 3.6, 1.2),

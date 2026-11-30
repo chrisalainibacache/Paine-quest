@@ -46,7 +46,7 @@ k.container("MachineCache", (-2.8, 0, -1.8), "station_machine_cache",
             item_ids=("ammo_9mm",), counts=(5,), required_flag="unlocked:station_power", reach=1.3)
 k.leo_hint("LeoFuses", (0.0, 0, -3.2), [
     "Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.",
-    "Leo: El olor del fusible del baño y el de la oficina es el mismo.",
+    "Leo: Los dos fusibles huelen igual: baño y oficina.",
     "Leo: Registra el fusible de la cisterna y el cajón inferior de la oficina; instala ambos en este tablero."
 ])
 # Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.

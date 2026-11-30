@@ -75,9 +75,9 @@ k.spawn("from_platform", (-5.2, 0.05, 0.0), (1, 0))
 k.spawn("from_banos", (-4.0, 0.05, 0.5), (0, -1))
 k.spawn("from_machine_room", (0.5, 0.05, -0.5), (0, 1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: Yo los huelo. Si les bufo, es que se van a levantar. Si no, déjalos dormir.', 'Leo: Aparta la barra caída y avanza hacia la BODEGA; si bufo, alguno se levantará.'], hide_item='gate_key')
+k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: Yo los huelo. Si les bufo, es que se van a levantar.', 'Leo: Aparta la barra caída y avanza hacia la BODEGA; si bufo, alguno se levantará.'], hide_item='gate_key')
 k.leo_hint('LeoLocker04', (-1.55, 0, -0.4), ['Leo: Hay una etiqueta cuatro y pintura fresca en ese casillero.', 'Leo: La llave huele a chaqueta mojada, no a metal del piso.', 'Leo: Registra el casillero 04; busca la llave en el bolsillo interior de la chaqueta.'], hide_item='gate_key')
-k.leo_hint('LeoBack', (-4.8, 0, 0.0), ['Leo: Ya tienes la llave. Volvamos al andén: el portón sur nos espera.', 'Leo: Vuelve por BOLETERÍA, atraviesa la SALA DE ESPERA y regresa al ANDÉN NORTE.'], show_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoBack', (-4.8, 0, 0.0), ['Leo: Ya tienes la llave. Volvamos al andén: el portón sur nos espera.', 'Leo: Vuelve por la boletería y la sala de espera.'], show_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -5.5, 5.5, -0.5, 4.5, H, theme="corridor", seed=505,
              avoid=[(-5.6, 0.0, 1.0), (5.6, 0.0, 1.0), (-4.0, 1.0, 0.9),
                     (0.5, -0.8, 0.9), (4.8, 0.55, 0.9), (-1.55, -0.76, 0.8),

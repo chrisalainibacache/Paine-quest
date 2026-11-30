@@ -597,7 +597,7 @@ required_flag = "unlocked:station_power"
 [node name="LeoFuses" type="Marker3D" parent="."]
 position = Vector3(0, 0, -3.2)
 script = ExtResource("18_leo_hint")
-lines = PackedStringArray("Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.", "Leo: El olor del fusible del baño y el de la oficina es el mismo.", "Leo: Registra el fusible de la cisterna y el cajón inferior de la oficina; instala ambos en este tablero.")
+lines = PackedStringArray("Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.", "Leo: Los dos fusibles huelen igual: baño y oficina.", "Leo: Registra el fusible de la cisterna y el cajón inferior de la oficina; instala ambos en este tablero.")
 
 [node name="Detail" type="Node3D" parent="."]
 
