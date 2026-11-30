@@ -4,7 +4,7 @@
 # deja las imágenes con compresión «con pérdida» (el APK pesa ~4 veces menos).
 cd "$(dirname "$0")/../.."
 for p in "$@"; do
-  r=$(basename "$p")
+  r=$(basename "$p")  # PAINE_EXPOSURE (opcional) sube la exposición en salas oscuras
   rm -rf "assets/backgrounds/$r"
   VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json xvfb-run -a -s "-screen 0 2560x1440x24" "$GODOT" --path . \
     --rendering-method forward_plus --rendering-driver vulkan --resolution 2520x1080 \
