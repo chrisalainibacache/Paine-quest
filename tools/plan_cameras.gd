@@ -8,11 +8,11 @@ extends SceneTree
 
 const Check := preload("res://tools/camera_check.gd")
 const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/", "res://levels/maestranza/", "res://levels/centro_nos/", "res://levels/test/"]
-const OUT := "res://tools/level_gen/cameras.json"
+var OUT := "res://tools/level_gen/cameras.json"
 const STEP := 0.25
 ## Cantidad de zonas (en X, en Z) que se prueba, de menos a más cámaras.
 const LAYOUTS := [[1, 1], [2, 1], [1, 2], [3, 1], [2, 2], [4, 1], [3, 2], [4, 2], [5, 2], [3, 3], [4, 3], [5, 3], [6, 2], [6, 3]]
-const HEIGHTS := [1.8, 2.1, 2.4, 2.8, 3.2, 3.7, 4.3, 4.9, 5.6, 6.4]
+const HEIGHTS := [1.8, 2.1, 2.4, 2.8, 3.2, 3.7, 4.3, 4.9, 5.6, 6.4, 7.2]
 const FOVS := [56.0, 62.0, 68.0]
 ## Las zonas se solapan un poco para que el corte de cámara no parpadee en el borde.
 const OVERLAP := 0.5
@@ -38,6 +38,8 @@ func _init() -> void:
 
 
 func _run() -> void:
+    if OS.get_environment("PLAN_OUT") != "":
+        OUT = OS.get_environment("PLAN_OUT")
     var plans := {}
     if FileAccess.file_exists(OUT):
         plans = JSON.parse_string(FileAccess.get_file_as_string(OUT))
@@ -57,6 +59,9 @@ func _run() -> void:
     quit()
 
 
+var _level_high := false
+
+
 func _plan_room(path: String) -> Array:
     var room := (load(path) as PackedScene).instantiate() as Room
     root.add_child(room)
@@ -72,34 +77,65 @@ func _plan_room(path: String) -> Array:
         var door := node as Door
         if not door.target_room.is_empty() and door.prompt != "VOLVER":
             _doors.append(door.global_position)
-    var points: Array = Check.reachable(Check.walkable_points(space, Check.SEARCH_BOUNDS, STEP), Check.spawn_positions(room), STEP)
+    var all_points: Array = Check.reachable(Check.walkable_points(space, Check.SEARCH_BOUNDS, STEP), Check.spawn_positions(room), STEP)
+    # Dos niveles: el piso (cámaras de abajo) y los pisos elevados con sus escaleras (cámaras de arriba, con prioridad).
+    var low: Array = []
+    var high: Array = []
+    for p: Vector3 in all_points:
+        if Check.ramp_points.has(p) or p.y >= 0.9:
+            high.append(p)
+        else:
+            low.append(p)
+    var started := Time.get_ticks_msec()
+    var best_plan: Array = []
+    for level in ["low", "high"]:
+        var points: Array = low if level == "low" else high
+        if points.size() < 6:
+            continue
+        _level_high = level == "high"
+        var plan := _plan_level(path, space, points)
+        var top := 0.0
+        for p: Vector3 in points:
+            top = maxf(top, p.y)
+        for z: Dictionary in plan:
+            if _level_high:
+                z["name"] = "Hi" + String(z["name"]).substr(3)
+                var lower := 1.75
+                z["zone_center"] = [z["zone_center"][0], (lower + top + 2.3) * 0.5, z["zone_center"][2]]
+                z["zone_size"] = [z["zone_size"][0], top + 2.3 - lower, z["zone_size"][2]]
+                z["priority"] = 1
+            else:
+                z["zone_center"] = [z["zone_center"][0], 1.35, z["zone_center"][2]]
+                z["zone_size"] = [z["zone_size"][0], 3.3, z["zone_size"][2]]
+            best_plan.append(z)
+    print("%s: %d cámaras (%.0f s)" % [path.get_file().get_basename(), best_plan.size(), (Time.get_ticks_msec() - started) / 1000.0])
+    room.free()
+    await physics_frame
+    return best_plan
+
+
+func _plan_level(path: String, space: PhysicsDirectSpaceState3D, points: Array) -> Array:
     var area := _points_rect(points)
     var best_plan: Array = []
     var best_score := -1.0
-    var started := Time.get_ticks_msec()
     for layout: Array in LAYOUTS:
         var plan := _plan_layout(space, points, area, layout[0], layout[1])
         var worst := 1.0
         var total := 0.0
+        var all_count := 0
         for z: Dictionary in plan:
             worst = minf(worst, z["coverage"])
             total += z["coverage"] * z["points"]
-        var all_points := 0
-        for z: Dictionary in plan:
-            all_points += z["points"]
-        var mean := total / maxf(all_points, 1)
-        # Menos cámaras es mejor si cubren casi igual de bien (cada corte distrae).
+            all_count += z["points"]
+        var mean := total / maxf(all_count, 1)
         var score := mean - 0.02 * plan.size() + 0.03 * worst
-        print("  %s  %dx%d: %d cámaras, peor zona %.1f%%, media %.1f%%" % [path.get_file().get_basename(), layout[0], layout[1], plan.size(), worst * 100.0, mean * 100.0])
+        print("  %s %s %dx%d: %d cámaras, peor zona %.1f%%, media %.1f%%" % [path.get_file().get_basename(), "ALTO" if _level_high else "bajo", layout[0], layout[1], plan.size(), worst * 100.0, mean * 100.0])
         if score > best_score:
             best_score = score
             best_plan = plan
         if worst >= TARGET_WORST and mean >= TARGET_MEAN:
             best_plan = plan
             break
-    print("%s: %d cámaras (%.0f s)" % [path.get_file().get_basename(), best_plan.size(), (Time.get_ticks_msec() - started) / 1000.0])
-    room.free()
-    await physics_frame
     return best_plan
 
 
@@ -131,7 +167,7 @@ func _plan_layout(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
             # Puertas de avance cerca de esta zona: la cámara tiene que mostrarlas.
             var wanted: Array = []
             for d: Vector3 in _doors:
-                if extended.grow(DOOR_RANGE).has_point(Vector2(d.x, d.z)):
+                if extended.grow(DOOR_RANGE).has_point(Vector2(d.x, d.z)) and (d.y >= 1.4) == _level_high:
                     wanted.append(d)
             var best := _best_camera(space, weighted, area, wanted)
             # La búsqueda usa una muestra; el resultado se mide con todos los puntos.
@@ -161,7 +197,11 @@ func _best_camera(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
             samples.append(points[int(i * stride)])
     var rect := _points_rect(points)
     var center := rect.get_center()
-    var target := Vector3(center.x, 0.6, center.y)
+    var mean_y := 0.0
+    for p: Vector3 in points:
+        mean_y += p.y
+    mean_y /= maxf(points.size(), 1)
+    var target := Vector3(center.x, mean_y + 0.6, center.y)
     var region := area.grow(1.2)
     var sphere := SphereShape3D.new()
     sphere.radius = 0.35
@@ -175,7 +215,7 @@ func _best_camera(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
             if flat >= 2.2 and flat <= 16.0:
                 for h: float in HEIGHTS:
                     var pos := Vector3(x, h, z)
-                    var pitch := rad_to_deg(atan2(h - 0.6, flat))
+                    var pitch := rad_to_deg(atan2(h - target.y, flat))
                     if pitch < 8.0 or pitch > MAX_PITCH:
                         continue
                     if not _free_space(space, pos, sphere):

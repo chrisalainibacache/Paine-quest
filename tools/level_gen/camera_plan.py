@@ -40,7 +40,8 @@ def apply(scene, path):
     script = scene.res("res://levels/kit/camera_zone.gd", "Script")
     for cam in plan:
         c, size = cam["zone_center"], cam["zone_size"]
-        scene.node(cam["name"], "Area3D", "Cameras", position=v3(c), script=script)
+        extra = {"camera_priority": str(int(cam["priority"]))} if cam.get("priority") else {}
+        scene.node(cam["name"], "Area3D", "Cameras", position=v3(c), script=script, **extra)
         scene.node("Zone", "CollisionShape3D", "Cameras/" + cam["name"], shape=scene.subres("BoxShape3D", {"size": v3(size)}))
         pos, target = cam["cam_pos"], cam["target"]
         rel = tuple(pos[i] - c[i] for i in range(3))

@@ -32,8 +32,11 @@ k.container("SafeDrawer", p, "nos_c4_llave_paso", item_ids=("nos_llave_paso_cont
 w, pos = S.next(); p = fix(k, w, pos, "RadioShelf", "RADIO", w=1.2, h=1.0, mat="wood")
 k.prop("Radio", "Props", "field_radio", (p[0], 1.0, p[2]))
 k.examine("PazRadio", p, ["Paz (radio): La secuencia está escrita en el panel de servicio. Hazla en ese orden. Yo no puedo llegar hasta allá."], reach=1.4)
+k.prop("Extinguisher2", "Props", "extinguisher", (-5.9, 0.0, 3.7))
+k.prop("Plant", "Props", "plant_pot", (-5.9, 0.0, -3.7))
+k.prop("Cabinet2", "Props", "filing_cabinet", (5.9, 0.0, 3.7))
 foe(k, "Operator", "infected_worker", "idle", 1); foe(k, "Runner", "infected_fast", "idle", 2)
 hint(k, "LeoControl", (0.0, 0.0, 0.8), "Leo mira el panel y después la ranura vacía del módulo.", "Sin las piezas, no va a responder.",
      "Abre el armario con la llave de celda; instala módulo y cinta calibrada; acciona las palancas en orden.")
 cams(k, 2, 1, top=2.4)
-finish(k, me, "office", 922, extra=50, fill=10, dir=D)
+finish(k, me, "office", 922, extra=50, fill=16, dir=D)

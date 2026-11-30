@@ -59,12 +59,6 @@ fog_enabled = true
 fog_light_color = Color(0.12, 0.14, 0.17, 1)
 fog_density = 0.018
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
-size = Vector3(11, 3.2, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
-size = Vector3(11, 3.2, 14)
-
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
 size = Vector3(1.3, 1, 0.03)
 
@@ -73,6 +67,51 @@ size = Vector3(1.3, 1, 0.03)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6"]
 size = Vector3(1.3, 1, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(5.7, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(5.7, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(5.7, 3.3, 5.3333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(5.2, 3.3, 5.3333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(5.2, 3.3, 5.3333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(5.2, 3.3, 5.3333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(5.7, 3.3, 5.3333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(5.7, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(5.2, 3.3, 5.8333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(5.7, 3.3, 5.8333)
 
 [node name="NosAislamiento" type="Node3D"]
 script = ExtResource("1_room")
@@ -195,7 +234,7 @@ requires_flag = true
 [node name="Spawns" type="Node3D" parent="."]
 
 [node name="from_nos_preaislamiento" type="Marker3D" parent="Spawns"]
-position = Vector3(0, 0.05, 6.08)
+position = Vector3(0, 0.05, 5.4)
 rotation = Vector3(0, 0, 0)
 
 [node name="Props" type="Node3D" parent="."]
@@ -412,34 +451,6 @@ script = ExtResource("15_leo_hint")
 lines = PackedStringArray("Leo se mantiene junto a Isabella; eriza el lomo cuando oye el tarareo.", "Leo: Todavía queda algo de ella ahí.", "Leo: Mantén distancia en la primera fase. Si leíste la lista, puedes cortar el gas. Usa las compuertas del muro este para herirla.")
 
 [node name="Cameras" type="Node3D" parent="."]
-
-[node name="Cam0_0" type="Area3D" parent="Cameras"]
-position = Vector3(-5.5, 1.6, 0)
-script = ExtResource("16_camera_zone")
-
-[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam0_0"]
-shape = SubResource("BoxShape3D_2")
-
-[node name="Camera" type="Camera3D" parent="Cameras/Cam0_0"]
-position = Vector3(-1.1, 4.8, 6.6)
-rotation = Vector3(-0.631, -0.1366, 0)
-fov = 62
-near = 0.1
-far = 30.0
-
-[node name="Cam1_0" type="Area3D" parent="Cameras"]
-position = Vector3(5.5, 1.6, 0)
-script = ExtResource("16_camera_zone")
-
-[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1_0"]
-shape = SubResource("BoxShape3D_3")
-
-[node name="Camera" type="Camera3D" parent="Cameras/Cam1_0"]
-position = Vector3(1.1, 4.8, 6.6)
-rotation = Vector3(-0.631, 0.1366, 0)
-fov = 62
-near = 0.1
-far = 30.0
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -1081,3 +1092,213 @@ font_size = 22
 pixel_size = 0.004
 modulate = Color(0.8, 0.3, 0.25, 1)
 outline_size = 0
+
+[node name="Cam1" type="Area3D" parent="Cameras"]
+position = Vector3(-8.65, 1.35, -4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
+position = Vector3(4.95, 3.55, -1.1167)
+rotation = Vector3(-0.729, 1.904, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam2" type="Area3D" parent="Cameras"]
+position = Vector3(-4.2, 1.35, -4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
+shape = SubResource("BoxShape3D_6")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
+position = Vector3(5.5, 3.55, 0.8833)
+rotation = Vector3(-0.6578, 1.4944, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam3" type="Area3D" parent="Cameras"]
+position = Vector3(0, 1.35, -4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
+position = Vector3(0.3, 3.55, 5.8833)
+rotation = Vector3(-0.6695, 0.0552, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam4" type="Area3D" parent="Cameras"]
+position = Vector3(4.2, 1.35, -4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
+shape = SubResource("BoxShape3D_8")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
+position = Vector3(-5.9, 0.75, 3.8833)
+rotation = Vector3(-0.2151, -1.0485, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam5" type="Area3D" parent="Cameras"]
+position = Vector3(8.65, 1.35, -4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
+position = Vector3(1.65, 3.55, 5.8833)
+rotation = Vector3(-0.668, 0.3856, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam6" type="Area3D" parent="Cameras"]
+position = Vector3(-8.65, 1.35, 0)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam6"]
+shape = SubResource("BoxShape3D_10")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam6"]
+position = Vector3(-1.05, 2.35, 6.3)
+rotation = Vector3(-0.4471, -0.2262, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam7" type="Area3D" parent="Cameras"]
+position = Vector3(-4.2, 1.35, 0)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam7"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam7"]
+position = Vector3(5.5, 3.55, 0.3)
+rotation = Vector3(-0.6585, 1.5168, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam8" type="Area3D" parent="Cameras"]
+position = Vector3(0, 1.35, 0)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam8"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam8"]
+position = Vector3(0.3, 3.55, 5.3)
+rotation = Vector3(-0.6808, 0.0565, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam9" type="Area3D" parent="Cameras"]
+position = Vector3(4.2, 1.35, 0)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam9"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam9"]
+position = Vector3(-5.9, 2.95, 0.3)
+rotation = Vector3(-0.5558, -1.5204, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam10" type="Area3D" parent="Cameras"]
+position = Vector3(8.65, 1.35, 0)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam10"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam10"]
+position = Vector3(0.65, 2.95, -5.7)
+rotation = Vector3(-0.5682, 2.9594, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam11" type="Area3D" parent="Cameras"]
+position = Vector3(-8.65, 1.35, 4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam11"]
+shape = SubResource("BoxShape3D_15")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam11"]
+position = Vector3(5.95, 3.55, 0.7167)
+rotation = Vector3(-0.6486, 1.3622, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam12" type="Area3D" parent="Cameras"]
+position = Vector3(-4.2, 1.35, 4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam12"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam12"]
+position = Vector3(-5.5, 3.55, 0.7167)
+rotation = Vector3(-0.657, -1.3585, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam13" type="Area3D" parent="Cameras"]
+position = Vector3(0, 1.35, 4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam13"]
+shape = SubResource("BoxShape3D_17")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam13"]
+position = Vector3(5.3, 3.55, 0.7167)
+rotation = Vector3(-0.6698, 1.3526, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam14" type="Area3D" parent="Cameras"]
+position = Vector3(4.2, 1.35, 4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam14"]
+shape = SubResource("BoxShape3D_18")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam14"]
+position = Vector3(-4.9, 3.55, -0.2833)
+rotation = Vector3(-0.7149, -1.5355, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam15" type="Area3D" parent="Cameras"]
+position = Vector3(8.65, 1.35, 4.5833)
+script = ExtResource("16_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam15"]
+shape = SubResource("BoxShape3D_19")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam15"]
+position = Vector3(-5.35, 3.55, 1.7167)
+rotation = Vector3(-0.6719, -1.1568, 0)
+fov = 56
+near = 0.1
+far = 60.0

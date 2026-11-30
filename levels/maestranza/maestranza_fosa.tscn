@@ -81,15 +81,6 @@ size = Vector3(0.06, 1, 1.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(4.219, 0.25, 1.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(6, 4.3, 9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
-size = Vector3(6, 4.3, 9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(6, 4.3, 9)
-
 [sub_resource type="BoxMesh" id="BoxMesh_8"]
 size = Vector3(1.3, 1, 0.03)
 
@@ -98,6 +89,27 @@ size = Vector3(1.3, 1, 0.03)
 
 [sub_resource type="BoxMesh" id="BoxMesh_10"]
 size = Vector3(1.3, 1, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(5.75, 3.3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(5.25, 3.3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(5.25, 3.3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(5.75, 3.3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(6, 2.7745, 2.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(5.5, 2.7745, 2.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(6, 2.7745, 2.75)
 
 [node name="MaestranzaFosa" type="Node3D"]
 script = ExtResource("1_room")
@@ -217,7 +229,7 @@ metal_door = true
 [node name="Spawns" type="Node3D" parent="."]
 
 [node name="from_maestranza_cuarto_herramientas" type="Marker3D" parent="Spawns"]
-position = Vector3(-8.08, 0.05, -0.5)
+position = Vector3(-7.4, 0.05, -0.5)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="Framemaestranza_tallerPanel" type="StaticBody3D" parent="Doors"]
@@ -259,7 +271,7 @@ marker_text = "TALLER"
 metal_door = true
 
 [node name="from_maestranza_taller" type="Marker3D" parent="Spawns"]
-position = Vector3(-8.08, 0.05, 2.5)
+position = Vector3(-7.4, 0.05, 2.5)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="Framepatio_herramientasPanel" type="StaticBody3D" parent="Doors"]
@@ -304,7 +316,7 @@ one_way = true
 one_way_origin = true
 
 [node name="from_patio_herramientas" type="Marker3D" parent="Spawns"]
-position = Vector3(8.08, 0.05, 0)
+position = Vector3(7.4, 0.05, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="InspectionLog" type="Node3D" parent="Interactables"]
@@ -780,48 +792,6 @@ model_rotation = Vector3(0, 0, 0)
 
 [node name="Cameras" type="Node3D" parent="."]
 
-[node name="Cam0_0" type="Area3D" parent="Cameras"]
-position = Vector3(-6, 2.15, 0)
-script = ExtResource("27_camera_zone")
-
-[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam0_0"]
-shape = SubResource("BoxShape3D_5")
-
-[node name="Camera" type="Camera3D" parent="Cameras/Cam0_0"]
-position = Vector3(-0.6, 2.65, 4.1)
-rotation = Vector3(-0.7067, -0.1194, 0)
-fov = 62
-near = 0.1
-far = 30.0
-
-[node name="Cam1_0" type="Area3D" parent="Cameras"]
-position = Vector3(0, 2.15, 0)
-script = ExtResource("27_camera_zone")
-
-[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1_0"]
-shape = SubResource("BoxShape3D_6")
-
-[node name="Camera" type="Camera3D" parent="Cameras/Cam1_0"]
-position = Vector3(0.6, 2.65, 4.1)
-rotation = Vector3(-0.7067, 0.1194, 0)
-fov = 62
-near = 0.1
-far = 30.0
-
-[node name="Cam2_0" type="Area3D" parent="Cameras"]
-position = Vector3(6, 2.15, 0)
-script = ExtResource("27_camera_zone")
-
-[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2_0"]
-shape = SubResource("BoxShape3D_7")
-
-[node name="Camera" type="Camera3D" parent="Cameras/Cam2_0"]
-position = Vector3(-0.6, 2.65, 4.1)
-rotation = Vector3(-0.7067, -0.1194, 0)
-fov = 62
-near = 0.1
-far = 30.0
-
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="EmergencyLamp" type="OmniLight3D" parent="Lights"]
@@ -1235,142 +1205,142 @@ position = Vector3(-3.2857, 0, 3.3706)
 rotation = Vector3(0, 4.7262, 0)
 
 [node name="Extra4" parent="Props" instance=ExtResource("40_notice_board")]
-position = Vector3(3.8088, 0, 3.6886)
-rotation = Vector3(0, 4.4696, 0)
+position = Vector3(5.2054, 0, 3.4085)
+rotation = Vector3(0, 3.5262, 0)
 
 [node name="Extra5" parent="Props" instance=ExtResource("41_cable_drum")]
-position = Vector3(0.9634, 0, 3.3452)
-rotation = Vector3(0, 0.2591, 0)
+position = Vector3(-5.5519, 0, 3.5085)
+rotation = Vector3(0, 5.2933, 0)
 
 [node name="Extra8" parent="Props" instance=ExtResource("42_oil_barrel")]
-position = Vector3(7.0918, 0, -3.5732)
-rotation = Vector3(0, 3.394, 0)
+position = Vector3(7.6818, 0, 3.7327)
+rotation = Vector3(0, 4.4222, 0)
 
 [node name="Extra9" parent="Props" instance=ExtResource("33_extinguisher")]
-position = Vector3(-5.3738, 0, 3.6006)
-rotation = Vector3(0, 0.7634, 0)
+position = Vector3(-2.5329, 0, 3.6986)
+rotation = Vector3(0, 1.6231, 0)
 
 [node name="Extra11" parent="Props" instance=ExtResource("43_wine_barrel")]
-position = Vector3(5.9296, 0, 3.4594)
-rotation = Vector3(0, 4.197, 0)
+position = Vector3(7.3855, 0, -3.3991)
+rotation = Vector3(0, 2.5613, 0)
 
 [node name="Extra12" parent="Props" instance=ExtResource("44_plant_pot")]
-position = Vector3(7.9016, 0, 3.4853)
-rotation = Vector3(0, 2.3868, 0)
+position = Vector3(-3.1351, 0, 3.5526)
+rotation = Vector3(0, 5.1547, 0)
 
 [node name="Extra14" parent="Props" instance=ExtResource("45_sandbags")]
-position = Vector3(7.7173, 0, 3.6118)
-rotation = Vector3(0, 5.4565, 0)
+position = Vector3(-2.9047, 0, 3.4703)
+rotation = Vector3(0, 5.3176, 0)
 
 [node name="Extra15" parent="Props" instance=ExtResource("46_tire")]
-position = Vector3(-3.2445, 0, 3.6265)
-rotation = Vector3(0, 3.7245, 0)
+position = Vector3(-5.217, 0, 3.7337)
+rotation = Vector3(0, 5.574, 0)
 
 [node name="Decals" type="Node3D" parent="."]
 
 [node name="WallDirt0" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-2.0398, 1.3842, -4.188)
-rotation = Vector3(0, 0, -0.1802)
+position = Vector3(-6.8793, 1.4241, -4.188)
+rotation = Vector3(0, 0, -0.1209)
 texture = ExtResource("47_cracks")
-size = Vector2(0.9358, 0.9358)
+size = Vector2(1.0503, 1.0503)
 wear = 0.3
 
 [node name="WallDirt1" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-6.2664, 2.8248, 4.188)
-rotation = Vector3(0, 3.1416, -0.1334)
+position = Vector3(0.1201, 2.4162, 4.188)
+rotation = Vector3(0, 3.1416, -0.1696)
 texture = ExtResource("49_wall_hole_a")
-size = Vector2(1.2247, 1.2247)
+size = Vector2(0.933, 0.933)
 wear = 0.3
 
 [node name="WallDirt2" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-2.3937, 1.0548, -4.188)
-rotation = Vector3(0, 0, 0.0744)
+position = Vector3(3.3676, 2.6495, -4.188)
+rotation = Vector3(0, 0, -0.2939)
 texture = ExtResource("50_bullet_holes")
-size = Vector2(1.2876, 1.2876)
+size = Vector2(1.0752, 1.0752)
 wear = 0.3
 
 [node name="WallDirt3" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(2.0841, 1.4604, 4.188)
-rotation = Vector3(0, 3.1416, -0.0523)
+position = Vector3(0.1945, 2.0842, 4.188)
+rotation = Vector3(0, 3.1416, 0.2958)
 texture = ExtResource("51_blood_splatt")
-size = Vector2(1.1328, 1.1328)
+size = Vector2(1.4086, 1.4086)
 wear = 0.3
 
 [node name="WallDirt4" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-6.6252, 0.9727, -4.188)
-rotation = Vector3(0, 0, 0.2747)
+position = Vector3(-0.5716, 1.5842, -4.188)
+rotation = Vector3(0, 0, -0.2817)
 texture = ExtResource("52_damp_stain")
-size = Vector2(0.9687, 0.9687)
+size = Vector2(1.0189, 1.0189)
 wear = 0.3
 
 [node name="WallDirt5" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-4.7188, 2.7341, 4.188)
-rotation = Vector3(0, 3.1416, -0.2427)
+position = Vector3(1.0586, 0.9987, 4.188)
+rotation = Vector3(0, 3.1416, -0.0063)
 texture = ExtResource("53_wall_hole_b")
-size = Vector2(1.4839, 1.4839)
+size = Vector2(1.4431, 1.4431)
 wear = 0.3
 
 [node name="WallDirt6" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(0.0707, 2.1091, -4.188)
-rotation = Vector3(0, 0, -0.0776)
+position = Vector3(-0.7234, 2.11, -4.188)
+rotation = Vector3(0, 0, 0.1313)
 texture = ExtResource("54_blood_splatt")
-size = Vector2(0.9571, 0.9571)
+size = Vector2(1.0429, 1.0429)
 wear = 0.3
 
 [node name="WallDirt7" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(3.1242, 2.2201, 4.188)
-rotation = Vector3(0, 3.1416, 0.1725)
+position = Vector3(4.8746, 1.8561, 4.188)
+rotation = Vector3(0, 3.1416, -0.2407)
 texture = ExtResource("47_cracks")
-size = Vector2(1.4427, 1.4427)
+size = Vector2(1.1842, 1.1842)
 wear = 0.3
 
 [node name="FloorDirt0" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(7.2644, 0.016, -2.8704)
-rotation = Vector3(-1.5708, 0.1726, 0)
+position = Vector3(5.5271, 0.016, -2.5979)
+rotation = Vector3(-1.5708, 1.4886, 0)
 texture = ExtResource("55_oil_stain")
-size = Vector2(1.8963, 1.3334)
+size = Vector2(1.3165, 1.3684)
 
 [node name="FloorDirt1" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-5.4419, 0.016, -2.8966)
-rotation = Vector3(-1.5708, 2.1221, 0)
+position = Vector3(-6.0173, 0.016, -0.9034)
+rotation = Vector3(-1.5708, 1.1114, 0)
 texture = ExtResource("56_debris")
-size = Vector2(1.4888, 1.1096)
+size = Vector2(1.7297, 1.0372)
 
 [node name="FloorDirt2" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(5.9688, 0.016, -3.0376)
-rotation = Vector3(-1.5708, 0.9254, 0)
+position = Vector3(-1.5416, 0.016, 1.7815)
+rotation = Vector3(-1.5708, 2.8603, 0)
 texture = ExtResource("52_damp_stain")
-size = Vector2(1.2621, 0.9503)
+size = Vector2(1.2626, 1.3436)
 
 [node name="FloorDirt3" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(0.1201, 0.016, 1.7552)
-rotation = Vector3(-1.5708, 2.2279, 0)
+position = Vector3(-2.8177, 0.016, 3.0581)
+rotation = Vector3(-1.5708, 2.742, 0)
 texture = ExtResource("57_blood_drag")
-size = Vector2(1.0551, 0.9304)
+size = Vector2(1.3034, 0.933)
 
 [node name="FloorDirt4" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(5.7708, 0.016, -1.414)
-rotation = Vector3(-1.5708, 1.8355, 0)
+position = Vector3(-1.0937, 0.016, 3.2082)
+rotation = Vector3(-1.5708, 2.6995, 0)
 texture = ExtResource("58_blood_footpr")
-size = Vector2(1.0102, 1.1076)
+size = Vector2(1.1485, 0.9073)
 
 [node name="FloorDirt5" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(5.3536, 0.016, 3.3527)
-rotation = Vector3(-1.5708, 0.6143, 0)
+position = Vector3(-5.5491, 0.016, 1.4716)
+rotation = Vector3(-1.5708, 0.8251, 0)
 texture = ExtResource("59_blood_smear")
-size = Vector2(1.4629, 1.0053)
+size = Vector2(1.4454, 1.3266)
 
 [node name="FloorDirt6" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-7.231, 0.016, 0.4674)
-rotation = Vector3(-1.5708, 1.5176, 0)
+position = Vector3(-0.6452, 0.016, -3.3663)
+rotation = Vector3(-1.5708, 0.6864, 0)
 texture = ExtResource("56_debris")
-size = Vector2(1.0494, 1.3431)
+size = Vector2(1.6745, 1.1466)
 
 [node name="FloorDirt7" parent="Decals" instance=ExtResource("48_decal")]
-position = Vector3(-0.7234, 0.016, 0.714)
-rotation = Vector3(-1.5708, 2.5312, 0)
+position = Vector3(-4.3542, 0.016, 2.2222)
+rotation = Vector3(-1.5708, 2.5857, 0)
 texture = ExtResource("60_blood_pool")
-size = Vector2(1.2382, 1.2313)
+size = Vector2(1.6323, 0.876)
 
 [node name="StencilN" type="Label3D" parent="Details"]
 position = Vector3(3.48, 2.7, -4.12)
@@ -1494,3 +1464,104 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.12, 0.5, 0.1)
 surface = ExtResource("7_metal")
 solid = false
+
+[node name="Cam1" type="Area3D" parent="Cameras"]
+position = Vector3(-6.625, 1.35, 0)
+script = ExtResource("27_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
+shape = SubResource("BoxShape3D_8")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
+position = Vector3(5.925, 3.55, 0.8)
+rotation = Vector3(-0.6648, 1.4244, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam2" type="Area3D" parent="Cameras"]
+position = Vector3(-2.125, 1.35, 0)
+script = ExtResource("27_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
+position = Vector3(-5.575, 3.55, 0.8)
+rotation = Vector3(-0.6521, -1.4283, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam3" type="Area3D" parent="Cameras"]
+position = Vector3(2.125, 1.35, 0)
+script = ExtResource("27_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
+shape = SubResource("BoxShape3D_10")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
+position = Vector3(-6.825, 1.85, -0.2)
+rotation = Vector3(-0.3638, -1.6001, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam4" type="Area3D" parent="Cameras"]
+position = Vector3(6.625, 1.35, 0)
+script = ExtResource("27_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
+position = Vector3(-6.325, 3.55, -0.2)
+rotation = Vector3(-0.6355, -1.6051, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Hi1" type="Area3D" parent="Cameras"]
+position = Vector3(-5.5, 3.1372, -3.625)
+script = ExtResource("27_camera_zone")
+camera_priority = 1
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
+position = Vector3(5.8, 2.4628, 0.425)
+rotation = Vector3(-0.4847, 1.4908, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Hi2" type="Area3D" parent="Cameras"]
+position = Vector3(-0.75, 3.1372, -3.625)
+script = ExtResource("27_camera_zone")
+camera_priority = 1
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
+position = Vector3(-5.95, 2.4628, 0.425)
+rotation = Vector3(-0.4389, -1.4995, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Hi3" type="Area3D" parent="Cameras"]
+position = Vector3(4, 3.1372, -3.625)
+script = ExtResource("27_camera_zone")
+camera_priority = 1
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
+position = Vector3(-4.7, 2.4628, 1.425)
+rotation = Vector3(-0.6745, -1.2437, 0)
+fov = 56
+near = 0.1
+far = 60.0

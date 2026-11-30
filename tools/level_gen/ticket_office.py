@@ -7,8 +7,8 @@ k.env((0.02, 0.02, 0.025), (0.34, 0.32, 0.3), 0.5, (0.04, 0.035, 0.03), 0.05)
 H = 2.9
 k.shell(-4.0, 4.0, -3.5, 3.5, H, floor="planks", wall="plaster_wall", ceiling="concrete_wall", wainscot="wood")
 # Planta en U: el mostrador divide la entrada y la caja fuerte queda en un rincón.
-k.block("UPartition", "Architecture", (1.8, 1.35, 0.15), (0.16, 2.7, 3.6), "old_bricks_wall")
-k.block("UReturn", "Architecture", (-0.2, 1.35, -1.8), (3.6, 2.7, 0.16), "plaster_wall")
+k.block("UPartition", "Architecture", (1.8, 0.65, 0.15), (0.16, 1.3, 3.6), "old_bricks_wall")
+k.block("UReturn", "Architecture", (-0.2, 0.65, -1.8), (3.6, 1.3, 0.16), "plaster_wall")
 # Mesón de atención con las ventanillas (muro sur, mirando a la sala de espera).
 k.block("Counter", "Office", (-0.8, 0.5, 2.7), (4.2, 1.0, 0.5), "wood")
 k.block("CounterTop", "Office", (-0.8, 1.02, 2.68), (4.3, 0.05, 0.6), "planks", solid=False)

@@ -18,7 +18,6 @@ k.pickup("LastAmmo", (-3.0, 0.0, 2.8), "ammo_9mm", 15)
 k.pickup("LastShells", (3.0, 0.0, 2.8), "ammo_shells", 6)
 k.pickup("LastHeal", (4.0, 0.0, 1.6), "handroll")
 k.pickup("LastHeal2", (-4.0, 0.0, 1.6), "sushi")
-k.block("Glass", "Props", (0.0, 1.4, -3.4), (5.0, 2.8, 0.1), "metal", solid=False)
 foe(k, "DeadWorker", "infected_worker", "corpse", 1)
 hint(k, "LeoPre", (0.0, 0.0, 1.0), "Leo se pega a Isabella y mira alternadamente las dos compuertas.", "No abras hasta saber qué hay al otro lado.",
      "Acércate al panel y cruza la doble compuerta cuando estés lista: no se puede volver durante la pelea.")

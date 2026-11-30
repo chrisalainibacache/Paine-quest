@@ -31,12 +31,12 @@ vertical.stairs(k, "CatwalkStairs", -2.0, -1.55, "+x", width=1.1, rise=2.3)
 # Palancas de la compuerta y el desagüe (orden: compuerta, luego desagüe) y el diagrama.
 k.lever_sequence("CanalSequence", (-4.5, 0, -1.7), "buin_canal_levers", reach=1.6)
 k.lever("GateLever", (-5.6, 0, -1.7), "buin_canal_levers", "compuerta", unlock_id="buin_canal", reach=1.2)
-k.lever("DrainLever", (-3.4, 0, -1.7), "buin_canal_levers", "desague", unlock_id="buin_canal", reach=1.2)
+k.lever("DrainLever", (-3.4, 0, -1.7), "buin_canal_levers", "desague", unlock_id="buin_canal", reach=1.7)
 k.note("IrrigationPlan", (-7.0, 0.95, -2.1), "buin_irrigation_plan", paper_scale=0.7, reach=1.4)
 k.examine("Grate", (6.5, 0, 0.0), ["La rejilla del canal está sumergida. Con el nivel bajo se vería la entrada a la caseta.",
                                     "Una marca de agua en el muro muestra hasta dónde sube cuando la compuerta está cerrada."], reach=1.4)
 k.infected("Drifter", (4.0, 0.05, 0.3), yaw=2.0, state="lying", kind="infected_pale")
-k.pickup("CanalAmmo", (-8.2, 0.0, 1.5), "ammo_9mm", 12, rot=(0, 0.4, 0))
+k.pickup("CanalAmmo", (-8.2, 0.0, -0.8), "ammo_9mm", 12, rot=(0, 0.4, 0))
 k.camera("West", (-5.0, 2.3, 0.0), (10.0, 4.6, 4.3), (-0.5, 4.2, 1.9), (-6.0, 0.4, -0.6), fov=62)
 k.camera("East", (5.0, 2.3, 0.0), (10.0, 4.6, 4.3), (0.5, 4.2, 1.9), (6.0, 0.8, -0.4), fov=62)
 k.leo_hint("LeoCanal", (-6.0, 0, 0.6), [

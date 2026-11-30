@@ -11,7 +11,7 @@ extends SceneTree
 const Check := preload("res://tools/camera_check.gd")
 const STEP := 0.25
 const MAX_BAD_PERCENT := 4.0
-const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/", "res://levels/maestranza/"]
+const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/", "res://levels/maestranza/", "res://levels/centro_nos/"]
 
 var verbose := false
 var total_bad_spawns := 0
@@ -141,4 +141,12 @@ func _zones_at(zones: Array, p: Vector3) -> Array:
         var half := (shape.shape as BoxShape3D).size * 0.5
         if absf(local.x) <= half.x and absf(local.y) <= half.y and absf(local.z) <= half.z:
             found.append(zone)
-    return found
+    # Si se solapan, manda la de mayor prioridad (igual que Room._refresh).
+    var top_priority := -999
+    for zone: CameraZone in found:
+        top_priority = maxi(top_priority, zone.camera_priority)
+    var best: Array = []
+    for zone: CameraZone in found:
+        if zone.camera_priority == top_priority:
+            best.append(zone)
+    return best

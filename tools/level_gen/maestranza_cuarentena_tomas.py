@@ -17,7 +17,7 @@ fuse(k, "TomasCare", (1.5, 0.0, -0.8), "maestranza_b6_tomas", unlock_id="maestra
      missing="Tomás tiembla de fiebre en la camilla. Necesita suero y aquí no hay.",
      solved="Le pones el suero. Tomás abre los ojos.\\nTomás: Gracias... los de azul cerraban el pasillo así: primero el aire, luego las rejas, y al final el cierre.\\nTomás: La gata se quedó conmigo toda la noche.")
 k.container("TomasGift", (3.0, 0.0, -2.8), "maestranza_b8_tomas_premio", item_ids=("handroll", "ammo_9mm"), counts=(1, 8),
-            required_flag="unlocked:maestranza_tomas_ayudado", reach=1.3)
+            required_flag="unlocked:maestranza_tomas_ayudado", reach=1.8)
 k.infected("Resident", (0.0, 0.05, 0.3), yaw=0.6, state="corpse", kind="infected_worker")
 hint(k, "LeoTomas", (0.5, 0.0, -0.2),
      "Leo se sienta junto a la camilla y no se mueve.",

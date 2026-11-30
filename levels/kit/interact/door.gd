@@ -50,6 +50,7 @@ const MARKER_COLOR := Color(1.0, 0.82, 0.35)
 const LOCKED_COLOR := Color(0.95, 0.35, 0.3)
 
 var _marker: Node3D
+var _beacon_parts: Array[MeshInstance3D] = []
 var _marker_label: Label3D
 var _marker_arrow: Label3D
 
@@ -60,7 +61,69 @@ func _init() -> void:
 
 func _ready() -> void:
     super._ready()
+    _build_beacon()
     _build_marker()
+
+
+## Baliza de la puerta (siempre visible, sin decir adónde lleva): anillo de luz en el piso y una columna tenue de luz.
+## Ámbar suave si se puede pasar; rojiza si está trancada. Así una puerta se distingue de un muro desde cualquier cámara.
+func _build_beacon() -> void:
+    var column := MeshInstance3D.new()
+    column.name = "BeaconColumn"
+    var cylinder := CylinderMesh.new()
+    cylinder.top_radius = 0.42
+    cylinder.bottom_radius = 0.5
+    cylinder.height = 2.3
+    cylinder.radial_segments = 12
+    column.mesh = cylinder
+    column.position = Vector3(0.0, 1.15, 0.0)
+    column.material_override = _beacon_material(0.16)
+    column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(column)
+    var ring := MeshInstance3D.new()
+    ring.name = "BeaconRing"
+    var disc := CylinderMesh.new()
+    disc.top_radius = 0.95
+    disc.bottom_radius = 0.95
+    disc.height = 0.02
+    disc.radial_segments = 20
+    ring.mesh = disc
+    ring.position = Vector3(0.0, 0.03, 0.0)
+    ring.material_override = _beacon_material(0.42)
+    ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(ring)
+    _beacon_parts = [column, ring]
+    var pulse := create_tween().set_loops()
+    pulse.tween_property(column, "scale", Vector3(1.0, 1.0, 1.0) * 1.06, 0.9).set_trans(Tween.TRANS_SINE)
+    pulse.tween_property(column, "scale", Vector3(1.0, 1.0, 1.0) * 0.94, 0.9).set_trans(Tween.TRANS_SINE)
+    var beacon_timer := Timer.new()
+    beacon_timer.wait_time = 0.5
+    beacon_timer.autostart = true
+    beacon_timer.timeout.connect(_refresh_beacon)
+    add_child(beacon_timer)
+    _refresh_beacon()
+
+
+func _beacon_material(alpha: float) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+    material.cull_mode = BaseMaterial3D.CULL_DISABLED
+    material.albedo_color = Color(1.0, 0.8, 0.4, alpha)
+    return material
+
+
+func _refresh_beacon() -> void:
+    var one_way_blocked := one_way and not one_way_origin and not GameState.has_flag(_one_way_flag())
+    var key_blocked := key_item != null and not GameState.has_flag("unlocked:" + _lock_key()) and not GameState.inventory.has_id(key_item.id)
+    var flag_blocked := requires_flag and not GameState.has_flag("unlocked:" + _lock_key())
+    var blocked := one_way_blocked or key_blocked or flag_blocked or target_room.is_empty()
+    for part: MeshInstance3D in _beacon_parts:
+        var material := part.material_override as StandardMaterial3D
+        if material != null:
+            var alpha := material.albedo_color.a
+            material.albedo_color = Color(1.0, 0.3, 0.25, alpha) if blocked else Color(1.0, 0.8, 0.4, alpha)
 
 
 ## Nombre de la sala a la que lleva una ruta (vacío si no está en la lista).

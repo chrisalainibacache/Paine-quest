@@ -7,12 +7,12 @@ me = "maestranza_oficina"
 link(k, me, "W", 0.5, "patio_herramientas", prompt="VOLVER")
 link(k, me, "S", -1.5, "maestranza_guardia", prompt="SEGUIR", marker="GARITA DE GUARDIA")
 vertical.block_corner(k, "ArchiveRoom", 1.4, 4.0, -3.0, -0.9, h=3.6, mat="plaster_wall")     # rincón macizo: recorta la planta en L
-k.prop("Desk", "Props", "office_desk", (-0.6, 0.0, 1.4), rot=(0.0, 0.2, 0.0))
+k.prop("Desk", "Props", "office_desk", (0.8, 0.0, 1.6), rot=(0.0, 0.2, 0.0))
 k.prop("Clock", "Props", "wall_clock", (-1.8, 2.0, -2.94))
 k.examine("StoppedClock", (-1.8, 0.0, -2.5), ["El reloj de pared se detuvo a las 4:27. La pila no es lo que falló: alguien lo detuvo a propósito.",
           "Un papel pegado debajo: «Hora del cierre administrativo»."], reach=1.5)
 k.container("OfficeCabinet", (-3.3, 0.0, -2.6), "maestranza_a2_archivador", item_ids=("maestranza_sello_goma",), counts=(1,),
-            key_item="maestranza_llave_oficina", lock_id="maestranza_archivador_oficina", reach=1.3)
+            key_item="maestranza_llave_oficina", lock_id="maestranza_archivador_oficina", reach=1.8)
 k.label("CabinetLabel", "Details", (-3.3, 1.9, -2.94), "ARCHIVADOR", 18, (0.85, 0.78, 0.6))
 k.interact("AdminControl", "code_lock", (2.7, 0.0, -0.4), puzzle=k._puzzle_resource("maestranza_a3_control"), unlock_id='"maestranza_parte_habilitado"',
            solved_text='"El control emite un pitido: el parte de cierre queda habilitado para validarse."', reach="1.4")

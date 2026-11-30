@@ -23,32 +23,48 @@ const MAX_NEAR_RAYS := 16
 
 ## Límites en los que se busca piso (ninguna sala los pasa). La cuadrícula va
 ## anclada a múltiplos de `step`: planificador y auditoría miden los mismos puntos.
-const SEARCH_BOUNDS := AABB(Vector3(-12.5, 0.0, -7.5), Vector3(25.0, 3.0, 15.0))
+const SEARCH_BOUNDS := AABB(Vector3(-13.0, 0.0, -10.0), Vector3(26.0, 3.0, 20.0))
+## Pisos elevados (entrepisos, pasarelas, escaleras) hasta esta altura cuentan como piso caminable.
+const MAX_FLOOR_Y := 3.6
+## Puntos de rampa (escaleras): se miden junto con los pisos altos porque ahí manda la cámara de arriba.
+static var ramp_points := {}
 
 
-## Puntos del piso donde cabe Isabella dentro de `bounds` (piso plano cerca de y=0, sin chocar).
+## Puntos del piso donde cabe Isabella dentro de `bounds`: el piso a nivel 0 y también los pisos elevados
+## (losas de entrepiso y rampas de escalera), con espacio libre para su cuerpo.
 static func walkable_points(space: PhysicsDirectSpaceState3D, bounds: AABB, step: float) -> Array:
     var capsule := CapsuleShape3D.new()
     capsule.radius = 0.28
     capsule.height = 1.5
     var points: Array = []
+    ramp_points.clear()
     var x := ceilf(bounds.position.x / step) * step
     while x <= bounds.end.x:
         var z := ceilf(bounds.position.z / step) * step
         while z <= bounds.end.z:
-            # El rayo baja desde 1.9 m: por debajo de cualquier cielo de sala.
-            var from := Vector3(x, 1.9, z)
-            var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 4.0)
-            q.collision_mask = 1
-            var hit := space.intersect_ray(q)
-            if not hit.is_empty() and hit.normal.y > 0.9 and hit.position.y > -0.15 and hit.position.y < 0.3:
-                var ground: Vector3 = hit.position
-                var s := PhysicsShapeQueryParameters3D.new()
-                s.shape = capsule
-                s.transform = Transform3D(Basis.IDENTITY, ground + Vector3.UP * 0.9)
-                s.collision_mask = 1
-                if space.intersect_shape(s, 1).is_empty():
-                    points.append(ground)
+            # El rayo baja desde arriba del cielo de cualquier sala y recoge todas las superficies que miran hacia arriba.
+            var from_y := 9.0
+            for tries in 7:
+                var from := Vector3(x, from_y, z)
+                var q := PhysicsRayQueryParameters3D.create(from, Vector3(x, -0.6, z))
+                q.collision_mask = 1
+                var hit := space.intersect_ray(q)
+                if hit.is_empty():
+                    break
+                var hy: float = hit.position.y
+                if hy < -0.15:
+                    break
+                if hit.normal.y > 0.8 and hy < MAX_FLOOR_Y:
+                    var ground: Vector3 = hit.position
+                    var s := PhysicsShapeQueryParameters3D.new()
+                    s.shape = capsule
+                    s.transform = Transform3D(Basis.IDENTITY, ground + Vector3.UP * 0.9)
+                    s.collision_mask = 1
+                    if space.intersect_shape(s, 1).is_empty():
+                        points.append(ground)
+                        if hit.normal.y < 0.97:
+                            ramp_points[ground] = true
+                from_y = hy - 0.05
             z += step
         x += step
     return points
@@ -96,36 +112,42 @@ static func problem(space: PhysicsDirectSpaceState3D, cam_xf: Transform3D, fov: 
 
 
 ## Se queda solo con los puntos a los que Isabella puede llegar caminando desde los
-## puntos de aparición (la oficina cerrada de un galpón, p. ej., no cuenta).
+## puntos de aparición (la oficina cerrada de un galpón, p. ej., no cuenta). Se camina
+## entre puntos vecinos cuya diferencia de altura es un paso o una rampa: las mesas y
+## cajas (sobre el piso) y los entrepisos sin escalera quedan fuera.
 static func reachable(points: Array, seeds: Array, step: float) -> Array:
     var grid := {}
     for p: Vector3 in points:
-        grid[Vector2i(roundi(p.x / step), roundi(p.z / step))] = p
+        var key := Vector2i(roundi(p.x / step), roundi(p.z / step))
+        if not grid.has(key):
+            grid[key] = []
+        (grid[key] as Array).append(p)
     var seen := {}
-    var queue: Array[Vector2i] = []
+    var queue: Array[Vector3] = []
     for seed_pos: Vector3 in seeds:
-        var best := Vector2i.ZERO
+        var best := Vector3.ZERO
         var best_d := INF
-        for key: Vector2i in grid:
-            var d := Vector2(key.x * step, key.y * step).distance_to(Vector2(seed_pos.x, seed_pos.z))
+        for p: Vector3 in points:
+            var d := p.distance_to(seed_pos)
             if d < best_d:
                 best_d = d
-                best = key
-        if best_d < step * 2.5 and not seen.has(best):
+                best = p
+        if best_d < step * 3.0 and not seen.has(best):
             seen[best] = true
             queue.append(best)
     while not queue.is_empty():
-        var cur: Vector2i = queue.pop_back()
+        var cur: Vector3 = queue.pop_back()
+        var ck := Vector2i(roundi(cur.x / step), roundi(cur.z / step))
         for dx in [-1, 0, 1]:
             for dz in [-1, 0, 1]:
-                var nxt := Vector2i(cur.x + dx, cur.y + dz)
-                if grid.has(nxt) and not seen.has(nxt):
-                    seen[nxt] = true
-                    queue.append(nxt)
-    var out: Array = []
-    for key: Vector2i in seen:
-        out.append(grid[key])
-    return out
+                var nk := Vector2i(ck.x + dx, ck.y + dz)
+                if not grid.has(nk):
+                    continue
+                for cand: Vector3 in grid[nk]:
+                    if not seen.has(cand) and absf(cand.y - cur.y) <= 0.3:
+                        seen[cand] = true
+                        queue.append(cand)
+    return seen.keys()
 
 
 static func spawn_positions(room: Node3D) -> Array:

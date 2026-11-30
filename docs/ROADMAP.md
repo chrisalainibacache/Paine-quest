@@ -177,6 +177,7 @@ y pasarela de la viña.
 
 - [x] Diseño de capítulo 5 / Centro de Nos y epílogo Para Leo documentado en P3.
 - [x] **Capítulo 5 implementado (2026-11-30):** 15 salas, tres alas, panel de tres llaves, jefe final Rosa-Skull en tres fases y pantalla de fin (sin epílogo). Ver `docs/zonas/cap5_centro_nos.md`.
+- [x] **Cámaras y puertas (2026-11-30):** el planificador entiende pisos elevados y escaleras (cámaras «Hi» con prioridad), 41 salas replanificadas (spawns malos 0; peor sala 11 %), cada puerta tiene baliza de luz (ámbar; roja si está trancada) siempre visible.
 - [ ] Pulido final: afinar el jefe jugándolo, créditos, APK de prueba.
 - [x] Menú de opciones con controles de efectos, música y ambiente; etiquetas alineadas junto a sus deslizadores.
 - [ ] Balance de munición y dificultad tras jugar los capítulos completos.

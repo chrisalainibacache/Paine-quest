@@ -39,7 +39,7 @@ def link(k, me, wall, along, other, prompt="ENTRAR", marker=None, key=None, lock
     if one_way: kw.update(one_way=True, one_way_origin=origin)
     if requires_flag: kw["requires_flag"] = True
     k.door("Door" + other, (x + dx, base_y, z + dz), M % other, "from_" + me, prompt=prompt, reach=1.3, marker=marker, metal_door=metal, **kw)
-    sx, sz = x + dx * 2.3, z + dz * 2.3
+    sx, sz = x + dx * 4.0, z + dz * 4.0       # la llegada queda a 1,6 m del muro: Isabella entra en cuadro con la cámara
     k.spawn("from_" + other, (sx, base_y + 0.05, sz), sp)
     k._links.append((sx, sz, 2.3)); k._links.append((x + dx, z + dz, 1.6))
     k._doors.append((wall, along))
@@ -116,7 +116,7 @@ def lamps(k, base=0.9, power=1.3):
 
 def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestranza", fill=0, base=0.9):
     lamps(k, base=base)
-    avoid = list(avoid) + list(k._links)
+    avoid = list(avoid) + list(k._links) + [(x, z, 1.15) for (x, z) in getattr(k, '_occupied', [])]   # deja libre el paso hasta cada interactuable
     detail.dress(k, -k.XR + 0.3, k.XR - 0.3, -k.ZR + 0.3, k.ZR - 0.3, k.H, theme=theme, seed=seed, extra=extra,
                  avoid_rects=list(avoid_rects) + list(k._rects), avoid=avoid)
     if fill:

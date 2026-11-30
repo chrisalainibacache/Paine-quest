@@ -39,4 +39,4 @@ vertical.balcony(k, "Mezzanine", -7.0, 0.0, -4.9, -2.8, y=2.8, rail_sides="SE", 
 vertical.stairs(k, "MezzanineStairs", 4.8, -3.85, "-x", width=1.3, rise=2.8)
 k.pickup("MezzanineAmmo", (-5.5, 2.8, -3.8), "ammo_rifle", 10)
 cams(k, 3, 1, top=2.8)
-finish(k, me, "workshop", 809, extra=16, avoid_rects=[(-7.3, 0.3, -5.1, -2.5), (-0.2, 5.1, -4.6, -3.1)])
+finish(k, me, "workshop", 809, fill=6, extra=16, avoid_rects=[(-7.3, 0.3, -5.1, -2.5), (-0.2, 5.1, -4.6, -3.1)])
