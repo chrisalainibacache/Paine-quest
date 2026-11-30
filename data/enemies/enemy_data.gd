@@ -19,6 +19,8 @@ extends Resource
 @export var sprint_speed: float = 0.0
 @export var sprint_time: float = 1.2
 @export var rest_time: float = 1.6
+## Factor de tamaño del cuerpo (el pesado es más corpulento).
+@export var body_scale: float = 1.0
 ## Tinte de la textura (para aclarar modelos oscuros o darles un tono).
 @export var tint: Color = Color.WHITE
 ## Casco militar (soldado infectado).

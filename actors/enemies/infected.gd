@@ -126,6 +126,7 @@ func _ready() -> void:
     var modern := GraphicsSettings.is_modern() and data.modern_model_scene != null
     model = (data.modern_model_scene if modern else data.model_scene).instantiate() as Node3D
     model.name = "Model"
+    model.scale *= data.body_scale
     # El giro con que se colocó en la sala pasa al modelo: así el cuerpo queda
     # sin rotar y "hacia adelante" del modelo coincide con el avance global
     # (si no, un infectado girado en el editor camina de espaldas).
