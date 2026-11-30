@@ -3,7 +3,7 @@ extends SceneTree
 ## render_src/slots/<sala>.json. room_details.py reparte ahí los objetos de detalle.
 ## Uso: godot --headless --path . -s res://tools/prerender/edge_slots.gd -- sala [sala...]
 const Check := preload("res://tools/camera_check.gd")
-const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/"]
+const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/", "res://levels/maestranza/", "res://levels/centro_nos/"]
 const STEP := 0.5
 
 
