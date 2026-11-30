@@ -192,6 +192,9 @@ ventana encendida de la sala de espera; fundido a negro. Título: **«PAINE — 
 
 ## 8. Lo que viene — Capítulo 5 y epílogo «Para Leo» (diseño P3; implementación posterior a P6)
 
+> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** El texto queda solo como registro histórico; no se implementa.
+
+
 - **Capítulo 5 — Santiago / Centro de Nos:** Isabella y Paz avanzan juntas. Se investigan los registros incompletos del asiento 15, la recepción, los archivos, la enfermería, el pasillo de transferencia y el preaislamiento. El vagón sigue cerrado hasta que la historia autorice otra cosa. El misterio del pasajero se resuelve en el capítulo, sin revelar el origen general de la infección.
 - **Encuentro final:** la identidad y transformación de Rosa se aborda según las decisiones de continuidad aprobadas en el GDD. La sala del jefe final y sus escenas están reservadas para Claude; no forman parte de P6.
 - **Epílogo — «Para Leo»:** al amanecer, ya a salvo, Leo camina unos pasos hacia la luz por la vía, se detiene, gira, maúlla una última vez y se aleja. Isabella entiende. No hay explicación verbal de Leo. Dedicatoria final: «Para Leo».
@@ -262,6 +265,9 @@ Después de «Leo: Yo te llevo. Siempre te he llevado yo.», un haz de luz recor
 - **Capítulo 3 (Rosa):** Isabella dice en voz alta, por primera vez, lo que le dice Leo: «Leo dice que no le creamos.» «Ignacia: ¿Leo dice?… Está bien. Yo también tengo un mal presentimiento.» (Ignacia ahora **cree** a Isabella).
 
 ### 10.5 Capítulos 2 a 5 y epílogo — escenas y frases con Ignacia
+
+> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** El texto queda solo como registro histórico; no se implementa.
+
 **Capítulo 2 — Las vías**
 - Entrada: «Ignacia: Humo. Mucho humo. Eso no es una fogata.»
 - Cruce por el vagón: «Ignacia: Cruzar por dentro. Claro. Siempre es por dentro.»

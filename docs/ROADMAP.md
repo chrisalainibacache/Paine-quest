@@ -7,7 +7,7 @@ código termina con «Pruebas en PR» verde. Chris prueba el APK en su teléfono
 
 - **Capítulos completos (base):** 1 (Estación de Paine), 2 (vías y tren destruido) y 3 (Buin). El capítulo 1 está en rediseño P15 como hub de diez salas.
 - **Capítulo 4:** La Maestranza rehecha (no lineal, 13 salas, jefe del patio y aplauso); ver Hito 10.
-- **Capítulo 5 y epílogo:** diseño narrativo documentado; implementación posterior a la fusión de P6.
+- **Capítulo 5:** diseño (fase 1 y 2) integrado en `docs/zonas/cap5_centro_nos*.md`; implementación en curso. **El epílogo «Para Leo» se omitió (2026-11-30).**
 - **Sistemas:** P1 (créditos, opciones, sonidos y anuncios de prueba) fusionado; audio por sala y director de audio integrados. Los OGG definitivos y sus ajustes de mezcla se incorporan por Claude.
 - **Trenes:** locomotora, coche de pasajeros y vagón de carga CC0 importados; Vía norte y Tren descarrilado tienen fondos prerenderizados. El campo abierto de Buin usa cerco, portones y continuidad visual exterior.
 - **Protagonistas:** Isabella y su hermana Paz. Los nombres internos antiguos, como cony en recursos de personaje, se conservan por compatibilidad; en textos visibles se usan Isabella y Paz.
@@ -176,7 +176,7 @@ y pasarela de la viña.
 ## Hito 11 — Capítulo 5, epílogo y pulido
 
 - [x] Diseño de capítulo 5 / Centro de Nos y epílogo Para Leo documentado en P3.
-- [ ] Implementación de capítulo 5 y epílogo, después de fusionar P6.
+- [ ] Implementación del capítulo 5 (sin epílogo: el juego termina con la pantalla de fin del capítulo 5 y los créditos).
 - [x] Menú de opciones con controles de efectos, música y ambiente; etiquetas alineadas junto a sus deslizadores.
 - [ ] Balance de munición y dificultad tras jugar los capítulos completos.
 - [ ] Ícono y nombre definitivo de la app.

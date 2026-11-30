@@ -19,7 +19,7 @@ La espina dorsal (cada eslabón se prepara en el capítulo anterior):
 2. **Skull no es un monstruo único, es un puesto.** **[PROPUESTA]** El primer Skull (el *original*, el del patio de la Maestranza) **muerde y deja «guardados»** (Rosa). **Cuando el original muere, el siguiente guardado despierta.** Por eso Rosa aplaude lento cuando Isabella lo mata: el golpe que salva a Isabella **crea** al jefe final. No hay forma de evitarlo, pero **Isabella lo entiende en el capítulo 5** y eso cambia cómo lucha (ver §5).
 3. **El asiento 15 es una persona, no un enigma.** **[PROPUESTA]** El hombre de la mano vendada es el **Dr. Elías Nos-Vidal (nombre a confirmar)**, técnico del Centro, mordido en un incidente de laboratorio. En vez de avisar, subió al tren de las 6:30 con una **muestra sellada** para llevarla a Alameda y **ver a su hija una última vez**. Su historia es el espejo de la de Isabella (caminar hacia alguien antes de que sea tarde). **No explica el origen**: los registros dicen que el Centro «estudiaba algo que ya estaba ahí».
 4. **Paz sabía una parte.** **[PROPUESTA]** Paz es enfermera de apoyo contratada por el Centro de Nos. Sabía que existía un tren y un vagón sellado, no sabía qué llevaba. Su culpa: le escribió «súbete con Leo» a Isabella **porque creyó el aviso**. Su arco: decide **abrir el registro del Centro aunque la despidan** (ya no quedan despidos).
-5. **Leo:** nadie la ataca, le brillan los ojos, «siempre te he llevado yo». En el epílogo se ve que **Isabella la enterró hace poco** y que todo el viaje es su duelo. Sin explicación verbal.
+5. **Leo:** nadie la ataca, le brillan los ojos, «siempre te he llevado yo». (Sin epílogo, el duelo de Isabella por Leo queda **solo sembrado** —«siempre te he llevado yo», los ojos que brillan—, sin escena que lo confirme.) Sin explicación verbal.
 
 ---
 
@@ -95,7 +95,10 @@ Si el jugador **abrió la celda de Tomás en el 4** y **llevó su cinta de Paz**
 
 ---
 
-## 6. Epílogo — «Para Leo» (amanecer)
+## 6. Epílogo — «Para Leo» (amanecer) — OMITIDO
+
+> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** El texto queda solo como registro histórico; no se implementa.
+
 
 Escena segura, **sin combate**. Isabella y Paz salen a la vía al amanecer. En la mochila de Isabella **no hay gata**: hay **el collar de Leo y una caja pequeña**. Leo camina **unos pasos hacia la luz**, se detiene, **gira**, maúlla **una vez** y **se aleja**. Isabella entiende. Paz no dice nada y le toma la mano. Pantalla: **«Para Leo»**. Sin créditos largos antes de esta pantalla.
 
@@ -110,6 +113,6 @@ Escena segura, **sin combate**. Isabella y Paz salen a la vía al amanecer. En l
 - [x] Kiara y Nala **eliminadas** (escena, perras, líneas de Leo e Ignacia, pantalla de fin del 3, menciones del guion y del GDD).
 - [ ] Reescribir las pistas de Leo del **potrero** y la **viña** (P17).
 - [ ] Capítulo 4: pasar de «7 salas en fila» a **hub + 3 alas** (P18); implementar **jefe del patio** y **escena del aplauso** (Claude).
-- [ ] Capítulo 5: **no existe nada hoy**; es el más grande (P19); **jefe final** y **epílogo** los hace Claude.
+- [ ] Capítulo 5: **no existe nada hoy**; es el más grande (P19); **jefe final** lo hace Claude (el epílogo se omitió el 2026-11-30).
 - [ ] Añadir **mapas de zona** y **tres sellos/llaves** por capítulo (P15–P19).
 - [ ] Todas las salas nuevas cumplen el **estándar de detalle** de `docs/ESTANDAR_DETALLE.md` (igual que el andén norte del principio).

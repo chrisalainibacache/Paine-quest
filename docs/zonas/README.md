@@ -12,7 +12,7 @@ Estado: documentos de diseño P10; **no son implementación**. Los generadores, 
 | `cap3_buin.md` | Capítulo 3 — Buin | Pendiente P10-d |
 | `cap4_maestranza.md` | Capítulo 4 — La Maestranza y jefe del patio | Pendiente P10-e |
 | `cap5_centro_nos.md` | Capítulo 5 — Centro de Nos | Pendiente P10-f |
-| `epilogo.md` | Epílogo «Para Leo» | Pendiente P10-g |
+| `epilogo.md` | Epílogo «Para Leo» | OMITIDO (2026-11-30) |
 | `guia_de_jugada.md` | Recorrido completo, guardados y economía global | Pendiente P10-h |
 | `notas_nuevas_indice.md` | Índice de documentos y pistas nuevas | Pendiente P10-i |
 

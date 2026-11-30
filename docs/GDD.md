@@ -257,7 +257,7 @@ capítulos 4 y 5, epílogo) debe respetar esto.
   asiento 15. Isabella y Paz juntas.
 
 > **[PENDIENTE DE CONFIRMAR — P3]** El encargo actualizado del 20-11-2026 indica que el pasajero del asiento 15 sigue siendo un misterio para una posible segunda parte. El borrador P3 sigue esa instrucción y no lo resuelve. No se corrige esta línea heredada hasta que Chris decida qué versión queda como canon.
-- **Epílogo — La despedida de Leo** (aprobada por Chris).
+- ~~**Epílogo — La despedida de Leo**~~ (aprobada por Chris; **OMITIDA el 2026-11-30**: el juego termina con la pantalla de fin del capítulo 5).
 - **Despedida de Leo (aprobada por Chris):** al amanecer, ya a salvo, Leo
   camina unos pasos hacia la luz por la vía, se da vuelta, maúlla una última vez y se va.
   Isabella entiende. Texto final y dedicatoria: "Para Leo".
@@ -375,7 +375,7 @@ El jefe final es Rosa-Skull. La transformación debe verse durante el encuentro;
 - El pasajero del asiento 15 no se relaciona con el Skull original, con Rosa-Skull ni con el vagón del Centro de Nos.
 - El vagón del Centro de Nos permanece cerrado en este borrador. [CONFIRMAR: si se abre durante el capítulo 5 o si queda como misterio para la segunda parte.]
 
-### Epílogo — «Para Leo» (dirección aprobada por Chris)
+### Epílogo — «Para Leo» (dirección aprobada por Chris) — OMITIDO el 2026-11-30, no se implementa
 
 Amanece. Isabella y Paz están a salvo en un lugar tranquilo, sin enemigos ni combate. Leo camina unos pasos hacia la luz, se detiene, gira la cabeza y maúlla una última vez. Después sigue caminando y se aleja. Isabella entiende que debe dejarla ir; no la llama ni la persigue. La escena termina con la dedicatoria:
 
@@ -533,7 +533,7 @@ Cada sala se mantiene pequeña y cerrada, con 1–3 cámaras fijas como máximo.
 | centro_nos_preaislamiento | Antesala del área restringida; contiene el registro del paso 6 de «La señora». | Grabadora, expediente de personal y panel de contención. | Un infectado común; sin munición adicional. | Cámara oblicua desde la puerta; Leo lleva a Isabella a la grabadora bajo el escritorio. |
 | centro_nos_sala_aislamiento | Arena del jefe final Rosa-Skull; conecta con el corredor de salida. | Cristales de aislamiento, compuertas, luces de emergencia y panel de ventilación. | Rosa-Skull, jefe final; transformación visible en tres fases. | Tres encuadres fijos: plano general, lateral de compuertas y plano del pecho luminoso. Leo se mantiene junto a Isabella; la criatura no lo ataca. |
 
-### Epílogo — amanecer
+### Epílogo — amanecer (OMITIDO el 2026-11-30)
 
 | ID lógico | Función y conexiones | Objetos / pistas | Enemigos y recompensas | Cámara y ruta de Leo |
 |---|---|---|---|---|
@@ -619,3 +619,5 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). **Se prueba desde el título con el botón «JEFE · PRUEBA»** (partida aparte con armas; no toca el guardado).
 
 7. **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
+
+8. **Se omite el epílogo «Para Leo» (decisión de Chris, 2026-11-30).** El juego termina con la pantalla de fin del capítulo 5 («Terminó. O eso dijeron.») y los créditos. Se elimina de los textos de fase 2 la escena, sus variantes y la dedicatoria; el arco de Leo queda solo sembrado.

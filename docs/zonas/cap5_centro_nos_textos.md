@@ -6,7 +6,7 @@
 > 2. **Paz y Rosa:** Paz decía «Esa voz… Rosa. La escuché en la Maestranza» (Paz nunca conoció a Rosa y en la Maestranza no se la nombra). Ahora reconoce **la melodía** («la oí en la Maestranza, desde la reja») y no dice el nombre.
 > 3. **Los 20 ítems** de la tabla incluyen `nos_ficha_fecha_1/2`, que son **documentos** (notas), no ítems de mochila: se implementan como notas.
 > Notas de implementación: la variante B del epílogo se comprueba con los documentos de las tres cintas de Paz leídos (`GameState.documents`); la ventaja de Paz exige `unlocked:maestranza_tomas_ayudado`;
-> la opción «cortar el gas» exige haber leído `nos_lista_guardados`; los textos de jefe y epílogo los pone en escena Claude.
+> la opción «cortar el gas» exige haber leído `nos_lista_guardados`; los textos del jefe los pone en escena Claude (el epílogo se omitió).
 
 
 **Alcance:** textos y datos narrativos para integrar por Claude. No modifica salas, puzzles, puertas, banderas ni mecánicas de la fase 1.  
@@ -340,7 +340,10 @@ Variantes cortas; Leo no habla:
 > **FIN DEL CAPÍTULO 5 — CENTRO DE NOS**  
 > Terminó. O eso dijeron.
 
-## 7. Epílogo — «Para Leo»
+## 7. Epílogo — «Para Leo» — OMITIDO
+
+> **OMITIDO por decisión de Chris (2026-11-30): el epílogo «Para Leo» ya no va en el juego.** El texto queda solo como registro histórico; no se implementa.
+
 
 Escena al amanecer, sin combate. La salida del Centro da a una vía tranquila. La luz del día cae sobre los rieles húmedos. Isabella lleva el collar de Leo y una caja pequeña; no hay una gata en sus brazos. Paz camina a su lado y no intenta llenar el silencio. Leo aparece unos pasos más adelante. Camina hacia la luz, se detiene, gira, maúlla una vez y se aleja. Isabella no la sigue.
 
@@ -450,7 +453,7 @@ En la arena, Ignacia no reemplaza a Paz en la ventaja opcional. Su línea al rec
 - [x] El vagón contiene únicamente el contenedor roto con `nos_muestra_vagon`; no hay pasajero, cuerpo, nota, munición ni otros objetos.
 - [x] El Dr. Elías subió al tren del viernes a las 6:30, coche 3, asiento 15, con la muestra sellada; su mordedura ocurrió en el laboratorio.
 - [x] Las fichas 17/08 y 04/11 sostienen el código 1708 sin convertir la fecha de traslado en la solución.
-- [x] El epílogo conserva las dos variantes aprobadas y termina con «Para Leo».
+- [ ] ~~El epílogo conserva las dos variantes aprobadas~~: **omitido por decisión de Chris (2026-11-30)**.
 
 ### IDs y estructura
 
