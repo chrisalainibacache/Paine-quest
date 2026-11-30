@@ -19,10 +19,63 @@ var _inside: Array[CameraZone] = []
 var _active: CameraZone
 
 
+## Objetos de pared o de techo: no estorban, no se les pone cuerpo sólido.
+const NOT_SOLID_PROPS := ["hanging_lamp", "wall_clock", "sodium_lamp", "travel_poster", "station_sign", "window_arch", "stain", "decal", "field_radio"]
+
+
 func _ready() -> void:
     for zone: CameraZone in find_children("*", "CameraZone", true, false):
         zone.player_entered.connect(_on_zone_entered)
         zone.player_exited.connect(_on_zone_exited)
+    _solidify_props()
+
+
+## Todo mueble apoyado en el piso (bancas, escaleras, carpas, tableros, barreras…) tiene que frenar a Isabella: a los que
+## no traen colisión propia se les agrega una caja del tamaño del objeto.
+func _solidify_props() -> void:
+    for group_name in ["Props", "DetailProps"]:
+        var group := get_node_or_null(group_name)
+        if group == null:
+            continue
+        for child in group.get_children():
+            var prop := child as Node3D
+            if prop == null or not prop.scene_file_path.begins_with("res://levels/kit/props/"):
+                continue
+            if NOT_SOLID_PROPS.has(prop.scene_file_path.get_file().get_basename()):
+                continue
+            var has_shape := false
+            for shape_node in prop.find_children("*", "CollisionShape3D", true, false):
+                var existing := shape_node as CollisionShape3D
+                if existing.shape != null and not existing.disabled:
+                    has_shape = true
+            if has_shape:
+                continue
+            var box := _prop_bounds(prop)
+            # Solo cosas que estorban: altas, con cuerpo y apoyadas en el piso (no colgadas de un muro o del techo).
+            if box.size == Vector3.ZERO or box.size.y < 0.4 or maxf(box.size.x, box.size.z) < 0.3 or box.position.y > 0.55:
+                continue
+            var body := StaticBody3D.new()
+            body.name = "AutoCollision"
+            var shape := CollisionShape3D.new()
+            var cube := BoxShape3D.new()
+            cube.size = Vector3(maxf(box.size.x, 0.25), box.size.y, maxf(box.size.z, 0.25))
+            shape.shape = cube
+            body.add_child(shape)
+            add_child(body)
+            body.global_position = box.get_center()
+
+
+func _prop_bounds(node: Node3D) -> AABB:
+    var merged := AABB()
+    var first := true
+    for mesh_node in node.find_children("*", "MeshInstance3D", true, false):
+        var mesh_instance := mesh_node as MeshInstance3D
+        if mesh_instance.mesh == null or not mesh_instance.visible:
+            continue
+        var box := mesh_instance.global_transform * mesh_instance.get_aabb()
+        merged = box if first else merged.merge(box)
+        first = false
+    return merged
 
 
 ## Posición y orientación donde aparece Isabella (Marker3D hijo de "Spawns").
