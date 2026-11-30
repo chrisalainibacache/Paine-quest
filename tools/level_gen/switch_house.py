@@ -1,6 +1,7 @@
 import sys, math, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from roomkit import *
+import detail
 T = "res://levels/tracks/%s.tscn"
 # Casa de cambios: sala segura con máquina de escribir, la nota del
 # maquinista y la salida a la vía hacia Santiago (fin del capítulo 2).
@@ -50,5 +51,6 @@ k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4,
 k.spawn("from_underpass", (-2.1, 0.05, 0.0), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Ya casi amanece, Isabella.', 'Leo: Guarda en la máquina antes de salir.'])
+detail.dress(k, -2.7, 2.7, -2.2, 2.2, H, theme="storage", seed=620, extra=10, avoid=[(0.0, 1.8, 1.3), (-0.6, 2.1, 1.3), (-1.2, -1.9, 1.3)])
 k.save(REPO + "/levels/tracks/switch_house.tscn")
 print("switch house ok")

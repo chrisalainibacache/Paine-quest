@@ -40,6 +40,13 @@ k.prop("SandbagsE1", "Props", "sandbags", (10.2, 0, -1.3), rot=(0, math.pi / 2, 
 k.prop("BarrierE", "Props", "barrier", (9.6, 0, 1.6), rot=(0, math.pi, 0))
 for i, (x, z, r) in enumerate([(-6.0, 1.3, 0.3), (-1.0, -1.5, 1.4), (3.4, 1.2, -0.7)]):
     luggage(k, "Luggage%d" % i, (x, 0, z), r)
+# Lo que dejó la fila de evacuados: bultos y restos a los costados del puente (el centro queda libre para caminar).
+_keep = [(10.2, -1.3), (9.6, 1.6), (-6.0, 1.3), (-1.0, -1.5), (3.4, 1.2), (-4.5, -1.6), (6.5, -1.7), (-2.4, 1.5), (7.2, -1.0), (2.5, 0.4), (-9.6, 0.0), (9.2, 0.0)]
+_pieces = ["crate", "oil_barrel", "sandbags", "tire", "cable_drum", "barrier", "crate", "oil_barrel", "tire", "sandbags", "extinguisher", "crate", "cable_drum", "oil_barrel"]
+_spots = [(-8.2, 1.7), (-8.0, -1.7), (-5.2, -1.75), (-3.2, 1.75), (-0.2, 1.75), (1.4, -1.75), (4.6, 1.75), (5.6, -1.75), (8.2, 1.75), (8.4, -1.75), (-2.0, -1.8), (0.9, 1.8), (7.4, 1.75), (-6.8, -1.8)]
+for _i, ((_x, _z), _scene) in enumerate(zip(_spots, _pieces)):
+    if all(abs(_x - ox) > 1.3 or abs(_z - oz) > 1.0 for ox, oz in _keep):
+        k.prop("Debris%d" % _i, "Props", _scene, (_x, 0.0, _z), rot=(0, 0.6 * _i, 0))
 k.decal("Pool", "blood_pool", (1.5, 0.02, -0.6), 1.4, "up")
 k.decal("Drag", "blood_drag", (5.0, 0.02, 0.6), (2.6, 0.9), "up", rot=0.2)
 k.decal("Oil", "oil_stain", (-3.5, 0.02, 0.4), 1.6, "up")
