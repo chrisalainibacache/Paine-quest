@@ -32,6 +32,6 @@ Pega todo esto como primer mensaje de un chat nuevo de Claude Code (repo `chrisa
 2. Reducir puntos «malos» de cámara: `nos_celdas` ~11 %, `patio_maniobras` ~9 %, `warehouse` ~7,5 %, `sala_locomotora` ~7 %; y los «NO ALCANZABLE» del `audit_cameras` (válvulas del cap. 2, tablero de fusibles del cap. 1, etc.).
 3. Poner la auditoría de cámaras (con umbral) y de sólidos en el CI.
 4. Integrar lo que suba ChatGPT en la rama `chatgpt/P20-cierre` (guía de pruebas `docs/QA_GUIA_PRUEBAS.md`, `AUDITORIA_CONTINUIDAD.md`, `AUDITORIA_LEO.md`, `guia_de_jugada.md`, `CREDITOS_TEXTO.md`): verificar hashes en GitHub y corregir lo que contradiga el motor; aplicar sus correcciones de textos que sean válidas.
-5. Créditos finales (`ui/title/credits_screen.gd`) con el texto aprobado; revisar licencias dudosas de `docs/MONETIZACION.md`.
+5. (Hecho: la pantalla de fin del cap. 5 ahora tiene el botón CRÉDITOS.) Créditos finales (`ui/title/credits_screen.gd`) con el texto aprobado; revisar licencias dudosas de `docs/MONETIZACION.md`.
 6. Afinar el jefe final y el del patio (daño de entorno: palanca de desvío/barril aún sin implementar en el del patio).
 7. Pulido: rendimiento en Android (salas grandes: atrio 18×14, patio de herramientas 24×18), brillo, audio.

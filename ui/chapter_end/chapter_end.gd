@@ -51,6 +51,12 @@ func _ready() -> void:
     $Summary.text = "Tiempo: %d:%02d     Notas encontradas: %d" % [minutes, seconds, GameState.documents.size()]
     $Buttons/Continue.visible = CHAPTER_STARTS.has(chapter + 1)
     $Buttons/Continue.pressed.connect(continue_to_next_chapter)
+    if chapter == 5:
+        # Fin del juego: el botón lleva a los créditos.
+        $Buttons/Continue.visible = true
+        $Buttons/Continue.text = "CRÉDITOS"
+        $Buttons/Continue.pressed.disconnect(continue_to_next_chapter)
+        $Buttons/Continue.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://ui/title/credits_screen.tscn"))
     $Buttons/Back.pressed.connect(func() -> void: get_tree().change_scene_to_file(TITLE_SCENE))
     modulate.a = 0.0
     create_tween().tween_property(self, "modulate:a", 1.0, 1.5)
