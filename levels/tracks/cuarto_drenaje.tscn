@@ -261,7 +261,7 @@ position = Vector3(-1.2, 0, -2.5)
 script = ExtResource("12_lever")
 puzzle = ExtResource("10_cap2_drain_v")
 lever_id = "bomba"
-reach = 1.2
+reach = 1.6
 unlock_id = "tracks_drain"
 
 [node name="GateLever" type="Node3D" parent="Interactables"]
@@ -269,7 +269,7 @@ position = Vector3(1.2, 0, -2.5)
 script = ExtResource("12_lever")
 puzzle = ExtResource("10_cap2_drain_v")
 lever_id = "compuerta"
-reach = 1.2
+reach = 1.6
 unlock_id = "tracks_drain"
 
 [node name="DrainNote" type="Node3D" parent="Interactables"]

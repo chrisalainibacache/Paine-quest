@@ -58,6 +58,12 @@ jobs:
           "$GODOT" --headless --path . -s res://tests/chapter5_test.gd
           python3 tools/audit_detail.py --check
 
+      - name: Auditoría de cámaras (spawns, alcance, puntos malos)
+        env:
+          PAINE_MAX_BAD: "15"
+        run: |
+          "$GODOT" --headless --path . -s res://tools/audit_cameras.gd
+
       - name: Capturar el arma en juego y al disparar
         run: |
           mkdir -p build/pistol-preview

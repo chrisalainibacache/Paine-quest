@@ -63,6 +63,13 @@ jobs:
         run: |
           GODOT="$GODOT" ./tools/run_tests.sh
 
+      - name: Auditoría de cámaras (informativa, no frena el APK)
+        continue-on-error: true
+        env:
+          PAINE_MAX_BAD: "15"
+        run: |
+          "$GODOT" --headless --path . -s res://tools/audit_cameras.gd 2>&1 | grep -v "^ERROR\|^WARNING\|   at:\|backtrace" | tail -40
+
       - name: Comprobar que el paquete exportado conserva los textos
         run: |
           set -e

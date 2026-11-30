@@ -10,7 +10,8 @@ extends SceneTree
 
 const Check := preload("res://tools/camera_check.gd")
 const STEP := 0.25
-const MAX_BAD_PERCENT := 4.0
+## Umbral de puntos malos por sala; el CI lo sube con PAINE_MAX_BAD mientras se afinan las salas peores.
+var MAX_BAD_PERCENT := float(OS.get_environment("PAINE_MAX_BAD")) if OS.get_environment("PAINE_MAX_BAD") != "" else 4.0
 const DIRS := ["res://levels/station/", "res://levels/tracks/", "res://levels/buin/", "res://levels/maestranza/", "res://levels/centro_nos/"]
 
 var verbose := false

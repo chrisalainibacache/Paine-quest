@@ -10,7 +10,7 @@ me = "nos_pasillo_tecnico"
 link(k, me, "W", 0.0, "nos_atrio", prompt="VOLVER", marker="ATRIO")
 link(k, me, "E", 0.0, "nos_control_contencion", prompt="ABRIR", lock_id="nos_atajo_control", one_way=True, origin=False)
 sk = loft(k, 1.5, side="E", depth=1.4, slab=2.6, name="Cables")
-k.pickup("CablesAmmo", (k._loft[2], 1.5, -1.2), "ammo_shells", 4)
+k.pickup("CablesAmmo", (k._loft[2], 1.5, -0.8), "ammo_shells", 4)
 S = Slots(k, skip_n=sk, step=2.4)
 for i, (lbl, w_) in enumerate((("BANDEJA DE CABLES", 1.6), ("TUBERÍA DE RETORNO", 1.4), ("PUERTA CORTAFUEGO", 1.2))):
     w, pos = S.next(); p = fix(k, w, pos, "Service%d" % i, lbl, w=w_, h=1.8 if i else 1.3, mat="metal")
