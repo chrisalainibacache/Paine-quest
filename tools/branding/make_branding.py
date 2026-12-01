@@ -286,7 +286,7 @@ def wordmark(im, text, cx, y, size, spacing_ratio=0.16, underline=True):
 
 # --- ícono de Paine: arte clave (Isabella y Leo en la vía al atardecer) + título ---
 def key_icon(size, text=True):
-    crop = ART.crop((1130, 30, 1130 + 770, 30 + 770)).resize((size, size), Image.LANCZOS)
+    crop = ART.crop((1170, 111, 1170 + 710, 111 + 710)).resize((size, size), Image.LANCZOS)
     im = bottom_shade(vignette(crop.convert("RGBA"), 1.5), 0.50, 0.92)
     if text:
         wordmark(im, "PAINE", size / 2, size * 0.70, int(size * 0.17), 0.14, underline=True)
@@ -295,10 +295,10 @@ def key_icon(size, text=True):
 key_icon(512).convert("RGB").save(os.path.join(OUT, "icon_512.png"))
 key_icon(192).convert("RGB").save(os.path.join(OUT, "icon_192.png"))
 # ícono adaptativo de Android: fondo = arte; primer plano = solo el título dentro de la zona segura (66 %)
-crop_bg = ART.crop((1130, 30, 1130 + 770, 30 + 770)).resize((432, 432), Image.LANCZOS)
+crop_bg = ART.crop((1170, 111, 1170 + 710, 111 + 710)).resize((432, 432), Image.LANCZOS)
 vignette(bottom_shade(crop_bg.convert("RGBA"), 0.5, 0.85), 1.5).convert("RGB").save(os.path.join(OUT, "icon_bg_432.png"))
 fgi = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
-wordmark(fgi, "PAINE", 216, 432 * 0.66, int(432 * 0.105), 0.14, underline=True)
+wordmark(fgi, "PAINE", 216, 432 * 0.595, int(432 * 0.088), 0.12, underline=True)
 fgi.save(os.path.join(OUT, "icon_fg_432.png"))
 
 # --- gráfico de funciones de Google Play (1024x500): arte clave + título + estudio ---
