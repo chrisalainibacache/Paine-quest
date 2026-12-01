@@ -197,3 +197,22 @@ los cambios de luz o de geometría «no hacen nada» y los colores se estropean.
   y «fog» (niebla más suave).
 - Los árboles de Poly Haven pesan millones de triángulos: se simplifican con gltf-transform (tools/prerender/buin_fields_scene.py lo hace solo).
 
+
+
+10. COLA DE RENDER Y LECCIONES (diciembre 2026)
+-----------------------------------------------
+- Hoy tienen fondo prerenderizado: capítulo 1 (andén norte, sala de espera, boletería, oficina del jefe, bodega, pasillo de servicio,
+  baños, cabina de señales, sala de máquinas), capítulo 2 (vía norte, convoy, tren descarrilado, casilla, cuarto de drenaje, sala de
+  locomotora, interior del vagón, pasarela del convoy), capítulo 3 (todas las salas) y las salas de los capítulos 4 y 5 que figuren en
+  assets/backgrounds/. Sin fondo (se ven en vivo): andén sur, paso subterráneo, galpón de carga (salieron mal), patios de la Maestranza y
+  sala de aislamiento (pendientes).
+- Cola: `GODOT=... PAINE_EXPOSURE=2.0 tools/prerender/render_queue.sh carpeta/sala ...` (borra la carpeta de la sala, renderiza todas las
+  cámaras, importa y pone compresión CON PÉRDIDA, que deja el APK ~4 veces más liviano). ~1-4 min por cámara en CPU.
+  Correrla como tarea con seguimiento (run_in_background): si se lanza «suelta» con nohup, el sistema la mata al cambiar el entorno.
+- Antes de renderizar una sala nueva: agregarla a SCATTER de tools/prerender/room_details.py (tema: casilla, oficina, industrial, medico, galpon,
+  vias, tunel, vagon, campo, viña, militar), correr `edge_slots.gd -- sala` y `python3 tools/prerender/room_details.py sala`.
+- Salas grandes u oscuras salen negras: subir PAINE_EXPOSURE (2.0–2.6). Salas con piso de madera clara salen quemadas: bajarla (0.6–0.8).
+- Exteriores (puente, retén): el «vacío» se tapa con una escena de paisaje propia (tools/prerender/buin_bridge_scene.py y
+  buin_checkpoint_scene.py: río, terraplenes con rampa, árboles, cerros y niebla). OJO: MeshInstance3D usa `material_override`,
+  no `surface_material_override_0` (el escritor de .tscn lo ignora).
+- Revisar siempre una imagen de cada sala antes de subir (negras, quemadas o con la sala diminuta al centro = descartar).
