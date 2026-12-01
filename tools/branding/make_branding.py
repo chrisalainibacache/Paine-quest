@@ -282,12 +282,7 @@ def wordmark(im, text, cx, y, size, spacing_ratio=0.16, underline=True):
     return w
 
 
-logo().save(os.path.join(OUT, "doc_games_logo.png"))
-sp_ = fog(Image.new("RGBA", (1280, 720), (6, 7, 9, 255)), 0.45)
-sp_ = vignette(sp_, 1.3)
-lg = logo(1100, 440).resize((900, 360), Image.LANCZOS)
-sp_.alpha_composite(lg, ((1280 - 900) // 2, (720 - 360) // 2))
-sp_.convert("RGB").save(os.path.join(OUT, "doc_games_splash.png"))
+# El logo oficial de Doc Games (el elegido por Chris) lo prepara tools/branding/prepare_doc_games_logo.py
 
 # --- ícono de Paine: arte clave (Isabella y Leo en la vía al atardecer) + título ---
 def key_icon(size, text=True):
@@ -322,9 +317,10 @@ dd = ImageDraw.Draw(wide)
 tag = font(26, "Regular")
 t1 = "TERROR DE SUPERVIVENCIA"
 spaced(dd, (290 - text_width(dd, t1, tag, 4) / 2, 345), t1, tag, BONE, 4)
-bd = monogram(84)
-wide.alpha_composite(bd, (28, 500 - 84 - 22))
-spaced(dd, (28 + 84 + 14, 500 - 84 - 22 + 22), "DOC GAMES", font(26, "Bold"), BONE, 5)
-spaced(dd, (28 + 84 + 14, 500 - 84 - 22 + 52), "presenta", font(20, "Regular"), (200, 192, 170), 3)
+emb = Image.open(os.path.join(OUT, "doc_games_logo.png")).convert("RGBA")
+emb.thumbnail((110, 120), Image.LANCZOS)
+wide.alpha_composite(emb, (24, 500 - emb.size[1] - 14))
+spaced(dd, (24 + emb.size[0] + 12, 500 - emb.size[1] - 14 + 38), "DOC GAMES", font(26, "Bold"), BONE, 5)
+spaced(dd, (24 + emb.size[0] + 12, 500 - emb.size[1] - 14 + 70), "presenta", font(20, "Regular"), (200, 192, 170), 3)
 wide.convert("RGB").save(os.path.join(OUT, "feature_graphic_1024x500.png"))
 print("listo:", sorted(os.listdir(OUT)))
