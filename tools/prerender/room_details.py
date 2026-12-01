@@ -239,18 +239,132 @@ def scatter_items(room: str) -> list:
     return [(m, (x, y, z), yaw, sc) for (x, y, z, m, yaw, sc) in chosen]
 
 
+# --- Paquetes nuevos de Chris (basura, metro PSX, autos, bosque): piezas sueltas en render_src/packs/ (ver split_packs.gd) ---
+PK = "res://render_src/packs/"
+
+
+def model_res(s, model: str):
+    """Ruta del modelo: «pk:trash/Nombre» y «pk:forest/Nombre» son piezas partidas (.scn); «pk:cars/Car_01» es el .glb original."""
+    if model.startswith("pk:"):
+        kind, name = model[3:].split("/")
+        if kind == "cars":
+            return s.res(PK + "raw/cars/%s.glb" % name, "PackedScene")
+        return s.res(PK + "pieces/%s/%s.scn" % (kind, name), "PackedScene")
+    return s.res(PH % (model, model), "PackedScene")
+
+
+TRASH_PUBLICA = ["TrashBag_1", "TrashBag_2", "CardboardBox_1", "CardboardBox_2", "CardboardBox_3", "Can_1", "Can_3", "Can_5", "Can_2_Crushed", "Can_6_Crushed",
+                 "GlassBottle_1_Broken", "GlassBottle_2", "GlassBottle_3_Broken", "WaterBottle", "Coffee_Cup_Crushed", "Soda_Cup_Crushed", "Chip_Bag_1",
+                 "Chip_Bag_3", "Paper_Bag_1", "Paper_Bag_3", "Fry_Container", "Tin_2", "Pills_1", "Wooden_Plank_2", "ShampooBottle", "SoapBottle"]
+TRASH_DECALS = ["Litter_1", "Litter_2", "News_1", "News_2", "News_3", "Paper_1", "Paper_2", "Glass_Shards_1", "Glass_Shards_2", "Flat_Can_1", "Flat_Can_3"]
+TRASH_ESCOMBROS = ["Concrete_Debris_1", "Concrete_Debris_2", "Cinder_Block_1", "Cinder_Block_2", "Brick_1", "Brick_2", "Sheet_Metal_1", "Sheet_Metal_2", "Rebar",
+                   "Wooden_Plank_1", "Wooden_Plank_3", "Wheel_1", "Wheel_2", "Barriar", "GasCan", "CardboardBox_2", "TrashBag_2"]
+# sala -> (mezcla, cantidad): lugares donde se nota que los infectados arrasaron todo (basura, cajas y vidrios tirados, escombros)
+TRASH_ROOMS = {
+    "waiting_room": ("publica", 14), "ticket_office": ("publica", 10), "station": ("publica", 14), "service_corridor": ("publica", 8), "storeroom": ("publica", 7),
+    "south_platform": ("publica", 12), "bridge": ("publica", 10), "checkpoint": ("publica", 12), "patio_cosecha": ("publica", 12), "canal_riego": ("publica", 6),
+    "caseta_bomba": ("publica", 6), "pasarela_convoy": ("publica", 6), "pasarela_vina": ("publica", 6), "shed": ("publica", 10), "warehouse": ("publica", 10),
+    "maestranza_acceso": ("publica", 12), "maestranza_guardia": ("publica", 8), "maestranza_oficina": ("publica", 8), "maestranza_enfermeria": ("publica", 8),
+    "maestranza_vestuario": ("publica", 8), "maestranza_cuarentena_tomas": ("publica", 6), "maestranza_pasillo_cuarentena": ("publica", 8),
+    "maestranza_puesto_sanitario": ("publica", 8), "nos_atrio": ("publica", 14), "nos_archivo": ("publica", 8), "nos_enfermeria": ("publica", 8),
+    "nos_laboratorio_humedo": ("publica", 8), "nos_mortuorio": ("publica", 6), "nos_quirofano": ("publica", 6), "nos_sala_muestras": ("publica", 6),
+    "nos_camara_fria": ("publica", 5), "maestranza_taller": ("escombros", 8), "maestranza_cuarto_herramientas": ("escombros", 6), "maestranza_fosa": ("escombros", 10),
+    "nos_celdas": ("escombros", 8), "nos_control_contencion": ("escombros", 8), "nos_transferencia": ("escombros", 8), "nos_pasillo_tecnico": ("escombros", 8),
+    "nos_preaislamiento": ("escombros", 6), "nos_anden_vagon": ("escombros", 8), "sala_locomotora": ("escombros", 8), "cuarto_drenaje": ("escombros", 8),
+    "wagon_interior": ("publica", 6), "galpon_carga": ("escombros", 10), "underpass": ("publica", 6),
+}
+# piezas del metro (estación): sala -> [(pieza, cuántas, altura sobre el piso)]
+METRO_ROOMS = {
+    "ticket_office": [("automatic_ticket_gate", 2, 0.0), ("ticket_machine", 1, 0.0), ("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
+    "waiting_room": [("Chair", 2, 0.0), ("Vending_machine", 1, 0.0), ("metro_map", 1, 1.2), ("trash_can", 1, 0.0)],
+    "station": [("Vending_machine", 1, 0.0), ("ticket_machine", 1, 0.0), ("Chair", 1, 0.0), ("metro_map", 1, 1.2)],
+    "south_platform": [("Chair", 2, 0.0), ("trash_can", 1, 0.0), ("Poster_02", 1, 1.0)],
+    "service_corridor": [("trash_can", 1, 0.0)],
+}
+
+
+def _slots(room: str):
+    """(bordes pegados a muros, zonas a dejar libres, piso caminable). Si la sala no tiene bordes, se usa el piso cercano a los muros."""
+    import json
+    import random
+    path = ROOT + "/render_src/slots/%s.json" % room
+    if not os.path.exists(path):
+        return [], [], []
+    d = json.load(open(path))
+    floor = d.get("floor", [])
+    slots = d["slots"][:]
+    if len(slots) < 6:
+        rnd = random.Random("slots-" + room)
+        slots += [{"x": c["x"], "y": c["y"], "z": c["z"], "yaw": rnd.uniform(0, 6.28)} for c in floor if c["d"] <= 1]
+    return slots, d["keep_out"], floor
+
+
+def extras_items(room: str, taken: list = ()) -> list:
+    """Basura, escombros y piezas del metro de una sala (no tocan puertas, ítems ni apariciones). Devuelve [(modelo, pos, giro, escala)]."""
+    import random
+    rng = random.Random("extras-" + room)
+    slots, keep, floor = _slots(room)
+    rng.shuffle(slots)
+    rng.shuffle(floor)
+    used = [(c[0], c[2]) for c in taken]
+    out = []
+
+    def free(sl, r):
+        return (not any(math.hypot(sl["x"] - k[0], sl["z"] - k[1]) < KEEP_OUT for k in keep)
+                and not any(math.hypot(sl["x"] - ux, sl["z"] - uz) < r for ux, uz in used))
+
+    def put(model, sl, r, scale=1.0, dy=0.0, jitter=0.35):
+        x, z = sl["x"] + rng.uniform(-jitter, jitter), sl["z"] + rng.uniform(-jitter, jitter)
+        out.append((model, (x, sl["y"] + dy, z), sl["yaw"] + rng.uniform(-0.6, 0.6), scale))
+        used.append((x, z))
+
+    for piece, count, dy in METRO_ROOMS.get(room, []):
+        n = 0
+        for sl in slots:
+            if n >= count:
+                break
+            if free(sl, 1.4):
+                put("pk:metro/" + piece, sl, 1.4, 1.0, dy, 0.1)
+                n += 1
+    if room in TRASH_ROOMS:
+        mix, count = TRASH_ROOMS[room]
+        pool = TRASH_ESCOMBROS if mix == "escombros" else TRASH_PUBLICA
+        n = 0
+        # un tercio de la basura va al centro de la sala (papeles, vidrios y latas regados por el piso)
+        for fl in floor:
+            if n >= count // 3:
+                break
+            sl = {"x": fl["x"], "y": fl["y"], "z": fl["z"], "yaw": rng.uniform(0, 6.28)}
+            if fl["d"] >= 2 and free(sl, 1.3):
+                put("pk:trash/" + rng.choice(TRASH_DECALS + ["Can_2_Crushed", "Coffee_Cup_Crushed", "Chip_Bag_2", "Paper_Bag_2"]), sl, 1.3,
+                    rng.uniform(0.9, 1.4), 0.012, 0.2)
+                n += 1
+        for sl in slots:
+            if n >= count:
+                break
+            if not free(sl, 0.9):
+                continue
+            if rng.random() < 0.38:
+                put("pk:trash/" + rng.choice(TRASH_DECALS), sl, 0.9, rng.uniform(0.9, 1.5), 0.012, 0.6)
+            else:
+                put("pk:trash/" + rng.choice(pool), sl, 0.9, rng.uniform(0.85, 1.25), 0.0, 0.5)
+            n += 1
+    return out
+
+
 def build(room: str) -> None:
     items, lights = ROOMS.get(room, ([], []))
     items = list(items)
     if room in SCATTER:
         items += scatter_items(room)
+    items += extras_items(room, [(pos[0], pos[1], pos[2]) for _, pos, _, _ in items])
     s = Scene()
     s.node("%sDetail" % "".join(w.capitalize() for w in room.split("_")), "Node3D")
     for i, (model, pos, yaw, scale) in enumerate(items):
         p = {"position": v3(pos), "rotation": v3((0, yaw, 0))}
         if abs(scale - 1.0) > 1e-3:
             p["scale"] = v3((scale,) * 3)
-        s.node("%s_%d" % (model, i), None, ".", instance=s.res(PH % (model, model), "PackedScene"), **p)
+        s.node("%s_%d" % (model.replace("pk:", "").replace("/", "_"), i), None, ".", instance=model_res(s, model), **p)
     for i, (pos, color, energy, rng) in enumerate(lights):
         s.node("ExtraLight%d" % i, "OmniLight3D", ".", position=v3(pos), light_color=col(color),
                light_energy=str(energy), omni_range=str(rng), shadow_enabled="true")

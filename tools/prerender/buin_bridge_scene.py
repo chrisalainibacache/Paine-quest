@@ -6,7 +6,7 @@ Uso: python3 tools/prerender/buin_bridge_scene.py
 """
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from room_details import ROOT, PH, scatter_items
+from room_details import ROOT, PH, scatter_items, extras_items, model_res
 from tscn import Scene, v3, col
 
 PI = math.pi
@@ -22,9 +22,18 @@ def box(name, pos, size, mat):
 
 
 def ph(name, pos, yaw=0.0, sc=1.0):
-    path = (LITE % name) if name in ("tree_small_02", "island_tree_01", "island_tree_02", "shrub_01") else (PH % (name, name))
-    s.node("%s_%d" % (name, len(s.nodes)), None, ".", instance=s.res(path, "PackedScene"),
+    if name.startswith("pk:"):
+        inst = model_res(s, name)
+    else:
+        path = (LITE % name) if name in ("tree_small_02", "island_tree_01", "island_tree_02", "shrub_01") else (PH % (name, name))
+        inst = s.res(path, "PackedScene")
+    s.node("%s_%d" % (name.replace("pk:", "").replace("/", "_"), len(s.nodes)), None, ".", instance=inst,
            position=v3(pos), rotation=v3((0, yaw, 0)), scale=v3((sc,) * 3))
+
+
+FOREST = ["pk:forest/Spurce_1", "pk:forest/Spurce_2", "pk:forest/Pine_1", "pk:forest/Pine_2", "pk:forest/Spurce_3"]
+UNDERGROWTH = ["pk:forest/Fern", "pk:forest/Fern", "pk:forest/BlueberryBush", "pk:forest/Stump_2", "pk:forest/Stump_3", "pk:forest/Log_1", "pk:forest/Log_4",
+               "pk:forest/StumpWithMushroom", "pk:forest/Mushroom_1", "pk:forest/PieceOfWood"]
 
 
 water = s.subres("StandardMaterial3D", {"albedo_color": col((0.16, 0.22, 0.2)), "roughness": "0.15", "metallic": "0.3"})
@@ -54,10 +63,12 @@ trees = ["tree_small_02", "island_tree_01", "island_tree_02"]
 for i in range(36):   # árboles de la llanura (a los lados del río y en las orillas)
     x = rng.uniform(-60, 60)
     z = rng.choice((-1, 1)) * rng.uniform(14, 60)
-    ph(rng.choice(trees), (x, GY, z), rng.uniform(0, 2 * PI), rng.uniform(2.2, 3.6))
+    ph(rng.choice(FOREST) if rng.random() < 0.75 else rng.choice(trees), (x, GY, z), rng.uniform(0, 2 * PI), rng.uniform(1.6, 2.6))
 for sx in (-1, 1):
     for i in range(12):   # árboles sobre el terraplén, más allá del puente
-        ph(rng.choice(trees), (sx * rng.uniform(16, 50), 0.0, rng.choice((-1, 1)) * rng.uniform(4.5, 7)), rng.uniform(0, 2 * PI), rng.uniform(1.4, 2.2))
+        ph(rng.choice(FOREST) if rng.random() < 0.75 else rng.choice(trees), (sx * rng.uniform(16, 50), 0.0, rng.choice((-1, 1)) * rng.uniform(4.5, 7)), rng.uniform(0, 2 * PI), rng.uniform(1.0, 1.7))
+    for i in range(18):   # sotobosque pegado a la vía, sobre el terraplén (helechos, tocones, troncos caídos, hongos)
+        ph(rng.choice(UNDERGROWTH), (sx * rng.uniform(12.5, 40), 0.0, rng.choice((-1, 1)) * rng.uniform(2.7, 4.6)), rng.uniform(0, 2 * PI), rng.uniform(1.2, 2.4))
     for i in range(26):
         ph(rng.choice(["grass_medium_01", "grass_bermuda_01", "shrub_01", "weed_plant_02"]),
            (sx * rng.uniform(11.8, 44), 0.0, rng.choice((-1, 1)) * rng.uniform(2.6, 4.4)), rng.uniform(0, 2 * PI), rng.uniform(0.8, 1.6))
@@ -68,7 +79,8 @@ for i in range(6):    # cerros lejanos, tapados por la neblina
     s.node("Hills%d" % i, None, ".", instance=s.res(PH % ("mountainside", "mountainside"), "PackedScene"),
            position=v3((-110 + i * 45, -9.0, -105 if i % 2 else 105)), rotation=v3((0, 0 if i % 2 else PI, 0)), scale=v3((12, 12, 12)))
 # Detalle repartido sobre el tablero (cajas, bidones...).
-for i, (m, pos, yaw, sc) in enumerate(scatter_items("bridge")):
+_deck = scatter_items("bridge")
+for i, (m, pos, yaw, sc) in enumerate(_deck + extras_items("bridge", [(p[0], p[1], p[2]) for _, p, _, _ in _deck])):
     ph(m, pos, yaw, sc)
 s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 7.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="4.0", omni_range="34.0", shadow_enabled="false")
 s.node("SkyFill", "DirectionalLight3D", ".", rotation=v3((-1.2, 0.8, 0.0)), light_color=col((0.85, 0.9, 1.0)), light_energy="0.9", shadow_enabled="false")

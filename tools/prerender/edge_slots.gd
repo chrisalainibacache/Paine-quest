@@ -53,8 +53,23 @@ func _run() -> void:
                     continue
                 slots.append({"x": cell.x * STEP + dir.x * 0.2, "y": y, "z": cell.y * STEP + dir.y * 0.2,
                     "yaw": atan2(-dir.x, -dir.y)})
+        # Piso caminable con la distancia (en celdas, hasta 3) al muro o al vacío más cercano: sirve para repartir basura al centro y,
+        # en salas chicas sin «bordes», las piezas grandes pegadas a las paredes.
+        var floor_cells: Array = []
+        for cell: Vector2i in walk:
+            var d := 3
+            for r in range(1, 4):
+                var near := false
+                for dx in range(-r, r + 1):
+                    for dz in range(-r, r + 1):
+                        if not walk.has(cell + Vector2i(dx, dz)):
+                            near = true
+                if near:
+                    d = r - 1
+                    break
+            floor_cells.append({"x": cell.x * STEP, "y": walk[cell], "z": cell.y * STEP, "d": d})
         var file := FileAccess.open("res://render_src/slots/%s.json" % room_name, FileAccess.WRITE)
-        file.store_string(JSON.stringify({"slots": slots, "keep_out": keep_out}))
+        file.store_string(JSON.stringify({"slots": slots, "keep_out": keep_out, "floor": floor_cells}))
         file.close()
         print("%s: %d bordes, %d zonas libres" % [room_name, slots.size(), keep_out.size()])
         room.queue_free()

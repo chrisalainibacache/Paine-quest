@@ -7,6 +7,8 @@ Antes: python3 tools/prerender/fetch_polyhaven.py tree_small_02 island_tree_01 i
 import math, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "level_gen"))
 from tscn import Scene, v3, col, fmt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from room_details import model_res, extras_items
 
 import subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -36,13 +38,20 @@ def build(room, x0, x1, z0, z1, extra_rows=False):
     s.node("%sDetail" % room.capitalize(), "Node3D", **{"metadata/hide": "[%s]" % ", ".join('"%s"' % h for h in hide), "metadata/sky": "true", "metadata/fog": "0.004"})
 
     def ph(name, pos, yaw=0.0, sc=1.0):
-        path = ("res://render_src/polyhaven_lite/%s.glb" % name) if name in LITE else (PH % (name, name))
-        s.node("%s_%d" % (name, len(s.nodes)), None, ".", instance=s.res(path, "PackedScene"),
+        if name.startswith("pk:"):
+            inst = model_res(s, name)
+        else:
+            path = ("res://render_src/polyhaven_lite/%s.glb" % name) if name in LITE else (PH % (name, name))
+            inst = s.res(path, "PackedScene")
+        s.node("%s_%d" % (name.replace("pk:", "").replace("/", "_"), len(s.nodes)), None, ".", instance=inst,
                position=v3(pos), rotation=v3((0, yaw, 0)), scale=v3((sc,) * 3))
 
     W = x1 - x0
     # Árboles a los lados (norte y sur), por delante de los cerros.
-    trees = ["tree_small_02", "island_tree_01", "island_tree_02"]
+    forest = ["pk:forest/Spurce_1", "pk:forest/Spurce_2", "pk:forest/Pine_1", "pk:forest/Pine_2", "pk:forest/Spurce_3"]
+    trees = ["tree_small_02", "island_tree_01", "island_tree_02"] + forest * 2          # mezcla: olivos y pinos/abetos del paquete de bosque
+    under = ["pk:forest/Fern", "pk:forest/Fern", "pk:forest/BlueberryBush", "pk:forest/Stump_2", "pk:forest/Stump_3", "pk:forest/Log_1", "pk:forest/Log_4",
+             "pk:forest/StumpWithMushroom", "pk:forest/Mushroom_1", "pk:forest/PieceOfWood"]
     for side in (-1, 1):
         for i in range(7):
             x = x0 - 3 + i * ((W + 6) / 6) + rng.uniform(-1.2, 1.2)
@@ -81,6 +90,13 @@ def build(room, x0, x1, z0, z1, extra_rows=False):
         for j, zz in enumerate((z0 - 3.0, z0 - 5.0, z1 + 3.0, z1 + 5.0)):
             for xx in (-6.0, 2.0):
                 s.node("OuterVines%d_%d" % (j, int(xx)), None, ".", instance=s.res(vine, "PackedScene"), position=v3((xx, 0.0, zz)))
+    # Sotobosque (helechos, tocones, troncos caídos) por fuera del cerco, y un par de autos abandonados en el camino junto a los portones.
+    for i in range(34):
+        side = rng.choice((-1, 1))
+        z = (z0 - rng.uniform(0.8, 7.0)) if side < 0 else (z1 + rng.uniform(0.8, 7.0))
+        ph(rng.choice(under), (rng.uniform(x0 - 6, x1 + 6), 0.0, z), rng.uniform(0, 2 * PI), rng.uniform(1.2, 2.4))
+    for name, ax, az, ay in (("pk:cars/Car_03", x1 + 3.5, 1.4, 0.35), ("pk:cars/Car_05", x0 - 4.5, -1.2, 2.9)):
+        ph(name, (ax, 0.0, az), ay, 1.0)
     # Luz de amanecer: el Sol del juego ya proyecta sombras; un relleno cálido bajo y niebla suave con luz.
     s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 6.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="5.0",
            omni_range="30.0", shadow_enabled="false")
