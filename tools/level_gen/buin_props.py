@@ -74,7 +74,7 @@ s.save(OUT + "sandbags.tscn")
 # --- Carpa militar (4 x 3 m), abierta por el frente (+Z).
 s = Scene(); s.node("ArmyTent", "Node3D")
 for side in (1, -1):
-    blk(s, "Roof%s" % ("L" if side > 0 else "R"), (side * 1.0, 2.0, 0), (2.3, 0.05, 3.0), "canvas", solid=False, rot=(0, 0, side * 0.55))
+    blk(s, "Roof%s" % ("L" if side > 0 else "R"), (side * 1.0, 2.0, 0), (2.3, 0.05, 3.0), "canvas", solid=False, rot=(0, 0, -side * 0.55))
     blk(s, "Wall%s" % ("L" if side > 0 else "R"), (side * 1.95, 0.75, 0), (0.05, 1.5, 3.0), "canvas")
 blk(s, "Back", (0, 1.2, -1.5), (3.9, 2.4, 0.05), "canvas")
 blk(s, "Ridge", (0, 2.55, 0), (0.08, 0.08, 3.1), "wood", solid=False)

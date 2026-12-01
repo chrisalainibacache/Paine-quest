@@ -11,7 +11,7 @@
 
 [node name="RoofL" type="StaticBody3D" parent="."]
 position = Vector3(1, 2, 0)
-rotation = Vector3(0, 0, 0.55)
+rotation = Vector3(0, 0, -0.55)
 script = ExtResource("1_kit_block")
 size = Vector3(2.3, 0.05, 3)
 surface = ExtResource("2_canvas")
@@ -25,7 +25,7 @@ surface = ExtResource("2_canvas")
 
 [node name="RoofR" type="StaticBody3D" parent="."]
 position = Vector3(-1, 2, 0)
-rotation = Vector3(0, 0, -0.55)
+rotation = Vector3(0, 0, 0.55)
 script = ExtResource("1_kit_block")
 size = Vector3(2.3, 0.05, 3)
 surface = ExtResource("2_canvas")
