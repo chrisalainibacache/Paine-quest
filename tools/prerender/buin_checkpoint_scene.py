@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from room_details import ROOT, PH, scatter_items, extras_items, model_res
 from tscn import Scene, v3, col
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline import skyline
+from skyline import skyline, panorama
 
 PI = math.pi
 LITE = "res://render_src/polyhaven_lite/%s.glb"
@@ -68,6 +68,6 @@ for i, (m, pos, yaw, sc) in enumerate(_deck + extras_items("checkpoint", [(p[0],
 s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 7.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="4.0", omni_range="30.0", shadow_enabled="false")
 s.node("SkyFill", "DirectionalLight3D", ".", rotation=v3((-1.2, 0.8, 0.0)), light_color=col((0.85, 0.9, 1.0)), light_energy="0.9", shadow_enabled="false")
 os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
-skyline(s, 6, -0.5, radius=240, north=math.pi, arc=3.2)
+panorama(s, -0.5, north=math.pi)
 s.save(ROOT + "/render_src/scenes/checkpoint_detail.tscn")
 print("detalle checkpoint:", len(s.nodes), "nodos")

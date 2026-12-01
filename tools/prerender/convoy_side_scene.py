@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "level_gen"))
 from tscn import Scene, v3, col, fmt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skyline import skyline
+from skyline import skyline, panorama
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PH = "res://render_src/polyhaven/%s/%s_1k.gltf"
@@ -62,6 +62,6 @@ s.node("Smoke", "FogVolume", ".", position=v3((6.0, 2.2, 0.5)), size=v3((16.0, 5
        material=s.subres("FogMaterial", {"density": "0.45", "albedo": col((0.26, 0.24, 0.24)), "emission": col((0.1, 0.04, 0.02)),
                                          "height_falloff": "0.35", "edge_fade": "0.5"}))
 os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
-skyline(s, 8, 0.0, radius=240, north=-math.pi / 2, arc=3.2)
+panorama(s, 0.0, north=-math.pi / 2)
 s.save(ROOT + "/render_src/scenes/convoy_side_detail.tscn")
 print("detalle convoy_side: %d nodos" % len(s.nodes))

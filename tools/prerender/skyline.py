@@ -41,3 +41,48 @@ def skyline(s, seed: int, ground_y: float = 0.0, radius: float = 240.0, north: f
         s.node("Smoke%d" % k, "MeshInstance3D", ".", position=v3((math.cos(az) * r, ground_y + 70, math.sin(az) * r)),
                rotation=v3((rng.uniform(-0.1, 0.1), 0.0, rng.uniform(-0.18, 0.18))),
                mesh=s.subres("CylinderMesh", {"top_radius": "16.0", "bottom_radius": "5.0", "height": "150.0", "radial_segments": "10"}), material_override=smoke)
+
+
+def panorama(s, ground_y: float = 0.0, north: float = -math.pi / 2, far_ground: bool = True, radius: float = 520.0) -> None:
+    """Fondo de ciudad en ruinas (imagen elegida por Chris: tools/prerender/backdrops/ciudad_destruida.jpg) como tres paneles lejanos con la niebla
+    desactivada y un cielo nublado gris alrededor (en vez del cielo celeste vacío). Los paneles se desvanecen hacia el suelo."""
+    import os
+    import numpy as np
+    from PIL import Image
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    out_dir = root + "/render_src/backdrops"
+    os.makedirs(out_dir, exist_ok=True)
+    out = out_dir + "/ciudad.png"
+    if not os.path.exists(out):
+        im = Image.open(root + "/tools/prerender/backdrops/ciudad_destruida.jpg").convert("RGB").crop((0, 0, 1024, 330))
+        a = np.asarray(im).astype(np.float32)
+        haze = np.array([150.0, 158.0, 168.0])
+        a = a * 0.72 + haze * 0.28                                   # bruma de la distancia
+        alpha = np.ones(a.shape[:2], np.float32)
+        for y in range(a.shape[0]):                                  # se desvanece hacia abajo (el suelo del render la recibe)
+            f = (y - 215) / 115.0
+            if f > 0:
+                alpha[y, :] = max(0.0, 1.0 - f)
+        for x in range(60):                                          # bordes laterales suaves
+            alpha[:, x] *= x / 60.0
+            alpha[:, -1 - x] *= x / 60.0
+        rgba = np.dstack([a, alpha * 255.0]).clip(0, 255).astype(np.uint8)
+        Image.fromarray(rgba, "RGBA").save(out)
+    tex = s.res("res://render_src/backdrops/ciudad.png", "Texture2D")
+    w = 2.0 * radius * math.tan(math.radians(31.0))
+    h = w * 330.0 / 1024.0
+    if far_ground:
+        floor = s.subres("StandardMaterial3D", {"albedo_color": col((0.2, 0.21, 0.13)), "roughness": "1.0"})
+        s.node("FarGround", "MeshInstance3D", ".", position=v3((0, ground_y - 0.62, 0)), mesh=s.subres("BoxMesh", {"size": v3((1400, 0.2, 1400))}),
+               material_override=floor)
+    for k, (off, flip) in enumerate(((-1.047, False), (0.0, True), (1.047, False))):
+        az = north + off
+        mat = s.subres("StandardMaterial3D", {"albedo_texture": tex, "shading_mode": "0", "transparency": "1", "cull_mode": "2", "disable_fog": "true",
+                                              "uv1_scale": v3((-1 if flip else 1, 1, 1)), "uv1_offset": v3((1 if flip else 0, 0, 0))})
+        yaw = math.atan2(-math.cos(az), -math.sin(az))
+        s.node("CityPanel%d" % k, "MeshInstance3D", ".", position=v3((math.cos(az) * radius, ground_y + h / 2 - 2.0, math.sin(az) * radius)),
+               rotation=v3((0.0, yaw, 0.0)), mesh=s.subres("QuadMesh", {"size": "Vector2(%.1f, %.1f)" % (w, h)}), material_override=mat)
+    cloud = s.subres("StandardMaterial3D", {"albedo_color": col((0.55, 0.6, 0.66)), "shading_mode": "0", "cull_mode": "1", "disable_fog": "true"})
+    s.node("CloudCeiling", "MeshInstance3D", ".", position=v3((0, ground_y + 700.0, 0)),
+           mesh=s.subres("CylinderMesh", {"top_radius": "%.1f" % (radius + 80), "bottom_radius": "%.1f" % (radius + 80), "height": "1600.0", "radial_segments": "24"}),
+           material_override=cloud)

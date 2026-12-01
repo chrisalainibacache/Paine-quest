@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from tscn import Scene, v3, col, fmt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from room_details import model_res, extras_items, scatter_items
-from skyline import skyline
+from skyline import skyline, panorama
 
 import subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -118,7 +118,7 @@ def build(room, x0, x1, z0, z1, extra_rows=False):
     s.node("MistFog", "FogVolume", ".", position=v3(((x0 + x1) / 2, 1.2, (z0 + z1) / 2)), size=v3((W + 30, 3.0, (z1 - z0) + 30)),
            material=s.subres("FogMaterial", {"density": "0.008", "albedo": col((0.85, 0.85, 0.88)), "emission": col((0.18, 0.17, 0.15)),
                                              "height_falloff": "1.4", "edge_fade": "0.4"}))
-    skyline(s, 9 if room == "field" else 10, 0.0, radius=235, north=-PI / 2, arc=3.2)    # ciudad destruida muy a lo lejos, al norte
+    panorama(s, 0.0, north=-PI / 2)    # ciudad destruida muy a lo lejos, al norte
     os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
     s.save(ROOT + "/render_src/scenes/%s_detail.tscn" % room)
     print("detalle %s: %d nodos" % (room, len(s.nodes)))
