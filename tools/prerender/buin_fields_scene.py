@@ -97,6 +97,8 @@ def build(room, x0, x1, z0, z1, extra_rows=False):
         ph(rng.choice(under), (rng.uniform(x0 - 6, x1 + 6), 0.0, z), rng.uniform(0, 2 * PI), rng.uniform(1.2, 2.4))
     for name, ax, az, ay in (("pk:cars/Car_03", x1 + 3.5, 1.4, 0.35), ("pk:cars/Car_05", x0 - 4.5, -1.2, 2.9)):
         ph(name, (ax, 0.0, az), ay, 1.0)
+    for m, pos, yaw, sc in extras_items(room):     # casquillos de un tiroteo (y basura si la sala la tiene)
+        ph(m, pos, yaw, sc)
     # Luz de amanecer: el Sol del juego ya proyecta sombras; un relleno cálido bajo y niebla suave con luz.
     s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 6.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="5.0",
            omni_range="30.0", shadow_enabled="false")

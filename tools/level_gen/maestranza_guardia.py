@@ -10,7 +10,6 @@ k.prop("Desk", "Props", "typewriter_desk", (-3.6, 0.0, -2.4), rot=(0.0, 0.2, 0.0
 k.prop("Radio", "Props", "field_radio", (-3.6, 0.8, -2.4))
 k.prop("Bench", "Props", "bench", (3.0, 0.0, 2.6), rot=(0.0, 3.14, 0.0))
 k.block("MapBoard", "Details", (-1.4, 1.8, -3.44), (3.0, 1.8, 0.1), "wood", solid=False)
-k.label("MapTitle", "Details", (-1.4, 2.2, -3.37), "CONTROL DE SECTOR", 22, (0.9, 0.82, 0.66))
 k.container("KeyBoard", (-1.4, 0.0, -3.1), "maestranza_a1_llaves", item_ids=("maestranza_llave_oficina",), counts=(1,), reach=1.3)
 k.label("KeyBoardLabel", "Details", (-1.4, 1.3, -3.4), "LLAVES", 18, (0.85, 0.78, 0.6))
 k.examine("DeliveryLog", (-2.6, 0.0, -3.1), ["Registro de entrega de llaves: «Oficina — llave de ARCHIVADOR — tablero de guardia, gancho 2».",
@@ -25,7 +24,6 @@ k.container("RadioCabinet", (4.4, 0.0, -2.2), "maestranza_a5_gabinete", item_ids
             required_flag="unlocked:maestranza_sello_azul", reach=1.3)
 k.container("SupplyCabinet", (4.4, 0.0, 0.2), "maestranza_a6_armario", item_ids=("handroll", "ammo_9mm"), counts=(1, 10),
             required_flag="unlocked:maestranza_sello_azul", reach=1.3)
-k.label("CabinetSign", "Details", (4.9, 2.0, -1.0), "SUMINISTROS", 18, (0.85, 0.78, 0.6), rot=(0, -math.pi / 2, 0))
 k.pickup("GuardSniperRifle", (3.0, 0.72, 2.6), "sniper_rifle", rot=(0, 0.5, 0), sets_flag="found:sniper_rifle")
 k.pickup("ShotgunAmmo", (3.8, 0.0, 1.6), "ammo_shells", 4)
 k.infected("Guard", (0.8, 0.05, 1.5), yaw=-1.0, kind="infected_worker")

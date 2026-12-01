@@ -908,23 +908,6 @@ rotation = Vector3(-1.5708, 1.3867, 0)
 texture = ExtResource("49_blood_pool")
 size = Vector2(1.3469, 1.1401)
 
-[node name="StencilN" type="Label3D" parent="Details"]
-position = Vector3(1.48, 2.7, -2.62)
-text = "ÁREA RESTRINGIDA"
-font_size = 26
-pixel_size = 0.004
-modulate = Color(0.82, 0.78, 0.66, 1)
-outline_size = 0
-
-[node name="StencilS" type="Label3D" parent="Details"]
-position = Vector3(-1.48, 2.5, 2.62)
-rotation = Vector3(0, 3.1416, 0)
-text = "PROHIBIDO FUMAR"
-font_size = 22
-pixel_size = 0.004
-modulate = Color(0.8, 0.3, 0.25, 1)
-outline_size = 0
-
 [node name="Fill0" parent="Props" instance=ExtResource("17_plant_pot")]
 position = Vector3(3.45, 0, 1.45)
 rotation = Vector3(0, -1.7476, 0)

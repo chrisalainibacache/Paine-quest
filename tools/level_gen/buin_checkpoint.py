@@ -14,7 +14,6 @@ fence_top(k, X0, X1, Z1 - 0.1, 0.0)
 # Carpa (noroeste) con la mesa del capitán.
 k.prop("Tent", "Props", "army_tent", (-5.5, 0, -2.9))
 k.prop("WeaponCrate", "Props", "crate", (-3.6, 0, -3.0))
-k.label("WeaponCrateLabel", "Details", (-3.6, 0.8, -3.0), "ARMAMENTO", 18, (0.85, 0.78, 0.6))
 k.pickup("MilitaryAssaultRifle", (-3.6, 0.76, -3.0), "assault_rifle", rot=(0, 0.2, 0), sets_flag="found:assault_rifle")
 k.prop("Radio", "Props", "field_radio", (-4.9, 0.75, -3.9))
 # Camión (sureste) y sacos de arena alrededor de la barrera.
@@ -46,12 +45,10 @@ k.pickup("Grenades", (-6.8, 0.0, 0.9), "ammo_grenades", 2, rot=(0, 1.2, 0))
 # Carpeta de control (código = hora de la orden y del reloj de campaña) y su efecto: la barrera se levanta.
 k.interact("ControlFolder", "code_lock", (-5.4, 0.78, -3.6), puzzle=k._puzzle_resource("buin_control_code"), unlock_id='"buin_control_clear"',
            solved_text='"Se registra el parte. Afuera, el motor de la barrera zumba y el brazo sube."', reach="1.4")
-k.label("FolderLabel", "Details", (-5.4, 1.15, -3.6), "CONTROL", 18, (0.85, 0.78, 0.6))
 k.examine("CampClock", (1.8, 0, 3.4), ["Un reloj de campaña clavado a un poste. Se detuvo a las 21:00.", "Alguien anotó debajo, a lápiz: «Cierre del control»."], reach=1.4)
 k.interact("BarrierLift", "flag_lift", (0.5, 0, -1.9), flag='"unlocked:buin_control_clear"', target_name='"Barrier"')
 # Armario de suministros: se registra después de despejar el control (la sanación que antes estaba en el suelo).
 k.container("SupplyLocker", (-7.8, 0, -1.6), "buin_control_cache", item_ids=("handroll", "ammo_9mm"), counts=(1, 8), required_flag="unlocked:buin_control_clear", reach=1.3)
-k.label("LockerLabel", "Details", (-7.8, 1.9, -1.6), "SUMINISTROS", 18, (0.85, 0.78, 0.6))
 # Plataforma de observación (2,2 m) en el rincón noreste, con escalera desde el oeste.
 vertical.balcony(k, "Lookout", 4.6, 8.8, -4.9, -3.7, y=2.2, rail_sides="S", columns=True)
 vertical.stairs(k, "LookoutStairs", 1.0, -4.3, "+x", width=1.1, rise=2.2)

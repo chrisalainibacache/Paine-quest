@@ -13,7 +13,53 @@ func _init() -> void:
     _split("metro", "Metro.glb", _metro_scale, ["ticket_machine", "Vending_machine", "trash_can", "Chair", "automatic_ticket_gate", "Poster_01", "Poster_02",
         "Poster_03", "Poster_04", "Poster_05", "metro_map", "Column"])
     _forest()
+    _ammo()
     quit()
+
+
+## Casquillos de bala (latón) y cartuchos de escopeta (rojos con base de latón), dibujados por código: restos de tiroteos en el piso.
+func _ammo() -> void:
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT + "trash"))
+    var brass := StandardMaterial3D.new()
+    brass.albedo_color = Color(0.86, 0.62, 0.2)
+    brass.metallic = 0.85
+    brass.roughness = 0.35
+    var red := StandardMaterial3D.new()
+    red.albedo_color = Color(0.72, 0.1, 0.08)
+    red.roughness = 0.6
+    for spec in [["Casing", 0.0065, 0.04, brass, null], ["ShotgunShell", 0.012, 0.07, red, brass]]:
+        var holder := Node3D.new()
+        holder.name = spec[0]
+        var body := MeshInstance3D.new()
+        var cyl := CylinderMesh.new()
+        cyl.top_radius = spec[1]
+        cyl.bottom_radius = spec[1]
+        cyl.height = spec[2]
+        cyl.radial_segments = 8
+        body.mesh = cyl
+        body.material_override = spec[3]
+        body.rotation = Vector3(0, 0, PI / 2.0)               # acostado sobre el piso
+        body.position = Vector3(0, spec[1], 0)
+        holder.add_child(body)
+        body.owner = holder
+        if spec[4] != null:                                    # base de latón del cartucho
+            var base := MeshInstance3D.new()
+            var bm := CylinderMesh.new()
+            bm.top_radius = spec[1] * 1.05
+            bm.bottom_radius = spec[1] * 1.05
+            bm.height = spec[2] * 0.22
+            bm.radial_segments = 8
+            base.mesh = bm
+            base.material_override = spec[4]
+            base.rotation = Vector3(0, 0, PI / 2.0)
+            base.position = Vector3(-spec[2] * 0.4, spec[1], 0)
+            holder.add_child(base)
+            base.owner = holder
+        var packed := PackedScene.new()
+        packed.pack(holder)
+        ResourceSaver.save(packed, OUT + "trash/" + holder.name + ".scn")
+        holder.free()
+    print("municion: 2 piezas")
 
 
 ## Bosque: cada .fbx trae su material sin textura; se arma uno con el .png de la carpeta (follaje con recorte de alfa).

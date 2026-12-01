@@ -1301,25 +1301,6 @@ rotation = Vector3(-1.5708, 2.6911, 0)
 texture = ExtResource("54_blood_pool")
 size = Vector2(1.0299, 0.8305)
 
-[node name="Details" type="Node3D" parent="."]
-
-[node name="StencilN" type="Label3D" parent="Details"]
-position = Vector3(2.68, 2.7, -3.62)
-text = "ÁREA RESTRINGIDA"
-font_size = 26
-pixel_size = 0.004
-modulate = Color(0.82, 0.78, 0.66, 1)
-outline_size = 0
-
-[node name="StencilS" type="Label3D" parent="Details"]
-position = Vector3(-2.68, 2.5, 3.62)
-rotation = Vector3(0, 3.1416, 0)
-text = "PROHIBIDO FUMAR"
-font_size = 22
-pixel_size = 0.004
-modulate = Color(0.8, 0.3, 0.25, 1)
-outline_size = 0
-
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.5, 1.35, -2)
 script = ExtResource("21_camera_zone")

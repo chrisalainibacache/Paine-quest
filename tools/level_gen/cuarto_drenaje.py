@@ -31,6 +31,6 @@ k.leo_hint("LeoDrain", (0.0, 0, -1.6), [
     "Leo: Escucha el agua. Algo está atascado en el gabinete.",
     "Leo: El encargado dejó escrito el orden de las compuertas.",
     "Leo: Acciona la bomba y después la compuerta; luego registra el gabinete."])
-detail.dress(k, -3.7, 3.7, -2.7, 2.7, H, theme="storage", seed=604, extra=60)
+detail.dress(k, -3.7, 3.7, -2.7, 2.7, H, theme="storage", seed=604, extra=66)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")
 print("cuarto_drenaje ok")

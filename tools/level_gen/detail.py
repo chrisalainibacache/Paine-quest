@@ -114,5 +114,3 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
         z = z0 + 0.8 + rnd.random() * (D - 1.6)
         k.decal("FloorDirt%d" % i, tex, P(x, base_y + 0.016, z), (rnd.uniform(1.0, 2.0), rnd.uniform(0.8, 1.4)), "up", rot=rnd.uniform(0, 3.1))
     # Rótulos en los muros (texto del mundo).
-    k.label("StencilN", "Details", P(x0 + W * 0.7, 2.7, z0 + 0.08), "ÁREA RESTRINGIDA" if theme in ("storage", "corridor") else "SECTOR " + theme[:3].upper(), 26, (0.82, 0.78, 0.66))
-    k.label("StencilS", "Details", P(x0 + W * 0.3, 2.5, z1 - 0.08), "PROHIBIDO FUMAR", 22, (0.8, 0.3, 0.25), rot=(0, math.pi, 0))

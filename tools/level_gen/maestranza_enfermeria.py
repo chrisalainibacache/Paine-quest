@@ -13,7 +13,6 @@ for i, x in enumerate((-4.0, 1.5)):
     k.block("Curtain%d" % i, "Props", (x + 1.4, 1.4, -1.0), (0.06, 1.2, 1.8), "canvas", solid=False)
 k.block("Nightstand", "Props", (-1.2, 0.4, -1.0), (0.6, 0.8, 0.5), "metal")
 k.note("PatientStatement", (-1.2, 0.85, -1.0), "maestranza_patient_statement", paper_scale=0.68)
-k.label("ClinicSign", "Details", (-5.0, 3.0, -4.9), "ENFERMERÍA", 28, (0.82, 0.88, 0.86))
 k.block("MedicineCabinet", "Props", (-6.3, 1.1, 3.2), (0.7, 2.2, 1.4), "metal")
 k.container("MedCabinet", (-5.4, 0.0, 3.2), "maestranza_b2_armario", item_ids=("maestranza_suero",), counts=(1,), reach=1.3)
 k.note("NursingLog", (-5.4, 1.0, 1.9), "maestranza_nursing_log", paper_scale=0.68)

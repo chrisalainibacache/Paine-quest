@@ -3,9 +3,9 @@ extends Control
 ## Dibuja el grafo de una zona y colorea cada sala según el progreso guardado. La disposición se calcula sola
 ## (fuerzas: las salas conectadas quedan cerca y sin encimarse), marca dónde está Isabella y explica los colores.
 
-const BOX := Vector2(136, 58)
+const BOX := Vector2(168, 66)
 const PADDING := Vector2(24, 24)
-const SPACING := Vector2(200.0, 130.0)
+const SPACING := Vector2(232.0, 142.0)
 const ITERATIONS := 420
 
 var _zone: ZoneMapData
@@ -40,7 +40,10 @@ func render(zone: ZoneMapData) -> void:
         if locked:
             button.text += "\n🔑"
         button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        button.add_theme_font_size_override("font_size", 16)
+        button.add_theme_font_size_override("font_size", 19)
+        button.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+        button.add_theme_constant_override("outline_size", 4)
+        button.alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.add_theme_color_override("font_color", Color(1.0, 0.93, 0.6) if here else Color(0.92, 0.87, 0.77))
         button.mouse_filter = Control.MOUSE_FILTER_IGNORE
         button.focus_mode = Control.FOCUS_NONE

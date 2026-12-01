@@ -1075,25 +1075,6 @@ rotation = Vector3(-1.5708, 2.311, 0)
 texture = ExtResource("45_blood_pool")
 size = Vector2(1.1862, 1.0085)
 
-[node name="Details" type="Node3D" parent="."]
-
-[node name="StencilN" type="Label3D" parent="Details"]
-position = Vector3(1.48, 2.7, -3.12)
-text = "SECTOR OFF"
-font_size = 26
-pixel_size = 0.004
-modulate = Color(0.82, 0.78, 0.66, 1)
-outline_size = 0
-
-[node name="StencilS" type="Label3D" parent="Details"]
-position = Vector3(-1.48, 2.5, 3.12)
-rotation = Vector3(0, 3.1416, 0)
-text = "PROHIBIDO FUMAR"
-font_size = 22
-pixel_size = 0.004
-modulate = Color(0.8, 0.3, 0.25, 1)
-outline_size = 0
-
 [node name="DetailProps" type="Node3D" parent="."]
 
 [node name="Filing" parent="DetailProps" instance=ExtResource("46_filing_cabin")]

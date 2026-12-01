@@ -210,6 +210,7 @@ SCATTER = {
     "south_platform": ("casilla", 1.8, 14), "cuarto_drenaje": ("tunel", 1.6, 10), "galpon_carga": ("galpon", 1.5, 18), "pasarela_convoy": ("vias", 1.8, 10),
     "sala_locomotora": ("industrial", 1.5, 16), "canal_riego": ("galpon", 1.6, 12), "caseta_bomba": ("industrial", 1.5, 8),
     "pasarela_vina": ("viña", 1.8, 12), "patio_cosecha": ("viña", 1.6, 20),
+    "patio_herramientas": ("industrial", 1.8, 24), "patio_maniobras": ("industrial", 1.8, 24),
 }
 KEEP_OUT = 1.2  # metros libres alrededor de puertas, ítems, apariciones y pistas
 
@@ -255,7 +256,8 @@ def model_res(s, model: str):
 
 TRASH_PUBLICA = ["TrashBag_1", "TrashBag_2", "CardboardBox_1", "CardboardBox_2", "CardboardBox_3", "Can_1", "Can_3", "Can_5", "Can_2_Crushed", "Can_6_Crushed",
                  "GlassBottle_1_Broken", "GlassBottle_2", "GlassBottle_3_Broken", "WaterBottle", "Coffee_Cup_Crushed", "Soda_Cup_Crushed", "Chip_Bag_1",
-                 "Chip_Bag_3", "Paper_Bag_1", "Paper_Bag_3", "Fry_Container", "Tin_2", "Pills_1", "Wooden_Plank_2", "ShampooBottle", "SoapBottle"]
+                 "Chip_Bag_3", "Paper_Bag_1", "Paper_Bag_3", "Fry_Container", "Tin_2", "Pills_1", "Wooden_Plank_2", "ShampooBottle", "SoapBottle",
+                 "News_Stack", "Soda_Cup", "Coffee_Cup", "Tin_1", "Tin_4", "Can_4", "Can_7", "Can_8", "GlassBottle_1", "GlassBottle_4_Broken", "Chip_Bag_4", "Cardboard_Cutout_1"]
 TRASH_DECALS = ["Litter_1", "Litter_2", "News_1", "News_2", "News_3", "Paper_1", "Paper_2", "Glass_Shards_1", "Glass_Shards_2", "Flat_Can_1", "Flat_Can_3"]
 TRASH_ESCOMBROS = ["Concrete_Debris_1", "Concrete_Debris_2", "Cinder_Block_1", "Cinder_Block_2", "Brick_1", "Brick_2", "Sheet_Metal_1", "Sheet_Metal_2", "Rebar",
                    "Wooden_Plank_1", "Wooden_Plank_3", "Wheel_1", "Wheel_2", "Barriar", "GasCan", "CardboardBox_2", "TrashBag_2"]
@@ -272,15 +274,31 @@ TRASH_ROOMS = {
     "nos_celdas": ("escombros", 8), "nos_control_contencion": ("escombros", 8), "nos_transferencia": ("escombros", 8), "nos_pasillo_tecnico": ("escombros", 8),
     "nos_preaislamiento": ("escombros", 6), "nos_anden_vagon": ("escombros", 8), "sala_locomotora": ("escombros", 8), "cuarto_drenaje": ("escombros", 8),
     "wagon_interior": ("publica", 6), "galpon_carga": ("escombros", 10), "underpass": ("publica", 6),
+    "patio_herramientas": ("escombros", 14), "patio_maniobras": ("escombros", 14),
 }
 # piezas del metro (estación): sala -> [(pieza, cuántas, altura sobre el piso)]
 METRO_ROOMS = {
     "ticket_office": [("automatic_ticket_gate", 2, 0.0), ("ticket_machine", 1, 0.0), ("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
-    "waiting_room": [("Chair", 2, 0.0), ("Vending_machine", 1, 0.0), ("metro_map", 1, 1.2), ("trash_can", 1, 0.0)],
-    "station": [("Vending_machine", 1, 0.0), ("ticket_machine", 1, 0.0), ("Chair", 1, 0.0), ("metro_map", 1, 1.2)],
-    "south_platform": [("Chair", 2, 0.0), ("trash_can", 1, 0.0), ("Poster_02", 1, 1.0)],
+    "waiting_room": [("Chair", 2, 0.0), ("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
+    "station": [("Vending_machine", 1, 0.0), ("ticket_machine", 1, 0.0), ("Chair", 1, 0.0)],
+    "south_platform": [("Chair", 2, 0.0), ("trash_can", 1, 0.0)],
     "service_corridor": [("trash_can", 1, 0.0)],
 }
+
+
+# tiroteos: sala -> grupos de casquillos regados (cada grupo ~7-14 casquillos de latón y algún cartucho de escopeta rojo)
+SHOOTOUT = {"waiting_room": 3, "ticket_office": 2, "station": 3, "service_corridor": 2, "storeroom": 1, "bridge": 3, "checkpoint": 5, "patio_cosecha": 3,
+            "canal_riego": 1, "caseta_bomba": 1, "shed": 2, "warehouse": 2, "pasarela_convoy": 2, "pasarela_vina": 1, "cuarto_drenaje": 1, "sala_locomotora": 2,
+            "wagon_interior": 2, "maestranza_acceso": 4, "maestranza_guardia": 3, "maestranza_oficina": 1, "maestranza_enfermeria": 2, "maestranza_taller": 2,
+            "maestranza_fosa": 3, "maestranza_vestuario": 1, "maestranza_cuarto_herramientas": 1, "maestranza_pasillo_cuarentena": 3,
+            "maestranza_puesto_sanitario": 2, "maestranza_cuarentena_tomas": 1, "patio_herramientas": 5, "patio_maniobras": 5, "nos_atrio": 4,
+            "nos_control_contencion": 3, "nos_celdas": 3, "nos_anden_vagon": 2, "nos_pasillo_tecnico": 2, "nos_preaislamiento": 3, "nos_transferencia": 2,
+            "nos_enfermeria": 1, "nos_laboratorio_humedo": 1, "nos_quirofano": 1, "nos_mortuorio": 1, "nos_sala_muestras": 1, "nos_archivo": 1, "nos_camara_fria": 1,
+            "field": 2, "vineyard": 2, "convoy_side": 3, "derailed_train": 3}
+
+
+# autos abandonados contra los muros de los patios (cubierta de disparo): sala -> autos
+CARS_ROOMS = {"patio_maniobras": ["Car_04", "Car_01"], "patio_herramientas": ["Car_03"], "maestranza_acceso": ["Car_02"]}
 
 
 def _slots(room: str):
@@ -318,6 +336,11 @@ def extras_items(room: str, taken: list = ()) -> list:
         out.append((model, (x, sl["y"] + dy, z), sl["yaw"] + rng.uniform(-0.6, 0.6), scale))
         used.append((x, z))
 
+    for car in CARS_ROOMS.get(room, []):
+        for sl in slots:
+            if free(sl, 4.0):
+                put("pk:cars/" + car, sl, 4.0, 1.0, 0.0, 0.0)
+                break
     for piece, count, dy in METRO_ROOMS.get(room, []):
         n = 0
         for sl in slots:
@@ -349,6 +372,19 @@ def extras_items(room: str, taken: list = ()) -> list:
             else:
                 put("pk:trash/" + rng.choice(pool), sl, 0.9, rng.uniform(0.85, 1.25), 0.0, 0.5)
             n += 1
+    # Casquillos: restos del tiroteo (como en RE3), en grupos sobre el piso lejos de puertas, ítems y apariciones.
+    for g in range(SHOOTOUT.get(room, 0)):
+        centers = [f for f in floor if f["d"] >= 1 and not any(math.hypot(f["x"] - k[0], f["z"] - k[1]) < 0.9 for k in keep)]
+        if not centers:
+            break
+        c = rng.choice(centers)
+        for _ in range(rng.randint(7, 14)):
+            a, r = rng.uniform(0, 6.28), rng.uniform(0.05, 0.6)
+            x, z = c["x"] + math.cos(a) * r, c["z"] + math.sin(a) * r
+            if any(math.hypot(x - k[0], z - k[1]) < 0.6 for k in keep):
+                continue
+            model = "pk:trash/ShotgunShell" if rng.random() < 0.15 else "pk:trash/Casing"
+            out.append((model, (x, c["y"] + 0.005, z), rng.uniform(0, 6.28), rng.uniform(2.0, 2.8)))
     return out
 
 
