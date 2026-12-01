@@ -25,6 +25,7 @@ func _ready() -> void:
     $Panel/Layout/DoorMarkers.pressed.connect(_toggle_door_markers)
     $Panel/Layout/Buttons/Credits.pressed.connect(_show_credits)
     $Panel/Layout/Buttons/Privacy.pressed.connect(_open_privacy)
+    $Panel/Layout/Buttons/Terms.pressed.connect(_open_terms)
     $Panel/Layout/Buttons/Close.pressed.connect(close)
 
 
@@ -105,9 +106,17 @@ func _on_credits_closed() -> void:
 
 func _open_privacy() -> void:
     var links := load(STORE_LINKS_PATH) as StoreLinks
-    if links == null or not (links.privacy_policy_url.begins_with("https://") or links.privacy_policy_url.begins_with("http://")):
-        message.text = "La URL de la política de privacidad está pendiente de confirmar."
+    _open_link(links.privacy_policy_url if links != null else "", "la política de privacidad")
+
+
+func _open_terms() -> void:
+    var links := load(STORE_LINKS_PATH) as StoreLinks
+    _open_link(links.terms_url if links != null else "", "los términos y condiciones")
+
+
+func _open_link(url: String, what: String) -> void:
+    if not (url.begins_with("https://") or url.begins_with("http://")):
+        message.text = "La dirección de %s está pendiente de confirmar." % what
         return
-    var error := OS.shell_open(links.privacy_policy_url)
-    if error != OK:
-        message.text = "No se pudo abrir la política de privacidad."
+    if OS.shell_open(url) != OK:
+        message.text = "No se pudo abrir %s." % what
