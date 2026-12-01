@@ -8,6 +8,8 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from room_details import ROOT, PH, scatter_items, extras_items, model_res
 from tscn import Scene, v3, col
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from skyline import skyline
 
 PI = math.pi
 LITE = "res://render_src/polyhaven_lite/%s.glb"
@@ -85,5 +87,6 @@ for i, (m, pos, yaw, sc) in enumerate(_deck + extras_items("bridge", [(p[0], p[1
 s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 7.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="4.0", omni_range="34.0", shadow_enabled="false")
 s.node("SkyFill", "DirectionalLight3D", ".", rotation=v3((-1.2, 0.8, 0.0)), light_color=col((0.85, 0.9, 1.0)), light_energy="0.9", shadow_enabled="false")
 os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
+skyline(s, 5, -5.5, radius=215, north=0.0, arc=3.0, far_ground=False)
 s.save(ROOT + "/render_src/scenes/bridge_detail.tscn")
 print("detalle bridge:", len(s.nodes), "nodos")

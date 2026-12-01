@@ -7,6 +7,8 @@ Primero: python3 tools/prerender/fetch_trains.py   Luego: python3 tools/prerende
 import math, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "level_gen"))
 from tscn import Scene, v3, col, fmt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from skyline import skyline
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PH = "res://render_src/polyhaven/%s/%s_1k.gltf"
@@ -74,5 +76,6 @@ s.node("WestFill", "OmniLight3D", ".", position=v3((-9.0, 3.2, 1.0)), light_colo
 s.node("MoonFill", "OmniLight3D", ".", position=v3((-2.0, 5.2, 1.2)), light_color=col((0.55, 0.65, 0.95)), light_energy="4.0",
        omni_range="22.0", shadow_enabled="true")
 os.makedirs(ROOT + "/render_src/scenes", exist_ok=True)
+skyline(s, 7, 0.0, radius=240, north=-math.pi / 2, arc=3.2)
 s.save(ROOT + "/render_src/scenes/derailed_train_detail.tscn")
 print("detalle derailed_train: %d nodos" % len(s.nodes))
