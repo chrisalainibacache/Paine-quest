@@ -59,7 +59,7 @@ for i in range(26):   # sotobosque en el campo de afuera (helechos, tocones, tro
     ph(rng.choice(UNDERGROWTH), (-rng.uniform(9.6, 24), -0.5, rng.uniform(-9, 9)), rng.uniform(0, 2 * PI), rng.uniform(1.2, 2.4))
 # Autos abandonados en el campo, detrás de la reja: gente que intentó huir por el retén (uno desarmado, una camioneta con la puerta abierta).
 for name, x, z, yaw in (("pk:cars/Car_04", -13.5, 3.2, 0.5), ("pk:cars/Car_02", -17.0, -4.6, 2.4), ("pk:cars/Car_01", -11.5, -7.5, 1.1)):
-    ph(name, (x, -0.5, z), yaw, 1.0)
+    ph(name, (x, -0.5, z), yaw, 0.8)
 _deck = scatter_items("checkpoint")
 for i, (m, pos, yaw, sc) in enumerate(_deck + extras_items("checkpoint", [(p[0], p[1], p[2]) for _, p, _, _ in _deck])):
     ph(m, pos, yaw, sc)

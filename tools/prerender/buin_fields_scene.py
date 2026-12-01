@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "level_gen"))
 from tscn import Scene, v3, col, fmt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from room_details import model_res, extras_items
+from room_details import model_res, extras_items, scatter_items
 
 import subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -96,9 +96,20 @@ def build(room, x0, x1, z0, z1, extra_rows=False):
         z = (z0 - rng.uniform(0.8, 7.0)) if side < 0 else (z1 + rng.uniform(0.8, 7.0))
         ph(rng.choice(under), (rng.uniform(x0 - 6, x1 + 6), 0.0, z), rng.uniform(0, 2 * PI), rng.uniform(1.2, 2.4))
     for name, ax, az, ay in (("pk:cars/Car_03", x1 + 3.5, 1.4, 0.35), ("pk:cars/Car_05", x0 - 4.5, -1.2, 2.9)):
-        ph(name, (ax, 0.0, az), ay, 1.0)
-    for m, pos, yaw, sc in extras_items(room):     # casquillos de un tiroteo (y basura si la sala la tiene)
+        ph(name, (ax, 0.0, az), ay, 0.8)
+    _base = scatter_items(room)                      # barriles, cajas, canastos, herramientas a lo largo del cerco (Poly Haven)
+    for m, pos, yaw, sc in _base + extras_items(room, [(p[0], p[1], p[2]) for _, p, _, _ in _base]):   # + casquillos y basura
         ph(m, pos, yaw, sc)
+    if room == "vineyard":
+        # Vendimia interrumpida: barricada improvisada junto al portón este (barriles, cajas, tablas, bloques) y mesa de selección con canastos.
+        for m, x, z, yw, sc in (("wine_barrel_01", 8.4, 2.5, 0.2, 1.0), ("wooden_barrels_01", 8.9, -2.6, 1.0, 1.0), ("wooden_crate_02", 7.6, 2.9, 0.6, 1.0),
+                                ("wooden_crate_02", 7.9, -3.0, 2.0, 1.0), ("wicker_basket_01", 6.4, 3.1, 0.3, 1.0), ("wicker_basket_01", -6.2, -3.2, 1.5, 1.0),
+                                ("hand_truck", -8.4, 2.9, 2.6, 1.0), ("watering_can_metal_01", -7.2, -2.8, 0.4, 1.0), ("planter_box_01", 5.0, -3.4, 0.0, 1.0),
+                                ("wine_bottles_01", -3.6, 3.3, 0.8, 1.0), ("wooden_barrels_01", -9.0, -2.9, 2.2, 1.0), ("wine_barrel_01", 1.6, -3.5, 1.1, 1.0)):
+            ph(m, (m_x := x, 0.0, z), yw, sc)
+        for m, x, z, yw, sc in (("pk:trash/Wooden_Plank_1", 8.2, 1.9, 0.5, 1.0), ("pk:trash/Wooden_Plank_3", 8.0, -1.9, 2.4, 1.0), ("pk:trash/Cinder_Block_1", 7.2, 2.2, 0.3, 1.0),
+                                ("pk:trash/Cinder_Block_2", 7.4, -2.3, 1.2, 1.0), ("pk:trash/Sheet_Metal_1", 8.7, 0.9, 0.8, 1.0), ("pk:trash/TrashBag_1", -5.0, 3.4, 0.4, 1.0)):
+            ph(m, (x, 0.0, z), yw, sc)
     # Luz de amanecer: el Sol del juego ya proyecta sombras; un relleno cálido bajo y niebla suave con luz.
     s.node("DawnFill", "OmniLight3D", ".", position=v3((0.0, 6.0, 0.0)), light_color=col((1.0, 0.86, 0.7)), light_energy="5.0",
            omni_range="30.0", shadow_enabled="false")
