@@ -202,6 +202,7 @@ SCATTER = {
     "nos_mortuorio": ("medico", 1.6, 12),
     "nos_pasillo_tecnico": ("industrial", 1.6, 12),
     "nos_preaislamiento": ("industrial", 1.6, 12),
+    "nos_sala_aislamiento": ("industrial", 1.6, 10),
     "nos_quirofano": ("medico", 1.6, 12),
     "nos_sala_muestras": ("medico", 1.6, 12),
     "nos_transferencia": ("industrial", 1.6, 12),
@@ -272,7 +273,7 @@ TRASH_ROOMS = {
     "nos_laboratorio_humedo": ("publica", 8), "nos_mortuorio": ("publica", 6), "nos_quirofano": ("publica", 6), "nos_sala_muestras": ("publica", 6),
     "nos_camara_fria": ("publica", 5), "maestranza_taller": ("escombros", 8), "maestranza_cuarto_herramientas": ("escombros", 6), "maestranza_fosa": ("escombros", 10),
     "nos_celdas": ("escombros", 8), "nos_control_contencion": ("escombros", 8), "nos_transferencia": ("escombros", 8), "nos_pasillo_tecnico": ("escombros", 8),
-    "nos_preaislamiento": ("escombros", 6), "nos_anden_vagon": ("escombros", 8), "sala_locomotora": ("escombros", 8), "cuarto_drenaje": ("escombros", 8),
+    "nos_preaislamiento": ("escombros", 6), "nos_sala_aislamiento": ("escombros", 6), "nos_anden_vagon": ("escombros", 8), "sala_locomotora": ("escombros", 8), "cuarto_drenaje": ("escombros", 8),
     "wagon_interior": ("publica", 6), "galpon_carga": ("escombros", 10), "underpass": ("publica", 6),
     "patio_herramientas": ("escombros", 14), "patio_maniobras": ("escombros", 14),
 }
