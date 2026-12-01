@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara el logo oficial de Doc Games (imagen elegida por Chris: assets/branding/doc_games_logo_original.jpg) para el juego:
   doc_games_logo.png    emblema recortado con transparencia (fondo oscuro fuera del escudo -> transparente, brillo suave conservado)
-  doc_games_splash.png  pantalla de arranque 1280x720 con la imagen completa
+  doc_games_splash.png  pantalla de arranque 2400x1080 (20:9, la imagen completa centrada) con la imagen completa
 Uso: python3 tools/branding/prepare_doc_games_logo.py"""
 import os
 import numpy as np
@@ -12,9 +12,16 @@ OUT = os.path.join(ROOT, "assets", "branding")
 src = Image.open(os.path.join(OUT, "doc_games_logo_original.jpg")).convert("RGB")
 W, H = src.size
 # --- pantalla de arranque: imagen completa a 1280 de ancho sobre negro ---
-splash = Image.new("RGB", (1280, 720), (0, 0, 0))
-s = src.resize((1280, int(1280 * H / W)), Image.LANCZOS)
-splash.paste(s, (0, (720 - s.size[1]) // 2))
+splash = Image.new("RGB", (2400, 1080), (1, 4, 10))    # 20:9 (teléfonos): el fondo se funde con el color del borde de la imagen
+s = src.resize((1920, int(1920 * H / W)), Image.LANCZOS)
+fade = Image.new("L", s.size, 255)
+fp = fade.load()
+for x in range(120):
+    v = int(255 * x / 120)
+    for y in range(s.size[1]):
+        fp[x, y] = v
+        fp[s.size[0] - 1 - x, y] = v
+splash.paste(s, ((2400 - 1920) // 2, (1080 - s.size[1]) // 2), fade)
 splash.save(os.path.join(OUT, "doc_games_splash.png"))
 # --- emblema recortado con transparencia ---
 box = (int(W * 0.275), int(H * 0.05), int(W * 0.74), int(H * 0.95))

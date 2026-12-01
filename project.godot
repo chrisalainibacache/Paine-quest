@@ -5,11 +5,11 @@ config_version=5
 
 config/name="Paine"
 config/description="Survival horror 2.5D con cámaras fijas."
-run/main_scene="res://ui/title/title_screen.tscn"
+run/main_scene="res://ui/splash/studio_splash.tscn"
 config/version="0.8.4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/branding/icon_512.png"
-boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/bg_color=Color(0.004, 0.016, 0.039, 1)
 boot_splash/image="res://assets/branding/doc_games_splash.png"
 boot_splash/fullsize=false
 
