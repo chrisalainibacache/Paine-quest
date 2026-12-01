@@ -216,3 +216,18 @@ los cambios de luz o de geometría «no hacen nada» y los colores se estropean.
   buin_checkpoint_scene.py: río, terraplenes con rampa, árboles, cerros y niebla). OJO: MeshInstance3D usa `material_override`,
   no `surface_material_override_0` (el escritor de .tscn lo ignora).
 - Revisar siempre una imagen de cada sala antes de subir (negras, quemadas o con la sala diminuta al centro = descartar).
+
+11. PAQUETES EXTERNOS, CASQUILLOS Y PANORAMA (diciembre 2026)
+-------------------------------------------------------------
+- Paquetes (Forest_Model_Pack, Trash_and_Debris, Metro_PSX, Cars) se parten en piezas con
+  `godot --headless -s res://tools/prerender/split_packs.gd` y quedan en render_src/packs/pieces/{trash,metro,forest}/ y raw/cars/.
+  En room_details.py se citan como `pk:trash/Nombre`, `pk:metro/Nombre`, `pk:forest/Nombre`, `pk:cars/Car_0X`.
+  Basura por sala: TRASH_ROOMS; piezas de metro: METRO_ROOMS; autos: CARS_ROOMS (escala 0.8); casquillos de tiroteo: SHOOTOUT.
+- Salas pequeñas sin «bordes»: _slots() usa el piso cercano a los muros (edge_slots.gd exporta `floor` con la distancia al muro).
+- Panorama de ciudad en ruinas lejana (tools/prerender/skyline.py → panorama()): 3 paneles a 520 m con la imagen de
+  tools/prerender/backdrops/ciudad_destruida.jpg + cielo nublado gris (cilindro invertido). Se usa en viña, potrero, retén, puente,
+  tren descarrilado y convoy.
+- Los carteles blancos con el nombre de cada sala se quitaron del arte (el nombre se ve en el mapa de zona).
+- REGLA: la cola borra la carpeta de la sala al empezar. No subir (git add) salas a medias: subir solo las que figuren en
+  render_src/rq_done.log y se hayan revisado con una imagen. Cada tarea con seguimiento dura máx. 2 h: relanzar con lo que falte.
+- Carpa militar del retén (army_tent): techo a dos aguas corregido en buin_props.py.

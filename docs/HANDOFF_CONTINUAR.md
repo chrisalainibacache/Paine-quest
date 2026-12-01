@@ -37,3 +37,9 @@ Pega todo esto como primer mensaje de un chat nuevo de Claude Code (repo `chrisa
 5. (Hecho: la pantalla de fin del cap. 5 ahora tiene el botón CRÉDITOS.) Créditos finales (`ui/title/credits_screen.gd`) con el texto aprobado; revisar licencias dudosas de `docs/MONETIZACION.md`.
 6. Afinar el jefe final y el del patio (daño de entorno: palanca de desvío/barril aún sin implementar en el del patio).
 7. Pulido: rendimiento en Android (salas grandes: atrio 18×14, patio de herramientas 24×18), brillo, audio.
+
+
+## Actualización diciembre 2026 (fondos)
+- Todas las salas con fondo se re-renderizaron con basura, casquillos y panorama de ciudad (ver `update grafica.txt` sección 11). Siguen sin fondo: andén sur, paso subterráneo, galpón de carga, vestuario de la Maestranza y sala de aislamiento.
+- Pendiente de Chris: correo de soporte, publicar el script de términos, decidir la llave de firma, confirmar licencias de los 4 paquetes (agregarlos a CREDITS.md).
+- Pendiente de Claude: capturas de gameplay de los capítulos 4 y 5 para la ficha de Google Play.
