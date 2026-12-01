@@ -1,8 +1,19 @@
 # Créditos
 
-**Paine** — juego de Chris (Isabella y Leo, Paine, Chile).
+**Paine** — un juego de **Doc Games** (Isabella y Leo, Paine, Chile).
+
+## Equipo
+- Dirección, diseño y producción: **Chris** (Doc Games).
+- Programación, niveles y arte técnico: **Claude** (Anthropic), asistente de desarrollo.
+- Guion de apoyo y textos: **ChatGPT** (OpenAI), asistente de redacción.
 
 ## Modelos 3D
+- Trenes (locomotora, vagón de carga y coche de pasajeros): **tevy.dev** y **Grab3D / Cozy Trains**, CC0 —
+  https://tevy.dev · https://grab3d.com
+- Vegetación, rocas, mobiliario y objetos de relleno de los fondos: **Poly Haven**, CC0 — https://polyhaven.com
+- Isabella (modelo base) y su animación de trote: **Mixamo** (Adobe), usados según los términos de Mixamo para juegos.
+- Infectados «PSX» (común, pálido, obrero, quemado, pesado) y vehículos y barreras de la calle: paquetes de itch.io
+  (**JashiPSX**, **Atomic Realm Assets** y otros), usados con licencia que permite uso comercial.
 - Infectado con polera y jeans (modo Moderno): **"Zombie" de Pixelhouse**
   (https://pixelhouse.com.ar), licencia CC-BY 3.0 —
   https://opengameart.org/content/zombie
@@ -49,8 +60,9 @@ Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.p
 **4 Atmospheric ghostly loops**, **Fireplace Sound loop**, **Ambient Bird Sounds**, **Sea and river wave sounds**,
 **Ghostly Humming**, **Static**.
 
-## Texturas
+## Texturas y fondos
 - **ambientCG**, CC0 — https://ambientcg.com
+- Los fondos de las salas son imágenes renderizadas con Godot a partir de modelos y texturas CC0.
 
 ## Tipografía y pantalla de título
 - Fuente **Josefin Sans** (The Josefin Sans Project Authors), licencia SIL Open Font License 1.1 — `assets/fonts/OFL.txt`.
