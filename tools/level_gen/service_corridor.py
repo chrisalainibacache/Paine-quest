@@ -25,7 +25,7 @@ for i, (z, y) in enumerate(((-0.78, 2.45), (-0.6, 2.5))):
     k.block("Pipe%d" % i, "Details", (0.0, y, z), (12.0, 0.08, 0.08), "rust", solid=False)
 k.mesh("FuseBox", "Details", (0.4, 0.5, 0.1), k.s.res(M("metal"), "Material"), (2.0, 1.5, 0.95))
 k.block("Bucket", "Details", (4.1, 0.2, 0.72), (0.35, 0.4, 0.35), "rust")
-k.block("Debris", "Details", (0.6, 0.12, -0.7), (0.8, 0.24, 0.4), "planks")
+k.block("Debris", "Details", (1.7, 0.12, -0.7), (0.8, 0.24, 0.4), "planks")
 for i, (x, z, sz, seed) in enumerate([(-3.4, 0.4, 1.3, 1.1), (-2.6, 0.1, 0.8, 4.0), (1.2, 0.2, 1.2, 2.5), (4.6, -0.3, 1.0, 6.2)]):
     k.prop("Stain%d" % i, "Details", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 # Luces: una normal y una que parpadea.

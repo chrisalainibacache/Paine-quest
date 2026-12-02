@@ -1064,10 +1064,6 @@ rotation = Vector3(0, 0.9073, 0)
 position = Vector3(-2.9184, 0, 3.9199)
 rotation = Vector3(0, 3.9533, 0)
 
-[node name="Extra7" parent="Props" instance=ExtResource("40_sandbags")]
-position = Vector3(3.5905, 0, 3.812)
-rotation = Vector3(0, 2.2962, 0)
-
 [node name="Extra8" parent="Props" instance=ExtResource("41_tire")]
 position = Vector3(-3.3407, 0, 3.8841)
 rotation = Vector3(0, 4.4137, 0)

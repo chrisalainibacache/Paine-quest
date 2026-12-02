@@ -896,10 +896,6 @@ rotation = Vector3(0, 1.5165, 0)
 position = Vector3(-3.45, 0, -1.35)
 rotation = Vector3(0, 1.6308, 0)
 
-[node name="Fill2" parent="Props" instance=ExtResource("34_cable_drum")]
-position = Vector3(3.45, 0, -1.35)
-rotation = Vector3(0, -1.4825, 0)
-
 [node name="Fill3" parent="Props" instance=ExtResource("35_oil_barrel")]
 position = Vector3(3.45, 0, -0.2)
 rotation = Vector3(0, -1.5947, 0)

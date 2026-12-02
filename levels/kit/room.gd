@@ -28,6 +28,7 @@ func _ready() -> void:
         zone.player_entered.connect(_on_zone_entered)
         zone.player_exited.connect(_on_zone_exited)
     _solidify_props()
+    _solidify_render_details()
 
 
 ## Todo mueble apoyado en el piso (bancas, escaleras, carpas, tableros, barreras…) tiene que frenar a Isabella: a los que
@@ -63,6 +64,32 @@ func _solidify_props() -> void:
             body.add_child(shape)
             add_child(body)
             body.global_position = box.get_center()
+
+
+## El detalle que solo se dibuja en el fondo prerenderizado (sillas, máquinas, autos, cajas) también frena a Isabella:
+## data/render_colliders/<sala>.json lo genera tools/prerender/bake_detail_colliders.gd.
+func _solidify_render_details() -> void:
+    var path := "res://data/render_colliders/%s.json" % scene_file_path.get_file().get_basename()
+    if scene_file_path == "" or not FileAccess.file_exists(path):
+        return
+    var boxes: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not (boxes is Array):
+        return
+    var holder := Node3D.new()
+    holder.name = "RenderColliders"
+    add_child(holder)
+    for entry: Dictionary in boxes:
+        var body := StaticBody3D.new()
+        body.name = String(entry.get("n", "Detail"))
+        var shape := CollisionShape3D.new()
+        var cube := BoxShape3D.new()
+        var size: Array = entry["s"]
+        cube.size = Vector3(size[0], size[1], size[2])
+        shape.shape = cube
+        body.add_child(shape)
+        holder.add_child(body)
+        var center: Array = entry["c"]
+        body.position = Vector3(center[0], center[1], center[2])
 
 
 func _prop_bounds(node: Node3D) -> AABB:

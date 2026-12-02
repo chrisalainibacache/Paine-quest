@@ -437,7 +437,7 @@ size = Vector3(0.35, 0.4, 0.35)
 surface = ExtResource("10_rust")
 
 [node name="Debris" type="StaticBody3D" parent="Details"]
-position = Vector3(0.6, 0.12, -0.7)
+position = Vector3(1.7, 0.12, -0.7)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.24, 0.4)
 surface = ExtResource("7_planks")

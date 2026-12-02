@@ -27,10 +27,10 @@ k.block("WardrobeGap", "Furniture", (WX + 0.575, 1.0, WZ), (0.04, 1.8, 0.02), "s
 for fz in (-0.28, 0.28):
     k.block("WardrobeFoot%d" % (fz > 0), "Furniture", (WX + 0.45, 0.04, WZ + fz), (0.1, 0.08, 0.1), "wood", solid=False)
 for row, y in enumerate((0.45, 1.15, 1.85)):
-    k.block("ArchiveShelf%d" % row, "Furniture", (1.0, y, -3.55), (3.3, 0.06, 0.5), "wood")
-    for col_idx in range(7):
+    k.block("ArchiveShelf%d" % row, "Furniture", (3.0, y, -3.55), (2.0, 0.06, 0.5), "wood")
+    for col_idx in range(4):
         k.block("ArchiveBox%d_%d" % (row, col_idx), "Furniture",
-                (-0.45 + col_idx * 0.48, y + 0.18, -3.55), (0.34, 0.32, 0.4), "planks", solid=False)
+                (2.25 + col_idx * 0.48, y + 0.18, -3.55), (0.34, 0.32, 0.4), "planks", solid=False)
 # Cableado, tubos, vigas y lámparas: arquitectura con capas, no una caja vacía.
 for i, x in enumerate((-4.4, -2.2, 0.0, 2.2, 4.4)):
     k.block("CeilingBeam%d" % i, "Architecture", (x, 2.82, 0.0), (0.12, 0.12, 7.4), "rust", solid=False)
@@ -41,15 +41,15 @@ for i, x in enumerate((-3.8, -1.0, 1.8, 4.0)):
 # Props de estación: más de 40 instancias y al menos 14 familias distintas.
 # Pasada oficial de detalle de oficina; los objetos narrativos quedan protegidos por avoid.
 detail.dress(k, -4.7, 4.7, -3.7, 3.7, H, theme="office", seed=504,
-             avoid=[(-1.5, 0.8, 1.3), (-4.25, -1.4, 1.2), (1.0, -3.55, 1.2),
+             avoid=[(-1.5, 0.8, 1.3), (-4.25, -1.4, 1.2), (3.0, -3.55, 1.2),
                     (-2.0, 3.6, 0.9), (4.6, 0.0, 0.9), (0.0, -3.6, 0.9),
-                    (-4.2, -1.4, 1.0), (1.0, -3.25, 1.0)])
+                    (-4.2, -1.4, 1.0), (3.0, -3.25, 1.0)])
 own_props = [
     ("ChiefTypewriter", "typewriter_desk", (-2.8, 0.0, 0.0)),
     ("VendingMachine", "vending_machine", (3.7, 0.0, 1.4)),
     ("ArchiveCrate", "crate", (-3.8, 0.0, -3.0)),
     ("ArchiveCrate2", "crate", (-3.0, 0.0, -3.0)),
-    ("WaitingSeat", "seat_pair", (2.4, 0.0, -3.0)),
+    ("WaitingSeat", "seat_pair", (-1.6, 0.0, -3.0)),
     ("Plant", "plant_pot", (-3.6, 0.0, 2.2)),
     ("Poster", "travel_poster", (-4.8, 1.5, 3.82)),
     ("WallClock", "wall_clock", (-1.8, 2.2, 3.82)),
@@ -57,11 +57,11 @@ own_props = [
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
 # Carteles: solo los que tienen sentido (sobre el archivo y sobre cada puerta), girados hacia el interior.
-k.wall_label("ArchiveSign", "Signs", (1.0, 2.55, -3.82), "ARCHIVO", 30, (0.86, 0.78, 0.55), "+z")
+k.wall_label("ArchiveSign", "Signs", (3.0, 2.55, -3.82), "ARCHIVO", 30, (0.86, 0.78, 0.55), "+z")
 k.wall_label("StationSign", "Signs", (-0.2, 2.65, 3.82), "ESTACIÓN DE PAINE", 30, (0.86, 0.78, 0.55), "-z")
 # Iluminación cálida de escritorio y luz fría de emergencia.
 k.light("DeskLight", "Lights", (-1.5, 1.9, 0.8), (1.0, 0.72, 0.42), 1.25, 4.8)
-k.light("ArchiveLight", "Lights", (1.2, 2.5, -3.1), (0.6, 0.72, 1.0), 0.75, 4.0, flicker=True)
+k.light("ArchiveLight", "Lights", (3.2, 2.5, -3.1), (0.6, 0.72, 1.0), 0.75, 4.0, flicker=True)
 k.light("HallLight", "Lights", (3.8, 2.5, 1.5), (1.0, 0.55, 0.28), 0.9, 4.2)
 k.light("EmergencyLight", "Lights", (-4.2, 2.4, -1.4), (0.65, 0.08, 0.05), 0.6, 3.5, flicker=True)
 # Puertas del hub: tres alas; todas con rutas de regreso.
@@ -80,7 +80,7 @@ k.spawn("start", (-4.0, 0.05, 1.0), (1, 0))
 k.examine("ChiefDesk", (-1.5, 0, 0.8), ["El escritorio del jefe de estación.", "Los documentos están revueltos. Hay marcas de que alguien buscó algo a oscuras."])
 k.container("StaffWardrobe", (-4.0, 0, -1.4), "station_office_coat",
             item_ids=("office_key",), counts=(1,), reach=1.3)
-k.container("Archive", (1.0, 0, -3.25), "station_office_archive",
+k.container("Archive", (3.0, 0, -3.25), "station_office_archive",
             item_ids=("map_station", "fuse_station_b"), counts=(1, 1),
             key_item="office_key", lock_id="office_archive", reach=1.3)
 k.note("OfficeInventory", (-0.5, 0.95, 0.7), "station_fuse_inventory", paper_rot=(0, 0.2, 0))
@@ -104,7 +104,7 @@ k.decal("BulletWall", "bullet_holes", (4.95, 1.4, 0.8), 0.9, "-x")
 k.decal("CrackWall", "cracks", (-4.95, 1.7, -2.4), 1.1, "+x")
 # Cuatro cámaras prerenderizadas; zonas solapadas para los spawns y el recorrido.
 k.camera("Desk", (-2.5, 1.5, 0.8), (6.0, 3.0, 5.5), (0.5, 3.0, 4.8), (-2.2, 0.5, 0.2), fov=62)
-k.camera("Archive", (1.8, 1.5, -2.4), (6.0, 3.0, 5.5), (-1.0, 3.0, 1.5), (2.5, 0.5, -3.1), fov=62)
+k.camera("Archive", (1.8, 1.5, -2.4), (6.0, 3.0, 5.5), (-1.0, 3.0, 1.5), (3.2, 0.5, -3.1), fov=62)
 k.camera("Wing", (3.6, 1.5, 1.5), (5.0, 3.0, 5.5), (1.0, 3.0, 3.8), (4.2, 0.5, -0.2), fov=62)
 k.camera("Entry", (-4.0, 1.5, 1.0), (5.5, 3.0, 5.5), (0.8, 3.0, 4.0), (-4.0, 0.5, 0.5), fov=62)
 k.save(REPO + "/levels/station/oficina_jefe.tscn")

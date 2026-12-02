@@ -248,165 +248,102 @@ surface = ExtResource("7_wood")
 solid = false
 
 [node name="ArchiveShelf0" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1, 0.45, -3.55)
+position = Vector3(3, 0.45, -3.55)
 script = ExtResource("2_kit_block")
-size = Vector3(3.3, 0.06, 0.5)
+size = Vector3(2, 0.06, 0.5)
 surface = ExtResource("7_wood")
 
 [node name="ArchiveBox0_0" type="StaticBody3D" parent="Furniture"]
-position = Vector3(-0.45, 0.63, -3.55)
+position = Vector3(2.25, 0.63, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox0_1" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.03, 0.63, -3.55)
+position = Vector3(2.73, 0.63, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox0_2" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.51, 0.63, -3.55)
+position = Vector3(3.21, 0.63, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox0_3" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.99, 0.63, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox0_4" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.47, 0.63, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox0_5" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.95, 0.63, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox0_6" type="StaticBody3D" parent="Furniture"]
-position = Vector3(2.43, 0.63, -3.55)
+position = Vector3(3.69, 0.63, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveShelf1" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1, 1.15, -3.55)
+position = Vector3(3, 1.15, -3.55)
 script = ExtResource("2_kit_block")
-size = Vector3(3.3, 0.06, 0.5)
+size = Vector3(2, 0.06, 0.5)
 surface = ExtResource("7_wood")
 
 [node name="ArchiveBox1_0" type="StaticBody3D" parent="Furniture"]
-position = Vector3(-0.45, 1.33, -3.55)
+position = Vector3(2.25, 1.33, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox1_1" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.03, 1.33, -3.55)
+position = Vector3(2.73, 1.33, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox1_2" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.51, 1.33, -3.55)
+position = Vector3(3.21, 1.33, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox1_3" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.99, 1.33, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox1_4" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.47, 1.33, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox1_5" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.95, 1.33, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox1_6" type="StaticBody3D" parent="Furniture"]
-position = Vector3(2.43, 1.33, -3.55)
+position = Vector3(3.69, 1.33, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveShelf2" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1, 1.85, -3.55)
+position = Vector3(3, 1.85, -3.55)
 script = ExtResource("2_kit_block")
-size = Vector3(3.3, 0.06, 0.5)
+size = Vector3(2, 0.06, 0.5)
 surface = ExtResource("7_wood")
 
 [node name="ArchiveBox2_0" type="StaticBody3D" parent="Furniture"]
-position = Vector3(-0.45, 2.03, -3.55)
+position = Vector3(2.25, 2.03, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox2_1" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.03, 2.03, -3.55)
+position = Vector3(2.73, 2.03, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox2_2" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.51, 2.03, -3.55)
+position = Vector3(3.21, 2.03, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
 solid = false
 
 [node name="ArchiveBox2_3" type="StaticBody3D" parent="Furniture"]
-position = Vector3(0.99, 2.03, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox2_4" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.47, 2.03, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox2_5" type="StaticBody3D" parent="Furniture"]
-position = Vector3(1.95, 2.03, -3.55)
-script = ExtResource("2_kit_block")
-size = Vector3(0.34, 0.32, 0.4)
-surface = ExtResource("3_planks")
-solid = false
-
-[node name="ArchiveBox2_6" type="StaticBody3D" parent="Furniture"]
-position = Vector3(2.43, 2.03, -3.55)
+position = Vector3(3.69, 2.03, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.34, 0.32, 0.4)
 surface = ExtResource("3_planks")
@@ -947,7 +884,7 @@ position = Vector3(-3, 0, -3)
 scale = Vector3(0.48, 0.48, 0.48)
 
 [node name="WaitingSeat" parent="Props" instance=ExtResource("35_seat_pair")]
-position = Vector3(2.4, 0, -3)
+position = Vector3(-1.6, 0, -3)
 scale = Vector3(0.48, 0.48, 0.48)
 
 [node name="Plant" parent="Props" instance=ExtResource("36_plant_pot")]
@@ -966,7 +903,7 @@ scale = Vector3(0.48, 0.48, 0.48)
 [node name="Signs" type="Node3D" parent="."]
 
 [node name="ArchiveSign" type="Label3D" parent="Signs"]
-position = Vector3(1, 2.55, -3.82)
+position = Vector3(3, 2.55, -3.82)
 rotation = Vector3(0, 0, 0)
 text = "ARCHIVO"
 font_size = 30
@@ -990,7 +927,7 @@ light_energy = 1.25
 omni_range = 4.8
 
 [node name="ArchiveLight" type="OmniLight3D" parent="Lights"]
-position = Vector3(1.2, 2.5, -3.1)
+position = Vector3(3.2, 2.5, -3.1)
 light_color = Color(0.6, 0.72, 1, 1)
 light_energy = 0.75
 omni_range = 4
@@ -1262,7 +1199,7 @@ counts = PackedInt32Array(1)
 reach = 1.3
 
 [node name="Archive" type="Node3D" parent="Interactables"]
-position = Vector3(1, 0, -3.25)
+position = Vector3(3, 0, -3.25)
 script = ExtResource("43_container")
 puzzle = ExtResource("44_station_offi")
 content_item_ids = PackedStringArray("map_station", "fuse_station_b")

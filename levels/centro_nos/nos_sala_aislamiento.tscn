@@ -995,10 +995,6 @@ rotation = Vector3(0, 4.0088, 0)
 position = Vector3(3.4207, 0, -6.1361)
 rotation = Vector3(0, 1.7783, 0)
 
-[node name="Extra9" parent="Props" instance=ExtResource("28_cable_drum")]
-position = Vector3(-0.2912, 0, -6.2983)
-rotation = Vector3(0, 3.6447, 0)
-
 [node name="Decals" type="Node3D" parent="."]
 
 [node name="WallDirt0" parent="Decals" instance=ExtResource("37_decal")]

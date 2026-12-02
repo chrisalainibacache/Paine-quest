@@ -684,7 +684,7 @@ position = Vector3(3.1, 0, -0.4)
 position = Vector3(-3.1, 0, -0.6)
 
 [node name="Sandbags2" parent="Props" instance=ExtResource("31_sandbags")]
-position = Vector3(1.8, 0, -0.2)
+position = Vector3(0.6, 0, -1.9)
 rotation = Vector3(0, 0.5, 0)
 
 [node name="Ladder" parent="Props" instance=ExtResource("32_ladder")]

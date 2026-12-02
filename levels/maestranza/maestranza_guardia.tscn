@@ -1139,85 +1139,9 @@ size = Vector3(0.04, 3.9, 0.04)
 surface = ExtResource("7_metal")
 solid = false
 
-[node name="Extra0" parent="Props" instance=ExtResource("40_cable_drum")]
-position = Vector3(0.0204, 0, 2.4132)
-rotation = Vector3(0, 1.9956, 0)
-
-[node name="Extra3" parent="Props" instance=ExtResource("41_oil_barrel")]
-position = Vector3(0.4519, 0, 2.6475)
-rotation = Vector3(0, 4.8751, 0)
-
-[node name="Extra4" parent="Props" instance=ExtResource("38_extinguisher")]
-position = Vector3(0.1031, 0, 2.6833)
-rotation = Vector3(0, 1.1959, 0)
-
-[node name="Extra6" parent="Props" instance=ExtResource("42_wine_barrel")]
-position = Vector3(0.9249, 0, 2.4901)
-rotation = Vector3(0, 4.5596, 0)
-
-[node name="Extra7" parent="Props" instance=ExtResource("43_plant_pot")]
-position = Vector3(1.1134, 0, 2.5741)
-rotation = Vector3(0, 2.2342, 0)
-
-[node name="Extra9" parent="Props" instance=ExtResource("44_sandbags")]
-position = Vector3(1.7426, 0, 2.6127)
-rotation = Vector3(0, 0.3735, 0)
-
-[node name="Extra10" parent="Props" instance=ExtResource("45_tire")]
-position = Vector3(1.5418, 0, 2.5998)
-rotation = Vector3(0, 3.3686, 0)
-
-[node name="Extra13" parent="Props" instance=ExtResource("46_crate")]
-position = Vector3(1.7197, 0, 2.3302)
-rotation = Vector3(0, 4.3144, 0)
-
-[node name="Extra16" parent="Props" instance=ExtResource("47_notice_board")]
-position = Vector3(1.9396, 0, 2.7858)
-rotation = Vector3(0, 1.9613, 0)
-
-[node name="Extra17" parent="Props" instance=ExtResource("40_cable_drum")]
-position = Vector3(0.4345, 0, 2.375)
-rotation = Vector3(0, 2.0549, 0)
-
-[node name="Extra20" parent="Props" instance=ExtResource("41_oil_barrel")]
-position = Vector3(1.0258, 0, 2.3464)
-rotation = Vector3(0, 1.0464, 0)
-
-[node name="Extra21" parent="Props" instance=ExtResource("38_extinguisher")]
-position = Vector3(2.1278, 0, 2.7406)
-rotation = Vector3(0, 0.197, 0)
-
-[node name="Extra23" parent="Props" instance=ExtResource("42_wine_barrel")]
-position = Vector3(0.1931, 0, 2.3196)
-rotation = Vector3(0, 2.6289, 0)
-
-[node name="Extra24" parent="Props" instance=ExtResource("43_plant_pot")]
-position = Vector3(0.6256, 0, 2.7402)
-rotation = Vector3(0, 1.773, 0)
-
-[node name="Extra26" parent="Props" instance=ExtResource("44_sandbags")]
-position = Vector3(1.9726, 0, 2.53)
-rotation = Vector3(0, 3.5557, 0)
-
-[node name="Extra27" parent="Props" instance=ExtResource("45_tire")]
-position = Vector3(0.5587, 0, 2.5329)
-rotation = Vector3(0, 3.1201, 0)
-
-[node name="Extra30" parent="Props" instance=ExtResource("46_crate")]
-position = Vector3(-2.2892, 0, -2.333)
-rotation = Vector3(0, 5.5555, 0)
-
 [node name="Extra33" parent="Props" instance=ExtResource("47_notice_board")]
 position = Vector3(-3.8462, 0, 2.5426)
 rotation = Vector3(0, 0.6585, 0)
-
-[node name="Extra34" parent="Props" instance=ExtResource("40_cable_drum")]
-position = Vector3(0.7257, 0, 2.3665)
-rotation = Vector3(0, 0.1813, 0)
-
-[node name="Extra37" parent="Props" instance=ExtResource("41_oil_barrel")]
-position = Vector3(1.3206, 0, 2.3432)
-rotation = Vector3(0, 4.0159, 0)
 
 [node name="Decals" type="Node3D" parent="."]
 

@@ -325,7 +325,25 @@ class Kit:
         add_leo_hint(self.s, name, pos, lines, **conditions)
 
     def save(self, path):
+        self._clear_approaches()
         self.s.save(path)
+
+    def _clear_approaches(self, radius=1.8):
+        """Quita el relleno de detail.dress y de las salas de Maestranza (Extra<n>, Fill<n>) que quedó a menos de `radius` m de una puerta, aparición o interactuable:
+        nada tapa el paso ni el acceso a un objeto."""
+        occupied = getattr(self, "_occupied", [])
+        if not occupied:
+            return
+        import re
+        kept = []
+        for header, props in self.s.nodes:
+            m = re.search(r"Vector3\(([-0-9.e]+), ([-0-9.e]+), ([-0-9.e]+)\)", str(props.get("position", "")))
+            if re.match(r'\[node name="(Extra|Fill)\d+"', header) and m:
+                x, z = float(m.group(1)), float(m.group(3))
+                if any(math.hypot(x - ox, z - oz) < radius for ox, oz in occupied):
+                    continue
+            kept.append((header, props))
+        self.s.nodes = kept
 
 
 # --- Calcomanías (grafitis, sangre, hoyos, manchas) -----------------------

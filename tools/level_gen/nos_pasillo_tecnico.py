@@ -18,4 +18,4 @@ foe(k, "Runner", "infected_fast", "idle", 1); foe(k, "Resting", "infected_pale",
 hint(k, "LeoTech", (0.0, 0.0, 0.0), "Leo se sienta junto a la puerta cortafuego y mira hacia el atrio.", "Por aquí se vuelve sin cruzar todo otra vez.",
      "Abre el pestillo desde el control y usa el pasillo técnico para volver al atrio.")
 cams(k, 4, 1, top=1.5)
-finish(k, me, "corridor", 925, extra=20, fill=3, dir=D)
+finish(k, me, "corridor", 925, extra=12, fill=3, dir=D)

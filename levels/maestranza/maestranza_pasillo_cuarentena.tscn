@@ -1320,10 +1320,6 @@ rotation = Vector3(0, 1.3811, 0)
 position = Vector3(-0.8156, 0, -1.6153)
 rotation = Vector3(0, 2.2162, 0)
 
-[node name="Extra2" parent="Props" instance=ExtResource("42_oil_barrel")]
-position = Vector3(5.6031, 0, 1.4615)
-rotation = Vector3(0, 2.6513, 0)
-
 [node name="Extra3" parent="Props" instance=ExtResource("37_extinguisher")]
 position = Vector3(1.2854, 0, 1.3317)
 rotation = Vector3(0, 0.6776, 0)
@@ -1348,10 +1344,6 @@ rotation = Vector3(0, 2.5562, 0)
 position = Vector3(3.2277, 0, 1.7003)
 rotation = Vector3(0, 1.0609, 0)
 
-[node name="Extra12" parent="Props" instance=ExtResource("48_crate")]
-position = Vector3(-1.033, 0, -1.3191)
-rotation = Vector3(0, 2.0368, 0)
-
 [node name="Extra15" parent="Props" instance=ExtResource("49_notice_board")]
 position = Vector3(3.3896, 0, 1.3652)
 rotation = Vector3(0, 4.1177, 0)
@@ -1359,10 +1351,6 @@ rotation = Vector3(0, 4.1177, 0)
 [node name="Extra16" parent="Props" instance=ExtResource("50_cable_drum")]
 position = Vector3(0.8543, 0, 1.5272)
 rotation = Vector3(0, 4.428, 0)
-
-[node name="Extra19" parent="Props" instance=ExtResource("42_oil_barrel")]
-position = Vector3(-4.536, 0, -1.3018)
-rotation = Vector3(0, 4.7362, 0)
 
 [node name="Extra20" parent="Props" instance=ExtResource("37_extinguisher")]
 position = Vector3(2.8234, 0, 1.6601)
@@ -1375,10 +1363,6 @@ rotation = Vector3(0, 5.9451, 0)
 [node name="Extra23" parent="Props" instance=ExtResource("45_plant_pot")]
 position = Vector3(9.6281, 0, 1.5922)
 rotation = Vector3(0, 3.2408, 0)
-
-[node name="Extra25" parent="Props" instance=ExtResource("46_sandbags")]
-position = Vector3(4.9148, 0, 1.5494)
-rotation = Vector3(0, 4.6186, 0)
 
 [node name="Decals" type="Node3D" parent="."]
 
