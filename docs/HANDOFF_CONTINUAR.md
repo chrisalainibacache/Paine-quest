@@ -43,3 +43,11 @@ Pega todo esto como primer mensaje de un chat nuevo de Claude Code (repo `chrisa
 - Todas las salas con fondo se re-renderizaron con basura, casquillos y panorama de ciudad (ver `update grafica.txt` sección 11). Siguen sin fondo (se ven en vivo): andén sur (losa de madera pegada a la cámara), paso subterráneo (sala diminuta), galpón de carga (casi negro) y vestuario de la Maestranza (banca que tapa la cámara). Para arreglarlas hay que mover las cámaras en el .tscn, no subir la exposición. La sala de aislamiento ya tiene fondo (exposición 2.7).
 - Pendiente de Chris: correo de soporte, publicar el script de términos, decidir la llave de firma, confirmar licencias de los 4 paquetes (agregarlos a CREDITS.md).
 - Pendiente de Claude: capturas de gameplay de los capítulos 4 y 5 para la ficha de Google Play.
+
+## Revisión de puzles y escenarios (2026-12-02) — estado
+
+- Informe de Opus: `docs/REVISION_PUZLES_OPUS.md` (inventario: `docs/REVISION_PUZLES_INVENTARIO.md`, generado con `tools/puzzle_inventory.py`). Se ejecutó completo en los capítulos 1–5 (commit «Rediseño de puzles y escenarios…»).
+- Nuevas herramientas: `tools/audit_reach.gd` (alcance: 0 problemas), `tools/audit_doors.gd` (los avisos que quedan son hojas que no reconoce o salidas de exteriores), `tools/audit_progression.py` (los 6 avisos que quedan son banderas dinámicas), `tools/prerender/bake_detail_colliders.gd` (cajas de colisión del detalle de render → `data/render_colliders/`; volver a hornear tras cambiar `room_details.py` o `python3 tools/prerender/room_details.py`).
+- Pendiente: **render final de las 55 salas** (`render_src/rq_done.log` desde la línea 90). Los fondos publicados son de antes del rediseño hasta que se suban. Sube cada sala solo cuando figure en `rq_done.log` y se haya revisado una imagen.
+- Docs de zona (`docs/zonas/cap1_estacion.md`, `cap4_maestranza.md`, `cap5_*`) aún describen cadenas viejas.
+- Partidas guardadas del capítulo 1: cambiaron banderas; probar con NUEVA PARTIDA.
