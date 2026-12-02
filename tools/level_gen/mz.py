@@ -31,7 +31,8 @@ def link(k, me, wall, along, other, prompt="ENTRAR", marker=None, key=None, lock
     elif wall == "S": x, z, axis, side, dx, dz, sp = along, zr, "x", -1, 0, -0.4, (0, -1)
     elif wall == "W": x, z, axis, side, dx, dz, sp = -xr, along, "z", 1, 0.4, 0, (1, 0)
     else:             x, z, axis, side, dx, dz, sp = xr, along, "z", -1, -0.4, 0, (-1, 0)
-    k.door_frame("Frame" + other, x, z, axis, width=width, wall_side=side, panel=panel, group="Interactables" if base_y else "Doors", base_y=base_y)
+    k.door_frame("Frame" + other, x, z, axis, width=width, wall_side=side, panel=panel, group="Interactables" if base_y else "Doors", base_y=base_y,
+                 sign=(marker or door_label(other)))
     kw = {}
     if key: kw["key"] = key
     if lock_id: kw["lock_id"] = lock_id
@@ -46,8 +47,17 @@ def link(k, me, wall, along, other, prompt="ENTRAR", marker=None, key=None, lock
     k._spawns = getattr(k, '_spawns', []) + [(sx, sz)]
 
 
-def lever(k, name, pos, puzzle, lever_id, unlock_id="", required_flag="", blocked="La palanca no se mueve. Falta algo antes."):
+def door_label(room_id):
+    """Nombre de la sala de destino (el que usa Door.LABELS) para el cartel sobre la puerta."""
+    import re
+    text = open(REPO + "/levels/kit/interact/door.gd").read()
+    m = re.search(r'"%s": "([^"]+)"' % re.escape(room_id), text)
+    return m.group(1) if m else None
+
+
+def lever(k, name, pos, puzzle, lever_id, unlock_id="", required_flag="", blocked="La palanca no se mueve. Falta algo antes.", solved=""):
     p = {"puzzle": k._puzzle_resource(puzzle), "lever_id": '"%s"' % lever_id, "reach": "1.2", "blocked_text": '"%s"' % blocked}
+    if solved: p["solved_text"] = '"%s"' % solved
     if unlock_id: p["unlock_id"] = '"%s"' % unlock_id
     if required_flag: p["required_flag"] = '"%s"' % required_flag
     k.interact(name, "lever", pos, **p)
@@ -82,7 +92,7 @@ def cams(k, nx=2, nz=1, top=0.0, fov=62, cam_h=None):
             k.camera("Cam%d_%d" % (i, j), (cx, zh / 2, cz), (tw, zh, td), (px, cam_h, pz), (cx, 0.5, cz - 0.1 * td), fov=fov)
 
 
-FILL = ["crate", "oil_barrel", "plant_pot", "extinguisher", "shelf_unit", "tire", "cable_drum", "filing_cabinet", "sandbags", "ladder", "notice_board", "park_bench"]
+FILL = ["crate", "shelf_unit", "extinguisher", "cable_drum", "oil_barrel"]
 
 
 def fill_walls(k, avoid_rects, count, seed):
@@ -181,15 +191,20 @@ class Slots:
         return item
 
 
-def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True):
-    """Mueble contra el muro con rótulo; devuelve la posición (suelo) frente a él, donde va el interactuable."""
+def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True, kind=None):
+    """Mueble contra el muro con rótulo; devuelve la posición (suelo) frente a él, donde va el interactuable.
+    Con `kind` (cabinet, locker, drawers, chest, toolbox) se dibuja el mueble reconocible en vez del bloque liso."""
     zr, xr = k.ZR, k.XR
     if wall == "N":   b, l, o, r = (pos, h / 2, -zr + 0.3), (pos, h * 0.8, -zr + 0.58), (pos, 0.0, -zr + 1.0), 0.0
     elif wall == "S": b, l, o, r = (pos, h / 2, zr - 0.3), (pos, h * 0.8, zr - 0.58), (pos, 0.0, zr - 1.0), math.pi
     elif wall == "W": b, l, o, r = (-xr + 0.3, h / 2, pos), (-xr + 0.58, h * 0.8, pos), (-xr + 1.0, 0.0, pos), math.pi / 2
     else:             b, l, o, r = (xr - 0.3, h / 2, pos), (xr - 0.58, h * 0.8, pos), (xr - 1.0, 0.0, pos), -math.pi / 2
     size = (w, h, 0.5) if wall in "NS" else (0.5, h, w)
-    k.block(name + "Body", "Props", b, size, mat)
+    if kind:
+        face = {"N": "+z", "S": "-z", "W": "+x", "E": "-x"}[wall]
+        k.furniture(kind, name, (b[0], 0.0, b[2]), face=face, w=min(w, 1.2) if kind != "toolbox" else None, h=h if kind in ("cabinet", "locker") else None, mat=mat if mat != "iron_green" else None)
+    else:
+        k.block(name + "Body", "Props", b, size, mat)
     if label:
         k.label(name + "Label", "Details", l, label, 16, (0.88, 0.84, 0.66), rot=(0, r, 0))
     k._used.append((o[0], o[2]))
