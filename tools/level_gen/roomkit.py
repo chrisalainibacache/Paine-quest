@@ -58,6 +58,12 @@ class Kit:
 
     def prop(self, name, parent, scene, pos, rot=None, **extra):
         self.group(parent) if "/" not in parent and parent != "." else None
+        if rot is None and scene == "travel_poster" and getattr(self, "bounds", None):
+            # el afiche va pegado al muro más cercano y mirando hacia la sala (sin girar se leería al revés desde dentro)
+            b = self.bounds
+            dist = {"+x": pos[0] - b[0], "-x": b[1] - pos[0], "+z": pos[2] - b[2], "-z": b[3] - pos[2]}
+            face = min(dist, key=dist.get)
+            rot = {"+z": (0, 0, 0), "-z": (0, math.pi, 0), "+x": (0, math.pi / 2, 0), "-x": (0, -math.pi / 2, 0)}[face]
         p = {"position": v3(pos)}
         if rot: p["rotation"] = v3(rot)
         p.update(extra)
@@ -158,7 +164,68 @@ class Kit:
     def lever_sequence(self, name, pos, puzzle, reach=1.4):
         self.interact(name, "lever_sequence", pos, puzzle=self._puzzle_resource(puzzle), reach=fmt(reach))
 
-    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id=""):
+    def furniture(self, kind, name, pos, face=None, w=None, h=None, d=None, mat=None):
+        """Mueble reconocible en `pos` (base en pos.y), con el frente hacia el interior de la sala: cabinet (armario de dos hojas),
+        locker (casillero metálico), drawers (archivador de cajones), chest (cofre/caja con tapa y flejes), toolbox (caja de herramientas).
+        face = '+x' | '-x' | '+z' | '-z' (hacia dónde mira el frente); si no se da, mira al centro de la sala y se pega al muro más cercano."""
+        x, y, z = pos
+        spec = {"cabinet": (1.0, 1.9, 0.55, "wood"), "locker": (0.9, 1.9, 0.5, "iron_green"), "drawers": (0.7, 1.3, 0.6, "metal"),
+                "chest": (0.95, 0.55, 0.55, "planks"), "toolbox": (0.6, 0.34, 0.3, "paint_red")}[kind]
+        w = w or spec[0]; h = h or spec[1]; d = d or spec[2]; mat = mat or spec[3]
+        b = getattr(self, "bounds", None)
+        if face is None:
+            if b:
+                dist = {"+x": x - b[0], "-x": b[1] - x, "+z": z - b[2], "-z": b[3] - z}   # frente hacia la sala = lejos del muro más cercano
+                face = min(dist, key=dist.get)
+            else:
+                face = "+z"
+        if b:   # pegar la espalda al muro si está a menos de 1 m
+            lim = {"+x": (b[0], 0), "-x": (b[1], 0), "+z": (b[2], 1), "-z": (b[3], 1)}[face]
+            wall = lim[0]; axis = lim[1]
+            cur = (x if axis == 0 else z)
+            if abs(cur - wall) < 1.0:
+                sgn = 1 if face[0] == "+" else -1
+                if axis == 0: x = wall + sgn * (d / 2 + 0.03)
+                else: z = wall + sgn * (d / 2 + 0.03)
+        fx, fz = {"+x": (1, 0), "-x": (-1, 0), "+z": (0, 1), "-z": (0, -1)}[face]
+        lx, lz = -fz, fx            # eje lateral
+        def at(f, l, yy):           # f = hacia el frente, l = lateral, yy = alto desde la base
+            return (x + fx * f + lx * l, y + yy, z + fz * f + lz * l)
+        def sz(a, b2, c):           # (profundidad a, alto b2, ancho c) -> tamaño en ejes del mundo
+            return (a, b2, c) if fx != 0 else (c, b2, a)
+        self.block(name + "Body", "Furniture", at(0, 0, h / 2), sz(d, h, w), mat)
+        front = d / 2 + 0.02
+        if kind in ("cabinet", "locker"):
+            n = 2 if kind == "cabinet" else 3
+            leaf = (w - 0.12) / n
+            for i in range(n):
+                l = -w / 2 + 0.06 + leaf * (i + 0.5)
+                self.block("%sDoor%d" % (name, i), "Furniture", at(front, l, h / 2), sz(0.04, h - 0.18, leaf - 0.03), "planks" if kind == "cabinet" else "metal", solid=False)
+                self.block("%sHandle%d" % (name, i), "Furniture", at(front + 0.04, l + (leaf * 0.35 if i < n / 2 else -leaf * 0.35), h * 0.52), sz(0.05, 0.2, 0.04), "metal", solid=False)
+            if kind == "cabinet":
+                self.block(name + "Crown", "Furniture", at(0.02, 0, h + 0.05), sz(d + 0.1, 0.1, w + 0.1), "planks", solid=False)
+            else:
+                for i in range(3):   # rejillas de ventilación
+                    self.block("%sVent%d" % (name, i), "Furniture", at(front + 0.03, -w / 2 + 0.06 + leaf * (i + 0.5), h - 0.2), sz(0.03, 0.12, leaf * 0.6), "soot", solid=False)
+        elif kind == "drawers":
+            rows = 3 if h > 0.9 else 2
+            for i in range(rows):
+                yy = 0.18 + i * (h - 0.3) / rows + (h - 0.3) / rows / 2
+                self.block("%sDrawer%d" % (name, i), "Furniture", at(front, 0, yy), sz(0.03, (h - 0.3) / rows - 0.04, w - 0.1), "planks", solid=False)
+                self.block("%sPull%d" % (name, i), "Furniture", at(front + 0.04, 0, yy), sz(0.05, 0.04, 0.22), "rust", solid=False)
+        elif kind == "chest":
+            self.block(name + "Lid", "Furniture", at(0, h + 0.04, 0), sz(d + 0.06, 0.1, w + 0.06), "wood", solid=False)
+            for l in (-w * 0.3, w * 0.3):
+                self.block("%sBand%d" % (name, int(l > 0)), "Furniture", at(0, l, h / 2 + 0.02), sz(d + 0.04, h + 0.1, 0.07), "metal", solid=False)
+            self.block(name + "Latch", "Furniture", at(front + 0.02, 0, h * 0.75), sz(0.04, 0.12, 0.1), "rust", solid=False)
+        elif kind == "toolbox":
+            self.block(name + "Lid", "Furniture", at(0, h + 0.02, 0), sz(d + 0.02, 0.04, w + 0.02), "metal", solid=False)
+            self.block(name + "Handle", "Furniture", at(0, h + 0.1, 0), sz(0.04, 0.05, w * 0.55), "metal", solid=False)
+            self.block(name + "Latch", "Furniture", at(front + 0.01, 0, h * 0.8), sz(0.03, 0.08, 0.08), "rust", solid=False)
+
+    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, **furn):
+        if kind:
+            self.furniture(kind, name, pos, face=face, **furn)
         ids = "PackedStringArray(%s)" % ", ".join('"%s"' % item_id for item_id in item_ids)
         amounts = "PackedInt32Array(%s)" % ", ".join(str(int(amount)) for amount in counts)
         props = {"puzzle": self._puzzle_resource(puzzle), "content_item_ids": ids,
@@ -205,6 +272,7 @@ class Kit:
     def shell(self, x0, x1, z0, z1, h, floor="concrete_floor", wall="plaster_wall", ceiling="concrete_wall", wainscot=None, walls=None):
         W, D = x1 - x0, z1 - z0
         cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+        self.bounds = (x0, x1, z0, z1)
         walls = walls or {}
         self.block("Floor", "Shell", (cx, -0.5, cz), (W + 0.6, 1, D + 0.6), floor)
         if ceiling:

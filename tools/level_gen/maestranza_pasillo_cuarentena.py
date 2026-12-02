@@ -31,7 +31,7 @@ lever(k, "LeverVentilacion", (-8.4, 0.0, -2.0), "maestranza_b5_cierre", "ventila
       required_flag="unlocked:maestranza_control_cuarentena", blocked="El panel del cierre está apagado. Hay que abrir el control.")
 k.examine("ClosureDiagram", (-9.6, 0.0, -2.0), ["Un diagrama rasgado del cierre de cuarentena. Solo se lee una línea: «el cierre va al final».",
           "Las otras dos etiquetas (VENTILACIÓN y REJAS) están arrancadas. El orden entre ellas hay que deducirlo."], reach=1.4)
-k.container("SecurityCabinet", (6.6, 0.0, -2.1), "maestranza_b7_gabinete", item_ids=("ammo_rifle", "handroll"), counts=(10, 1),
+k.container("SecurityCabinet", (6.6, 0.0, -2.1), "maestranza_b7_gabinete", kind="locker", item_ids=("ammo_rifle", "handroll"), counts=(10, 1),
             required_flag="unlocked:maestranza_dos_sellos", reach=1.3)
 k.infected("Heavy", (-1.0, 0.05, 0.8), yaw=1.2, kind="infected_heavy")
 k.infected("Patient1", (5.0, 0.05, 0.3), yaw=2.6)

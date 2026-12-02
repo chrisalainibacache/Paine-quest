@@ -207,6 +207,34 @@ size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("7_wood")
 solid = false
 
+[node name="Framenos_celdasInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-6.436, 1.65, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_celdasInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-6.436, 0.62, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_celdasHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-6.404, 1.05, 0.968)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="Framenos_celdasSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-6.38, 0.03, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doornos_celdas" type="Node3D" parent="Interactables"]
@@ -252,6 +280,34 @@ size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("7_wood")
 solid = false
 
+[node name="Framenos_transferenciaInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(6.436, 1.65, 2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_transferenciaInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(6.436, 0.62, 2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_transferenciaHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(6.404, 1.05, 2.468)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="Framenos_transferenciaSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(6.38, 0.03, 2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Doornos_transferencia" type="Node3D" parent="Interactables"]
 position = Vector3(6.1, 0, 2)
 script = ExtResource("8_door")
@@ -294,6 +350,34 @@ size = Vector3(1.52, 0.1, 0.1)
 surface = ExtResource("7_wood")
 solid = false
 
+[node name="Framenos_anden_vagonInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 1.65, 4.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.936, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_anden_vagonInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 0.62, 4.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.936, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_anden_vagonHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-1.532, 1.05, 4.404)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="Framenos_anden_vagonSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 0.03, 4.38)
+script = ExtResource("2_kit_block")
+size = Vector3(1.54, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Doornos_anden_vagon" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, 4.1)
 script = ExtResource("8_door")
@@ -334,6 +418,34 @@ position = Vector3(3, 2.45, 4.44)
 script = ExtResource("2_kit_block")
 size = Vector3(1.52, 0.1, 0.1)
 surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_pasillo_tecnicoInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(3, 1.65, 4.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.936, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_pasillo_tecnicoInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(3, 0.62, 4.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.936, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="Framenos_pasillo_tecnicoHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(3.468, 1.05, 4.404)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="Framenos_pasillo_tecnicoSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(3, 0.03, 4.38)
+script = ExtResource("2_kit_block")
+size = Vector3(1.54, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Doornos_pasillo_tecnico" type="Node3D" parent="Interactables"]

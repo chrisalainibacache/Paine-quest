@@ -18,7 +18,7 @@ k.note("Transfer", (p[0], 1.05, p[2]), "nos_ficha_fecha_2", paper_scale=0.65, re
 k.interact("DrawerLock", "code_lock", (2.2, 0.0, -1.8), puzzle=k._puzzle_resource("nos_a2_codigo_fechas"), unlock_id='"nos_archivo_cajon"',
            solved_text='"El pestillo se retrae. El cajón de custodia está abierto."', failed_text='"La cerradura emite un tono grave."', reach="1.4")
 k.label("DrawerLockLabel", "Details", (2.2, 1.4, -2.5), "CAJÓN DE CUSTODIA · DÍA Y MES DE INGRESO", 14, (0.88, 0.84, 0.66))
-k.container("CustodyDrawer", (3.2, 0.0, -1.2), "nos_a2_cajon_custodia", item_ids=("nos_sello_custodia",), counts=(1,), required_flag="unlocked:nos_archivo_cajon", reach=1.3)
+k.container("CustodyDrawer", (3.2, 0.0, -1.2), "nos_a2_cajon_custodia", kind="drawers", item_ids=("nos_sello_custodia",), counts=(1,), required_flag="unlocked:nos_archivo_cajon", reach=1.3)
 k.note("Seat15", (3.2, 1.05, -2.0), "nos_asiento15_registro", paper_scale=0.7, required_flag="unlocked:nos_archivo_cajon",
        locked_text="El cajón de custodia está cerrado con código.")
 foe(k, "Reader", None, "feeding", 1)

@@ -54,6 +54,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="52_blood_footpr"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="53_blood_smear"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="54_blood_pool"]
+[ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="55_concrete_flo"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1179,6 +1180,34 @@ size = Vector3(0.1, 0.1, 1.42)
 surface = ExtResource("18_wood")
 solid = false
 
+[node name="FrameShedInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-9.486, 4.25, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameShedInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-9.486, 3.22, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameShedHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-9.454, 3.65, 0.432)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="FrameShedSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-9.43, 2.63, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.44)
+surface = ExtResource("55_concrete_flo")
+solid = false
+
 [node name="FrameDrainPanel" type="StaticBody3D" parent="Interactables"]
 position = Vector3(9.51, 3.7, 0)
 script = ExtResource("2_kit_block")
@@ -1207,6 +1236,34 @@ size = Vector3(0.1, 0.1, 1.42)
 surface = ExtResource("18_wood")
 solid = false
 
+[node name="FrameDrainInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(9.486, 4.25, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameDrainInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(9.486, 3.22, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameDrainHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(9.454, 3.65, 0.432)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="FrameDrainSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(9.43, 2.63, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.44)
+surface = ExtResource("55_concrete_flo")
+solid = false
+
 [node name="FrameHubPanel" type="StaticBody3D" parent="Interactables"]
 position = Vector3(0, 3.7, 1.58)
 script = ExtResource("2_kit_block")
@@ -1233,6 +1290,34 @@ position = Vector3(0, 5.05, 1.56)
 script = ExtResource("2_kit_block")
 size = Vector3(1.42, 0.1, 0.1)
 surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameHubInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0, 4.25, 1.556)
+script = ExtResource("2_kit_block")
+size = Vector3(0.864, 0.85, 0.02)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameHubInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0, 3.22, 1.556)
+script = ExtResource("2_kit_block")
+size = Vector3(0.864, 0.85, 0.02)
+surface = ExtResource("18_wood")
+solid = false
+
+[node name="FrameHubHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.432, 3.65, 1.524)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="FrameHubSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0, 2.63, 1.5)
+script = ExtResource("2_kit_block")
+size = Vector3(1.44, 0.06, 0.26)
+surface = ExtResource("55_concrete_flo")
 solid = false
 
 [node name="Hi1" type="Area3D" parent="Cameras"]

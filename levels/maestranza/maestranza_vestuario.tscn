@@ -184,6 +184,34 @@ size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("8_wood")
 solid = false
 
+[node name="Framemaestranza_enfermeriaInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.436, 1.65, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_enfermeriaInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.436, 0.62, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_enfermeriaHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.404, 1.05, 0.968)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="Framemaestranza_enfermeriaSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.38, 0.03, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_enfermeria" type="Node3D" parent="Interactables"]
@@ -227,6 +255,34 @@ position = Vector3(4.44, 2.45, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_pasillo_cuarentenaInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.436, 1.65, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_pasillo_cuarentenaInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.436, 0.62, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_pasillo_cuarentenaHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.404, 1.05, 0.968)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="Framemaestranza_pasillo_cuarentenaSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.38, 0.03, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Doormaestranza_pasillo_cuarentena" type="Node3D" parent="Interactables"]

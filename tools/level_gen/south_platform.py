@@ -106,6 +106,6 @@ own_props = [
     ("Crate", "crate", (4.8, 0.0, 3.8)),
 ]
 for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.45, 0.45, 0.45)))
+    k.prop(prop_name, "DetailProps", scene_name, prop_pos, rot=(0, math.pi, 0) if prop_name == "TravelPoster" else None, scale=v3((0.45, 0.45, 0.45)))
 k.save(REPO + "/levels/station/south_platform.tscn")
 print("south platform ok")

@@ -40,7 +40,7 @@ k.pickup("Ammo", (3.9, 1.8, 2.9), "ammo_9mm", 15, rot=(0, 0.8, 0))
 vertical.balcony(k, "Archive", 1.5, 4.9, 2.3, 3.4, y=1.8, rail_sides="N", columns=True)
 vertical.stairs(k, "ArchiveStairs", -1.5, 2.85, "+x", width=1.1, rise=1.8)
 # Mapa de la zona en el archivador de atención (se obtiene al llegar).
-k.container("AttendanceCabinet", (-4.4, 0, -0.3), "buin_station_map", item_ids=("map_buin",), counts=(1,), reach=1.3)
+k.container("AttendanceCabinet", (-4.4, 0, -0.3), "buin_station_map", kind="cabinet", item_ids=("map_buin",), counts=(1,), reach=1.3)
 k.label("CabinetLabel", "Details", (-4.9, 1.7, -0.3), "ATENCIÓN", 22, (0.85, 0.82, 0.7), rot=(0, math.pi / 2, 0))
 # Atajo A: la puerta de servicio de la caseta de bombas llega aquí; desde la estación solo se ve cerrada.
 k.door("door_station_pump", (1.8, 0, -3.1), B % "caseta_bomba", "from_station", prompt="ABRIR", reach=1.3,

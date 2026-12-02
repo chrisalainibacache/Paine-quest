@@ -40,7 +40,7 @@ k.door("ToDerailed", (-6.6, 0, 0.0), T % "derailed_train", "from_wagon", prompt=
 k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR", reach=1.2)
 # La llave del maquinista ya no está a la vista: va en un estuche cerrado con la hora del último registro de la planilla (0648).
 k.code_lock("ToolCaseCode", (-3.3, 0, -0.85), "cap2_code_0648", unlock_id="tool_case", reach=1.3)
-k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", item_ids=("engineer_key",), counts=(1,),
+k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key",), counts=(1,),
             required_flag="puzzle:cap2_code_0648:code_solved", reach=1.3)
 k.examine("BrokenClock", (-4.4, 0, -0.9), ["Un reloj digital roto sobre la puerta: marca 06:48.", "La hora quedó congelada cuando se cortó la luz del vagón."], reach=1.2)
 # Escopeta del carabinero sentado, apoyada junto al asiento.

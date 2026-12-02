@@ -956,6 +956,7 @@ scale = Vector3(0.48, 0.48, 0.48)
 
 [node name="Poster" parent="Props" instance=ExtResource("37_travel_poste")]
 position = Vector3(-4.8, 1.5, 3.82)
+rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(0.48, 0.48, 0.48)
 
 [node name="WallClock" parent="Props" instance=ExtResource("15_wall_clock")]

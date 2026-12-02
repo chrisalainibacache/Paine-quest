@@ -11,7 +11,7 @@ k.prop("Desk", "Props", "office_desk", (0.8, 0.0, 1.6), rot=(0.0, 0.2, 0.0))
 k.prop("Clock", "Props", "wall_clock", (-1.8, 2.0, -2.94))
 k.examine("StoppedClock", (-1.8, 0.0, -2.5), ["El reloj de pared se detuvo a las 4:27. La pila no es lo que falló: alguien lo detuvo a propósito.",
           "Un papel pegado debajo: «Hora del cierre administrativo»."], reach=1.5)
-k.container("OfficeCabinet", (-3.3, 0.0, -2.6), "maestranza_a2_archivador", item_ids=("maestranza_sello_goma",), counts=(1,),
+k.container("OfficeCabinet", (-3.3, 0.0, -2.6), "maestranza_a2_archivador", kind="drawers", item_ids=("maestranza_sello_goma",), counts=(1,),
             key_item="maestranza_llave_oficina", lock_id="maestranza_archivador_oficina", reach=1.8)
 k.label("CabinetLabel", "Details", (-3.3, 1.9, -2.94), "ARCHIVADOR", 18, (0.85, 0.78, 0.6))
 k.interact("AdminControl", "code_lock", (2.7, 0.0, -0.4), puzzle=k._puzzle_resource("maestranza_a3_control"), unlock_id='"maestranza_parte_habilitado"',

@@ -18,9 +18,9 @@ fuse(k, "MainBoard", (3.8, 0.0, 3.9), "maestranza_c6_tablero", unlock_id="maestr
      missing="El tablero tiene dos portafusibles vacíos: circuito A y circuito B. Faltan los dos fusibles.",
      solved="Los dos fusibles encajan. El tablero zumba y las luces de toda la Maestranza se encienden.", reach=1.5)
 k.note("MaintenanceReport", (-3.4, 0.9, -2.0), "maestranza_maintenance_report", paper_scale=0.7)
-k.container("IncidentDrawer", (-6.4, 0.0, -0.8), "maestranza_c1_incidencias", item_ids=("maestranza_llave_taller",), counts=(1,), reach=1.3)
+k.container("IncidentDrawer", (-6.4, 0.0, -0.8), "maestranza_c1_incidencias", kind="drawers", item_ids=("maestranza_llave_taller",), counts=(1,), reach=1.3)
 k.label("DrawerLabel", "Details", (-7.4, 1.4, -0.8), "INCIDENCIAS", 16, (0.85, 0.78, 0.6), rot=(0, math.pi / 2, 0))
-k.container("ComponentDrawer", (-6.4, 0.0, 3.9), "maestranza_c2_componentes", item_ids=("maestranza_fusible_a",), counts=(1,),
+k.container("ComponentDrawer", (-6.4, 0.0, 3.9), "maestranza_c2_componentes", kind="drawers", item_ids=("maestranza_fusible_a",), counts=(1,),
             key_item="maestranza_llave_taller", lock_id="maestranza_cajon_taller", reach=1.3)
 k.label("ComponentLabel", "Details", (-6.4, 1.4, 4.9), "COMPONENTES · CIRCUITO A", 16, (0.85, 0.78, 0.6), rot=(0, math.pi, 0))
 k.examine("PowerPanel", (3.0, 0.0, 3.2), ["El cable amarillo termina en el tablero azul. El diagrama muestra dos circuitos: A (taller) y B (fosa).",

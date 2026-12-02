@@ -22,7 +22,7 @@ for lever_id, x in (("1", -1.6), ("2", 0.0), ("3", 1.6)):
     k.lever("Valve" + lever_id, (x, 0, 3.0), "cap2_fire_valves", lever_id, unlock_id="tracks_fire_out", reach=1.6)
 k.note("ServicePlate", (-0.8, 0.9, 2.9), "loco_fuel_plate", paper_scale=0.7, reach=1.7)
 k.examine("MaintenanceNote", (2.9, 2.1, -2.6), ["Parte del maquinista, 6:46: tras el choque, el combustible prendió la cabina.", "«Primero aislar, después cortar, al final confirmar. Que nadie abra la puerta de atrás.» — J. Muñoz"], reach=1.4)
-k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", item_ids=("ammo_9mm", "handroll"), counts=(10, 1),
+k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(10, 1),
             required_flag="unlocked:tracks_fire_out", reach=1.3)
 k.infected("Stoker", (2.4, 0.05, 1.0), yaw=-2.0, kind="infected_worker")
 k.camera("West", (-1.8, 1.5, 0.0), (4.6, 3.0, 6.8), (1.6, 3.0, 3.2), (-2.6, 0.5, -0.4), fov=64)

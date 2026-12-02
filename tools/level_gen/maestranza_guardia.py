@@ -20,7 +20,7 @@ fuse(k, "RadioInstall", (-3.6, 0.0, -1.5), "maestranza_a5_radio", unlock_id="mae
      solved="La batería encaja. La radio cobra vida y se oye una grabación guardada.", reach=1.3)
 k.note("PazTape1", (-3.0, 0.9, -2.9), "maestranza_paz_tape_1", paper_scale=0.65, required_flag="unlocked:maestranza_radio",
        locked_text="La radio no tiene energía: no hay nada que escuchar.")
-k.container("RadioCabinet", (4.4, 0.0, -2.2), "maestranza_a5_gabinete", item_ids=("maestranza_bateria_radio",), counts=(1,),
+k.container("RadioCabinet", (4.4, 0.0, -2.2), "maestranza_a5_gabinete", kind="cabinet", mat="metal", item_ids=("maestranza_bateria_radio",), counts=(1,),
             required_flag="unlocked:maestranza_sello_azul", reach=1.3)
 k.container("SupplyCabinet", (4.4, 0.0, 0.2), "maestranza_a6_armario", item_ids=("handroll", "ammo_9mm"), counts=(1, 10),
             required_flag="unlocked:maestranza_sello_azul", reach=1.3)

@@ -12,7 +12,7 @@ k.examine("MechanismSketch", (-0.8, 0.0, -2.1), ["Un dibujo clavado al muro: una
           "Debajo, con letra apretada: «La manija de la reja de la fosa está incompleta. El eje se quedó en la fosa.»"], reach=1.4)
 k.note("JorgeDiary2", (0.4, 1.04, 1.7), "maestranza_jorge_diary_2", paper_scale=0.7)
 k.block("Table", "Props", (0.4, 0.5, 1.7), (1.6, 1.0, 0.8), "wood")
-k.container("AtticBox", (2.3, 1.5, -1.6), "maestranza_c8_altillo", item_ids=("fuse_10a", "ammo_rifle"), counts=(1, 10), reach=1.3)
+k.container("AtticBox", (2.3, 1.5, -1.6), "maestranza_c8_altillo", kind="chest", item_ids=("fuse_10a", "ammo_rifle"), counts=(1, 10), reach=1.3)
 k.infected("Worker1", (0.8, 0.05, -0.4), yaw=-1.0, kind="infected_worker")
 k.infected("Worker2", (-0.2, 0.05, 1.4), yaw=0.9, state="lying", kind="infected_pale")
 hint(k, "LeoTools", (-1.0, 0.0, -0.4),

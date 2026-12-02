@@ -208,6 +208,34 @@ size = Vector3(0.1, 0.1, 1.62)
 surface = ExtResource("8_wood")
 solid = false
 
+[node name="ToFieldInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-9.936, 1.65, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToFieldInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-9.936, 0.62, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToFieldHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-9.904, 1.05, 0.504)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToFieldSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-9.88, 0.03, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.64)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="ToPumpPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(9.96, 1.1, 0)
 script = ExtResource("2_kit_block")
@@ -234,6 +262,34 @@ position = Vector3(9.94, 2.45, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.1, 0.1, 1.62)
 surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToPumpInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(9.936, 1.65, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToPumpInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(9.936, 0.62, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToPumpHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(9.904, 1.05, 0.504)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToPumpSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(9.88, 0.03, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.64)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Interactables" type="Node3D" parent="."]
@@ -264,6 +320,34 @@ position = Vector3(7.5, 4.75, -2.19)
 script = ExtResource("2_kit_block")
 size = Vector3(1.32, 0.1, 0.1)
 surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToWalkwayFrameInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(7.5, 3.95, -2.186)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToWalkwayFrameInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(7.5, 2.92, -2.186)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToWalkwayFrameHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(7.896, 3.35, -2.154)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToWalkwayFrameSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(7.5, 2.33, -2.13)
+script = ExtResource("2_kit_block")
+size = Vector3(1.34, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="ToField" type="Node3D" parent="Interactables"]

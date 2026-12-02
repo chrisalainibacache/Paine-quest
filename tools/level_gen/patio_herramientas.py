@@ -22,7 +22,7 @@ k.label("SignC", "Details", (11.9, 3.6, 3.0), "C · TALLERES", 30, (0.5, 0.8, 0.
 vertical.balcony(k, "Gallery", -4.0, 9.0, -8.8, -7.0, y=3.0, rail_sides="SE", gap=None)
 vertical.stairs(k, "GalleryStairs", -9.1, -7.9, "+x", width=1.4, rise=3.0)
 k.pickup("GalleryAmmo", (6.0, 3.0, -8.0), "ammo_rifle", 10)
-k.container("MapCabinet", (-10.6, 0.0, 7.2), "maestranza_h0_archivador", item_ids=("map_maestranza",), counts=(1,), reach=1.4)
+k.container("MapCabinet", (-10.6, 0.0, 7.2), "maestranza_h0_archivador", kind="cabinet", item_ids=("map_maestranza",), counts=(1,), reach=1.4)
 k.label("MapCabinetLabel", "Details", (-10.6, 1.9, 8.8), "ARCHIVO", 20, (0.85, 0.8, 0.6), rot=(0, math.pi, 0))
 k.block("PlanTable", "Props", (0.0, 0.55, -1.2), (3.2, 1.1, 1.0), "wood")
 k.note("YardPlan", (-0.8, 1.14, -1.2), "maestranza_yard_plan", paper_scale=0.7, reach=1.5)

@@ -48,7 +48,7 @@ k.lever_sequence("SignalSequence", (0.0, 0, -3.2), "station_levers", reach=1.5)
 for index, lever_id in enumerate(("free", "diversion", "lock")):
     k.lever("Lever%s" % lever_id.capitalize(), (-2.0 + index * 0.9, 0, -3.0),
             "station_levers", lever_id, unlock_id="station_cabina", reach=1.2)
-k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox",
+k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
             item_ids=("signal_key",), counts=(1,), required_flag="puzzle:station_levers:lever_solved", reach=1.3)
 k.examine("Diagram", (1.0, 0, -3.2), ["El diagrama muestra tres señales: libre, desvío y bloqueo.", "Las posiciones numeradas son 2, 1 y 3."])
 k.leo_hint("LeoSignals", (0.0, 0, -3.1), [

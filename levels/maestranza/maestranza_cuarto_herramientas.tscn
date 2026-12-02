@@ -15,12 +15,12 @@
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="13_note"]
 [ext_resource type="Resource" path="res://data/documents/maestranza_jorge_diary_2.tres" id="14_maestranza_j"]
 [ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="15_paper"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_c8_altillo.tres" id="16_maestranza_c"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="17_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="18_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="19_infected_pal"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="20_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="21_planks"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="16_planks"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_c8_altillo.tres" id="17_maestranza_c"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="18_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="19_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="20_infected_pal"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="21_leo_hint"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/wall_clock.tscn" id="22_wall_clock"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/station_sign.tscn" id="23_station_sign"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="24_travel_poste"]
@@ -196,6 +196,34 @@ size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("8_wood")
 solid = false
 
+[node name="Framemaestranza_tallerInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.436, 1.65, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_tallerInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.436, 0.62, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_tallerHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.404, 1.05, 1.268)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="Framemaestranza_tallerSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.38, 0.03, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_taller" type="Node3D" parent="Interactables"]
@@ -239,6 +267,34 @@ position = Vector3(3.44, 2.45, 0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.1, 0.1, 1.52)
 surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_fosaInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(3.436, 1.65, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_fosaInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(3.436, 0.62, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.936)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="Framemaestranza_fosaHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(3.404, 1.05, 1.268)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="Framemaestranza_fosaSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(3.38, 0.03, 0.8)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.54)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Doormaestranza_fosa" type="Node3D" parent="Interactables"]
@@ -297,30 +353,66 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.6, 1, 0.8)
 surface = ExtResource("8_wood")
 
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="AtticBoxBody" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.3, 1.775, -2.195)
+script = ExtResource("2_kit_block")
+size = Vector3(0.95, 0.55, 0.55)
+surface = ExtResource("16_planks")
+
+[node name="AtticBoxLid" type="StaticBody3D" parent="Furniture"]
+position = Vector3(1.71, 1.5, -2.195)
+script = ExtResource("2_kit_block")
+size = Vector3(1.01, 0.1, 0.61)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="AtticBoxBand0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.585, 1.795, -2.195)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.65, 0.59)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="AtticBoxBand1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.015, 1.795, -2.195)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.65, 0.59)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="AtticBoxLatch" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.3, 1.9125, -1.88)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 0.12, 0.04)
+surface = ExtResource("6_rust")
+solid = false
+
 [node name="AtticBox" type="Node3D" parent="Interactables"]
 position = Vector3(2.3, 1.5, -1.6)
 script = ExtResource("11_container")
-puzzle = ExtResource("16_maestranza_c")
+puzzle = ExtResource("17_maestranza_c")
 content_item_ids = PackedStringArray("fuse_10a", "ammo_rifle")
 counts = PackedInt32Array(1, 10)
 reach = 1.3
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Worker1" parent="Enemies" instance=ExtResource("18_infected")]
+[node name="Worker1" parent="Enemies" instance=ExtResource("19_infected")]
 position = Vector3(0.8, 0.05, -0.4)
 rotation = Vector3(0, -1, 0)
-data = ExtResource("17_infected_wor")
+data = ExtResource("18_infected_wor")
 
-[node name="Worker2" parent="Enemies" instance=ExtResource("18_infected")]
+[node name="Worker2" parent="Enemies" instance=ExtResource("19_infected")]
 position = Vector3(-0.2, 0.05, 1.4)
 rotation = Vector3(0, 0.9, 0)
-data = ExtResource("19_infected_pal")
+data = ExtResource("20_infected_pal")
 start_state = "lying"
 
 [node name="LeoTools" type="Marker3D" parent="."]
 position = Vector3(-1, 0, -0.4)
-script = ExtResource("20_leo_hint")
+script = ExtResource("21_leo_hint")
 lines = PackedStringArray("Leo mira la caja alta del altillo.", "Leo: La manivela está incompleta; la pieza que falta está en la fosa.", "Leo: Registra el contenedor para la manivela y la llave del panel; el eje oxidado está en la fosa.")
 
 [node name="Balcony" type="Node3D" parent="."]
@@ -329,7 +421,7 @@ lines = PackedStringArray("Leo mira la caja alta del altillo.", "Leo: La manivel
 position = Vector3(1.95, 1.39, -1.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2.9, 0.22, 1.6)
-surface = ExtResource("21_planks")
+surface = ExtResource("16_planks")
 
 [node name="AtticBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(1.95, 1.18, -1.6)

@@ -196,6 +196,34 @@ size = Vector3(1.62, 0.1, 0.1)
 surface = ExtResource("7_wood")
 solid = false
 
+[node name="ToStationInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-1.5, 1.65, 3.936)
+script = ExtResource("2_kit_block")
+size = Vector3(1.008, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToStationInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-1.5, 0.62, 3.936)
+script = ExtResource("2_kit_block")
+size = Vector3(1.008, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToStationHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-0.996, 1.05, 3.904)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="ToStationSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-1.5, 0.03, 3.88)
+script = ExtResource("2_kit_block")
+size = Vector3(1.64, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="ToFieldFramePanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(5.96, 1.1, -2)
 script = ExtResource("2_kit_block")
@@ -224,6 +252,34 @@ size = Vector3(0.1, 0.1, 1.62)
 surface = ExtResource("7_wood")
 solid = false
 
+[node name="ToFieldFrameInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(5.936, 1.65, -2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToFieldFrameInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(5.936, 0.62, -2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 1.008)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToFieldFrameHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(5.904, 1.05, -1.496)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="ToFieldFrameSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(5.88, 0.03, -2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.64)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="ToPatioFramePanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(4.2, 1.1, -3.96)
 script = ExtResource("2_kit_block")
@@ -250,6 +306,34 @@ position = Vector3(4.2, 2.45, -3.94)
 script = ExtResource("2_kit_block")
 size = Vector3(1.62, 0.1, 0.1)
 surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToPatioFrameInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.2, 1.65, -3.936)
+script = ExtResource("2_kit_block")
+size = Vector3(1.008, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToPatioFrameInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.2, 0.62, -3.936)
+script = ExtResource("2_kit_block")
+size = Vector3(1.008, 0.85, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ToPatioFrameHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.704, 1.05, -3.904)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("6_metal")
+solid = false
+
+[node name="ToPatioFrameSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.2, 0.03, -3.88)
+script = ExtResource("2_kit_block")
+size = Vector3(1.64, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Rafter0" type="StaticBody3D" parent="Shell"]

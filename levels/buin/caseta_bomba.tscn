@@ -201,6 +201,34 @@ size = Vector3(0.1, 0.1, 1.42)
 surface = ExtResource("8_wood")
 solid = false
 
+[node name="ToCanalInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.936, 1.65, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToCanalInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.936, 0.62, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.864)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToCanalHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.904, 1.05, 0.432)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToCanalSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-3.88, 0.03, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.44)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="ToStationDoorPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(-2, 1.1, 2.96)
 script = ExtResource("2_kit_block")
@@ -227,6 +255,34 @@ position = Vector3(-2, 2.45, 2.94)
 script = ExtResource("2_kit_block")
 size = Vector3(1.32, 0.1, 0.1)
 surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToStationDoorInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 1.65, 2.936)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToStationDoorInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 0.62, 2.936)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="ToStationDoorHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-1.604, 1.05, 2.904)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToStationDoorSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-2, 0.03, 2.88)
+script = ExtResource("2_kit_block")
+size = Vector3(1.34, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="Interactables" type="Node3D" parent="."]
