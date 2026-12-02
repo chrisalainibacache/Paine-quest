@@ -8,6 +8,8 @@ extends Interactable
 ## Bandera que debe estar activa para poder accionar la palanca (vacío = siempre).
 @export var required_flag: String = ""
 @export_multiline var blocked_text: String = "La palanca no se mueve. Falta algo antes."
+## Lo que se lee al resolver la secuencia (qué cambió).
+@export_multiline var solved_text: String = "Las palancas quedaron en el orden correcto. El mecanismo se abrió."
 
 func _init() -> void:
     prompt = "ACCIONAR"
@@ -33,7 +35,7 @@ func interact(_player: Player) -> void:
             await Dialogue.say(["La palanca encajó."])
         LeverSequence.Result.RESULT_SOLVED:
             Sfx.play("unlock", global_position, -4.0)
-            await Dialogue.say(["Las palancas quedaron en el orden correcto. El mecanismo se abrió."])
+            await Dialogue.say([solved_text])
         _:
             Sfx.play("locked", global_position, -4.0)
             await Dialogue.say(["Ese no era el orden. El mecanismo volvió a su posición inicial."])

@@ -3,6 +3,7 @@ extends Interactable
 ## Válvula ambiental que debe cerrarse antes de registrar la cisterna.
 
 @export var puzzle_id: String = "station_cistern"
+@export_multiline var done_text: String = "Cerré la llave de paso. El agua dejó de correr."
 
 func _init() -> void:
     prompt = "CERRAR VÁLVULA"
@@ -20,4 +21,4 @@ func interact(_player: Player) -> void:
         return
     GameState.set_flag(closed_flag)
     Sfx.play("unlock", global_position, -6.0)
-    await Dialogue.say(["Cerré la llave de paso. El agua dejó de correr. Ahora puedo registrar la cisterna."])
+    await Dialogue.say([done_text])

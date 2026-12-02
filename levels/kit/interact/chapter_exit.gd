@@ -5,6 +5,10 @@ extends Interactable
 @export var chapter: int = 1
 @export var required_flags: PackedStringArray = []
 @export_multiline var blocked_text: String = "Todavía faltan pasos para abrir la salida."
+## Candado de la salida: con `key_item` en la mochila se abre una vez (bandera `unlocked:<lock_id>`); sin ella dice `locked_text`.
+@export var key_item: ItemData
+@export var lock_id: String = ""
+@export_multiline var locked_text: String = ""
 @export_multiline var question: String = "¿Seguir? No podré volver."
 ## Lo que se oye/lee al aceptar, antes de cerrar el capítulo (p. ej. la radio).
 @export var before_lines: PackedStringArray = []
@@ -28,6 +32,14 @@ func requirements_met() -> bool:
 
 
 func interact(_player: Player) -> void:
+    if key_item != null and not lock_id.is_empty() and not GameState.has_flag("unlocked:" + lock_id):
+        if not GameState.inventory.has_id(key_item.id):
+            await Dialogue.say([locked_text if not locked_text.is_empty() else "Está cerrado con llave."])
+            return
+        GameState.set_flag("unlocked:" + lock_id)
+        GameState.inventory.take(key_item, 1)
+        Sfx.play("unlock", global_position, -4.0)
+        await Dialogue.say(["Usé: %s." % key_item.display_name])
     if not requirements_met():
         await Dialogue.say([blocked_text])
         return

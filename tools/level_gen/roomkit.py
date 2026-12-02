@@ -139,6 +139,15 @@ class Kit:
         self.group("Interactables")
         self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res(IA(script), "Script"), **props)
 
+    def flag_toggle(self, name, flag, visible_when_set=True, pos=(0, 0, 0)):
+        """Nodo contenedor (en Interactables, se ve en vivo aunque la sala tenga fondo prerenderizado) que muestra/oculta a sus hijos
+        según una bandera. Los hijos se añaden con parent='Interactables/<name>'."""
+        self.group("Interactables")
+        props = {"position": v3(pos), "script": self.s.res("res://levels/kit/flag_toggle.gd", "Script"), "flag": '"%s"' % flag}
+        if not visible_when_set: props["visible_when_set"] = "false"
+        self.s.node(name, "Node3D", "Interactables", **props)
+        return "Interactables/" + name
+
     def storage_chest(self, name, pos, reach=1.3):
         self.interact(name, "storage_chest", pos, reach=fmt(reach))
 
@@ -156,9 +165,12 @@ class Kit:
         if fuse_item: props["fuse_item"] = self.s.res(ITEM(fuse_item), "Resource")
         self.interact(name, "fuse_box", pos, **props)
 
-    def lever(self, name, pos, puzzle, lever_id, unlock_id="", reach=1.3):
+    def lever(self, name, pos, puzzle, lever_id, unlock_id="", reach=1.3, required_flag="", blocked_text="", solved_text=""):
         props = {"puzzle": self._puzzle_resource(puzzle), "lever_id": '"%s"' % lever_id, "reach": fmt(reach)}
         if unlock_id: props["unlock_id"] = '"%s"' % unlock_id
+        if required_flag: props["required_flag"] = '"%s"' % required_flag
+        if blocked_text: props["blocked_text"] = '"%s"' % blocked_text
+        if solved_text: props["solved_text"] = '"%s"' % solved_text
         self.interact(name, "lever", pos, **props)
 
     def lever_sequence(self, name, pos, puzzle, reach=1.4):
@@ -223,7 +235,7 @@ class Kit:
             self.block(name + "Handle", "Furniture", at(0, h + 0.1, 0), sz(0.04, 0.05, w * 0.55), "metal", solid=False)
             self.block(name + "Latch", "Furniture", at(front + 0.01, 0, h * 0.8), sz(0.03, 0.08, 0.08), "rust", solid=False)
 
-    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, **furn):
+    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, **furn):
         if kind:
             self.furniture(kind, name, pos, face=face, **furn)
         ids = "PackedStringArray(%s)" % ", ".join('"%s"' % item_id for item_id in item_ids)
@@ -233,6 +245,7 @@ class Kit:
         if required_flag: props["required_flag"] = '"%s"' % required_flag
         if key_item: props["key_item"] = self.s.res(ITEM(key_item), "Resource")
         if lock_id: props["lock_id"] = '"%s"' % lock_id
+        if locked_text: props["locked_text"] = '"%s"' % locked_text
         self.interact(name, "container", pos, **props)
 
     def one_way_door(self, name, pos, target_room, target_spawn, lock_id, origin=True, marker=None, reach=1.3):

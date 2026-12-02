@@ -9,6 +9,8 @@ extends Interactable
 @export var required_flag: String = ""
 @export var key_item: ItemData
 @export var lock_id: String = ""
+## Lo que dice si falta la bandera `required_flag` (vacío = texto genérico).
+@export_multiline var locked_text: String = ""
 
 func _init() -> void:
     prompt = "REGISTRAR"
@@ -24,7 +26,7 @@ func interact(_player: Player) -> void:
         await Dialogue.say(["No encuentro nada que registrar."])
         return
     if not required_flag.is_empty() and not GameState.has_flag(required_flag):
-        await Dialogue.say(["Todavía no puedo abrir este contenedor; falta resolver el mecanismo que lo protege."])
+        await Dialogue.say([locked_text if not locked_text.is_empty() else "Todavía no puedo abrir este contenedor; falta resolver el mecanismo que lo protege."])
         return
     if key_item != null and not GameState.has_flag("unlocked:" + _container_lock_id()):
         if not GameState.inventory.has_id(key_item.id):
