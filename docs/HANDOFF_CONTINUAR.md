@@ -40,6 +40,6 @@ Pega todo esto como primer mensaje de un chat nuevo de Claude Code (repo `chrisa
 
 
 ## Actualización diciembre 2026 (fondos)
-- Todas las salas con fondo se re-renderizaron con basura, casquillos y panorama de ciudad (ver `update grafica.txt` sección 11). Siguen sin fondo: andén sur, paso subterráneo, galpón de carga, vestuario de la Maestranza y sala de aislamiento.
+- Todas las salas con fondo se re-renderizaron con basura, casquillos y panorama de ciudad (ver `update grafica.txt` sección 11). Siguen sin fondo (se ven en vivo): andén sur (losa de madera pegada a la cámara), paso subterráneo (sala diminuta), galpón de carga (casi negro) y vestuario de la Maestranza (banca que tapa la cámara). Para arreglarlas hay que mover las cámaras en el .tscn, no subir la exposición. La sala de aislamiento ya tiene fondo (exposición 2.7).
 - Pendiente de Chris: correo de soporte, publicar el script de términos, decidir la llave de firma, confirmar licencias de los 4 paquetes (agregarlos a CREDITS.md).
 - Pendiente de Claude: capturas de gameplay de los capítulos 4 y 5 para la ficha de Google Play.
