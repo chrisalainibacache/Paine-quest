@@ -18,7 +18,7 @@ THEMES = {
     "guard":     {"dado": "olive", "wall": "concrete_wall", "items": ["office_desk", "filing_cabinet", "filing_cabinet", "notice_board", "sandbags", "crate", "shelf_unit", "extinguisher", "office_desk", "crate"]},
     "corridor":  {"dado": "paint_red", "wall": "concrete_wall", "items": ["shelf_unit", "oil_barrel", "oil_barrel", "extinguisher", "notice_board", "crate", "crate", "tire", "shelf_unit", "filing_cabinet"]},
     "office":    {"dado": "wood", "wall": "plaster_wall", "items": ["office_desk", "filing_cabinet", "filing_cabinet", "shelf_unit", "notice_board", "plant_pot", "extinguisher", "office_desk", "filing_cabinet"]},
-    "bathroom":  {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["shelf_unit", "notice_board", "extinguisher", "plant_pot", "filing_cabinet", "locker_row", "shelf_unit", "extinguisher", "plant_pot"]},
+    "bathroom":  {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["shelf_unit", "notice_board", "extinguisher", "shelf_unit", "extinguisher"]},
     "storage":   {"dado": "rust", "wall": "bricks_wall", "items": ["shelf_unit", "shelf_unit", "crate", "crate", "crate", "oil_barrel", "oil_barrel", "cable_drum", "ladder", "shelf_unit", "crate"]},
 }
 WALL_DECALS = ["cracks", "wall_hole_a", "bullet_holes", "blood_splatter_a", "damp_stain", "wall_hole_b", "blood_splatter_b", "cracks"]
@@ -26,7 +26,7 @@ FLOOR_DECALS = ["oil_stain", "debris", "damp_stain", "blood_drag", "blood_footpr
 CLEAR = 1.4     # franja central libre (|z| < CLEAR)
 
 
-def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0):
+def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0, windows=True, outdoor=False):
     rnd = random.Random(seed)
     avoid = list(avoid) + [(x, z, 0.9) for x, z in getattr(k, "_occupied", [])]   # spawns, puertas y objetos interactivos ya colocados
     sx, sz = sq
@@ -46,7 +46,7 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
             x = x0 + 1.5 + i * 3.0
             k.block("Pilaster%s%d" % (tag, i), "Detail", P(x, h / 2 - 0.2, zw + 0.015 * face), (0.3, h - 0.4, 0.06), "concrete_wall", solid=False)
     # --- Ventanas con reja y vidrio luminoso en el muro norte; costuras del piso ---
-    for i, x in enumerate((x0 + W * 0.2, x0 + W * 0.55, x0 + W * 0.85)):
+    for i, x in enumerate((x0 + W * 0.2, x0 + W * 0.55, x0 + W * 0.85) if windows else ()):
         if abs(x - x0 - W * 0.5) > 0.6 or i != 1:
             k.mesh("Window%d" % i, "Detail", (1.3, 1.0, 0.03), k.s.res("res://levels/kit/materials/window_glow.tres", "Material"), P(x, 2.2, z0 + 0.1))
             k.block("Sill%d" % i, "Detail", P(x, 1.65, z0 + 0.12), (1.5, 0.08, 0.16), "wood", solid=False)
@@ -61,10 +61,10 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
     k.prop("PipeRack", "Detail", "pipe_rack", P(cx - 0.5, 0, z0 + 0.12), rot=(0, 0, 0))
     for i, x in enumerate((x0 + W * 0.28, x0 + W * 0.72)):
         k.light("CeilLight%d" % i, "Lights", P(x, h - 0.5, cz + (1.0 if i else -1.0)), (1.0, 0.84, 0.6), 0.9, 6.5)   # foco de techo sin malla: no tapa la cámara
-    for i, x in enumerate((x0 + W * 0.18, cx, x0 + W * 0.82)):
+    for i, x in enumerate((x0 + W * 0.18, cx, x0 + W * 0.82) if (outdoor or theme in ("corridor", "storage")) else ()):
         k.prop("WallLantern%d" % i, "Detail", "wall_lantern", P(x, 2.35, z0 + 0.1), rot=(0, 0, 0))
     k.prop("Extinguisher", "Detail", "extinguisher", P(x0 + 0.5, 0.35, z1 - 0.2), rot=(0, math.pi, 0))
-    k.prop("Clock", "Detail", "wall_clock", P(x1 - 1.6, 2.6, z0 + 0.1))
+    # (sin reloj de pared automático: los relojes se ponen a mano donde cuentan la historia)
     for i in range(3):
         k.block("Conduit%d" % i, "Detail", P(x0 + 0.25 + i * 0.12, h / 2, z0 + 0.1), (0.04, h - 0.3, 0.04), "metal", solid=False)
 
@@ -90,8 +90,8 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
             k.prop("CornerCrateTop%d" % i, "Props", "crate", P(x, base_y + 0.9, z), rot=(0, rnd.uniform(0, 3), 0))
 
     # Desorden extra (salas que piden más densidad): piezas distintas pegadas a los muros, lejos de la franja central.
-    pool = ["crate", "oil_barrel", "tire", "cable_drum", "plant_pot", "ladder", "extinguisher", "shelf_unit", "workbench", "locker_row",
-            "cot", "filing_cabinet", "office_desk", "park_bench", "sandbags", "notice_board", "wine_barrel"]
+    pool = list(dict.fromkeys(T["items"]))      # solo piezas del tema de la sala (nada de camas en un taller ni bancas de plaza en un baño)
+    extra = min(extra, 12)
     for i in range(extra):
         for _try in range(30):
             x = rnd.uniform(x0 + 0.7, x1 - 0.7)
