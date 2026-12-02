@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "signal_cabinet_label"
 title = "Etiqueta del gabinete de señales"
-pages = PackedStringArray("CIRCUITO DE SERVICIO: 10 A. Cable cortado: puente temporal solo con alicate aislado. No conecte con las manos mojadas. Mantenga cerrada la tapa antes de energizar.")
+pages = PackedStringArray("GABINETE DE SEÑALES — PASO BAJO NIVEL. Clavija de repuesto del bastidor de cambios (palanca NORTE). No abrir con agua sobre la cerradura.")

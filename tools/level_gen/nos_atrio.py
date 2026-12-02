@@ -17,7 +17,8 @@ link(k, me, "N", 0.0, "nos_preaislamiento", prompt="SEGUIR", marker="PREAISLAMIE
      locked_text="La puerta del preaislamiento no responde. El panel pide las tres autorizaciones.")
 k.block("Counter", "Props", (3.5, 0.55, -1.2), (5.0, 1.1, 1.0), "wood")
 k.note("PlanoCentro", (2.2, 1.14, -1.2), "nos_plano_centro", paper_scale=0.7)
-k.note("CintaFinalPaz", (4.8, 1.14, -1.2), "nos_cinta_final_paz", paper_scale=0.65)
+k.note("CintaFinalPaz", (4.8, 1.14, -1.2), "nos_cinta_final_paz", paper_scale=0.65, required_flag="unlocked:nos_tres_llaves",
+       locked_text="Paz tiene una grabadora en la mano. La guarda cuando me ve.")
 k.container("MapCabinet", (6.6, 0.0, -2.4), "nos_h0_mapa", item_ids=("map_nos",), counts=(1,), reach=1.4)
 k.block("MapCabinetBody", "Props", (7.3, 0.95, -2.9), (1.2, 1.9, 0.6), "iron_green")
 k.label("DirectorySign", "Details", (-4.5, 3.0, -6.9), "DIRECTORIO · A INVESTIGACIÓN · B ATENCIÓN · C CONTENCIÓN", 22, (0.9, 0.86, 0.7))
@@ -25,17 +26,18 @@ p = fix(k, "N", -4.0, "KeysPanel", "AUTORIZACIÓN · A · B · C", w=2.2, h=2.2,
 fuse(k, "KeysPanel", p, "nos_h1_panel_tres_llaves", unlock_id="nos_tres_llaves", prompt="INSTALAR LLAVES", reach=1.5,
      missing="Tres alojamientos: INVESTIGACIÓN, ATENCIÓN y CONTENCIÓN. Faltan llaves de paso.",
      solved="Los tres circuitos están autorizados. Preaislamiento queda habilitado.")
-# Paz espera en el atrio.
-for nm, pos, size, mat in (("PazLegs", (-3.5, 0.4, 1.5), (0.34, 0.8, 0.22), "olive"), ("PazTorso", (-3.5, 1.1, 1.5), (0.5, 0.65, 0.28), "paint_red"), ("PazHead", (-3.5, 1.6, 1.5), (0.24, 0.26, 0.24), "plaster_wall")):
-    k.block(nm, "Props", pos, size, mat, solid=False)
-k.interact("Paz", "state_talk", (-3.5, 0.0, 2.2), reach="1.8",
+# Paz espera en el atrio, tras el vidrio de la cabina de recepción (cristal + mesón).
+k.mesh("ReceptionGlass", "Props", (2.4, 1.4, 0.04), k.s.res("res://levels/kit/materials/window_glow.tres", "Material"), (-3.5, 1.6, 1.0))
+k.block("ReceptionDesk", "Props", (-3.5, 0.55, 1.35), (2.6, 1.1, 0.6), "wood")
+k.label("ReceptionSign", "Details", (-3.5, 2.55, 1.0), "RECEPCIÓN", 24, (0.9, 0.86, 0.7))
+k.interact("Paz", "state_talk", (-3.5, 0.0, 2.2), reach="1.8", prompt='"HABLAR CON PAZ"',
     count_flags='PackedStringArray("unlocked:nos_llave_investigacion", "unlocked:nos_llave_atencion", "unlocked:nos_llave_contencion")',
     lines_0='PackedStringArray("Paz: No pensé que ibas a encontrar este lugar. Yo tampoco sabía lo que había detrás de esas puertas.")',
     lines_1='PackedStringArray("Paz: Una parte está autorizada. Las otras dos siguen cerradas. No te apures; revisa bien cada ala.")',
     lines_2='PackedStringArray("Paz: Ya casi está. Ojalá pudiera decirte que al otro lado termina todo.")',
     lines_3='PackedStringArray("Paz: Las tres. La puerta de Preaislamiento está habilitada. Isabella… ten cuidado.")',
     hint_flags='PackedStringArray("unlocked:nos_llave_investigacion", "unlocked:nos_llave_atencion", "unlocked:nos_llave_contencion")',
-    hints='PackedStringArray("Paz: En el laboratorio guardaban cada muestra como si el recipiente fuera tan importante como lo que llevaba dentro.", "Paz: En el área clínica vi registros que no parecían altas ni defunciones. No supe qué significaban.", "Paz: El tren llegó sellado. Yo nunca vi quién iba dentro, ni quién salió.")')
+    hints='PackedStringArray("Paz: En el laboratorio guardaban cada muestra como si el recipiente fuera tan importante como lo que llevaba dentro.", "Paz: En el área clínica vi registros que no parecían altas ni defunciones. No supe qué significaban.", "Paz: El vagón lo trajeron desde la Maestranza esta tarde, enganchado a la de maniobras. Yo nunca vi quién iba dentro, ni quién salió.")')
 loft(k, 3.2, side="W", depth=1.7, slab=2.2, name="Gallery")
 k.pickup("GalleryAmmo", (-8.0, 3.2, -6.1), "ammo_9mm", 12)
 foe(k, "Resident1", "infected_pale", "lying", 1); foe(k, "Resident2", None, "feeding", 2)

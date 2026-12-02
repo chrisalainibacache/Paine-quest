@@ -11,6 +11,9 @@ k.block("Bed", "Props", (-3.0, 0.42, 2.8), (2.6, 0.84, 1.1), "metal")
 k.block("Mattress", "Props", (-3.0, 0.92, 2.8), (2.3, 0.16, 0.9), "canvas", solid=False)
 k.label("SafeSign", "Details", (-1.5, 3.0, -4.9), "PUESTO SANITARIO", 28, (0.76, 0.9, 0.82))
 k.note("PazTape3", (-3.9, 0.9, -2.0), "maestranza_paz_tape_3", paper_scale=0.65)
+# Guardado (sala segura): máquina de escribir sobre el escritorio médico y baúl de almacenamiento.
+k.interact("Typewriter", "typewriter", (-2.85, 0.8, -2.0), reach="1.4")
+k.storage_chest("StorageChest", (2.0, 0.45, -1.0))
 k.interact("PazMeeting", "voice_door", (0.0, 0.0, 0.8), reach="1.6", sets_flag='"talked:paz"', prompt='"HABLAR CON PAZ"',
     lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
         "Paz: Isabella...", "Isabella: Paz.", "Paz: Pensé que no iba a volver a verte.", "Isabella: Yo también pensé que no llegaría hasta aquí.",
@@ -29,4 +32,4 @@ vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.2, y=1.8, rail_sides="SW", gap
 vertical.stairs(k, "StorageStairs", 0.0, -4.0, "+x", width=1.0, rise=1.8)
 k.pickup("StorageShells", (5.5, 1.8, -4.0), "ammo_shells", 4)
 cams(k, 2, 1, top=1.8)
-finish(k, me, "infirmary", 812, extra=14, avoid_rects=[(2.8, 7.1, -5.1, -3.0), (-0.3, 3.2, -4.6, -3.4)])
+finish(k, me, "infirmary", 812, extra=6, avoid_rects=[(2.8, 7.1, -5.1, -3.0), (-0.3, 3.2, -4.6, -3.4)])

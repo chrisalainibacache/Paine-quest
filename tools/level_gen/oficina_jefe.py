@@ -45,17 +45,12 @@ detail.dress(k, -4.7, 4.7, -3.7, 3.7, H, theme="office", seed=504,
                     (-2.0, 3.6, 0.9), (4.6, 0.0, 0.9), (0.0, -3.6, 0.9),
                     (-4.2, -1.4, 1.0), (3.0, -3.25, 1.0)])
 own_props = [
-    ("ChiefTypewriter", "typewriter_desk", (-2.8, 0.0, 0.0)),
-    ("VendingMachine", "vending_machine", (3.7, 0.0, 1.4)),
     ("ArchiveCrate", "crate", (-3.8, 0.0, -3.0)),
-    ("ArchiveCrate2", "crate", (-3.0, 0.0, -3.0)),
-    ("WaitingSeat", "seat_pair", (-1.6, 0.0, -3.0)),
     ("Plant", "plant_pot", (-3.6, 0.0, 2.2)),
-    ("Poster", "travel_poster", (-4.8, 1.5, 3.82)),
-    ("WallClock", "wall_clock", (-1.8, 2.2, 3.82)),
+    ("Poster", "travel_poster", (-4.3, 1.5, 3.82)),
 ]
 for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
+    k.prop(prop_name, "Props", scene_name, prop_pos)
 # Carteles: solo los que tienen sentido (sobre el archivo y sobre cada puerta), girados hacia el interior.
 k.wall_label("ArchiveSign", "Signs", (3.0, 2.55, -3.82), "ARCHIVO", 30, (0.86, 0.78, 0.55), "+z")
 k.wall_label("StationSign", "Signs", (-0.2, 2.65, 3.82), "ESTACIÓN DE PAINE", 30, (0.86, 0.78, 0.55), "-z")
@@ -77,18 +72,19 @@ k.spawn("from_signal_cabin", (4.0, 0.05, 0.0), (-1, 0))
 k.spawn("from_machine_room", (0.0, 0.05, -3.0), (0, 1))
 k.spawn("start", (-4.0, 0.05, 1.0), (1, 0))
 # Interacción provisional de la oficina; P15-c conecta llaves, fusibles y mapa.
-k.examine("ChiefDesk", (-1.5, 0, 0.8), ["El escritorio del jefe de estación.", "Los documentos están revueltos. Hay marcas de que alguien buscó algo a oscuras."])
 k.container("StaffWardrobe", (-4.0, 0, -1.4), "station_office_coat",
             item_ids=("office_key",), counts=(1,), reach=1.3)
-k.container("Archive", (3.0, 0, -3.25), "station_office_archive",
-            item_ids=("map_station", "fuse_station_b"), counts=(1, 1),
-            key_item="office_key", lock_id="office_archive", reach=1.3)
+# El mapa va en el estante (abierto, sin llave); el fusible B, en el cajón inferior del escritorio del jefe (con su llave de servicio).
+k.container("Archive", (3.0, 0, -3.25), "station_office_shelf",
+            item_ids=("map_station",), counts=(1,), reach=1.3)
+k.container("ChiefDeskDrawer", (-1.5, 0, 0.1), "station_office_archive",
+            item_ids=("fuse_station_b",), counts=(1,), key_item="office_key", lock_id="office_desk", reach=1.2)
 k.note("OfficeInventory", (-0.5, 0.95, 0.7), "station_fuse_inventory", paper_rot=(0, 0.2, 0))
 k.leo_hint("LeoOfficeMap", (-3.8, 0, -1.4), [
-    "Leo: El jefe guardaba los planos en el archivador, no en el suelo.",
-    "Leo: La oficina conecta con las señales y con la sala de máquinas.",
-    "Leo: Registra el archivador de la oficina para encontrar el mapa de la estación."
-])
+    "Leo: El abrigo del jefe sigue en su armario.",
+    "Leo: El jefe colgaba aquí su abrigo. Revisa los bolsillos.",
+    "Leo: En el abrigo está la llave de servicio. Abre el cajón del escritorio: ahí está el fusible."
+], hide_if="unlocked:office_desk")
 # Decals: 16 manchas y señales de desgaste con causas visibles.
 for i, (x, z, size, seed) in enumerate([
     (-4.2, 2.2, 1.1, 0.2), (-3.2, 1.5, 0.8, 1.1), (-2.0, 0.1, 1.3, 2.0),

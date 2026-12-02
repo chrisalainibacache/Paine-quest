@@ -44,6 +44,9 @@ for path in sorted(glob.glob(ROOT + "/levels/*/*.tscn")):
         if "unlock_id" in p:
             for s in strs(p["unlock_id"]):
                 produce["unlocked:" + s].append(where)
+        if "puzzle_id" in p:    # cistern_valve: cerrar/abrir la válvula da puzzle:<id>:valve_closed
+            for s in strs(p["puzzle_id"]):
+                produce["puzzle:%s:valve_closed" % s].append(where)
         if "lock_id" in p and 'key_item' in p or ("lock_id" in p and "target_room" in p):
             for s in strs(p["lock_id"]):
                 if s:

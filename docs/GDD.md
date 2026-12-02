@@ -55,47 +55,49 @@ Santiago queda al **norte**; todo el viaje es hacia el norte por la vía.
 
 Isabella llega a la estación vacía buscando un tren a Santiago. La estación se rehace
 como **hub con tres alas**, diez salas y dos rutas para llegar al andén sur. El mapa de
-zona se obtiene dentro del archivador de la oficina del jefe; no aparece como pickup en
-el suelo.
+zona está en el estante de la oficina del jefe (abierto, sin llave); no aparece como pickup en
+el suelo. Objetivo: bajar a la vía por la rampa del andén sur, cerrada por **un candado y una pluma** (revisión de puzles, 2026-12-02).
 
 **Grafo de salas**
 - **A — Andén norte:** inicio; conecta con B y F. El portón hacia H es un atajo de regreso
   que se abre desde el andén sur.
-- **B — Sala de espera:** conecta A, C y E; reloj detenido en **7:12**, máquina de bebidas
-  ruidosa y un infectado que se alimenta.
-- **C — Boletería:** conecta B, D y J; caja fuerte y libro de registro.
-- **D — Oficina del jefe:** conecta C, J e I; abrigo con llave de servicio y archivador.
-- **E — Baños:** conecta B y F; cisterna con válvula y fusible.
-- **F — Pasillo de servicio:** conecta A, E, G e I; barra caída, casillero 04 y acceso eléctrico.
-- **G — Bodega:** conecta F y H; infectado pesado y portón del andén sur.
-- **H — Andén sur:** objetivo de zona; conecta G, I y J, además del atajo de regreso a A.
+- **B — Sala de espera:** conecta A, C y E; reloj detenido en **7:12** (el único reloj de la
+  estación), máquina de bebidas que solo se examina (sin zumbido interactivo) y un infectado que se alimenta.
+- **C — Boletería:** conecta B, D y J; caja fuerte y libro de registro. La puerta a D se rotula JEFATURA.
+- **D — Oficina del jefe:** conecta C, J e I; abrigo con llave de servicio, cajón del escritorio
+  (fusible B) y estante con el mapa.
+- **E — Baños:** conecta B y F; caja de fusibles mojada por la cisterna, con llave de paso.
+- **F — Pasillo de servicio:** conecta A, E, G e I; barra caída (tranca de Raúl) y acceso eléctrico.
+- **G — Bodega:** conecta F y H; infectado pesado y mesa de Raúl con la llave del candado.
+- **H — Andén sur:** objetivo de zona; conecta G, I y J, además del atajo de regreso a A. Reja de la
+  rampa con candado y pluma levantable.
 - **I — Sala de máquinas:** conecta D, F y H; tablero que requiere dos fusibles.
-- **J — Cabina de señales:** conecta D, C y H; panel de tres palancas y caja de herramientas.
+- **J — Cabina de señales:** conecta D, C y H; panel de tres palancas, marco de diagrama vacío y caja de herramientas (balas).
 
-**Tres objetos de paso (sellos)**
-1. **Llave del portón:** en el casillero 04 del pasillo de servicio; abre G↔H.
-2. **Energía de estación:** fusible de baños + fusible del archivador, instalados en I.
-   Abre I↔F y J↔H; el atajo eléctrico se habilita desde I.
-3. **Señales liberadas:** llave de servicio del abrigo abre el archivador y C↔J; la secuencia
-   de palancas también libera el cierre de cabina. La salida de H exige los tres sellos.
+**Tres objetos de paso** (revisión de puzles, 2026-12-02; ya no son «tres sellos» abstractos)
+1. **Llave del candado:** en el cajón de la mesa de Raúl, en la bodega (el diario y el aviso de Rosa lo dicen).
+   La bodega↔andén sur solo tiene un pestillo interior (atajo de un solo lado, abre desde G).
+2. **Energía de estación:** fusible A (caja de fusibles del baño, tras cerrar la llave de paso) + fusible B
+   (cajón del escritorio del jefe, con la llave de servicio del abrigo), instalados en I. Enciende los focos de I, J y H
+   y libera I↔F, J↔H y las palancas.
+3. **Pluma del paso arriba:** las palancas de la cabina (2 → 1 → 3, orden en la copia del diagrama de la caja fuerte)
+   levantan la pluma de la rampa en H; requieren energía. La llave de servicio abre la puerta C↔J (`station_cabina_puerta`).
 
 **Puzzles y pistas**
-- **PZ-01 — Caja fuerte:** código **0712**, deducido del reloj de B y del libro de C;
-  recompensa: munición y copia del diagrama de señales.
-- **PZ-02 — Tablero de fusibles:** instalar los dos fusibles de 10 A (E y D) en I; tras restaurar energía se puede registrar un escondite opcional con 5 balas.
-- **PZ-03 — Barra caída:** retirar el pestillo desde F; después F↔G queda abierto desde ambos lados.
-- **PZ-04 — Palancas:** seguir el diagrama **2 → 1 → 3** (desvío, libre, bloqueo); libera
-  la cabina y permite registrar la caja de herramientas con la llave de señales.
-- **PZ-05 — Cisterna:** cerrar la válvula antes de **REGISTRAR**; contiene el fusible A.
-- **PZ-06 — Casillero 04:** el rótulo y la pintura fresca, reforzados por Leo, llevan a la
-  llave del portón. Ninguna llave queda como pickup suelto en el suelo.
-- **PZ-07 — Máquina de bebidas:** activar el zumbido para cubrir los pasos; la bandera
-  `noise:station_vending` reduce el radio de pasos al 25 % cuando se conecte al sistema
-  de oído P14.
-- **PZ-08 — Salida:** H no permite bajar a la vía hasta registrar los tres sellos.
+- **PZ-01 — Caja fuerte:** código **0712**, deducido del reloj de B (el único) y del libro de C;
+  recompensa: munición y la **copia del diagrama de señales** (necesaria para PZ-04).
+- **PZ-02 — Tablero de fusibles:** instalar los dos fusibles de 10 A (baño y escritorio) en I; tras restaurar energía se puede registrar un escondite opcional con 5 balas (caja del transformador).
+- **PZ-03 — Barra caída:** retirar la tranca de Raúl desde F; después F↔G queda abierto desde ambos lados.
+- **PZ-04 — Palancas:** con energía y la copia del diagrama, seguir **2 → 1 → 3** (desvío, libre, bloqueo);
+  «afuera sube la pluma». La caja de herramientas de la cabina solo guarda balas (se elimina la `signal_key`).
+- **PZ-05 — Llave de paso y caja de fusibles del baño:** la cisterna gotea sobre la caja de fusibles; cerrar la llave de paso antes de **REGISTRAR** la caja (fusible A).
+- **PZ-06 — Cajón de la mesa de Raúl:** la llave del candado, en la bodega. Ninguna llave queda como pickup suelto en el suelo.
+- **PZ-07 — Máquina de bebidas: ELIMINADO.** La sala de espera solo la examina (zumbido y sangre en el vidrio);
+  la bandera `noise:station_vending` ya no se activa desde ningún objeto del capítulo.
+- **PZ-08 — Salida:** la reja de la rampa en H pide el candado (`gate_key`, bandera `unlocked:gate_south`) y la pluma arriba (`unlocked:station_cabina`).
 
 **Rutas**
-- **Corta/peligrosa:** A → F → G → H (barra y llave del portón).
+- **Corta/peligrosa:** A → F → G → H (barra, llave de la mesa de Raúl y pestillo interior).
 - **Larga/con puzzle:** A → B → C → D → I → H (oficina y energía); J ofrece la ruta
   de señales y el segundo atajo.
 - **Bucles:** A–B–E–F–A y F–G–H–I–F, con atajos que abren desde el otro lado.
@@ -469,8 +471,8 @@ Isabella empieza **sin arma**. Recorrido:
 | 2 | Sala de espera (`waiting_room`) | Máquina de escribir. Un infectado come junto a la máquina de bebidas: se puede pasar por el lado este sin despertarlo. Aviso de la estación (pistola en la boletería, llave en la bodega). |
 | 3 | Boletería (`ticket_office`) | Sala segura. **Pistola cargada** sobre el escritorio del guardia y 27 balas de 9 mm (12 + 15) en dos pickups registrables; libro de la boletería. |
 | 4 | Pasillo de servicio (`service_corridor`) | 3 cámaras, luz que parpadea. Un cadáver de verdad (Leo no le bufa), uno haciéndose el muerto (Leo sí) y uno de espaldas. Handroll y balas. |
-| 5 | Bodega (`storeroom`) | El guardia convertido (infectado pesado, 11 balazos). **Llave del portón** y diario del jefe de estación sobre la mesa. |
-| 6 | Andén sur (`south_platform`) | Por el portón del andén norte. Infectados, carro de equipaje, túnel con resplandor rojo. **Bajar a la vía** cierra el capítulo (pantalla de fin). |
+| 5 | Bodega (`storeroom`) | El guardia convertido (infectado pesado, 11 balazos). **Llave del candado** en el cajón de la mesa de Raúl y diario del jefe de estación sobre la mesa; pestillo interior hacia el andén sur. |
+| 6 | Andén sur (`south_platform`) | Por la bodega o la sala de máquinas (el portón del andén norte se abre desde aquí). Infectados, carro de equipaje, reja de la rampa con candado y pluma, túnel con resplandor rojo. **Bajar a la vía** (candado + pluma arriba) cierra el capítulo (pantalla de fin). |
 
 Munición del capítulo 1: cargador de 10 + 27 balas de reserva en boletería (objetivo aproximado: 25 al salir, según consumo). La resistencia queda en 5 disparos para infectados comunes y 7 para el pesado, dejando margen para fallar tiros.
 
@@ -486,6 +488,15 @@ Se llega con CONTINUAR al terminar el capítulo 1 (punto de control: guarda la p
 | 5 | Paso bajo nivel (`underpass`) | **Apagón**: Isabella usa la linterna. Dos infectados rápidos. |
 | 6 | Casa de cambios (`switch_house`) | Sala segura: máquina de escribir, nota del maquinista. La salida a la vía termina el juego. |
 
+**Cadena de puzles del capítulo 2 (revisión de puzles, diciembre):** la reja de la vía está **enclavada al cambio** y el túnel norte **arde** hasta que se corte el combustible.
+- **Fuego (`tracks_fire_out`):** la «sala de la locomotora» pasa a ser la **caseta de combustible** del desvío (placa 2 · 3 · 1; el parte del maquinista es de las 6:52). Al cerrar las válvulas el fuego del hub y del túnel norte **se apaga a la vista** (`flag_toggle`). El compartimento de herramientas explica por qué no se abre mientras arde.
+- **Estuche del conductor:** clave **16008** = n.º del tren (planilla y costado de la locomotora). Se quita el reloj roto del vagón: el único reloj-pista del juego es el de las 7:12 del capítulo 1.
+- **Energía (`tracks_power`):** el fusible de la estiba alta del galpón alimenta el **motor de agujas** de la casa de cambios (se ve un foco encenderse allá).
+- **Desagüe:** una sola **válvula** (`cistern_valve`, `puzzle:cap2_drain:valve_closed`) en lugar de la secuencia bomba→compuerta; el agua baja a la vista y deja libre el gabinete con la **clavija**.
+- **Casa de cambios:** la clavija solo encaja con energía; las tres palancas (desvío → freno → norte, el orden está en la página 2 del plano) solo giran con la clavija y destraban la reja. La salida exige los cuatro pasos.
+- Sin munición sin arma: se quitan los cohetes (casa de cambios), las granadas (costado del convoy → escopeta) y el fusil (hub → 9 mm).
+- Historia: la planilla y el parte de Jorge concuerdan (choque ~6:47, parte 6:52) y Jorge se queda **dentro** de la casa de cambios («si me oyen golpear, no abran»).
+
 ### Capítulo 3 — Buin (completo)
 Se llega con CONTINUAR al terminar el capítulo 2. Sábado en la mañana: luz de día nublado
 (contraste con la noche de los capítulos 1 y 2).
@@ -500,6 +511,13 @@ Se llega con CONTINUAR al terminar el capítulo 2. Sábado en la mañana: luz de
 | 5 | Viña Santa Rosa (`vineyard`) | Hileras de parras; el galpón se abre con la llave. |
 | 6 | Galpón (`shed`) | Sala segura. Rifle Mauser de cacería sobre el escritorio. **Rosa**, mordida, habla a través de la puerta (credencial del Centro de Nos). La **radio** (la voz de Paz pregunta si hay **sobrevivientes**): Paz está en la Maestranza de San Bernardo → fin del capítulo. **Rosa es sospechosa:** estaba en Paine a las 23:00 y nadie explica cómo cruzó sola hasta Buin (**sin explicación a propósito**). Isabella empieza a sospechar y **Leo, más aún**: cree que Rosa es **un infectado distinto**, no como los demás. |
 
+**Cadena de puzles del capítulo 3 (revisión de puzles, diciembre):** la radio del galpón pide tres cosas, en cualquier orden: **frecuencia**, **batería** y hablar con Rosa (`talked:rosa`).
+- **Frecuencia / paso del control (`unlocked:buin_control_clear`):** la «carpeta» pasa a ser la **caja de mando** del control (barrera + radio). Clave **2100** = la hora de la orden del día (viernes 21:00): se deduce de la orden y del registro del control. Se quita el reloj de campaña (no más relojes detenidos). Adentro está la libreta «CANAL SANITARIO — 4». Al abrirla sube la barrera.
+- **Llave del galpón:** la caja de herramientas del tractor está dibujada (no es un contenedor invisible) y la carta de Ana dice dónde. El portón de la viña dice «candado grande y cadena nueva».
+- **Canal (única secuencia de palancas del capítulo):** el plano da el orden (cerrar COMPUERTA, luego abrir DESAGÜE) y la marca «NIVEL MÁX.» lo justifica; el agua **baja a la vista** (`flag_toggle` en `unlocked:buin_canal`).
+- **Batería:** la secuencia de tres palancas de la caseta pasa a una **válvula de retorno** de una acción (`cistern_valve`, `puzzle:buin_pump:valve_closed`); la batería es la del arranque de la bomba, así que el gabinete no abre mientras la bomba trabaja.
+- **Patio de cosecha:** se eliminan las palancas «marca» y «portón» (restos del carro con contrapeso). La caja de cosecha queda libre (opcional) y el patio es el atajo al galpón por el pestillo.
+- **Historia:** la estación tiene una pizarra de salidas («TREN SANITARIO — 4:10 — SALIÓ»), no un reloj detenido. Ana escribe «esta madrugada» y en la lista del tren figura «NO SE PRESENTÓ». Munición sin arma: las granadas del control pasan a fusil (el fusil se encuentra ahí).
 
 ### Capítulo 4 — La Maestranza (8 salas propuestas; P3)
 
@@ -619,6 +637,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). **Se prueba desde el título con el botón «JEFE · PRUEBA»** (partida aparte con armas; no toca el guardado).
 
 7. **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
+   **Revisión de puzles (2026-12-02):** el código 0427 sale de una suma (el tren salió de Buin a las 4:10 + trayecto de 17 min de la pizarra de la garita), sin reloj. La llave administrativa abre el archivador de la oficina y los dos gabinetes de la garita (sin sello). Se eliminan las llaves del taller y del panel de la fosa (el panel solo exige la energía del taller); el casillero 07 lleva cinta amarilla; el orden de las palancas del cierre sale del diagrama y el del desvío, del diario de Jorge (jueves 13:35). El puesto sanitario es sala segura real: máquina de escribir + baúl.
 
 8. **Se omite el epílogo «Para Leo» (decisión de Chris, 2026-11-30).** El juego termina con la pantalla de fin del capítulo 5 («Terminó. O eso dijeron.») y los créditos. Se elimina de los textos de fase 2 la escena, sus variantes y la dedicatoria; el arco de Leo queda solo sembrado.
 

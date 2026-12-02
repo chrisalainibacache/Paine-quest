@@ -12,7 +12,7 @@ const WINGS := {
     "azul": [["maestranza_guardia", "maestranza_oficina"], ["maestranza_llave_oficina", "maestranza_sello_goma"]],
     "rojo": [["maestranza_enfermeria", "maestranza_vestuario", "maestranza_pasillo_cuarentena"], ["maestranza_llave_cuarentena"]],
     "verde": [["maestranza_taller", "maestranza_cuarto_herramientas", "maestranza_fosa"],
-        ["maestranza_llave_taller", "maestranza_fusible_a", "maestranza_fusible_b", "manivela", "eje_oxidado", "maestranza_llave_panel"]],
+        ["maestranza_fusible_a", "maestranza_fusible_b", "manivela", "eje_oxidado"]],
 }
 
 
@@ -45,7 +45,7 @@ func _structure() -> void:
     hub.free()
     var office := _room("maestranza_oficina")
     var code: Interactable = office.get_node("Interactables/AdminControl")
-    _check(code.puzzle.code == "0427", "ala A: el control administrativo usa el código 0427 (hora del reloj detenido)")
+    _check(code.puzzle.code == "0427", "ala A: el control administrativo usa el código 0427 (llegada del convoy: 4:10 + 17 min)")
     var cabinet: Interactable = office.get_node("Interactables/OfficeCabinet")
     _check(cabinet.key_item != null and cabinet.key_item.id == "maestranza_llave_oficina", "ala A: el archivador exige la llave de la oficina")
     var validate: Interactable = office.get_node("Interactables/ValidateParte")
@@ -68,11 +68,30 @@ func _structure() -> void:
     _check(board.puzzle.required_items.size() == 2 and board.unlock_id == "maestranza_energia", "ala C: el tablero pide los dos fusibles y da la energía")
     shop.free()
     var pit := _room("maestranza_fosa")
-    var panel: Interactable = pit.get_node("Interactables/ServicePanel")
-    _check(panel.required_flag == "unlocked:maestranza_energia", "ala C: el panel de la fosa exige la energía")
+    _check(pit.get_node_or_null("Interactables/ServicePanel") == null, "ala C: la fosa ya no pide llave de panel")
     var lever_c: Interactable = pit.get_node("Interactables/LeverDesvio")
+    _check(lever_c.required_flag == "unlocked:maestranza_energia" and pit.get_node("Interactables/LeverBloqueo").required_flag == "unlocked:maestranza_energia", "ala C: las palancas de la fosa exigen la energía del taller")
     _check(lever_c.unlock_id == "maestranza_sello_verde" and _count(pit, "lever.gd") == 2, "ala C: desvío y bloqueo dan el sello verde")
     pit.free()
+    var guard := _room("maestranza_guardia")
+    var radio_cab: Interactable = guard.get_node("Interactables/RadioCabinet")
+    var supply_cab: Interactable = guard.get_node("Interactables/SupplyCabinet")
+    _check(radio_cab.key_item != null and radio_cab.key_item.id == "maestranza_llave_oficina" and str(radio_cab.required_flag).is_empty(), "garita: el gabinete de la radio se abre con la llave administrativa, sin sello")
+    _check(supply_cab.key_item != null and supply_cab.lock_id == radio_cab.lock_id, "garita: los dos gabinetes comparten la cerradura de la llave administrativa")
+    var admin_key := load("res://data/items/maestranza_llave_oficina.tres") as ItemData
+    _check(admin_key.lock_ids.has("maestranza_archivador_oficina") and admin_key.lock_ids.has("maestranza_gabinete_garita"), "la llave administrativa abre el archivador y los gabinetes")
+    _check(guard.get_node_or_null("Interactables/ReceptionBoardLook") != null, "garita: la pizarra de recepción da el trayecto de 17 min")
+    guard.free()
+    var post := _room("maestranza_puesto_sanitario")
+    _check(post.get_node_or_null("Interactables/Typewriter") != null and post.get_node_or_null("Interactables/StorageChest") != null, "puesto sanitario: máquina de escribir y baúl para guardar")
+    post.free()
+    var vest := _room("maestranza_vestuario")
+    _check(str(vest.get_node("Interactables/LightLocker").required_flag).is_empty() and vest.get_node("Interactables/WorkerTestimony").get_script().resource_path.ends_with("note.gd"), "vestuario: casillero sin electricidad y testimonio como documento")
+    vest.free()
+    var tools_room := _room("maestranza_cuarto_herramientas")
+    var chest: Interactable = tools_room.get_node("Interactables/ToolChest")
+    _check(chest.content_item_ids.size() == 1 and chest.content_item_ids[0] == "manivela", "cuarto de herramientas: la caja solo guarda la manivela")
+    tools_room.free()
     var recipe := load("res://data/recipes/manivela_eje.tres") as RecipeData
     _check(recipe != null and recipe.result_item.id == "manija_reja", "ala C: manivela + eje oxidado = manija de la reja")
 

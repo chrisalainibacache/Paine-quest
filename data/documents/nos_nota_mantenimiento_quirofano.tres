@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_nota_mantenimiento_quirofano"
 title = "Nota de mantenimiento del quirófano"
-pages = PackedStringArray("TABLERO DE CIERRE — DISTRIBUCIÓN\n\nRanura izquierda: TARJETA DE CIERRE.\nRanura derecha: FUSIBLE TÉRMICO 10 A.\nFijar el contacto al final con la pinza de cierre.\nNo forzar el soporte con las dos ranuras vacías.")
+pages = PackedStringArray("TABLERO DE CIERRE — DISTRIBUCIÓN\n\nRanura izquierda: TARJETA DE CIERRE (repuesto en el cajón del tablero de servicio del quirófano).\nRanura derecha: FUSIBLE TÉRMICO 10 A (armario de control térmico, cámara frigorífica).\nNo forzar el soporte con las dos ranuras vacías.")

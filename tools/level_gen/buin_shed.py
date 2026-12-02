@@ -63,7 +63,7 @@ k.interact("RosaDoor", "voice_door", (2.6, 0, -1.0), reach="1.3", sets_flag='"ta
         "Rosa: Ándate, niña. Llévate al gato. Y escucha esa radio... antes de que yo cambie de idea."]))
 k.interact("Radio", "chapter_exit", (0.6, 0, 0.9), reach="1.3", chapter="3", accept_text='"ESCUCHAR"',
     required_flags='PackedStringArray("talked:rosa", "unlocked:buin_control_clear", "unlocked:buin_radio_power")',
-    blocked_text='"La radio solo suelta estática. Algo le falta: energía, el paso del control y escuchar antes a quien está en la oficina."',
+    blocked_text='"La radio solo suelta estática. Le falta la batería y no sé en qué canal buscar. Y antes quiero saber quién respira detrás de esa puerta."',
     question='"Una radio militar encendida. Entre la estática se oye una voz de mujer.\\n¿Escuchar?"',
     before_lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
         "Paz: ...¿Hay sobrevivientes? Si alguien me escucha... Isabella, si me escuchas... soy yo, Paz.",
@@ -79,7 +79,8 @@ k.camera("West", (-2.5, 2.1, 0.0), (5.0, 4.2, 8.0), (2.4, 3.8, 3.4), (-2.6, 0.4,
 k.camera("East", (2.5, 1.5, 0.0), (5.0, 3.0, 8.0), (-1.8, 3.8, 3.4), (2.6, 0.4, -0.8), fov=64)
 k.spawn("from_vineyard", (-4.1, 0.05, 0.0), (1, 0))
 k.leo_hint("LeoRosa", (2.6, 0, -0.5), ["Leo: Ahí adentro está Rosa. Huele a ella... y a algo más que no me gusta.", "Leo: Háblale, Isabella, pero con cuidado. Y no abras esa puerta.", "Leo: Interactúa con la puerta para hablar con Rosa, pero no la abras."], hide_if="talked:rosa")
-k.leo_hint("LeoRadio", (0.6, 0, 1.2), ["Leo: La radio. Alguien te está llamando, Isabella.", "Leo: Acércate a la radio y escucha a Paz."], show_if="talked:rosa")
+k.leo_hint("LeoRadio", (0.6, 0, 1.2), ["Leo: La radio. Alguien te está llamando, Isabella.", "Leo: Acércate a la radio y escucha a Paz."], show_if="unlocked:buin_radio_power")
+k.leo_hint("LeoRadioParts", (0.6, 0, 1.2), ["Leo: La radio sigue muda, Isabella.", "Leo: Le falta corazón y le falta oído.", "Leo: La batería está en la caseta de bombas. La frecuencia, en la caja de mando del control."], show_if="talked:rosa", hide_if="unlocked:buin_radio_power")
 detail.dress(k, -4.7, 4.7, -3.7, 3.7, H, theme="storage", seed=713, extra=8, avoid_rects=[(0.4, 5.1, -4.1, -0.8), (-5.0, -3.3, 1.1, 4.0), (-3.4, 0.4, 1.2, 2.4)])
 k.save(REPO + "/levels/buin/shed.tscn")
 print("shed ok")

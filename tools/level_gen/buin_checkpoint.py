@@ -41,11 +41,13 @@ k.note("Register", (-4.0, 0.78, -3.8), "buin_control_register", paper_rot=(0, -0
 k.storage_chest("StorageChest", (2.0, 0.45, 0.0))
 k.examine("TruckBed", (4.6, 0, 1.8), ["La caja del camión está llena de camillas.", "Todas tienen correas. Para los brazos y para las piernas."], reach=1.3)
 k.pickup("RifleAmmo", (6.5, 0.0, -2.8), "ammo_rifle", 20, rot=(0, 0.3, 0))
-k.pickup("Grenades", (-6.8, 0.0, 0.9), "ammo_grenades", 2, rot=(0, 1.2, 0))
-# Carpeta de control (código = hora de la orden y del reloj de campaña) y su efecto: la barrera se levanta.
+k.pickup("Grenades", (-6.8, 0.0, 0.9), "ammo_rifle", 10, rot=(0, 1.2, 0))   # el fusil se encuentra aquí (nombre del nodo se conserva)
+# Caja de mando del control (clave = hora de la orden del día, 2100): al abrirla sube la barrera y se obtiene la frecuencia de la radio.
+k.block("ControlBoxBody", "Interactables", (-5.4, 0.98, -3.85), (0.5, 0.4, 0.2), "metal", solid=False)
+k.label("ControlBoxLabel", "Interactables", (-5.4, 1.3, -3.9), "CAJA DE MANDO", 18, (0.9, 0.85, 0.6))
 k.interact("ControlFolder", "code_lock", (-5.4, 0.78, -3.6), puzzle=k._puzzle_resource("buin_control_code"), unlock_id='"buin_control_clear"',
-           solved_text='"Se registra el parte. Afuera, el motor de la barrera zumba y el brazo sube."', reach="1.4")
-k.examine("CampClock", (1.8, 0, 3.4), ["Un reloj de campaña clavado a un poste. Se detuvo a las 21:00.", "Alguien anotó debajo, a lápiz: «Cierre del control»."], reach=1.4)
+           solved_text='"La caja de mando se abre. Afuera, el motor de la barrera zumba y el brazo sube. Adentro hay una libreta: “CANAL SANITARIO — 4”."',
+           failed_text='"La caja pita dos veces. No es esa hora."', reach="1.4")
 k.interact("BarrierLift", "flag_lift", (0.5, 0, -1.9), flag='"unlocked:buin_control_clear"', target_name='"Barrier"')
 # Armario de suministros: se registra después de despejar el control (la sanación que antes estaba en el suelo).
 k.container("SupplyLocker", (-7.8, 0, -1.6), "buin_control_cache", item_ids=("handroll", "ammo_9mm"), counts=(1, 8), required_flag="unlocked:buin_control_clear", kind="locker", mat="metal", reach=1.3)
@@ -66,6 +68,7 @@ k.spawn("from_station", (7.6, 0.05, -2.6), (-1, 0))
 k.spawn("from_field", (-7.6, 0.05, 2.4), (1, 0))
 k.door("door_checkpoint_field", (-8.4, 0, 2.4), B % "field", "from_checkpoint", prompt="SEGUIR", reach=1.4, marker="POTRERO")
 k.leo_hint("LeoTent", (-4.6, 0, -2.2), ["Leo: En la carpa hay papeles con sellos. Léelos, Isabella.", "Leo: Y esa máquina de escribir sirve igual que las otras.", "Leo: Usa la máquina de escribir junto a la carpa para guardar antes de avanzar."], hide_if="read:military_order")
+k.leo_hint("LeoControlBox", (-5.0, 0, -2.8), ["Leo: Esa cajita metálica tiene un teclado, Isabella.", "Leo: Los soldados anotaban todo con su hora.", "Leo: La orden del día es de las 21:00. Escribe 2100 en la caja de mando."], hide_if="unlocked:buin_control_clear")
 k.leo_hint("LeoStation", (7.5, 0, -2.6), ["Leo: La estación de Buin está por ahí.", "Leo: Los soldados tienen casco. Apúntales al cuerpo y no te quedes cerca.", "Leo: Cuando despejes el paso, usa la puerta SEGUIR hacia la ESTACIÓN DE BUIN."])
 k.save(REPO + "/levels/buin/checkpoint.tscn")
 print("checkpoint ok")

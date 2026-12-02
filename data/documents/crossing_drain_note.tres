@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "crossing_drain_note"
 title = "Nota del encargado del paso"
-pages = PackedStringArray("El canal se llena cuando la bomba pierde energía. Si vuelve la corriente, no arranque la bomba con el canal lleno. Use manguera y abrazadera; vacíe primero el registro.")
+pages = PackedStringArray("El canal se llena cuando la bomba pierde energía. El gabinete de señales queda bajo el agua: abrir la compuerta de desagüe antes de tocarlo. No arrancar la bomba con el canal lleno.")

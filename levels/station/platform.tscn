@@ -996,7 +996,7 @@ target_spawn = "from_north_platform"
 lock_id = "station_shortcut_1"
 one_way = true
 one_way_origin = false
-locked_text = "El portón se abre desde el andén sur; es un atajo de regreso."
+locked_text = "El portón al andén sur. Está trancado con una barra por el otro lado."
 metal_door = true
 
 [node name="Spawns" type="Node3D" parent="."]
@@ -1025,17 +1025,9 @@ hide_if_flag = "found:pistol"
 [node name="LeoGateKey" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 2.6)
 script = ExtResource("51_leo_hint")
-lines = PackedStringArray("Leo: El portón del andén sur. La cadena es nueva: alguien lo cerró hace poco.", "Leo: Las llaves se guardan donde guardan todo: en la bodega, al fondo del pasillo de servicio.", "Leo: Entra primero a la sala de espera; sigue a boletería, pasillo de servicio y bodega.")
+lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se traba del otro lado.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas. Este portón se abre desde allá.")
 show_if_flag = "found:pistol"
-hide_if_flag = "unlocked:gate_south"
-hide_if_item = "gate_key"
-
-[node name="LeoGateOpen" type="Marker3D" parent="."]
-position = Vector3(5.9, 0, 2.6)
-script = ExtResource("51_leo_hint")
-lines = PackedStringArray("Leo: Ya tienes la llave. Ábrelo, Isabella. Yo voy contigo.", "Leo: Acércate al portón del andén sur y usa la llave.")
-hide_if_flag = "unlocked:gate_south"
-show_if_item = "gate_key"
+hide_if_flag = "one_way_open:station_shortcut_1"
 
 [node name="ServicePanel" type="StaticBody3D" parent="Interactables"]
 position = Vector3(-6.92, 1.1, 0.5)

@@ -10,7 +10,7 @@
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="8_wood"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/barrier.tscn" id="10_barrier"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/typewriter_desk.tscn" id="11_typewriter_d"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="11_office_desk"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="12_field_radio"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="13_crate"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="14_note"]
@@ -263,7 +263,7 @@ rotation = Vector3(0, 1.5708, 0)
 position = Vector3(-1, 0, -0.8)
 rotation = Vector3(0, 0.12, 0)
 
-[node name="GuardDesk" parent="Props" instance=ExtResource("11_typewriter_d")]
+[node name="GuardDesk" parent="Props" instance=ExtResource("11_office_desk")]
 position = Vector3(-4, 0, 2.8)
 rotation = Vector3(0, -0.4, 0)
 

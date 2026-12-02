@@ -21,7 +21,6 @@ ITEMS = [
     ("nos_muestra_elias", "Muestra del Dr. Elías", "Pequeño contenedor sellado que conserva la muestra que Elías intentó llevar consigo.", 4, False, ()),
     ("nos_llave_paso_investigacion", "Llave de paso de Investigación", "Llave industrial marcada con la letra A y el nombre del ala.", 3, True, ()),
     ("nos_llave_frio", "Llave de cámara frigorífica", "Llave de servicio con un pictograma de copo de nieve grabado en la cabeza.", 3, True, ("nos_frio", "nos_armario_frio")),
-    ("nos_pinza_quirurgica", "Pinza de cierre quirúrgico", "Pinza metálica de puntas planas, diseñada para fijar el contacto del tablero clínico.", 4, False, ()),
     ("nos_fusible_frio", "Fusible térmico de 10 A", "Fusible cerámico de diez amperios, guardado en una caja aislante.", 4, False, ()),
     ("nos_tarjeta_cierre", "Tarjeta de cierre clínico", "Tarjeta rígida de circuito con dos contactos y la inscripción «Cierre».", 4, False, ()),
     ("nos_llave_paso_atencion", "Llave de paso de Atención", "Llave industrial marcada con la letra B y el nombre del ala.", 3, True, ()),
@@ -62,16 +61,18 @@ result_count = 1
 
 DOCS = [
     ("nos_asiento15_registro", "Registro del asiento 15", [
-        "REGISTRO DE INCIDENTE — PERSONAL\nViernes, 06:12.\n\nTécnico responsable: Dr. Elías Nos-Vidal.\nIncidente en laboratorio: mordedura en la mano derecha durante manipulación de una muestra. La lesión fue lavada y cubierta. Rechacé el traslado a observación.\nLa muestra quedó sellada. No abrir fuera de una cabina autorizada.\nEl Centro estudiaba algo que ya estaba ahí. Eso es todo lo que puedo dejar escrito.",
+        "REGISTRO DE INCIDENTE — PERSONAL\nJueves, 22:40.\n\nTécnico responsable: Dr. Elías Nos-Vidal.\nIncidente en laboratorio: mordedura en la mano derecha durante manipulación de una muestra. La lesión fue lavada y cubierta. Rechacé el traslado a observación. Me voy a casa, a Paine.\nLa muestra quedó sellada. No abrir fuera de una cabina autorizada.\nEl Centro estudiaba algo que ya estaba ahí. Eso es todo lo que puedo dejar escrito.",
         "Hija:\n\nNo sé si voy a alcanzar a llegar. Tomé el tren de las seis y media. Voy en el coche tres, asiento quince. Llevo la muestra sellada conmigo.\nNo quiero que me recuerdes por lo que pasó en el laboratorio. Quería verte una vez más, aunque fuera desde la puerta.\nPerdóname por no haberte contado antes que tenía miedo.\n\nPapá."]),
     ("nos_lista_guardados", "Lista de los guardados", [
-        "REGISTRO DE OBSERVACIÓN — ESTADO: GUARDADO\nSábado, 18:42.\n\nR-04 | guardado | Sin respuesta a estímulos verbales.\nR-07 | guardado | Permanece estable mientras continúa el ciclo anterior.\nR-11 | guardado | No trasladar sin autorización de supervisión.\nR-15 | Rosa, boletería de Paine | guardada | Activación al cese del anterior.\n\nNota: no interpretar «guardado» como alta clínica. Mantener las unidades separadas."]),
+        "REGISTRO DE OBSERVACIÓN — ESTADO: GUARDADO\nSábado, 18:42.\n\nR-04 | guardado | Sin respuesta a estímulos verbales.\nR-07 | guardado | Permanece estable mientras continúa el ciclo anterior.\nR-11 | guardado | No trasladar sin autorización de supervisión.\nR-15 | mujer, 55–60 años, chaqueta verde oliva | guardada | Activación al cese del anterior.\n\nNota: no interpretar «guardado» como alta clínica. Mantener las unidades separadas."]),
     ("nos_orden_traslado_vagon", "Orden de traslado", [
         "ORDEN DE TRASLADO — COCHE DE SERVICIO\nViernes, 05:58.\n\nEl contenedor de muestra viaja bajo sello independiente. No abrir el vagón en andén ni durante el trayecto.\nEl receptor autorizado debe abandonar el coche antes de la inspección final.\nSi el precinto aparece roto, registrar el contenedor y avisar a Control.\nNo intentar recuperar material derramado sin protección."]),
     ("nos_notas_turno", "Notas de turno", [
         "Pizarra de turno — sábado.\n\n17:55 — La cámara volvió a marcar presión aunque nadie abrió la compuerta.\n18:26 — La instrucción sigue siendo la misma: estudiar algo que ya estaba aquí. No buscar una explicación fuera del recinto.\n19:10 — Se solicita otro recipiente sellado. No usar los tubos del turno anterior."]),
     ("nos_cinta_final_paz", "Cinta final de Paz", [
         "Sábado, 19:32. Grabación.\n\nIsabella, si llegaste hasta aquí, ya viste lo que yo no quise mirar. Sabía que existía el tren. Sabía que había un vagón cerrado. No sabía qué llevaba.\nTe dije que subieras con Leo porque creí el aviso. Pensé que era una salida.\nNo te voy a pedir que me perdones ahora. Primero salgamos de aquí. Después vemos qué hacemos con la verdad."]),
+    ("nos_registro_rosa", "Registro de personal (audio)", [
+        "Registro de personal: Rosa C. — Boletería de Paine. Último turno confirmado: viernes, 23:00. El archivo la clasifica como «sujeto con vínculo directo». La infección no avanzó. Esperó."]),
     ("nos_plano_centro", "Plano del Centro de Nos", [
         "CENTRO DE NOS — PLANO DE EVACUACIÓN\n\nA — Investigación: Laboratorio húmedo / Archivo clínico / Sala de muestras.\nB — Atención: Enfermería / Quirófano / Mortuorio / Cámara frigorífica.\nC — Contención: Celdas / Control / Transferencia / Andén.\nServicios: Pasillo técnico.\nAcceso restringido: Preaislamiento.\nLas rutas de servicio pueden permanecer cerradas por presión diferencial."]),
     ("nos_ficha_fecha_1", "Ficha de ingreso 17/08", [
@@ -79,9 +80,9 @@ DOCS = [
     ("nos_ficha_fecha_2", "Ficha de traslado 04/11", [
         "FICHA DE TRASLADO\n\nFecha de traslado: 04/11.\nDestino: observación interna.\nEl número de traslado no reemplaza la fecha de ingreso.\nPara el cajón de custodia se solicita día y mes de ingreso."]),
     ("nos_protocolo_bioseguridad", "Protocolo de bioseguridad", [
-        "CUSTODIA DE MUESTRAS\n\nVerificar sello de custodia antes de manipular.\nDepositar únicamente en recipiente estéril.\nSELLO + RECIPIENTE.\nSi falta uno de los dos, no iniciar el cierre."]),
+        "CUSTODIA DE MUESTRAS\n\nPara sacar una muestra del armario de bioseguridad: pasarla a un recipiente estéril y cerrarla con sello de custodia.\nMUESTRA + RECIPIENTE + SELLO.\nRecién entonces se libera el cajón de seguridad."]),
     ("nos_nota_mantenimiento_quirofano", "Nota de mantenimiento del quirófano", [
-        "TABLERO DE CIERRE — DISTRIBUCIÓN\n\nRanura izquierda: TARJETA DE CIERRE.\nRanura derecha: FUSIBLE TÉRMICO 10 A.\nFijar el contacto al final con la pinza de cierre.\nNo forzar el soporte con las dos ranuras vacías."]),
+        "TABLERO DE CIERRE — DISTRIBUCIÓN\n\nRanura izquierda: TARJETA DE CIERRE (repuesto en el cajón del tablero de servicio del quirófano).\nRanura derecha: FUSIBLE TÉRMICO 10 A (armario de control térmico, cámara frigorífica).\nNo forzar el soporte con las dos ranuras vacías."]),
     ("nos_diagrama_transferencia", "Diagrama de transferencia", [
         "SECUENCIA DE ENCLAVAMIENTO\n\n1. AISLAR.\n2. LIBERAR.\n3. CONFIRMAR.\n\nNo invertir el orden. Si la secuencia falla, volver al primer paso."]),
 ]
@@ -101,12 +102,12 @@ def puzzle(pid, ptype, **kw):
 
 
 for c in ["h0_mapa", "a1_tablero_llaves", "a3_armario", "a2_cajon_custodia", "a4_muestra", "a4_llave_paso", "a_reactivos", "a_sushi", "b1_casillero",
-          "b2_instrumental", "b3_fusible", "b4_llave_paso", "b_lista", "b_retroceso", "b_arma", "c1_celda", "c2_modulo", "c3_acoplador", "c4_vagon",
-          "c4_llave_paso", "c_retroceso"]:
+          "b2_instrumental", "b2_repuesto", "b3_fusible", "b4_llave_paso", "b_lista", "b_retroceso", "b_arma", "c1_celda", "c2_modulo", "c3_acoplador", "c4_vagon",
+          "c4_llave_paso", "c_retroceso", "p_carro"]:
     puzzle("nos_" + c, 3)
 puzzle("nos_a2_codigo_fechas", 0, code="1708")
-puzzle("nos_a4_tablero_custodia", 1, items=["nos_sello_custodia", "nos_tubo_esteril"])
-puzzle("nos_b4_tablero_cierre_clinico", 1, items=["nos_tarjeta_cierre", "nos_fusible_frio", "nos_pinza_quirurgica"])
+puzzle("nos_a4_tablero_custodia", 1, items=["nos_muestra_elias", "nos_tubo_esteril", "nos_sello_custodia"])
+puzzle("nos_b4_tablero_cierre_clinico", 1, items=["nos_tarjeta_cierre", "nos_fusible_frio"])
 puzzle("nos_c4_enclavamiento_tablero", 1, items=["nos_modulo_enclavamiento", "nos_cinta_calibrada"])
 puzzle("nos_c4_secuencia_enclavamiento", 2, sequence=["aislar", "liberar", "confirmar"])
 puzzle("nos_h1_panel_tres_llaves", 1, items=["nos_llave_paso_investigacion", "nos_llave_paso_atencion", "nos_llave_paso_contencion"])

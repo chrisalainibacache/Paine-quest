@@ -6,7 +6,7 @@ k = new_room("MaestranzaAcceso", "Acceso a La Maestranza", 17.0, 8.0, 5.2, wall=
 k.spawn("start", (-7.6, 0.05, 0.0), (1, 0))
 link(k, "maestranza_acceso", "E", 1.5, "maestranza_guardia", prompt="ENTRAR", marker="GARITA DE GUARDIA")
 k.prop("Barrier", "Props", "barrier", (-1.0, 0.0, -0.8), rot=(0.0, 0.12, 0.0))
-k.prop("GuardDesk", "Props", "typewriter_desk", (-4.0, 0.0, 2.8), rot=(0.0, -0.4, 0.0))
+k.prop("GuardDesk", "Props", "office_desk", (-4.0, 0.0, 2.8), rot=(0.0, -0.4, 0.0))
 k.prop("Radio", "Props", "field_radio", (-4.0, 0.8, 2.8))
 k.prop("Crate", "Props", "crate", (-6.4, 0.0, -3.0), rot=(0.0, 0.6, 0.0))
 k.note("GuardPart", (-3.5, 0.9, 2.8), "maestranza_guard_part", paper_scale=0.75)

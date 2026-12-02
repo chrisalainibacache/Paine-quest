@@ -8,10 +8,8 @@ D = "centro_nos"
 k = new_room("NosArchivo", "Archivo clínico", 8.0, 6.0, 4.0, ambience="office", wall="plaster_wall", wainscot="wood")
 me = "nos_archivo"
 link(k, me, "S", -2.0, "nos_laboratorio_humedo", prompt="VOLVER")
-link(k, me, "E", 0.5, "nos_sala_muestras", prompt="ENTRAR", marker="SALA DE MUESTRAS", key="nos_llave_archivo", lock_id="nos_archivo",
-     locked_text="La puerta del archivo está cerrada con llave.")
+link(k, me, "E", 0.5, "nos_sala_muestras", prompt="ENTRAR", marker="SALA DE MUESTRAS")
 vertical.block_corner(k, "Stacks", -4.0, -1.6, -3.0, -0.6, h=4.0, mat="bricks_wall")
-k.prop("Clock", "Props", "wall_clock", (1.5, 2.2, -2.94))
 S = Slots(k)
 w, pos = S.next(); p = fix(k, w, pos, "TransferCabinet", "CLASIFICADOR DE TRASLADOS")
 k.note("Transfer", (p[0], 1.05, p[2]), "nos_ficha_fecha_2", paper_scale=0.65, reach=1.3)
@@ -25,4 +23,4 @@ foe(k, "Reader", None, "feeding", 1)
 hint(k, "LeoArchive", (0.0, 0.0, 0.5), "Leo se encarama al carro de fichas y mira el cajón inferior.", "Una fecha no es lo mismo que la otra.",
      "Ingresa 1708: día y mes de la ficha de ingreso 17/08.")
 cams(k, 2, 1)
-finish(k, me, "office", 903, extra=40, fill=10, dir=D)
+finish(k, me, "office", 903, extra=8, fill=0, windows=False, dir=D)

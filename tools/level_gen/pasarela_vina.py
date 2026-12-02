@@ -25,7 +25,7 @@ k.leo_hint("LeoWalkwayVine", (-5.0, 2.4, 0.0), [
     "Leo: Desde aquí arriba se ven las hileras y el galpón al fondo.",
     "Leo: Hay otra manera de bajar, si sabes dónde mirar.",
     "Leo: La trampilla del medio baja al canal de riego; el otro extremo lleva al patio de cosecha."])
-detail.dress(k, -7.7, 7.7, -1.6, 1.6, H, theme="corridor", seed=704, extra=26, base_y=2.4, avoid=[(-6.6, 0.0, 1.4), (6.6, 0.0, 1.4), (0.0, 0.0, 1.4), (0.0, 1.15, 1.9)])
+detail.dress(k, -7.7, 7.7, -1.6, 1.6, H, theme="corridor", seed=704, extra=0, base_y=2.4, avoid=[(-6.6, 0.0, 1.4), (6.6, 0.0, 1.4), (0.0, 0.0, 1.4), (0.0, 1.15, 1.9)])
 k.door_frame("FrameVineyard", -7.55, 0.0, "z", width=1.2, wall_side=1, panel="planks", group="Interactables", base_y=2.4)
 k.door_frame("FramePatio", 7.55, 0.0, "z", width=1.2, wall_side=-1, panel="planks", group="Interactables", base_y=2.4)
 k.door_frame("FrameCanal", 0.0, 1.62, "x", width=1.1, wall_side=-1, panel="metal", group="Interactables", base_y=2.4)

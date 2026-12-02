@@ -27,8 +27,10 @@ k.block("Locomotive", "Props", (-1.0, 1.7, -2.75), (19.9, 3.4, 4.7), "train_red"
 k.block("Wagon", "Props", (0.5, 2.1, 3.95), (24.0, 4.2, 3.0), "train_blue")
 # Vagón de carga empujado contra la boca del túnel este: cierra el paso.
 k.block("JackknifeWagon", "Props", (15.6, 2.1, 0.4), (16.0, 4.2, 3.3), "rust", rot=(0, 0.18, 0))
-k.prop("FireCab", "Props", "fire", (6.3, 0, -0.1))
-k.prop("FireMid", "Props", "fire", (-3.6, 0, -0.3))
+# El fuego de la locomotora se apaga a la vista al cortar el combustible (la sala de la caseta): vive en Interactables con flag_toggle.
+fire = k.flag_toggle("Fires", "unlocked:tracks_fire_out", visible_when_set=False)
+k.prop("FireCab", fire, "fire", (6.3, 0, -0.1))
+k.prop("FireMid", fire, "fire", (-3.6, 0, -0.3))
 for i, (x, z, r) in enumerate([(-8.5, 0.2, 0.3), (-5.2, 2.2, 1.7), (2.0, 2.0, -0.6), (-10.5, -1.5, 0.9)]):
     luggage(k, "Luggage%d" % i, (x, 0, z), r)
 k.decal("Pool", "blood_pool", (2.5, 0.03, 1.2), 1.5, "up")
@@ -45,16 +47,19 @@ k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxSha
 k.door("ToTrackNorth", (-12.3, 0, TZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
 k.door("ToWagon", (5.4, 0, 1.55), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
-k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada contra el suelo.", "El asiento del maquinista está vacío. Hay sangre en la palanca de freno."], reach=1.4)
+k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada contra el suelo.", "El asiento del maquinista está vacío. Hay sangre en la palanca de freno.", "En el costado de la locomotora, pintado en blanco: D-16008."], reach=1.4)
 k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga se metió a la fuerza en el túnel. Por aquí no se puede pasar.", "Tendré que cruzar por dentro del coche de pasajeros."], reach=1.3)
-k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_rifle", 15, rot=(0, 0.6, 0))
+k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))
 # Ala A: la locomotora (cabina de inspección). Ala B/C: se llega por el coche de pasajeros y el costado del convoy.
-k.door("ToLocomotive", (-3.2, 0, -0.6), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="LOCOMOTORA")
+k.door("ToLocomotive", (-3.2, 0, -0.6), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="COMBUSTIBLE")
 # Retorno desde la pasarela del convoy: solo se abre desde el otro lado (atajo).
 k.door("ToWalkway", (-8.4, 0, -0.8), T % "pasarela_convoy", "from_hub", prompt="SUBIR", reach=1.3,
        lock_id="tracks_shortcut_walkway", one_way=True, one_way_origin=False, metal_door=True)
 # El mapa de la zona está en el equipaje del coche, al inicio del recorrido (REGISTRAR), no en el piso.
-k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tracks",), counts=(1,), reach=1.4)
+# La maleta se ve en vivo (Interactables) aunque el fondo esté prerenderizado.
+k.block("LostLuggageCase", "Interactables", (-2.0, 0.22, 2.15), (0.75, 0.44, 0.45), "seat_fabric", solid=False)
+k.block("LostLuggageHandle", "Interactables", (-2.0, 0.47, 2.15), (0.25, 0.05, 0.05), "metal", solid=False)
+k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tracks",), counts=(1,), reach=1.4, prompt="ABRIR MALETA")
 # Infectados.
 k.infected("Heavy", (-0.5, 0.05, 1.5), yaw=-math.pi / 2, state="feeding", heavy=True)
 k.infected("Lying", (-4.6, 0.05, 0.4), yaw=1.0, state="lying", kind="infected_pale")

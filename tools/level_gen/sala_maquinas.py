@@ -39,33 +39,39 @@ k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_south_platform", (3.95, 0.05, 1.0), (-1, 0))
 k.spawn("from_service_corridor", (-3.95, 0.05, -0.1), (1, 0))
 # El tablero usa los fusibles que se registran en baños y oficina.
-k.fuse_box("FuseBoard", (0.0, 0, -3.25), "station_fuses", unlock_id="station_power", reach=1.5)
-k.examine("MainSwitch", (1.65, 0, -3.3), ["El interruptor principal está abajo.", "Primero debo instalar los dos fusibles; después puedo devolver la energía."])
-k.examine("Transformer", (-2.8, 0, -2.0), ["Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto."])
-k.container("MachineCache", (-2.8, 0, -1.8), "station_machine_cache",
-            item_ids=("ammo_9mm",), counts=(5,), required_flag="unlocked:station_power", reach=1.3)
+k.fuse_box("FuseBoard", (0.0, 0, -3.25), "station_fuses", unlock_id="station_power", reach=1.5,
+           solved_text="Los dos fusibles encajan. Bajo el interruptor: el tablero zumba y se encienden los focos de servicio.",
+           missing_text="Dos portafusibles vacíos. Placa: “Señales — 2 × 10 A”.")
+k.examine("Transformer", (-2.0, 0, -2.4), ["Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto."])
+k.container("MachineCache", (-2.8, 0, -1.6), "station_machine_cache", kind="toolbox", face="+z",
+            item_ids=("ammo_9mm",), counts=(5,), required_flag="unlocked:station_power",
+            locked_text="La caja del transformador tiene chapa eléctrica. Sin energía no suelta.", reach=1.3)
+# Foco de servicio: vuelve con la energía (unlocked:station_power), en Interactables para verse en vivo.
+_bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
+k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (0.0, 2.9, -3.0))
+k.flag_light("ServiceBulbLight", _bulb, (0.0, 2.6, -2.6), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
 k.leo_hint("LeoFuses", (0.0, 0, -3.2), [
     "Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.",
-    "Leo: Los dos fusibles huelen igual: baño y oficina.",
-    "Leo: Registra el fusible de la cisterna y el cajón inferior de la oficina; instala ambos en este tablero."
-])
+    "Leo: Una pieza está mojada; la otra, guardada.",
+    "Leo: Un fusible está en la caja del baño y el otro en el cajón del escritorio del jefe."
+], hide_if="unlocked:station_power")
 # Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.
-detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="workshop", seed=502,
+detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="workshop", seed=502, windows=False,
              avoid=[(0.0, -3.25, 1.4), (-2.8, -2.4, 1.2), (0.0, 3.6, 0.9),
-                    (4.1, 1.0, 0.9), (-4.1, -0.1, 0.9), (1.65, -3.3, 0.8)])
+                    (4.1, 1.0, 0.9), (-4.1, -0.1, 0.9), (1.65, -3.3, 0.8),
+                    # huecos de los props propios (a escala 1,0), para que el relleno no se les encime
+                    (-3.4, 2.8, 0.5), (-1.7, 3.2, 0.3), (2.8, 2.8, 0.5), (3.1, -1.9, 0.5), (-4.0, -3.4, 0.3)])
 own_props = [
-    ("Workbench", "workbench", (-3.4, 0.0, 2.8)), ("ShelfA", "shelf_unit", (-2.8, 0.0, 2.8)),
+    ("Workbench", "workbench", (-3.4, 0.0, 2.8)), ("ShelfA", "shelf_unit", (-1.7, 0.0, 3.35)),
     ("ShelfB", "shelf_unit", (2.8, 0.0, 2.8)), ("OilBarrel", "oil_barrel", (-3.7, 0.0, -1.8)),
-    ("CableDrum", "cable_drum", (-2.8, 0.0, -1.8)), ("Tire", "tire", (-3.4, 0.0, -1.0)),
-    ("Ladder", "ladder", (3.6, 0.0, -2.8)), ("CrateA", "crate", (3.2, 0.0, -2.0)),
-    ("CrateB", "crate", (3.7, 0.0, -2.0)), ("OfficeDesk", "office_desk", (2.8, 0.0, 2.0)),
-    ("Filing", "filing_cabinet", (2.6, 0.0, -1.0)), ("Radio", "field_radio", (-2.0, 0.9, 2.8)),
+    ("CableDrum", "cable_drum", (-4.0, 0.0, -3.4)), ("Tire", "tire", (-3.4, 0.0, -1.0)),
+    ("Ladder", "ladder", (3.6, 0.0, -2.8)), ("CrateA", "crate", (3.1, 0.0, -1.9)),
+    ("CrateB", "crate", (3.1, 0.9, -1.9)),
     ("LampA", "hanging_lamp", (-1.8, 2.7, 0.5)), ("LampB", "hanging_lamp", (1.8, 2.7, 0.5)),
     ("Extinguisher", "extinguisher", (4.0, 0.0, -2.8)),
-    ("WallClock", "wall_clock", (2.2, 2.3, 3.8)),
     ]
 for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
+    k.prop(prop_name, "Props", scene_name, prop_pos)
 camera_specs = [
     ("Board", (0.0, 1.5, -2.8), (6.0, 3.0, 5.5), (0.5, 3.0, 2.8), (0.0, 0.5, -3.4)),
     ("West", (-3.0, 1.5, 0.0), (5.5, 3.0, 5.5), (0.0, 3.0, 3.0), (-3.2, 0.5, -0.2)),

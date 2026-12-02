@@ -16,9 +16,10 @@ k.note("PatientStatement", (-1.2, 0.85, -1.0), "maestranza_patient_statement", p
 k.block("MedicineCabinet", "Props", (-6.3, 1.1, 3.2), (0.7, 2.2, 1.4), "metal")
 k.container("MedCabinet", (-5.4, 0.0, 3.2), "maestranza_b2_armario", item_ids=("maestranza_suero",), counts=(1,), reach=1.3)
 k.note("NursingLog", (-5.4, 1.0, 1.9), "maestranza_nursing_log", paper_scale=0.68)
-k.block("LockerMarked", "Props", (-2.0, 1.1, 4.5), (1.2, 2.2, 0.6), "iron_green")
-k.label("LockerMarkedLabel", "Details", (-2.0, 1.9, 4.18), "07", 18, (0.9, 0.82, 0.62), rot=(0, math.pi, 0))
-k.container("MarkedLocker", (-2.0, 0.0, 3.8), "maestranza_b1_casillero", item_ids=("maestranza_llave_cuarentena",), counts=(1,), reach=1.3)
+# Casillero 07: lleva la misma cinta amarilla que la llave del control.
+k.container("MarkedLocker", (-2.0, 0.0, 4.5), "maestranza_b1_casillero", item_ids=("maestranza_llave_cuarentena",), counts=(1,), kind="locker", face="-z", reach=1.5)
+k.label("LockerMarkedLabel", "Details", (-2.0, 1.75, 4.40), "07 · CONTROL", 16, (0.9, 0.82, 0.62), rot=(0, math.pi, 0))
+k.block("LockerTape", "Interactables", (-2.0, 1.3, 4.42), (1.0, 0.08, 0.02), "safety_yellow", solid=False)
 k.block("DeskTable", "Props", (1.0, 0.5, 3.6), (2.4, 1.0, 0.9), "wood")
 k.note("TomasFile", (0.4, 1.04, 3.6), "maestranza_tomas_file", paper_scale=0.7)
 k.note("PazTape2", (1.6, 1.04, 3.6), "maestranza_paz_tape_2", paper_scale=0.65)
@@ -29,8 +30,8 @@ k.infected("Orderly", (-0.5, 0.05, 1.2), yaw=2.0)
 k.infected("Body", (-4.2, 0.05, 0.4), yaw=0.3, state="corpse", kind="infected_worker")
 hint(k, "LeoClinic", (0.0, 0.0, 2.2),
      "Leo olfatea un casillero marcado y la puerta del armario.",
-     "Dos muebles guardan lo útil: llaves y medicina.",
-     "Registra el casillero marcado (llave del control) y el armario (suero).")
+     "La llave del control tiene cinta amarilla. Busca la misma cinta.",
+     "Registra el casillero 07, el de la cinta amarilla, y el armario de medicina (suero).")
 vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.0, y=1.8, rail_sides="SW", gap=("W", -4.5, -3.4))
 vertical.stairs(k, "StorageStairs", -0.1, -3.95, "+x", width=1.1, rise=1.8)
 cams(k, 2, 1, top=1.8)

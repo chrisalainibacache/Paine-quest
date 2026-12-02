@@ -99,3 +99,11 @@ def open_field(k, x0, x1, z0, z1, gates=(("W", 0.0), ("E", 0.0)), fence_edges="N
                             ("SkyW", (x0 - SKY_M, 8.0, cz), (0.5, 24.0, sky_d)), ("SkyE", (x1 + SKY_M, 8.0, cz), (0.5, 24.0, sky_d))):
         k.block(name, "Backdrop", pos, size, "sky_dawn")
     k.block("SkyTop", "Backdrop", (cx, 15.0, cz), (sky_w, 0.5, sky_d), "sky_dawn")
+
+
+def container_live(k, name, pos, puzzle, group="Interactables", **kw):
+    """Contenedor con mueble (kind=...) dibujado en `group` (por defecto Interactables: se ve en vivo y no obliga a re-renderizar el fondo)."""
+    k.group(group)
+    k.container(name, pos, puzzle, **kw)
+    k.s.nodes = [(h.replace('parent="Furniture"', 'parent="%s"' % group) if h.startswith('[node name="%s' % name) and 'parent="Furniture"' in h else h, p)
+                 for h, p in k.s.nodes]

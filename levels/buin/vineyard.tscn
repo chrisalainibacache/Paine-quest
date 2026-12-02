@@ -949,7 +949,7 @@ target_room = "res://levels/buin/shed.tscn"
 target_spawn = "from_vineyard"
 key_item = ExtResource("15_shed_key")
 lock_id = "shed_door"
-locked_text = "El portón del galpón. Tiene un candado grande y alguien lo trancó por dentro también."
+locked_text = "El portón del galpón. Candado grande y cadena nueva."
 prompt = "ABRIR"
 metal_door = true
 
@@ -1024,7 +1024,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoShed" type="Marker3D" parent="."]
 position = Vector3(8.4, 0, 0)
 script = ExtResource("25_leo_hint")
-lines = PackedStringArray("Leo: El galpón. Rosa está ahí adentro, Isabella. Respira despacio.", "Leo: Usa la llave del tractor.", "Leo: Acércate a la puerta del galpón y usa la llave del tractor.")
+lines = PackedStringArray("Leo: El galpón. Rosa está ahí adentro, Isabella. Respira despacio.", "Leo: Ana dejó la llave donde dijo.", "Leo: Acércate a la puerta del galpón y usa la llave del tractor.")
 hide_if_flag = "unlocked:shed_door"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]

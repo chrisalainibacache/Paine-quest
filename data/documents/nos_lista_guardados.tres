@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_lista_guardados"
 title = "Lista de los guardados"
-pages = PackedStringArray("REGISTRO DE OBSERVACIÓN — ESTADO: GUARDADO\nSábado, 18:42.\n\nR-04 | guardado | Sin respuesta a estímulos verbales.\nR-07 | guardado | Permanece estable mientras continúa el ciclo anterior.\nR-11 | guardado | No trasladar sin autorización de supervisión.\nR-15 | Rosa, boletería de Paine | guardada | Activación al cese del anterior.\n\nNota: no interpretar «guardado» como alta clínica. Mantener las unidades separadas.")
+pages = PackedStringArray("REGISTRO DE OBSERVACIÓN — ESTADO: GUARDADO\nSábado, 18:42.\n\nR-04 | guardado | Sin respuesta a estímulos verbales.\nR-07 | guardado | Permanece estable mientras continúa el ciclo anterior.\nR-11 | guardado | No trasladar sin autorización de supervisión.\nR-15 | mujer, 55–60 años, chaqueta verde oliva | guardada | Activación al cese del anterior.\n\nNota: no interpretar «guardado» como alta clínica. Mantener las unidades separadas.")

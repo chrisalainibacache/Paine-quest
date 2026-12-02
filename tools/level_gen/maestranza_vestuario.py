@@ -13,13 +13,11 @@ for i, x in enumerate((-3.4, -1.6, 0.2, 2.0)):
 k.label("RejillaTag", "Details", (2.0, 1.55, -2.6), "REJILLA", 16, (0.95, 0.4, 0.35))
 k.container("RejillaLocker", (2.0, 0.0, -2.2), "maestranza_b3_rejilla", item_ids=("maestranza_llave_rejilla",), counts=(1,), reach=1.3)
 k.container("LightLocker", (-1.6, 0.0, -2.2), "maestranza_v1_casillero_luz", item_ids=("ammo_shells", "handroll"), counts=(4, 1),
-            required_flag="unlocked:maestranza_energia", reach=1.3)
+            reach=1.3)
 k.prop("Bench", "Props", "bench", (2.6, 0.0, 1.9), rot=(0.0, 1.57, 0.0))
 k.note("UnsentLetter", (-3.4, 0.9, 2.2), "maestranza_worker_letter", paper_scale=0.72)
-k.examine("WorkerTestimony", (3.6, 0.0, 1.0), [
-    "Operario: La vi al fondo, detrás del vidrio. Pelo gris recogido, chaqueta verde oliva.",
-    "Operario: No parecía perdida; miraba como si estuviera esperando a alguien.",
-    "Operario: Cuando el infectado salió, se apartó para dejarla pasar. Yo me escondí antes de verle la cara."])
+k.block("TestimonyTable", "Props", (3.6, 0.45, 1.0), (0.8, 0.9, 0.5), "wood")
+k.note("WorkerTestimony", (3.6, 0.94, 1.0), "maestranza_worker_testimony", paper_scale=0.7)
 k.pickup("Ammo", (-3.6, 0.0, 0.0), "ammo_9mm", 10)
 k.infected("Runner", (0.2, 0.05, 1.4), yaw=2.2, kind="infected_fast")
 k.infected("Janitor", (1.2, 0.05, -0.9), yaw=-0.6, kind="infected_worker")
@@ -28,4 +26,4 @@ hint(k, "LeoLocker", (2.6, 0.0, -0.8),
      "Busca el casillero con la etiqueta de rejilla.",
      "Registra el casillero «REJILLA» para obtener la llave de la rejilla.")
 cams(k, 2, 1)
-finish(k, me, "locker", 806, extra=40, avoid_rects=[(-4.2, 2.9, -3.4, -2.0)], fill=10)
+finish(k, me, "locker", 806, extra=8, avoid_rects=[(-4.2, 2.9, -3.4, -2.0)], fill=2)

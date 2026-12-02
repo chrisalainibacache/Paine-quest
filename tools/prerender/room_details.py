@@ -31,10 +31,8 @@ ROOMS = {
         ("barrel_03", (-6.5, 0, 0.45), 0.0, 1.0),
         ("cement_bag", (-5.8, 0, 1.05), 0.4, 1.0),
         ("cement_bag", (-5.85, 0.14, 1.15), -0.2, 1.0),
-        ("korean_fire_extinguisher_01", (-2.55, 0, 5.12), PI, 1.0),
         ("fire_alarm", (-1.95, 1.55, 5.29), PI, 1.0),
         ("industrial_wall_lamp", (6.99, 2.7, 3.6), -PI / 2, 1.0),
-        ("WetFloorSign_01", (-0.9, 0, 3.3), 0.7, 1.0),
         ("plastic_bottle_gallon", (2.25, 0, 4.95), 0.0, 1.0),
         ("spray_paint_bottles", (-3.7, 0, -0.55), 0.8, 1.0),
         ("wooden_bucket_01", (5.75, 0, 1.75), 0.0, 1.0),
@@ -43,7 +41,6 @@ ROOMS = {
         ("street_lamp_01", (-6.2, -1.0, -4.9), 0.0, 1.0),
         ("street_lamp_01", (5.8, -1.0, -4.9), 0.0, 1.0),
         # Segunda pasada de detalle: cabina, cámara, vegetación junto a la vía, basura.
-        ("korean_public_payphone_01", (-5.25, 0, 5.1), PI, 1.0),
         ("security_camera_01", (-5.3, 3.05, 5.25), PI, 1.0),
         ("grass_medium_01", (-5.0, -1.0, -2.0), 0.3, 1.0),
         ("grass_medium_02", (1.5, -1.0, -2.2), 1.1, 1.0),
@@ -54,7 +51,6 @@ ROOMS = {
         ("can_rusted", (5.0, 0, -0.7), 0.7, 1.0),
         ("street_rat", (-1.6, 0, -0.62), 1.9, 1.0),
         ("Megaphone_01", (-6.5, 0, 1.65), 0.5, 1.0),
-        ("dirty_football", (4.0, 0, -0.65), 0.0, 1.0),
     ], [((-6.2, 3.0, -4.6), (1.0, 0.72, 0.42), 1.6, 7.0), ((5.8, 3.0, -4.6), (1.0, 0.72, 0.42), 1.6, 7.0)]),
 
     # Sala de espera: 9 x 7 m (x -4.5..4.5, z -3.5..3.5).
@@ -97,7 +93,6 @@ ROOMS = {
         ("multi_cleaner_bottle", (3.7, 0, -0.8), 1.4, 1.0),
         ("trashbag", (-0.6, 0, 0.8), 0.3, 0.8),
         ("plastic_crate_02", (0.9, 0, -0.75), 0.1, 1.0),
-        ("WetFloorSign_01", (-4.6, 0, 0.7), 0.9, 1.0),
     ], []),
 
     # Bodega: 7 x 6 m (x -3.5..3.5, z -3..3). Cajones al este, mesa al sureste.
@@ -213,6 +208,10 @@ SCATTER = {
     "pasarela_vina": ("viña", 1.8, 12), "patio_cosecha": ("viña", 1.6, 20),
     "patio_herramientas": ("industrial", 1.8, 24), "patio_maniobras": ("industrial", 1.8, 24),
 }
+# sala -> modelos que el reparto automático no puede poner ahí (no tienen sentido en ese lugar)
+SCATTER_BANNED = {
+    "south_platform": ("metal_tool_chest", "vintage_cabinet_01", "steel_frame_shelves_01", "wine_barrel_01", "tree_stump_01"),
+}
 KEEP_OUT = 1.2  # metros libres alrededor de puertas, ítems, apariciones y pistas
 
 
@@ -220,6 +219,8 @@ def scatter_items(room: str) -> list:
     import json
     import random
     theme, spacing, limit = SCATTER[room]
+    banned = SCATTER_BANNED.get(room, ())
+    pool = [t for t in THEMES[theme] if t[0] not in banned]
     path = ROOT + "/render_src/slots/%s.json" % room
     if not os.path.exists(path):
         print("sin bordes para", room, "(corre edge_slots.gd)")
@@ -236,7 +237,7 @@ def scatter_items(room: str) -> list:
             continue
         if any(math.hypot(sl["x"] - c[0], sl["z"] - c[2]) < spacing * 0.7 for c in chosen):
             continue
-        model, lo, hi = rng.choice(THEMES[theme])
+        model, lo, hi = rng.choice(pool)
         chosen.append((sl["x"], sl["y"], sl["z"], model, sl["yaw"] + rng.uniform(-0.5, 0.5), rng.uniform(lo, hi)))
     return [(m, (x, y, z), yaw, sc) for (x, y, z, m, yaw, sc) in chosen]
 

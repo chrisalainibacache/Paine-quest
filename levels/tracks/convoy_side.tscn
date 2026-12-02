@@ -23,7 +23,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="21_door"]
 [ext_resource type="Resource" path="res://data/items/engineer_key.tres" id="22_engineer_key"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="23_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_grenades.tres" id="24_ammo_grenade"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="24_ammo_shells"]
 [ext_resource type="Resource" path="res://data/items/sushi.tres" id="25_sushi"]
 [ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="26_infected_fas"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="27_infected"]
@@ -564,8 +564,8 @@ marker_text = "GALPÓN DE CARGA"
 [node name="Grenades" type="Node3D" parent="Interactables"]
 position = Vector3(0.5, 0, 3)
 script = ExtResource("23_pickup")
-item = ExtResource("24_ammo_grenade")
-count = 2
+item = ExtResource("24_ammo_shells")
+count = 4
 model_rotation = Vector3(0, 0.3, 0)
 
 [node name="Sushi" type="Node3D" parent="Interactables"]

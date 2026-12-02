@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "buin_radio_battery_note"
 title = "Etiqueta de batería"
-pages = PackedStringArray("RADIO PORTÁTIL — Batería de servicio: 12 V. Revisar polaridad antes de instalar. No forzar los contactos. La radio de enlace quedó en el galpón de la viña; la batería no debe retirarse hasta estabilizar la bomba. — Comunicaciones")
+pages = PackedStringArray("RADIO DE ENLACE — Batería de servicio 12 V. Prestada al arranque de la bomba. Devolver a la radio del galpón de la viña. Revisar polaridad. — Comunicaciones")

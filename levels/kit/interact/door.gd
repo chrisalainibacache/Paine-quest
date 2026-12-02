@@ -32,7 +32,7 @@ const LABELS := {
     "convoy_side": "COSTADO DEL CONVOY", "underpass": "PASO BAJO NIVEL", "switch_house": "CASA DE CAMBIOS",
     "bridge": "PUENTE DEL MAIPO", "checkpoint": "CONTROL MILITAR", "field": "POTRERO",
     "station": "ESTACIÓN DE BUIN", "warehouse": "BODEGA AGRÍCOLA", "vineyard": "VIÑA", "shed": "GALPÓN",
-    "sala_locomotora": "SALA DE LA LOCOMOTORA", "galpon_carga": "GALPÓN DE CARGA", "pasarela_convoy": "PASARELA DEL CONVOY",
+    "sala_locomotora": "CASETA DE COMBUSTIBLE", "galpon_carga": "GALPÓN DE CARGA", "pasarela_convoy": "PASARELA DEL CONVOY",
     "cuarto_drenaje": "CUARTO DE DRENAJE",
     "patio_herramientas": "PATIO DE HERRAMIENTAS", "maestranza_oficina": "ADMINISTRACIÓN", "maestranza_cuarentena_tomas": "CUARENTENA DE TOMÁS",
     "maestranza_cuarto_herramientas": "CUARTO DE HERRAMIENTAS", "maestranza_fosa": "FOSA DE MANTENIMIENTO", "patio_maniobras": "PATIO DE MANIOBRAS",

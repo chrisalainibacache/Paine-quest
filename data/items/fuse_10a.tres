@@ -6,7 +6,7 @@
 script = ExtResource("1_data")
 id = "fuse_10a"
 display_name = "Fusible de 10 A"
-description = "Fusible de repuesto para el tablero de pruebas."
+description = "Fusible de 10 A de repuesto, del material de servicio del D-16008."
 kind = 4
 max_stack = 4
 heal_amount = 0

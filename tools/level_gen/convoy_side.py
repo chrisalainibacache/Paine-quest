@@ -41,7 +41,7 @@ k.door("ToWagon", (-6.0, 0, 0.45), T % "wagon_interior", "from_convoy", prompt="
 k.door("ToUnderpass", (X1 - 0.6, 0, 1.6), T % "underpass", "from_convoy", key="engineer_key", lock_id="underpass_gate",
        locked_text="La reja del paso bajo nivel. Tiene un candado de EFE.", reach=1.4, metal_door=True)
 k.door("ToShed", (3.0, 0, 3.1), T % "galpon_carga", "from_convoy", prompt="ENTRAR", reach=1.3, marker="GALPÓN DE CARGA")
-k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_grenades", 2, rot=(0, 0.3, 0))
+k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")

@@ -16,9 +16,16 @@ from tunnels import carve
 carve(k.block, k.prop, -1, X0, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="WestTunnel")
 # Baranda al pie del muro sur, interrumpida en la puerta de servicio (un paso libre, sin rejas).
 # Túnel de la vía principal (este): sigue hacia el norte; adentro todavía arde el resto del tren (resplandor rojo).
-carve(k.block, k.prop, +1, X1, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", red=True, prefix="EastTunnel")
+carve(k.block, k.prop, +1, X1, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")
 fence_top(k, X0, 5.6, 3.42, 0.0, prefix="FenceA")
 fence_top(k, 8.4, X1, 3.42, 0.0, prefix="FenceB")
+# El resplandor y el fuego de adentro viven en Interactables con flag_toggle: se apagan al cortar el combustible (caseta del desvío).
+glow = k.flag_toggle("TunnelFire", "unlocked:tracks_fire_out", visible_when_set=False)
+k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0.0)), rotation=v3((0, -math.pi / 2, 0)),
+         mesh=k.s.subres("QuadMesh", {"size": "Vector2(3.2, 3.4)"}), material_override=k.emissive((1.0, 0.2, 0.07), 1.5))
+k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),
+         light_color=col((1.0, 0.28, 0.1)), light_energy="1.5", omni_range="7.0")
+k.prop("TunnelFlames", glow, "fire", (X1 + 6.0, 0, 0.0))
 # Túnel por el que vinieron (oeste): está abierto (el tren de las 6:30 también pasó por ahí), pero a oscuras;
 # una pared invisible en la boca evita que Isabella se meta a un tubo sin salida. Sin reja: nadie la cerró.
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))
@@ -76,7 +83,7 @@ k.decal("Footprints", "blood_footprints", (-3.0, 0.03, 1.4), (2.0, 1.0), "up", r
 # Interactuables.
 k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north", prompt="SEGUIR", reach=1.5)
 k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel de vuelta a la estación.", "Detrás quedó Paine. No hay vuelta atrás."], reach=1.4)
-k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel, pero adentro todo es rojo y humo.", "Por ahí no se puede. Habrá que rodear por la puerta de servicio."], reach=1.4)
+k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro hay fuego: viene del petróleo del estanque del desvío.", "Mientras arda, por ahí no se puede."], reach=1.4)
 k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie la cambió desde la mañana."], reach=1.2)
 k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=0.6)
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))

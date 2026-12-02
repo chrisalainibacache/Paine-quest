@@ -11,7 +11,6 @@ vertical.block_corner(k, "Annex", 1.6, 4.0, 1.2, 3.5, h=3.8, mat="plaster_wall")
 k.block("TomasBed", "Props", (1.5, 0.4, -1.9), (2.0, 0.8, 1.0), "metal")
 k.block("TomasMattress", "Props", (1.5, 0.88, -1.9), (1.8, 0.16, 0.9), "canvas", solid=False)
 k.block("Blanket", "Props", (1.9, 0.98, -1.9), (1.0, 0.08, 0.8), "olive", solid=False)
-k.block("Crib", "Props", (-2.4, 0.5, -2.6), (1.4, 1.0, 0.8), "wood")
 k.label("RoomSign", "Details", (-1.0, 2.6, -3.44), "OBSERVACIÓN", 22, (0.82, 0.88, 0.86))
 fuse(k, "TomasCare", (1.5, 0.0, -0.8), "maestranza_b6_tomas", unlock_id="maestranza_tomas_ayudado", prompt="AYUDAR A TOMÁS",
      missing="Tomás tiembla de fiebre en la camilla. Necesita suero y aquí no hay.",
@@ -24,4 +23,4 @@ hint(k, "LeoTomas", (0.5, 0.0, -0.2),
      "Primero ayudémoslo; él sabe cómo se cierra el pasillo.",
      "Usa el suero con Tomás; él te dirá el orden de las palancas del pasillo.")
 cams(k, 2, 1)
-finish(k, me, "infirmary", 808, extra=40, avoid_rects=[(1.4, 4.1, 1.0, 3.6), (0.4, 2.7, -2.5, -1.3)], fill=10)
+finish(k, me, "infirmary", 808, extra=4, avoid_rects=[(1.4, 4.1, 1.0, 3.6), (0.4, 2.7, -2.5, -1.3)], fill=0)

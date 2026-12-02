@@ -35,4 +35,4 @@ k.interact("Exit", "chapter_exit", (0.0, 0.0, -5.0), reach="1.6", chapter="5", a
 hint(k, "LeoFinal", (0.0, 0.0, 4.5), "Leo se mantiene junto a Isabella; eriza el lomo cuando oye el tarareo.", "Todavía queda algo de ella ahí.",
      "Mantén distancia en la primera fase. Si leíste la lista, puedes cortar el gas. Usa las compuertas del muro este para herirla.")
 cams(k, 2, 1, cam_h=6.4)
-finish(k, me, "storage", 927, extra=10, dir=D)
+finish(k, me, "storage", 927, extra=10, fill=0, windows=False, dir=D)

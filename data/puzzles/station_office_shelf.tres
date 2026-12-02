@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "maestranza_c7_panel"
-puzzle_type = 1
-required_items = PackedStringArray("maestranza_llave_panel")
+id = "station_office_shelf"
+puzzle_type = 3

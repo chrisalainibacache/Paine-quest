@@ -770,7 +770,7 @@ func _chapter_route(player: Player) -> void:
     SceneLoader.go_to(SOUTH_PLATFORM, "from_storeroom")
     await _seconds(1.4)
     _check(main.room.scene_file_path == SOUTH_PLATFORM, "por el pasillo y la bodega se llega al andén sur")
-    # La bajada a la vía exige los tres sellos (portón sur, energía y cabina de señales).
+    # La bajada a la vía exige el candado de la reja (gate_south) y la pluma arriba (energía + palancas de la cabina).
     for sello in ["unlocked:gate_south", "unlocked:station_power", "unlocked:station_cabina"]:
         GameState.set_flag(sello)
 
@@ -1201,10 +1201,10 @@ func _p15_station_puzzles() -> void:
         "P15: tablero requiere los dos fusibles de 10 A")
     _check(lever_data != null and lever_data.is_valid()
         and lever_data.sequence == PackedStringArray(["diversion", "free", "lock"]),
-        "P15: palancas siguen el orden 2, 1, 3 del diagrama")
+        "P15: palancas siguen el orden 2, 1, 3 de la copia del diagrama")
     _check(cistern_data != null and cistern_data.is_valid()
         and locker_data != null and locker_data.is_valid(),
-        "P15: cisterna y casillero 04 tienen recursos válidos")
+        "P15: caja de fusibles del baño y cajón de la mesa de Raúl tienen recursos válidos")
 
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
     _check(VendingNoise.attenuate_footstep_radius(4.0) == 4.0,
@@ -1214,19 +1214,28 @@ func _p15_station_puzzles() -> void:
         "P15: el zumbido de máquina atenúa el radio de los pasos al 25 por ciento")
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
 
+    # La salida del capítulo 1 es la reja de la rampa: candado (gate_key) + pluma arriba (unlocked:station_cabina).
     var chapter_exit = (load("res://levels/kit/interact/chapter_exit.gd") as GDScript).new()  # sin tipo: el script no declara class_name
-    chapter_exit.required_flags = PackedStringArray([
-        "unlocked:gate_south", "unlocked:station_power", "unlocked:station_cabina"
-    ])
-    _check(not chapter_exit.requirements_met(), "P15: la salida rechaza una estación sin los tres sellos")
-    GameState.set_flag("unlocked:gate_south")
+    chapter_exit.required_flags = PackedStringArray(["unlocked:station_cabina"])
+    chapter_exit.key_item = KEY
+    chapter_exit.lock_id = "gate_south"
+    _check(not chapter_exit.requirements_met(), "P15: la salida rechaza una estación con la pluma abajo")
     GameState.set_flag("unlocked:station_power")
+    _check(not chapter_exit.requirements_met(), "P15: la energía sola no sube la pluma")
     GameState.set_flag("unlocked:station_cabina")
-    _check(chapter_exit.requirements_met(), "P15: los tres sellos habilitan la salida de zona")
-    GameState.flags.erase("unlocked:gate_south")
+    _check(chapter_exit.requirements_met(), "P15: las palancas resueltas (pluma arriba) habilitan la salida")
+    _check(chapter_exit.key_item.id == "gate_key" and chapter_exit.lock_id == "gate_south"
+        and not GameState.has_flag("unlocked:gate_south"),
+        "P15: el candado de la reja sigue cerrado hasta usar la llave del portón")
     GameState.flags.erase("unlocked:station_power")
     GameState.flags.erase("unlocked:station_cabina")
     chapter_exit.free()
+    var south_room := (load(SOUTH_PLATFORM) as PackedScene).instantiate()
+    var track_exit: Node = south_room.get_node("Interactables/TrackExit")
+    _check(track_exit.key_item == KEY and track_exit.lock_id == "gate_south"
+        and track_exit.required_flags == PackedStringArray(["unlocked:station_cabina"]),
+        "P15: TrackExit del andén sur pide candado (gate_key) y pluma arriba")
+    south_room.free()
 
 
 ## P12-c: combinar consume ambos componentes y entrega el resultado una sola vez.

@@ -28,11 +28,24 @@ func _count(room: Node, script_name: String) -> int:
     return n
 
 
-## Cada sello vive en su ala: válvulas (A), tablero de carga con el fusible en la estiba (B), palancas y clavija (C).
+## Cada sello vive en su ala: válvulas de la caseta (A), tablero de carga con el fusible en la estiba (B), válvula de desagüe,
+## clavija y palancas (C). La energía y la clavija van antes que las palancas; el fuego se apaga a la vista.
 func _seals_exist() -> void:
     var locomotive := _room("sala_locomotora")
-    _check(_count(locomotive, "lever_sequence.gd") == 1 and _count(locomotive, "lever.gd") == 3, "ala A: la sala de la locomotora tiene las tres válvulas")
+    _check(_count(locomotive, "lever_sequence.gd") == 1 and _count(locomotive, "lever.gd") == 3, "ala A: la caseta de combustible tiene las tres válvulas")
+    var compartment: Interactable = locomotive.get_node("Interactables/ToolCompartment")
+    _check(compartment.required_flag == "unlocked:tracks_fire_out" and not str(compartment.locked_text).is_empty(), "ala A: el compartimento exige el fuego apagado y explica por qué")
     locomotive.free()
+    var hub := _room("derailed_train")
+    var fires := hub.get_node_or_null("Interactables/Fires")
+    _check(fires != null and fires.flag == "unlocked:tracks_fire_out" and not fires.visible_when_set and fires.get_node_or_null("FireCab") != null, "ala A: el fuego del hub se apaga a la vista al cortar el combustible")
+    var luggage: Interactable = hub.get_node("Interactables/LostLuggage")
+    _check("map_tracks" in luggage.content_item_ids and hub.get_node_or_null("Interactables/LostLuggageCase") != null, "el mapa está en una maleta visible")
+    hub.free()
+    var north := _room("track_north")
+    var tunnel_fire := north.get_node_or_null("Interactables/TunnelFire")
+    _check(tunnel_fire != null and tunnel_fire.flag == "unlocked:tracks_fire_out", "ala A: el fuego del túnel norte también se apaga al cortar el combustible")
+    north.free()
     var shed := _room("galpon_carga")
     _check(_count(shed, "fuse_box.gd") == 1 and _count(shed, "container.gd") == 1, "ala B: el galpón tiene el tablero de carga y la estiba con el fusible")
     var stock: Interactable = shed.get_node("Interactables/CargoStock")
@@ -40,13 +53,24 @@ func _seals_exist() -> void:
     shed.free()
     var drain := _room("cuarto_drenaje")
     var cabinet: Interactable = drain.get_node("Interactables/DrainCabinet")
-    _check("signal_pin" in cabinet.content_item_ids and cabinet.required_flag == "unlocked:tracks_drain", "ala C: la clavija está en el gabinete del drenaje (abre con su propia bomba)")
+    _check("signal_pin" in cabinet.content_item_ids and cabinet.required_flag == "puzzle:cap2_drain:valve_closed", "ala C: la clavija está en el gabinete del drenaje (abre al vaciar el canal)")
+    _check(_count(drain, "cistern_valve.gd") == 1 and _count(drain, "lever.gd") == 0 and _count(drain, "lever_sequence.gd") == 0, "ala C: el desagüe es una válvula de una acción (sin palancas)")
+    var water := drain.get_node_or_null("Interactables/Water")
+    _check(water != null and water.flag == "puzzle:cap2_drain:valve_closed" and not water.visible_when_set, "ala C: el agua baja a la vista al abrir el desagüe")
     drain.free()
     var house := _room("switch_house")
     _check(_count(house, "lever.gd") == 3 and _count(house, "fuse_box.gd") == 1, "ala C: la casa de cambios tiene las palancas y el encaje de la clavija")
+    var socket: Interactable = house.get_node("Interactables/SignalSocket")
+    _check(socket.required_flag == "unlocked:tracks_power", "ala C: la clavija solo encaja con la energía del galpón")
+    for lever in house.find_children("Switch*", "Interactable", true, false):
+        if lever.get_script().resource_path.ends_with("lever.gd"):
+            _check(lever.required_flag == "unlocked:tracks_pin", "ala C: las palancas exigen la clavija (%s)" % lever.name)
+    _check(house.get_node_or_null("Interactables/Rocket") == null, "la casa de cambios no regala cohetes")
     house.free()
     var wagon := _room("wagon_interior")
     _check(_count(wagon, "code_lock.gd") == 1 and wagon.get_node_or_null("Interactables/EngineerKey") == null, "la llave del maquinista no está a la vista: va en un estuche con código")
+    var case_lock: Interactable = wagon.get_node("Interactables/ToolCaseCode")
+    _check(case_lock.puzzle.code == "16008" and wagon.get_node_or_null("Interactables/BrokenClock") == null, "el estuche se abre con el n.º del tren (16008), no con un reloj")
     wagon.free()
 
 

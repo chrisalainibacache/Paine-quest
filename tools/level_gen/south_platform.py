@@ -57,7 +57,8 @@ k.door("GateToNorth", (-5.5, 0, 2.0), "res://levels/station/platform.tscn", "fro
        lock_id="station_shortcut_1", prompt="VOLVER", metal_door=True, one_way=True, one_way_origin=True)
 k.door_frame("FrameBodega", -4.4, 4.9, "x", width=1.1, wall_side=-1, panel="metal")
 k.door("door_sur_bodega", (-4.4, 0, 4.5), "res://levels/station/storeroom.tscn", "from_south_platform",
-       key="gate_key", lock_id="gate_south", prompt="VOLVER", metal_door=True)
+       lock_id="station_bodega_sur", prompt="VOLVER", metal_door=True, one_way=True, one_way_origin=False,
+       one_way_locked_text="La puerta de la bodega. El pestillo está por dentro.")
 k.door_frame("FrameMaquinas", -1.6, 4.9, "x", width=1.1, wall_side=-1, panel="planks")
 k.door("door_sur_maquinas", (-1.6, 0, 4.5), "res://levels/station/sala_maquinas.tscn", "from_south_platform", prompt="VOLVER")
 k.door_frame("FrameCabina", 3.3, 4.9, "x", width=1.1, wall_side=-1, panel="planks")
@@ -65,10 +66,29 @@ k.door("door_sur_cabina", (3.3, 0, 4.5), "res://levels/station/cabina_senales.ts
        lock_id="station_power", requires_flag=True, prompt="VOLVER",
        locked_text="La cabina no tiene energía. Primero hay que activar los fusibles.")
 k.pickup("Ammo", (0.4, 0.0, 4.35), "ammo_9mm", 10, rot=(0, 2.6, 0))
+# La salida es la reja de la rampa: candado (llave del portón, de la bodega) + pluma levantada desde la cabina (necesita energía).
 k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1",
-           required_flags='PackedStringArray("unlocked:gate_south", "unlocked:station_power", "unlocked:station_cabina")',
-           blocked_text='"El portón sur necesita los tres pasos: la llave del portón, energía y señales liberadas."',
+           key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',
+           locked_text='"Una reja con cadena nueva y un candado cierra la rampa a la vía. Raúl escribió dónde dejó la llave."',
+           required_flags='PackedStringArray("unlocked:station_cabina")',
+           blocked_text='"La pluma del paso está abajo y trabada. Se maneja desde la cabina de señales."',
            question='"Al fondo del túnel se ve un resplandor rojo, sobre la vía.\\n¿Bajar a la vía y seguir hacia el norte? No podré volver a la estación."')
+# Reja del candado en la boca de la rampa: desaparece al abrir el candado (unlocked:gate_south).
+_gate = k.flag_toggle("RampGateToggle", "unlocked:gate_south", visible_when_set=False)
+k.block("RampGate", _gate, (5.0, 0.9, -0.95), (1.6, 1.8, 0.06), "metal", solid=False)
+for _i in range(5):
+    k.block("RampGateBar%d" % _i, _gate, (4.3 + _i * 0.35, 0.9, -0.95), (0.04, 1.8, 0.04), "rust", solid=False)
+# Pluma del paso: baja y trabada; sube al resolver las palancas de la cabina (unlocked:station_cabina).
+k.s.node("RampBarrier", "Node3D", "Interactables", position=v3((5.85, 0, -0.45)))
+k.block("RampBarrierPost", "Interactables", (5.85, 0.5, -0.45), (0.2, 1.0, 0.2), "olive", solid=False)   # el poste no gira con la pluma
+for _i in range(4):
+    k.block("RampBarrierArm%d" % _i, "Interactables/RampBarrier", (-0.45 - _i * 0.4, 1.0, 0), (0.4, 0.1, 0.1), "paint_red" if _i % 2 == 0 else "safety_yellow", solid=False)
+k.interact("RampBarrierLift", "flag_lift", (5.85, 0, -0.45), flag='"unlocked:station_cabina"', target_name='"RampBarrier"')
+k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso de la rampa. Tiene un motor y un cable que va hacia la cabina de señales.", "Sin luz, no se mueve."], reach=1.0)
+# Foco de servicio: vuelve con la energía (unlocked:station_power).
+_bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
+k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (-1.6, 2.75, 4.82))
+k.flag_light("ServiceBulbLight", _bulb, (-1.6, 2.45, 4.2), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
 k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
 k.infected("Feeding", (3.4, 0.05, 1.2), yaw=-2.2, state="feeding", kind="infected_pale")
@@ -94,14 +114,14 @@ k.spawn("from_storeroom", (-4.4, 0.05, 3.7), (0, -1))
 k.spawn("from_machine_room", (-1.6, 0.05, 3.7), (0, -1))
 k.spawn("from_signal_cabin", (3.3, 0.05, 3.7), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren.', 'Leo: Avanza por el andén hasta el túnel del extremo este, donde brilla el resplandor rojo, y toca SEGUIR para bajar a la vía.'])
+k.leo_hint('LeoExitRamp', (4.3, 0, -0.6), ['Leo: La reja de la rampa tiene un candado y la pluma está abajo.', 'Leo: Un candado y una pluma, Isabella. Dos cosas.', 'Leo: La llave del candado está en la bodega. La pluma sube desde la cabina, con energía.'], hide_if='unlocked:gate_south')
+k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren.', 'Leo: Avanza por el andén hasta el túnel del extremo este, donde brilla el resplandor rojo, y toca SEGUIR para bajar a la vía.'], show_if='unlocked:station_cabina')
 detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
              avoid=[(-5.6, 2.0, 1.2), (-4.4, 1.0, 1.0), (1.0, 1.0, 1.0),
                     (4.6, 1.0, 1.0), (5.0, -0.75, 1.2), (1.6, 3.6, 1.2),
                     (3.4, 1.2, 1.1), (-0.8, 1.0, 1.0)])
 own_props = [
     ("Extinguisher", "extinguisher", (-4.6, 0.0, 2.8)),
-    ("WallClock", "wall_clock", (0.0, 2.5, 4.8)),
     ("TravelPoster", "travel_poster", (-4.8, 1.5, 3.8)),
     ("Crate", "crate", (4.8, 0.0, 3.8)),
 ]

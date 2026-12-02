@@ -15,9 +15,9 @@ Veredicto: **aprobado.** Aplica bien el contrato (mapa al principio en el hub, t
 ## IMPLEMENTACIÓN DE CLAUDE (2026-11-27)
 Capítulo 3 construido y probado (`tests/chapter3_test.gd`: sellos en su ala, 11 salas alcanzables sin objetos, radio con los 3 sellos en cualquier orden).
 - **11 salas**; la estación es el hub y su mapa (`map_buin`) está en el archivador de atención. Zona generada por `tools/level_gen/zone_buin.py`.
-- **Sello A:** carpeta de control (`ControlFolder`, código **2100** = hora de `military_order` + reloj de campaña) → `unlocked:buin_control_clear`; la **barrera se levanta** (`levels/kit/interact/flag_lift.gd`) y el armario de suministros del control abre (retroceso premiado).
+- **Sello A:** caja de mando del control (`ControlFolder`, código **2100** = hora de la orden del día `military_order`; el reloj de campaña se quitó en la revisión de puzles) → `unlocked:buin_control_clear`; la **barrera se levanta** (`levels/kit/interact/flag_lift.gd`) y el armario de suministros del control abre (retroceso premiado).
 - **Sello B:** `shed_key` está en el compartimento del tractor (contenedor, sin pickup); la puerta de la viña la exige y la voz de Rosa (`talked:rosa`) es el sello.
-- **Sello C:** canal (compuerta→desagüe, `unlocked:buin_canal`) abre la caseta; válvulas retorno→canal→bomba (`unlocked:buin_pump`) abren el gabinete con `radio_cell`; el zócalo del galpón (`buin_radio_socket`) da `unlocked:buin_radio_power`.
+- **Sello C:** canal (compuerta→desagüe, `unlocked:buin_canal`) abre la caseta; la válvula de retorno de la caseta (`ReturnValve`, `puzzle:buin_pump:valve_closed`; antes tres palancas) abre el gabinete con `radio_cell`; el zócalo del galpón (`buin_radio_socket`) da `unlocked:buin_radio_power`.
 - **Radio:** `chapter_exit` exige `talked:rosa`, `unlocked:buin_control_clear` y `unlocked:buin_radio_power` (texto de Paz intacto).
 - **Atajos de un solo lado:** caseta→estación (`buin_shortcut_pump_station`), patio→galpón (`buin_shortcut_patio_shed`), pasarela→canal (`buin_shortcut_walkway_canal`).
 - **Verticalidad en 8 salas:** balcón del archivo (estación), plataforma de observación (control), entrepiso (bodega), altillo (galpón), pasarela de mantenimiento (canal), plataforma de válvulas (caseta), plataforma de carga (patio) y la pasarela de la viña.

@@ -30,7 +30,9 @@ k.decal("Pool", "blood_pool", (-1.0, 0.012, -0.5), 1.4, "up")
 k.decal("Drag", "blood_drag", (0.5, 0.012, 1.2), (2.4, 0.8), "up", rot=0.9)
 # Interactuables.
 k.door("ToStation", (-1.5, 0, 3.6), B % "station", "from_warehouse", prompt="SALIR", reach=1.3)
-k.container("TractorCompartment", (2.4, 0, -0.5), "buin_tractor_cache", item_ids=("shed_key",), counts=(1,), reach=1.3)
+# Caja de herramientas sobre el guardabarros del tractor (dibujada en Interactables: se ve en vivo).
+container_live(k, "TractorCompartment", (2.3, 0.9, -0.6), "buin_tractor_cache", item_ids=("shed_key",), counts=(1,), kind="toolbox", face="+x",
+               prompt="ABRIR CAJA DEL TRACTOR", reach=1.3)
 k.door("door_warehouse_field", (5.6, 0, -2.0), B % "field", "from_warehouse", prompt="SALIR", reach=1.3, marker="POTRERO")
 k.door("door_warehouse_patio", (4.2, 0, -3.6), B % "patio_cosecha", "from_warehouse", prompt="ENTRAR", reach=1.3, marker="PATIO DE COSECHA")
 k.spawn("from_field", (5.0, 0.05, -2.0), (-1, 0))
@@ -49,7 +51,7 @@ k.infected("Body", (0.6, 0.05, -2.8), yaw=0.4, state="corpse", kind="infected_wo
 k.camera("West", (-3.0, 2.2, 0.0), (6.0, 4.4, 8.0), (1.6, 3.8, 3.4), (-3.4, 0.3, -1.0), fov=62)
 k.camera("East", (3.0, 1.5, 0.0), (6.0, 3.0, 8.0), (-1.4, 3.8, 3.4), (3.6, 0.3, -1.2), fov=62)
 k.spawn("from_station", (-1.5, 0.05, 3.1), (0, -1))
-k.leo_hint("LeoTractor", (2.2, 0, -0.4), ["Leo: Aquí adentro no ves nada. Yo sí: sígueme.", "Leo: En el tractor cuelga una llave grande... y hay una carta.", "Leo: Revisa el tractor, recoge la llave grande y lee la carta que dejaron para nosotras."], hide_item="shed_key")
+k.leo_hint("LeoTractor", (2.2, 0, -0.4), ["Leo: Aquí adentro no ves nada. Yo sí: sígueme.", "Leo: Ana dejó la llave donde dijo.", "Leo: Abre la caja de herramientas del tractor y lee la carta que dejaron."], hide_item="shed_key")
 k.leo_hint("LeoOut", (-1.5, 0, 2.9), ["Leo: Ya la tienes. Salgamos de aquí, que esos corren.", "Leo: Sal por la puerta SALIR; volverás a la ESTACIÓN DE BUIN."], show_item="shed_key")
 detail.dress(k, -5.7, 5.7, -3.7, 3.7, H, theme="storage", seed=712, extra=8, avoid_rects=[(-6.0, -3.5, -4.0, -0.5), (-0.6, 3.2, -2.0, -0.7)])
 k.save(REPO + "/levels/buin/warehouse.tscn")

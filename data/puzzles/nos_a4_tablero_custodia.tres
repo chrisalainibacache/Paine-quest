@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_a4_tablero_custodia"
 puzzle_type = 1
-required_items = PackedStringArray("nos_sello_custodia", "nos_tubo_esteril")
+required_items = PackedStringArray("nos_muestra_elias", "nos_tubo_esteril", "nos_sello_custodia")

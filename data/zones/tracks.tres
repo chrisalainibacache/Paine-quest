@@ -23,11 +23,11 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/tracks/derailed_train.tscn",
 "grid_position": Vector2i(1, 1),
 "connections": PackedStringArray("track_north", "wagon_interior", "sala_locomotora", "pasarela_convoy"),
-"doors": Array[Dictionary]([{"label": "Vía norte", "target": "track_north", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Interior del vagón", "target": "wagon_interior", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de la locomotora", "target": "sala_locomotora", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasarela del convoy", "target": "pasarela_convoy", "key_item_id": "", "lock_id": "tracks_shortcut_walkway", "one_way": true}])
+"doors": Array[Dictionary]([{"label": "Vía norte", "target": "track_north", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Interior del vagón", "target": "wagon_interior", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Caseta de combustible", "target": "sala_locomotora", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasarela del convoy", "target": "pasarela_convoy", "key_item_id": "", "lock_id": "tracks_shortcut_walkway", "one_way": true}])
 },
 {
 "id": "sala_locomotora",
-"name": "Sala de la locomotora",
+"name": "Caseta de combustible",
 "scene_path": "res://levels/tracks/sala_locomotora.tscn",
 "grid_position": Vector2i(0, 0),
 "connections": PackedStringArray("derailed_train"),

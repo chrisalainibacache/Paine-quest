@@ -95,7 +95,7 @@ class Kit:
         self.s.node(name, "Label3D", parent, **p)
 
     # --- Interactuables
-    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False):
+    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None):
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("door"), "Script"), "reach": fmt(reach)}
         if target_room: p["target_room"] = '"%s"' % target_room
@@ -109,6 +109,7 @@ class Kit:
         if one_way:
             p["one_way"] = "true"
             p["one_way_origin"] = "true" if one_way_origin else "false"
+            if one_way_locked_text: p["one_way_locked_text"] = '"%s"' % one_way_locked_text
         if requires_flag: p["requires_flag"] = "true"
         self.s.node(name, "Node3D", "Interactables", **p)
 
@@ -119,12 +120,13 @@ class Kit:
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text=""):
+    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0):
         self.group("Interactables")
         props = {"position": v3(pos), "script": self.s.res(IA("note"), "Script"),
                  "document": self.s.res(DOC(doc), "Resource"), "reach": fmt(reach)}
         if required_flag: props["required_flag"] = '"%s"' % required_flag
         if locked_text: props["locked_text"] = '"%s"' % locked_text
+        if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
         self.s.node(name, "Node3D", "Interactables", **props)
         extra = {"scale": v3((paper_scale,) * 3)} if paper_scale != 1.0 else {}
         self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
@@ -148,20 +150,30 @@ class Kit:
         self.s.node(name, "Node3D", "Interactables", **props)
         return "Interactables/" + name
 
+    def flag_light(self, name, parent, pos, color, energy, rng, flag):
+        """Luz que se enciende con una bandera (levels/kit/flag_light.gd); si `parent` es un flag_toggle, aparece junto con su foco."""
+        self.group(parent) if "/" not in parent and parent != "." else None
+        self.s.node(name, "OmniLight3D", parent, position=v3(pos), light_color=col(color), light_energy=fmt(energy), omni_range=fmt(rng),
+                    script=self.s.res("res://levels/kit/flag_light.gd", "Script"), required_flag='"%s"' % flag, on_energy=fmt(energy))
+
     def storage_chest(self, name, pos, reach=1.3):
         self.interact(name, "storage_chest", pos, reach=fmt(reach))
 
     def _puzzle_resource(self, puzzle):
         return self.s.res("res://data/puzzles/%s.tres" % puzzle, "Resource")
 
-    def code_lock(self, name, pos, puzzle, unlock_id="", reach=1.4):
+    def code_lock(self, name, pos, puzzle, unlock_id="", reach=1.4, solved_text="", failed_text=""):
         props = {"puzzle": self._puzzle_resource(puzzle), "reach": fmt(reach)}
         if unlock_id: props["unlock_id"] = '"%s"' % unlock_id
+        if solved_text: props["solved_text"] = '"%s"' % solved_text
+        if failed_text: props["failed_text"] = '"%s"' % failed_text
         self.interact(name, "code_lock", pos, **props)
 
-    def fuse_box(self, name, pos, puzzle, unlock_id="", fuse_item=None, reach=1.4):
+    def fuse_box(self, name, pos, puzzle, unlock_id="", fuse_item=None, reach=1.4, solved_text="", missing_text=""):
         props = {"puzzle": self._puzzle_resource(puzzle), "reach": fmt(reach)}
         if unlock_id: props["unlock_id"] = '"%s"' % unlock_id
+        if solved_text: props["solved_text"] = '"%s"' % solved_text
+        if missing_text: props["missing_text"] = '"%s"' % missing_text
         if fuse_item: props["fuse_item"] = self.s.res(ITEM(fuse_item), "Resource")
         self.interact(name, "fuse_box", pos, **props)
 
@@ -235,7 +247,7 @@ class Kit:
             self.block(name + "Handle", "Furniture", at(0, h + 0.1, 0), sz(0.04, 0.05, w * 0.55), "metal", solid=False)
             self.block(name + "Latch", "Furniture", at(front + 0.01, 0, h * 0.8), sz(0.03, 0.08, 0.08), "rust", solid=False)
 
-    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, **furn):
+    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, prompt=None, focus_penalty=0.0, **furn):
         if kind:
             self.furniture(kind, name, pos, face=face, **furn)
         ids = "PackedStringArray(%s)" % ", ".join('"%s"' % item_id for item_id in item_ids)
@@ -246,6 +258,8 @@ class Kit:
         if key_item: props["key_item"] = self.s.res(ITEM(key_item), "Resource")
         if lock_id: props["lock_id"] = '"%s"' % lock_id
         if locked_text: props["locked_text"] = '"%s"' % locked_text
+        if prompt: props["prompt"] = '"%s"' % prompt
+        if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
         self.interact(name, "container", pos, **props)
 
     def one_way_door(self, name, pos, target_room, target_spawn, lock_id, origin=True, marker=None, reach=1.3):

@@ -124,11 +124,11 @@ def lamps(k, base=0.9, power=1.3):
              omni_range=fmt(rng), script=k.s.res("res://levels/kit/flag_light.gd", "Script"), on_energy=fmt(power))
 
 
-def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestranza", fill=0, base=0.9):
+def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestranza", fill=0, base=0.9, windows=True, outdoor=False):
     lamps(k, base=base)
     avoid = list(avoid) + list(k._links) + [(x, z, 1.15) for (x, z) in getattr(k, '_occupied', [])]   # deja libre el paso hasta cada interactuable
     detail.dress(k, -k.XR + 0.3, k.XR - 0.3, -k.ZR + 0.3, k.ZR - 0.3, k.H, theme=theme, seed=seed, extra=extra,
-                 avoid_rects=list(avoid_rects) + list(k._rects), avoid=avoid)
+                 avoid_rects=list(avoid_rects) + list(k._rects), avoid=avoid, windows=windows, outdoor=outdoor)
     if fill:
         fill_walls(k, list(avoid_rects), fill, seed)
         for side in (-1, 1):                                    # ductos y soportes en los muros este y oeste
@@ -191,7 +191,7 @@ class Slots:
         return item
 
 
-def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True, kind=None):
+def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True, kind=None, y0=0.0):
     """Mueble contra el muro con rótulo; devuelve la posición (suelo) frente a él, donde va el interactuable.
     Con `kind` (cabinet, locker, drawers, chest, toolbox) se dibuja el mueble reconocible en vez del bloque liso."""
     zr, xr = k.ZR, k.XR
@@ -200,9 +200,13 @@ def fix(k, wall, pos, name, label, w=1.2, h=1.9, mat="iron_green", rot_lbl=True,
     elif wall == "W": b, l, o, r = (-xr + 0.3, h / 2, pos), (-xr + 0.58, h * 0.8, pos), (-xr + 1.0, 0.0, pos), math.pi / 2
     else:             b, l, o, r = (xr - 0.3, h / 2, pos), (xr - 0.58, h * 0.8, pos), (xr - 1.0, 0.0, pos), -math.pi / 2
     size = (w, h, 0.5) if wall in "NS" else (0.5, h, w)
+    b = (b[0], b[1] + y0, b[2]); l = (l[0], l[1] + y0, l[2])        # y0 = altura del borde inferior (tableros de pared)
+    if kind:                                                        # con mueble reconocible, el rótulo va por delante de las hojas
+        sg = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}[wall]
+        l = (l[0] + sg[0] * 0.13, l[1], l[2] + sg[1] * 0.13)
     if kind:
         face = {"N": "+z", "S": "-z", "W": "+x", "E": "-x"}[wall]
-        k.furniture(kind, name, (b[0], 0.0, b[2]), face=face, w=min(w, 1.2) if kind != "toolbox" else None, h=h if kind in ("cabinet", "locker") else None, mat=mat if mat != "iron_green" else None)
+        k.furniture(kind, name, (b[0], 0.0, b[2]), face=face, w=min(w, 1.2) if kind != "toolbox" else None, h=h if kind in ("cabinet", "locker", "drawers") else None, mat=mat if mat != "iron_green" else None)
     else:
         k.block(name + "Body", "Props", b, size, mat)
     if label:
@@ -232,3 +236,24 @@ def foe(k, name, kind=None, state="idle", i=0, yaw=None):
     x, z = cands[rnd.randrange(len(cands))]
     k._foes = getattr(k, "_foes", []) + [(x, z)]
     k.infected(name, (x, 0.05, z), yaw=yaw if yaw is not None else rnd.uniform(-3, 3), state=state, kind=kind)
+
+
+FACE = {"N": "+z", "S": "-z", "W": "+x", "E": "-x"}      # hacia dónde mira el frente de un mueble pegado al muro `wall`
+
+
+def wall_pt(wall, o, d=0.5, lat=0.0):
+    """Punto a `d` m del muro `wall`, partiendo de `o` (el punto frente al mueble que devuelve fix(), a 1,0 m del muro); `lat` desplaza a lo largo del muro."""
+    x, y, z = o
+    g = 1.0 - d
+    if wall == "N": return (x + lat, y, z - g)
+    if wall == "S": return (x + lat, y, z + g)
+    if wall == "W": return (x - g, y, z + lat)
+    return (x + g, y, z + lat)
+
+
+def tray_table(k, wall, pos, name, label, w=1.4, h=0.85, mat="metal"):
+    """Bandeja (caja de herramientas) sobre una mesa pegada al muro. Devuelve el punto de interacción frente a la mesa."""
+    o = fix(k, wall, pos, name, label, w=w, h=h, mat=mat)
+    c = wall_pt(wall, o, 0.3)
+    k.furniture("toolbox", name + "Box", (c[0], h, c[2]), face=FACE[wall])
+    return o

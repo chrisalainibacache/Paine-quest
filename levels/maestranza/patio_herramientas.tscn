@@ -494,7 +494,7 @@ solid = false
 [node name="Framemaestranza_cuarentena_tomasSign" type="Label3D" parent="Doors"]
 position = Vector3(-8, 2.72, 8.92)
 rotation = Vector3(0, 3.1416, 0)
-text = "CUARENTENA DE TOMÁS"
+text = "OBSERVACIÓN"
 font_size = 40
 pixel_size = 0.004
 modulate = Color(0.86, 0.78, 0.55, 1)
@@ -508,6 +508,7 @@ target_room = "res://levels/maestranza/maestranza_cuarentena_tomas.tscn"
 target_spawn = "from_patio_herramientas"
 lock_id = "maestranza_atajo_tomas"
 prompt = "ABRIR"
+marker_text = "OBSERVACIÓN"
 metal_door = true
 one_way = true
 one_way_origin = false
@@ -654,7 +655,7 @@ solid = false
 [node name="Framemaestranza_fosaSign" type="Label3D" parent="Doors"]
 position = Vector3(11.92, 2.72, -2.5)
 rotation = Vector3(0, -1.5708, 0)
-text = "FOSA DE MANTENIMIENTO"
+text = "FOSA"
 font_size = 40
 pixel_size = 0.004
 modulate = Color(0.86, 0.78, 0.55, 1)
@@ -668,6 +669,7 @@ target_room = "res://levels/maestranza/maestranza_fosa.tscn"
 target_spawn = "from_patio_herramientas"
 lock_id = "maestranza_atajo_fosa"
 prompt = "ABRIR"
+marker_text = "FOSA"
 metal_door = true
 one_way = true
 one_way_origin = false
@@ -748,7 +750,7 @@ reach = 1.3
 target_room = "res://levels/maestranza/maestranza_puesto_sanitario.tscn"
 target_spawn = "from_patio_herramientas"
 lock_id = "maestranza_dos_sellos"
-locked_text = "La puerta del puesto sanitario no cede. El panel pide dos sellos validados."
+locked_text = "Paz (por el citófono): No puedo abrirte desde adentro, Isabella. La esclusa obedece al tablero de sellos: con dos validados se destraba sola."
 prompt = "ENTRAR"
 marker_text = "PUESTO SANITARIO"
 metal_door = true
@@ -1397,8 +1399,23 @@ reach = 1.5
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
+[node name="SealBoardBody" type="StaticBody3D" parent="Props"]
+position = Vector3(6, 0.7, -8.7)
+script = ExtResource("2_kit_block")
+size = Vector3(2, 1.4, 0.5)
+surface = ExtResource("7_metal")
+
+[node name="SealBoardLabel" type="Label3D" parent="Details"]
+position = Vector3(6, 1.12, -8.42)
+rotation = Vector3(0, 0, 0)
+text = "SELLOS · AZUL · ROJO · VERDE"
+font_size = 16
+pixel_size = 0.004
+modulate = Color(0.88, 0.84, 0.66, 1)
+outline_size = 0
+
 [node name="SealPanel" type="Node3D" parent="Interactables"]
-position = Vector3(6, 0, -6.2)
+position = Vector3(6, 0, -8)
 script = ExtResource("19_examine_spot")
 reach = 1.6
 lines = PackedStringArray("Un tablero con tres casillas: AZUL, ROJO y VERDE. Cada sello se valida en su propia ala.", "Una placa: «Con dos sellos, acceso al puesto sanitario. Con los tres, portón del patio de maniobras.»")

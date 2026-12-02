@@ -40,35 +40,36 @@ k.door("door_banos_pasillo", (4.1, 0, -0.1), "res://levels/station/service_corri
 k.spawn("from_waiting_room", (-3.75, 0.05, 1.0), (1, 0))
 k.spawn("from_service_corridor", (3.75, 0.05, -0.1), (-1, 0))
 # Interacciones: la válvula precede a REGISTRAR la cisterna.
-k.interact("Valve", "cistern_valve", (-2.35, 0, -0.2), puzzle_id='"station_cistern"', reach="1.2")
-k.container("Cistern", (-3.3, 0, -0.2), "station_cistern",
+k.interact("Valve", "cistern_valve", (-2.35, 0, -0.2), puzzle_id='"station_cistern"', reach="1.2",
+           prompt='"CERRAR LLAVE DE PASO"', done_text='"Cerré la llave de paso. La cisterna deja de gotear sobre la caja de fusibles."')
+# Caja de fusibles del baño (en el muro oeste), mojada por la filtración de la cisterna: se abre solo con la llave de paso cerrada.
+k.container("BathFuseBox", (-3.95, 0, -1.3), "station_cistern",
             item_ids=("fuse_station_a",), counts=(1,),
-            required_flag="puzzle:station_cistern:valve_closed", reach=1.3)
+            required_flag="puzzle:station_cistern:valve_closed",
+            locked_text="La caja de fusibles del baño está empapada. La cisterna gotea justo encima: así no la abro.", reach=1.2)
+k.block("BathFuseBoxBody", "Interactables", (-4.42, 1.5, -1.3), (0.12, 0.55, 0.42), "metal", solid=False)
+k.decal("BathFuseBoxDrip", "damp_stain", (-4.48, 0.95, -1.3), (0.5, 0.9), "+x")
 k.examine("BrokenMirror", (2.8, 0, 3.7), ["El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos."])
 k.leo_hint("LeoFuseBathroom", (-3.3, 0, -0.2), [
-    "Leo: El agua suena debajo de esa tapa. La válvula está al lado.",
-    "Leo: Si el agua no para, no vas a poder abrirla.",
-    "Leo: Cierra la válvula de paso y registra la cisterna para buscar el fusible."
-])
+    "Leo: El agua gotea sobre la caja de la pared.",
+    "Leo: Mientras gotee, esa caja no se toca.",
+    "Leo: Cierra la llave de paso de la cisterna y después registra la caja de fusibles."
+], hide_if="puzzle:station_cistern:valve_closed")
 # Propiedades de baño + utilería de estación, organizada en recodos.
 # Pasada oficial de detalle (mobiliario de mantenimiento + suciedad) y props propios.
-detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="bathroom", seed=501,
+detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="bathroom", seed=501, windows=False,
              avoid=[(-3.3, -0.2, 1.2), (-2.35, -0.2, 0.8), (-4.1, 1.0, 0.8),
                     (4.1, -0.1, 0.8), (-3.2, 3.35, 0.8), (-1.1, 3.35, 0.8),
-                    (1.1, 3.35, 0.8)])
+                    (1.1, 3.35, 0.8), (-3.95, -1.3, 0.8),
+                    # huecos de los props propios (a escala 1,0), para que el relleno no se les encime
+                    (3.4, -2.9, 0.6), (-4.0, -2.8, 0.3)])
 own_props = [
-    ("TowelRack", "pipe_rack", (-4.0, 0.0, 2.6)), ("SoapShelf", "shelf_unit", (-3.8, 0.0, 2.1)),
-    ("CleaningLocker", "locker_row", (3.4, 0.0, -2.9)), ("MopBucket", "oil_barrel", (3.8, 0.0, -2.5)),
-    ("Extinguisher", "extinguisher", (-4.0, 0.0, -2.8)), ("NoticeBoard", "notice_board", (2.9, 0.0, 3.0)),
-    ("LampA", "hanging_lamp", (-2.0, 2.4, 0.0)), ("LampB", "hanging_lamp", (2.0, 2.4, 0.0)),
-    ("Clock", "wall_clock", (0.0, 2.0, 3.5)), ("Plant", "plant_pot", (3.5, 0.0, 2.5)),
-    ("Bench", "park_bench", (2.9, 0.0, 2.0)), 
-    ("Sign", "station_sign", (4.2, 1.8, 0.8)), ("Desk", "typewriter_desk", (-1.8, 0.0, -3.2)),
-    ("CrateA", "crate", (2.8, 0.0, -3.2)), ("CrateB", "crate", (3.4, 0.0, -3.2)),
-    ("Vending", "vending_machine", (4.0, 0.0, 2.8)),
+    ("CleaningLocker", "locker_row", (3.4, 0.0, -2.9), 1.0), ("MopBucket", "oil_barrel", (3.8, 0.0, -2.5), 0.48),
+    ("Extinguisher", "extinguisher", (-4.0, 0.0, -2.8), 1.0), ("NoticeBoard", "notice_board", (2.9, 0.0, 3.0), 0.48),
+    ("LampA", "hanging_lamp", (-2.0, 2.4, 0.0), 0.48), ("LampB", "hanging_lamp", (2.0, 2.4, 0.0), 0.48),
 ]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
+for prop_name, scene_name, prop_pos, prop_scale in own_props:
+    k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((prop_scale,) * 3))
 camera_specs = [
     ("Entry", (-3.0, 1.5, 1.0), (5.0, 3.0, 5.5), (0.0, 3.0, 4.8), (-3.4, 0.5, 0.2)),
     ("Cubicles", (0.0, 1.5, -2.0), (5.5, 3.0, 5.5), (-2.8, 3.0, 1.0), (1.2, 0.5, -2.5)),

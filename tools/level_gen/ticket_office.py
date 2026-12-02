@@ -35,24 +35,26 @@ k.prop("Stain0", "Props", "stain", (0.4, 0.012, -0.4), rot=(0, 2.3, 0), scale=v3
 # Puertas: a la sala de espera (sur) y al pasillo de servicio (este).
 k.door_frame("ToWaiting", 1.7, 3.5, "x", width=1.0, wall_side=-1)
 k.door_frame("ToCorridor", 4.0, -0.6, "z", width=1.0, wall_side=-1)
-k.label("CorridorSign", "Office", (3.95, 1.75, -0.6), "SERVICIO", 26, (0.8, 0.75, 0.6), rot=(0, -math.pi / 2, 0))
+k.label("CorridorSign", "Office", (3.95, 1.75, -0.6), "JEFATURA", 26, (0.8, 0.75, 0.6), rot=(0, -math.pi / 2, 0))
 k.door("DoorToWaitingRoom", (1.7, 0, 3.1), "res://levels/station/waiting_room.tscn", "from_ticket_office", prompt="VOLVER")
-k.door("DoorToCorridor", (3.6, 0, -0.6), "res://levels/station/oficina_jefe.tscn", "from_ticket_office")
-k.door("door_boleteria_cabina", (-3.6, 0, -1.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office",
-       key="office_key", lock_id="station_cabina",
-       locked_text="La cabina está cerrada con llave de servicio. El panel de señales también puede liberar el cierre.")
+k.door("DoorToCorridor", (3.6, 0, -0.6), "res://levels/station/oficina_jefe.tscn", "from_ticket_office", marker="JEFATURA")
+k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office",
+       key="office_key", lock_id="station_cabina_puerta",
+       locked_text="La puerta de la cabina tiene chapa. Se abre con la llave de servicio del jefe.")
 k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_flag="found:pistol")
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0))
-k.note("SignalDiagram", (2.8, 0.0, -2.5), "station_signal_diagram",
-       required_flag="puzzle:station_safe:code_solved",
-       locked_text="La caja fuerte todavía está cerrada.")
-k.examine("Safe", (2.8, 0, -2.5), ["Una caja fuerte. Está cerrada con clave.", "No tengo idea de la combinación."], reach=1.2)
-k.code_lock("SafeCode", (2.8, 0, -2.5), "station_safe", unlock_id="station_safe", reach=1.2)
-k.container("SafeContents", (2.8, 0, -2.5), "station_safe",
+# Caja fuerte (frente en z=-2.35): la cerradura manda mientras esté cerrada; ya abierta, el contenido (izquierda) y la copia del diagrama
+# (derecha) se eligen parándose a un lado (el penalty de foco evita que tapen a la cerradura).
+k.code_lock("SafeCode", (2.8, 0, -2.5), "station_safe", unlock_id="station_safe", reach=1.2,
+            failed_text="No. La perilla vuelve a cero.", solved_text="La caja fuerte se abre. Adentro hay balas y una hoja doblada.")
+k.container("SafeContents", (2.55, 0, -2.5), "station_safe",
             item_ids=("ammo_9mm",), counts=(10,),
-            required_flag="puzzle:station_safe:code_solved", reach=1.2)
+            required_flag="puzzle:station_safe:code_solved", locked_text="La caja fuerte está cerrada con clave.", reach=1.2, focus_penalty=0.6)
+k.note("SignalDiagram", (3.05, 0.5, -2.35), "station_signal_diagram",
+       required_flag="puzzle:station_safe:code_solved",
+       locked_text="La caja fuerte todavía está cerrada.", reach=0.9, focus_penalty=0.6)
 k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo."], reach=1.0)
 # Calcomanías.
 k.decal("Bullets", "bullet_holes", (2.8, 2.15, -3.48), 0.9, "+z")
@@ -65,24 +67,20 @@ k.camera("East", (1.4, 1.4, 0.0), (2.2, 2.8, 4.0), (-2.2, 2.6, -1.6), (1.8, 0.4,
 k.spawn("from_waiting_room", (1.7, 0.05, 2.5), (0, -1))
 k.spawn("from_corridor", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_office", (3.0, 0.05, -0.6), (-1, 0))
-k.spawn("from_signal_cabin", (-2.4, 0.05, -1.7), (1, 0))
+k.spawn("from_signal_cabin", (-2.9, 0.05, -2.2), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio de don Héctor. Rosa dejó aquí sus balas.', 'Leo: No me gusta ese ruido, Isabella.'], hide_if='found:pistol')
-k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: La llave del portón está en la bodega. Este pasillo lleva allá.', 'Leo: Yo voy adelante.', 'Leo: Sal por la puerta PASILLO DE SERVICIO; allí sigue la puerta BODEGA para buscar la llave del portón.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio del guardia. Rosa dejó aquí sus balas.', 'Leo: Rosa la dejó para alguien. Para ti.', 'Leo: Recoge la pistola y las balas del escritorio del guardia.'], hide_if='found:pistol')
+k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: El jefe tenía las llaves de todo.', 'Leo: Por JEFATURA llegas a la oficina. La bodega está al fondo del pasillo de servicio, desde el andén norte.'], show_if='found:pistol', hide_item='gate_key')
 detail.dress(k, -3.7, 3.7, -3.2, 3.2, H, theme="office", seed=507,
              avoid=[(-0.8, 2.7, 1.3), (-3.25, -0.3, 1.2), (2.8, -2.5, 1.1),
                     (1.7, 3.1, 0.9), (3.6, -0.6, 0.9), (-3.6, -1.2, 0.9)])
 own_props = [
-    ("Filing", "filing_cabinet", (-3.6, 0.0, -2.8)),
-    ("Shelf", "shelf_unit", (-2.8, 0.0, -2.8)), ("NoticeBoard", "notice_board", (3.6, 0.0, 2.8)),
+    ("Shelf", "shelf_unit", (-3.5, 0.0, -3.15)),
     ("PipeRack", "pipe_rack", (-3.6, 0.0, 1.2)), ("Extinguisher", "extinguisher", (3.6, 0.0, -2.8)),
-    ("WallClock", "wall_clock", (0.0, 2.3, 3.4)), ("Plant", "plant_pot", (3.2, 0.0, 2.4)),
-    ("TravelPoster", "travel_poster", (-3.8, 1.5, 1.0)), ("StationSign", "station_sign", (0.0, 2.2, 3.4)),
-    ("CrateA", "crate", (2.8, 0.0, -3.0)), ("CrateB", "crate", (3.2, 0.0, -3.0)),
-    ("Bench", "bench", (3.0, 0.0, 2.0)),
+    ("TravelPoster", "travel_poster", (-3.8, 1.5, 1.0)),
 ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.42, 0.42, 0.42)))
-k.door_frame("FrameCabin", -4.0, -1.2, "z", width=1.1, wall_side=1, panel="metal", group="Interactables")
+k.door_frame("FrameCabin", -4.0, -2.2, "z", width=1.1, wall_side=1, panel="metal", group="Interactables")
 k.save(REPO + "/levels/station/ticket_office.tscn")
 print("ticket office ok")

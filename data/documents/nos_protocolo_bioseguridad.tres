@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_protocolo_bioseguridad"
 title = "Protocolo de bioseguridad"
-pages = PackedStringArray("CUSTODIA DE MUESTRAS\n\nVerificar sello de custodia antes de manipular.\nDepositar únicamente en recipiente estéril.\nSELLO + RECIPIENTE.\nSi falta uno de los dos, no iniciar el cierre.")
+pages = PackedStringArray("CUSTODIA DE MUESTRAS\n\nPara sacar una muestra del armario de bioseguridad: pasarla a un recipiente estéril y cerrarla con sello de custodia.\nMUESTRA + RECIPIENTE + SELLO.\nRecién entonces se libera el cajón de seguridad.")

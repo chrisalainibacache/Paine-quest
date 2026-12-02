@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "switch_plan"
 title = "Plano de cambios"
-pages = PackedStringArray("DESVÍO / FRENO / NORTE. El tren fue enviado al ramal para que el coche 3 no llegara a Alameda.", "La línea norte queda libre cuando el cambio vuelve a posición N. Alinee las palancas en el orden indicado y confirme cada posición antes de salir.")
+pages = PackedStringArray("DESVÍO / FRENO / NORTE. El tren fue enviado al ramal para que el coche 3 no llegara a Alameda.", "Para dejar libre la línea norte: primero se deshace el DESVÍO, después se suelta el FRENO de aguja y al final se fija NORTE. La reja de la vía está enclavada al cambio: no abre si las agujas no están en N.")

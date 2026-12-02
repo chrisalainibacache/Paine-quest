@@ -30,7 +30,7 @@ rooms = Array[Dictionary]([{
 "scene_path": "res://levels/station/ticket_office.tscn",
 "grid_position": Vector2i(1, 1),
 "connections": PackedStringArray("waiting_room", "oficina_jefe", "cabina_senales"),
-"doors": Array[Dictionary]([{"label":"Sala de espera","target":"waiting_room","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"office_key","lock_id":"station_cabina","one_way":false,"origin":true,"requires_flag":false}])
+"doors": Array[Dictionary]([{"label":"Sala de espera","target":"waiting_room","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"office_key","lock_id":"station_cabina_puerta","one_way":false,"origin":true,"requires_flag":false}])
 },
 {
 "id": "oficina_jefe",
@@ -62,7 +62,7 @@ rooms = Array[Dictionary]([{
 "scene_path": "res://levels/station/storeroom.tscn",
 "grid_position": Vector2i(3, 2),
 "connections": PackedStringArray("service_corridor", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"station_latch_removed","one_way":false,"origin":true,"requires_flag":true}, {"label":"Andén sur","target":"south_platform","key_item_id":"gate_key","lock_id":"gate_south","one_way":false,"origin":true,"requires_flag":false}])
+"doors": Array[Dictionary]([{"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"station_latch_removed","one_way":false,"origin":true,"requires_flag":true}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"station_bodega_sur","one_way":true,"origin":true,"requires_flag":false}])
 },
 {
 "id": "south_platform",
@@ -70,7 +70,7 @@ rooms = Array[Dictionary]([{
 "scene_path": "res://levels/station/south_platform.tscn",
 "grid_position": Vector2i(1, 2),
 "connections": PackedStringArray("platform", "storeroom", "sala_maquinas", "cabina_senales"),
-"doors": Array[Dictionary]([{"label":"Atajo al andén norte","target":"platform","key_item_id":"","lock_id":"station_shortcut_1","one_way":true,"origin":true,"requires_flag":false}, {"label":"Bodega","target":"storeroom","key_item_id":"gate_key","lock_id":"gate_south","one_way":false,"origin":true,"requires_flag":false}, {"label":"Sala de máquinas","target":"sala_maquinas","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"","lock_id":"station_power","one_way":false,"origin":true,"requires_flag":true}])
+"doors": Array[Dictionary]([{"label":"Atajo al andén norte","target":"platform","key_item_id":"","lock_id":"station_shortcut_1","one_way":true,"origin":true,"requires_flag":false}, {"label":"Bodega","target":"storeroom","key_item_id":"","lock_id":"station_bodega_sur","one_way":true,"origin":false,"requires_flag":false}, {"label":"Sala de máquinas","target":"sala_maquinas","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"","lock_id":"station_power","one_way":false,"origin":true,"requires_flag":true}])
 },
 {
 "id": "sala_maquinas",
@@ -86,5 +86,5 @@ rooms = Array[Dictionary]([{
 "scene_path": "res://levels/station/cabina_senales.tscn",
 "grid_position": Vector2i(3, 0),
 "connections": PackedStringArray("oficina_jefe", "ticket_office", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Boletería","target":"ticket_office","key_item_id":"office_key","lock_id":"station_cabina","one_way":false,"origin":true,"requires_flag":false}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"station_power","one_way":false,"origin":true,"requires_flag":true}])
+"doors": Array[Dictionary]([{"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Boletería","target":"ticket_office","key_item_id":"office_key","lock_id":"station_cabina_puerta","one_way":false,"origin":true,"requires_flag":false}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"station_power","one_way":false,"origin":true,"requires_flag":true}])
 }])

@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "buin_vineyard_shift_note"
 title = "Nota del turno de viña"
-pages = PackedStringArray("Sábado, 6:35. El pestillo de retorno se traba desde el lado del galpón. La barra solo se alcanza desde la pasarela de mantenimiento. La llave del galpón está en la bodega, dentro del compartimento del tractor.")
+pages = PackedStringArray("Sábado, 6:35. La puerta chica del galpón se abre desde el patio de cosecha. La pasarela baja al canal por una trampilla que solo se abre desde arriba.")
