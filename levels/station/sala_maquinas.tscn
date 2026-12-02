@@ -49,9 +49,8 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/filing_cabinet.tscn" id="47_filing_cabin"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="48_field_radio"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="49_hanging_lamp"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/station_sign.tscn" id="50_station_sign"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="51_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="52_flicker_ligh"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="50_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="51_flicker_ligh"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -467,6 +466,43 @@ size = Vector3(1.32, 0.1, 0.1)
 surface = ExtResource("9_wood")
 solid = false
 
+[node name="ToOfficeInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(0, 1.65, 3.786)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToOfficeInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(0, 0.62, 3.786)
+script = ExtResource("2_kit_block")
+size = Vector3(0.792, 0.85, 0.02)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToOfficeHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(0.396, 1.05, 3.754)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToOfficeSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(0, 0.03, 3.73)
+script = ExtResource("2_kit_block")
+size = Vector3(1.34, 0.06, 0.26)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
+[node name="ToOfficeSign" type="Label3D" parent="Doors"]
+position = Vector3(0, 2.72, 3.77)
+rotation = Vector3(0, 3.1416, 0)
+text = "OFICINA"
+font_size = 40
+pixel_size = 0.004
+modulate = Color(0.86, 0.78, 0.55, 1)
+outline_size = 0
+
 [node name="ToSouthPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(4.31, 1.1, 1)
 script = ExtResource("2_kit_block")
@@ -495,6 +531,43 @@ size = Vector3(0.1, 0.1, 1.32)
 surface = ExtResource("9_wood")
 solid = false
 
+[node name="ToSouthInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.286, 1.65, 1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToSouthInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.286, 0.62, 1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToSouthHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.254, 1.05, 1.396)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToSouthSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(4.23, 0.03, 1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.34)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
+[node name="ToSouthSign" type="Label3D" parent="Doors"]
+position = Vector3(4.27, 2.72, 1)
+rotation = Vector3(0, -1.5708, 0)
+text = "ANDÉN SUR"
+font_size = 40
+pixel_size = 0.004
+modulate = Color(0.86, 0.78, 0.55, 1)
+outline_size = 0
+
 [node name="ToCorridorPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(-4.31, 1.1, -0.1)
 script = ExtResource("2_kit_block")
@@ -522,6 +595,43 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.1, 0.1, 1.32)
 surface = ExtResource("9_wood")
 solid = false
+
+[node name="ToCorridorInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.286, 1.65, -0.1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToCorridorInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.286, 0.62, -0.1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("9_wood")
+solid = false
+
+[node name="ToCorridorHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.254, 1.05, 0.296)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="ToCorridorSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(-4.23, 0.03, -0.1)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.34)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
+[node name="ToCorridorSign" type="Label3D" parent="Doors"]
+position = Vector3(-4.27, 2.72, -0.1)
+rotation = Vector3(0, 1.5708, 0)
+text = "SERVICIO"
+font_size = 40
+pixel_size = 0.004
+modulate = Color(0.86, 0.78, 0.55, 1)
+outline_size = 0
 
 [node name="Interactables" type="Node3D" parent="."]
 
@@ -1070,10 +1180,6 @@ scale = Vector3(0.48, 0.48, 0.48)
 position = Vector3(2.2, 2.3, 3.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Sign" parent="Props" instance=ExtResource("50_station_sign")]
-position = Vector3(-1, 2.3, 3.8)
-scale = Vector3(0.48, 0.48, 0.48)
-
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="MachineWarm" type="OmniLight3D" parent="Lights"]
@@ -1087,18 +1193,18 @@ position = Vector3(3, 2.5, -2.5)
 light_color = Color(0.58, 0.72, 1, 1)
 light_energy = 0.75
 omni_range = 4
-script = ExtResource("52_flicker_ligh")
+script = ExtResource("51_flicker_ligh")
 
 [node name="MachineEmergency" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 2.2, 0)
 light_color = Color(0.65, 0.08, 0.05, 1)
 light_energy = 0.5
 omni_range = 3
-script = ExtResource("52_flicker_ligh")
+script = ExtResource("51_flicker_ligh")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.25, 1.35, 0)
-script = ExtResource("51_camera_zone")
+script = ExtResource("50_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -1112,7 +1218,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.25, 1.35, 0)
-script = ExtResource("51_camera_zone")
+script = ExtResource("50_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")

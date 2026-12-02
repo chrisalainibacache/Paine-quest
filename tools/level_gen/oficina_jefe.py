@@ -10,16 +10,22 @@ H = 3.0
 # Oficina en L: sala de archivo amplia y brazo de acceso hacia la cabina.
 k.shell(-5.0, 5.0, -4.0, 4.0, H, floor="planks", wall="plaster_wall",
         ceiling="concrete_wall", wainscot="wood", walls={"N": "old_bricks_wall"})
-k.block("ArchiveStep", "Architecture", (-2.8, 0.08, -2.4), (2.6, 0.16, 1.4), "concrete_wall")
 # Mostrador, escritorio, archivadores y armario de personal.
 k.block("ChiefDeskTop", "Furniture", (-1.5, 0.78, 0.8), (2.8, 0.08, 1.1), "wood")
 for i, x in enumerate((-2.65, -0.35)):
     for j, z in enumerate((0.35, 1.25)):
         k.block("DeskLeg%d_%d" % (i, j), "Furniture", (x, 0.38, z), (0.08, 0.76, 0.08), "wood")
 k.block("DeskDrawer", "Furniture", (-1.5, 0.55, 0.55), (1.1, 0.3, 0.72), "planks")
-k.block("Wardrobe", "Furniture", (-4.25, 1.0, -1.4), (1.1, 2.0, 0.65), "wood")
-k.block("CoatRail", "Furniture", (-4.25, 1.8, -1.4), (0.8, 0.05, 0.05), "metal", solid=False)
-k.block("Coat", "Furniture", (-4.2, 1.25, -1.45), (0.45, 1.0, 0.08), "rust", solid=False)
+# Armario de personal (aquí está la llave de la cabina): cuerpo, dos hojas con manijas, cornisa y patas.
+WX, WZ = -4.25, -1.4
+k.block("Wardrobe", "Furniture", (WX, 1.0, WZ), (1.1, 2.0, 0.65), "wood")
+k.block("WardrobeCrown", "Furniture", (WX + 0.04, 2.06, WZ), (1.24, 0.12, 0.76), "planks", solid=False)
+for side, dz in (("L", -0.27), ("R", 0.27)):
+    k.block("WardrobeDoor" + side, "Furniture", (WX + 0.57, 1.0, WZ + dz), (0.04, 1.8, 0.5), "planks", solid=False)
+    k.block("WardrobeHandle" + side, "Furniture", (WX + 0.61, 1.0, WZ + dz * 0.3), (0.05, 0.22, 0.04), "metal", solid=False)
+k.block("WardrobeGap", "Furniture", (WX + 0.575, 1.0, WZ), (0.04, 1.8, 0.02), "soot", solid=False)
+for fz in (-0.28, 0.28):
+    k.block("WardrobeFoot%d" % (fz > 0), "Furniture", (WX + 0.45, 0.04, WZ + fz), (0.1, 0.08, 0.1), "wood", solid=False)
 for row, y in enumerate((0.45, 1.15, 1.85)):
     k.block("ArchiveShelf%d" % row, "Furniture", (1.0, y, -3.55), (3.3, 0.06, 0.5), "wood")
     for col_idx in range(7):
@@ -35,13 +41,12 @@ for i, x in enumerate((-3.8, -1.0, 1.8, 4.0)):
 # Props de estación: más de 40 instancias y al menos 14 familias distintas.
 # Pasada oficial de detalle de oficina; los objetos narrativos quedan protegidos por avoid.
 detail.dress(k, -4.7, 4.7, -3.7, 3.7, H, theme="office", seed=504,
-             avoid=[(-1.5, 0.8, 1.3), (-4.25, -1.4, 1.0), (1.0, -3.55, 1.2),
+             avoid=[(-1.5, 0.8, 1.3), (-4.25, -1.4, 1.2), (1.0, -3.55, 1.2),
                     (-2.0, 3.6, 0.9), (4.6, 0.0, 0.9), (0.0, -3.6, 0.9),
                     (-4.2, -1.4, 1.0), (1.0, -3.25, 1.0)])
 own_props = [
     ("ChiefTypewriter", "typewriter_desk", (-2.8, 0.0, 0.0)),
     ("VendingMachine", "vending_machine", (3.7, 0.0, 1.4)),
-    ("StationSign", "station_sign", (0.0, 2.3, 3.6)),
     ("ArchiveCrate", "crate", (-3.8, 0.0, -3.0)),
     ("ArchiveCrate2", "crate", (-3.0, 0.0, -3.0)),
     ("WaitingSeat", "seat_pair", (2.4, 0.0, -3.0)),
@@ -51,23 +56,18 @@ own_props = [
 ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
-# Carteles y etiquetas legibles en cuatro puntos de la oficina.
-for i, (pos, label) in enumerate([
-    ((-4.8, 2.5, -0.1), "JEFATURA"), ((-1.4, 2.5, -3.8), "ARCHIVO"),
-    ((4.8, 2.4, 1.5), "CABINA"), ((0.0, 2.5, 3.8), "ESTACIÓN DE PAINE"),
-    ((-4.8, 1.8, 2.0), "PERSONAL"), ((2.5, 2.0, -3.8), "PLANOS"),
-    ((4.8, 1.7, -2.5), "SEÑALES"), ((-2.0, 2.0, -3.8), "INVENTARIO"),
-]):
-    k.label("Label%d" % i, "Signs", pos, label, 26, (0.78, 0.68, 0.48))
+# Carteles: solo los que tienen sentido (sobre el archivo y sobre cada puerta), girados hacia el interior.
+k.wall_label("ArchiveSign", "Signs", (1.0, 2.55, -3.82), "ARCHIVO", 30, (0.86, 0.78, 0.55), "+z")
+k.wall_label("StationSign", "Signs", (-0.2, 2.65, 3.82), "ESTACIÓN DE PAINE", 30, (0.86, 0.78, 0.55), "-z")
 # Iluminación cálida de escritorio y luz fría de emergencia.
 k.light("DeskLight", "Lights", (-1.5, 1.9, 0.8), (1.0, 0.72, 0.42), 1.25, 4.8)
 k.light("ArchiveLight", "Lights", (1.2, 2.5, -3.1), (0.6, 0.72, 1.0), 0.75, 4.0, flicker=True)
 k.light("HallLight", "Lights", (3.8, 2.5, 1.5), (1.0, 0.55, 0.28), 0.9, 4.2)
 k.light("EmergencyLight", "Lights", (-4.2, 2.4, -1.4), (0.65, 0.08, 0.05), 0.6, 3.5, flicker=True)
 # Puertas del hub: tres alas; todas con rutas de regreso.
-k.door_frame("ToTicketOffice", -2.0, 3.85, "x", width=1.1, wall_side=-1)
-k.door_frame("ToSignalCabin", 4.85, 0.0, "z", width=1.1, wall_side=-1)
-k.door_frame("ToMachineRoom", 0.0, -3.85, "x", width=1.1, wall_side=1)
+k.door_frame("ToTicketOffice", -2.0, 3.85, "x", width=1.1, wall_side=-1, sign="BOLETERÍA")
+k.door_frame("ToSignalCabin", 4.85, 0.0, "z", width=1.1, wall_side=-1, sign="CABINA")
+k.door_frame("ToMachineRoom", 0.0, -3.85, "x", width=1.1, wall_side=1, sign="MÁQUINAS")
 k.door("door_boleteria_oficina", (-2.0, 0, 3.6), "res://levels/station/ticket_office.tscn", "from_office")
 k.door("door_oficina_cabina", (4.6, 0, 0.0), "res://levels/station/cabina_senales.tscn", "from_office")
 k.door("door_oficina_maquinas", (0.0, 0, -3.6), "res://levels/station/sala_maquinas.tscn", "from_office")
@@ -78,7 +78,7 @@ k.spawn("from_machine_room", (0.0, 0.05, -3.0), (0, 1))
 k.spawn("start", (-4.0, 0.05, 1.0), (1, 0))
 # Interacción provisional de la oficina; P15-c conecta llaves, fusibles y mapa.
 k.examine("ChiefDesk", (-1.5, 0, 0.8), ["El escritorio del jefe de estación.", "Los documentos están revueltos. Hay marcas de que alguien buscó algo a oscuras."])
-k.container("Coat", (-4.2, 0, -1.4), "station_office_coat",
+k.container("StaffWardrobe", (-4.0, 0, -1.4), "station_office_coat",
             item_ids=("office_key",), counts=(1,), reach=1.3)
 k.container("Archive", (1.0, 0, -3.25), "station_office_archive",
             item_ids=("map_station", "fuse_station_b"), counts=(1, 1),

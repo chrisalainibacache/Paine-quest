@@ -27,9 +27,9 @@ for index, x in enumerate((-2.8, -1.4, 0.0, 1.4, 2.8)):
         k.block("VentSlat%d_%d" % (index, slat), "Architecture",
                 (x, 2.35 + slat * 0.1, 3.7), (0.58, 0.035, 0.05), "metal", solid=False)
 # Puertas de la ala de máquinas.
-k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1)
-k.door_frame("ToSouth", 4.35, 1.0, "z", width=1.1, wall_side=-1)
-k.door_frame("ToCorridor", -4.35, -0.1, "z", width=1.1, wall_side=1, panel="metal")
+k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1, sign="OFICINA")
+k.door_frame("ToSouth", 4.35, 1.0, "z", width=1.1, wall_side=-1, sign="ANDÉN SUR")
+k.door_frame("ToCorridor", -4.35, -0.1, "z", width=1.1, wall_side=1, panel="metal", sign="SERVICIO")
 k.door("door_maquinas_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_machine_room", prompt="VOLVER")
 k.door("door_maquinas_sur", (4.1, 0, 1.0), "res://levels/station/south_platform.tscn", "from_machine_room")
 k.door("door_maquinas_pasillo", (-4.1, 0, -0.1), "res://levels/station/service_corridor.tscn", "from_machine_room",
@@ -62,7 +62,7 @@ own_props = [
     ("Filing", "filing_cabinet", (2.6, 0.0, -1.0)), ("Radio", "field_radio", (-2.0, 0.9, 2.8)),
     ("LampA", "hanging_lamp", (-1.8, 2.7, 0.5)), ("LampB", "hanging_lamp", (1.8, 2.7, 0.5)),
     ("Extinguisher", "extinguisher", (4.0, 0.0, -2.8)),
-    ("WallClock", "wall_clock", (2.2, 2.3, 3.8)), ("Sign", "station_sign", (-1.0, 2.3, 3.8)),
+    ("WallClock", "wall_clock", (2.2, 2.3, 3.8)),
     ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
