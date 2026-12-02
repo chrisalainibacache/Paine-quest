@@ -23,7 +23,7 @@ k.lever("PumpLever", (-1.2, 0, -2.5), "cap2_drain_valves", "bomba", unlock_id="t
 k.lever("GateLever", (1.2, 0, -2.5), "cap2_drain_valves", "compuerta", unlock_id="tracks_drain", reach=1.6)
 k.note("DrainNote", (-2.6, 0.9, -2.5), "crossing_drain_note", paper_scale=0.7, reach=1.4)
 k.note("CabinetLabel", (1.4, 0.9, -2.5), "signal_cabinet_label", paper_scale=0.7, reach=1.3)
-k.container("DrainCabinet", (2.6, 0, -2.5), "cap2_drain_cabinet", item_ids=("signal_pin",), counts=(1,), required_flag="unlocked:tracks_drain", reach=1.3)
+k.container("DrainCabinet", (2.6, 0, -2.5), "cap2_drain_cabinet", item_ids=("signal_pin",), counts=(1,), required_flag="unlocked:tracks_drain", kind="cabinet", mat="metal", reach=1.3)
 k.infected("Drowned", (0.6, 0.05, 1.0), yaw=1.0, state="lying", kind="infected_pale")
 k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)

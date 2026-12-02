@@ -90,6 +90,12 @@ block("DoorLintel", "SouthDetails", (-2.5, 2.46, D / 2 - 0.06), (1.44, 0.12, 0.1
 s.node("ExitSign", "Label3D", "SouthDetails", position=v3((-2.5, 2.75, D / 2 - 0.03)), rotation=v3((0, math.pi, 0)),
        text='"ANDÉN 1"', font_size="48", pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
 prop("Clock", "SouthDetails", "wall_clock", (0.6, 2.45, D / 2 - 0.03), rot=(0, math.pi, 0))
+# Puerta a los baños (muro oeste): hoja, marco y dintel para que no sea solo una flecha en el aire.
+block("BathDoorPanel", "SouthDetails", (-W / 2 + 0.04, 1.1, -0.4), (0.06, 2.2, 1.0), "planks", solid=False)
+block("BathDoorFrameL", "SouthDetails", (-W / 2 + 0.06, 1.2, -0.96), (0.12, 2.4, 0.12), "wood", solid=False)
+block("BathDoorFrameR", "SouthDetails", (-W / 2 + 0.06, 1.2, 0.16), (0.12, 2.4, 0.12), "wood", solid=False)
+block("BathDoorLintel", "SouthDetails", (-W / 2 + 0.06, 2.46, -0.4), (0.12, 0.12, 1.24), "wood", solid=False)
+block("BathDoorSill", "SouthDetails", (-W / 2 + 0.14, 0.03, -0.4), (0.26, 0.06, 1.2), "concrete_floor", solid=False)
 
 # --- Bancas, máquina de bebidas, basurero ---------------------------------
 s.node("Props", "Node3D", ".")

@@ -808,6 +808,34 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.1, 2.8, 3)
 surface = ExtResource("21_rust")
 
+[node name="ServiceDoorPanel" type="StaticBody3D" parent="Props"]
+position = Vector3(-6.96, 1.1, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 2.2, 1.1)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="ServiceDoorFrameL" type="StaticBody3D" parent="Props"]
+position = Vector3(-6.94, 1.2, -0.11)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 2.4, 0.12)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ServiceDoorFrameR" type="StaticBody3D" parent="Props"]
+position = Vector3(-6.94, 1.2, 1.11)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 2.4, 0.12)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="ServiceDoorLintel" type="StaticBody3D" parent="Props"]
+position = Vector3(-6.94, 2.46, 0.5)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 0.12, 1.34)
+surface = ExtResource("7_wood")
+solid = false
+
 [node name="Stain0" parent="Props" instance=ExtResource("27_stain")]
 position = Vector3(-2, 0.012, 2.6)
 rotation = Vector3(0, 1.3, 0)

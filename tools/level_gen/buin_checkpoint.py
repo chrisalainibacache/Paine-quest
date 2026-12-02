@@ -48,7 +48,7 @@ k.interact("ControlFolder", "code_lock", (-5.4, 0.78, -3.6), puzzle=k._puzzle_re
 k.examine("CampClock", (1.8, 0, 3.4), ["Un reloj de campaña clavado a un poste. Se detuvo a las 21:00.", "Alguien anotó debajo, a lápiz: «Cierre del control»."], reach=1.4)
 k.interact("BarrierLift", "flag_lift", (0.5, 0, -1.9), flag='"unlocked:buin_control_clear"', target_name='"Barrier"')
 # Armario de suministros: se registra después de despejar el control (la sanación que antes estaba en el suelo).
-k.container("SupplyLocker", (-7.8, 0, -1.6), "buin_control_cache", item_ids=("handroll", "ammo_9mm"), counts=(1, 8), required_flag="unlocked:buin_control_clear", reach=1.3)
+k.container("SupplyLocker", (-7.8, 0, -1.6), "buin_control_cache", item_ids=("handroll", "ammo_9mm"), counts=(1, 8), required_flag="unlocked:buin_control_clear", kind="locker", mat="metal", reach=1.3)
 # Plataforma de observación (2,2 m) en el rincón noreste, con escalera desde el oeste.
 vertical.balcony(k, "Lookout", 4.6, 8.8, -4.9, -3.7, y=2.2, rail_sides="S", columns=True)
 vertical.stairs(k, "LookoutStairs", 1.0, -4.3, "+x", width=1.1, rise=2.2)

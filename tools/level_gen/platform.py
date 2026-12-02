@@ -110,6 +110,11 @@ prop("CrateA", "Props", "crate", (-6.2, 0, 2.2), rot=(0, 0.2, 0))
 prop("CrateB", "Props", "crate", (-6.3, 0, 3.3), rot=(0, -0.1, 0))
 prop("CrateC", "Props", "crate", (-6.25, 0.9, 2.7), rot=(0, 0.4, 0))
 block("Gate", "Props", (6.95, 1.4, 2.6), (0.1, 2.8, 3.0), "rust")
+# Puerta al pasillo de servicio (muro oeste): hoja, marco y dintel.
+block("ServiceDoorPanel", "Props", (-6.96, 1.1, 0.5), (0.06, 2.2, 1.1), "metal", solid=False)
+block("ServiceDoorFrameL", "Props", (-6.94, 1.2, -0.11), (0.12, 2.4, 0.12), "wood", solid=False)
+block("ServiceDoorFrameR", "Props", (-6.94, 1.2, 1.11), (0.12, 2.4, 0.12), "wood", solid=False)
+block("ServiceDoorLintel", "Props", (-6.94, 2.46, 0.5), (0.12, 0.12, 1.34), "wood", solid=False)
 for i, (x, z, sz, seed) in enumerate([(-2.0, 2.6, 1.4, 1.3), (2.6, 1.0, 0.9, 7.7), (4.8, 3.9, 1.8, 3.1), (-5.0, 0.4, 1.0, 9.4)]):
     prop("Stain%d" % i, "Props", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 

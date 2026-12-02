@@ -813,6 +813,42 @@ reach = 1.4
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="HarvestCrateBody" type="StaticBody3D" parent="Furniture"]
+position = Vector3(3.2, 0.275, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(0.95, 0.55, 0.55)
+surface = ExtResource("5_planks")
+
+[node name="HarvestCrateLid" type="StaticBody3D" parent="Furniture"]
+position = Vector3(3.79, 0, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(1.01, 0.1, 0.61)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="HarvestCrateBand0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.915, 0.295, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.65, 0.59)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="HarvestCrateBand1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(3.485, 0.295, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.65, 0.59)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="HarvestCrateLatch" type="StaticBody3D" parent="Furniture"]
+position = Vector3(3.2, 0.4125, 2.285)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 0.12, 0.04)
+surface = ExtResource("6_rust")
+solid = false
+
 [node name="HarvestCrate" type="Node3D" parent="Interactables"]
 position = Vector3(3.2, 0, 2.6)
 script = ExtResource("18_container")

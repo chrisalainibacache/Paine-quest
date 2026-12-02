@@ -708,6 +708,49 @@ reach = 1.4
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="BatteryCabinetBody" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.9, 0.95, 2.695)
+script = ExtResource("2_kit_block")
+size = Vector3(1, 1.9, 0.55)
+surface = ExtResource("7_metal")
+
+[node name="BatteryCabinetDoor0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.68, 0.95, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.41, 1.72, 0.04)
+surface = ExtResource("10_planks")
+solid = false
+
+[node name="BatteryCabinetHandle0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.834, 0.988, 2.36)
+script = ExtResource("2_kit_block")
+size = Vector3(0.04, 0.2, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="BatteryCabinetDoor1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(1.12, 0.95, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.41, 1.72, 0.04)
+surface = ExtResource("10_planks")
+solid = false
+
+[node name="BatteryCabinetHandle1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.966, 0.988, 2.36)
+script = ExtResource("2_kit_block")
+size = Vector3(0.04, 0.2, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="BatteryCabinetCrown" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.9, 1.95, 2.675)
+script = ExtResource("2_kit_block")
+size = Vector3(1.1, 0.1, 0.65)
+surface = ExtResource("10_planks")
+solid = false
+
 [node name="BatteryCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(0.9, 0, 2.4)
 script = ExtResource("19_container")

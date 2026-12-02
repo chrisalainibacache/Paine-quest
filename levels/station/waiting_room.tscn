@@ -412,6 +412,41 @@ outline_size = 0
 position = Vector3(0.6, 2.45, 3.47)
 rotation = Vector3(0, 3.1416, 0)
 
+[node name="BathDoorPanel" type="StaticBody3D" parent="SouthDetails"]
+position = Vector3(-4.46, 1.1, -0.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 2.2, 1)
+surface = ExtResource("10_planks")
+solid = false
+
+[node name="BathDoorFrameL" type="StaticBody3D" parent="SouthDetails"]
+position = Vector3(-4.44, 1.2, -0.96)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 2.4, 0.12)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BathDoorFrameR" type="StaticBody3D" parent="SouthDetails"]
+position = Vector3(-4.44, 1.2, 0.16)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 2.4, 0.12)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BathDoorLintel" type="StaticBody3D" parent="SouthDetails"]
+position = Vector3(-4.44, 2.46, -0.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.12, 0.12, 1.24)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BathDoorSill" type="StaticBody3D" parent="SouthDetails"]
+position = Vector3(-4.36, 0.03, -0.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.2)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
 [node name="Props" type="Node3D" parent="."]
 
 [node name="Bench0" parent="Props" instance=ExtResource("12_bench")]

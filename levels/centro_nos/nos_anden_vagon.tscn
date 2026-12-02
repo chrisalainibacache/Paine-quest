@@ -802,6 +802,35 @@ size = Vector3(1.6, 2.2, 0.05)
 surface = ExtResource("15_iron_green")
 solid = false
 
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="SealBody" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-1, 0.17, 1.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.6, 0.34, 0.3)
+surface = ExtResource("14_paint_red")
+
+[node name="SealLid" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-0.64, 0, 1.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.62, 0.04, 0.32)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="SealHandle" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-0.56, 0, 1.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.33, 0.05, 0.04)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="SealLatch" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-1, 0.272, 1.02)
+script = ExtResource("2_kit_block")
+size = Vector3(0.08, 0.08, 0.03)
+surface = ExtResource("6_rust")
+solid = false
+
 [node name="Seal" type="Node3D" parent="Interactables"]
 position = Vector3(-1, 0, 1.2)
 script = ExtResource("17_container")

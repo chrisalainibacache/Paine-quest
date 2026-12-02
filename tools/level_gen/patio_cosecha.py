@@ -31,7 +31,7 @@ k.lever_sequence("YardSequence", (4.5, 2.4, -3.5), "buin_patio_levers", reach=1.
 k.lever("MarkLever", (3.6, 2.4, -3.5), "buin_patio_levers", "marca", unlock_id="buin_patio", reach=1.2)
 k.lever("GateLever", (5.4, 2.4, -3.5), "buin_patio_levers", "portón", unlock_id="buin_patio", reach=1.2)
 k.note("HarvestManifest", (-3.6, 1.1, 3.6), "buin_harvest_manifest", paper_scale=0.7, reach=1.4)
-k.container("HarvestCrate", (3.2, 0, 2.6), "buin_patio_cache", item_ids=("ammo_shells", "handroll"), counts=(4, 1), required_flag="unlocked:buin_patio", reach=1.3)
+k.container("HarvestCrate", (3.2, 0, 2.6), "buin_patio_cache", item_ids=("ammo_shells", "handroll"), counts=(4, 1), required_flag="unlocked:buin_patio", kind="chest", reach=1.3)
 k.infected("Picker", (0.8, 0.05, 1.0), yaw=2.2)
 k.pickup("YardAmmo", (5.6, 0.0, 3.0), "ammo_9mm", 10, rot=(0, 0.2, 0))
 k.camera("West", (-3.0, 2.3, 0.0), (7.0, 4.6, 7.8), (2.4, 4.8, 3.4), (-4.0, 0.6, -0.4), fov=62)

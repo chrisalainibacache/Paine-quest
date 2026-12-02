@@ -23,7 +23,7 @@ k.note("PazTape1", (-3.0, 0.9, -2.9), "maestranza_paz_tape_1", paper_scale=0.65,
 k.container("RadioCabinet", (4.4, 0.0, -2.2), "maestranza_a5_gabinete", kind="cabinet", mat="metal", item_ids=("maestranza_bateria_radio",), counts=(1,),
             required_flag="unlocked:maestranza_sello_azul", reach=1.3)
 k.container("SupplyCabinet", (4.4, 0.0, 0.2), "maestranza_a6_armario", item_ids=("handroll", "ammo_9mm"), counts=(1, 10),
-            required_flag="unlocked:maestranza_sello_azul", reach=1.3)
+            required_flag="unlocked:maestranza_sello_azul", kind="cabinet", mat="metal", reach=1.3)
 k.pickup("GuardSniperRifle", (3.0, 0.72, 2.6), "sniper_rifle", rot=(0, 0.5, 0), sets_flag="found:sniper_rifle")
 k.pickup("ShotgunAmmo", (3.8, 0.0, 1.6), "ammo_shells", 4)
 k.infected("Guard", (0.8, 0.05, 1.5), yaw=-1.0, kind="infected_worker")

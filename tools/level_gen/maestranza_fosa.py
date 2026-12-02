@@ -8,12 +8,12 @@ me = "maestranza_fosa"
 link(k, me, "W", -0.5, "maestranza_cuarto_herramientas", prompt="VOLVER")
 link(k, me, "W", 2.5, "maestranza_taller", prompt="SUBIR", marker="TALLER")
 link(k, me, "E", 0.0, "patio_herramientas", prompt="ABRIR COMPUERTA", lock_id="maestranza_atajo_fosa", one_way=True, origin=True, marker="PATIO DE HERRAMIENTAS")
-k.container("InspectionLog", (-6.5, 0.0, 3.8), "maestranza_c4_registro", item_ids=("eje_oxidado",), counts=(1,), reach=1.3)
+k.container("InspectionLog", (-6.5, 0.0, 3.8), "maestranza_c4_registro", item_ids=("eje_oxidado",), counts=(1,), kind="drawers", reach=1.3)
 k.label("LogLabel", "Details", (-6.5, 1.5, 4.4), "REGISTRO DE FOSA", 16, (0.85, 0.78, 0.6), rot=(0, math.pi, 0))
 fuse(k, "ServiceGrate", (6.5, 0.0, 3.8), "maestranza_c5_reja", unlock_id="maestranza_reja_fosa", prompt="USAR MANIJA",
      missing="Una reja de mantenimiento con un eje cuadrado sin manija. Hace falta una manija.",
      solved="La manija gira. La reja de mantenimiento se abre con un chirrido.")
-k.container("GridBox", (8.2, 0.0, 2.6), "maestranza_c5_caja_b", item_ids=("maestranza_fusible_b",), counts=(1,), required_flag="unlocked:maestranza_reja_fosa", reach=1.3)
+k.container("GridBox", (8.2, 0.0, 2.6), "maestranza_c5_caja_b", item_ids=("maestranza_fusible_b",), counts=(1,), required_flag="unlocked:maestranza_reja_fosa", kind="toolbox", reach=1.3)
 k.label("GridBoxLabel", "Details", (8.2, 1.5, 3.1), "CIRCUITO B", 16, (0.85, 0.78, 0.6), rot=(0, math.pi, 0))
 fuse(k, "ServicePanel", (0.5, 0.0, 3.8), "maestranza_c7_panel", unlock_id="maestranza_panel_fosa", required_flag="unlocked:maestranza_energia",
      prompt="ABRIR PANEL", missing="El panel de mantenimiento tiene una cerradura con la placa «PANEL FOSA». Falta la llave.",
