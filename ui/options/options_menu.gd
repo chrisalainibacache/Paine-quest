@@ -4,6 +4,7 @@ extends Control
 
 const CREDITS_SCENE := preload("res://ui/title/credits_screen.tscn")
 const STORE_LINKS_PATH := "res://data/store_links.tres"
+const SOLUTION_PANEL := preload("res://ui/options/solucion_panel.gd")
 
 @onready var sfx_slider: HSlider = $Panel/Layout/SfxRow/Slider
 @onready var music_slider: HSlider = $Panel/Layout/MusicRow/Slider
@@ -27,6 +28,16 @@ func _ready() -> void:
     $Panel/Layout/Buttons/Privacy.pressed.connect(_open_privacy)
     $Panel/Layout/Buttons/Terms.pressed.connect(_open_terms)
     $Panel/Layout/Buttons/Close.pressed.connect(close)
+    # TEMPORAL (pruebas): hoja de soluciones de los puzles.
+    var solution: Control = SOLUTION_PANEL.new()
+    add_child(solution)
+    var solution_button := Button.new()
+    solution_button.text = "SOLUCIÓN DE LOS PUZLES (PRUEBA)"
+    solution_button.custom_minimum_size = Vector2(0, 56)
+    solution_button.focus_mode = Control.FOCUS_NONE
+    solution_button.pressed.connect(solution.call.bind("open"))
+    $Panel/Layout.add_child(solution_button)
+    $Panel/Layout.move_child(solution_button, $Panel/Layout/DoorMarkers.get_index() + 1)
 
 
 func open() -> void:
