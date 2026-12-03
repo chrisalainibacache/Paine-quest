@@ -413,6 +413,18 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 
 ## 5. Armas (solo armas de fuego)
 
+**Reparto por capítulo (rediseño de puzles V2, decisión de diseño):** menos puzles y todos con sentido (1 obligatorio + 1 opcional por capítulo), objetos importantes sobre muebles reconocibles y a la vista, nada importante en el piso.
+| Capítulo | Arma | Dónde | Candado |
+|---|---|---|---|
+| 1 Estación | Pistola 9 mm | Mesón de la boletería | Ninguno |
+| 1 Estación | Mauser C96 (+9 mm) | Caja fuerte de la boletería (herencia del jefe) | Código 0712 (opcional) |
+| 2 Las vías | Escopeta | Portaequipaje del vagón, sobre el asiento del carabinero | Ninguno |
+| 3 Buin | Metralleta (fusil de asalto) | Armero del control militar | Caja de mando 2100 |
+| 4 Maestranza | Rifle de francotirador | Armero de la garita | Llave que da Tomás al ayudarlo (opcional) |
+| 5 Centro de Nos | Bazuca | Vagón precintado de la escolta | Palancas aislar → liberar → confirmar (opcional) |
+El lanzagranadas sale de la campaña y queda solo en la sala de prueba del jefe (`JEFE · PRUEBA`). Máximo un arma grande por capítulo.
+
+
 Decisión: **nada de cuerpo a cuerpo ni barra de cambio rápido**. Como en RE: el arma se
 elige desde la mochila (EQUIPAR); cada arma guarda las balas de su cargador.
 **Isabella empieza sin arma ni munición**; encuentra las armas progresivamente durante el recorrido. Modelos de dos

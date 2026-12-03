@@ -1191,20 +1191,17 @@ func _puzzle_interactables() -> void:
 func _p15_station_puzzles() -> void:
     var safe_data: PuzzleData = load("res://data/puzzles/station_safe.tres") as PuzzleData
     var fuse_data: PuzzleData = load("res://data/puzzles/station_fuses.tres") as PuzzleData
-    var lever_data: PuzzleData = load("res://data/puzzles/station_levers.tres") as PuzzleData
-    var cistern_data: PuzzleData = load("res://data/puzzles/station_cistern.tres") as PuzzleData
     var locker_data: PuzzleData = load("res://data/puzzles/station_gate_locker.tres") as PuzzleData
     _check(safe_data != null and safe_data.is_valid() and safe_data.code == "0712",
         "P15: caja fuerte valida el código 0712")
     _check(fuse_data != null and fuse_data.is_valid()
         and fuse_data.required_items == PackedStringArray(["fuse_station_a", "fuse_station_b"]),
         "P15: tablero requiere los dos fusibles de 10 A")
-    _check(lever_data != null and lever_data.is_valid()
-        and lever_data.sequence == PackedStringArray(["diversion", "free", "lock"]),
-        "P15: palancas siguen el orden 2, 1, 3 de la copia del diagrama")
-    _check(cistern_data != null and cistern_data.is_valid()
-        and locker_data != null and locker_data.is_valid(),
-        "P15: caja de fusibles del baño y cajón de la mesa de Raúl tienen recursos válidos")
+    _check(locker_data != null and locker_data.is_valid(),
+        "P15: el cajón de la mesa de Raúl tiene recurso válido")
+    _check(not FileAccess.file_exists("res://data/puzzles/station_cistern.tres")
+        and not FileAccess.file_exists("res://data/puzzles/station_levers.tres"),
+        "P15: la cisterna y las palancas de la cabina ya no son puzles")
 
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
     _check(VendingNoise.attenuate_footstep_radius(4.0) == 4.0,
@@ -1214,28 +1211,40 @@ func _p15_station_puzzles() -> void:
         "P15: el zumbido de máquina atenúa el radio de los pasos al 25 por ciento")
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
 
-    # La salida del capítulo 1 es la reja de la rampa: candado (gate_key) + pluma arriba (unlocked:station_cabina).
+    # La salida del capítulo 1 es la reja de la rampa: candado (gate_key) + energía (la pluma sube sola).
     var chapter_exit = (load("res://levels/kit/interact/chapter_exit.gd") as GDScript).new()  # sin tipo: el script no declara class_name
-    chapter_exit.required_flags = PackedStringArray(["unlocked:station_cabina"])
+    chapter_exit.required_flags = PackedStringArray(["unlocked:station_power"])
     chapter_exit.key_item = KEY
     chapter_exit.lock_id = "gate_south"
-    _check(not chapter_exit.requirements_met(), "P15: la salida rechaza una estación con la pluma abajo")
+    _check(not chapter_exit.requirements_met(), "P15: la salida rechaza una estación sin energía")
     GameState.set_flag("unlocked:station_power")
-    _check(not chapter_exit.requirements_met(), "P15: la energía sola no sube la pluma")
-    GameState.set_flag("unlocked:station_cabina")
-    _check(chapter_exit.requirements_met(), "P15: las palancas resueltas (pluma arriba) habilitan la salida")
+    _check(chapter_exit.requirements_met(), "P15: con energía (pluma arriba) la salida se habilita")
     _check(chapter_exit.key_item.id == "gate_key" and chapter_exit.lock_id == "gate_south"
         and not GameState.has_flag("unlocked:gate_south"),
         "P15: el candado de la reja sigue cerrado hasta usar la llave del portón")
     GameState.flags.erase("unlocked:station_power")
-    GameState.flags.erase("unlocked:station_cabina")
     chapter_exit.free()
     var south_room := (load(SOUTH_PLATFORM) as PackedScene).instantiate()
     var track_exit: Node = south_room.get_node("Interactables/TrackExit")
     _check(track_exit.key_item == KEY and track_exit.lock_id == "gate_south"
-        and track_exit.required_flags == PackedStringArray(["unlocked:station_cabina"]),
-        "P15: TrackExit del andén sur pide candado (gate_key) y pluma arriba")
+        and track_exit.required_flags == PackedStringArray(["unlocked:station_power"]),
+        "P15: TrackExit del andén sur pide candado (gate_key) y energía")
     south_room.free()
+    # Reparto del capítulo 1: el fusible A está en la bodega (con la llave), el B en el escritorio del jefe, el Mauser en la caja fuerte.
+    var storeroom := (load("res://levels/station/storeroom.tscn") as PackedScene).instantiate()
+    var drawer: Node = storeroom.get_node("Interactables/TableDrawer")
+    _check("fuse_station_a" in drawer.content_item_ids and "gate_key" in drawer.content_item_ids,
+        "P15: el cajón de la bodega guarda el fusible A y la llave del portón")
+    storeroom.free()
+    var office := (load("res://levels/station/oficina_jefe.tscn") as PackedScene).instantiate()
+    var desk: Node = office.get_node("Interactables/ChiefDeskDrawer")
+    _check("fuse_station_b" in desk.content_item_ids and desk.key_item == null,
+        "P15: el cajón del jefe guarda el fusible B y no pide llave")
+    office.free()
+    var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()
+    var safe_box: Node = ticket.get_node("Interactables/SafeContents")
+    _check("mauser" in safe_box.content_item_ids, "P15: la caja fuerte guarda el Mauser")
+    ticket.free()
 
 
 ## P12-c: combinar consume ambos componentes y entrega el resultado una sola vez.

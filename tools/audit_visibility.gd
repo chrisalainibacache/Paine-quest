@@ -173,7 +173,12 @@ func _visible(space: PhysicsDirectSpaceState3D, cam: Camera3D, pts: Array, it: I
         q.collision_mask = Check.SIGHT_MASK
         var hit := space.intersect_ray(q)
         # Lo que queda a menos de 0.45 m del punto es parte de la misma puerta (marco, manija, umbral).
-        if not hit.is_empty() and hit.position.distance_to(p) > 0.45 and xf.origin.distance_to(hit.position) < xf.origin.distance_to(p) - 0.3:
+        var own := false
+        if not hit.is_empty():
+            var holder: Node = hit.collider
+            # Marco, manija y umbral de la misma puerta (grupo Doors) no cuentan como tapa hasta 0.8 m del punto.
+            own = holder.get_parent() != null and String(holder.get_parent().name) == "Doors" and hit.position.distance_to(p) < 0.8
+        if not hit.is_empty() and not own and hit.position.distance_to(p) > 0.45 and xf.origin.distance_to(hit.position) < xf.origin.distance_to(p) - 0.3:
             var col: Node = hit.collider
             var label := String(col.name)
             if col.get_parent() != null:
