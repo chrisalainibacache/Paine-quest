@@ -938,23 +938,65 @@ show_if_item = "shed_key"
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.55, -3.17)
+position = Vector3(-3.525, 0.55, -3.17)
 script = ExtResource("2_kit_block")
-size = Vector3(9.3, 1.1, 0.05)
+size = Vector3(2.25, 1.1, 0.05)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.175, 0.55, -3.17)
+script = ExtResource("2_kit_block")
+size = Vector3(1.55, 1.1, 0.05)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="DadoMidN_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(3.65, 0.55, -3.17)
+script = ExtResource("2_kit_block")
+size = Vector3(2, 1.1, 0.05)
 surface = ExtResource("6_wood")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 1.12, -3.15)
+position = Vector3(-3.525, 1.12, -3.15)
 script = ExtResource("2_kit_block")
-size = Vector3(9.3, 0.06, 0.09)
+size = Vector3(2.25, 0.06, 0.09)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="DadoCapN_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.175, 1.12, -3.15)
+script = ExtResource("2_kit_block")
+size = Vector3(1.55, 0.06, 0.09)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="DadoCapN_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(3.65, 1.12, -3.15)
+script = ExtResource("2_kit_block")
+size = Vector3(2, 0.06, 0.09)
 surface = ExtResource("6_wood")
 solid = false
 
 [node name="BaseN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.07, -3.15)
+position = Vector3(-3.525, 0.07, -3.15)
 script = ExtResource("2_kit_block")
-size = Vector3(9.3, 0.14, 0.09)
+size = Vector3(2.25, 0.14, 0.09)
+surface = ExtResource("4_concrete_wal")
+solid = false
+
+[node name="BaseN_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.175, 0.07, -3.15)
+script = ExtResource("2_kit_block")
+size = Vector3(1.55, 0.14, 0.09)
+surface = ExtResource("4_concrete_wal")
+solid = false
+
+[node name="BaseN_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(3.65, 0.07, -3.15)
+script = ExtResource("2_kit_block")
+size = Vector3(2, 0.14, 0.09)
 surface = ExtResource("4_concrete_wal")
 solid = false
 
@@ -1019,100 +1061,6 @@ position = Vector3(2.8, 1.9, 3.155)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 3.8, 0.06)
 surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Window0" type="MeshInstance3D" parent="Detail"]
-position = Vector3(-2.82, 2.2, -3.1)
-mesh = SubResource("BoxMesh_12")
-material_override = ExtResource("30_window_glow")
-
-[node name="Sill0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.82, 1.65, -3.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.08, 0.16)
-surface = ExtResource("6_wood")
-solid = false
-
-[node name="Lintel0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.82, 2.78, -3.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.1, 0.16)
-surface = ExtResource("6_wood")
-solid = false
-
-[node name="Bar0_0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-3.27, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar0_1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.97, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar0_2" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.67, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar0_3" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.37, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Window2" type="MeshInstance3D" parent="Detail"]
-position = Vector3(3.29, 2.2, -3.1)
-mesh = SubResource("BoxMesh_13")
-material_override = ExtResource("30_window_glow")
-
-[node name="Sill2" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.29, 1.65, -3.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.08, 0.16)
-surface = ExtResource("6_wood")
-solid = false
-
-[node name="Lintel2" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.29, 2.78, -3.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.1, 0.16)
-surface = ExtResource("6_wood")
-solid = false
-
-[node name="Bar2_0" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.84, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar2_1" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.14, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar2_2" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.44, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="Bar2_3" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.74, 2.2, -3.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("8_metal")
 solid = false
 
 [node name="Seam1" type="StaticBody3D" parent="Detail"]

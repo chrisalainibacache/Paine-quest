@@ -1114,35 +1114,70 @@ surface = ExtResource("4_concrete_wal")
 solid = false
 
 [node name="DadoMidS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.55, 4.17)
+position = Vector3(-4.55, 0.55, 4.17)
 script = ExtResource("2_kit_block")
-size = Vector3(12.3, 1.1, 0.05)
+size = Vector3(3.2, 1.1, 0.05)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="DadoMidS_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.5, 0.55, 4.17)
+script = ExtResource("2_kit_block")
+size = Vector3(3.1, 1.1, 0.05)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="DadoMidS_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(5.05, 0.55, 4.17)
+script = ExtResource("2_kit_block")
+size = Vector3(2.2, 1.1, 0.05)
 surface = ExtResource("7_wood")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 1.12, 4.15)
+position = Vector3(-4.55, 1.12, 4.15)
 script = ExtResource("2_kit_block")
-size = Vector3(12.3, 0.06, 0.09)
+size = Vector3(3.2, 0.06, 0.09)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="DadoCapS_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.5, 1.12, 4.15)
+script = ExtResource("2_kit_block")
+size = Vector3(3.1, 0.06, 0.09)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="DadoCapS_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(5.05, 1.12, 4.15)
+script = ExtResource("2_kit_block")
+size = Vector3(2.2, 0.06, 0.09)
 surface = ExtResource("7_wood")
 solid = false
 
 [node name="BaseS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.07, 4.15)
+position = Vector3(-4.55, 0.07, 4.15)
 script = ExtResource("2_kit_block")
-size = Vector3(12.3, 0.14, 0.09)
+size = Vector3(3.2, 0.14, 0.09)
+surface = ExtResource("4_concrete_wal")
+solid = false
+
+[node name="BaseS_2" type="StaticBody3D" parent="Detail"]
+position = Vector3(0.5, 0.07, 4.15)
+script = ExtResource("2_kit_block")
+size = Vector3(3.1, 0.14, 0.09)
+surface = ExtResource("4_concrete_wal")
+solid = false
+
+[node name="BaseS_3" type="StaticBody3D" parent="Detail"]
+position = Vector3(5.05, 0.07, 4.15)
+script = ExtResource("2_kit_block")
+size = Vector3(2.2, 0.14, 0.09)
 surface = ExtResource("4_concrete_wal")
 solid = false
 
 [node name="PilasterS0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-4.7, 2.4, 4.155)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.8, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterS1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-1.7, 2.4, 4.155)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 4.8, 0.06)
 surface = ExtResource("4_concrete_wal")

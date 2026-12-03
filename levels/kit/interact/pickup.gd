@@ -38,8 +38,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
     _time += delta
     var pulse := pow(maxf(sin(_time * 2.2), 0.0), 6.0)
-    _glint.scale = Vector3.ONE * (0.4 + pulse * 0.8)
-    _glint.visible = pulse > 0.02
+    # Siempre visible (más grande) para que un ítem chico se note desde la cámara fija; pulsa más fuerte cada tanto.
+    _glint.scale = Vector3.ONE * (0.9 + pulse * 0.9)
 
 
 func interact(player: Player) -> void:
@@ -84,7 +84,7 @@ func _flag_key() -> String:
 
 func _make_glint() -> MeshInstance3D:
     var quad := QuadMesh.new()
-    quad.size = Vector2(0.22, 0.22)
+    quad.size = Vector2(0.34, 0.34)
     var gradient := Gradient.new()
     gradient.set_color(0, Color(1.0, 0.95, 0.75, 1.0))
     gradient.set_color(1, Color(1.0, 0.9, 0.6, 0.0))
@@ -106,5 +106,5 @@ func _make_glint() -> MeshInstance3D:
     glint.mesh = quad
     glint.material_override = material
     glint.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    glint.position = Vector3(0, 0.08, 0)
+    glint.position = Vector3(0, 0.1, 0)
     return glint

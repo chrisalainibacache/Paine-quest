@@ -353,7 +353,79 @@ class Kit:
 
     def save(self, path):
         self._clear_approaches()
+        self._open_door_gaps()
         self.s.save(path)
+
+    def _open_door_gaps(self, margin=0.3):
+        """El zócalo, la moldura, el rodapié, las pilastras, las ventanas y los faroles de detail.dress corren por todo el muro y se
+        cruzaban con las puertas (las dejaban «cortadas» o tapadas). Aquí se parten o se quitan donde hay una puerta en un muro N/S."""
+        import re
+        vec_re = re.compile(r"Vector3\(([-0-9.e]+), ([-0-9.e]+), ([-0-9.e]+)\)")
+
+        def vec(props, key):
+            m = vec_re.search(str(props.get(key, "")))
+            return tuple(float(g) for g in m.groups()) if m else None
+
+        gaps = []   # (x0, x1, z) de cada puerta dibujada en un muro a lo largo de X
+        for header, props in self.s.nodes:
+            if re.match(r'\[node name="[^"]*Panel"[^\]]*parent="Doors"', header):
+                pos, size = vec(props, "position"), vec(props, "size")
+                if pos and size and size[0] >= size[2]:
+                    gaps.append((pos[0] - size[0] / 2 - margin, pos[0] + size[0] / 2 + margin, pos[2]))
+        if not gaps:
+            return
+
+        def near(z, tol=0.45):
+            return [(a, b) for a, b, gz in gaps if abs(gz - z) < tol]
+
+        def hits(x, half, z):
+            return any(x + half > a and x - half < b for a, b in near(z))
+
+        windows_out = set()
+        for header, props in self.s.nodes:
+            m = re.match(r'\[node name="Window(\d+)"[^\]]*parent="Detail"', header)
+            pos = vec(props, "position")
+            if m and pos and hits(pos[0], 0.8, pos[2]):
+                windows_out.add(m.group(1))
+        kept = []
+        for header, props in self.s.nodes:
+            nm = re.match(r'\[node name="([^"]+)"[^\]]*parent="Detail"', header)
+            pos = vec(props, "position")
+            if not nm or not pos:
+                kept.append((header, props))
+                continue
+            name = nm.group(1)
+            wm = re.match(r"(?:Window|Sill|Lintel)(\d+)$|Bar(\d+)_\d+$", name)
+            if wm and (wm.group(1) or wm.group(2)) in windows_out:
+                continue
+            if re.match(r"Pilaster[NS]\d+$", name) and hits(pos[0], 0.15, pos[2]):
+                continue
+            if re.match(r"WallLantern\d+$", name) and hits(pos[0], 0.3, pos[2]):
+                continue
+            if re.match(r"Conduit\d+$", name) and hits(pos[0], 0.05, pos[2]):
+                continue
+            if re.match(r"(DadoMid|DadoCap|Base)[NS]$", name):
+                size = vec(props, "size")
+                cuts = sorted(near(pos[2]))
+                if size and cuts:
+                    lo, hi = pos[0] - size[0] / 2, pos[0] + size[0] / 2
+                    segs, cur = [], lo
+                    for a, b in cuts:
+                        if a > cur:
+                            segs.append((cur, min(a, hi)))
+                        cur = max(cur, b)
+                    if cur < hi:
+                        segs.append((cur, hi))
+                    for i, (a, b) in enumerate(segs):
+                        if b - a < 0.25:
+                            continue
+                        np = dict(props)
+                        np["position"] = v3(((a + b) / 2, pos[1], pos[2]))
+                        np["size"] = v3((b - a, size[1], size[2]))
+                        kept.append((header.replace('name="%s"' % name, 'name="%s%s"' % (name, "" if i == 0 else "_%d" % (i + 1)), 1), np))
+                    continue
+            kept.append((header, props))
+        self.s.nodes = kept
 
     def _clear_approaches(self, radius=1.8):
         """Quita el relleno de detail.dress y de las salas de Maestranza (Extra<n>, Fill<n>) que quedó a menos de `radius` m de una puerta, aparición o interactuable:
