@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Patio de maniobras (22 x 16): arena del jefe del patio. Vagones como cobertura (la embestida contra un vagón lo aturde y recibe doble daño).
 # Tras vencerlo, la mujer de la chaqueta verde aplaude (applause_scene.gd), el portón de vuelta se reabre y se puede seguir por la vía.

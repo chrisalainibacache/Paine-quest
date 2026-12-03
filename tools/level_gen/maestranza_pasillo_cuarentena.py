@@ -1,7 +1,8 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
-# Pasillo de cuarentena (22 x 5, techo 4,6): ala B, sello rojo. Control con llave y tres palancas (ventilación, rejas, cierre).
+# Pasillo de cuarentena (22 x 5, techo 4,6): ala B, sello rojo. El control de cuarentena (cinta amarilla) se abre con la llave de cinta amarilla y da el sello rojo directo.
 # El vagón del Centro de Nos sigue sellado: solo se ve su costado y el precinto intacto. Pasarela técnica a 1,6 m al sur.
 k = new_room("MaestranzaPasilloCuarentena", "Pasillo de cuarentena", 22.0, 5.0, 4.6, ambience="underpass", wall="concrete_wall", wainscot="paint_red")
 me = "maestranza_pasillo_cuarentena"
@@ -19,27 +20,20 @@ k.examine("Seal", (5.6, 0.0, -1.6), ["El precinto lleva el número de serie inta
           "No hay golpes recientes ni daños en el sello. Nadie ha autorizado una inspección."], reach=1.3)
 k.note("ClosureOrder", (-2.6, 0.9, -2.0), "maestranza_closure_order", paper_scale=0.72)
 k.note("SurveillanceReport", (8.4, 0.9, -2.0), "maestranza_surveillance_report", paper_scale=0.72)
-fuse(k, "QuarantineControl", (-4.0, 0.0, -2.0), "maestranza_b4_control", unlock_id="maestranza_control_cuarentena", prompt="ABRIR CONTROL",
+qp = fix(k, "N", -4.0, "QuarantineControlPanel", "CONTROL DE CUARENTENA", w=1.2, h=1.9, kind="cabinet", mat="metal")
+k.block("QuarantineTape", "Details", (-4.0, 1.2, -1.87), (1.1, 0.1, 0.02), "safety_yellow", solid=False)       # cinta amarilla sobre el control
+fuse(k, "QuarantineControl", qp, "maestranza_b4_control", unlock_id="maestranza_sello_rojo", prompt="ABRIR CONTROL",
      missing="El control de cuarentena tiene un cerrojo con una cinta amarilla. Falta la llave.",
-     solved="La llave gira. El panel del cierre de cuarentena se enciende.")
-k.interact("ClosureSequence", "lever_sequence", (-5.2, 0.0, -2.0), puzzle=k._puzzle_resource("maestranza_b5_cierre"), reach="1.5")
-lever(k, "LeverRejas", (-6.4, 0.0, -2.0), "maestranza_b5_cierre", "rejas", unlock_id="maestranza_sello_rojo",
-      required_flag="unlocked:maestranza_control_cuarentena", blocked="El panel del cierre está apagado. Hay que abrir el control.", solved="Las rejas bajan una tras otra. Al final del pasillo se enciende un piloto rojo: CIERRE VALIDADO.")
-lever(k, "LeverCierre", (-7.4, 0.0, -2.0), "maestranza_b5_cierre", "cierre", unlock_id="maestranza_sello_rojo",
-      required_flag="unlocked:maestranza_control_cuarentena", blocked="El panel del cierre está apagado. Hay que abrir el control.", solved="Las rejas bajan una tras otra. Al final del pasillo se enciende un piloto rojo: CIERRE VALIDADO.")
-lever(k, "LeverVentilacion", (-8.4, 0.0, -2.0), "maestranza_b5_cierre", "ventilacion", unlock_id="maestranza_sello_rojo",
-      required_flag="unlocked:maestranza_control_cuarentena", blocked="El panel del cierre está apagado. Hay que abrir el control.", solved="Las rejas bajan una tras otra. Al final del pasillo se enciende un piloto rojo: CIERRE VALIDADO.")
-k.examine("ClosureDiagram", (-9.6, 0.0, -2.0), ["Un diagrama rasgado del cierre de cuarentena. Se alcanza a leer: «Nunca bajar las REJAS con el aire viciado adentro».",
-          "Más abajo, subrayado: «El CIERRE va siempre al final»."], reach=1.4)
+     solved="La llave de cinta amarilla gira. El panel de cuarentena se enciende en rojo y escupe una ficha de liberación: SELLO ROJO. Detrás del vidrio, alguien golpea despacio.")
 k.container("SecurityCabinet", (6.6, 0.0, -2.1), "maestranza_b7_gabinete", kind="locker", item_ids=("ammo_rifle", "handroll"), counts=(10, 1),
             required_flag="unlocked:maestranza_dos_sellos", reach=1.3)
 k.infected("Heavy", (-1.0, 0.05, 0.8), yaw=1.2, kind="infected_heavy")
 k.infected("Patient1", (5.0, 0.05, 0.3), yaw=2.6)
 k.infected("Patient2", (-6.0, 0.05, 1.0), yaw=0.2, state="lying", kind="infected_pale")
 hint(k, "LeoSeal", (1.0, 0.0, 0.8),
-     "Leo mira la rejilla de ventilación del techo y se aleja del vagón.",
-     "Primero que salga el aire malo. Lo demás después.",
-     "Abre el control con la llave de cinta amarilla. Palancas: ventilación, rejas y cierre.")
+     "Leo mira el control de la cinta amarilla y se aleja del vagón.",
+     "Esa cinta amarilla es la misma de una llave.",
+     "Abre el control de cuarentena con la llave de cinta amarilla (casillero 07 de la enfermería).")
 vertical.balcony(k, "TechWalk", -9.0, -3.3, 1.1, 2.4, y=1.6, rail_sides="N", columns=True)
 vertical.stairs(k, "TechStairs", -0.6, 1.75, "-x", width=1.1, rise=1.6)
 k.pickup("TechAmmo", (-7.0, 1.6, 1.8), "ammo_shells", 4)

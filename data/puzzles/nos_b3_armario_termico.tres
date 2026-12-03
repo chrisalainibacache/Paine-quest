@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "nos_c3_acoplador"
+id = "nos_b3_armario_termico"
 puzzle_type = 3

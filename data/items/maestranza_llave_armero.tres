@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/key.tscn" id="2_model"]
 
 [resource]
-lock_ids = PackedStringArray("office_desk", "station_cabina_puerta")
 script = ExtResource("1_data")
-id = "office_key"
-display_name = "Llave de servicio"
-description = "Llave del jefe de estación. Abre el cajón de su escritorio y la puerta de la cabina."
+id = "maestranza_llave_armero"
+display_name = "Llave del armero"
+description = "Llave chica con un cordón verde. «ARMERO — GARITA»."
 kind = 3
 max_stack = 1
 heal_amount = 0
 model = ExtResource("2_model")
+lock_ids = PackedStringArray("maestranza_armero")

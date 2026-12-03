@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Fosa de mantenimiento (18 x 9, techo 6,2): ala C. El eje oxidado completa la manivela (manija de la reja) -> fusible B; con luz, el panel
 # y dos palancas (desvío, bloqueo) dan el sello verde. Pasarela de servicio a 2,2 m. Atajo al hub (se abre desde aquí).

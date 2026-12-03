@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="DocumentData" format=3]
-
-[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
-
-[resource]
-script = ExtResource("1_data")
-id = "nos_nota_mantenimiento_quirofano"
-title = "Nota de mantenimiento del quirófano"
-pages = PackedStringArray("TABLERO DE CIERRE — DISTRIBUCIÓN\n\nRanura izquierda: TARJETA DE CIERRE (repuesto en el cajón del tablero de servicio del quirófano).\nRanura derecha: FUSIBLE TÉRMICO 10 A (armario de control térmico, cámara frigorífica).\nNo forzar el soporte con las dos ranuras vacías.")

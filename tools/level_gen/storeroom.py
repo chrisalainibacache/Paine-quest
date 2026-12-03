@@ -41,8 +41,8 @@ k.door_frame("ToSouth", 3.35, 1.0, "z", width=1.1, wall_side=-1, panel="metal")
 # Pestillo interior: se abre desde aquí y queda abierto de los dos lados (atajo de un solo lado).
 k.door("door_bodega_sur", (3.1, 0, 1.0), "res://levels/station/south_platform.tscn", "from_storeroom",
        lock_id="station_bodega_sur", metal_door=True, one_way=True, one_way_origin=True)
-# La llave del candado de la reja de la rampa: en el cajón de la mesa de Raúl.
-k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.2)
+# Cajón de la mesa de Raúl: la llave del portón de la rampa y el fusible A (el otro está en el escritorio del jefe).
+k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key", "fuse_station_a"), counts=(1, 1), reach=1.2)
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
 k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
 k.note("Diary", (3.05, 0.77, 2.2), "stationmaster_diary", paper_rot=(0, 1.4, 0))
@@ -68,7 +68,7 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (1.7, 0.05, -0.2), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa de la bodega. Ahí está la llave del candado.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa de la bodega. Ahí está la llave del candado... y un fusible.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,
              avoid=[(-3.1, 1.6, 0.9), (3.1, 1.0, 0.9), (2.4, -2.2, 1.1),
                     (3.05, 1.85, 1.1), (0.0, 0.7, 1.0), (-1.9, -2.5, 0.8),

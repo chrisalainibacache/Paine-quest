@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Puesto sanitario (14 x 10, techo 4,8): sala segura. Reencuentro con Paz (se abre con dos sellos). Balcón de almacenamiento a 1,8 m.
 k = new_room("MaestranzaPuestoSanitario", "Puesto sanitario", 14.0, 10.0, 4.8, ambience="military", wall="plaster_wall", wainscot="tiles_wall")

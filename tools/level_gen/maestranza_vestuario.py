@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Vestuario (9 x 7, techo 3,8): ala B. El casillero con la etiqueta «REJILLA» guarda la llave de la rejilla de Tomás.
 k = new_room("MaestranzaVestuario", "Vestuario del personal", 9.0, 7.0, 3.8, ambience="service_corridor", wall="plaster_wall", wainscot="olive")

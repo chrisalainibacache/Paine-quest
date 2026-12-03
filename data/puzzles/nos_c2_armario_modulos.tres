@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "maestranza_b5_cierre"
-puzzle_type = 2
-sequence = PackedStringArray("ventilacion", "rejas", "cierre")
+id = "nos_c2_armario_modulos"
+puzzle_type = 3

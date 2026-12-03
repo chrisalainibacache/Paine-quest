@@ -14,15 +14,14 @@ def q(s):
 
 # ---------------- Ítems nuevos ----------------
 ITEMS = [  # id, nombre, descripción, kind (3 llave, 4 componente), modelo de llave, lock_ids (cerraduras que abre la llave)
-    ("maestranza_llave_oficina", "Llave de la oficina", "Llave administrativa con etiqueta de cartón: «ARCHIVADOR — OFICINA / GABINETES GARITA».", 3, True,
-     ("maestranza_archivador_oficina", "maestranza_gabinete_garita")),
-    ("maestranza_sello_goma", "Sello de goma del parte", "Sello manual de goma azul. Sirve para validar el parte administrativo de cierre.", 4, False, ()),
+    ("maestranza_llave_oficina", "Llave de la oficina", "Llave administrativa con etiqueta de cartón: «ADMINISTRACIÓN — OFICINA / GABINETE DE LA RADIO».", 3, True,
+     ("maestranza_puerta_oficina", "maestranza_gabinete_garita")),
     ("maestranza_bateria_radio", "Batería de la radio de guardia", "Batería de 12 V del gabinete de la garita. Alimenta la radio desde la que transmite Paz.", 4, False, ()),
     ("maestranza_llave_cuarentena", "Llave del control de cuarentena", "Llave pequeña con una cinta amarilla. Abre el control del cierre de cuarentena.", 3, True, ()),
     ("maestranza_suero", "Suero", "Una bolsa de suero para una persona con fiebre. Quedó una sola en el armario.", 4, False, ()),
     ("maestranza_llave_rejilla", "Llave de la rejilla", "Llave delgada de latón. Abre la rejilla de servicio del pasillo de cuarentena.", 3, True, ()),
     ("maestranza_fusible_a", "Fusible de circuito A", "Fusible cerámico destinado al circuito A del tablero eléctrico del taller.", 4, False, ()),
-    ("maestranza_fusible_b", "Fusible de circuito B", "Fusible cerámico destinado al circuito B del tablero eléctrico del taller.", 4, False, ()),
+    ("maestranza_llave_armero", "Llave del armero", "Llave chica con un cordón verde. «ARMERO — GARITA».", 3, True, ("maestranza_armero",)),
 ]
 for iid, name, desc, kind, key, locks in ITEMS:
     head = '[gd_resource type="Resource" script_class="ItemData" load_steps=%d format=3]\n\n[ext_resource type="Script" path="res://data/items/item_data.gd" id="1_data"]\n' % (3 if key else 2)
@@ -38,8 +37,8 @@ for iid, name, desc, kind, key, locks in ITEMS:
 # ---------------- Documentos nuevos ----------------
 DOCS = [  # id, título, páginas
     ("maestranza_jorge_diary_2", "Diario de Jorge — Parte II", [
-        "Jueves, 13:35. El desvío del patio no quedó como lo dejamos. La palanca principal estaba dura. Procedimiento, para que el próximo no improvise: primero se pasa el DESVÍO y recién después se pone el BLOQUEO. Si se bloquea antes, la aguja queda a medio camino y hay que desarmar todo.",
-        "El patio tiene más de una salida, aunque desde la caseta no se distinguen todas. La vía lateral permite rodear la zona de maniobras y volver hacia los talleres. No sé quién estuvo trabajando después de mi turno. Me preocupa que hayan dejado el desvío en una posición distinta. Si regreso, quiero revisar todo antes de poner un tren en movimiento."]),
+        "Jueves, 13:35. El desvío del patio no quedó como lo dejamos. Las palancas de la fosa amanecieron cortadas con esmeril, a ras del fierro. Nadie de mantenimiento fue. Dejé el aviso en la caseta, pero dudo que lo lean: ahora todos tienen la cabeza en otra parte.",
+        "El patio tiene más de una salida, aunque desde la caseta no se distinguen todas. La vía lateral permite rodear la zona de maniobras y volver hacia los talleres. No sé quién estuvo trabajando después de mi turno. Quien cortó las palancas quería asegurarse de que ningún tren saliera de aquí. Si regreso, quiero revisar todo antes de poner un tren en movimiento."]),
     ("maestranza_worker_testimony", "Testimonio de un operario", [
         "Testimonio de un operario (anotado por Paz, sábado 15:40). «La vi al fondo, detrás del vidrio. Pelo gris recogido, chaqueta verde oliva. No parecía perdida: miraba como si esperara a alguien. Cuando el infectado salió, se apartó para dejarla pasar. Me escondí antes de verle la cara.»"]),
     ("maestranza_tomas_file", "Ficha médica — Tomás Muñoz", [
@@ -70,18 +69,14 @@ def puzzle(pid, ptype, **kw):
     if "items" in kw: lines.append("required_items = PackedStringArray(%s)" % ", ".join('"%s"' % s for s in kw["items"]))
     w("data/puzzles/%s.tres" % pid, "\n".join(lines) + "\n")
 
-CONTAINERS = ["a1_llaves", "a2_archivador", "a5_gabinete", "a6_armario", "b1_casillero", "b2_armario", "b3_rejilla", "b7_gabinete",
-              "b8_tomas_premio", "v1_casillero_luz", "c1_incidencias", "c2_componentes", "c3_herramientas", "c4_registro", "c5_caja_b",
+CONTAINERS = ["a1_llaves", "a5_gabinete", "a7_armero", "b1_casillero", "b2_armario", "b3_rejilla", "b7_gabinete",
+              "b8_tomas_premio", "v1_casillero_luz", "c1_incidencias", "c2_componentes", "c3_herramientas",
               "c8_altillo", "h0_archivador", "p1_ficha"]
 for c in CONTAINERS:
     puzzle("maestranza_" + c, 3)
 puzzle("maestranza_a3_control", 0, code="0427")
-puzzle("maestranza_a4_validar", 1, items=["maestranza_sello_goma"])
 puzzle("maestranza_a5_radio", 1, items=["maestranza_bateria_radio"])
 puzzle("maestranza_b4_control", 1, items=["maestranza_llave_cuarentena"])
-puzzle("maestranza_b5_cierre", 2, sequence=["ventilacion", "rejas", "cierre"])
 puzzle("maestranza_b6_tomas", 1, items=["maestranza_suero"])
-puzzle("maestranza_c5_reja", 1, items=["manija_reja"])
-puzzle("maestranza_c6_tablero", 1, items=["maestranza_fusible_a", "maestranza_fusible_b"])
-puzzle("maestranza_c7_desvio", 2, sequence=["desvio", "bloqueo"])
+puzzle("maestranza_c6_tablero", 1, items=["maestranza_fusible_a"])
 print("datos maestranza ok")

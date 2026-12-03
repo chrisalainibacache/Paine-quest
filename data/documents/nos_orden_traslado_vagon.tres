@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_orden_traslado_vagon"
 title = "Orden de traslado"
-pages = PackedStringArray("ORDEN DE TRASLADO — COCHE DE SERVICIO\nViernes, 05:58.\n\nEl contenedor de muestra viaja bajo sello independiente. No abrir el vagón en andén ni durante el trayecto.\nEl receptor autorizado debe abandonar el coche antes de la inspección final.\nSi el precinto aparece roto, registrar el contenedor y avisar a Control.\nNo intentar recuperar material derramado sin protección.")
+pages = PackedStringArray("ORDEN DE TRASLADO — COCHE DE SERVICIO\nViernes, 05:58.\n\nEl contenedor de muestra viaja bajo sello independiente. No abrir el vagón en andén ni durante el trayecto.\nEl receptor autorizado debe abandonar el coche antes de la inspección final.\nSi el precinto aparece roto, registrar el contenedor y avisar a Control.\nNo intentar recuperar material derramado sin protección.\nMaterial de escolta a bordo: no retirar sin orden.")

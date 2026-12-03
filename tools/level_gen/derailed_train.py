@@ -51,9 +51,9 @@ k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada con
 k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga se metió a la fuerza en el túnel. Por aquí no se puede pasar.", "Tendré que cruzar por dentro del coche de pasajeros."], reach=1.3)
 k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))
 # Ala A: la locomotora (cabina de inspección). Ala B/C: se llega por el coche de pasajeros y el costado del convoy.
-k.door("ToLocomotive", (-3.2, 0, -0.6), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="COMBUSTIBLE")
+k.door("ToLocomotive", (-3.2, 0, -0.3), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="COMBUSTIBLE")
 # Retorno desde la pasarela del convoy: solo se abre desde el otro lado (atajo).
-k.door("ToWalkway", (-8.4, 0, -0.8), T % "pasarela_convoy", "from_hub", prompt="SUBIR", reach=1.3,
+k.door("ToWalkway", (-8.4, 0, -0.3), T % "pasarela_convoy", "from_hub", prompt="SUBIR", reach=1.3,
        lock_id="tracks_shortcut_walkway", one_way=True, one_way_origin=False, metal_door=True)
 # El mapa de la zona está en el equipaje del coche, al inicio del recorrido (REGISTRAR), no en el piso.
 # La maleta se ve en vivo (Interactables) aunque el fondo esté prerenderizado.

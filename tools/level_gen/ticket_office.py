@@ -38,23 +38,23 @@ k.door_frame("ToCorridor", 4.0, -0.6, "z", width=1.0, wall_side=-1)
 k.label("CorridorSign", "Office", (3.95, 1.75, -0.6), "JEFATURA", 26, (0.8, 0.75, 0.6), rot=(0, -math.pi / 2, 0))
 k.door("DoorToWaitingRoom", (1.7, 0, 3.1), "res://levels/station/waiting_room.tscn", "from_ticket_office", prompt="VOLVER")
 k.door("DoorToCorridor", (3.6, 0, -0.6), "res://levels/station/oficina_jefe.tscn", "from_ticket_office", marker="JEFATURA")
-k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office",
-       key="office_key", lock_id="station_cabina_puerta",
-       locked_text="La puerta de la cabina tiene chapa. Se abre con la llave de servicio del jefe.")
+k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office")
 k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_flag="found:pistol")
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0))
-# Caja fuerte (frente en z=-2.35): la cerradura manda mientras esté cerrada; ya abierta, el contenido (izquierda) y la copia del diagrama
-# (derecha) se eligen parándose a un lado (el penalty de foco evita que tapen a la cerradura).
+# Caja fuerte (frente en z=-2.35): la cerradura manda mientras esté cerrada; la nota de Rosa (pista del código) va encima.
 k.code_lock("SafeCode", (2.8, 0, -2.5), "station_safe", unlock_id="station_safe", reach=1.2,
-            failed_text="No. La perilla vuelve a cero.", solved_text="La caja fuerte se abre. Adentro hay balas y una hoja doblada.")
+            failed_text="No. La perilla vuelve a cero.", solved_text="La caja fuerte se abre. Adentro hay una pistola vieja y balas.")
 k.container("SafeContents", (2.55, 0, -2.5), "station_safe",
-            item_ids=("ammo_9mm",), counts=(10,),
+            item_ids=("mauser", "ammo_9mm"), counts=(1, 10),
             required_flag="puzzle:station_safe:code_solved", locked_text="La caja fuerte está cerrada con clave.", reach=1.2, focus_penalty=0.6)
-k.note("SignalDiagram", (3.05, 0.5, -2.35), "station_signal_diagram",
-       required_flag="puzzle:station_safe:code_solved",
-       locked_text="La caja fuerte todavía está cerrada.", reach=0.9, focus_penalty=0.6)
+k.note("SignalDiagram", (2.8, 0.93, -2.65), "station_safe_note", paper_rot=(0, 0.3, 0), reach=1.2, focus_penalty=0.6)
+k.leo_hint("LeoSafe", (2.2, 0, -1.6), [
+    "Leo: Una caja fuerte. Rosa le dejó un papelito encima.",
+    "Leo: Habla de la hora en que volvieron los pasajeros. Está en el libro... y en el reloj.",
+    "Leo: 7:12. Prueba 0712."
+], hide_if="puzzle:station_safe:code_solved")
 k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo."], reach=1.0)
 # Calcomanías.
 k.decal("Bullets", "bullet_holes", (2.8, 2.15, -3.48), 0.9, "+z")
@@ -70,7 +70,7 @@ k.spawn("from_office", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_signal_cabin", (-2.9, 0.05, -2.2), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio del guardia. Rosa dejó aquí sus balas.', 'Leo: Rosa la dejó para alguien. Para ti.', 'Leo: Recoge la pistola y las balas del escritorio del guardia.'], hide_if='found:pistol')
-k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: El jefe tenía las llaves de todo.', 'Leo: Por JEFATURA llegas a la oficina. La bodega está al fondo del pasillo de servicio, desde el andén norte.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: El jefe de estación dejó cosas escondidas por todo el lugar.', 'Leo: Por JEFATURA llegas a la oficina. La bodega está al fondo del pasillo de servicio, desde el andén norte.'], show_if='found:pistol', hide_item='gate_key')
 detail.dress(k, -3.7, 3.7, -3.2, 3.2, H, theme="office", seed=507,
              avoid=[(-0.8, 2.7, 1.3), (-3.25, -0.3, 1.2), (2.8, -2.5, 1.1),
                     (1.7, 3.1, 0.9), (3.6, -0.6, 0.9), (-3.6, -1.2, 0.9)])

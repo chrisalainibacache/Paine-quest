@@ -20,7 +20,7 @@ k.container("ControlConsole", p, "nos_c1_celda", item_ids=("nos_llave_celda",), 
 w, pos = S.next(); p = fix(k, w, pos, "EvacPlan", "PLANO DE EVACUACIÓN — CONTROL / CONSOLA DE SERVICIO", w=1.8, h=1.0, y0=0.9, mat="wood")
 k.examine("EvacPlanNote", p, ["Plano de evacuación: una flecha señala «CONTROL — CONSOLA DE SERVICIO», en esta misma galería."], reach=1.4)
 w, pos = S.next(); p = fix(k, w, pos, "ObservationBox", "COMPARTIMENTO DE OBSERVACIÓN", w=1.2, h=1.4, kind="cabinet", mat="metal")
-k.container("ObservationBox", p, "nos_c_retroceso", item_ids=("ammo_rifle",), counts=(10,), required_flag="unlocked:nos_llave_contencion", reach=1.3)
+k.container("ObservationBox", p, "nos_c_retroceso", item_ids=("ammo_rifle",), counts=(10,), reach=1.3)
 foe(k, "GuardDown", "infected_soldier", "idle", 1); foe(k, "Prisoner", "infected_pale", "lying", 2)
 hint(k, "LeoCells", (0.0, 0.0, 0.8), "Leo se asoma a la consola y olfatea el casillero CONTROL.", "La llave está donde se vigila el paso.",
      "Registra la consola/casillero CONTROL para obtener la llave de celda.")

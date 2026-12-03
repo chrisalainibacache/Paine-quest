@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "station_fuse_inventory"
 title = "Inventario de fusibles"
-pages = PackedStringArray("Tablero de señales: dos fusibles de 10 A.\n\nUno es el de la caja del baño; lo dejamos ahí porque la cisterna gotea encima. Cerrar la llave de paso antes de tocarlo.\n\nEl repuesto está en el cajón inferior del escritorio del jefe (llave de servicio).\n\n— Mantenimiento")
+pages = PackedStringArray("Tablero de señales: dos fusibles de 10 A.\n\nRetirados por el jefe de estación: uno en el cajón de su escritorio y otro en el cajón de la mesa de la bodega.\n\nSin los dos puestos, el tablero no da corriente.\n\n— Mantenimiento")

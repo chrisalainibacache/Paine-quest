@@ -40,15 +40,14 @@ k.door("ToDerailed", (-6.6, 0, 0.0), T % "derailed_train", "from_wagon", prompt=
 k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR", reach=1.2)
 # La llave del maquinista ya no está a la vista: va en un estuche con candado de cinco números = el n.º del tren (16008, de la planilla
 # y de la locomotora). El puzle conserva el id cap2_code_0648 (las banderas guardadas lo usan).
-k.interact("ToolCaseCode", "code_lock", (-3.3, 0, -0.85), puzzle=k._puzzle_resource("cap2_code_0648"), reach="1.3", unlock_id='"tool_case"',
+k.interact("ToolCaseCode", "code_lock", (-3.3, 0.45, -1.1), puzzle=k._puzzle_resource("cap2_code_0648"), reach="1.3", unlock_id='"tool_case"',
            failed_text='"El candado no cede. Son cinco números."', solved_text='"Clic. El estuche del conductor se abre."')
-k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. Candado de cinco números.", "En la tapa, con plumón: “clave = n.º del tren”."], reach=1.2)
-k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key",), counts=(1,),
+k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. Candado de cinco números.", "En la tapa, con plumón: «clave = n.º del tren». La locomotora tenía su número pintado en la cabina."], reach=1.2)
+k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1),
             required_flag="puzzle:cap2_code_0648:code_solved", reach=1.3)
-# Escopeta del carabinero sentado, apoyada junto al asiento.
-k.pickup("CarabinerosShotgun", (-5.5, 0.62, 0.9), "shotgun", rot=(0, 0.7, 0), sets_flag="found:shotgun")
+# Escopeta del carabinero: sobre el portaequipaje norte, encima de su asiento (a la vista).
+k.pickup("CarabinerosShotgun", (-4.5, 2.05, 1.45), "shotgun", rot=(0, 0.7, 0), sets_flag="found:shotgun")
 k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.6, reach=1.3)
-k.pickup("Handroll", (3.3, 0.5, 0.85), "handroll", rot=(0, 0.3, 0))
 k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones."], reach=1.0)
 # Infectados.
 k.infected("Lying", (0.2, 0.05, 0.0), yaw=1.57, state="lying", kind="infected_burnt")

@@ -896,7 +896,6 @@ puzzle = ExtResource("20_nos_b_retroc")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3
-required_flag = "unlocked:nos_llave_atencion"
 
 [node name="Bed0" type="StaticBody3D" parent="Props"]
 position = Vector3(-3, 0.25, -0.5)

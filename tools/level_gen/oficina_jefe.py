@@ -16,7 +16,7 @@ for i, x in enumerate((-2.65, -0.35)):
     for j, z in enumerate((0.35, 1.25)):
         k.block("DeskLeg%d_%d" % (i, j), "Furniture", (x, 0.38, z), (0.08, 0.76, 0.08), "wood")
 k.block("DeskDrawer", "Furniture", (-1.5, 0.55, 0.55), (1.1, 0.3, 0.72), "planks")
-# Armario de personal (aquí está la llave de la cabina): cuerpo, dos hojas con manijas, cornisa y patas.
+# Armario de personal: cuerpo, dos hojas con manijas, cornisa y patas.
 WX, WZ = -4.25, -1.4
 k.block("Wardrobe", "Furniture", (WX, 1.0, WZ), (1.1, 2.0, 0.65), "wood")
 k.block("WardrobeCrown", "Furniture", (WX + 0.04, 2.06, WZ), (1.24, 0.12, 0.76), "planks", solid=False)
@@ -71,20 +71,15 @@ k.spawn("from_ticket_office", (-2.0, 0.05, 3.0), (0, -1))
 k.spawn("from_signal_cabin", (4.0, 0.05, 0.0), (-1, 0))
 k.spawn("from_machine_room", (0.0, 0.05, -3.0), (0, 1))
 k.spawn("start", (-4.0, 0.05, 1.0), (1, 0))
-# Interacción provisional de la oficina; P15-c conecta llaves, fusibles y mapa.
+# Ropero del personal: un vendaje en el abrigo del jefe.
 k.container("StaffWardrobe", (-4.0, 0, -1.4), "station_office_coat",
-            item_ids=("office_key",), counts=(1,), reach=1.3)
-# El mapa va en el estante (abierto, sin llave); el fusible B, en el cajón inferior del escritorio del jefe (con su llave de servicio).
+            item_ids=("handroll",), counts=(1,), reach=1.3)
+# El mapa va en el estante; el fusible B, en el cajón inferior del escritorio del jefe (sin llave).
 k.container("Archive", (3.0, 0, -3.25), "station_office_shelf",
             item_ids=("map_station",), counts=(1,), reach=1.3)
 k.container("ChiefDeskDrawer", (-1.5, 0, 0.1), "station_office_archive",
-            item_ids=("fuse_station_b",), counts=(1,), key_item="office_key", lock_id="office_desk", reach=1.2)
+            item_ids=("fuse_station_b",), counts=(1,), reach=1.2)
 k.note("OfficeInventory", (-0.5, 0.95, 0.7), "station_fuse_inventory", paper_rot=(0, 0.2, 0))
-k.leo_hint("LeoOfficeMap", (-3.8, 0, -1.4), [
-    "Leo: El abrigo del jefe sigue en su armario.",
-    "Leo: El jefe colgaba aquí su abrigo. Revisa los bolsillos.",
-    "Leo: En el abrigo está la llave de servicio. Abre el cajón del escritorio: ahí está el fusible."
-], hide_if="unlocked:office_desk")
 # Decals: 16 manchas y señales de desgaste con causas visibles.
 for i, (x, z, size, seed) in enumerate([
     (-4.2, 2.2, 1.1, 0.2), (-3.2, 1.5, 0.8, 1.1), (-2.0, 0.1, 1.3, 2.0),

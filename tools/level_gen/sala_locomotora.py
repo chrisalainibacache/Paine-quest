@@ -16,12 +16,16 @@ k.spawn("from_hub", (-3.6, 0.05, 0.0), (1, 0))
 # Pasarela de inspección sobre el muro norte (2,1 m) con escalera desde el oeste.
 vertical.balcony(k, "Catwalk", 0.6, 4.3, -3.4, -1.8, y=2.1, rail_sides="SE")
 vertical.stairs(k, "CatwalkStairs", -3.1, -2.6, "+x", width=1.3, rise=2.1)
-# Válvulas de combustible: se cierran en el orden de la placa (2 aislar, 3 cortar, 1 confirmar).
-k.lever_sequence("FuelSequence", (0.0, 0, 3.0), "cap2_fire_valves", reach=1.6)
-for lever_id, x in (("1", -1.6), ("2", 0.0), ("3", 1.6)):
-    k.lever("Valve" + lever_id, (x, 0, 3.0), "cap2_fire_valves", lever_id, unlock_id="tracks_fire_out", reach=1.6,
+# Válvulas de combustible en el muro este (a la vista): se cierran en el orden de la placa (2 alimentación, 3 retorno, 1 purga).
+k.lever_sequence("FuelSequence", (3.0, 0, 0.0), "cap2_fire_valves", reach=1.6)
+for lever_id, z in (("1", -0.9), ("2", 0.0), ("3", 0.9)):
+    k.lever("Valve" + lever_id, (3.6, 0, z), "cap2_fire_valves", lever_id, unlock_id="tracks_fire_out", reach=1.6,
             solved_text="La última válvula cierra. Afuera, el rugido del fuego baja hasta un crepitar.")
-k.note("ServicePlate", (-0.8, 0.9, 2.9), "loco_fuel_plate", paper_scale=0.7, reach=1.7)
+    # Las palancas no tienen malla propia: se dibuja la rueda roja y su número en vivo.
+    k.block("ValveWheel" + lever_id, "Interactables", (3.85, 1.1, z), (0.08, 0.45, 0.45), "paint_red", solid=False)
+    k.label("ValveNum" + lever_id, "Interactables", (3.8, 1.55, z), lever_id, 26, (0.95, 0.9, 0.75), rot=(0, -math.pi / 2, 0))
+k.block("FuelPipe", "Interactables", (3.9, 1.1, 0.0), (0.06, 0.12, 2.4), "rust", solid=False)
+k.note("ServicePlate", (3.75, 1.35, -1.5), "loco_fuel_plate", paper_scale=0.7, reach=1.7)
 k.examine("MaintenanceNote", (2.9, 2.1, -2.6), ["Parte del maquinista, 6:52: la cañería del estanque se cortó con el choque y el petróleo prende la locomotora.", "“Primero aislar, después cortar, al final confirmar.” — J. Muñoz"], reach=1.4)
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(10, 1),
             required_flag="unlocked:tracks_fire_out", reach=1.3,
@@ -29,9 +33,10 @@ k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker
 k.infected("Stoker", (2.4, 0.05, 1.0), yaw=-2.0, kind="infected_worker")
 k.camera("West", (-1.8, 1.5, 0.0), (4.6, 3.0, 6.8), (1.6, 3.0, 3.2), (-2.6, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.6, 3.0, 6.8), (-1.8, 3.0, -3.0), (2.6, 0.5, 0.6), fov=64)
-k.leo_hint("LeoValves", (0.0, 0, 2.5), [
-    "Leo: Jorge dejó el orden escrito.",
-    "Leo: Lee la placa y mueve las válvulas en el orden 2, 3 y 1."])
-detail.dress(k, -4.2, 4.2, -3.2, 3.2, H, theme="storage", seed=601, avoid_rects=[(-3.8, 4.7, -3.6, -1.6)], extra=8)
+k.leo_hint("LeoValves", (2.6, 0, 0.0), [
+    "Leo: Huele a petróleo quemado. Esas tres ruedas rojas cortan el combustible.",
+    "Leo: La placa de al lado dice el orden. No es uno-dos-tres.",
+    "Leo: Dos, tres, uno. Gira la del medio, la de la derecha y la de la izquierda."], hide_if="unlocked:tracks_fire_out")
+detail.dress(k, -4.2, 4.2, -3.2, 3.2, H, theme="storage", seed=601, avoid_rects=[(-3.8, 4.7, -3.6, -1.6), (2.6, 4.4, -1.7, 1.7)], extra=8)
 k.save(REPO + "/levels/tracks/sala_locomotora.tscn")
 print("sala_locomotora ok")

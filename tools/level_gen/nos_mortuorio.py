@@ -15,8 +15,7 @@ sk = loft(k, 2.2, side="E", slab=2.6, name="Upper")
 k.pickup("UpperAmmo", (k._loft[2], 2.2, -2.5), "ammo_rifle", 8)
 S = Slots(k, skip_n=sk)
 w, pos = S.next(); p = fix(k, w, pos, "RegistryDrawer", "REGISTRO CLÍNICO", w=1.2, h=1.0, kind="drawers")
-k.note("GuardedList", wall_pt(w, (p[0], 1.04, p[2]), 0.35), "nos_lista_guardados", paper_scale=0.7, required_flag="unlocked:nos_llave_atencion",
-       locked_text="El cajón del registro clínico no cede. El circuito clínico sigue sin cerrar.")
+k.note("GuardedList", wall_pt(w, (p[0], 1.04, p[2]), 0.35), "nos_lista_guardados", paper_scale=0.7)
 w, pos = S.next(); p = fix(k, w, pos, "TempPanel", "PANEL DE TEMPERATURA", w=1.4, h=1.2, y0=0.9, mat="metal")
 k.examine("TempPanelNote", p, ["Todas las gavetas marcan la misma temperatura. Tres están vacías y sin etiqueta.", "Una cuarta lleva escrita a mano la palabra «guardada»."], reach=1.4)
 w, pos = S.next(); p = fix(k, w, pos, "RadioShelf", "RADIO", w=1.2, h=1.0, mat="wood")
@@ -26,6 +25,6 @@ for i, x in enumerate((-1.0, 0.8, 2.6)):
     k.block("Drawers%d" % i, "Props", (x, 0.6, 0.2), (1.4, 1.2, 0.9), "metal")
 foe(k, "Resting", "infected_pale", "lying", 1); foe(k, "Feeding", None, "feeding", 2)
 hint(k, "LeoMorgue", (0.0, 0.0, 1.5), "Leo se queda inmóvil ante el cajón de registros y maúlla bajo.", "Hay nombres que siguen esperando.",
-     "Después de cerrar el circuito clínico, registra el cajón del mortuorio y lee la lista.")
+     "Registra el cajón del mortuorio y lee la lista de los guardados.")
 cams(k, 2, 1, top=2.2)
 finish(k, me, "infirmary", 913, extra=24, fill=0, windows=False, dir=D)

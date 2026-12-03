@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_data")
 id = "nos_diagrama_transferencia"
-title = "Diagrama de transferencia"
-pages = PackedStringArray("SECUENCIA DE ENCLAVAMIENTO\n\n1. AISLAR.\n2. LIBERAR.\n3. CONFIRMAR.\n\nNo invertir el orden. Si la secuencia falla, volver al primer paso.")
+title = "Protocolo de liberación del vagón"
+pages = PackedStringArray("PROTOCOLO DE LIBERACIÓN DEL VAGÓN DE TRASLADO.\n\n1) AISLAR la línea de contención.\n2) LIBERAR el precinto magnético.\n3) CONFIRMAR en consola.\n\nFuera de este orden, el precinto vuelve a cerrarse. Material de escolta a bordo: no retirar sin orden.")

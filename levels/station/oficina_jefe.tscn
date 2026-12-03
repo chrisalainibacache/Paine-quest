@@ -39,12 +39,10 @@
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="37_container"]
 [ext_resource type="Resource" path="res://data/puzzles/station_office_shelf.tres" id="38_station_offi"]
 [ext_resource type="Resource" path="res://data/puzzles/station_office_archive.tres" id="39_station_offi"]
-[ext_resource type="Resource" path="res://data/items/office_key.tres" id="40_office_key"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="41_note"]
-[ext_resource type="Resource" path="res://data/documents/station_fuse_inventory.tres" id="42_station_fuse"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="43_paper"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="44_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="45_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="40_note"]
+[ext_resource type="Resource" path="res://data/documents/station_fuse_inventory.tres" id="41_station_fuse"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="42_paper"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="43_camera_zone"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1180,7 +1178,7 @@ rotation = Vector3(0, -1.5708, 0)
 position = Vector3(-4, 0, -1.4)
 script = ExtResource("37_container")
 puzzle = ExtResource("36_station_offi")
-content_item_ids = PackedStringArray("office_key")
+content_item_ids = PackedStringArray("handroll")
 counts = PackedInt32Array(1)
 reach = 1.3
 
@@ -1199,23 +1197,15 @@ puzzle = ExtResource("39_station_offi")
 content_item_ids = PackedStringArray("fuse_station_b")
 counts = PackedInt32Array(1)
 reach = 1.2
-key_item = ExtResource("40_office_key")
-lock_id = "office_desk"
 
 [node name="OfficeInventory" type="Node3D" parent="Interactables"]
 position = Vector3(-0.5, 0.95, 0.7)
-script = ExtResource("41_note")
-document = ExtResource("42_station_fuse")
+script = ExtResource("40_note")
+document = ExtResource("41_station_fuse")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/OfficeInventory" instance=ExtResource("43_paper")]
+[node name="Paper" parent="Interactables/OfficeInventory" instance=ExtResource("42_paper")]
 rotation = Vector3(0, 0.2, 0)
-
-[node name="LeoOfficeMap" type="Marker3D" parent="."]
-position = Vector3(-3.8, 0, -1.4)
-script = ExtResource("44_leo_hint")
-lines = PackedStringArray("Leo: El abrigo del jefe sigue en su armario.", "Leo: El jefe colgaba aquí su abrigo. Revisa los bolsillos.", "Leo: En el abrigo está la llave de servicio. Abre el cajón del escritorio: ahí está el fusible.")
-hide_if_flag = "unlocked:office_desk"
 
 [node name="Stain0" parent="Decals" instance=ExtResource("18_decal")]
 position = Vector3(-4.2, 0.014, 2.2)
@@ -1352,7 +1342,7 @@ size = Vector2(1.1, 1.1)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 0)
-script = ExtResource("45_camera_zone")
+script = ExtResource("43_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -1366,7 +1356,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.5, 1.35, 0)
-script = ExtResource("45_camera_zone")
+script = ExtResource("43_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")

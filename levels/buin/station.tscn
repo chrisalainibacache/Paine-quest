@@ -1327,8 +1327,8 @@ camera_priority = 1
 shape = SubResource("BoxShape3D_15")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
-position = Vector3(-4.95, 0.775, -1.45)
-rotation = Vector3(-0.2762, -1.8858, 0)
-fov = 56
+position = Vector3(-3.55, 0.975, 0.35)
+rotation = Vector3(-0.4301, -1.5168, 0)
+fov = 62
 near = 0.1
 far = 60.0

@@ -980,7 +980,6 @@ puzzle = ExtResource("16_nos_c_retroc")
 content_item_ids = PackedStringArray("ammo_rifle")
 counts = PackedInt32Array(10)
 reach = 1.3
-required_flag = "unlocked:nos_llave_contencion"
 
 [node name="Enemies" type="Node3D" parent="."]
 

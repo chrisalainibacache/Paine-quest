@@ -1,15 +1,14 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
-# Cuarto de herramientas (7 x 5, techo 4,2): ala C. Manivela y diario de Jorge (orden del desvío); el altillo (1,5 m) guarda un premio opcional.
+# Cuarto de herramientas (7 x 5, techo 4,2): ala C. Caja de herramientas con cartuchos y el diario de Jorge; el altillo (1,5 m) guarda un premio opcional.
 k = new_room("MaestranzaCuarto", "Cuarto de herramientas", 7.0, 5.0, 4.2, ambience="service_corridor", wall="bricks_wall", wainscot="rust")
 me = "maestranza_cuarto_herramientas"
 link(k, me, "W", 0.8, "maestranza_taller", prompt="VOLVER")
 link(k, me, "E", 0.8, "maestranza_fosa", prompt="SEGUIR", marker="FOSA DE MANTENIMIENTO")
-k.container("ToolChest", (-2.8, 0.0, -1.9), "maestranza_c3_herramientas", item_ids=("manivela",), counts=(1,), kind="toolbox", face="+z", reach=1.3)
+k.container("ToolChest", (-2.8, 0.0, -1.9), "maestranza_c3_herramientas", item_ids=("ammo_shells",), counts=(8,), kind="toolbox", face="+z", reach=1.3)
 k.label("ChestLabel", "Details", (-2.8, 1.5, -2.44), "MANTENIMIENTO", 16, (0.85, 0.78, 0.6))
-k.examine("MechanismSketch", (-0.8, 0.0, -2.1), ["Un dibujo clavado al muro: una manivela con el extremo cuadrado y un eje corto que entra por el otro lado.",
-          "Debajo, con letra apretada: «La manija de la reja de la fosa está incompleta. El eje se quedó en la fosa.»"], reach=1.4)
 k.note("JorgeDiary2", (0.4, 1.04, 1.7), "maestranza_jorge_diary_2", paper_scale=0.7)
 k.block("Table", "Props", (0.4, 0.5, 1.7), (1.6, 1.0, 0.8), "wood")
 k.container("AtticBox", (2.3, 1.5, -1.6), "maestranza_c8_altillo", kind="chest", item_ids=("handroll", "ammo_rifle"), counts=(1, 10), reach=1.3)
@@ -17,8 +16,8 @@ k.infected("Worker1", (0.8, 0.05, -0.4), yaw=-1.0, kind="infected_worker")
 k.infected("Worker2", (-0.2, 0.05, 1.4), yaw=0.9, state="lying", kind="infected_pale")
 hint(k, "LeoTools", (-1.0, 0.0, -0.4),
      "Leo mira la caja alta del altillo.",
-     "La manivela está incompleta; la pieza que falta está en la fosa.",
-     "Registra la caja de herramientas (manivela) y lee el diario de Jorge. El eje está en la fosa.")
+     "Aquí no hay nada que arreglar: solo cosas útiles.",
+     "Registra la caja de herramientas (cartuchos) y lee el diario de Jorge.")
 vertical.balcony(k, "Attic", 0.5, 3.4, -2.4, -0.8, y=1.5, rail_sides="SW", gap=("W", -1.9, -1.0))
 vertical.stairs(k, "AtticStairs", -1.9, -1.45, "+x", width=0.9, rise=1.5)
 # Detalle de pared y rincones (el cuarto es chico: casi no queda muro libre para el relleno automático).

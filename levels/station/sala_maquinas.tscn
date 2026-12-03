@@ -752,7 +752,7 @@ on_energy = 1.1
 [node name="LeoFuses" type="Marker3D" parent="."]
 position = Vector3(0, 0, -3.2)
 script = ExtResource("21_leo_hint")
-lines = PackedStringArray("Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.", "Leo: Una pieza está mojada; la otra, guardada.", "Leo: Un fusible está en la caja del baño y el otro en el cajón del escritorio del jefe.")
+lines = PackedStringArray("Leo: Ese tablero está muerto, Isabella. Le faltan dos piezas.", "Leo: Raúl escribió que escondió fusibles. Uno en su escritorio y otro en la bodega.", "Leo: El cajón del escritorio del jefe y el cajón de la mesa de la bodega. Pon los dos aquí.")
 hide_if_flag = "unlocked:station_power"
 
 [node name="Detail" type="Node3D" parent="."]

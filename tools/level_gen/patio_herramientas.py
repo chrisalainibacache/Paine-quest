@@ -1,12 +1,14 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
+import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Patio de herramientas (24 x 18, techo 7,2): HUB del capítulo 4. Galpón cubierto con tres portones (A guardia/oficina, B enfermería, C taller),
 # el mapa en un archivador y un balcón de mantenimiento a 3,0 m. Puesto sanitario (2 sellos) y portón de maniobras (3 sellos).
 k = new_room("HerramientasHub", "Patio de herramientas", 24.0, 18.0, 7.2, wall="old_bricks_wall", wainscot="rust")
 me = "patio_herramientas"
 link(k, me, "W", -3.0, "maestranza_guardia", prompt="ENTRAR", marker="A · GUARDIA")
-link(k, me, "W", 3.0, "maestranza_oficina", prompt="ENTRAR", marker="A · ADMINISTRACIÓN")
+link(k, me, "W", 3.0, "maestranza_oficina", prompt="ENTRAR", marker="A · ADMINISTRACIÓN", key="maestranza_llave_oficina", lock_id="maestranza_puerta_oficina",
+     locked_text="Administración está cerrada con llave. La de la oficina debe colgar del tablero de llaves de la garita.")
 link(k, me, "S", -4.0, "maestranza_enfermeria", prompt="ENTRAR", marker="B · ENFERMERÍA")
 link(k, me, "S", -8.0, "maestranza_cuarentena_tomas", prompt="ABRIR", marker="OBSERVACIÓN", lock_id="maestranza_atajo_tomas", one_way=True, origin=False)
 link(k, me, "E", 3.0, "maestranza_taller", prompt="ENTRAR", marker="C · TALLER")

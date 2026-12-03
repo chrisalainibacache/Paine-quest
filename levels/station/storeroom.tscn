@@ -511,8 +511,8 @@ one_way_origin = true
 position = Vector3(2.55, 0, 1.6)
 script = ExtResource("15_container")
 puzzle = ExtResource("14_station_gate")
-content_item_ids = PackedStringArray("gate_key")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("gate_key", "fuse_station_a")
+counts = PackedInt32Array(1, 1)
 reach = 1.2
 
 [node name="TableDrawerFront" type="StaticBody3D" parent="Interactables"]
@@ -641,7 +641,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(2.4, 0, 1.55)
 script = ExtResource("37_leo_hint")
-lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: Raúl escribió dónde dejó la llave.", "Leo: Registra el cajón de la mesa de la bodega. Ahí está la llave del candado.")
+lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: Raúl escribió dónde dejó la llave.", "Leo: Registra el cajón de la mesa de la bodega. Ahí está la llave del candado... y un fusible.")
 hide_if_flag = "unlocked:gate_south"
 hide_if_item = "gate_key"
 

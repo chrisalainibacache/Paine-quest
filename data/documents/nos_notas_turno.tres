@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_notas_turno"
 title = "Notas de turno"
-pages = PackedStringArray("Pizarra de turno — sábado.\n\n17:55 — La cámara volvió a marcar presión aunque nadie abrió la compuerta.\n18:26 — La instrucción sigue siendo la misma: estudiar algo que ya estaba aquí. No buscar una explicación fuera del recinto.\n19:10 — Se solicita otro recipiente sellado. No usar los tubos del turno anterior.")
+pages = PackedStringArray("Pizarra de turno — sábado.\n\n17:55 — La cámara volvió a marcar presión aunque nadie abrió la compuerta.\n18:26 — La instrucción sigue siendo la misma: estudiar algo que ya estaba aquí. No buscar una explicación fuera del recinto.\n19:10 — Se solicita otro recipiente sellado. El contenedor viaja en el vagón de traslado, con la escolta.")

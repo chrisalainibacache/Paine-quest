@@ -19,7 +19,7 @@ k.container("ColdLocker", p, "nos_b1_casillero", item_ids=("nos_llave_frio",), c
 w, pos = S.next(); p = fix(k, w, pos, "CircuitPlan", "CIRCUITO DE FRÍO / 03", w=1.4, h=1.0, y0=0.9, mat="wood")
 k.examine("CircuitPlanNote", p, ["Plano del circuito de frío: «Cámara frigorífica — casillero 03». El número está marcado con lápiz rojo.", "Un pictograma de copo de nieve señala el casillero."], reach=1.4)
 w, pos = S.next(); p = fix(k, w, pos, "ReceptionDesk", "MOSTRADOR DE TRIAGE", w=1.2, h=1.0, kind="drawers")
-k.container("ReceptionDesk", p, "nos_b_retroceso", item_ids=("ammo_shells",), counts=(6,), required_flag="unlocked:nos_llave_atencion", reach=1.3)
+k.container("ReceptionDesk", p, "nos_b_retroceso", item_ids=("ammo_shells",), counts=(6,), reach=1.3)
 for i, x in enumerate((-3.0, 0.5)):
     k.block("Bed%d" % i, "Props", (x, 0.25, -0.5), (2.4, 0.5, 1.0), "metal")
     k.block("Mattress%d" % i, "Props", (x, 0.58, -0.5), (2.1, 0.16, 0.9), "canvas", solid=False)

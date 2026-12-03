@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_data")
 id = "loco_fuel_plate"
-title = "Placa del estanque del desvío"
-pages = PackedStringArray("ESTANQUE DEL DESVÍO — CORTE DE EMERGENCIA: 2 · 3 · 1. 2: aislar estanque. 3: cerrar retorno. 1: confirmar corte. Con el testigo rojo encendido, el combustible sigue llegando a la vía.")
+title = "Placa de servicio"
+pages = PackedStringArray("PLACA DE SERVICIO — CORTE DE COMBUSTIBLE. En caso de incendio, cerrar en este orden: 2 (alimentación), 3 (retorno), 1 (purga). Cerrar la purga antes provoca contrafuego. — FF.CC. del Estado.")

@@ -894,8 +894,8 @@ chapter = 1
 key_item = ExtResource("25_gate_key")
 lock_id = "gate_south"
 locked_text = "Una reja con cadena nueva y un candado cierra la rampa a la vía. Raúl escribió dónde dejó la llave."
-required_flags = PackedStringArray("unlocked:station_cabina")
-blocked_text = "La pluma del paso está abajo y trabada. Se maneja desde la cabina de señales."
+required_flags = PackedStringArray("unlocked:station_power")
+blocked_text = "La pluma del paso está abajo y trabada: sin energía, el motor no responde."
 question = "Al fondo del túnel se ve un resplandor rojo, sobre la vía.\n¿Bajar a la vía y seguir hacia el norte? No podré volver a la estación."
 
 [node name="RampGateToggle" type="Node3D" parent="Interactables"]
@@ -987,14 +987,14 @@ solid = false
 [node name="RampBarrierLift" type="Node3D" parent="Interactables"]
 position = Vector3(5.85, 0, -0.45)
 script = ExtResource("30_flag_lift")
-flag = "unlocked:station_cabina"
+flag = "unlocked:station_power"
 target_name = "RampBarrier"
 
 [node name="RampBarrierLook" type="Node3D" parent="Interactables"]
 position = Vector3(5.85, 0, 0.15)
 script = ExtResource("31_examine_spot")
 reach = 1
-lines = PackedStringArray("La pluma del paso de la rampa. Tiene un motor y un cable que va hacia la cabina de señales.", "Sin luz, no se mueve.")
+lines = PackedStringArray("La pluma del paso de la rampa. Tiene un motor eléctrico.", "Sin luz, no se mueve.")
 
 [node name="ServiceBulbToggle" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, 0)
@@ -1133,14 +1133,14 @@ rotation = Vector3(0, 0, 0)
 [node name="LeoExitRamp" type="Marker3D" parent="."]
 position = Vector3(4.3, 0, -0.6)
 script = ExtResource("49_leo_hint")
-lines = PackedStringArray("Leo: La reja de la rampa tiene un candado y la pluma está abajo.", "Leo: Un candado y una pluma, Isabella. Dos cosas.", "Leo: La llave del candado está en la bodega. La pluma sube desde la cabina, con energía.")
+lines = PackedStringArray("Leo: La reja de la rampa tiene un candado y la pluma está abajo.", "Leo: Un candado y una pluma, Isabella. Dos cosas.", "Leo: La llave del candado está en la bodega. La pluma sube sola cuando vuelve la energía: pon los dos fusibles en la sala de máquinas.")
 hide_if_flag = "unlocked:gate_south"
 
 [node name="LeoTracks" type="Marker3D" parent="."]
 position = Vector3(4.3, 0, -0.75)
 script = ExtResource("49_leo_hint")
 lines = PackedStringArray("Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.", "Leo: No va a venir ningún tren.", "Leo: Avanza por el andén hasta el túnel del extremo este, donde brilla el resplandor rojo, y toca SEGUIR para bajar a la vía.")
-show_if_flag = "unlocked:station_cabina"
+show_if_flag = "unlocked:station_power"
 
 [node name="Detail" type="Node3D" parent="."]
 

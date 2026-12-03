@@ -10,7 +10,7 @@ H = 2.9
 k.shell(-4.0, 4.0, -4.0, 4.0, H, floor="planks", wall="old_bricks_wall",
         ceiling="concrete_wall", wainscot="wood")
 # Forma en L: cabina de mando al norte y brazo estrecho hacia el andén sur.
-# Panel de señales, tres palancas y diagrama enmarcado.
+# Panel de señales con tres palancas soldadas (decorado) y diagrama enmarcado.
 k.block("SignalPanel", "SignalControls", (-1.1, 1.55, -3.65), (3.4, 1.9, 0.18), "metal")
 for index, x in enumerate((-2.0, -1.1, -0.2)):
     k.block("LeverBase%d" % index, "SignalControls", (x, 0.85, -3.35), (0.5, 0.16, 0.5), "iron_green")
@@ -19,7 +19,6 @@ for index, x in enumerate((-2.0, -1.1, -0.2)):
     k.label("LeverLabel%d" % index, "SignalControls", (x, 2.1, -3.55),
             ["1 · LIBRE", "2 · DESVÍO", "3 · BLOQUEO"][index], 18, (0.8, 0.7, 0.5))
 k.block("DiagramFrame", "SignalControls", (1.0, 1.75, -3.65), (1.8, 1.3, 0.12), "wood", solid=False)
-# (el marco del diagrama está vacío: la hoja original se guardó como copia en la caja fuerte de la boletería)
 # Consola, silla y teléfono de emergencia.
 k.block("ConsoleTop", "Furniture", (-1.2, 0.85, -1.8), (3.2, 0.08, 0.85), "wood")
 k.block("ConsoleFront", "Furniture", (-1.2, 0.48, -1.45), (3.0, 0.72, 0.12), "metal")
@@ -34,31 +33,17 @@ k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1)
 k.door_frame("ToTicket", -3.85, 0.0, "z", width=1.1, wall_side=1)
 k.door_frame("ToSouth", 3.85, 1.0, "z", width=1.1, wall_side=-1)
 k.door("door_cabina_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_signal_cabin", prompt="VOLVER")
-k.door("door_cabina_boleteria", (-3.6, 0, 0.0), "res://levels/station/ticket_office.tscn", "from_signal_cabin",
-       key="office_key", lock_id="station_cabina_puerta",
-       locked_text="La puerta de la cabina tiene chapa. Se abre con la llave de servicio del jefe.")
+k.door("door_cabina_boleteria", (-3.6, 0, 0.0), "res://levels/station/ticket_office.tscn", "from_signal_cabin")
 k.door("door_cabina_sur", (3.6, 0, 1.0), "res://levels/station/south_platform.tscn", "from_signal_cabin",
        lock_id="station_power", requires_flag=True,
        locked_text="La puerta al andén no abre: la chapa es eléctrica y no hay energía.")
 k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_ticket_office", (-3.0, 0.05, 0.0), (1, 0))
 k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
-# Controlador de secuencia y palancas; el orden (2 → 1 → 3) está en la copia del diagrama de la caja fuerte de la boletería.
-k.lever_sequence("SignalSequence", (0.0, 0, -3.2), "station_levers", reach=1.5)
-for index, lever_id in enumerate(("free", "diversion", "lock")):
-    k.lever("Lever%s" % lever_id.capitalize(), (-2.0 + index * 0.9, 0, -3.0),
-            "station_levers", lever_id, unlock_id="station_cabina", reach=1.2,
-            required_flag="unlocked:station_power",
-            blocked_text="Las palancas están trabadas. El panel no tiene energía.",
-            solved_text="Clac, clac, clac. Afuera, en el andén sur, algo metálico sube con un chirrido largo.")
+# Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado).
 k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
-            item_ids=("ammo_9mm",), counts=(6,), required_flag="puzzle:station_levers:lever_solved", reach=1.3)
-k.examine("Diagram", (1.0, 0, -3.2), ["El marco del diagrama está vacío. Quedan cuatro chinches.", "Alguien sacó la hoja. Tiene que haber una copia guardada."])
-k.leo_hint("LeoSignals", (0.0, 0, -3.1), [
-    "Leo: El marco del diagrama está vacío.",
-    "Leo: Falta el dibujo. Alguien guardó una copia bajo llave.",
-    "Leo: La copia está en la caja fuerte de la boletería (0712). Con energía: palancas 2, 1 y 3."
-], hide_if="unlocked:station_cabina")
+            item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
+k.examine("Levers", (-1.1, 0, -2.9), ["Las palancas están soldadas. Nadie mueve esto desde los 70.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
 # Foco de servicio: vuelve con la energía (unlocked:station_power), en Interactables para verse en vivo.
 _bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
 k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (0.0, 2.75, -3.2))

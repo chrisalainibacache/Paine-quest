@@ -38,7 +38,7 @@ k.door("door_maquinas_pasillo", (-4.1, 0, -0.1), "res://levels/station/service_c
 k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_south_platform", (3.95, 0.05, 1.0), (-1, 0))
 k.spawn("from_service_corridor", (-3.95, 0.05, -0.1), (1, 0))
-# El tablero usa los fusibles que se registran en baños y oficina.
+# El tablero usa los fusibles de la oficina del jefe y de la bodega.
 k.fuse_box("FuseBoard", (0.0, 0, -3.25), "station_fuses", unlock_id="station_power", reach=1.5,
            solved_text="Los dos fusibles encajan. Bajo el interruptor: el tablero zumba y se encienden los focos de servicio.",
            missing_text="Dos portafusibles vacíos. Placa: “Señales — 2 × 10 A”.")
@@ -51,9 +51,9 @@ _bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
 k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (0.0, 2.9, -3.0))
 k.flag_light("ServiceBulbLight", _bulb, (0.0, 2.6, -2.6), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
 k.leo_hint("LeoFuses", (0.0, 0, -3.2), [
-    "Leo: El tablero tiene dos ranuras vacías y una placa de diez amperes.",
-    "Leo: Una pieza está mojada; la otra, guardada.",
-    "Leo: Un fusible está en la caja del baño y el otro en el cajón del escritorio del jefe."
+    "Leo: Ese tablero está muerto, Isabella. Le faltan dos piezas.",
+    "Leo: Raúl escribió que escondió fusibles. Uno en su escritorio y otro en la bodega.",
+    "Leo: El cajón del escritorio del jefe y el cajón de la mesa de la bodega. Pon los dos aquí."
 ], hide_if="unlocked:station_power")
 # Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.
 detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="workshop", seed=502, windows=False,

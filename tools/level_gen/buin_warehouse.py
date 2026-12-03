@@ -10,7 +10,7 @@ k.env((0.0, 0.0, 0.0), (0.3, 0.29, 0.27), 0.7, (0.04, 0.04, 0.04), 0.05)
 X0, X1, Z0, Z1, H = -6.0, 6.0, -4.0, 4.0, 4.4
 k.shell(X0, X1, Z0, Z1, H, floor="concrete_floor", wall="bricks_wall", ceiling="planks")
 k.door_frame("ToStation", -1.5, Z1, "x", width=1.4, wall_side=-1, panel="metal")
-k.door_frame("ToFieldFrame", X1, -2.0, "z", width=1.4, wall_side=-1, panel="planks")
+k.door_frame("ToFieldFrame", X1, 1.2, "z", width=1.4, wall_side=-1, panel="planks")
 k.door_frame("ToPatioFrame", 4.2, Z0, "x", width=1.4, wall_side=1, panel="planks")
 for i in range(4):
     k.block("Rafter%d" % i, "Shell", (X0 + 2.4 + i * 2.4, H - 0.3, 0), (0.2, 0.3, Z1 - Z0), "wood", solid=False)
@@ -33,18 +33,18 @@ k.door("ToStation", (-1.5, 0, 3.6), B % "station", "from_warehouse", prompt="SAL
 # Caja de herramientas sobre el guardabarros del tractor (dibujada en Interactables: se ve en vivo).
 container_live(k, "TractorCompartment", (2.3, 0.9, -0.6), "buin_tractor_cache", item_ids=("shed_key",), counts=(1,), kind="toolbox", face="+x",
                prompt="ABRIR CAJA DEL TRACTOR", reach=1.3)
-k.door("door_warehouse_field", (5.6, 0, -2.0), B % "field", "from_warehouse", prompt="SALIR", reach=1.3, marker="POTRERO")
+k.door("door_warehouse_field", (5.6, 0, 1.2), B % "field", "from_warehouse", prompt="SALIR", reach=1.3, marker="POTRERO")
 k.door("door_warehouse_patio", (4.2, 0, -3.6), B % "patio_cosecha", "from_warehouse", prompt="ENTRAR", reach=1.3, marker="PATIO DE COSECHA")
-k.spawn("from_field", (5.0, 0.05, -2.0), (-1, 0))
+k.spawn("from_field", (5.0, 0.05, 1.2), (-1, 0))
 k.spawn("from_patio", (4.2, 0.05, -3.0), (0, 1))
 # Entrepiso de carga (2,1 m) al noroeste, con escalera desde el este.
 vertical.balcony(k, "Mezzanine", -5.9, -3.6, -3.9, -0.6, y=2.1, rail_sides="SE", gap=("E", -1.8, -0.6))
 vertical.stairs(k, "MezzanineStairs", -0.4, -1.2, "-x", width=1.1, rise=2.1)
 k.pickup("LoftShells", (-5.0, 2.1, -2.4), "ammo_shells", 4, rot=(0, 0.4, 0))
 k.note("Letter", (3.0, 1.5, -1.3), "worker_letter", paper_rot=(0, 0.6, 0), paper_scale=0.6, reach=1.5)
-k.pickup("Shells", (-4.3, 0.85, -3.0), "ammo_shells", 6, rot=(0, 0.2, 0))
+k.pickup("Shells", (1.15, 0.74, 3.2), "ammo_shells", 6, rot=(0, 0.2, 0))   # sobre los sacos, a la vista
 k.pickup("Sushi", (-4.2, 0.85, 2.8), "sushi", rot=(0, 1.0, 0))
-k.examine("Calendar", (5.5, 0, 2.5), ["Un calendario de la viña. Viernes marcado con lápiz rojo:", "«Vendimia. Llegan los temporeros de Paine.»"], reach=1.2)
+k.examine("Calendar", (5.5, 0, -0.6), ["Un calendario de la viña. Viernes marcado con lápiz rojo:", "«Vendimia. Llegan los temporeros de Paine.»"], reach=1.2)
 k.infected("Runner1", (4.0, 0.05, 2.4), yaw=-2.2, kind="infected_fast")
 k.infected("Runner2", (-2.5, 0.05, 0.9), yaw=1.2, kind="infected_fast", state="lying")
 k.infected("Body", (0.6, 0.05, -2.8), yaw=0.4, state="corpse", kind="infected_worker")
