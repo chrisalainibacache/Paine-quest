@@ -725,8 +725,8 @@ solid = false
 position = Vector3(3.4, 0, 2.4)
 script = ExtResource("20_container")
 puzzle = ExtResource("19_nos_p_carro")
-content_item_ids = PackedStringArray("ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_grenades", "handroll", "sushi")
-counts = PackedInt32Array(15, 6, 10, 2, 2, 1)
+content_item_ids = PackedStringArray("ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_rockets", "handroll", "sushi")
+counts = PackedInt32Array(15, 6, 10, 1, 2, 1)
 reach = 1.4
 prompt = "REGISTRAR CARRO"
 

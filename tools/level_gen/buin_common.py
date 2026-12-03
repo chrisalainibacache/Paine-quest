@@ -25,7 +25,7 @@ def sky_box(k, x0, x1, z0, z1, y_floor=-6.0, margin=5.0, top=10.0):
     k.block("River", "Backdrop", (cx, y_floor, cz), (W, 0.4, D), "river")
 
 
-def open_field(k, x0, x1, z0, z1, gates=(("W", 0.0), ("E", 0.0)), fence_edges="NSWE", seed=3, reach=24.0):
+def open_field(k, x0, x1, z0, z1, gates=(("W", 0.0), ("E", 0.0)), fence_edges="NSWE", seed=3, reach=24.0, leaf_sides=None):
     """Campo abierto en vez de un recinto de muros: cerco bajo de palos, portones por donde se entra y se sale, camino
     que sigue afuera, el campo que continúa, álamos, cerros y cielo. Los muros invisibles solo detienen a Isabella."""
     import random
@@ -42,6 +42,7 @@ def open_field(k, x0, x1, z0, z1, gates=(("W", 0.0), ("E", 0.0)), fence_edges="N
         k.s.node("Limit" + name, "StaticBody3D", "Boundary", position=v3(pos))
         k.s.node("Shape", "CollisionShape3D", "Boundary/Limit" + name, shape=k.s.subres("BoxShape3D", {"size": v3(size)}))
     gate_z = {e: z for e, z in gates}
+    leaf_sides = leaf_sides or {}   # lado (-1/+1 en Z) hacia donde queda abierta la hoja del portón; por defecto -1
     # Cerco: postes cada 2 m y dos hilos de alambre/riel; se interrumpe en los portones.
     def skip_ew(edge, z):
         return edge in gate_z and abs(z - gate_z[edge]) < 1.5
@@ -73,8 +74,8 @@ def open_field(k, x0, x1, z0, z1, gates=(("W", 0.0), ("E", 0.0)), fence_edges="N
         for s, zz in enumerate((gz - 1.35, gz + 1.35)):
             k.block("GatePost%s%d" % (edge, s), "Fence", (x + (-0.12 * sgn), 0.95, zz), (0.22, 1.9, 0.22), "wood", solid=False)
         k.block("GateBar%s" % edge, "Fence", (x + (-0.12 * sgn), 1.85, gz), (0.18, 0.14, 2.9), "wood", solid=False)
-        k.block("GateLeaf%s" % edge, "Fence", (x + (-0.12 * sgn) + sgn * -0.62, 0.7, gz - 1.0), (1.3, 1.1, 0.07), "planks", solid=False,
-                rot=(0, 1.15 * sgn, 0))
+        k.block("GateLeaf%s" % edge, "Fence", (x + (-0.12 * sgn) + sgn * -0.62, 0.7, gz + leaf_sides.get(edge, -1) * 1.0), (1.3, 1.1, 0.07), "planks", solid=False,
+                rot=(0, 1.15 * sgn * -leaf_sides.get(edge, -1), 0))
         k.block("Road%s" % edge, "Ground", (x + sgn * (reach / 2 - 0.2), 0.012, gz), (reach, 0.03, 2.8), "gravel", solid=False)
     # Hileras de álamos y arbustos más allá del cerco, y cerros al fondo.
     crown = k.s.subres("CylinderMesh", {"top_radius": "0.0", "bottom_radius": "1.1", "height": "7.0", "radial_segments": "6"})

@@ -7,9 +7,9 @@
 script = ExtResource("1_data")
 id = "maestranza_llave_oficina"
 display_name = "Llave de la oficina"
-description = "Llave administrativa con etiqueta de cartón: «OFICINA — ADMINISTRACIÓN»."
+description = "Llave administrativa con etiqueta de cartón: «ADMINISTRACIÓN — OFICINA / GABINETE DE LA RADIO»."
 kind = 3
 max_stack = 1
 heal_amount = 0
 model = ExtResource("2_model")
-lock_ids = PackedStringArray("maestranza_puerta_oficina")
+lock_ids = PackedStringArray("maestranza_puerta_oficina", "maestranza_gabinete_garita")

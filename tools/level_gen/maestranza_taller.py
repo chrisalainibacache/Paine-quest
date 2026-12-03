@@ -19,10 +19,10 @@ fuse(k, "MainBoard", (3.8, 0.0, 3.9), "maestranza_c6_tablero", unlock_id="maestr
      missing="El tablero tiene un portafusible vacío. Falta el fusible: debe estar en el cajón de componentes del taller.",
      solved="El fusible entra con un chasquido. Las luces del taller parpadean y la impresora del tablero saca la autorización de patio: SELLO VERDE.", reach=1.5)
 k.note("MaintenanceReport", (-3.4, 0.9, -2.0), "maestranza_maintenance_report", paper_scale=0.7)
-k.container("IncidentDrawer", (-6.4, 0.0, -0.8), "maestranza_c1_incidencias", kind="drawers", item_ids=("ammo_9mm",), counts=(8,), reach=1.3)
-k.label("DrawerLabel", "Details", (-7.4, 1.4, -0.8), "INCIDENCIAS", 16, (0.85, 0.78, 0.6), rot=(0, math.pi / 2, 0))
-k.container("ComponentDrawer", (-6.4, 0.0, 3.9), "maestranza_c2_componentes", kind="drawers", item_ids=("maestranza_fusible_a",), counts=(1,), reach=1.3)
-k.label("ComponentLabel", "Details", (-6.4, 1.4, 4.9), "COMPONENTES", 16, (0.85, 0.78, 0.6), rot=(0, math.pi, 0))
+p = fix(k, "W", -0.8, "IncidentDrawer", "INCIDENCIAS", w=0.9, h=1.3, kind="drawers", mat="metal")
+k.container("IncidentDrawer", p, "maestranza_c1_incidencias", item_ids=("ammo_9mm",), counts=(8,), reach=1.3)
+p = fix(k, "S", -6.4, "ComponentDrawer", "COMPONENTES", w=0.9, h=1.3, kind="drawers", mat="metal")
+k.container("ComponentDrawer", p, "maestranza_c2_componentes", item_ids=("maestranza_fusible_a",), counts=(1,), reach=1.3)
 k.examine("PowerPanel", (3.0, 0.0, 3.2), ["El cable amarillo termina en el tablero azul. Un solo portafusible vacío, rotulado «CIRCUITO A — TALLER».",
           "Una etiqueta pegada abajo: «Repuestos en el cajón de COMPONENTES. Sin luz no hay autorización de patio»."], reach=1.4)
 k.pickup("RifleAmmo", (1.2, 0.0, 2.8), "ammo_rifle", 10)

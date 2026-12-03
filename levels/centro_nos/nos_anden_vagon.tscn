@@ -811,10 +811,10 @@ solid = false
 position = Vector3(-1, 0, 1.2)
 script = ExtResource("17_container")
 puzzle = ExtResource("16_nos_c4_vagon")
-content_item_ids = PackedStringArray("nos_muestra_vagon")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("nos_muestra_vagon", "bazooka", "ammo_rockets")
+counts = PackedInt32Array(1, 1, 2)
 reach = 1.4
-required_flag = "unlocked:nos_llave_contencion"
+required_flag = "unlocked:nos_precinto_vagon"
 locked_text = "El precinto está enclavado. Desde el control se libera."
 prompt = "ROMPER PRECINTO"
 
@@ -875,7 +875,7 @@ start_state = "feeding"
 [node name="LeoPlatform" type="Marker3D" parent="."]
 position = Vector3(-1, 0, 0)
 script = ExtResource("23_leo_hint")
-lines = PackedStringArray("Leo se acerca al precinto, lo olfatea y retrocede.", "Leo: Lo que buscaban ya no está aquí.", "Leo: Tras liberar el enclavamiento, abre el precinto y registra el único contenedor roto.")
+lines = PackedStringArray("Leo se acerca al precinto, lo olfatea y retrocede.", "Leo: Esto es opcional, pero vale la pena.", "Leo: Libera el precinto con las palancas del control; adentro está el material de la escolta.")
 
 [node name="Cameras" type="Node3D" parent="."]
 

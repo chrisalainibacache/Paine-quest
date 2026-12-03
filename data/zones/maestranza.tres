@@ -23,7 +23,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/maestranza/maestranza_guardia.tscn",
 "grid_position": Vector2i(1, 1),
 "connections": PackedStringArray("maestranza_acceso", "patio_herramientas", "maestranza_oficina"),
-"doors": Array[Dictionary]([{"label": "Acceso ferroviario", "target": "maestranza_acceso", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "", "lock_id": "", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Acceso ferroviario", "target": "maestranza_acceso", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de herramientas", "target": "patio_herramientas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "maestranza_llave_oficina", "lock_id": "maestranza_puerta_oficina", "one_way": false}])
 },
 {
 "id": "maestranza_oficina",
@@ -39,7 +39,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/maestranza/patio_herramientas.tscn",
 "grid_position": Vector2i(2, 1),
 "connections": PackedStringArray("maestranza_guardia", "maestranza_oficina", "maestranza_enfermeria", "maestranza_taller", "maestranza_puesto_sanitario", "patio_maniobras"),
-"doors": Array[Dictionary]([{"label": "Garita de guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Taller principal", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Puesto sanitario", "target": "maestranza_puesto_sanitario", "key_item_id": "", "lock_id": "maestranza_dos_sellos", "one_way": false}, {"label": "Patio de maniobras", "target": "patio_maniobras", "key_item_id": "", "lock_id": "maestranza_tres_sellos", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Garita de guardia", "target": "maestranza_guardia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Administración", "target": "maestranza_oficina", "key_item_id": "maestranza_llave_oficina", "lock_id": "maestranza_puerta_oficina", "one_way": false}, {"label": "Enfermería", "target": "maestranza_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Taller principal", "target": "maestranza_taller", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Puesto sanitario", "target": "maestranza_puesto_sanitario", "key_item_id": "", "lock_id": "maestranza_dos_sellos", "one_way": false}, {"label": "Patio de maniobras", "target": "patio_maniobras", "key_item_id": "", "lock_id": "maestranza_tres_sellos", "one_way": false}])
 },
 {
 "id": "maestranza_puesto_sanitario",

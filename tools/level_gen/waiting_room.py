@@ -178,9 +178,18 @@ from roomkit import add_leo_hint
 add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.', 'Leo: Y el que come junto a la máquina... no lo despiertes. Pasa por el otro lado, despacito, como camino yo.', 'Leo: Rodea la máquina por el lado opuesto y entra por la puerta SOLO PERSONAL hacia la boletería.'], hide_if='found:pistol')
 add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Acércate a la máquina y elige GUARDAR cuando te pregunte. Así no perderemos lo que avanzamos.'], show_if='found:pistol')
 detail_adapter = SceneKitAdapter(s, block, prop)
-detail.dress(detail_adapter, -4.2, 4.2, -3.2, 3.2, H, theme="corridor", seed=506,
+detail.dress(detail_adapter, -4.5, 4.5, -3.5, 3.5, H, theme="corridor", seed=506,
              avoid=[(-2.5, 3.15, 1.0), (2.9, -3.15, 1.0), (-4.2, -0.4, 0.9),
                     (0.0, 0.0, 1.2), (3.2, 1.4, 1.0)])
+# El zócalo, la moldura, las ventanas y las pilastras de detail.dress pasaban por delante de las puertas N y S (tapaban la hoja):
+# se abren los huecos con la misma rutina del kit, con hojas temporales en un grupo "Doors" que se quitan enseguida.
+import types
+from roomkit import Kit
+_gap_doors = [("GapSPanel", (-2.5, 1.1, D / 2 - 0.04), (1.2, 2.2, 0.06)), ("GapNPanel", (2.9, 1.1, -D / 2 + 0.04), (1.0, 2.2, 0.06))]
+for _n, _p, _z in _gap_doors:
+    s.node(_n, "MeshInstance3D", "Doors", position=v3(_p), size=v3(_z))
+Kit._open_door_gaps(types.SimpleNamespace(s=s))
+s.nodes = [(h, p) for h, p in s.nodes if 'name="Gap' not in h]
 # Puerta a los baños (muro oeste): marco dibujado en Interactables.
 for _n, _pos, _sz, _m in [("BanosPanel", (-W / 2 + 0.06, 1.1, -0.4), (0.06, 2.2, 1.0), "planks"), ("BanosFrameA", (-W / 2 + 0.07, 1.18, -0.95), (0.1, 2.36, 0.1), "wood"),
                           ("BanosFrameB", (-W / 2 + 0.07, 1.18, 0.15), (0.1, 2.36, 0.1), "wood"), ("BanosLintel", (-W / 2 + 0.07, 2.32, -0.4), (0.1, 0.1, 1.22), "wood")]:

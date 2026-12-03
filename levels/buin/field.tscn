@@ -343,7 +343,7 @@ surface = ExtResource("4_wood")
 solid = false
 
 [node name="Post24" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.55, -2)
+position = Vector3(-9.88, 0.55, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.12, 1.1, 0.12)
 surface = ExtResource("4_wood")
@@ -371,30 +371,30 @@ surface = ExtResource("4_wood")
 solid = false
 
 [node name="WireW0_0" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.45, -3.75)
+position = Vector3(-9.88, 0.45, -4.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 2.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireW0_1" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.95, -3.75)
+position = Vector3(-9.88, 0.95, -4.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 2.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireW1_0" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.45, 3.75)
+position = Vector3(-9.88, 0.45, 2.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 6.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireW1_1" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.95, 3.75)
+position = Vector3(-9.88, 0.95, 2.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 6.5)
 surface = ExtResource("5_metal")
 solid = false
 
@@ -413,7 +413,7 @@ surface = ExtResource("4_wood")
 solid = false
 
 [node name="Post30" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.55, -2)
+position = Vector3(9.88, 0.55, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.12, 1.1, 0.12)
 surface = ExtResource("4_wood")
@@ -441,56 +441,56 @@ surface = ExtResource("4_wood")
 solid = false
 
 [node name="WireE0_0" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.45, -3.75)
+position = Vector3(9.88, 0.45, -4.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 2.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireE0_1" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.95, -3.75)
+position = Vector3(9.88, 0.95, -4.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 2.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireE1_0" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.45, 3.75)
+position = Vector3(9.88, 0.45, 2.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 6.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="WireE1_1" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.95, 3.75)
+position = Vector3(9.88, 0.95, 2.75)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.04, 4.5)
+size = Vector3(0.04, 0.04, 6.5)
 surface = ExtResource("5_metal")
 solid = false
 
 [node name="GatePostW0" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.95, -1.35)
+position = Vector3(-9.88, 0.95, -3.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.9, 0.22)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GatePostW1" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 0.95, 1.35)
+position = Vector3(-9.88, 0.95, -0.65)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.9, 0.22)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GateBarW" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.88, 1.85, 0)
+position = Vector3(-9.88, 1.85, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.18, 0.14, 2.9)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GateLeafW" type="StaticBody3D" parent="Fence"]
-position = Vector3(-9.26, 0.7, -1)
+position = Vector3(-9.26, 0.7, -3)
 rotation = Vector3(0, -1.15, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 1.1, 0.07)
@@ -498,35 +498,35 @@ surface = ExtResource("6_planks")
 solid = false
 
 [node name="RoadW" type="StaticBody3D" parent="Ground"]
-position = Vector3(-21.8, 0.012, 0)
+position = Vector3(-21.8, 0.012, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(24, 0.03, 2.8)
 surface = ExtResource("7_gravel")
 solid = false
 
 [node name="GatePostE0" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.95, -1.35)
+position = Vector3(9.88, 0.95, -3.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.9, 0.22)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GatePostE1" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 0.95, 1.35)
+position = Vector3(9.88, 0.95, -0.65)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.9, 0.22)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GateBarE" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.88, 1.85, 0)
+position = Vector3(9.88, 1.85, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.18, 0.14, 2.9)
 surface = ExtResource("4_wood")
 solid = false
 
 [node name="GateLeafE" type="StaticBody3D" parent="Fence"]
-position = Vector3(9.26, 0.7, -1)
+position = Vector3(9.26, 0.7, -3)
 rotation = Vector3(0, 1.15, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 1.1, 0.07)
@@ -534,7 +534,7 @@ surface = ExtResource("6_planks")
 solid = false
 
 [node name="RoadE" type="StaticBody3D" parent="Ground"]
-position = Vector3(21.8, 0.012, 0)
+position = Vector3(21.8, 0.012, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(24, 0.03, 2.8)
 surface = ExtResource("7_gravel")
@@ -993,7 +993,7 @@ size = Vector3(1.2, 0.8, 0.8)
 surface = ExtResource("9_sandbag")
 
 [node name="PlantA" parent="Props" instance=ExtResource("10_plant_pot")]
-position = Vector3(-8.8, 0, -2.6)
+position = Vector3(-8.8, 0, 2.6)
 
 [node name="PlantB" parent="Props" instance=ExtResource("10_plant_pot")]
 position = Vector3(9, 0, 2.6)
@@ -1021,7 +1021,7 @@ size = Vector2(1.6, 1.6)
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="ToStation" type="Node3D" parent="Interactables"]
-position = Vector3(-9.4, 0, 0)
+position = Vector3(-9.4, 0, -2)
 script = ExtResource("14_door")
 reach = 1.4
 target_room = "res://levels/buin/station.tscn"
@@ -1029,7 +1029,7 @@ target_spawn = "from_field"
 prompt = "VOLVER"
 
 [node name="ToVineyard" type="Node3D" parent="Interactables"]
-position = Vector3(9.4, 0, 0)
+position = Vector3(9.4, 0, -2)
 script = ExtResource("14_door")
 reach = 1.4
 target_room = "res://levels/buin/vineyard.tscn"
@@ -1039,7 +1039,7 @@ prompt = "SEGUIR"
 [node name="Details" type="Node3D" parent="."]
 
 [node name="VineyardSign" type="Label3D" parent="Details"]
-position = Vector3(9.7, 2.3, -1.6)
+position = Vector3(9.7, 2.3, -3.6)
 rotation = Vector3(0, -1.5708, 0)
 text = "VIÑA SANTA ROSA →"
 font_size = 32
@@ -1111,11 +1111,11 @@ model_rotation = Vector3(0, 1, 0)
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="from_station" type="Marker3D" parent="Spawns"]
-position = Vector3(-8.6, 0.05, 0)
+position = Vector3(-8.6, 0.05, -2)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="from_vineyard" type="Marker3D" parent="Spawns"]
-position = Vector3(8.6, 0.05, 0)
+position = Vector3(8.6, 0.05, -2)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoQuiet" type="Marker3D" parent="."]

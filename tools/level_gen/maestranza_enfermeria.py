@@ -14,8 +14,9 @@ for i, x in enumerate((-4.0, 1.5)):
     k.block("Curtain%d" % i, "Props", (x + 1.4, 1.4, -1.0), (0.06, 1.2, 1.8), "canvas", solid=False)
 k.block("Nightstand", "Props", (-1.2, 0.4, -1.0), (0.6, 0.8, 0.5), "metal")
 k.note("PatientStatement", (-1.2, 0.85, -1.0), "maestranza_patient_statement", paper_scale=0.68)
-k.block("MedicineCabinet", "Props", (-6.3, 1.1, 3.2), (0.7, 2.2, 1.4), "metal")
-k.container("MedCabinet", (-5.4, 0.0, 3.2), "maestranza_b2_armario", item_ids=("maestranza_suero",), counts=(1,), reach=1.3)
+p = fix(k, "W", 3.2, "MedCabinet", "MEDICINA", w=1.0, kind="cabinet", mat="metal")                # armario de medicina a la vista, pegado al muro
+k.container("MedCabinet", p, "maestranza_b2_armario", item_ids=("maestranza_suero",), counts=(1,), reach=1.3)
+k.block("LogTable", "Props", (-5.4, 0.48, 1.9), (0.9, 0.96, 0.7), "wood")
 k.note("NursingLog", (-5.4, 1.0, 1.9), "maestranza_nursing_log", paper_scale=0.68)
 # Casillero 07: lleva la misma cinta amarilla que la llave del control.
 k.container("MarkedLocker", (-2.0, 0.0, 4.5), "maestranza_b1_casillero", item_ids=("maestranza_llave_cuarentena",), counts=(1,), kind="locker", face="-z", reach=1.5)
@@ -36,4 +37,4 @@ hint(k, "LeoClinic", (0.0, 0.0, 2.2),
 vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.0, y=1.8, rail_sides="SW", gap=("W", -4.5, -3.4))
 vertical.stairs(k, "StorageStairs", -0.1, -3.95, "+x", width=1.1, rise=1.8)
 cams(k, 2, 1, top=1.8)
-finish(k, me, "infirmary", 805, extra=24, avoid_rects=[(2.8, 7.1, -5.1, -2.8), (-0.4, 3.2, -4.6, -3.3)])
+finish(k, me, "infirmary", 805, extra=24, avoid_rects=[(2.8, 7.1, -5.1, -2.8), (-0.4, 3.2, -4.6, -3.3), (-5.9, -4.9, 1.5, 2.3)])

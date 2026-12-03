@@ -38,7 +38,7 @@ foe(k, "Operator", "infected_worker", "idle", 1); foe(k, "Runner", "infected_fas
 k.leo_hint("LeoControl", (0.0, 0.0, 0.8), ["Leo mira el armario de módulos.", "Leo: Cada jefe de ala guardaba su llave de paso en su propio armario.",
     "Leo: Abre el armario de módulos con la llave de celda: adentro está la llave de paso C."], hide_if="puzzle:nos_c2_armario_modulos:container_searched")
 k.leo_hint("LeoInterlock", (0.0, 0.0, 0.8), ["Leo se queda mirando las palancas.", "Leo: Esas palancas no son para el panel, Isabella. Son para el vagón de afuera.",
-    "Leo: El papel de la pared dice el orden. Y dice \"material de escolta\".", "Leo: Aislar, liberar, confirmar. Después anda al vagón."],
+    "Leo: El papel de la pared dice el orden. Y dice «material de escolta».", "Leo: Aislar, liberar, confirmar. Después anda al vagón."],
     show_if="puzzle:nos_c2_armario_modulos:container_searched", hide_if="unlocked:nos_precinto_vagon")
 cams(k, 2, 1, top=2.4)
 finish(k, me, "office", 922, extra=10, fill=0, windows=False, dir=D)

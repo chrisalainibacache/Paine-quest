@@ -13,23 +13,23 @@
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="11_note"]
 [ext_resource type="Resource" path="res://data/documents/maestranza_patient_statement.tres" id="12_maestranza_p"]
 [ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="13_paper"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_b2_armario.tres" id="14_maestranza_b"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="15_container"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_nursing_log.tres" id="16_maestranza_n"]
-[ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="17_iron_green"]
-[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="18_soot"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_b1_casillero.tres" id="19_maestranza_b"]
-[ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="20_safety_yello"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_tomas_file.tres" id="21_maestranza_t"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_paz_tape_2.tres" id="22_maestranza_p"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="23_pickup"]
-[ext_resource type="Resource" path="res://data/items/sushi.tres" id="24_sushi"]
-[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="25_ammo_9mm"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="26_infected_pal"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="27_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="28_infected_wor"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="29_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="30_planks"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="14_planks"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_b2_armario.tres" id="15_maestranza_b"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="16_container"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_nursing_log.tres" id="17_maestranza_n"]
+[ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="18_iron_green"]
+[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="19_soot"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_b1_casillero.tres" id="20_maestranza_b"]
+[ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="21_safety_yello"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_tomas_file.tres" id="22_maestranza_t"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_paz_tape_2.tres" id="23_maestranza_p"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="24_pickup"]
+[ext_resource type="Resource" path="res://data/items/sushi.tres" id="25_sushi"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="26_ammo_9mm"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="27_infected_pal"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="28_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="29_infected_wor"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="33_window_glow"]
@@ -480,37 +480,89 @@ reach = 1.4
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.68, 0.68, 0.68)
 
-[node name="MedicineCabinet" type="StaticBody3D" parent="Props"]
-position = Vector3(-6.3, 1.1, 3.2)
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="MedCabinetBody" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.695, 0.95, 3.2)
 script = ExtResource("2_kit_block")
-size = Vector3(0.7, 2.2, 1.4)
+size = Vector3(0.55, 1.9, 1)
 surface = ExtResource("7_metal")
 
+[node name="MedCabinetDoor0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.4, 0.95, 2.98)
+script = ExtResource("2_kit_block")
+size = Vector3(0.04, 1.72, 0.41)
+surface = ExtResource("14_planks")
+solid = false
+
+[node name="MedCabinetHandle0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.36, 0.988, 3.134)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.2, 0.04)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="MedCabinetDoor1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.4, 0.95, 3.42)
+script = ExtResource("2_kit_block")
+size = Vector3(0.04, 1.72, 0.41)
+surface = ExtResource("14_planks")
+solid = false
+
+[node name="MedCabinetHandle1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.36, 0.988, 3.266)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.2, 0.04)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="MedCabinetCrown" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-6.675, 1.95, 3.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.65, 0.1, 1.1)
+surface = ExtResource("14_planks")
+solid = false
+
+[node name="Details" type="Node3D" parent="."]
+
+[node name="MedCabinetLabel" type="Label3D" parent="Details"]
+position = Vector3(-6.29, 1.52, 3.2)
+rotation = Vector3(0, 1.5708, 0)
+text = "MEDICINA"
+font_size = 16
+pixel_size = 0.004
+modulate = Color(0.88, 0.84, 0.66, 1)
+outline_size = 0
+
 [node name="MedCabinet" type="Node3D" parent="Interactables"]
-position = Vector3(-5.4, 0, 3.2)
-script = ExtResource("15_container")
-puzzle = ExtResource("14_maestranza_b")
+position = Vector3(-6, 0, 3.2)
+script = ExtResource("16_container")
+puzzle = ExtResource("15_maestranza_b")
 content_item_ids = PackedStringArray("maestranza_suero")
 counts = PackedInt32Array(1)
 reach = 1.3
 
+[node name="LogTable" type="StaticBody3D" parent="Props"]
+position = Vector3(-5.4, 0.48, 1.9)
+script = ExtResource("2_kit_block")
+size = Vector3(0.9, 0.96, 0.7)
+surface = ExtResource("8_wood")
+
 [node name="NursingLog" type="Node3D" parent="Interactables"]
 position = Vector3(-5.4, 1, 1.9)
 script = ExtResource("11_note")
-document = ExtResource("16_maestranza_n")
+document = ExtResource("17_maestranza_n")
 reach = 1.4
 
 [node name="Paper" parent="Interactables/NursingLog" instance=ExtResource("13_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.68, 0.68, 0.68)
 
-[node name="Furniture" type="Node3D" parent="."]
-
 [node name="MarkedLockerBody" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2, 0.95, 4.72)
 script = ExtResource("2_kit_block")
 size = Vector3(0.9, 1.9, 0.5)
-surface = ExtResource("17_iron_green")
+surface = ExtResource("18_iron_green")
 
 [node name="MarkedLockerDoor0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2.26, 0.95, 4.45)
@@ -558,32 +610,30 @@ solid = false
 position = Vector3(-2.26, 1.7, 4.42)
 script = ExtResource("2_kit_block")
 size = Vector3(0.156, 0.12, 0.03)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="MarkedLockerVent1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2, 1.7, 4.42)
 script = ExtResource("2_kit_block")
 size = Vector3(0.156, 0.12, 0.03)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="MarkedLockerVent2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-1.74, 1.7, 4.42)
 script = ExtResource("2_kit_block")
 size = Vector3(0.156, 0.12, 0.03)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="MarkedLocker" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, 4.5)
-script = ExtResource("15_container")
-puzzle = ExtResource("19_maestranza_b")
+script = ExtResource("16_container")
+puzzle = ExtResource("20_maestranza_b")
 content_item_ids = PackedStringArray("maestranza_llave_cuarentena")
 counts = PackedInt32Array(1)
 reach = 1.5
-
-[node name="Details" type="Node3D" parent="."]
 
 [node name="LockerMarkedLabel" type="Label3D" parent="Details"]
 position = Vector3(-2, 1.75, 4.4)
@@ -598,7 +648,7 @@ outline_size = 0
 position = Vector3(-2, 1.3, 4.42)
 script = ExtResource("2_kit_block")
 size = Vector3(1, 0.08, 0.02)
-surface = ExtResource("20_safety_yello")
+surface = ExtResource("21_safety_yello")
 solid = false
 
 [node name="DeskTable" type="StaticBody3D" parent="Props"]
@@ -610,7 +660,7 @@ surface = ExtResource("8_wood")
 [node name="TomasFile" type="Node3D" parent="Interactables"]
 position = Vector3(0.4, 1.04, 3.6)
 script = ExtResource("11_note")
-document = ExtResource("21_maestranza_t")
+document = ExtResource("22_maestranza_t")
 reach = 1.4
 
 [node name="Paper" parent="Interactables/TomasFile" instance=ExtResource("13_paper")]
@@ -620,7 +670,7 @@ scale = Vector3(0.7, 0.7, 0.7)
 [node name="PazTape2" type="Node3D" parent="Interactables"]
 position = Vector3(1.6, 1.04, 3.6)
 script = ExtResource("11_note")
-document = ExtResource("22_maestranza_p")
+document = ExtResource("23_maestranza_p")
 reach = 1.4
 
 [node name="Paper" parent="Interactables/PazTape2" instance=ExtResource("13_paper")]
@@ -629,39 +679,39 @@ scale = Vector3(0.65, 0.65, 0.65)
 
 [node name="MedicalFood" type="Node3D" parent="Interactables"]
 position = Vector3(-6.2, 0, -3.6)
-script = ExtResource("23_pickup")
-item = ExtResource("24_sushi")
+script = ExtResource("24_pickup")
+item = ExtResource("25_sushi")
 count = 1
 model_rotation = Vector3(0, 0, 0)
 
 [node name="PlatformAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(5.4, 1.8, -3.9)
-script = ExtResource("23_pickup")
-item = ExtResource("25_ammo_9mm")
+script = ExtResource("24_pickup")
+item = ExtResource("26_ammo_9mm")
 count = 8
 model_rotation = Vector3(0, 0, 0)
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Patient" parent="Enemies" instance=ExtResource("27_infected")]
+[node name="Patient" parent="Enemies" instance=ExtResource("28_infected")]
 position = Vector3(3.5, 0.05, 1.5)
 rotation = Vector3(0, -1.1, 0)
-data = ExtResource("26_infected_pal")
+data = ExtResource("27_infected_pal")
 start_state = "lying"
 
-[node name="Orderly" parent="Enemies" instance=ExtResource("27_infected")]
+[node name="Orderly" parent="Enemies" instance=ExtResource("28_infected")]
 position = Vector3(-0.5, 0.05, 1.2)
 rotation = Vector3(0, 2, 0)
 
-[node name="Body" parent="Enemies" instance=ExtResource("27_infected")]
+[node name="Body" parent="Enemies" instance=ExtResource("28_infected")]
 position = Vector3(-4.2, 0.05, 0.4)
 rotation = Vector3(0, 0.3, 0)
-data = ExtResource("28_infected_wor")
+data = ExtResource("29_infected_wor")
 start_state = "corpse"
 
 [node name="LeoClinic" type="Marker3D" parent="."]
 position = Vector3(0, 0, 2.2)
-script = ExtResource("29_leo_hint")
+script = ExtResource("30_leo_hint")
 lines = PackedStringArray("Leo olfatea un casillero marcado y la puerta del armario.", "Leo: La llave del control tiene cinta amarilla. Busca la misma cinta.", "Leo: Registra el casillero 07, el de la cinta amarilla, y el armario de medicina (suero).")
 
 [node name="Balcony" type="Node3D" parent="."]
@@ -670,7 +720,7 @@ lines = PackedStringArray("Leo olfatea un casillero marcado y la puerta del arma
 position = Vector3(4.95, 1.69, -3.95)
 script = ExtResource("2_kit_block")
 size = Vector3(3.9, 0.22, 1.9)
-surface = ExtResource("30_planks")
+surface = ExtResource("14_planks")
 
 [node name="StorageBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.95, 1.48, -3.95)
@@ -980,6 +1030,7 @@ light_energy = 0.0
 omni_range = 12.5
 script = ExtResource("32_flag_light")
 on_energy = 1.3
+required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -1207,63 +1258,63 @@ solid = false
 position = Vector3(-4.7857, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="Seam2" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.8714, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="Seam3" type="StaticBody3D" parent="Detail"]
 position = Vector3(-0.9571, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="Seam4" type="StaticBody3D" parent="Detail"]
 position = Vector3(0.9571, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="Seam5" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.8714, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="Seam6" type="StaticBody3D" parent="Detail"]
 position = Vector3(4.7857, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="SeamZ1" type="StaticBody3D" parent="Detail"]
 position = Vector3(0, 0.012, -2.35)
 script = ExtResource("2_kit_block")
 size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="SeamZ2" type="StaticBody3D" parent="Detail"]
 position = Vector3(0, 0.012, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="SeamZ3" type="StaticBody3D" parent="Detail"]
 position = Vector3(0, 0.012, 2.35)
 script = ExtResource("2_kit_block")
 size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("18_soot")
+surface = ExtResource("19_soot")
 solid = false
 
 [node name="PipeRack" parent="Detail" instance=ExtResource("34_pipe_rack")]
@@ -1306,6 +1357,10 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.04, 4.3, 0.04)
 surface = ExtResource("7_metal")
 solid = false
+
+[node name="Extra0" parent="Props" instance=ExtResource("36_cot")]
+position = Vector3(-4.0621, 0, 4.2441)
+rotation = Vector3(0, 2.8941, 0)
 
 [node name="Decals" type="Node3D" parent="."]
 

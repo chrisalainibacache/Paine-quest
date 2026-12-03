@@ -7,7 +7,7 @@ k = Kit("Vineyard", "Viña Santa Rosa", ambience="day_fields")
 dawn(k, 0.02)
 X0, X1, Z0, Z1 = -10.0, 10.0, -5.0, 5.0
 k.block("Ground", "Ground", (0, -0.5, 0), (X1 - X0 + 0.6, 1, Z1 - Z0 + 0.6), "dirt")
-open_field(k, X0, X1, Z0, Z1, gates=(("W", 0.0),), fence_edges="NSW")
+open_field(k, X0, X1, Z0, Z1, gates=(("W", 0.0),), fence_edges="NSW", leaf_sides={"W": 1})
 # Hileras de parras (dejando un camino al medio, z = 0).
 rows = [(-6.0, -3.6), (2.0, -3.6), (-6.0, -1.8), (2.0, -1.8), (-6.0, 1.8), (2.0, 1.8), (-6.0, 3.6), (2.0, 3.6)]
 for i, (x, z) in enumerate(rows):

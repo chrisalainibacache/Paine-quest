@@ -14,7 +14,7 @@ A, G, H, O, E, V, P, T, K, C, F, S, Y = ("maestranza_acceso", "maestranza_guardi
     "maestranza_vestuario", "maestranza_pasillo_cuarentena", "maestranza_cuarentena_tomas", "maestranza_taller", "maestranza_cuarto_herramientas",
     "maestranza_fosa", "maestranza_puesto_sanitario", "patio_maniobras")
 # (origen, destino, llave, lock_id, un_solo_lado)
-DOORS = [(A, G, "", "", False), (G, A, "", "", False), (G, H, "", "", False), (G, O, "", "", False), (H, G, "", "", False), (H, O, "", "", False),
+DOORS = [(A, G, "", "", False), (G, A, "", "", False), (G, H, "", "", False), (G, O, "maestranza_llave_oficina", "maestranza_puerta_oficina", False), (H, G, "", "", False), (H, O, "maestranza_llave_oficina", "maestranza_puerta_oficina", False),
          (O, H, "", "", False), (O, G, "", "", False), (H, E, "", "", False), (E, H, "", "", False), (E, V, "", "", False), (E, P, "", "", False),
          (V, E, "", "", False), (V, P, "", "", False), (P, V, "", "", False), (P, E, "", "", False),
          (P, T, "maestranza_llave_rejilla", "maestranza_rejilla", False), (T, P, "", "", False), (T, H, "", "maestranza_atajo_tomas", True),

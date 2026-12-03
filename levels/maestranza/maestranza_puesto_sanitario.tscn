@@ -314,6 +314,12 @@ prompt = "HABLAR CON PAZ"
 lines = PackedStringArray("Paz: Isabella...", "Isabella: Paz.", "Paz: Pensé que no iba a volver a verte.", "Isabella: Yo también pensé que no llegaría hasta aquí.", "(Paz se acerca y las dos se abrazan.)", "Paz: Estás aquí... estás viva.", "Isabella: No estaba sola.", "(Leo se acerca a Paz y maúlla.)", "Paz: Tenías la gata. Siempre la tenías.", "Isabella: No me dejó sola ni un momento.", "(Paz se separa suavemente y le entrega una credencial.)", "Paz: Toma. Quiero que la tengas.", "(Isabella recibe la credencial del Centro de Nos. Paz no explica qué significa.)", "(Leo vuelve a maullar. Paz la acaricia.)")
 repeat_lines = PackedStringArray("Paz: Descansa un momento. Cuando tengas los tres sellos, el portón del patio de maniobras se abrirá. Yo te espero aquí.")
 
+[node name="SupplyTable" type="StaticBody3D" parent="Props"]
+position = Vector3(3, 0.48, 1.2)
+script = ExtResource("2_kit_block")
+size = Vector3(1, 0.96, 0.7)
+surface = ExtResource("8_wood")
+
 [node name="MedicalSupplies" type="Node3D" parent="Interactables"]
 position = Vector3(3, 1, 1.2)
 script = ExtResource("19_pickup")
@@ -656,6 +662,7 @@ light_energy = 0.0
 omni_range = 12.5
 script = ExtResource("26_flag_light")
 on_energy = 1.3
+required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 

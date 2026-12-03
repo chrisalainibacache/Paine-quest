@@ -8,11 +8,11 @@ const ROOMS := ["nos_atrio", "nos_laboratorio_humedo", "nos_archivo", "nos_sala_
     "nos_celdas", "nos_control_contencion", "nos_transferencia", "nos_anden_vagon", "nos_pasillo_tecnico", "nos_preaislamiento", "nos_sala_aislamiento"]
 const WINGS := {
     "investigacion": [["nos_laboratorio_humedo", "nos_archivo", "nos_sala_muestras"],
-        ["nos_llave_archivo", "nos_sello_custodia", "nos_tubo_esteril", "nos_muestra_elias", "nos_llave_paso_investigacion"]],
+        ["nos_llave_archivo", "nos_llave_paso_investigacion"]],
     "atencion": [["nos_enfermeria", "nos_quirofano", "nos_mortuorio", "nos_camara_fria"],
-        ["nos_llave_frio", "nos_tarjeta_cierre", "nos_fusible_frio", "nos_llave_paso_atencion"]],
+        ["nos_llave_frio", "nos_llave_paso_atencion"]],
     "contencion": [["nos_celdas", "nos_control_contencion", "nos_transferencia", "nos_anden_vagon"],
-        ["nos_llave_celda", "nos_modulo_enclavamiento", "nos_cinta_codigo", "nos_acoplador", "nos_llave_paso_contencion"]],
+        ["nos_llave_celda", "nos_llave_paso_contencion"]],
 }
 
 
@@ -51,24 +51,32 @@ func _structure() -> void:
     var archive := _room("nos_archivo")
     var code: Interactable = archive.get_node("Interactables/DrawerLock")
     _check(code.puzzle.code == "1708", "ala A: el cajón de custodia usa el código 1708 (día y mes de ingreso)")
+    var drawer: Interactable = archive.get_node("Interactables/CustodyDrawer")
+    _check(drawer.content_item_ids == PackedStringArray(["nos_llave_paso_investigacion"]) and drawer.required_flag == "unlocked:nos_archivo_cajon", "ala A: el cajón de custodia (código 1708) da directo la llave de paso A")
     archive.free()
     var cold := _room("nos_camara_fria")
     var thermal: Interactable = cold.get_node("Interactables/ThermalCabinet")
-    _check(thermal.key_item != null and thermal.key_item.id == "nos_llave_frio" and thermal.lock_id == "nos_armario_frio", "ala B: el fusible está en el armario que abre la llave de frío")
+    _check(thermal.key_item != null and thermal.key_item.id == "nos_llave_frio" and thermal.lock_id == "nos_armario_frio", "ala B: el armario térmico se abre con la llave de frío")
+    _check(thermal.content_item_ids == PackedStringArray(["nos_llave_paso_atencion"]), "ala B: el armario térmico da directo la llave de paso B")
+    _check(cold.get_node_or_null("Interactables/ClinicBoard") == null and cold.get_node_or_null("Interactables/IsolatedCabinet") == null, "ala B: ya no hay tablero clínico ni armario de arma en la cámara fría")
     var key_item := load("res://data/items/nos_llave_frio.tres") as ItemData
     _check(key_item.lock_ids.has("nos_frio") and key_item.lock_ids.has("nos_armario_frio"), "ala B: la llave de frío no se consume hasta abrir puerta y armario")
     cold.free()
     var control := _room("nos_control_contencion")
     _check(_count(control, "lever_sequence.gd") == 1 and _count(control, "lever.gd") == 3, "ala C: el control tiene la secuencia aislar → liberar → confirmar")
     var lever: Interactable = control.get_node("Interactables/LeverAislar")
-    _check(lever.required_flag == "unlocked:nos_enclavamiento_listo" and lever.unlock_id == "nos_llave_contencion", "ala C: las palancas exigen el tablero de enclavamiento y dan la llave de contención")
+    _check(str(lever.required_flag).is_empty() and lever.unlock_id == "nos_precinto_vagon", "ala C: las palancas (opcionales) no piden nada y sueltan el precinto del vagón")
+    _check(control.get_node_or_null("Interactables/InterlockDiagram") != null, "ala C: el protocolo está pegado junto a las palancas")
+    var modules: Interactable = control.get_node("Interactables/ModuleCabinet")
+    _check(modules.content_item_ids == PackedStringArray(["nos_llave_paso_contencion"]) and modules.key_item != null and modules.key_item.id == "nos_llave_celda", "ala C: el armario de módulos (llave de celda) da directo la llave de paso C")
+    _check(control.get_node_or_null("Interactables/InterlockBoard") == null and control.get_node_or_null("Interactables/SafeDrawer") == null, "ala C: ya no hay tablero de enclavamiento ni cajón de seguridad")
     control.free()
     var wagon := _room("nos_anden_vagon")
     var seal: Interactable = wagon.get_node("Interactables/Seal")
-    _check(seal.content_item_ids.size() == 1 and seal.content_item_ids[0] == "nos_muestra_vagon", "el vagón solo contiene la muestra en el contenedor roto")
+    _check(seal.content_item_ids.has("nos_muestra_vagon") and seal.content_item_ids.has("bazooka") and seal.content_item_ids.has("ammo_rockets"), "el vagón precintado guarda la muestra, la bazuca y los cohetes")
+    _check(seal.required_flag == "unlocked:nos_precinto_vagon", "el precinto del vagón se suelta con las palancas del control")
     wagon.free()
-    var recipe := load("res://data/recipes/nos_cinta.tres") as RecipeData
-    _check(recipe != null and recipe.result_item.id == "nos_cinta_calibrada", "receta: cinta de calibración + acoplador = cinta acoplada")
+    _check(not FileAccess.file_exists("res://data/recipes/nos_cinta.tres"), "ya no existe la receta de la cinta")
     var arena := _room("nos_sala_aislamiento")
     _check(arena.get_node_or_null("FinalBoss") != null and arena.get_node_or_null("BossEncounter") != null, "sala de aislamiento: jefe final en tres fases")
     _check(_count(arena, "boss_hazard.gd") == 3, "sala de aislamiento: tres palancas de compuerta")
@@ -148,12 +156,13 @@ func _panel_and_exit() -> void:
     arena.queue_free()
 
 
-## Revisión de puzles (§6 de docs/REVISION_PUZLES_OPUS.md): guardado antes del jefe, llave del archivo, custodia con muestra, tablero clínico de dos piezas.
+## Revisión de puzles v2 (§5): guardado antes del jefe, una llave de paso por mueble, retrocesos libres, vagón opcional con la bazuca.
 func _revision() -> void:
     var pre := _room("nos_preaislamiento")
     _check(pre.get_node_or_null("Interactables/Typewriter") != null and pre.get_node_or_null("Interactables/StorageChest") != null, "preaislamiento: máquina de escribir y baúl para guardar antes del jefe")
     var cart: Interactable = pre.get_node("Interactables/EmergencyCart")
     _check(cart.content_item_ids.size() == 6 and cart.content_item_ids.has("ammo_9mm"), "preaislamiento: el carro de emergencia reúne las provisiones")
+    _check(cart.content_item_ids.has("ammo_rockets") and not cart.content_item_ids.has("ammo_grenades"), "preaislamiento: el carro da un cohete, ya no granadas")
     var loose := 0
     for node in pre.get_node("Interactables").get_children():
         if node.get_script() != null and node.get_script().resource_path.ends_with("pickup.gd") and str(node.name).begins_with("Last"):
@@ -173,19 +182,20 @@ func _revision() -> void:
     _check(to_samples.key_item == null, "ala A: la sala de muestras no pide llave")
     lab.free()
     var samples := _room("nos_sala_muestras")
-    var board: Interactable = samples.get_node("Interactables/CustodyBoard")
-    _check(board.puzzle.required_items.size() == 3 and board.puzzle.required_items.has("nos_muestra_elias"), "ala A: el tablero de custodia exige muestra, tubo y sello")
-    var bio: Interactable = samples.get_node("Interactables/BioCabinet")
-    _check(str(bio.required_flag).is_empty(), "ala A: la muestra de Elías se toma del armario sin requisitos")
+    _check(samples.get_node_or_null("Interactables/CustodyBoard") == null and samples.get_node_or_null("Interactables/BioCabinet") == null and samples.get_node_or_null("Interactables/SafeDrawer") == null, "ala A: la sala de muestras ya no tiene tablero de custodia ni armario de bioseguridad")
     samples.free()
-    var cold := _room("nos_camara_fria")
-    var clinic: Interactable = cold.get_node("Interactables/ClinicBoard")
-    _check(clinic.puzzle.required_items.size() == 2, "ala B: el tablero clínico pide solo tarjeta y fusible")
-    cold.free()
     var surgery := _room("nos_quirofano")
-    var spare: Interactable = surgery.get_node("Interactables/ServiceSpare")
-    _check(spare.content_item_ids.size() == 1 and spare.content_item_ids[0] == "nos_tarjeta_cierre", "ala B: la tarjeta está en el cajón del tablero de servicio")
+    _check(surgery.get_node_or_null("Interactables/ServiceSpare") == null and surgery.get_node_or_null("Interactables/InstrumentTray") != null, "ala B: el quirófano ya no guarda la tarjeta de cierre")
     surgery.free()
+    var transfer := _room("nos_transferencia")
+    _check(transfer.get_node_or_null("Interactables/SpareCabinet") == null and transfer.get_node_or_null("Interactables/TransferDiagram") == null, "ala C: el pasillo de transferencia queda de paso")
+    transfer.free()
+    # Retrocesos libres (sin required_flag)
+    for pair: Array in [["nos_laboratorio_humedo", "ReagentCabinet"], ["nos_enfermeria", "ReceptionDesk"], ["nos_mortuorio", "GuardedList"], ["nos_celdas", "ObservationBox"]]:
+        var r := _room(pair[0])
+        var n: Interactable = r.get_node("Interactables/" + pair[1])
+        _check(str(n.required_flag).is_empty(), "retroceso libre: %s/%s sin requisitos" % [pair[0], pair[1]])
+        r.free()
     _check(not FileAccess.file_exists("res://data/items/nos_pinza_quirurgica.tres"), "ala B: la pinza quirúrgica ya no existe")
     var yard := _room("nos_anden_vagon")
     var seal: Interactable = yard.get_node("Interactables/Seal")

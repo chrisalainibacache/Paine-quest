@@ -23,6 +23,7 @@ k.interact("PazMeeting", "voice_door", (0.0, 0.0, 0.8), reach="1.6", sets_flag='
         "Paz: Toma. Quiero que la tengas.", "(Isabella recibe la credencial del Centro de Nos. Paz no explica qué significa.)", "(Leo vuelve a maullar. Paz la acaricia.)"]),
     repeat_lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
         "Paz: Descansa un momento. Cuando tengas los tres sellos, el portón del patio de maniobras se abrirá. Yo te espero aquí."]))
+k.block("SupplyTable", "Props", (3.0, 0.48, 1.2), (1.0, 0.96, 0.7), "wood")
 k.pickup("MedicalSupplies", (3.0, 1.0, 1.2), "handroll")
 k.pickup("SafeAmmo", (4.8, 0.0, 3.4), "ammo_9mm", 12)
 hint(k, "LeoPaz", (0.0, 0.0, 2.6),
@@ -33,4 +34,4 @@ vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.2, y=1.8, rail_sides="SW", gap
 vertical.stairs(k, "StorageStairs", 0.0, -4.0, "+x", width=1.0, rise=1.8)
 k.pickup("StorageShells", (5.5, 1.8, -4.0), "ammo_shells", 4)
 cams(k, 2, 1, top=1.8)
-finish(k, me, "infirmary", 812, extra=6, avoid_rects=[(2.8, 7.1, -5.1, -3.0), (-0.3, 3.2, -4.6, -3.4)])
+finish(k, me, "infirmary", 812, extra=6, avoid_rects=[(2.8, 7.1, -5.1, -3.0), (-0.3, 3.2, -4.6, -3.4), (2.3, 3.7, 0.7, 1.7)])

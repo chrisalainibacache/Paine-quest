@@ -689,6 +689,7 @@ light_energy = 0.0
 omni_range = 14.75
 script = ExtResource("25_flag_light")
 on_energy = 1.3
+required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 

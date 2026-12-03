@@ -16,6 +16,7 @@ k.container("RejillaLocker", (2.0, 0.0, -2.2), "maestranza_b3_rejilla", item_ids
 k.container("LightLocker", (-1.6, 0.0, -2.2), "maestranza_v1_casillero_luz", item_ids=("ammo_shells", "handroll"), counts=(4, 1),
             reach=1.3)
 k.prop("Bench", "Props", "bench", (2.6, 0.0, 1.9), rot=(0.0, 1.57, 0.0))
+k.block("LetterTable", "Props", (-3.4, 0.43, 2.2), (0.8, 0.86, 0.6), "wood")
 k.note("UnsentLetter", (-3.4, 0.9, 2.2), "maestranza_worker_letter", paper_scale=0.72)
 k.block("TestimonyTable", "Props", (3.6, 0.45, 1.0), (0.8, 0.9, 0.5), "wood")
 k.note("WorkerTestimony", (3.6, 0.94, 1.0), "maestranza_worker_testimony", paper_scale=0.7)
@@ -27,4 +28,4 @@ hint(k, "LeoLocker", (2.6, 0.0, -0.8),
      "Busca el casillero con la etiqueta de rejilla.",
      "Registra el casillero «REJILLA» para obtener la llave de la rejilla.")
 cams(k, 2, 1)
-finish(k, me, "locker", 806, extra=8, avoid_rects=[(-4.2, 2.9, -3.4, -2.0)], fill=2)
+finish(k, me, "locker", 806, extra=8, avoid_rects=[(-4.2, 2.9, -3.4, -2.0), (-3.9, -2.9, 1.8, 2.6)], fill=2)

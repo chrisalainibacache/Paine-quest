@@ -72,7 +72,7 @@ size = Vector3(0.3, 0.14, 0.1)
 size = Vector3(5.5, 3.3, 9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(5.5, 3.3, 9)
+size = Vector3(4.7, 3.3, 9)
 
 [node name="MachineRoom" type="Node3D"]
 script = ExtResource("1_room")
@@ -1114,28 +1114,28 @@ omni_range = 3
 script = ExtResource("48_flicker_ligh")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
-position = Vector3(-2.25, 1.35, 0)
+position = Vector3(-2.2, 1.35, 0)
 script = ExtResource("47_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
-position = Vector3(6.05, 1.05, -2.7)
+position = Vector3(6, 1.05, -2.7)
 rotation = Vector3(-0.2834, 2.0236, 0)
 fov = 56
 near = 0.1
 far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
-position = Vector3(2.25, 1.35, 0)
+position = Vector3(2.65, 1.35, 0)
 script = ExtResource("47_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
-position = Vector3(-5.45, 0.45, 3.3)
+position = Vector3(-5.85, 0.45, 3.3)
 rotation = Vector3(-0.1988, -0.9828, 0)
 fov = 56
 near = 0.1

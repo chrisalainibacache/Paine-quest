@@ -40,7 +40,7 @@ k.block("GateFrame", "Walls", (-6.0, 1.4, 2.0), (0.1, 2.8, 2.6), "rust", solid=F
 for j in range(7):
     k.block("GateBar%d" % j, "Walls", (-5.95, 1.4, 0.85 + j * 0.38), (0.04, 2.6, 0.04), "metal", solid=False)
 # Utilería.
-for i, x in enumerate((-4.6, 2.4)):
+for i, x in enumerate((-3.0, 1.0)):   # entre puertas, no sobre los dinteles
     k.prop("Lantern%d" % i, "Props", "wall_lantern", (x, 2.4, 4.89), rot=(0, math.pi, 0))
 k.prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
 k.block("CartBed", "Props", (1.6, 0.45, 3.6), (2.0, 0.08, 1.0), "planks")
@@ -65,7 +65,8 @@ k.door_frame("FrameCabina", 3.3, 4.9, "x", width=1.1, wall_side=-1, panel="plank
 k.door("door_sur_cabina", (3.3, 0, 4.5), "res://levels/station/cabina_senales.tscn", "from_south_platform",
        lock_id="station_power", requires_flag=True, prompt="VOLVER",
        locked_text="La cabina no tiene energía. Primero hay que activar los fusibles.")
-k.pickup("Ammo", (0.4, 0.0, 4.35), "ammo_9mm", 10, rot=(0, 2.6, 0))
+# Las balas van sobre el carro de equipaje (visible desde las tres cámaras), no en el piso.
+k.pickup("Ammo", (2.15, 0.49, 3.6), "ammo_9mm", 10, rot=(0, 2.6, 0))
 # La salida es la reja de la rampa: candado (llave del portón, de la bodega) + pluma que sube sola cuando vuelve la energía.
 k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1",
            key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',
@@ -119,7 +120,7 @@ k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia
 detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
              avoid=[(-5.6, 2.0, 1.2), (-4.4, 1.0, 1.0), (1.0, 1.0, 1.0),
                     (4.6, 1.0, 1.0), (5.0, -0.75, 1.2), (1.6, 3.6, 1.2),
-                    (3.4, 1.2, 1.1), (-0.8, 1.0, 1.0)])
+                    (3.4, 1.2, 1.1), (-0.8, 1.0, 1.0), (3.3, 4.5, 1.3)])
 own_props = [
     ("Extinguisher", "extinguisher", (-4.6, 0.0, 2.8)),
     ("TravelPoster", "travel_poster", (-4.8, 1.5, 3.8)),

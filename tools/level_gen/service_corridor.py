@@ -39,7 +39,9 @@ k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maqui
        locked_text="La compuerta eléctrica no tiene energía.")
 k.interact("FallenBar", "bar_latch", (4.8, 0, 0.55), lock_id='"station_latch_removed"', reach=fmt(1.3))
 k.pickup("Handroll", (-1.7, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
-k.pickup("Ammo", (4.45, 0.0, 0.7), "ammo_9mm", 10, rot=(0, 2.0, 0))
+# Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
+k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
+k.pickup("Ammo", (3.9, 0.5, -0.62), "ammo_9mm", 10, rot=(0, 2.0, 0))
 k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables están arrancados a tirones.", "Aquí no hay fusibles."], reach=1.1)
 k.examine("Lockers", (-2.4, 0, -0.3), ["Casilleros del personal. Todos con candado.", "De uno se asoma la manga de un uniforme con sangre."], reach=1.0)
 # Un solo infectado común finge estar muerto; el resto es vestigio ambiental.

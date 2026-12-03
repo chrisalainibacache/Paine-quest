@@ -106,9 +106,9 @@ prop("PlantA", "Props", "plant_pot", (1.95, 0, 4.9))
 prop("PlantB", "Props", "plant_pot", (4.05, 0, 4.9))
 block("TrashBin", "Props", (-0.9, 0.4, 4.85), (0.42, 0.8, 0.42), "rust")
 prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
-prop("CrateA", "Props", "crate", (-6.2, 0, 2.2), rot=(0, 0.2, 0))
-prop("CrateB", "Props", "crate", (-6.3, 0, 3.3), rot=(0, -0.1, 0))
-prop("CrateC", "Props", "crate", (-6.25, 0.9, 2.7), rot=(0, 0.4, 0))
+# Cajones apilados al fondo-oeste, lejos de la puerta de servicio y fuera de la línea de la cámara.
+prop("CrateA", "Props", "crate", (-6.2, 0, 3.0), rot=(0, 0.2, 0))
+prop("CrateB", "Props", "crate", (-6.3, 0, 4.1), rot=(0, -0.1, 0))
 block("Gate", "Props", (6.95, 1.4, 2.6), (0.1, 2.8, 3.0), "rust")
 # Puerta al pasillo de servicio (muro oeste): hoja, marco y dintel.
 block("ServiceDoorPanel", "Props", (-6.96, 1.1, 0.5), (0.06, 2.2, 1.1), "metal", solid=False)
@@ -169,7 +169,7 @@ s.node("door_anden_pasillo", "Node3D", "Interactables", position=v3((-6.4, 0, 0.
 s.node("Note", "Node3D", "Interactables", position=v3((-2.8, 0.49, 4.62)), script=s.res(IA("note"), "Script"),
        document=s.res("res://data/documents/platform_note.tres", "Resource"), reach="1.4")
 s.node("Paper", None, "Interactables/Note", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"), rotation=v3((0, 0.5, 0)))
-s.node("Ammo", "Node3D", "Interactables", position=v3((-5.9, 0.0, 1.35)), script=s.res(IA("pickup"), "Script"),
+s.node("Ammo", "Node3D", "Interactables", position=v3((-6.2, 0.9, 3.0)), script=s.res(IA("pickup"), "Script"),
        item=s.res("res://data/items/ammo_9mm.tres", "Resource"), count="10", model_rotation=v3((0, 2.2, 0)))
 s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.res(IA("door"), "Script"), reach="1.4",
        target_room='"res://levels/station/south_platform.tscn"', target_spawn='"from_north_platform"',

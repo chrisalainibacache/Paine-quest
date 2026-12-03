@@ -18,6 +18,8 @@ k.door("SealedNosWagon", (3.5, 0.0, -1.5), "", "", prompt="EXAMINAR",
        locked_text="El precinto del Centro de Nos está intacto. La orden prohíbe abrir este vagón.", reach=1.5, metal_door=True)
 k.examine("Seal", (5.6, 0.0, -1.6), ["El precinto lleva el número de serie intacto.",
           "No hay golpes recientes ni daños en el sello. Nadie ha autorizado una inspección."], reach=1.3)
+k.block("ClosureTable", "Props", (-2.6, 0.43, -2.1), (1.0, 0.86, 0.6), "wood")                  # las notas van sobre una mesa, no flotando
+k.block("ReportTable", "Props", (8.4, 0.43, -2.1), (1.0, 0.86, 0.6), "wood")
 k.note("ClosureOrder", (-2.6, 0.9, -2.0), "maestranza_closure_order", paper_scale=0.72)
 k.note("SurveillanceReport", (8.4, 0.9, -2.0), "maestranza_surveillance_report", paper_scale=0.72)
 qp = fix(k, "N", -4.0, "QuarantineControlPanel", "CONTROL DE CUARENTENA", w=1.2, h=1.9, kind="cabinet", mat="metal")
@@ -38,4 +40,4 @@ vertical.balcony(k, "TechWalk", -9.0, -3.3, 1.1, 2.4, y=1.6, rail_sides="N", col
 vertical.stairs(k, "TechStairs", -0.6, 1.75, "-x", width=1.1, rise=1.6)
 k.pickup("TechAmmo", (-7.0, 1.6, 1.8), "ammo_shells", 4)
 cams(k, 4, 1, top=1.6)
-finish(k, me, "corridor", 807, extra=26, avoid_rects=[(-9.2, -0.4, 0.9, 2.6), (0.0, 7.2, -2.5, -1.2)], windows=False)
+finish(k, me, "corridor", 807, extra=26, avoid_rects=[(-9.2, -0.4, 0.9, 2.6), (0.0, 7.2, -2.5, -1.2), (-3.3, -1.9, -2.5, -1.7), (7.7, 9.1, -2.5, -1.7)], windows=False)

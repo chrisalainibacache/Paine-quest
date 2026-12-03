@@ -21,7 +21,7 @@ k.prop("SaveDesk", "Props", "typewriter_desk", (5.6, 0, -1.8), rot=(0, -math.pi 
 k.interact("Typewriter", "typewriter", (5.25, 0.8, -1.8), reach="1.4")
 k.storage_chest("StorageChest", (-5.1, 0.45, 0.6))
 k.container("EmergencyCart", (3.4, 0.0, 2.4), "nos_p_carro", kind="chest", face="-z", w=1.2,
-            item_ids=("ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_grenades", "handroll", "sushi"), counts=(15, 6, 10, 2, 2, 1),
+            item_ids=("ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_rockets", "handroll", "sushi"), counts=(15, 6, 10, 1, 2, 1),
             prompt="REGISTRAR CARRO", reach=1.4)
 foe(k, "DeadWorker", "infected_worker", "corpse", 1)
 hint(k, "LeoPre", (0.0, 0.0, 1.0), "Leo se pega a Isabella y mira alternadamente las dos compuertas.", "No abras hasta saber qué hay al otro lado.",

@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "cargo_manifest"
 title = "Manifiesto de carga"
-pages = PackedStringArray("D-16008 / CARGA DE SERVICIO. Fusible 10 A, cable aislado, abrazadera y manguera de drenaje. Material para el circuito auxiliar y el canal del paso bajo nivel.", "Revisión pendiente: el fusible de repuesto va en la estiba alta. Este tablero alimenta el motor de agujas de la casa de cambios.")
+pages = PackedStringArray("D-16008 / CARGA DE SERVICIO. Munición de servicio para el destacamento de Buin y cartuchos de caza decomisados.", "Revisión pendiente: la carga va en la estiba alta del galpón, junto a la pasarela. Retirar antes del próximo servicio.")

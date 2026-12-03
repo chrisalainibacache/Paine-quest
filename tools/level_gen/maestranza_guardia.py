@@ -12,8 +12,12 @@ link(k, "maestranza_guardia", "S", -2.0, "maestranza_oficina", prompt="ENTRAR", 
 k.prop("Desk", "Props", "office_desk", (-3.6, 0.0, -2.4), rot=(0.0, 0.2, 0.0))
 k.prop("Radio", "Props", "field_radio", (-3.6, 0.8, -2.4))
 k.block("MapBoard", "Details", (-1.4, 1.8, -3.44), (3.0, 1.8, 0.1), "wood", solid=False)
+# Tablero de llaves: panel de madera con ganchos y llaves colgadas (se ve como lo que es).
+k.block("KeyRack", "Details", (-1.4, 1.5, -3.4), (1.1, 0.6, 0.05), "planks", solid=False)
+for i in range(5):
+    k.block("RackKey%d" % i, "Details", (-1.8 + i * 0.2, 1.45, -3.36), (0.05, 0.16, 0.02), "metal", solid=False)
 k.container("KeyBoard", (-1.4, 0.0, -3.1), "maestranza_a1_llaves", item_ids=("maestranza_llave_oficina",), counts=(1,), reach=1.3)
-k.label("KeyBoardLabel", "Details", (-1.4, 1.3, -3.4), "LLAVES", 18, (0.85, 0.78, 0.6))
+k.label("KeyBoardLabel", "Details", (-1.4, 1.1, -3.34), "LLAVES", 18, (0.85, 0.78, 0.6))
 k.examine("DeliveryLog", (-2.6, 0.0, -3.1), ["Registro de entrega de llaves: «Administración (oficina) — tablero de guardia, gancho 2». El armero no figura: esa llave la lleva el guardia de turno.",
           "Debajo, a lápiz: «El control de la oficina pide la HORA DE LLEGADA del tren. Está en la pizarra de recepción.»"], reach=1.4)
 # Pizarra de recepción: la hora de salida del tren desde Buin (4:10) y el trayecto (17 min) dan el código 0427 de la oficina.
