@@ -12,17 +12,18 @@ import math
 import random
 
 THEMES = {
-    "workshop":  {"dado": "rust", "wall": "old_bricks_wall", "items": ["workbench", "shelf_unit", "oil_barrel", "oil_barrel", "oil_barrel", "cable_drum", "tire", "tire", "ladder", "crate", "crate", "workbench", "shelf_unit"]},
-    "infirmary": {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["cot", "cot", "cot", "cot", "shelf_unit", "filing_cabinet", "notice_board", "extinguisher", "cot", "shelf_unit"]},
-    "locker":    {"dado": "olive", "wall": "concrete_wall", "items": ["locker_row", "locker_row", "locker_row", "park_bench", "park_bench", "notice_board", "shelf_unit", "extinguisher", "locker_row", "plant_pot"]},
-    "guard":     {"dado": "olive", "wall": "concrete_wall", "items": ["office_desk", "filing_cabinet", "filing_cabinet", "notice_board", "sandbags", "crate", "shelf_unit", "extinguisher", "office_desk", "crate"]},
-    "corridor":  {"dado": "paint_red", "wall": "concrete_wall", "items": ["shelf_unit", "oil_barrel", "oil_barrel", "extinguisher", "notice_board", "crate", "crate", "tire", "shelf_unit", "filing_cabinet"]},
-    "office":    {"dado": "wood", "wall": "plaster_wall", "items": ["office_desk", "filing_cabinet", "filing_cabinet", "shelf_unit", "notice_board", "plant_pot", "extinguisher", "office_desk", "filing_cabinet"]},
-    "bathroom":  {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["shelf_unit", "notice_board", "extinguisher", "shelf_unit", "extinguisher"]},
-    "storage":   {"dado": "rust", "wall": "bricks_wall", "items": ["shelf_unit", "shelf_unit", "crate", "crate", "crate", "oil_barrel", "oil_barrel", "cable_drum", "ladder", "shelf_unit", "crate"]},
+    "workshop":  {"dado": "rust", "wall": "old_bricks_wall", "items": ["workbench", "shelf_unit", "oil_barrel", "crate"]},
+    "infirmary": {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["cot", "cot", "shelf_unit", "filing_cabinet"]},
+    "locker":    {"dado": "olive", "wall": "concrete_wall", "items": ["locker_row", "locker_row", "locker_row", "park_bench"]},
+    "guard":     {"dado": "olive", "wall": "concrete_wall", "items": ["office_desk", "filing_cabinet", "shelf_unit"]},
+    "corridor":  {"dado": "paint_red", "wall": "concrete_wall", "items": ["shelf_unit", "crate"]},
+    "office":    {"dado": "wood", "wall": "plaster_wall", "items": ["office_desk", "filing_cabinet", "shelf_unit"]},
+    "bathroom":  {"dado": "tiles_wall", "wall": "plaster_wall", "items": ["shelf_unit"]},
+    "storage":   {"dado": "rust", "wall": "bricks_wall", "items": ["shelf_unit", "shelf_unit", "crate", "oil_barrel"]},
 }
-WALL_DECALS = ["cracks", "wall_hole_a", "bullet_holes", "blood_splatter_a", "damp_stain", "wall_hole_b", "blood_splatter_b", "cracks"]
-FLOOR_DECALS = ["oil_stain", "debris", "damp_stain", "blood_drag", "blood_footprints", "blood_smear", "debris", "blood_pool"]
+# Limpieza: sin calcomanías de relleno (agujeros, grietas, escombros); la sangre y las marcas con historia las pone cada sala a mano.
+WALL_DECALS = []
+FLOOR_DECALS = []
 CLEAR = 1.4     # franja central libre (|z| < CLEAR)
 
 
@@ -42,10 +43,6 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
         k.block("DadoMid" + tag, "Detail", P(cx, 0.55, zw), (W - 0.1, 1.1, 0.05), T["dado"], solid=False)
         k.block("DadoCap" + tag, "Detail", P(cx, 1.12, zw + 0.02 * face), (W - 0.1, 0.06, 0.09), "wood", solid=False)
         k.block("Base" + tag, "Detail", P(cx, 0.07, zw + 0.02 * face), (W - 0.1, 0.14, 0.09), "concrete_wall", solid=False)
-        for i in range(int(W // 3.0)):
-            x = x0 + 1.5 + i * 3.0
-            k.block("Pilaster%s%d" % (tag, i), "Detail", P(x, h / 2 - 0.2, zw + 0.015 * face), (0.3, h - 0.4, 0.06), "concrete_wall", solid=False)
-    # --- Ventanas con reja y vidrio luminoso en el muro norte; costuras del piso ---
     for i, x in enumerate((x0 + W * 0.2, x0 + W * 0.55, x0 + W * 0.85) if windows else ()):
         if abs(x - x0 - W * 0.5) > 0.6 or i != 1:
             k.mesh("Window%d" % i, "Detail", (1.3, 1.0, 0.03), k.s.res("res://levels/kit/materials/window_glow.tres", "Material"), P(x, 2.2, z0 + 0.1))
@@ -53,20 +50,11 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
             k.block("Lintel%d" % i, "Detail", P(x, 2.78, z0 + 0.12), (1.5, 0.1, 0.16), "wood", solid=False)
             for j in range(4):
                 k.block("Bar%d_%d" % (i, j), "Detail", P(x - 0.45 + j * 0.3, 2.2, z0 + 0.09), (0.035, 1.0, 0.035), "metal", solid=False)
-    for i in range(1, 7):
-        k.block("Seam%d" % i, "Detail", P(x0 + i * W / 7.0, 0.012, cz), (0.04, 0.01, D - 0.2), "soot", solid=False)
-    for i in range(1, 4):
-        k.block("SeamZ%d" % i, "Detail", P(cx, 0.012, z0 + i * D / 4.0), (W - 0.2, 0.01, 0.04), "soot", solid=False)
     # --- Instalaciones: tubería, lámparas colgantes, extintor, aviso ---
-    k.prop("PipeRack", "Detail", "pipe_rack", P(cx - 0.5, 0, z0 + 0.12), rot=(0, 0, 0))
     for i, x in enumerate((x0 + W * 0.28, x0 + W * 0.72)):
         k.light("CeilLight%d" % i, "Lights", P(x, h - 0.5, cz + (1.0 if i else -1.0)), (1.0, 0.84, 0.6), 0.9, 6.5)   # foco de techo sin malla: no tapa la cámara
-    for i, x in enumerate((x0 + W * 0.18, cx, x0 + W * 0.82) if (outdoor or theme in ("corridor", "storage")) else ()):
-        k.prop("WallLantern%d" % i, "Detail", "wall_lantern", P(x, 2.35, z0 + 0.1), rot=(0, 0, 0))
     k.prop("Extinguisher", "Detail", "extinguisher", P(x0 + 0.5, 0.35, z1 - 0.2), rot=(0, math.pi, 0))
     # (sin reloj de pared automático: los relojes se ponen a mano donde cuentan la historia)
-    for i in range(3):
-        k.block("Conduit%d" % i, "Detail", P(x0 + 0.25 + i * 0.12, h / 2, z0 + 0.1), (0.04, h - 0.3, 0.04), "metal", solid=False)
 
     # --- Mobiliario por tema, en dos hileras contra los muros N y S ---
     slots = []
@@ -83,15 +71,10 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
                 k.prop("%s%d" % (scene.title().replace("_", ""), placed), "Props", scene, P(x, base_y, z), rot=(0, face + rnd.uniform(-0.15, 0.15), 0))
                 placed += 1
                 break
-    # Desorden de esquina: cajas apiladas y un barril caído en el rincón.
-    for i, (x, z) in enumerate(((x1 - 0.7, z1 - 0.7), (x0 + 0.7, z0 + 0.7))):
-        if ok(x, z, 0.6):
-            k.prop("CornerCrate%d" % i, "Props", "crate", P(x, base_y, z), rot=(0, rnd.uniform(0, 3), 0))
-            k.prop("CornerCrateTop%d" % i, "Props", "crate", P(x, base_y + 0.9, z), rot=(0, rnd.uniform(0, 3), 0))
 
     # Desorden extra (salas que piden más densidad): piezas distintas pegadas a los muros, lejos de la franja central.
     pool = list(dict.fromkeys(T["items"]))      # solo piezas del tema de la sala (nada de camas en un taller ni bancas de plaza en un baño)
-    extra = min(extra, 12)
+    extra = 0     # sin desorden de relleno
     for i in range(extra):
         for _try in range(30):
             x = rnd.uniform(x0 + 0.7, x1 - 0.7)

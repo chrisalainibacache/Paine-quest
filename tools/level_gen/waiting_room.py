@@ -89,7 +89,7 @@ block("DoorFrameR", "SouthDetails", (-1.84, 1.2, D / 2 - 0.06), (0.12, 2.4, 0.12
 block("DoorLintel", "SouthDetails", (-2.5, 2.46, D / 2 - 0.06), (1.44, 0.12, 0.12), "wood", solid=False)
 s.node("ExitSign", "Label3D", "SouthDetails", position=v3((-2.5, 2.75, D / 2 - 0.03)), rotation=v3((0, math.pi, 0)),
        text='"ANDÉN 1"', font_size="48", pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
-prop("Clock", "SouthDetails", "wall_clock", (0.6, 2.45, D / 2 - 0.03), rot=(0, math.pi, 0))
+prop("Clock", "SouthDetails", "wall_clock", (0.6, 1.95, D / 2 - 0.03), rot=(0, math.pi, 0), scale=v3((1.7, 1.7, 1.7)))   # a la altura de los ojos y grande: es la pista de la caja fuerte
 # Puerta a los baños (muro oeste): hoja, marco y dintel para que no sea solo una flecha en el aire.
 block("BathDoorPanel", "SouthDetails", (-W / 2 + 0.04, 1.1, -0.4), (0.06, 2.2, 1.0), "planks", solid=False)
 block("BathDoorFrameL", "SouthDetails", (-W / 2 + 0.06, 1.2, -0.96), (0.12, 2.4, 0.12), "wood", solid=False)
@@ -118,12 +118,9 @@ DC = lambda *a, **k: add_decal(s, "Decals", *a, **k)
 DC("GraffitiSur", "graffiti_sur", (-4.48, 1.95, 0.0), (3.0, 1.5), "+x", wear=0.35)
 DC("BloodVending", "blood_splatter_b", (-3.1, 1.05, -3.47), 1.2, "+z")
 DC("HandSouth", "blood_handprint", (-1.4, 1.25, 3.47), 0.4, "-z", rot=-0.3)
-DC("HoleSouth", "wall_hole_b", (1.9, 1.7, 3.47), 0.9, "-z")
-DC("CracksEast", "cracks", (4.48, 2.2, -1.6), 1.3, "-x")
 DC("PoolFeeder", "blood_pool", (-2.3, 0.016, -2.55), 1.7, "up", rot=0.7)
 DC("DragTicket", "blood_drag", (0.6, 0.017, -2.5), (2.6, 1.1), "up", rot=0.08)
 DC("Footprints", "blood_footprints", (-2.3, 0.018, 1.7), (1.9, 0.95), "up", rot=-1.45)
-DC("DebrisEast", "debris", (3.2, 0.016, -0.3), 1.3, "up")
 DC("DampCenter", "damp_stain", (0.9, 0.014, 1.5), 2.0, "up", rot=0.9)
 
 # --- Interactuables -------------------------------------------------------
@@ -141,7 +138,7 @@ interact("Notice", "note", (1.4, 1.45, -D / 2 + 0.03), document=s.res("res://dat
 s.node("Paper", None, "Interactables/Notice", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
        rotation=v3((math.pi / 2, 0, 0.05)), scale=v3((1.6, 1.6, 1.6)))
 interact("Clock", "examine_spot", (0.6, 0, D / 2 - 0.2), reach="1.6",
-         lines=lines("Un reloj de pared. Se detuvo a las 7:12.", "Tiene un agujero de bala en el vidrio."))
+         lines=lines("Un reloj de pared. Se detuvo: la aguja corta en el 7 y la larga en el 12.", "Siete y doce. Una bala le rompió el vidrio justo a esa hora.", "Isabella: «7:12... eso debe estar anotado en otra parte.»"))
 interact("VendingLook", "examine_spot", (-3.6, 0, -2.6), reach="1.3",
          lines=lines("La máquina de bebidas zumba sola.", "Hay sangre en el vidrio, a la altura de la boca."))
 interact("Ticket", "examine_spot", (-1.2, 0, -D / 2 + 0.45), reach="1.5",

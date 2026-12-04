@@ -36,21 +36,17 @@
 [ext_resource type="Texture2D" path="res://assets/environment/graffiti/graffiti_paine.png" id="34_graffiti_pai"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_a.png" id="35_blood_splatt"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_handprint.png" id="36_blood_handpr"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/bullet_holes.png" id="37_bullet_holes"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/wall_hole_a.png" id="38_wall_hole_a"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/cracks.png" id="39_cracks"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_drag.png" id="40_blood_drag"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="41_blood_footpr"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/oil_stain.png" id="42_oil_stain"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/debris.png" id="43_debris"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="44_damp_stain"]
-[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="45_door"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="46_note"]
-[ext_resource type="Resource" path="res://data/documents/platform_note.tres" id="47_platform_not"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="48_paper"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="49_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="50_ammo_9mm"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="51_leo_hint"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_drag.png" id="37_blood_drag"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="38_blood_footpr"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/oil_stain.png" id="39_oil_stain"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="40_damp_stain"]
+[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="41_door"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="42_note"]
+[ext_resource type="Resource" path="res://data/documents/platform_note.tres" id="43_platform_not"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="44_paper"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="45_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="46_ammo_9mm"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="47_leo_hint"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -376,7 +372,7 @@ position = Vector3(3, 2.48, 5.27)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Clock" parent="Facade_Details" instance=ExtResource("17_wall_clock")]
-position = Vector3(1.65, 2.62, 5.26)
+position = Vector3(1.65, 2.1, 5.26)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Poster" parent="Facade_Details" instance=ExtResource("18_travel_poste")]
@@ -903,89 +899,65 @@ rotation = Vector3(0, 3.1416, 0.2)
 texture = ExtResource("36_blood_handpr")
 size = Vector2(0.38, 0.38)
 
-[node name="BulletsEast" parent="Decals" instance=ExtResource("33_decal")]
-position = Vector3(6.99, 1.5, 0.9)
-rotation = Vector3(0, -1.5708, 0)
-texture = ExtResource("37_bullet_holes")
-size = Vector2(1.2, 1.2)
-
-[node name="HoleWest" parent="Decals" instance=ExtResource("33_decal")]
-position = Vector3(-6.99, 0.95, 0.9)
-rotation = Vector3(0, 1.5708, 0)
-texture = ExtResource("38_wall_hole_a")
-size = Vector2(1.1, 1.1)
-
-[node name="CracksWest" parent="Decals" instance=ExtResource("33_decal")]
-position = Vector3(-6.99, 2.4, 4)
-rotation = Vector3(0, 1.5708, 0)
-texture = ExtResource("39_cracks")
-size = Vector2(1.3, 1.3)
-
 [node name="DragFloor" parent="Decals" instance=ExtResource("33_decal")]
 position = Vector3(1.9, 0.016, 1.7)
 rotation = Vector3(-1.5708, 0.35, 0)
-texture = ExtResource("40_blood_drag")
+texture = ExtResource("37_blood_drag")
 size = Vector2(2.3, 1.1)
 
 [node name="Footprints" parent="Decals" instance=ExtResource("33_decal")]
 position = Vector3(-1.4, 0.018, 3.5)
 rotation = Vector3(-1.5708, 0.15, 0)
-texture = ExtResource("41_blood_footpr")
+texture = ExtResource("38_blood_footpr")
 size = Vector2(2, 1)
 
 [node name="OilFloor" parent="Decals" instance=ExtResource("33_decal")]
 position = Vector3(-3.9, 0.014, 0.1)
 rotation = Vector3(-1.5708, 1, 0)
-texture = ExtResource("42_oil_stain")
+texture = ExtResource("39_oil_stain")
 size = Vector2(1.3, 1.3)
-
-[node name="DebrisFloor" parent="Decals" instance=ExtResource("33_decal")]
-position = Vector3(-6, 0.017, 4.4)
-rotation = Vector3(-1.5708, 0, 0)
-texture = ExtResource("43_debris")
-size = Vector2(1.5, 1.5)
 
 [node name="DampFloor" parent="Decals" instance=ExtResource("33_decal")]
 position = Vector3(1.6, 0.013, 4.5)
 rotation = Vector3(-1.5708, 2, 0)
-texture = ExtResource("44_damp_stain")
+texture = ExtResource("40_damp_stain")
 size = Vector2(1.8, 1.8)
 
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="DoorToWaitingRoom" type="Node3D" parent="Interactables"]
 position = Vector3(3, 0, 4.95)
-script = ExtResource("45_door")
+script = ExtResource("41_door")
 target_room = "res://levels/station/waiting_room.tscn"
 target_spawn = "from_platform"
 reach = 1.3
 
 [node name="door_anden_pasillo" type="Node3D" parent="Interactables"]
 position = Vector3(-6.4, 0, 0.5)
-script = ExtResource("45_door")
+script = ExtResource("41_door")
 target_room = "res://levels/station/service_corridor.tscn"
 target_spawn = "from_platform"
 reach = 1.3
 
 [node name="Note" type="Node3D" parent="Interactables"]
 position = Vector3(-2.8, 0.49, 4.62)
-script = ExtResource("46_note")
-document = ExtResource("47_platform_not")
+script = ExtResource("42_note")
+document = ExtResource("43_platform_not")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/Note" instance=ExtResource("48_paper")]
+[node name="Paper" parent="Interactables/Note" instance=ExtResource("44_paper")]
 rotation = Vector3(0, 0.5, 0)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(-6.2, 0.9, 3)
-script = ExtResource("49_pickup")
-item = ExtResource("50_ammo_9mm")
+script = ExtResource("45_pickup")
+item = ExtResource("46_ammo_9mm")
 count = 10
 model_rotation = Vector3(0, 2.2, 0)
 
 [node name="Gate" type="Node3D" parent="Interactables"]
 position = Vector3(6.55, 0, 2.6)
-script = ExtResource("45_door")
+script = ExtResource("41_door")
 reach = 1.4
 target_room = "res://levels/station/south_platform.tscn"
 target_spawn = "from_north_platform"
@@ -1014,13 +986,13 @@ rotation = Vector3(0, 0, 0)
 
 [node name="LeoWaitingRoom" type="Marker3D" parent="."]
 position = Vector3(3, 0, 4.2)
-script = ExtResource("51_leo_hint")
+script = ExtResource("47_leo_hint")
 lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora... Alguien disparó en la estación. Busquemos de dónde salieron esas balas.", "Leo: Entra a la sala de espera; allí empezamos a buscar de dónde salieron las balas.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoGateKey" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 2.6)
-script = ExtResource("51_leo_hint")
+script = ExtResource("47_leo_hint")
 lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se traba del otro lado.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas. Este portón se abre desde allá.")
 show_if_flag = "found:pistol"
 hide_if_flag = "one_way_open:station_shortcut_1"

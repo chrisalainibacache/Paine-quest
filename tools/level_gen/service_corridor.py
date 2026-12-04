@@ -37,7 +37,11 @@ k.door("door_pasillo_banos", (-4.0, 0, 1.0), "res://levels/station/banos.tscn", 
 k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maquinas.tscn", "from_service_corridor",
        lock_id="station_power", requires_flag=True, one_way=True, one_way_origin=False,
        locked_text="La compuerta eléctrica no tiene energía.")
-k.interact("FallenBar", "bar_latch", (4.8, 0, 0.55), lock_id='"station_latch_removed"', reach=fmt(1.3))
+# La barra que atranca la puerta de la bodega se ve: dos tablones cruzados sobre la puerta que desaparecen al retirarlos.
+_bar = k.flag_toggle("BarricadeToggle", "unlocked:station_latch_removed", visible_when_set=False)
+k.block("BarricadeA", _bar, (5.42, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(0.5, 0, 0))
+k.block("BarricadeB", _bar, (5.40, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(-0.5, 0, 0))
+k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), lock_id='"station_latch_removed"', reach=fmt(1.7))
 k.pickup("Handroll", (-1.7, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
 # Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
 k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
@@ -52,8 +56,6 @@ k.decal("GraffitiSignal", "graffiti_no_signal", (3.4, 1.85, -0.98), (2.8, 1.4), 
 k.decal("HandSouth", "blood_handprint", (-4.4, 1.15, 0.98), 0.4, "-z", rot=0.4)
 k.decal("SmearNorth", "blood_smear", (0.1, 1.0, -0.98), (1.2, 0.6), "+z", rot=0.1)
 k.decal("BloodSouth", "blood_splatter_c", (-3.0, 1.05, 0.98), 1.0, "-z")
-k.decal("HoleSouth", "wall_hole_a", (2.9, 0.75, 0.98), 0.8, "-z")
-k.decal("BulletsNorth", "bullet_holes", (4.9, 1.45, -0.98), 0.9, "+z")
 k.decal("DragCorpse", "blood_drag", (-2.5, 0.017, 0.3), (2.4, 0.9), "up", rot=3.0)
 k.decal("Footprints", "blood_footprints", (4.0, 0.018, 0.2), (1.8, 0.85), "up", rot=3.14)
 k.decal("Damp", "damp_stain", (-5.0, 0.015, -0.3), 1.4, "up")

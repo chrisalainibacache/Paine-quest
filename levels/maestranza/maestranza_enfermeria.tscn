@@ -33,23 +33,7 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="33_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/pipe_rack.tscn" id="34_pipe_rack"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="35_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cot.tscn" id="36_cot"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/cracks.png" id="37_cracks"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="38_decal"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/wall_hole_a.png" id="39_wall_hole_a"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/bullet_holes.png" id="40_bullet_holes"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_a.png" id="41_blood_splatt"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="42_damp_stain"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/wall_hole_b.png" id="43_wall_hole_b"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_b.png" id="44_blood_splatt"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/oil_stain.png" id="45_oil_stain"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/debris.png" id="46_debris"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_drag.png" id="47_blood_drag"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="48_blood_footpr"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="49_blood_smear"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="50_blood_pool"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1076,27 +1060,6 @@ size = Vector3(8.7, 0.14, 0.09)
 surface = ExtResource("4_concrete_wal")
 solid = false
 
-[node name="PilasterN0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-5.2, 2.1, -4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterN2" type="StaticBody3D" parent="Detail"]
-position = Vector3(0.8, 2.1, -4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterN3" type="StaticBody3D" parent="Detail"]
-position = Vector3(3.8, 2.1, -4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
 [node name="DadoMidS" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.05, 0.55, 4.67)
 script = ExtResource("2_kit_block")
@@ -1136,27 +1099,6 @@ solid = false
 position = Vector3(5.55, 0.07, 4.65)
 script = ExtResource("2_kit_block")
 size = Vector3(2.2, 0.14, 0.09)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterS0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-5.2, 2.1, 4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterS1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.2, 2.1, 4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="PilasterS2" type="StaticBody3D" parent="Detail"]
-position = Vector3(0.8, 2.1, 4.655)
-script = ExtResource("2_kit_block")
-size = Vector3(0.3, 4.2, 0.06)
 surface = ExtResource("4_concrete_wal")
 solid = false
 
@@ -1254,73 +1196,6 @@ size = Vector3(0.035, 1, 0.035)
 surface = ExtResource("7_metal")
 solid = false
 
-[node name="Seam1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-4.7857, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="Seam2" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.8714, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="Seam3" type="StaticBody3D" parent="Detail"]
-position = Vector3(-0.9571, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="Seam4" type="StaticBody3D" parent="Detail"]
-position = Vector3(0.9571, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="Seam5" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.8714, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="Seam6" type="StaticBody3D" parent="Detail"]
-position = Vector3(4.7857, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.01, 9.2)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="SeamZ1" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.012, -2.35)
-script = ExtResource("2_kit_block")
-size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="SeamZ2" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.012, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="SeamZ3" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.012, 2.35)
-script = ExtResource("2_kit_block")
-size = Vector3(13.2, 0.01, 0.04)
-surface = ExtResource("19_soot")
-solid = false
-
-[node name="PipeRack" parent="Detail" instance=ExtResource("34_pipe_rack")]
-position = Vector3(-0.5, 0, -4.58)
-rotation = Vector3(0, 0, 0)
-
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
 position = Vector3(-2.948, 4.1, -1)
 light_color = Color(1, 0.84, 0.6, 1)
@@ -1333,140 +1208,9 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("35_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("34_extinguisher")]
 position = Vector3(-6.2, 0.35, 4.5)
 rotation = Vector3(0, 3.1416, 0)
-
-[node name="Conduit0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-6.45, 2.3, -4.6)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 4.3, 0.04)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Conduit1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-6.33, 2.3, -4.6)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 4.3, 0.04)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Conduit2" type="StaticBody3D" parent="Detail"]
-position = Vector3(-6.21, 2.3, -4.6)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 4.3, 0.04)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Extra0" parent="Props" instance=ExtResource("36_cot")]
-position = Vector3(-4.0621, 0, 4.2441)
-rotation = Vector3(0, 2.8941, 0)
-
-[node name="Decals" type="Node3D" parent="."]
-
-[node name="WallDirt0" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-4.4763, 1.272, -4.688)
-rotation = Vector3(0, 0, -0.093)
-texture = ExtResource("37_cracks")
-size = Vector2(1.269, 1.269)
-wear = 0.3
-
-[node name="WallDirt1" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-1.5372, 1.2674, 4.688)
-rotation = Vector3(0, 3.1416, 0.2278)
-texture = ExtResource("39_wall_hole_a")
-size = Vector2(1.1333, 1.1333)
-wear = 0.3
-
-[node name="WallDirt2" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(1.2604, 1.5706, -4.688)
-rotation = Vector3(0, 0, 0.0119)
-texture = ExtResource("40_bullet_holes")
-size = Vector2(0.9716, 0.9716)
-wear = 0.3
-
-[node name="WallDirt3" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-2.5306, 2.4994, 4.688)
-rotation = Vector3(0, 3.1416, 0.0068)
-texture = ExtResource("41_blood_splatt")
-size = Vector2(1.2202, 1.2202)
-wear = 0.3
-
-[node name="WallDirt4" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-3.0316, 1.2566, -4.688)
-rotation = Vector3(0, 0, -0.22)
-texture = ExtResource("42_damp_stain")
-size = Vector2(1.2889, 1.2889)
-wear = 0.3
-
-[node name="WallDirt5" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(4.8299, 2.8503, 4.688)
-rotation = Vector3(0, 3.1416, 0.2193)
-texture = ExtResource("43_wall_hole_b")
-size = Vector2(1.1844, 1.1844)
-wear = 0.3
-
-[node name="WallDirt6" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-5.5397, 2.2717, -4.688)
-rotation = Vector3(0, 0, 0.2911)
-texture = ExtResource("44_blood_splatt")
-size = Vector2(1.0913, 1.0913)
-wear = 0.3
-
-[node name="WallDirt7" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-3.9087, 2.1868, 4.688)
-rotation = Vector3(0, 3.1416, -0.1183)
-texture = ExtResource("37_cracks")
-size = Vector2(1.3046, 1.3046)
-wear = 0.3
-
-[node name="FloorDirt0" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(1.1609, 0.016, 0.3043)
-rotation = Vector3(-1.5708, 0.3402, 0)
-texture = ExtResource("45_oil_stain")
-size = Vector2(1.4863, 0.9384)
-
-[node name="FloorDirt1" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(0.9107, 0.016, -0.9579)
-rotation = Vector3(-1.5708, 2.7595, 0)
-texture = ExtResource("46_debris")
-size = Vector2(1.776, 1.2507)
-
-[node name="FloorDirt2" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(5.2705, 0.016, 2.7276)
-rotation = Vector3(-1.5708, 2.4021, 0)
-texture = ExtResource("42_damp_stain")
-size = Vector2(1.3231, 0.9765)
-
-[node name="FloorDirt3" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-0.8441, 0.016, 0.5991)
-rotation = Vector3(-1.5708, 3.0097, 0)
-texture = ExtResource("47_blood_drag")
-size = Vector2(1.6682, 0.9543)
-
-[node name="FloorDirt4" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(-3.6769, 0.016, -3.6756)
-rotation = Vector3(-1.5708, 2.1094, 0)
-texture = ExtResource("48_blood_footpr")
-size = Vector2(1.2705, 1.1306)
-
-[node name="FloorDirt5" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(3.1841, 0.016, -1.4402)
-rotation = Vector3(-1.5708, 2.0214, 0)
-texture = ExtResource("49_blood_smear")
-size = Vector2(1.112, 1.2666)
-
-[node name="FloorDirt6" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(0.015, 0.016, -3.1361)
-rotation = Vector3(-1.5708, 0.4987, 0)
-texture = ExtResource("46_debris")
-size = Vector2(1.9932, 1.2499)
-
-[node name="FloorDirt7" parent="Decals" instance=ExtResource("38_decal")]
-position = Vector3(0.3326, 0.016, 0.0637)
-rotation = Vector3(-1.5708, 1.5796, 0)
-texture = ExtResource("50_blood_pool")
-size = Vector2(1.846, 1.3452)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.5833, 1.35, -2.5)

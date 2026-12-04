@@ -62,7 +62,7 @@ block("DoorFrameL", "Facade_Details", (2.34, 1.2, 5.24), (0.12, 2.4, 0.16), "woo
 block("DoorFrameR", "Facade_Details", (3.66, 1.2, 5.24), (0.12, 2.4, 0.16), "wood")
 block("DoorLintel", "Facade_Details", (3, 2.46, 5.24), (1.44, 0.12, 0.16), "wood")
 prop("DoorArch", "Facade_Details", "window_arch", (3, 2.48, 5.27), rot=(0, math.pi, 0))
-prop("Clock", "Facade_Details", "wall_clock", (1.65, 2.62, 5.26), rot=(0, math.pi, 0))
+prop("Clock", "Facade_Details", "wall_clock", (1.65, 2.1, 5.26), rot=(0, math.pi, 0))
 prop("Poster", "Facade_Details", "travel_poster", (-6.0, 1.75, 5.27), rot=(0, math.pi, 0))
 for i, x in enumerate((-2.9, 0.7, 4.3)):
     prop("Lantern%d" % i, "Facade_Details", "wall_lantern", (x, 2.35, 5.24), rot=(0, math.pi, 0))
@@ -150,13 +150,9 @@ D("MuralTracks", "mural_station_a", (0, 1.45, -5.29), (14.4, 3.6), "+z")
 D("GraffitiPaine", "graffiti_paine", (0.9, 1.75, 5.28), (2.7, 1.35), "-z", wear=0.3)
 D("BloodDoor", "blood_splatter_a", (4.25, 1.15, 5.28), 1.1, "-z")
 D("HandDoor", "blood_handprint", (3.3, 1.25, 5.205), 0.38, "-z", rot=0.2)
-D("BulletsEast", "bullet_holes", (6.99, 1.5, 0.9), 1.2, "-x")
-D("HoleWest", "wall_hole_a", (-6.99, 0.95, 0.9), 1.1, "+x")
-D("CracksWest", "cracks", (-6.99, 2.4, 4.0), 1.3, "+x")
 D("DragFloor", "blood_drag", (1.9, 0.016, 1.7), (2.3, 1.1), "up", rot=0.35)
 D("Footprints", "blood_footprints", (-1.4, 0.018, 3.5), (2.0, 1.0), "up", rot=0.15)
 D("OilFloor", "oil_stain", (-3.9, 0.014, 0.1), 1.3, "up", rot=1.0)
-D("DebrisFloor", "debris", (-6.0, 0.017, 4.4), 1.5, "up")
 D("DampFloor", "damp_stain", (1.6, 0.013, 4.5), 1.8, "up", rot=2.0)
 
 # --- Interactuables -------------------------------------------------------

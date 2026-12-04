@@ -57,9 +57,7 @@ k.leo_hint("LeoSafe", (2.2, 0, -1.6), [
 ], hide_if="puzzle:station_safe:code_solved")
 k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo."], reach=1.0)
 # Calcomanías.
-k.decal("Bullets", "bullet_holes", (2.8, 2.15, -3.48), 0.9, "+z")
 k.decal("SmearDesk", "blood_smear", (-3.88, 1.5, 0.95), (1.0, 0.5), "+x", rot=-0.2)
-k.decal("Debris", "debris", (0.4, 0.016, 0.6), 1.2, "up")
 k.decal("Footprints", "blood_footprints", (2.2, 0.018, 1.0), (1.6, 0.8), "up", rot=1.57)
 # Cámaras.
 k.camera("West", (-1.1, 1.4, 0.0), (2.8, 2.8, 4.0), (2.2, 2.6, 1.7), (-1.9, 0.5, -0.7), fov=64)

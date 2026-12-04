@@ -14,28 +14,27 @@
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_a.png" id="12_blood_splatt"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="13_decal"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/blood_handprint.png" id="14_blood_handpr"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/cracks.png" id="15_cracks"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="16_blood_smear"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_drag.png" id="17_blood_drag"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="18_blood_pool"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="19_blood_footpr"]
-[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="20_door"]
-[ext_resource type="Resource" path="res://data/puzzles/cap2_code_0648.tres" id="21_cap2_code_06"]
-[ext_resource type="Script" path="res://levels/kit/interact/code_lock.gd" id="22_code_lock"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="23_examine_spot"]
-[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="24_paint_red"]
-[ext_resource type="Resource" path="res://data/puzzles/cap2_tool_case.tres" id="25_cap2_tool_ca"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="26_container"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="27_pickup"]
-[ext_resource type="Resource" path="res://data/items/shotgun.tres" id="28_shotgun"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="29_note"]
-[ext_resource type="Resource" path="res://data/documents/conductor_log.tres" id="30_conductor_lo"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="31_paper"]
-[ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="32_infected_bur"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="33_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="34_infected_pal"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="35_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="36_leo_hint"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="15_blood_smear"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_drag.png" id="16_blood_drag"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="17_blood_pool"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="18_blood_footpr"]
+[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="19_door"]
+[ext_resource type="Resource" path="res://data/puzzles/cap2_code_0648.tres" id="20_cap2_code_06"]
+[ext_resource type="Script" path="res://levels/kit/interact/code_lock.gd" id="21_code_lock"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="22_examine_spot"]
+[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="23_paint_red"]
+[ext_resource type="Resource" path="res://data/puzzles/cap2_tool_case.tres" id="24_cap2_tool_ca"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="25_container"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="26_pickup"]
+[ext_resource type="Resource" path="res://data/items/shotgun.tres" id="27_shotgun"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="28_note"]
+[ext_resource type="Resource" path="res://data/documents/conductor_log.tres" id="29_conductor_lo"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="30_paper"]
+[ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="31_infected_bur"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="32_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="33_infected_pal"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="34_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="35_leo_hint"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -459,41 +458,35 @@ rotation = Vector3(0, 3.1416, 0.4)
 texture = ExtResource("14_blood_handpr")
 size = Vector2(0.35, 0.35)
 
-[node name="CracksWin" parent="Decals" instance=ExtResource("13_decal")]
-position = Vector3(5.5, 1.55, -1.64)
-rotation = Vector3(0, 0, 0)
-texture = ExtResource("15_cracks")
-size = Vector2(0.9, 0.9)
-
 [node name="Smear" parent="Decals" instance=ExtResource("13_decal")]
 position = Vector3(-5, 0.9, 1.64)
 rotation = Vector3(0, 3.1416, 0)
-texture = ExtResource("16_blood_smear")
+texture = ExtResource("15_blood_smear")
 size = Vector2(1, 0.5)
 
 [node name="Drag" parent="Decals" instance=ExtResource("13_decal")]
 position = Vector3(0.5, 0.012, 0)
 rotation = Vector3(-1.5708, 3.1, 0)
-texture = ExtResource("17_blood_drag")
+texture = ExtResource("16_blood_drag")
 size = Vector2(3, 0.7)
 
 [node name="Pool" parent="Decals" instance=ExtResource("13_decal")]
 position = Vector3(1.2, 0.013, 0.55)
 rotation = Vector3(-1.5708, 0, 0)
-texture = ExtResource("18_blood_pool")
+texture = ExtResource("17_blood_pool")
 size = Vector2(1.1, 1.1)
 
 [node name="Footprints" parent="Decals" instance=ExtResource("13_decal")]
 position = Vector3(-3.6, 0.014, 0)
 rotation = Vector3(-1.5708, 0, 0)
-texture = ExtResource("19_blood_footpr")
+texture = ExtResource("18_blood_footpr")
 size = Vector2(1.6, 0.7)
 
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="ToDerailed" type="Node3D" parent="Interactables"]
 position = Vector3(-6.6, 0, 0)
-script = ExtResource("20_door")
+script = ExtResource("19_door")
 reach = 1.2
 target_room = "res://levels/tracks/derailed_train.tscn"
 target_spawn = "from_wagon"
@@ -501,7 +494,7 @@ prompt = "SALIR"
 
 [node name="ToConvoy" type="Node3D" parent="Interactables"]
 position = Vector3(6.6, 0, 0)
-script = ExtResource("20_door")
+script = ExtResource("19_door")
 reach = 1.2
 target_room = "res://levels/tracks/convoy_side.tscn"
 target_spawn = "from_wagon"
@@ -509,8 +502,8 @@ prompt = "SALIR"
 
 [node name="ToolCaseCode" type="Node3D" parent="Interactables"]
 position = Vector3(-3.3, 0.45, -1.1)
-script = ExtResource("22_code_lock")
-puzzle = ExtResource("21_cap2_code_06")
+script = ExtResource("21_code_lock")
+puzzle = ExtResource("20_cap2_code_06")
 reach = 1.3
 unlock_id = "tool_case"
 failed_text = "El candado no cede. Son cinco números."
@@ -518,7 +511,7 @@ solved_text = "Clic. El estuche del conductor se abre."
 
 [node name="ToolCaseLook" type="Node3D" parent="Interactables"]
 position = Vector3(-3.3, 0, -0.5)
-script = ExtResource("23_examine_spot")
+script = ExtResource("22_examine_spot")
 reach = 1.2
 lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. Candado de cinco números.", "En la tapa, con plumón: «clave = n.º del tren». La locomotora tenía su número pintado en la cabina.")
 
@@ -528,7 +521,7 @@ lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. C
 position = Vector3(-3.3, 0.67, -1.47)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.34, 0.3)
-surface = ExtResource("24_paint_red")
+surface = ExtResource("23_paint_red")
 
 [node name="ToolCaseLid" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-3.66, 0.5, -1.47)
@@ -553,8 +546,8 @@ solid = false
 
 [node name="ToolCase" type="Node3D" parent="Interactables"]
 position = Vector3(-3.3, 0.5, -0.85)
-script = ExtResource("26_container")
-puzzle = ExtResource("25_cap2_tool_ca")
+script = ExtResource("25_container")
+puzzle = ExtResource("24_cap2_tool_ca")
 content_item_ids = PackedStringArray("engineer_key", "ammo_shells", "handroll")
 counts = PackedInt32Array(1, 12, 1)
 reach = 1.3
@@ -562,42 +555,42 @@ required_flag = "puzzle:cap2_code_0648:code_solved"
 
 [node name="CarabinerosShotgun" type="Node3D" parent="Interactables"]
 position = Vector3(-4.5, 2.05, 1.45)
-script = ExtResource("27_pickup")
-item = ExtResource("28_shotgun")
+script = ExtResource("26_pickup")
+item = ExtResource("27_shotgun")
 count = 1
 model_rotation = Vector3(0, 0.7, 0)
 sets_flag = "found:shotgun"
 
 [node name="ConductorLog" type="Node3D" parent="Interactables"]
 position = Vector3(-2.9, 0.5, -0.55)
-script = ExtResource("29_note")
-document = ExtResource("30_conductor_lo")
+script = ExtResource("28_note")
+document = ExtResource("29_conductor_lo")
 reach = 1.3
 
-[node name="Paper" parent="Interactables/ConductorLog" instance=ExtResource("31_paper")]
+[node name="Paper" parent="Interactables/ConductorLog" instance=ExtResource("30_paper")]
 rotation = Vector3(0, 1.2, 0)
 scale = Vector3(0.6, 0.6, 0.6)
 
 [node name="Window" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, 0.5)
-script = ExtResource("23_examine_spot")
+script = ExtResource("22_examine_spot")
 reach = 1
 lines = PackedStringArray("Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones.")
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Lying" parent="Enemies" instance=ExtResource("33_infected")]
+[node name="Lying" parent="Enemies" instance=ExtResource("32_infected")]
 position = Vector3(0.2, 0.05, 0)
 rotation = Vector3(0, 1.57, 0)
-data = ExtResource("32_infected_bur")
+data = ExtResource("31_infected_bur")
 start_state = "lying"
 
-[node name="Standing" parent="Enemies" instance=ExtResource("33_infected")]
+[node name="Standing" parent="Enemies" instance=ExtResource("32_infected")]
 position = Vector3(5.7, 0.05, 0)
 rotation = Vector3(0, 1.5708, 0)
-data = ExtResource("34_infected_pal")
+data = ExtResource("33_infected_pal")
 
-[node name="Seated" parent="Enemies" instance=ExtResource("33_infected")]
+[node name="Seated" parent="Enemies" instance=ExtResource("32_infected")]
 position = Vector3(-5.5, 0.05, 0.9)
 rotation = Vector3(0, 0.3, 0)
 start_state = "corpse"
@@ -616,19 +609,19 @@ rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(-3.3, 0, -0.3)
-script = ExtResource("36_leo_hint")
+script = ExtResource("35_leo_hint")
 lines = PackedStringArray("Leo: El conductor eligió un número que no se le iba a olvidar.", "Leo: La clave es el número del tren: 16008. Está en la planilla y en la locomotora.")
 
 [node name="LeoExit" type="Marker3D" parent="."]
 position = Vector3(6, 0, 0)
-script = ExtResource("36_leo_hint")
+script = ExtResource("35_leo_hint")
 lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Sal por la puerta del extremo este hacia el costado del convoy.")
 hide_if_flag = "unlocked:underpass_gate"
 show_if_item = "engineer_key"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.5, 1.5, 0)
-script = ExtResource("35_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_19")
@@ -642,7 +635,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(3.5, 1.5, 0)
-script = ExtResource("35_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_20")

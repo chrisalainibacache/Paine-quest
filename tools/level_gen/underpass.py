@@ -20,7 +20,6 @@ k.decal("GraffitiNoche", "graffiti_noche", (-2.5, 1.8, -1.79), (2.6, 1.3), "+z",
 k.decal("GraffitiPaine", "graffiti_paine", (2.5, 1.8, 1.79), (2.6, 1.3), "-z", wear=0.4)
 k.decal("HandNorth", "blood_handprint", (4.0, 1.2, -1.79), 0.4, "+z", rot=-0.3)
 k.decal("BloodSouth", "blood_splatter_b", (-4.5, 1.0, 1.79), 1.2, "-z")
-k.decal("HoleNorth", "wall_hole_a", (0.5, 0.9, -1.79), 0.9, "+z")
 for i, (x, z, s) in enumerate([(-3.5, 0.4, 1.8), (1.0, -0.5, 2.2), (4.6, 0.6, 1.6)]):
     k.decal("Water%d" % i, "damp_stain", (x, 0.013, z), s, "up", rot=i * 1.3)
 k.decal("Drag", "blood_drag", (2.0, 0.015, 0.2), (3.0, 1.0), "up", rot=3.1)

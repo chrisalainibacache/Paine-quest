@@ -30,7 +30,6 @@ k.light("LampMid", "Lights", (0.0, H - 0.3, 0.0), (1.0, 0.9, 0.72), 0.7, 4.5, fl
 k.light("LampEast", "Lights", (4.5, H - 0.3, 0.0), (1.0, 0.9, 0.72), 0.6, 4.5, flicker=True)
 k.decal("BloodWin", "blood_splatter_a", (-1.1, 1.4, -1.64), 1.0, "+z")
 k.decal("HandWin", "blood_handprint", (3.3, 1.5, 1.64), 0.35, "-z", rot=0.4)
-k.decal("CracksWin", "cracks", (5.5, 1.55, -1.64), 0.9, "+z")
 k.decal("Smear", "blood_smear", (-5.0, 0.9, 1.64), (1.0, 0.5), "-z")
 k.decal("Drag", "blood_drag", (0.5, 0.012, 0.0), (3.0, 0.7), "up", rot=3.1)
 k.decal("Pool", "blood_pool", (1.2, 0.013, 0.55), 1.1, "up")

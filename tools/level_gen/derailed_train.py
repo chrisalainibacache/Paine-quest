@@ -36,7 +36,6 @@ for i, (x, z, r) in enumerate([(-8.5, 0.2, 0.3), (-5.2, 2.2, 1.7), (2.0, 2.0, -0
 k.decal("Pool", "blood_pool", (2.5, 0.03, 1.2), 1.5, "up")
 k.decal("Drag", "blood_drag", (-2.2, 0.03, 1.3), (2.6, 0.9), "up", rot=-0.2)
 k.decal("Oil", "oil_stain", (4.8, 0.025, 0.1), 1.8, "up", rot=0.8)
-k.decal("Debris", "debris", (-6.5, 0.028, 0.0), 1.6, "up")
 # Puerta de servicio en el muro oeste: por ahí se llega desde la trinchera de «Vía norte» (la misma que se ve allá en el muro sur).
 k.door_frame("ServiceWest", X0, TZ, "z", width=1.2, wall_side=1, panel="metal")
 k.light("ServiceWestLamp", "Lights", (X0 + 0.5, 2.6, TZ), (1.0, 0.45, 0.2), 0.8, 3.5)

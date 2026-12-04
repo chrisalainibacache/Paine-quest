@@ -25,7 +25,6 @@ k.light("Lamp", "Lights", (0.0, 2.4, 0.0), (1.0, 0.8, 0.55), 1.0, 6.0, flicker=T
 k.mesh("Bulb", "Lights", (0.1, 0.14, 0.1), k.emissive((1.0, 0.85, 0.6), 1.2), (0.0, H - 0.15, 0.0))
 k.decal("HandCot", "blood_handprint", (-2.98, 1.0, 1.4), 0.38, "+x", rot=0.2)
 k.decal("PoolCot", "blood_pool", (-1.6, 0.012, 1.4), 1.0, "up")
-k.decal("Debris", "debris", (1.0, 0.013, 1.5), 1.2, "up")
 # Interactuables.
 k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", reach=1.3)
 k.interact("Typewriter", "typewriter", (2.15, 0.8, -1.4), reach="1.4")

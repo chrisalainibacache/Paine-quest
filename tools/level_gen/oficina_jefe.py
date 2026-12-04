@@ -91,8 +91,6 @@ for i, (x, z, size, seed) in enumerate([
 ]):
     k.decal("Stain%d" % i, "blood_splatter_a" if i % 3 == 0 else "damp_stain",
             (x, 0.014, z), size, "up", rot=seed, opacity=0.65 if i % 2 else 0.9)
-k.decal("BulletWall", "bullet_holes", (4.95, 1.4, 0.8), 0.9, "-x")
-k.decal("CrackWall", "cracks", (-4.95, 1.7, -2.4), 1.1, "+x")
 # Cuatro cámaras prerenderizadas; zonas solapadas para los spawns y el recorrido.
 k.camera("Desk", (-2.5, 1.5, 0.8), (6.0, 3.0, 5.5), (0.5, 3.0, 4.8), (-2.2, 0.5, 0.2), fov=62)
 k.camera("Archive", (1.8, 1.5, -2.4), (6.0, 3.0, 5.5), (-1.0, 3.0, 1.5), (3.2, 0.5, -3.1), fov=62)

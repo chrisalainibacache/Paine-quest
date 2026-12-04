@@ -27,7 +27,6 @@ k.block("Cot1Legs", "Props", (-3.0, 0.14, 1.8), (1.8, 0.28, 0.6), "metal")
 k.light("Lamp", "Lights", (0.0, H - 0.4, 0.0), (1.0, 0.92, 0.8), 1.0, 7.5)
 k.decal("Pool", "blood_pool", (-0.4, 0.012, 2.0), 1.4, "up")
 k.decal("Hand", "blood_handprint", (2.5, 1.3, -3.48), 0.4, "+z")
-k.decal("Debris", "debris", (2.8, 0.013, 0.4), 1.3, "up")
 # Interactuables.
 k.door("ToCheckpoint", (-4.6, 0, 1.6), B % "checkpoint", "from_station", prompt="SALIR", reach=1.3)
 k.door("ToWarehouse", (-1.5, 0, -3.1), B % "warehouse", "from_station", prompt="ENTRAR", reach=1.3)

@@ -344,6 +344,8 @@ def extras_items(room: str, taken: list = ()) -> list:
                 put("pk:cars/" + car, sl, 4.0, 1.0, 0.0, 0.0)
                 break
     for piece, count, dy in METRO_ROOMS.get(room, []):
+        if piece == "trash_can":
+            continue
         n = 0
         for sl in slots:
             if n >= count:
@@ -351,7 +353,7 @@ def extras_items(room: str, taken: list = ()) -> list:
             if free(sl, 1.4):
                 put("pk:metro/" + piece, sl, 1.4, 1.0, dy, 0.1)
                 n += 1
-    if room in TRASH_ROOMS:
+    if False and room in TRASH_ROOMS:     # sin basura (ver CONSERVAR)
         mix, count = TRASH_ROOMS[room]
         pool = TRASH_ESCOMBROS if mix == "escombros" else TRASH_PUBLICA
         n = 0
@@ -375,7 +377,7 @@ def extras_items(room: str, taken: list = ()) -> list:
                 put("pk:trash/" + rng.choice(pool), sl, 0.9, rng.uniform(0.85, 1.25), 0.0, 0.5)
             n += 1
     # Casquillos: restos del tiroteo (como en RE3), en grupos sobre el piso lejos de puertas, ítems y apariciones.
-    for g in range(SHOOTOUT.get(room, 0)):
+    for g in range(0):     # sin casquillos regados (SHOOTOUT queda como dato)
         centers = [f for f in floor if f["d"] >= 1 and not any(math.hypot(f["x"] - k[0], f["z"] - k[1]) < 0.9 for k in keep)]
         if not centers:
             break
@@ -390,11 +392,14 @@ def extras_items(room: str, taken: list = ()) -> list:
     return out
 
 
+# Limpieza (decisión de Chris): el fondo no lleva adornos que el juego no tenga ni que se entiendan (basura, cajas, casquillos, relojes,
+# extintores, tableros...). Solo se conservan farolas, linternas, vegetación, autos y piezas propias de estación (máquinas, rejas, sillas).
+CONSERVAR = ("street_lamp", "grass_", "weed_plant", "nettle_plant", "industrial_wall_lamp", "portable_searchlight")
+
+
 def build(room: str) -> None:
     items, lights = ROOMS.get(room, ([], []))
-    items = list(items)
-    if room in SCATTER:
-        items += scatter_items(room)
+    items = [it for it in items if it[0].startswith(CONSERVAR)]
     items += extras_items(room, [(pos[0], pos[1], pos[2]) for _, pos, _, _ in items])
     s = Scene()
     s.node("%sDetail" % "".join(w.capitalize() for w in room.split("_")), "Node3D")
