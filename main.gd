@@ -64,7 +64,9 @@ func continue_after_reward() -> void:
 func _notification(what: int) -> void:
     if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
         return
-    if player != null and loader.room != null and not loader.busy and not Dialogue.is_open():
-        SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
+    if player != null and player.is_alive() and loader.room != null and not loader.busy and not Dialogue.is_open():
+        var saved: bool = SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
+        if not saved:
+            SESSION_RESUME.clear_session()
     else:
         SESSION_RESUME.clear_session()
