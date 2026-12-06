@@ -72,6 +72,12 @@ func continue_after_reward() -> void:
 ## Android puede pausar la aplicación al abrir otra app. Guardamos una sesión
 ## temporal independiente del guardado manual de las máquinas de escribir.
 func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_RESUMED:
+        # Si seguimos en el mismo proceso, no necesitamos restaurar nada: la
+        # escena y la UI siguen vivas. Borra el snapshot de la pausa anterior.
+        if SESSION_RESUME.pending_session.is_empty():
+            SESSION_RESUME.clear_persisted_snapshot()
+        return
     if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
         return
     if player != null and player.is_alive() and loader.room != null and not loader.busy and not Dialogue.is_open():
