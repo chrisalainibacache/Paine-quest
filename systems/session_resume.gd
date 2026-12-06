@@ -87,10 +87,16 @@ static func apply_pending(player: Player, room: Room, inventory_menu: Node) -> v
     clear_session()
 
 
-static func clear_session() -> void:
-    pending_session.clear()
+## Si el mismo proceso Android vuelve a primer plano, su estado en memoria
+## ya es la fuente de verdad: elimina el snapshot viejo sin tocar pending_session.
+static func clear_persisted_snapshot() -> void:
     if FileAccess.file_exists(SESSION_PATH):
         DirAccess.remove_absolute(SESSION_PATH)
+
+
+static func clear_session() -> void:
+    pending_session.clear()
+    clear_persisted_snapshot()
 
 
 static func _capture_enemies(room: Room) -> Array[Dictionary]:
