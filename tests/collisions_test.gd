@@ -42,8 +42,13 @@ func _run() -> void:
     var waiting := waiting_scene.instantiate() as Room
     root.add_child(waiting)
     await _frames(2)
-    _check(waiting.get_node_or_null("Props/Desk") != null,
-        "guardado: sigue presente el escritorio de la máquina")
+    var props := waiting.get_node_or_null("Props")
+    var has_typewriter_desk := false
+    if props != null:
+        for prop: Node in props.get_children():
+            if prop.scene_file_path == "res://levels/kit/props/typewriter_desk.tscn":
+                has_typewriter_desk = true
+    _check(has_typewriter_desk, "guardado: sigue presente el escritorio de la máquina")
     _check(waiting.get_node_or_null("Interactables/Typewriter") != null,
         "guardado: sigue presente el interactuable de guardado")
     waiting.queue_free()
