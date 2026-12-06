@@ -41,12 +41,18 @@ func _run() -> void:
     _check(position_matches, "Android: se conserva la posición de Isabella")
 
     menu.call("close")
-    menu.call("restore_session_state", player, session.get("inventory_ui", {}))
+    SESSION_RESUME.pending_session = session
+    SESSION_RESUME.apply_pending(player, main.room, menu)
     _check(menu.call("is_open"), "Android: la mochila vuelve abierta si estaba abierta")
     _check(menu.get("selected") == 0, "Android: se conserva el objeto seleccionado")
     _check(main.get_tree().paused, "Android: el mundo sigue pausado con la mochila abierta")
 
     menu.call("close")
+    var closed_state: Dictionary = menu.call("get_session_state")
+    menu.call("restore_session_state", player, closed_state)
+    _check(not menu.call("is_open") and not main.get_tree().paused,
+        "Android: si la mochila estaba cerrada, vuelve cerrada")
+
     SESSION_RESUME.clear_session()
     _check(not FileAccess.file_exists(SESSION_RESUME.SESSION_PATH),
         "Android: la sesión temporal se elimina después de restaurar")
