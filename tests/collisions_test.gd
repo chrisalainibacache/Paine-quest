@@ -7,7 +7,8 @@ const WAITING_ROOM := "res://levels/station/waiting_room.tscn"
 func _run() -> void:
     await _start_game("user://test_collisions.json")
     SceneLoader.go_to(WAITING_ROOM, "from_platform")
-    await _frames(12)
+    await _seconds(1.4)
+    await _frames(3)
 
     var room: Room = main.room
     _check(room.scene_file_path == WAITING_ROOM, "colisiones: se cargó la sala de espera")
