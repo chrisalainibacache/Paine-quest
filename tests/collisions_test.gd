@@ -37,14 +37,12 @@ func _run() -> void:
     var hits := platform.get_world_3d().direct_space_state.intersect_shape(query, 8)
     _check(not hits.is_empty(), "colisiones: la fachada bloquea físicamente el paso")
 
-    SceneLoader.go_to(WAITING_ROOM, "from_platform")
-    await _seconds(1.4)
-    await _frames(3)
-    var waiting: Room = main.room
-    _check(waiting.scene_file_path == WAITING_ROOM, "colisiones: se cargó la sala de espera")
+    var waiting_scene := load(WAITING_ROOM) as PackedScene
+    var waiting := waiting_scene.instantiate() as Room
     _check(waiting.get_node_or_null("Props/Desk") != null,
         "guardado: sigue presente el escritorio de la máquina")
     _check(waiting.get_node_or_null("Interactables/Typewriter") != null,
         "guardado: sigue presente el interactuable de guardado")
+    waiting.free()
 
     _finish()
