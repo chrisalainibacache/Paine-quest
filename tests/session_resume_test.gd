@@ -13,8 +13,18 @@ func _run() -> void:
     menu.call("open", player)
     menu.call("select", 0)
 
+    var original_room := GameState.room_path
+    var original_transform := GameState.spawn_transform
+    var original_use_transform := GameState.use_spawn_transform
+    var original_health := GameState.health
+    var original_clip := GameState.clip
     var saved := SESSION_RESUME.save_session(player, menu, main.room)
     _check(saved, "Android: se guarda un snapshot temporal")
+    _check(GameState.room_path == original_room
+        and GameState.use_spawn_transform == original_use_transform
+        and GameState.spawn_transform.origin.distance_to(original_transform.origin) < 0.01
+        and GameState.health == original_health and GameState.clip == original_clip,
+        "Android: el snapshot temporal no altera el estado de la partida en memoria")
     _check(not FileAccess.file_exists(SaveSystem.save_path),
         "Android: el snapshot no crea ni reemplaza la ranura manual")
 
