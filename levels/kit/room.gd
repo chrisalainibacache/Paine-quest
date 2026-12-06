@@ -53,6 +53,7 @@ func _solidify_props() -> void:
             # No basta con encontrar cualquier CollisionShape3D: comprobamos que las colisiones
             # existentes cubran el volumen general del mueble antes de darlo por resuelto.
             var collision_bounds := AABB()
+            var collision_volume := 0.0
             var first_collision := true
             for shape_node in prop.find_children("*", "CollisionShape3D", true, false):
                 var existing := shape_node as CollisionShape3D
@@ -66,12 +67,16 @@ func _solidify_props() -> void:
                 var local_bounds := AABB(-box_shape.size * 0.5, box_shape.size)
                 var shape_bounds := existing.global_transform * local_bounds
                 collision_bounds = shape_bounds if first_collision else collision_bounds.merge(shape_bounds)
+                collision_volume += shape_bounds.size.x * shape_bounds.size.y * shape_bounds.size.z
                 first_collision = false
             if not first_collision:
+                var prop_volume := maxf(box.size.x * box.size.y * box.size.z, 0.001)
+                var coverage_ratio := collision_volume / prop_volume
                 var covered := (
                     collision_bounds.size.x >= box.size.x * 0.7
                     and collision_bounds.size.y >= box.size.y * 0.6
                     and collision_bounds.size.z >= box.size.z * 0.7
+                    and coverage_ratio >= 0.22
                 )
                 if covered:
                     continue
