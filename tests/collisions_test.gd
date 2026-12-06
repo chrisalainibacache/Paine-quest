@@ -42,8 +42,8 @@ func _run() -> void:
     var waiting := waiting_scene.instantiate() as Room
     root.add_child(waiting)
     await _frames(2)
-    var props := waiting.get_node_or_null("Props")
-    _check(props != null and props.get_node_or_null("Desk") != null,
+    var desk := waiting.find_child("Desk", true, false)
+    _check(desk != null,
         "guardado: sigue presente el escritorio de la máquina")
     _check(waiting.get_node_or_null("Interactables/Typewriter") != null,
         "guardado: sigue presente el interactuable de guardado")
