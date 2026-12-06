@@ -58,10 +58,16 @@ func _solidify_props() -> void:
                 var existing := shape_node as CollisionShape3D
                 if existing.shape == null or existing.disabled:
                     continue
-                var debug_mesh := existing.shape.get_debug_mesh()
-                if debug_mesh == null:
-                    continue
-                var shape_bounds := existing.global_transform * debug_mesh.get_aabb()
+                var local_bounds := AABB()
+                if existing.shape is BoxShape3D:
+                    var box_shape := existing.shape as BoxShape3D
+                    local_bounds = AABB(-box_shape.size * 0.5, box_shape.size)
+                else:
+                    var debug_mesh := existing.shape.get_debug_mesh()
+                    if debug_mesh == null:
+                        continue
+                    local_bounds = debug_mesh.get_aabb()
+                var shape_bounds := existing.global_transform * local_bounds
                 collision_bounds = shape_bounds if first_collision else collision_bounds.merge(shape_bounds)
                 first_collision = false
             if not first_collision:
