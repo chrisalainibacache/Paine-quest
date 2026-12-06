@@ -74,7 +74,7 @@ func _solidify_props() -> void:
                     continue
 
             var body := StaticBody3D.new()
-            body.name = "%sAutoCollision" % String(prop.name).validate_node_name()
+            body.name = "%sAutoCollision" % String(prop.name)
             var shape := CollisionShape3D.new()
             var cube := BoxShape3D.new()
             cube.size = Vector3(maxf(box.size.x, 0.25), box.size.y, maxf(box.size.z, 0.25))
