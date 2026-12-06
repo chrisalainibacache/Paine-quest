@@ -17,7 +17,13 @@ var room: Room:
 
 
 func _ready() -> void:
-    if not GameState.started:
+    # Si Android destruyó el proceso, reconstruimos primero el estado persistido
+    # antes de que SceneLoader decida qué sala y punto de aparición cargar.
+    var resume_data: Dictionary = SESSION_RESUME.load_session()
+    if not resume_data.is_empty():
+        GameState.from_data(resume_data.get("game_state", {}))
+        SESSION_RESUME.pending_session = resume_data
+    elif not GameState.started:
         GameState.new_game()
 
     player = PLAYER_SCENE.instantiate() as Player
