@@ -20,13 +20,14 @@ func _run() -> void:
                     active_shape = not (child as CollisionShape3D).disabled
             _check(active_shape, "colisiones: la caja automática de %s está activa" % bench_name)
 
-    var facade := platform.get_node_or_null("Walls/Facade") as StaticBody3D
-    var facade_shape_active := false
-    if facade != null:
-        for child: Node in facade.get_children(true):
-            if child is CollisionShape3D and (child as CollisionShape3D).shape != null:
-                facade_shape_active = not (child as CollisionShape3D).disabled
-    _check(facade_shape_active, "colisiones: la fachada del andén tiene una forma física activa")
+    for wall_name in ["Facade", "RetainingWall"]:
+        var wall := platform.get_node_or_null("Walls/" + wall_name) as StaticBody3D
+        var wall_shape_active := false
+        if wall != null:
+            for child: Node in wall.get_children(true):
+                if child is CollisionShape3D and (child as CollisionShape3D).shape != null:
+                    wall_shape_active = not (child as CollisionShape3D).disabled
+        _check(wall_shape_active, "colisiones: %s tiene una forma física activa" % wall_name)
 
     var query := PhysicsShapeQueryParameters3D.new()
     var probe := BoxShape3D.new()
