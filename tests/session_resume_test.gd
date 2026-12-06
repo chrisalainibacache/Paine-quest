@@ -34,7 +34,7 @@ func _run() -> void:
     menu.call("restore_session_state", player, session.get("inventory_ui", {}))
     _check(menu.call("is_open"), "Android: la mochila vuelve abierta si estaba abierta")
     _check(menu.get("selected") == 0, "Android: se conserva el objeto seleccionado")
-    _check(get_tree().paused, "Android: el mundo sigue pausado con la mochila abierta")
+    _check(main.get_tree().paused, "Android: el mundo sigue pausado con la mochila abierta")
 
     menu.call("close")
     SESSION_RESUME.clear_session()
