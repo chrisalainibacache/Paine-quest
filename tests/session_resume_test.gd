@@ -24,9 +24,11 @@ func _run() -> void:
     _check(game_data.get("room_path", "") == main.room.scene_file_path,
         "Android: se conserva la sala actual")
     var saved_transform: Variant = str_to_var(str(game_data.get("spawn_transform", "")))
-    _check(saved_transform is Transform3D
-        and (saved_transform as Transform3D).origin.distance_to(player.global_position) < 0.01,
-        "Android: se conserva la posición de Isabella")
+    var position_matches := false
+    if saved_transform is Transform3D:
+        var transform_3d: Transform3D = saved_transform
+        position_matches = transform_3d.origin.distance_to(player.global_position) < 0.01
+    _check(position_matches, "Android: se conserva la posición de Isabella")
 
     menu.call("close")
     menu.call("restore_session_state", player, session.get("inventory_ui", {}))
