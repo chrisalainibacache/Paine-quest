@@ -44,19 +44,37 @@ func _solidify_props() -> void:
                 continue
             if NOT_SOLID_PROPS.has(prop.scene_file_path.get_file().get_basename()):
                 continue
-            var has_shape := false
-            for shape_node in prop.find_children("*", "CollisionShape3D", true, false):
-                var existing := shape_node as CollisionShape3D
-                if existing.shape != null and not existing.disabled:
-                    has_shape = true
-            if has_shape:
-                continue
             var box := _prop_bounds(prop)
             # Solo cosas que estorban: altas, con cuerpo y apoyadas en el piso (no colgadas de un muro o del techo).
             if box.size == Vector3.ZERO or box.size.y < 0.4 or maxf(box.size.x, box.size.z) < 0.3 or box.position.y > 0.55:
                 continue
+
+            # Algunos muebles tienen una sola pieza sólida (p. ej. una tabla del banco).
+            # No basta con encontrar cualquier CollisionShape3D: comprobamos que las colisiones
+            # existentes cubran el volumen general del mueble antes de darlo por resuelto.
+            var collision_bounds := AABB()
+            var first_collision := true
+            for shape_node in prop.find_children("*", "CollisionShape3D", true, false):
+                var existing := shape_node as CollisionShape3D
+                if existing.shape == null or existing.disabled:
+                    continue
+                var debug_mesh := existing.shape.get_debug_mesh()
+                if debug_mesh == null:
+                    continue
+                var shape_bounds := existing.global_transform * debug_mesh.get_aabb()
+                collision_bounds = shape_bounds if first_collision else collision_bounds.merge(shape_bounds)
+                first_collision = false
+            if not first_collision:
+                var covered := (
+                    collision_bounds.size.x >= box.size.x * 0.7
+                    and collision_bounds.size.y >= box.size.y * 0.6
+                    and collision_bounds.size.z >= box.size.z * 0.7
+                )
+                if covered:
+                    continue
+
             var body := StaticBody3D.new()
-            body.name = "AutoCollision"
+            body.name = "%sAutoCollision" % String(prop.name).validate_node_name()
             var shape := CollisionShape3D.new()
             var cube := BoxShape3D.new()
             cube.size = Vector3(maxf(box.size.x, 0.25), box.size.y, maxf(box.size.z, 0.25))
