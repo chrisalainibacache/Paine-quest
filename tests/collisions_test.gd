@@ -40,10 +40,13 @@ func _run() -> void:
 
     var waiting_scene := load(WAITING_ROOM) as PackedScene
     var waiting := waiting_scene.instantiate() as Room
+    root.add_child(waiting)
+    await _frames(2)
     _check(waiting.get_node_or_null("Props/Desk") != null,
         "guardado: sigue presente el escritorio de la máquina")
     _check(waiting.get_node_or_null("Interactables/Typewriter") != null,
         "guardado: sigue presente el interactuable de guardado")
-    waiting.free()
+    waiting.queue_free()
+    await _frames(2)
 
     _finish()
