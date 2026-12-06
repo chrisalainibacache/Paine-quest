@@ -40,6 +40,16 @@ func _run() -> void:
         position_matches = transform_3d.origin.distance_to(player.global_position) < 0.01
     _check(position_matches, "Android: se conserva la posición de Isabella")
 
+    # Simula el arranque de un proceso Android nuevo: GameState debe reconstruirse
+    # desde el snapshot antes de que SceneLoader cargue la sala.
+    var original_game_data := GameState.to_data()
+    GameState.from_data(game_data)
+    _check(GameState.room_path == main.room.scene_file_path
+        and GameState.health == player.health
+        and GameState.use_spawn_transform,
+        "Android: se reconstruye el estado de juego para arrancar desde la sesión")
+    GameState.from_data(original_game_data)
+
     menu.call("close")
     SESSION_RESUME.pending_session = session
     SESSION_RESUME.apply_pending(player, main.room, menu)
