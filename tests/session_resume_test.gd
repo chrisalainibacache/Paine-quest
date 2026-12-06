@@ -50,6 +50,13 @@ func _run() -> void:
         "Android: se reconstruye el estado de juego para arrancar desde la sesión")
     GameState.from_data(original_game_data)
 
+    SESSION_RESUME.pending_session = {"keep_in_memory": true}
+    SESSION_RESUME.clear_persisted_snapshot()
+    _check(SESSION_RESUME.pending_session.has("keep_in_memory")
+        and not FileAccess.file_exists(SESSION_RESUME.SESSION_PATH),
+        "Android: al volver con el mismo proceso se elimina el snapshot viejo sin perder estado en memoria")
+    SESSION_RESUME.pending_session.clear()
+
     menu.call("close")
     SESSION_RESUME.pending_session = session
     SESSION_RESUME.apply_pending(player, main.room, menu)
