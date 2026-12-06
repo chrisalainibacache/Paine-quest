@@ -50,6 +50,7 @@ func _process(delta: float) -> void:
 
 ## Tras morir: vuelve a la última máquina de escribir (o empieza de nuevo).
 func retry() -> void:
+    SESSION_RESUME.clear_session()
     if not SaveSystem.load_game():
         GameState.new_game()
     get_tree().paused = false
@@ -58,6 +59,7 @@ func retry() -> void:
 
 ## Tras ver un anuncio con recompensa: vuelve al último guardado con media salud.
 func continue_after_reward() -> void:
+    SESSION_RESUME.clear_session()
     if not SaveSystem.load_game():
         GameState.new_game()
     GameState.health = 50
