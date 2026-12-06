@@ -13,14 +13,18 @@ static func save_session(player: Player, inventory_menu: Node, room: Room) -> bo
     if player == null or room == null or not is_instance_valid(player) or GameState.cooperative:
         return false
 
-    GameState.room_path = room.scene_file_path
-    GameState.spawn_transform = Transform3D(
+    # Copiamos el estado y sobrescribimos solo el snapshot temporal. No mutamos
+    # GameState en memoria: el juego sigue vivo al volver de WhatsApp y el
+    # guardado manual no debe heredar una transformación temporal antigua.
+    var game_data := GameState.to_data()
+    game_data["room_path"] = room.scene_file_path
+    game_data["spawn_transform"] = var_to_str(Transform3D(
         Basis(Vector3.UP, player.model.rotation.y),
         player.global_position
-    )
-    GameState.use_spawn_transform = true
-    GameState.health = player.health
-    GameState.clip = player.combat.clip
+    ))
+    game_data["use_spawn_transform"] = true
+    game_data["health"] = player.health
+    game_data["clip"] = player.combat.clip
 
     var menu_state: Dictionary = {}
     if inventory_menu != null and inventory_menu.has_method("get_session_state"):
@@ -29,7 +33,7 @@ static func save_session(player: Player, inventory_menu: Node, room: Room) -> bo
     var data := {
         "version": SESSION_VERSION,
         "saved_at": Time.get_unix_time_from_system(),
-        "game_state": GameState.to_data(),
+        "game_state": game_data,
         "player_velocity": var_to_str(player.velocity),
         "inventory_ui": menu_state,
         "enemies": _capture_enemies(room),
