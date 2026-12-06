@@ -5,6 +5,7 @@ extends Node
 
 const PLAYER_SCENE := preload("res://actors/player/player.tscn")
 const LEO_SCENE := preload("res://actors/companion/leo.tscn")
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
 
 @onready var loader: SceneLoader = $SceneLoader
 
@@ -33,6 +34,7 @@ func _ready() -> void:
     $HUD.rewarded_continue_requested.connect(continue_after_reward)
     loader.setup($World, player, leo, $Fade/Black)
     await loader.enter_first_room()
+    SESSION_RESUME.apply_pending(player, room, $InventoryMenu)
 
 
 func _process(delta: float) -> void:
@@ -55,3 +57,14 @@ func continue_after_reward() -> void:
     GameState.health = 50
     get_tree().paused = false
     get_tree().reload_current_scene()
+
+
+## Android puede pausar la aplicación al abrir otra app. Guardamos una sesión
+## temporal independiente del guardado manual de las máquinas de escribir.
+func _notification(what: int) -> void:
+    if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
+        return
+    if player != null and loader.room != null and not loader.busy and not Dialogue.is_open():
+        SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
+    else:
+        SESSION_RESUME.clear_session()
