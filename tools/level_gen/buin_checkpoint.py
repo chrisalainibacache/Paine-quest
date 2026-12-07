@@ -34,8 +34,8 @@ k.door_frame("GateStation", X1, -2.6, "z", width=1.6, wall_side=-1, panel="metal
 k.door("ToBridge", (-8.4, 0, 0.0), B % "bridge", "from_checkpoint", prompt="VOLVER", reach=1.4)
 k.door("ToStation", (8.4, 0, -2.6), B % "station", "from_checkpoint", prompt="SEGUIR", reach=1.4)
 k.label("StationSign", "Details", (8.97, 2.6, -2.6), "ESTACIÓN BUIN →", 34, (0.9, 0.88, 0.8), rot=(0, -math.pi / 2, 0))
-k.note("Order", (-4.7, 0.78, -3.6), "military_order", paper_rot=(0, 0.3, 0), paper_scale=0.7, reach=1.4)
-k.interact("Typewriter", "typewriter", (-6.2, 0.78, -3.6), reach="1.3")
+k.note("Order", (-4.7, 0.78, -1.5), "military_order", paper_rot=(0, 0.3, 0), paper_scale=0.7, paper_offset=(0, 0, -2.1), reach=1.4)
+k.interact("Typewriter", "typewriter", (-6.2, 0.78, -1.5), reach="1.3")
 k.note("Register", (-4.0, 0.78, -3.8), "buin_control_register", paper_rot=(0, -0.2, 0), paper_scale=0.7, reach=1.2)
 k.storage_chest("StorageChest", (2.0, 0.45, 0.0))
 k.examine("WeaponCrateLook", (-3.6, 0, -2.4), ["Cajas de fusiles vacías. Se llevaron todo menos lo que quedó bajo llave."], reach=1.3)
@@ -45,7 +45,7 @@ k.pickup("Grenades", (-6.8, 0.0, 0.9), "ammo_rifle", 10, rot=(0, 1.2, 0))   # el
 # Caja de mando del control (clave = hora de la orden del día, 2100): al abrirla sube la barrera y se obtiene la frecuencia de la radio.
 k.block("ControlBoxBody", "Interactables", (-5.4, 0.98, -3.85), (0.5, 0.4, 0.2), "metal", solid=False)
 k.label("ControlBoxLabel", "Interactables", (-5.4, 1.3, -3.9), "CAJA DE MANDO", 18, (0.9, 0.85, 0.6))
-k.interact("ControlFolder", "code_lock", (-5.4, 0.78, -3.6), puzzle=k._puzzle_resource("buin_control_code"), unlock_id='"buin_control_clear"',
+k.interact("ControlFolder", "code_lock", (-5.4, 0.78, -1.5), puzzle=k._puzzle_resource("buin_control_code"), unlock_id='"buin_control_clear"',
            solved_text='"La caja de mando se abre. Afuera, el motor de la barrera zumba y el brazo sube. Adentro hay una libreta: “CANAL SANITARIO — 4”. Al fondo de la carpa, el candado del ARMERO hace clic."',
            failed_text='"La caja pita dos veces. No es esa hora."', reach="1.4")
 k.interact("BarrierLift", "flag_lift", (0.5, 0, -1.9), flag='"unlocked:buin_control_clear"', target_name='"Barrier"')
