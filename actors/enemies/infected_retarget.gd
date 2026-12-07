@@ -171,6 +171,21 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             animation.rotation_track_insert_key(track, times[s], values[s])
 
 
+
+## Resuelve nombres humanoides aunque el importador conserve el prefijo Mixamo.
+static func _find_humanoid_bone(skeleton: Skeleton3D, canonical_name: String) -> int:
+    var direct := skeleton.find_bone(canonical_name)
+    if direct >= 0:
+        return direct
+    for i in skeleton.get_bone_count():
+        var actual_name := skeleton.get_bone_name(i)
+        var separator := actual_name.rfind(":")
+        if separator >= 0:
+            actual_name = actual_name.substr(separator + 1)
+        if actual_name.to_lower() == canonical_name.to_lower():
+            return i
+    return -1
+
 ## Adelanta un brazo: conserva el vaivén del clip pero centrado en una pose con la mano al frente.
 static func _reach_arm(skeleton: Skeleton3D, frames: Array[Array], side: String) -> void:
     var sign := 1.0 if side == "Left" else -1.0
@@ -180,8 +195,8 @@ static func _reach_arm(skeleton: Skeleton3D, frames: Array[Array], side: String)
 
 ## Gira `bone` (y todo lo que cuelga de él) para que apunte hacia `reach`, conservando `sway` del movimiento original.
 static func _aim(skeleton: Skeleton3D, frames: Array[Array], bone_name: String, child_name: String, reach: Vector3, sway: float) -> void:
-    var bone := skeleton.find_bone(bone_name)
-    var child := skeleton.find_bone(child_name)
+    var bone := _find_humanoid_bone(skeleton, bone_name)
+    var child := _find_humanoid_bone(skeleton, child_name)
     if bone < 0 or child < 0:
         return
     var axis_local := skeleton.get_bone_rest(child).origin.normalized()
@@ -209,8 +224,8 @@ static func _aim(skeleton: Skeleton3D, frames: Array[Array], bone_name: String, 
 
 ## Como _aim, pero la dirección sale de las teclas THROW_KEYS (columna `column`: 1 brazo, 2 antebrazo) según el segundo.
 static func _aim_keyed(skeleton: Skeleton3D, frames: Array[Array], bone_name: String, child_name: String, column: int) -> void:
-    var bone := skeleton.find_bone(bone_name)
-    var child := skeleton.find_bone(child_name)
+    var bone := _find_humanoid_bone(skeleton, bone_name)
+    var child := _find_humanoid_bone(skeleton, child_name)
     if bone < 0 or child < 0:
         return
     var axis_local := skeleton.get_bone_rest(child).origin.normalized()
