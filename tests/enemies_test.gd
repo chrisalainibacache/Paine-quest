@@ -41,6 +41,9 @@ func _arms_forward(type_name: String, modern: bool) -> void:
     infected._play("Zombie_Walk_Fwd", 0.0)
     var label := "%s (%s)" % [type_name, "moderno" if modern else "retro"]
     var skeleton := infected._find_model_skeleton(infected.model)
+    var bone_map: Dictionary = infected._build_ual_target_map(skeleton)
+    _check(bone_map.has("pelvis") and bone_map.has("upperarm_l") and bone_map.has("upperarm_r"),
+        "%s: el esqueleto destino reconoce pelvis y ambos brazos (mapeados %d)" % [label, bone_map.size()])
     var worst := 1.0
     for t in [0.0, 0.3, 0.6, 0.9, 1.2]:
         infected._anim.seek(t, true)
