@@ -58,13 +58,18 @@ static func _frame_of(skeleton: Node3D, root: Node3D) -> Basis:
 
 
 ## Convierte la biblioteca (pistas ya con nombres humanoides) al esqueleto destino.
-static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String) -> void:
+static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String, source_to_target: Dictionary) -> void:
     _load_source()
     var target_frame := _frame_of(skeleton, model)
     # Giro que lleva del espacio del esqueleto fuente al del destino.
     var to_target := (target_frame.inverse() * _source_frame)
     var to_target_q := to_target.get_rotation_quaternion()
     var target_rest: Dictionary = {}
+    var target_to_source: Dictionary = {}
+    for source_bone: String in source_to_target:
+        var target_bone: String = source_to_target[source_bone]
+        if skeleton.find_bone(target_bone) >= 0:
+            target_to_source[target_bone] = source_bone
     for i in skeleton.get_bone_count():
         target_rest[skeleton.get_bone_name(i)] = i
     # Gesto de lanzar: parte de la pose de reposo (Zombie_Idle) y se sobrescribe el brazo derecho.
@@ -74,10 +79,10 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
         throw.length = THROW_LENGTH
         library.add_animation("Zombie_Throw", throw)
     for anim_name: StringName in library.get_animation_list():
-        _convert(anim_name, library.get_animation(anim_name), skeleton, target_rest, to_target_q, skeleton_path)
+        _convert(anim_name, library.get_animation(anim_name), skeleton, target_rest, to_target_q, skeleton_path, target_to_source)
 
 
-static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String) -> void:
+static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, target_to_source: Dictionary) -> void:
     # Pista de rotación de cada hueso fuente.
     var tracks: Dictionary = {}
     for t in animation.get_track_count():
@@ -122,15 +127,19 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             var bone_name := skeleton.get_bone_name(i)
             var rest_global := skeleton.get_bone_global_rest(i).basis.orthonormalized().get_rotation_quaternion()
             var d: Quaternion = Quaternion.IDENTITY
-            if delta.has(bone_name):
-                d = delta[bone_name]
+            var source_bone: String = target_to_source.get(bone_name, "")
+            if source_bone != "" and delta.has(source_bone):
+                d = delta[source_bone]
             else:
-                # Hueso sin equivalente (twist, extras): sigue a su padre.
+                # Hueso sin equivalente (twist, extras): sigue al ancestro que sí tenga mapeo.
                 var p := skeleton.get_bone_parent(i)
-                while p >= 0 and not delta.has(skeleton.get_bone_name(p)):
+                while p >= 0:
+                    var parent_name := skeleton.get_bone_name(p)
+                    var parent_source: String = target_to_source.get(parent_name, "")
+                    if parent_source != "" and delta.has(parent_source):
+                        d = delta[parent_source]
+                        break
                     p = skeleton.get_bone_parent(p)
-                if p >= 0:
-                    d = delta[skeleton.get_bone_name(p)]
             target_global[i] = d * rest_global
         frames.append(target_global)
     if String(animation_name) == "Zombie_Throw":
@@ -153,8 +162,8 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             animation.remove_track(t)
     for i in skeleton.get_bone_count():
         var bone_name := skeleton.get_bone_name(i)
-        if not tracks.has(bone_name) and not _source.has(bone_name):
-            continue
+        # Se emite una pista por hueso destino: los huesos auxiliares heredan
+        # la rotación de su ancestro mapeado calculada arriba.
         var track := animation.add_track(Animation.TYPE_ROTATION_3D)
         animation.track_set_path(track, NodePath("%s:%s" % [skeleton_path, bone_name]))
         var values: Array = output[bone_name]
