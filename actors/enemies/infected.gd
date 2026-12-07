@@ -188,6 +188,22 @@ func _find_model_skeleton(root_node: Node) -> Skeleton3D:
             return found
     return null
 
+## Traduce huesos UAL a los nombres reales del esqueleto destino.
+## Admite tanto nombres humanoides simples como el prefijo habitual "mixamorig:".
+func _build_ual_target_map(skeleton: Skeleton3D) -> Dictionary:
+    var result: Dictionary = {}
+    for i in skeleton.get_bone_count():
+        var actual_name := skeleton.get_bone_name(i)
+        var canonical_name := actual_name
+        var separator := canonical_name.rfind(":")
+        if separator >= 0:
+            canonical_name = canonical_name.substr(separator + 1)
+        for source_name: String in UAL_TO_HUMANOID_BONES:
+            if String(UAL_TO_HUMANOID_BONES[source_name]).to_lower() == canonical_name.to_lower():
+                result[source_name] = actual_name
+    return result
+
+
 
 ## Reasigna las pistas de huesos a la ruta real del esqueleto del modelo.
 ## Los clips UAL llegan desde otra escena: no se asume que su ruta Armature
@@ -198,29 +214,13 @@ func _retarget_animation_library(skeleton: Skeleton3D) -> AnimationLibrary:
         return _library_cache[key] as AnimationLibrary
     var library := ANIMATIONS.duplicate(true) as AnimationLibrary
     var skeleton_path := str(model.get_path_to(skeleton))
-    var mapped_tracks := 0
-    for anim_name: StringName in library.get_animation_list():
-        var animation := library.get_animation(anim_name)
-        for track in animation.get_track_count():
-            var source_path := animation.track_get_path(track)
-            if source_path.get_subname_count() == 0:
-                continue
-            var source_bone := String(source_path.get_subname(0))
-            # El root de movimiento no existe en los esqueletos Mixamo: la
-            # traslación del enemigo la resuelve CharacterBody3D.
-            if source_bone.to_lower() == "root":
-                continue
-            var target_bone: String = UAL_TO_HUMANOID_BONES.get(source_bone, source_bone)
-            if skeleton.find_bone(target_bone) < 0:
-                # Algunos modelos no incluyen falanges opcionales; se omiten.
-                continue
-            var target_path := NodePath("%s:%s" % [skeleton_path, target_bone])
-            animation.track_set_path(track, target_path)
-            mapped_tracks += 1
-    if mapped_tracks == 0:
-        push_warning("No se encontraron pistas de huesos para las animaciones de %s." % data.display_name)
-    # Compensa la pose de reposo de este modelo (si no, los brazos quedan detrás del cuerpo).
-    RETARGET.apply(library, skeleton, model, skeleton_path)
+    var source_to_target := _build_ual_target_map(skeleton)
+    if source_to_target.is_empty():
+        push_warning("No se encontraron huesos humanoides compatibles para %s." % data.display_name)
+    # Conservamos las rutas UAL originales hasta que el conversor las lea.
+    # Renombrarlas antes hacía que _convert buscara pelvis/spine_01 con nombres
+    # humanoides y perdiera todas las pistas de animación.
+    RETARGET.apply(library, skeleton, model, skeleton_path, source_to_target)
     _library_cache[key] = library
     return library
 
