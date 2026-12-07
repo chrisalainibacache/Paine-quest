@@ -14,6 +14,10 @@ const ARM_REACH := Vector3(0.30, -0.45, 0.84)
 const FOREARM_REACH := Vector3(0.05, -0.10, 0.99)
 const ARM_SWAY := 0.35
 const THROW_LENGTH := 1.0
+## Torso, cuello y cabeza: se conserva solo esta fracción de la inclinación del clip. Con cuerpos caricaturescos (cabeza grande)
+## el encorvado original los dobla hasta tapar la cara; así quedan inclinados pero se les ve.
+const STOOP_BONES: Array[String] = ["Spine", "Chest", "UpperChest", "Neck", "Head"]
+const STOOP_KEEP := 0.5
 ## Teclas del brazo derecho al lanzar: [segundo, dirección del brazo, dirección del antebrazo] (x<0 = lado derecho).
 const THROW_KEYS := [
     [0.0, Vector3(-0.30, -0.45, 0.84), Vector3(-0.05, -0.10, 0.99)],
@@ -131,6 +135,8 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
                     p = skeleton.get_bone_parent(p)
                 if p >= 0:
                     d = delta[skeleton.get_bone_name(p)]
+            if bone_name in STOOP_BONES:
+                d = Quaternion.IDENTITY.slerp(d, STOOP_KEEP)
             target_global[i] = d * rest_global
         frames.append(target_global)
     if String(animation_name) == "Zombie_Throw":

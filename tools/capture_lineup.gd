@@ -2,7 +2,7 @@ extends SceneTree
 ## Captura los tipos de infectado lado a lado (revisión de arte).
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/capture_lineup.gd -- <archivo.png>
 
-const TYPES := ["infected", "infected_pale", "infected_worker", "infected_burnt", "infected_heavy"]
+const TYPES := ["infected", "infected_pale", "infected_worker", "infected_burnt", "infected_heavy", "infected_fast", "infected_soldier"]
 ## Con el 2º argumento «pack» muestra, uno por uno, los modelos del pack de zombis (assets/characters/infected/pack).
 const PACK := ["office_clerk", "green_sweater", "red_dress", "grocer", "butcher", "chef", "runner", "brute", "bloater", "cop"]
 
@@ -40,17 +40,19 @@ func _run() -> void:
             infected.data.modern_variants = []
             infected.data.modern_model_scene = load("res://assets/characters/infected/pack/zombie_%s.glb" % PACK[i])
         else:
-            infected.data = load("res://data/enemies/%s.tres" % TYPES[i])
+            infected.data = (load("res://data/enemies/%s.tres" % TYPES[i]) as EnemyData).duplicate()
+            if OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "base":
+                infected.data.modern_variants = []   # solo el modelo original de cada tipo
         room.add_child(infected)
-        infected.global_position = Vector3(-2.7 + i * (5.4 / maxf(count - 1, 1)), 0.05, 1.8)
+        infected.global_position = Vector3(-3.3 + i * (6.6 / maxf(count - 1, 1)), 0.05, 1.8)
         infected.set_physics_process(false)
         infected.model.rotation.y = 0.0
         infected._play("Zombie_Walk_Fwd", 0.0)
     var camera := Camera3D.new()
     room.add_child(camera)
-    camera.global_position = Vector3(0.0, 1.3, 5.2)
+    camera.global_position = Vector3(0.0, 1.5, 7.2)
     camera.look_at(Vector3(0.0, 0.9, 1.8))
-    camera.fov = 56 if pack else 50
+    camera.fov = 50
     camera.make_current()
     var light := OmniLight3D.new()
     room.add_child(light)

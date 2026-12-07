@@ -126,8 +126,10 @@ func _ready() -> void:
     var modern := GraphicsSettings.is_modern() and data.modern_model_scene != null
     var scene: PackedScene = data.model_scene
     if modern:
-        var looks: Array[PackedScene] = [data.modern_model_scene]
-        looks.append_array(data.modern_variants)
+        # Con variantes, se usan solo ellas (el modelo moderno antiguo queda para tipos sin variantes).
+        var looks: Array[PackedScene] = data.modern_variants.duplicate()
+        if looks.is_empty():
+            looks.append(data.modern_model_scene)
         scene = looks[absi(hash(String(get_path()))) % looks.size()]   # estable: el mismo infectado siempre tiene la misma cara
     model = scene.instantiate() as Node3D
     model.name = "Model"
