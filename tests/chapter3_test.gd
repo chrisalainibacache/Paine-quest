@@ -31,6 +31,16 @@ func _count(room: Node, script_name: String) -> int:
 func _seals_exist() -> void:
     var checkpoint := _room("checkpoint")
     _check(_count(checkpoint, "code_lock.gd") == 1, "ala A: el control tiene la caja de mando con código")
+    var order: Interactable = checkpoint.get_node("Interactables/Order")
+    var order_paper: Node3D = checkpoint.get_node("Interactables/Order/Paper")
+    var typewriter: Interactable = checkpoint.get_node("Interactables/Typewriter")
+    var control_anchor: Interactable = checkpoint.get_node("Interactables/ControlFolder")
+    _check(absf(order.position.z + 1.5) < 0.01
+        and absf(typewriter.position.z + 1.5) < 0.01
+        and absf(control_anchor.position.z + 1.5) < 0.01,
+        "carpa: orden, máquina y caja de mando se interactúan desde la entrada abierta")
+    _check(order_paper.global_position.distance_to(Vector3(-4.7, 0.78, -3.6)) < 0.01,
+        "carpa: el papel de la orden permanece visualmente sobre la mesa")
     var box: Interactable = checkpoint.get_node("Interactables/ControlFolder")
     _check(box.puzzle.code == "2100" and box.unlock_id == "buin_control_clear", "ala A: la caja de mando se abre con 2100 (hora de la orden del día) y despeja el control")
     _check(checkpoint.get_node_or_null("Interactables/CampClock") == null, "ala A: no hay un reloj detenido que dé la clave")
