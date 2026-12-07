@@ -5,6 +5,8 @@
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_city.glb" id="3_modern"]
 
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_runner.glb" id="v_runner"]
+
 [resource]
 script = ExtResource("1_data")
 display_name = "Infectado rápido"
@@ -21,3 +23,4 @@ tint = Color(1.15, 0.92, 0.88, 1)
 sprint_speed = 3.2
 sprint_time = 1.1
 rest_time = 1.4
+modern_variants = Array[PackedScene]([ExtResource("v_runner")])

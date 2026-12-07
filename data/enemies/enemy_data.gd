@@ -15,6 +15,8 @@ extends Resource
 @export var model_scene: PackedScene
 ## Modelo detallado para el modo gráfico Moderno (vacío = usa model_scene).
 @export var modern_model_scene: PackedScene
+## Otras caras para el modo Moderno: cada infectado de la sala usa una al azar (fija por nodo) para que no sean todos iguales.
+@export var modern_variants: Array[PackedScene] = []
 ## Infectado rápido: corre a ráfagas a esta velocidad (0 = nunca corre).
 @export var sprint_speed: float = 0.0
 @export var sprint_time: float = 1.2

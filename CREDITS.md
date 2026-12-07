@@ -17,6 +17,8 @@
 - Infectado con polera y jeans (modo Moderno): **"Zombie" de Pixelhouse**
   (https://pixelhouse.com.ar), licencia CC-BY 3.0 —
   https://opengameart.org/content/zombie
+- Variantes de infectados (modo Moderno): **"3D Zombies Pack" de Polyy.AI**, CC0 —
+  https://polyy.ai (10 de los 16 modelos; texturas reducidas a 512 px).
 - Infectado detallado (modo Moderno): **"Male City Zombie" de Rikindle3D**, CC0 —
   https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines
 - **Ignacia** (modelo base, pelo y esqueleto, «Universal Base Characters»), Leo, animaciones de infectados (UAL), escopeta, fusil y rifle: **Quaternius**, CC0 —

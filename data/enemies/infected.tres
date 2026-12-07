@@ -5,6 +5,11 @@
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_city.glb" id="3_modern"]
 
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_office_clerk.glb" id="v_office_clerk"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_green_sweater.glb" id="v_green_sweater"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_red_dress.glb" id="v_red_dress"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_grocer.glb" id="v_grocer"]
+
 [resource]
 script = ExtResource("1_data")
 display_name = "Infectado"
@@ -17,3 +22,4 @@ attack_damage = 20
 attack_cooldown = 1.4
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
+modern_variants = Array[PackedScene]([ExtResource("v_office_clerk"), ExtResource("v_green_sweater"), ExtResource("v_red_dress"), ExtResource("v_grocer")])

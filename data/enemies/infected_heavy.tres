@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/character_monster_07.glb" id="2_model"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
 
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_brute.glb" id="v_brute"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_bloater.glb" id="v_bloater"]
+
 [resource]
 script = ExtResource("1_data")
 display_name = "Infectado pesado"
@@ -19,3 +22,4 @@ model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
 body_scale = 1.14
 tint = Color(0.8, 0.75, 0.7, 1)
+modern_variants = Array[PackedScene]([ExtResource("v_brute"), ExtResource("v_bloater")])

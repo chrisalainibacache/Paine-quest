@@ -124,7 +124,12 @@ func _ready() -> void:
     collision_mask = 1 | 2
     health = data.health
     var modern := GraphicsSettings.is_modern() and data.modern_model_scene != null
-    model = (data.modern_model_scene if modern else data.model_scene).instantiate() as Node3D
+    var scene: PackedScene = data.model_scene
+    if modern:
+        var looks: Array[PackedScene] = [data.modern_model_scene]
+        looks.append_array(data.modern_variants)
+        scene = looks[absi(hash(String(get_path()))) % looks.size()]   # estable: el mismo infectado siempre tiene la misma cara
+    model = scene.instantiate() as Node3D
     model.name = "Model"
     model.scale *= data.body_scale
     # El giro con que se colocó en la sala pasa al modelo: así el cuerpo queda

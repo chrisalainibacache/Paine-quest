@@ -3,6 +3,8 @@ extends SceneTree
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/capture_lineup.gd -- <archivo.png>
 
 const TYPES := ["infected", "infected_pale", "infected_worker", "infected_burnt", "infected_heavy"]
+## Con el 2º argumento «pack» muestra, uno por uno, los modelos del pack de zombis (assets/characters/infected/pack).
+const PACK := ["office_clerk", "green_sweater", "red_dress", "grocer", "butcher", "chef", "runner", "brute", "bloater", "cop"]
 
 
 func _init() -> void:
@@ -29,11 +31,18 @@ func _run() -> void:
     environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     environment.environment.ambient_light_color = Color(0.5, 0.5, 0.55)
     room.add_child(environment)
-    for i in TYPES.size():
+    var pack := OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "pack"
+    var count := PACK.size() if pack else TYPES.size()
+    for i in count:
         var infected: Infected = (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate()
-        infected.data = load("res://data/enemies/%s.tres" % TYPES[i])
+        if pack:
+            infected.data = (load("res://data/enemies/infected.tres") as EnemyData).duplicate()
+            infected.data.modern_variants = []
+            infected.data.modern_model_scene = load("res://assets/characters/infected/pack/zombie_%s.glb" % PACK[i])
+        else:
+            infected.data = load("res://data/enemies/%s.tres" % TYPES[i])
         room.add_child(infected)
-        infected.global_position = Vector3(-2.4 + i * 1.2, 0.05, 1.8)
+        infected.global_position = Vector3(-2.7 + i * (5.4 / maxf(count - 1, 1)), 0.05, 1.8)
         infected.set_physics_process(false)
         infected.model.rotation.y = 0.0
         infected._play("Zombie_Walk_Fwd", 0.0)
@@ -41,7 +50,7 @@ func _run() -> void:
     room.add_child(camera)
     camera.global_position = Vector3(0.0, 1.3, 5.2)
     camera.look_at(Vector3(0.0, 0.9, 1.8))
-    camera.fov = 50
+    camera.fov = 56 if pack else 50
     camera.make_current()
     var light := OmniLight3D.new()
     room.add_child(light)
