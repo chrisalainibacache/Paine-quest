@@ -57,7 +57,7 @@ static func _frame_of(skeleton: Node3D, root: Node3D) -> Basis:
     return basis
 
 
-## Convierte la biblioteca (pistas ya con nombres humanoides) al esqueleto destino.
+## Convierte las pistas UAL originales al esqueleto destino usando el mapa explícito de huesos.
 static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String, source_to_target: Dictionary) -> void:
     _load_source()
     var target_frame := _frame_of(skeleton, model)
