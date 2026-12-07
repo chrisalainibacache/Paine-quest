@@ -49,9 +49,11 @@ func _arms_forward(type_name: String, modern: bool) -> void:
         infected._anim.seek(t, true)
         skeleton.force_update_all_bone_transforms()
         for side in ["Left", "Right"]:
-            var upper := skeleton.find_bone(side + "UpperArm")
-            var lower := skeleton.find_bone(side + "LowerArm")
-            var hand := skeleton.find_bone(side + "Hand")
+            var upper := skeleton.find_bone(bone_map["upperarm_l" if side == "Left" else "upperarm_r"])
+            var lower := skeleton.find_bone(bone_map["lowerarm_l" if side == "Left" else "lowerarm_r"])
+            var hand := skeleton.find_bone(bone_map["hand_l" if side == "Left" else "hand_r"])
+            if upper < 0 or lower < 0 or hand < 0:
+                continue
             var basis := infected.model.global_transform.basis * skeleton.transform.basis
             var arm: Vector3 = basis * (skeleton.get_bone_global_pose(lower).origin - skeleton.get_bone_global_pose(upper).origin).normalized()
             var forearm: Vector3 = basis * (skeleton.get_bone_global_pose(hand).origin - skeleton.get_bone_global_pose(lower).origin).normalized()
