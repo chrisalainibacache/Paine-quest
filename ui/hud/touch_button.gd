@@ -23,7 +23,8 @@ func _ready() -> void:
     # dedo (si no, quedaría "presionada" al cerrar un menú).
     process_mode = Node.PROCESS_MODE_ALWAYS
     mouse_filter = Control.MOUSE_FILTER_IGNORE
-    custom_minimum_size = Vector2(radius, radius) * 2.0
+    radius = maxf(radius, 24.0)
+    custom_minimum_size = Vector2.ONE * maxf(radius * 2.0, 48.0)
     size = custom_minimum_size
 
 
@@ -49,6 +50,23 @@ func _input(event: InputEvent) -> void:
 
 func is_pressed() -> bool:
     return _touch_index != -1
+
+
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT,
+            NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        _cancel_touch()
+
+
+func _exit_tree() -> void:
+    _cancel_touch()
+
+
+func _cancel_touch() -> void:
+    _touch_index = -1
+    _release_token += 1
+    Input.action_release(action)
+    queue_redraw()
 
 
 func _release() -> void:
