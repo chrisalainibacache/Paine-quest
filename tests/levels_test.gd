@@ -8,6 +8,7 @@ extends "res://tests/test_case.gd"
 ## Cada capítulo: carpeta de salas, sala inicial y llave necesaria para avanzar.
 const TEST_ROOMS := ["res://levels/test/puzzle_lab.tscn"]
 
+const ROUTE_PUZZLES := preload("res://tests/route_puzzle_solver.gd")
 const CHAPTERS := [
     ["res://levels/station/", "res://levels/station/platform.tscn", "gate_key", "pistol"],
     ["res://levels/tracks/", "res://levels/tracks/track_north.tscn", "engineer_key", "mauser"],
@@ -163,6 +164,8 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                         GameState.set_flag(code_flag)
                         changed = true
 
+            if ROUTE_PUZZLES.solve_lever_sequences(room):
+                changed = true
             for pickup: Pickup in room.find_children("*", "Pickup", true, false):
                 if pickup.item == null:
                     continue
