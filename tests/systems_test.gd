@@ -1375,6 +1375,13 @@ func _leo_hint_levels() -> void:
 func _touch_controls() -> void:
     var hud: Node = main.get_node("HUD")
     var safe: Rect2 = hud.call("_safe_area_rect")
+    var simulated_notch: Rect2 = hud.call("_safe_area_to_viewport",
+        Rect2i(80, 30, 1760, 1020), Vector2i(1920, 1080), Vector2(1280.0, 720.0))
+    _check(absf(simulated_notch.position.x - 53.33) < 0.1
+        and absf(simulated_notch.position.y - 20.0) < 0.1
+        and absf(simulated_notch.end.x - 1226.67) < 0.1
+        and absf(simulated_notch.end.y - 700.0) < 0.1,
+        "táctil: el notch físico se convierte correctamente al viewport")
     var viewport_size := root.get_viewport().get_visible_rect().size
     _check(safe.position.x >= 0.0 and safe.position.y >= 0.0
         and safe.end.x <= viewport_size.x and safe.end.y <= viewport_size.y,
@@ -1403,7 +1410,7 @@ func _touch_controls() -> void:
     stick.call("set_player", main.player)
     if camera != null:
         _check(bool(stick.call("_touches_player", player_screen)),
-            "táctil: el stick detecta la zona de Isabella y no aparece encima");
+            "táctil: el stick detecta la zona de Isabella y no aparece encima")
     stick.set("_center", safe.position + Vector2(100.0, 100.0))
     stick.call("_set_knob", safe.position + Vector2(200.0, 100.0))
     _check(Input.is_action_pressed(&"move_right"), "táctil: el stick activa movimiento")
