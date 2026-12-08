@@ -23,6 +23,8 @@ func _ready() -> void:
     music_slider.value_changed.connect(_set_music_volume)
     ambience_slider.value_changed.connect(_set_ambience_volume)
     $Panel/Layout/Character.pressed.connect(_toggle_character)
+    # Ignacia solo existe en el cooperativo (en pausa): se oculta el selector.
+    $Panel/Layout/Character.visible = false
     $Panel/Layout/DoorMarkers.pressed.connect(_toggle_door_markers)
     $Panel/Layout/Buttons/Credits.pressed.connect(_show_credits)
     $Panel/Layout/Buttons/Privacy.pressed.connect(_open_privacy)

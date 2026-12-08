@@ -691,3 +691,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 ## Guardado y reanudación (2026-12-08)
 - **Cambiar de app en el teléfono:** al pausar (`NOTIFICATION_APPLICATION_PAUSED`) se guarda una sesión temporal (`user://session_resume.json`, `systems/session_resume.gd`) con sala, posición, salud, enemigos y estado de la mochila. Si Android mata el proceso, al abrir el juego se reanuda ahí; si el proceso sigue vivo, el snapshot se descarta. No toca la ranura de las máquinas de escribir (trabajo de ChatGPT, rama P21, revisado y fusionado).
 - **Máquinas de escribir:** 11 en total, al menos 2 por capítulo (inicio o cruce del capítulo y antes de la salida): cap.1 sala de espera y andén sur; cap.2 casilla de cambios y caseta de combustible; cap.3 control militar, cobertizo y estación de Buin; cap.4 acceso ferroviario y puesto sanitario; cap.5 atrio y preaislamiento. Las nuevas traen su mesita dibujada en vivo (`with_table`), así que no dependen del fondo prerenderizado.
+
+## Cooperativo en pausa (2026-12-08)
+
+Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera entrega**. Se oculta el botón «COOPERATIVO (PRUEBA)» del título (`COOP_VISIBLE` en `ui/title/title_screen.gd`) y el selector de personaje de Opciones. Código, escenas, datos y pruebas se conservan; para reactivarlo basta poner `COOP_VISIBLE := true` y mostrar de nuevo `Panel/Layout/Character`.

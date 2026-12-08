@@ -4,6 +4,8 @@ extends Control
 const GAME_SCENE := "res://main.tscn"
 const CREDITS_SCENE := "res://ui/title/credits_screen.tscn"
 const COOP_SCENE := "res://ui/coop/coop_menu.tscn"
+## Cooperativo en pausa: el código y las escenas se conservan, solo se oculta el botón.
+const COOP_VISIBLE := false
 const TITLE_FONT := "res://assets/fonts/JosefinSans.ttf"
 const GOLD := Color(0.93, 0.66, 0.25)
 ## Etiqueta OpenType "wght" (peso de la fuente variable) = 0x77676874.
@@ -26,6 +28,9 @@ func _ready() -> void:
     continue_button.disabled = not SaveSystem.has_save()
     $Menu/NewGame.pressed.connect(_new_game)
     $Menu/CoopButton.pressed.connect(_open_coop)
+    $Menu/CoopButton.visible = COOP_VISIBLE
+    if not COOP_VISIBLE and GameSettings.get_character() == "ignacia":
+        GameSettings.set_character("isabella")
     continue_button.pressed.connect(_continue)
     credits_button.pressed.connect(_show_credits)
     options_button.pressed.connect(options_menu.open)
