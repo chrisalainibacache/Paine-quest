@@ -360,7 +360,6 @@ position = Vector3(7.5, 2.35, -1.45)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="WaterLevel" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
 
 [node name="Water" type="StaticBody3D" parent="Interactables/WaterLevel"]
 position = Vector3(0, 0.03, 1.55)

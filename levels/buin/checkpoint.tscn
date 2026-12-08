@@ -45,6 +45,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="43_infected_wor"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="44_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="45_leo_hint"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="46_handroll"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1096,3 +1097,33 @@ rotation = Vector3(-0.4291, -1.4512, 0)
 fov = 62
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("42_infected")]
+position = Vector3(0.5, 0.05, -4.3)
+rotation = Vector3(0, 2.38, 0)
+data = ExtResource("41_infected_sol")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("42_infected")]
+position = Vector3(8.3, 0.05, 4.1)
+rotation = Vector3(0, -2.22, 0)
+data = ExtResource("41_infected_sol")
+
+[node name="Horde2" parent="Enemies" instance=ExtResource("42_infected")]
+position = Vector3(-0.1, 0.05, 4.1)
+rotation = Vector3(0, -0.55, 0)
+data = ExtResource("41_infected_sol")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(3.8, 0, -2.8)
+script = ExtResource("31_pickup")
+item = ExtResource("32_ammo_rifle")
+count = 15
+model_rotation = Vector3(0, 0.37, 0)
+
+[node name="Supply1" type="Node3D" parent="Interactables"]
+position = Vector3(-2.8, 0, -4.3)
+script = ExtResource("31_pickup")
+item = ExtResource("46_handroll")
+count = 1
+model_rotation = Vector3(0, 2.44, 0)

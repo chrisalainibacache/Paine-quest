@@ -236,10 +236,7 @@ script = ExtResource("2_kit_block")
 size = Vector3(16, 4.2, 3.3)
 surface = ExtResource("12_rust")
 
-[node name="Interactables" type="Node3D" parent="."]
-
 [node name="Fires" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
 
 [node name="FireCab" parent="Interactables/Fires" instance=ExtResource("13_fire")]
 position = Vector3(6.3, 0, -0.1)
@@ -370,6 +367,8 @@ position = Vector3(-12, 1.5, -3)
 
 [node name="Shape" type="CollisionShape3D" parent="NorthWestBlock"]
 shape = SubResource("BoxShape3D_2")
+
+[node name="Interactables" type="Node3D" parent="."]
 
 [node name="ToTrackNorth" type="Node3D" parent="Interactables"]
 position = Vector3(-12.3, 0, 1)

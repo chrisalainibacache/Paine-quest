@@ -396,10 +396,7 @@ size = Vector3(0.6, 0.04, 0.04)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="Interactables" type="Node3D" parent="."]
-
 [node name="TunnelFire" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
 
 [node name="TunnelEndGlow" type="MeshInstance3D" parent="Interactables/TunnelFire"]
 position = Vector3(20.9, 1.4, 0)
@@ -641,6 +638,8 @@ position = Vector3(-3, 0.03, 1.4)
 rotation = Vector3(-1.5708, 0.1, 0)
 texture = ExtResource("22_blood_footpr")
 size = Vector2(2, 1)
+
+[node name="Interactables" type="Node3D" parent="."]
 
 [node name="ToDerailedTrain" type="Node3D" parent="Interactables"]
 position = Vector3(7, 0, 2.7)
