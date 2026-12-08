@@ -1,8 +1,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
-import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
-# Puesto sanitario (14 x 10, techo 4,8): sala segura. Reencuentro con Paz (se abre con dos sellos). Balcón de almacenamiento a 1,8 m.
+# Puesto sanitario (14 x 10, techo 4,8): sala segura. Reencuentro con Paz. Balcón de almacenamiento a 1,8 m.
 k = new_room("MaestranzaPuestoSanitario", "Puesto sanitario", 14.0, 10.0, 4.8, ambience="military", wall="plaster_wall", wainscot="tiles_wall")
 me = "maestranza_puesto_sanitario"
 link(k, me, "N", -5.5, "patio_herramientas", prompt="VOLVER")
@@ -22,14 +21,14 @@ k.interact("PazMeeting", "voice_door", (0.0, 0.0, 0.8), reach="1.6", sets_flag='
         "Paz: Tenías la gata. Siempre la tenías.", "Isabella: No me dejó sola ni un momento.", "(Paz se separa suavemente y le entrega una credencial.)",
         "Paz: Toma. Quiero que la tengas.", "(Isabella recibe la credencial del Centro de Nos. Paz no explica qué significa.)", "(Leo vuelve a maullar. Paz la acaricia.)"]),
     repeat_lines="PackedStringArray(%s)" % ", ".join('"%s"' % l for l in [
-        "Paz: Descansa un momento. Cuando tengas los tres sellos, el portón del patio de maniobras se abrirá. Yo te espero aquí."]))
+        "Paz: Descansa un momento. La llave del portón de maniobras cuelga en el tablero de la garita. Yo te espero aquí."]))
 k.block("SupplyTable", "Props", (3.0, 0.48, 1.2), (1.0, 0.96, 0.7), "wood")
 k.pickup("MedicalSupplies", (3.0, 1.0, 1.2), "handroll")
 k.pickup("SafeAmmo", (4.8, 0.0, 3.4), "ammo_9mm", 12)
 hint(k, "LeoPaz", (0.0, 0.0, 2.6),
      "Leo se echa junto a la camilla.",
      "Aquí podemos respirar un momento.",
-     "Habla con Paz para recibir la credencial; vuelve al hub cuando tengas el tercer sello.")
+     "Habla con Paz para recibir la credencial; después abre el portón de maniobras con la llave de la garita.")
 vertical.balcony(k, "Storage", 3.0, 6.9, -4.9, -3.2, y=1.8, rail_sides="SW", gap=("W", -4.5, -3.5))
 vertical.stairs(k, "StorageStairs", 0.0, -4.0, "+x", width=1.0, rise=1.8)
 k.pickup("StorageShells", (5.5, 1.8, -4.0), "ammo_shells", 4)

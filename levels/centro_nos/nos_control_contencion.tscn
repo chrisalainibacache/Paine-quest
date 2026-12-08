@@ -12,26 +12,18 @@
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="10_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="11_ammo_shells"]
 [ext_resource type="Resource" path="res://data/puzzles/nos_c2_armario_modulos.tres" id="12_nos_c2_armar"]
-[ext_resource type="Resource" path="res://data/items/nos_llave_celda.tres" id="13_nos_llave_ce"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_c4_secuencia_enclavamiento.tres" id="15_nos_c4_secue"]
-[ext_resource type="Script" path="res://levels/kit/interact/lever_sequence.gd" id="16_lever_sequen"]
-[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="17_soot"]
-[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="18_paint_red"]
-[ext_resource type="Script" path="res://levels/kit/interact/lever.gd" id="19_lever"]
-[ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="20_safety_yello"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="21_note"]
-[ext_resource type="Resource" path="res://data/documents/nos_diagrama_transferencia.tres" id="22_nos_diagrama"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="23_paper"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="24_field_radio"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="25_examine_spot"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="26_extinguisher"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="27_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="28_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="29_infected_fas"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="13_container"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="14_examine_spot"]
+[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="15_soot"]
+[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="16_paint_red"]
+[ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="17_safety_yello"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="18_field_radio"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="19_extinguisher"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="20_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="22_infected_fas"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="23_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="24_camera_zone"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -872,13 +864,11 @@ outline_size = 0
 
 [node name="ModuleCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(-5.2, 0, 3.5)
-script = ExtResource("14_container")
+script = ExtResource("13_container")
 puzzle = ExtResource("12_nos_c2_armar")
-content_item_ids = PackedStringArray("nos_llave_paso_contencion")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("nos_llave_preaislamiento", "ammo_rifle")
+counts = PackedInt32Array(1, 10)
 reach = 1.3
-key_item = ExtResource("13_nos_llave_ce")
-lock_id = "nos_armario_control"
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -899,15 +889,15 @@ outline_size = 0
 
 [node name="InterlockSequence" type="Node3D" parent="Interactables"]
 position = Vector3(0.5, 0, 3.5)
-script = ExtResource("16_lever_sequen")
-puzzle = ExtResource("15_nos_c4_secue")
+script = ExtResource("14_examine_spot")
 reach = 1.6
+lines = PackedStringArray("La consola de enclavamiento del vagón. Las palancas están bajas y el panel, muerto.", "El precinto del vagón ya se soltó: el andén queda al sur.")
 
 [node name="LeverLiberarBase" type="StaticBody3D" parent="Props"]
 position = Vector3(-0.2, 1.15, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 0.1, 0.3)
-surface = ExtResource("17_soot")
+surface = ExtResource("15_soot")
 solid = false
 
 [node name="LeverLiberarStalk" type="StaticBody3D" parent="Props"]
@@ -921,24 +911,14 @@ solid = false
 position = Vector3(-0.2, 1.86, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.16, 0.16, 0.16)
-surface = ExtResource("18_paint_red")
+surface = ExtResource("16_paint_red")
 solid = false
-
-[node name="LeverLiberar" type="Node3D" parent="Interactables"]
-position = Vector3(-0.2, 0, 3.5)
-script = ExtResource("19_lever")
-puzzle = ExtResource("15_nos_c4_secue")
-lever_id = "liberar"
-reach = 1.2
-blocked_text = "La palanca no se mueve. Falta algo antes."
-solved_text = "Un golpe sordo recorre el edificio. En el andén, el precinto del vagón se suelta."
-unlock_id = "nos_precinto_vagon"
 
 [node name="LeverAislarBase" type="StaticBody3D" parent="Props"]
 position = Vector3(0.5, 1.15, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 0.1, 0.3)
-surface = ExtResource("17_soot")
+surface = ExtResource("15_soot")
 solid = false
 
 [node name="LeverAislarStalk" type="StaticBody3D" parent="Props"]
@@ -952,24 +932,14 @@ solid = false
 position = Vector3(0.5, 1.86, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.16, 0.16, 0.16)
-surface = ExtResource("20_safety_yello")
+surface = ExtResource("17_safety_yello")
 solid = false
-
-[node name="LeverAislar" type="Node3D" parent="Interactables"]
-position = Vector3(0.5, 0, 3.5)
-script = ExtResource("19_lever")
-puzzle = ExtResource("15_nos_c4_secue")
-lever_id = "aislar"
-reach = 1.2
-blocked_text = "La palanca no se mueve. Falta algo antes."
-solved_text = "Un golpe sordo recorre el edificio. En el andén, el precinto del vagón se suelta."
-unlock_id = "nos_precinto_vagon"
 
 [node name="LeverConfirmarBase" type="StaticBody3D" parent="Props"]
 position = Vector3(1.2, 1.15, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 0.1, 0.3)
-surface = ExtResource("17_soot")
+surface = ExtResource("15_soot")
 solid = false
 
 [node name="LeverConfirmarStalk" type="StaticBody3D" parent="Props"]
@@ -986,26 +956,6 @@ size = Vector3(0.16, 0.16, 0.16)
 surface = ExtResource("5_iron_green")
 solid = false
 
-[node name="LeverConfirmar" type="Node3D" parent="Interactables"]
-position = Vector3(1.2, 0, 3.5)
-script = ExtResource("19_lever")
-puzzle = ExtResource("15_nos_c4_secue")
-lever_id = "confirmar"
-reach = 1.2
-blocked_text = "La palanca no se mueve. Falta algo antes."
-solved_text = "Un golpe sordo recorre el edificio. En el andén, el precinto del vagón se suelta."
-unlock_id = "nos_precinto_vagon"
-
-[node name="InterlockDiagram" type="Node3D" parent="Interactables"]
-position = Vector3(1.8, 1.14, 4.2)
-script = ExtResource("21_note")
-document = ExtResource("22_nos_diagrama")
-reach = 1.3
-
-[node name="Paper" parent="Interactables/InterlockDiagram" instance=ExtResource("23_paper")]
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.65, 0.65, 0.65)
-
 [node name="RadioShelfBody" type="StaticBody3D" parent="Props"]
 position = Vector3(-5.2, 0.5, -4.2)
 script = ExtResource("2_kit_block")
@@ -1021,42 +971,35 @@ pixel_size = 0.004
 modulate = Color(0.88, 0.84, 0.66, 1)
 outline_size = 0
 
-[node name="Radio" parent="Props" instance=ExtResource("24_field_radio")]
+[node name="Radio" parent="Props" instance=ExtResource("18_field_radio")]
 position = Vector3(-5.2, 1, -4.2)
 
 [node name="PazRadio" type="Node3D" parent="Interactables"]
 position = Vector3(-5.2, 0, -3.5)
-script = ExtResource("25_examine_spot")
+script = ExtResource("14_examine_spot")
 reach = 1.4
-lines = PackedStringArray("Paz (radio): Esas palancas no son del panel: sueltan el precinto del vagón de la escolta. El procedimiento está pegado en la consola, junto a ellas.")
+lines = PackedStringArray("Paz (radio): En el andén quedó el vagón de la escolta. El precinto está suelto: lo que traían adentro es para ti.")
 
-[node name="Extinguisher2" parent="Props" instance=ExtResource("26_extinguisher")]
+[node name="Extinguisher2" parent="Props" instance=ExtResource("19_extinguisher")]
 position = Vector3(-5.9, 0, 3.7)
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Operator" parent="Enemies" instance=ExtResource("28_infected")]
+[node name="Operator" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(-1.5, 0.05, -2.5)
 rotation = Vector3(0, -1.442, 0)
-data = ExtResource("27_infected_wor")
+data = ExtResource("20_infected_wor")
 
-[node name="Runner" parent="Enemies" instance=ExtResource("28_infected")]
+[node name="Runner" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(3, 0.05, -1)
 rotation = Vector3(0, 2.6448, 0)
-data = ExtResource("29_infected_fas")
+data = ExtResource("22_infected_fas")
 
 [node name="LeoControl" type="Marker3D" parent="."]
 position = Vector3(0, 0, 0.8)
-script = ExtResource("30_leo_hint")
-lines = PackedStringArray("Leo mira el armario de módulos.", "Leo: Cada jefe de ala guardaba su llave de paso en su propio armario.", "Leo: Abre el armario de módulos con la llave de celda: adentro está la llave de paso C.")
+script = ExtResource("23_leo_hint")
+lines = PackedStringArray("Leo mira el armario de módulos.", "Leo: Ahí guardaban la llave del preaislamiento.", "Leo: Registra el armario de módulos y vuelve al atrio: la puerta está al norte.")
 hide_if_flag = "puzzle:nos_c2_armario_modulos:container_searched"
-
-[node name="LeoInterlock" type="Marker3D" parent="."]
-position = Vector3(0, 0, 0.8)
-script = ExtResource("30_leo_hint")
-lines = PackedStringArray("Leo se queda mirando las palancas.", "Leo: Esas palancas no son para el panel, Isabella. Son para el vagón de afuera.", "Leo: El papel de la pared dice el orden. Y dice «material de escolta».", "Leo: Aislar, liberar, confirmar. Después anda al vagón.")
-show_if_flag = "puzzle:nos_c2_armario_modulos:container_searched"
-hide_if_flag = "unlocked:nos_precinto_vagon"
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -1067,14 +1010,6 @@ position = Vector3(0, 4.6, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 11.75
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 4.4, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 11.75
-script = ExtResource("32_flag_light")
-on_energy = 1.3
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -1174,13 +1109,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("26_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("19_extinguisher")]
 position = Vector3(-5.7, 0.35, 4)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.25, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_6")
@@ -1194,7 +1129,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(0, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_7")
@@ -1208,7 +1143,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(4.25, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_8")
@@ -1222,7 +1157,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(0.625, 3.176, -3.5)
-script = ExtResource("31_camera_zone")
+script = ExtResource("24_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
@@ -1237,7 +1172,7 @@ far = 60.0
 
 [node name="Hi2" type="Area3D" parent="Cameras"]
 position = Vector3(2.875, 3.176, -3.5)
-script = ExtResource("31_camera_zone")
+script = ExtResource("24_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]

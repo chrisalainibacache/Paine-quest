@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "buin_control_code"
+id = "station_locker_code"
 puzzle_type = 0
-code = "2100"
+code = "0712"

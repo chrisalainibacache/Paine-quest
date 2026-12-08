@@ -770,9 +770,8 @@ func _chapter_route(player: Player) -> void:
     SceneLoader.go_to(SOUTH_PLATFORM, "from_storeroom")
     await _seconds(1.4)
     _check(main.room.scene_file_path == SOUTH_PLATFORM, "por el pasillo y la bodega se llega al andén sur")
-    # La bajada a la vía exige el candado de la reja (gate_south) y la pluma arriba (energía + palancas de la cabina).
-    for sello in ["unlocked:gate_south", "unlocked:station_power", "unlocked:station_cabina"]:
-        GameState.set_flag(sello)
+    # La bajada a la vía exige solo el candado de la reja (gate_south).
+    GameState.set_flag("unlocked:gate_south")
 
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
@@ -904,9 +903,7 @@ func _chapter_two() -> void:
     SceneLoader.go_to("res://levels/tracks/switch_house.tscn", "from_underpass")
     await _seconds(1.4)
     var exit: Interactable = main.room.get_node("Interactables/TrackExit")
-    _check(not exit.call("requirements_met"), "capítulo 2: la salida exige los cuatro pasos (incendio, energía, clavija, cambio)")
-    for step in ["unlocked:tracks_fire_out", "unlocked:tracks_power", "unlocked:tracks_pin", "unlocked:tracks_line"]:
-        GameState.set_flag(step)
+    _check(exit.call("requirements_met"), "capítulo 2: la salida no exige puzles (la única llave fue la del paso bajo nivel)")
     player.interaction.use(exit)
     await _frames(4)
     Dialogue.choose(0)
@@ -1187,21 +1184,21 @@ func _puzzle_interactables() -> void:
     flag_door.free()
 
 
-## P15-c: los recursos concretos de estación respetan las pistas y sus IDs.
+## P15-c: el capítulo 1 tiene un solo cerrojo con llave (la reja), un casillero con clave (la metralleta) y la escopeta suelta.
 func _p15_station_puzzles() -> void:
     var safe_data: PuzzleData = load("res://data/puzzles/station_safe.tres") as PuzzleData
-    var fuse_data: PuzzleData = load("res://data/puzzles/station_fuses.tres") as PuzzleData
+    var locker_code: PuzzleData = load("res://data/puzzles/station_locker_code.tres") as PuzzleData
     var locker_data: PuzzleData = load("res://data/puzzles/station_gate_locker.tres") as PuzzleData
-    _check(safe_data != null and safe_data.is_valid() and safe_data.code == "0712",
-        "P15: caja fuerte valida el código 0712")
-    _check(fuse_data != null and fuse_data.is_valid()
-        and fuse_data.required_items == PackedStringArray(["fuse_station_a", "fuse_station_b"]),
-        "P15: tablero requiere los dos fusibles de 10 A")
+    _check(safe_data != null and safe_data.is_valid() and safe_data.puzzle_type == PuzzleData.PuzzleType.CONTAINER,
+        "P15: la caja fuerte de la boletería ya no tiene clave (es un contenedor)")
+    _check(locker_code != null and locker_code.is_valid() and locker_code.code == "0712",
+        "P15: el casillero de don Héctor se abre con 0712")
     _check(locker_data != null and locker_data.is_valid(),
         "P15: el cajón de la mesa de Raúl tiene recurso válido")
-    _check(not FileAccess.file_exists("res://data/puzzles/station_cistern.tres")
-        and not FileAccess.file_exists("res://data/puzzles/station_levers.tres"),
-        "P15: la cisterna y las palancas de la cabina ya no son puzles")
+    _check(not FileAccess.file_exists("res://data/puzzles/station_fuses.tres")
+        and not FileAccess.file_exists("res://data/items/fuse_station_a.tres")
+        and not FileAccess.file_exists("res://data/puzzles/station_cistern.tres"),
+        "P15: el tablero de fusibles y la cisterna ya no son puzles")
 
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
     _check(VendingNoise.attenuate_footstep_radius(4.0) == 4.0,
@@ -1211,39 +1208,33 @@ func _p15_station_puzzles() -> void:
         "P15: el zumbido de máquina atenúa el radio de los pasos al 25 por ciento")
     GameState.flags.erase(VendingNoise.NOISE_FLAG)
 
-    # La salida del capítulo 1 es la reja de la rampa: candado (gate_key) + energía (la pluma sube sola).
-    var chapter_exit = (load("res://levels/kit/interact/chapter_exit.gd") as GDScript).new()  # sin tipo: el script no declara class_name
-    chapter_exit.required_flags = PackedStringArray(["unlocked:station_power"])
-    chapter_exit.key_item = KEY
-    chapter_exit.lock_id = "gate_south"
-    _check(not chapter_exit.requirements_met(), "P15: la salida rechaza una estación sin energía")
-    GameState.set_flag("unlocked:station_power")
-    _check(chapter_exit.requirements_met(), "P15: con energía (pluma arriba) la salida se habilita")
-    _check(chapter_exit.key_item.id == "gate_key" and chapter_exit.lock_id == "gate_south"
-        and not GameState.has_flag("unlocked:gate_south"),
-        "P15: el candado de la reja sigue cerrado hasta usar la llave del portón")
-    GameState.flags.erase("unlocked:station_power")
-    chapter_exit.free()
+    # La salida del capítulo 1 es la reja de la rampa: solo el candado (gate_key).
     var south_room := (load(SOUTH_PLATFORM) as PackedScene).instantiate()
     var track_exit: Node = south_room.get_node("Interactables/TrackExit")
-    _check(track_exit.key_item == KEY and track_exit.lock_id == "gate_south"
-        and track_exit.required_flags == PackedStringArray(["unlocked:station_power"]),
-        "P15: TrackExit del andén sur pide candado (gate_key) y energía")
+    _check(track_exit.key_item == KEY and track_exit.lock_id == "gate_south" and track_exit.required_flags.is_empty(),
+        "P15: TrackExit del andén sur pide solo el candado (gate_key)")
+    _check(south_room.get_node_or_null("Interactables/RampBarrierLift") == null, "P15: la pluma de la rampa ya no depende de la energía")
     south_room.free()
-    # Reparto del capítulo 1: el fusible A está en la bodega (con la llave), el B en el escritorio del jefe, el Mauser en la caja fuerte.
     var storeroom := (load("res://levels/station/storeroom.tscn") as PackedScene).instantiate()
     var drawer: Node = storeroom.get_node("Interactables/TableDrawer")
-    _check("fuse_station_a" in drawer.content_item_ids and "gate_key" in drawer.content_item_ids,
-        "P15: el cajón de la bodega guarda el fusible A y la llave del portón")
+    _check(drawer.content_item_ids == PackedStringArray(["gate_key"]), "P15: el cajón de la bodega guarda la llave del portón")
+    var shotgun: Node3D = storeroom.get_node("Interactables/TableShotgun")
+    var corpse: Node3D = storeroom.get_node("Enemies/Carabinero")
+    _check(shotgun.item.id == "shotgun" and shotgun.position.y > 0.7 and shotgun.position.distance_to(corpse.position) < 2.0
+        and corpse.start_state == "corpse", "P15: la escopeta está sobre la mesa, junto al carabinero muerto")
     storeroom.free()
-    var office := (load("res://levels/station/oficina_jefe.tscn") as PackedScene).instantiate()
-    var desk: Node = office.get_node("Interactables/ChiefDeskDrawer")
-    _check("fuse_station_b" in desk.content_item_ids and desk.key_item == null,
-        "P15: el cajón del jefe guarda el fusible B y no pide llave")
-    office.free()
+    var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
+    var locker: Node = corridor.get_node("Interactables/HectorLocker")
+    _check("assault_rifle" in locker.content_item_ids and "ammo_rifle" in locker.content_item_ids
+        and locker.required_flag == "puzzle:station_locker_code:code_solved",
+        "P15: el casillero de Héctor guarda la metralleta y su munición, tras la clave")
+    _check(corridor.get_node("Interactables/LockerCode").puzzle == locker_code, "P15: el candado del casillero usa la clave 0712")
+    corridor.free()
     var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()
     var safe_box: Node = ticket.get_node("Interactables/SafeContents")
-    _check("mauser" in safe_box.content_item_ids, "P15: la caja fuerte guarda el Mauser")
+    _check(safe_box.required_flag.is_empty() and ticket.get_node_or_null("Interactables/SafeCode") == null,
+        "P15: la caja fuerte está abierta; el papel de Rosa encima es la pista del casillero")
+    _check(ticket.get_node("Interactables/SignalDiagram").document.id == "station_safe_note", "P15: la pista de Rosa sigue en la boletería")
     ticket.free()
 
 
@@ -1305,17 +1296,15 @@ func _zone_maps() -> void:
         "P15: el mapa abre el atajo al registrar la bandera de un solo sentido")
     GameState.flags.erase("one_way_open:station_shortcut_1")
 
-    GameState.flags.erase("unlocked:station_power")
-    GameState.flags.erase("one_way_open:station_power")
+    GameState.flags.erase("one_way_open:station_atajo_maquinas")
     GameState.flags.erase("unlocked:station_latch_removed")
     _check(station.has_locked_door("service_corridor"),
-        "P15: el mapa marca las puertas de pasillo bloqueadas por fusibles y pestillo")
-    GameState.set_flag("unlocked:station_power")
-    GameState.set_flag("one_way_open:station_power")
+        "P15: el mapa marca las puertas de pasillo bloqueadas por el atajo y el pestillo")
+    GameState.set_flag("one_way_open:station_atajo_maquinas")
     GameState.set_flag("unlocked:station_latch_removed")
     _check(not station.has_locked_door("service_corridor"),
-        "P15: el mapa abre el pasillo tras activar energía y retirar la barra")
-    GameState.flags.erase("unlocked:station_power")
+        "P15: el mapa abre el pasillo tras abrir el atajo y retirar la barra")
+    GameState.flags.erase("one_way_open:station_atajo_maquinas")
     GameState.flags.erase("unlocked:station_latch_removed")
     GameState.flags.erase("visited:platform")
 

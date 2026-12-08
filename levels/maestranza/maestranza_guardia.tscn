@@ -9,33 +9,28 @@
 [ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="7_metal"]
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="8_wood"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
-[ext_resource type="Resource" path="res://data/items/maestranza_llave_oficina.tres" id="10_maestranza_l"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="11_office_desk"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="12_field_radio"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="13_planks"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_a1_llaves.tres" id="14_maestranza_a"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="15_container"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="16_examine_spot"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="17_note"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_radio_transcript.tres" id="18_maestranza_r"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="19_paper"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_a5_radio.tres" id="20_maestranza_a"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="21_fuse_box"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_paz_tape_1.tres" id="22_maestranza_p"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_a5_gabinete.tres" id="23_maestranza_a"]
-[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="24_soot"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_a7_armero.tres" id="25_maestranza_a"]
-[ext_resource type="Resource" path="res://data/items/maestranza_llave_armero.tres" id="26_maestranza_l"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="27_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="28_ammo_shells"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="29_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="30_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="31_infected_pal"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="33_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="34_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="35_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="36_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="10_office_desk"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="11_field_radio"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="12_planks"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_a1_llaves.tres" id="13_maestranza_a"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="15_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="16_note"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_radio_transcript.tres" id="17_maestranza_r"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="18_paper"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_paz_tape_1.tres" id="19_maestranza_p"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_a5_gabinete.tres" id="20_maestranza_a"]
+[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="21_soot"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_a7_armero.tres" id="22_maestranza_a"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="23_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="24_ammo_shells"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="25_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="26_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="27_infected_pal"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="28_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="29_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -382,9 +377,6 @@ script = ExtResource("9_door")
 reach = 1.3
 target_room = "res://levels/maestranza/maestranza_oficina.tscn"
 target_spawn = "from_maestranza_guardia"
-key_item = ExtResource("10_maestranza_l")
-lock_id = "maestranza_puerta_oficina"
-locked_text = "La puerta de Administración está cerrada con llave. La de la oficina debe colgar del tablero de llaves de esta garita."
 prompt = "ENTRAR"
 marker_text = "ADMINISTRACIÓN"
 metal_door = true
@@ -395,11 +387,11 @@ rotation = Vector3(0, 0, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="Desk" parent="Props" instance=ExtResource("11_office_desk")]
+[node name="Desk" parent="Props" instance=ExtResource("10_office_desk")]
 position = Vector3(-3.6, 0, -2.4)
 rotation = Vector3(0, 0.2, 0)
 
-[node name="Radio" parent="Props" instance=ExtResource("12_field_radio")]
+[node name="Radio" parent="Props" instance=ExtResource("11_field_radio")]
 position = Vector3(-3.6, 0.8, -2.4)
 
 [node name="Details" type="Node3D" parent="."]
@@ -415,7 +407,7 @@ solid = false
 position = Vector3(-1.4, 1.5, -3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.6, 0.05)
-surface = ExtResource("13_planks")
+surface = ExtResource("12_planks")
 solid = false
 
 [node name="RackKey0" type="StaticBody3D" parent="Details"]
@@ -455,9 +447,9 @@ solid = false
 
 [node name="KeyBoard" type="Node3D" parent="Interactables"]
 position = Vector3(-1.4, 0, -3.1)
-script = ExtResource("15_container")
-puzzle = ExtResource("14_maestranza_a")
-content_item_ids = PackedStringArray("maestranza_llave_oficina")
+script = ExtResource("14_container")
+puzzle = ExtResource("13_maestranza_a")
+content_item_ids = PackedStringArray("maestranza_llave_porton")
 counts = PackedInt32Array(1)
 reach = 1.3
 
@@ -471,9 +463,9 @@ outline_size = 0
 
 [node name="DeliveryLog" type="Node3D" parent="Interactables"]
 position = Vector3(-2.6, 0, -3.1)
-script = ExtResource("16_examine_spot")
+script = ExtResource("15_examine_spot")
 reach = 1.4
-lines = PackedStringArray("Registro de entrega de llaves: «Administración (oficina) — tablero de guardia, gancho 2». El armero no figura: esa llave la lleva el guardia de turno.", "Debajo, a lápiz: «El control de la oficina pide la HORA DE LLEGADA del tren. Está en la pizarra de recepción.»")
+lines = PackedStringArray("Registro de entrega de llaves: «Portón del patio de maniobras — tablero de guardia, gancho 2».", "Debajo, a lápiz: «Nadie abre el portón de maniobras sin orden del capitán.»")
 
 [node name="ReceptionBoardBody" type="StaticBody3D" parent="Props"]
 position = Vector3(2.5, 0.6, -3.2)
@@ -492,39 +484,27 @@ outline_size = 0
 
 [node name="ReceptionBoardLook" type="Node3D" parent="Interactables"]
 position = Vector3(2.5, 0, -2.5)
-script = ExtResource("16_examine_spot")
+script = ExtResource("15_examine_spot")
 reach = 1.4
-lines = PackedStringArray("RECEPCIÓN DE CARGA. Tren especial desde Buin: salió 4:10. Trayecto hasta la maestranza: 17 min. Al llegar, anotar la HORA DE LLEGADA en el control de la oficina. — Turno noche.")
+lines = PackedStringArray("RECEPCIÓN DE CARGA. Tren especial desde Buin: salió 4:10. Los enfermos van al pasillo de cuarentena; la carga, al patio de maniobras. — Turno noche.")
 
 [node name="RadioTranscript" type="Node3D" parent="Interactables"]
 position = Vector3(-4.4, 0.9, -2.4)
-script = ExtResource("17_note")
-document = ExtResource("18_maestranza_r")
+script = ExtResource("16_note")
+document = ExtResource("17_maestranza_r")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/RadioTranscript" instance=ExtResource("19_paper")]
+[node name="Paper" parent="Interactables/RadioTranscript" instance=ExtResource("18_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.72, 0.72, 0.72)
 
-[node name="RadioInstall" type="Node3D" parent="Interactables"]
-position = Vector3(-3.6, 0, -1.5)
-script = ExtResource("21_fuse_box")
-puzzle = ExtResource("20_maestranza_a")
-reach = 1.3
-unlock_id = "maestranza_radio"
-prompt = "INSTALAR BATERÍA"
-missing_text = "La radio tiene una etiqueta: 12 V. Le falta la batería."
-solved_text = "La batería encaja. La radio cobra vida y se oye una grabación guardada."
-
 [node name="PazTape1" type="Node3D" parent="Interactables"]
 position = Vector3(-3, 0.9, -2.9)
-script = ExtResource("17_note")
-document = ExtResource("22_maestranza_p")
+script = ExtResource("16_note")
+document = ExtResource("19_maestranza_p")
 reach = 1.4
-required_flag = "unlocked:maestranza_radio"
-locked_text = "La radio no tiene energía: no hay nada que escuchar."
 
-[node name="Paper" parent="Interactables/PazTape1" instance=ExtResource("19_paper")]
+[node name="Paper" parent="Interactables/PazTape1" instance=ExtResource("18_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.65, 0.65, 0.65)
 
@@ -540,7 +520,7 @@ surface = ExtResource("7_metal")
 position = Vector3(0.33, 0.95, 2.9)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("13_planks")
+surface = ExtResource("12_planks")
 solid = false
 
 [node name="RadioCabinetHandle0" type="StaticBody3D" parent="Furniture"]
@@ -554,7 +534,7 @@ solid = false
 position = Vector3(0.87, 0.95, 2.9)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("13_planks")
+surface = ExtResource("12_planks")
 solid = false
 
 [node name="RadioCabinetHandle1" type="StaticBody3D" parent="Furniture"]
@@ -568,7 +548,7 @@ solid = false
 position = Vector3(0.6, 1.95, 3.175)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 0.1, 0.65)
-surface = ExtResource("13_planks")
+surface = ExtResource("12_planks")
 solid = false
 
 [node name="RadioCabinetLabel" type="Label3D" parent="Details"]
@@ -582,13 +562,11 @@ outline_size = 0
 
 [node name="RadioCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(0.6, 0, 2.5)
-script = ExtResource("15_container")
-puzzle = ExtResource("23_maestranza_a")
-content_item_ids = PackedStringArray("maestranza_bateria_radio", "handroll", "ammo_9mm")
-counts = PackedInt32Array(1, 1, 10)
+script = ExtResource("14_container")
+puzzle = ExtResource("20_maestranza_a")
+content_item_ids = PackedStringArray("handroll", "ammo_9mm")
+counts = PackedInt32Array(1, 15)
 reach = 1.3
-key_item = ExtResource("10_maestranza_l")
-lock_id = "maestranza_gabinete_garita"
 
 [node name="GuardArmoryBody" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3.2, 0.95, 3.22)
@@ -642,21 +620,21 @@ solid = false
 position = Vector3(2.9067, 1.7, 2.92)
 script = ExtResource("2_kit_block")
 size = Vector3(0.176, 0.12, 0.03)
-surface = ExtResource("24_soot")
+surface = ExtResource("21_soot")
 solid = false
 
 [node name="GuardArmoryVent1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3.2, 1.7, 2.92)
 script = ExtResource("2_kit_block")
 size = Vector3(0.176, 0.12, 0.03)
-surface = ExtResource("24_soot")
+surface = ExtResource("21_soot")
 solid = false
 
 [node name="GuardArmoryVent2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3.4933, 1.7, 2.92)
 script = ExtResource("2_kit_block")
 size = Vector3(0.176, 0.12, 0.03)
-surface = ExtResource("24_soot")
+surface = ExtResource("21_soot")
 solid = false
 
 [node name="GuardArmoryLabel" type="Label3D" parent="Details"]
@@ -670,44 +648,42 @@ outline_size = 0
 
 [node name="GuardArmory" type="Node3D" parent="Interactables"]
 position = Vector3(3.2, 0, 2.5)
-script = ExtResource("15_container")
-puzzle = ExtResource("25_maestranza_a")
-content_item_ids = PackedStringArray("sniper_rifle", "ammo_rifle")
-counts = PackedInt32Array(1, 15)
+script = ExtResource("14_container")
+puzzle = ExtResource("22_maestranza_a")
+content_item_ids = PackedStringArray("ammo_rifle", "ammo_grenades")
+counts = PackedInt32Array(20, 4)
 reach = 1.3
-key_item = ExtResource("26_maestranza_l")
-lock_id = "maestranza_armero"
 
 [node name="ShotgunAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(3.8, 0, 1.6)
-script = ExtResource("27_pickup")
-item = ExtResource("28_ammo_shells")
+script = ExtResource("23_pickup")
+item = ExtResource("24_ammo_shells")
 count = 4
 model_rotation = Vector3(0, 0, 0)
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Guard" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Guard" parent="Enemies" instance=ExtResource("26_infected")]
 position = Vector3(0.8, 0.05, 1.5)
 rotation = Vector3(0, -1, 0)
-data = ExtResource("29_infected_wor")
+data = ExtResource("25_infected_wor")
 
-[node name="Sleeper" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Sleeper" parent="Enemies" instance=ExtResource("26_infected")]
 position = Vector3(-1, 0.05, -0.6)
 rotation = Vector3(0, 0.4, 0)
-data = ExtResource("31_infected_pal")
+data = ExtResource("27_infected_pal")
 start_state = "lying"
 
 [node name="LeoGuard" type="Marker3D" parent="."]
 position = Vector3(-0.6, 0, -1.2)
-script = ExtResource("32_leo_hint")
-lines = PackedStringArray("Leo se sienta frente al tablero de llaves.", "Leo: Las llaves cuelgan donde se anotan las entregas.", "Leo: Registra el tablero de llaves de la garita para obtener la llave de la oficina.")
+script = ExtResource("28_leo_hint")
+lines = PackedStringArray("Leo se sienta frente al tablero de llaves.", "Leo: Una de esas llaves abre el portón del patio de maniobras.", "Leo: Registra el tablero de llaves de la garita: ahí está la llave del portón.")
 
 [node name="LeoArmory" type="Marker3D" parent="."]
 position = Vector3(3.2, 0, 1.6)
-script = ExtResource("32_leo_hint")
-lines = PackedStringArray("Leo: Un armero con candado. Los guardias guardaban algo grande ahí.", "Leo: La llave no está en el tablero. La tenía el guardia de turno, y ya no está.", "Leo: Creo que la tiene el niño de la cuarentena. Si lo ayudas, quizás te la dé.")
-hide_if_flag = "unlocked:maestranza_armero"
+script = ExtResource("28_leo_hint")
+lines = PackedStringArray("Leo: El armero de los guardias quedó abierto.", "Leo: Registra el ARMERO y el gabinete de la radio: hay balas.")
+hide_if_flag = "puzzle:maestranza_a7_armero:container_searched"
 
 [node name="Balcony" type="Node3D" parent="."]
 
@@ -715,7 +691,7 @@ hide_if_flag = "unlocked:maestranza_armero"
 position = Vector3(3.45, 1.39, -2.5)
 script = ExtResource("2_kit_block")
 size = Vector3(2.9, 0.22, 1.8)
-surface = ExtResource("13_planks")
+surface = ExtResource("12_planks")
 
 [node name="LookoutBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.45, 1.18, -2.5)
@@ -983,15 +959,6 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 9.5
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 3.4, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 9.5
-script = ExtResource("34_flag_light")
-on_energy = 1.3
-required_flag = "unlocked:maestranza_sello_verde"
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
@@ -1060,7 +1027,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.82, 2.2, -3.1)
 mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("35_window_glow")
+material_override = ExtResource("30_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.82, 1.65, -3.08)
@@ -1107,7 +1074,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(3.29, 2.2, -3.1)
 mesh = SubResource("BoxMesh_9")
-material_override = ExtResource("35_window_glow")
+material_override = ExtResource("30_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(3.29, 1.65, -3.08)
@@ -1163,13 +1130,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("36_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("31_extinguisher")]
 position = Vector3(-4.2, 0.35, 3)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 0)
-script = ExtResource("33_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_8")
@@ -1183,7 +1150,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.5, 1.35, 0)
-script = ExtResource("33_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_9")
@@ -1197,7 +1164,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(0.75, 2.5379, -2.375)
-script = ExtResource("33_camera_zone")
+script = ExtResource("29_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]

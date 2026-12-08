@@ -8,8 +8,7 @@ D = "centro_nos"
 k = new_room("NosMortuorio", "Mortuorio", 11.0, 7.0, 4.8, ambience="underpass", floor="tiles_wall", wall="tiles_wall", wainscot="metal")
 me = "nos_mortuorio"
 link(k, me, "W", 0.5, "nos_quirofano", prompt="VOLVER")
-link(k, me, "S", 3.0, "nos_camara_fria", prompt="ENTRAR", marker="CÁMARA FRIGORÍFICA", key="nos_llave_frio", lock_id="nos_frio",
-     locked_text="La puerta de la cámara frigorífica está cerrada con llave.")
+link(k, me, "S", 3.0, "nos_camara_fria", prompt="ENTRAR", marker="CÁMARA FRIGORÍFICA")
 link(k, me, "N", -3.0, "nos_atrio", prompt="ABRIR BARRA", lock_id="nos_atajo_mortuorio", one_way=True, origin=True, marker="ATRIO")
 sk = loft(k, 2.2, side="E", slab=2.6, name="Upper")
 k.pickup("UpperAmmo", (k._loft[2], 2.2, -2.5), "ammo_rifle", 8)

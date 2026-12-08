@@ -11,18 +11,16 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="9_office_desk"]
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="10_soot"]
 [ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="11_safety_yello"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_a3_control.tres" id="12_maestranza_a"]
-[ext_resource type="Script" path="res://levels/kit/interact/code_lock.gd" id="13_code_lock"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="14_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="15_ammo_9mm"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="16_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="17_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="18_infected_pal"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="19_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="20_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="21_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="22_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="23_extinguisher"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="12_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="13_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="14_ammo_9mm"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="15_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="16_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="17_infected_pal"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="18_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="19_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="20_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="21_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -380,12 +378,9 @@ solid = false
 
 [node name="AdminControl" type="Node3D" parent="Interactables"]
 position = Vector3(2.7, 0, -0.4)
-script = ExtResource("13_code_lock")
-puzzle = ExtResource("12_maestranza_a")
-unlock_id = "maestranza_sello_azul"
-solved_text = "El control acepta la hora: 04:27. Se abre una gaveta. Adentro está el timbre de la administración y una hoja que ya trae el SELLO AZUL estampado. La guardas."
-failed_text = "El control rechaza la hora. Pitido largo."
+script = ExtResource("12_examine_spot")
 reach = 1.4
+lines = PackedStringArray("El control administrativo. La pantalla está negra.", "Alguien le arrancó los cables de un tirón.")
 
 [node name="ControlLabel" type="Label3D" parent="Details"]
 position = Vector3(2.7, 1.68, -0.64)
@@ -397,29 +392,28 @@ outline_size = 0
 
 [node name="DeskAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(-3.4, 0, 2.2)
-script = ExtResource("14_pickup")
-item = ExtResource("15_ammo_9mm")
-count = 8
+script = ExtResource("13_pickup")
+item = ExtResource("14_ammo_9mm")
+count = 12
 model_rotation = Vector3(0, 0, 0)
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Clerk" parent="Enemies" instance=ExtResource("17_infected")]
+[node name="Clerk" parent="Enemies" instance=ExtResource("16_infected")]
 position = Vector3(2.4, 0.05, 1.8)
 rotation = Vector3(0, -2, 0)
-data = ExtResource("16_infected_wor")
+data = ExtResource("15_infected_wor")
 
-[node name="NightShift" parent="Enemies" instance=ExtResource("17_infected")]
+[node name="NightShift" parent="Enemies" instance=ExtResource("16_infected")]
 position = Vector3(0.6, 0.05, -0.3)
 rotation = Vector3(0, 0.5, 0)
-data = ExtResource("18_infected_pal")
+data = ExtResource("17_infected_pal")
 start_state = "lying"
 
 [node name="LeoAdmin" type="Marker3D" parent="."]
 position = Vector3(-0.8, 0, -0.6)
-script = ExtResource("19_leo_hint")
-lines = PackedStringArray("Leo: El control pide una hora, Isabella.", "Leo: En la pizarra de la garita: a qué hora salió el tren y cuánto tardó.", "Leo: 4:10 más 17 minutos. 0427.")
-hide_if_flag = "unlocked:maestranza_sello_azul"
+script = ExtResource("18_leo_hint")
+lines = PackedStringArray("Leo: Aquí no queda nada que hacer, Isabella.", "Leo: Junta las balas del escritorio y sigue.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -430,15 +424,6 @@ position = Vector3(0, 3, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 8
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 2.8, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 8
-script = ExtResource("21_flag_light")
-on_energy = 1.3
-required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -508,7 +493,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.22, 2.2, -2.6)
 mesh = SubResource("BoxMesh_4")
-material_override = ExtResource("22_window_glow")
+material_override = ExtResource("20_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.22, 1.65, -2.58)
@@ -555,7 +540,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(2.59, 2.2, -2.6)
 mesh = SubResource("BoxMesh_5")
-material_override = ExtResource("22_window_glow")
+material_override = ExtResource("20_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.59, 1.65, -2.58)
@@ -611,7 +596,7 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("23_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("21_extinguisher")]
 position = Vector3(-3.2, 0.35, 2.5)
 rotation = Vector3(0, 3.1416, 0)
 
@@ -621,7 +606,7 @@ rotation = Vector3(0, -0.0415, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5833, 1.35, 0.625)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -635,7 +620,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(0, 1.35, 0.625)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")
@@ -649,7 +634,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(2.5833, 1.35, 0.625)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_6")

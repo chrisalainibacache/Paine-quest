@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "buin_control_register"
 title = "Registro del control"
-pages = PackedStringArray("CONTROL SANITARIO BUIN. Caja de mando (barrera y radio): la clave es la hora de la orden del día vigente, en cuatro cifras. La libreta de frecuencias queda adentro. No dejar la radio del galpón sin batería. — Control militar")
+pages = PackedStringArray("CONTROL SANITARIO BUIN. Armero abierto por orden del capitán: el rifle con mira queda para quien cubra el puente. La radio del galpón de la viña sigue en el canal sanitario. — Control militar")

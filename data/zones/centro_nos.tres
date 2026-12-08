@@ -15,7 +15,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_laboratorio_humedo.tscn",
 "grid_position": Vector2i(0, 1),
 "connections": PackedStringArray("nos_atrio", "nos_archivo", "nos_sala_muestras"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Archivo clínico", "target": "nos_archivo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "nos_llave_archivo", "lock_id": "nos_archivo", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Archivo clínico", "target": "nos_archivo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
 "id": "nos_archivo",
@@ -23,7 +23,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_archivo.tscn",
 "grid_position": Vector2i(0, 0),
 "connections": PackedStringArray("nos_laboratorio_humedo", "nos_sala_muestras"),
-"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "nos_llave_archivo", "lock_id": "nos_archivo", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
 "id": "nos_sala_muestras",
@@ -39,7 +39,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_atrio.tscn",
 "grid_position": Vector2i(2, 1),
 "connections": PackedStringArray("nos_laboratorio_humedo", "nos_enfermeria", "nos_celdas", "nos_pasillo_tecnico", "nos_preaislamiento"),
-"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galería de celdas", "target": "nos_celdas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo técnico", "target": "nos_pasillo_tecnico", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Preaislamiento", "target": "nos_preaislamiento", "key_item_id": "", "lock_id": "nos_tres_llaves", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galería de celdas", "target": "nos_celdas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo técnico", "target": "nos_pasillo_tecnico", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Preaislamiento", "target": "nos_preaislamiento", "key_item_id": "nos_llave_preaislamiento", "lock_id": "nos_preaislamiento", "one_way": false}])
 },
 {
 "id": "nos_preaislamiento",
@@ -63,7 +63,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_enfermeria.tscn",
 "grid_position": Vector2i(1, 2),
 "connections": PackedStringArray("nos_atrio", "nos_quirofano", "nos_camara_fria"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "nos_llave_frio", "lock_id": "nos_frio", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
 "id": "nos_quirofano",
@@ -71,7 +71,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_quirofano.tscn",
 "grid_position": Vector2i(1, 3),
 "connections": PackedStringArray("nos_enfermeria", "nos_mortuorio", "nos_camara_fria"),
-"doors": Array[Dictionary]([{"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Mortuorio", "target": "nos_mortuorio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "nos_llave_frio", "lock_id": "nos_frio", "one_way": false}])
+"doors": Array[Dictionary]([{"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Mortuorio", "target": "nos_mortuorio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}])
 },
 {
 "id": "nos_mortuorio",
@@ -79,7 +79,7 @@ rooms = Array[Dictionary]([
 "scene_path": "res://levels/centro_nos/nos_mortuorio.tscn",
 "grid_position": Vector2i(2, 3),
 "connections": PackedStringArray("nos_quirofano", "nos_camara_fria", "nos_atrio"),
-"doors": Array[Dictionary]([{"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "nos_llave_frio", "lock_id": "nos_frio", "one_way": false}, {"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "nos_atajo_mortuorio", "one_way": true}])
+"doors": Array[Dictionary]([{"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "nos_atajo_mortuorio", "one_way": true}])
 },
 {
 "id": "nos_camara_fria",

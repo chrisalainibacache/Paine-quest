@@ -37,15 +37,14 @@ k.decal("Footprints", "blood_footprints", (-3.6, 0.014, 0.0), (1.6, 0.7), "up")
 # Interactuables.
 k.door("ToDerailed", (-6.6, 0, 0.0), T % "derailed_train", "from_wagon", prompt="SALIR", reach=1.2)
 k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR", reach=1.2)
-# La llave del maquinista ya no está a la vista: va en un estuche con candado de cinco números = el n.º del tren (16008, de la planilla
-# y de la locomotora). El puzle conserva el id cap2_code_0648 (las banderas guardadas lo usan).
-k.interact("ToolCaseCode", "code_lock", (-3.3, 0.45, -1.1), puzzle=k._puzzle_resource("cap2_code_0648"), reach="1.3", unlock_id='"tool_case"',
-           failed_text='"El candado no cede. Son cinco números."', solved_text='"Clic. El estuche del conductor se abre."')
-k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. Candado de cinco números.", "En la tapa, con plumón: «clave = n.º del tren». La locomotora tenía su número pintado en la cabina."], reach=1.2)
-k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1),
-            required_flag="puzzle:cap2_code_0648:code_solved", reach=1.3)
-# Escopeta del carabinero: sobre el portaequipaje norte, encima de su asiento (a la vista).
-k.pickup("CarabinerosShotgun", (-4.5, 2.05, 1.45), "shotgun", rot=(0, 0.7, 0), sets_flag="found:shotgun")
+# La llave del maquinista (la única llave del capítulo: abre la reja del paso bajo nivel) va en el estuche del conductor, sin candado.
+k.reserve((-3.3, 0.45, -1.1))   # aquí estaba el candado de código: el relleno no cambia
+k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. El candado está roto.", "En la tapa, con plumón: «llave reja paso bajo nivel»."], reach=1.2)
+k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1), reach=1.3)
+# Arma nueva del capítulo: el Mauser del carabinero, sobre el portaequipaje encima de su asiento (él quedó sentado, muerto).
+k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
+with k.untracked():
+    k.pickup("MauserAmmo", (-4.0, 0.47, 1.15), "ammo_9mm", 20, rot=(0, 0.3, 0))
 k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.6, reach=1.3)
 k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones."], reach=1.0)
 # Infectados.
@@ -59,7 +58,8 @@ k.camera("East", (4.7, 1.25, 0.0), (4.6, 2.5, 2.7), (6.6, 2.2, 1.05), (1.8, 0.5,
 k.spawn("from_derailed", (-6.2, 0.05, 0.0), (1, 0))
 k.spawn("from_convoy", (6.2, 0.05, 0.0), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (-3.3, 0, -0.3), ['Leo: El conductor eligió un número que no se le iba a olvidar.', 'Leo: La clave es el número del tren: 16008. Está en la planilla y en la locomotora.'])
+k.leo_hint('LeoKey', (-3.3, 0, -0.3), ['Leo: El estuche del conductor, bajo el asiento.', 'Leo: Ahí está la llave de la reja del paso bajo nivel.'], hide_if='found:engineer_key')
+k.leo_hint('LeoMauser', (-4.2, 0, 0.6), ['Leo: El carabinero dejó su pistola arriba, en el portaequipaje.', 'Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.'], hide_if='found:mauser')
 k.leo_hint('LeoExit', (6.0, 0, 0.0), ['Leo: Ya la tienes. Salgamos por el otro lado.', 'Leo: Sal por la puerta del extremo este hacia el costado del convoy.'], show_item='engineer_key', hide_if='unlocked:underpass_gate')
 k.save(REPO + "/levels/tracks/wagon_interior.tscn")
 print("wagon interior ok")

@@ -20,11 +20,10 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="18_infected"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="19_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="20_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="21_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="22_paint_red"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="23_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="24_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="25_crate"]
+[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="21_paint_red"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="23_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="24_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -878,8 +877,8 @@ outline_size = 0
 position = Vector3(-6.7, 0, 2.5)
 script = ExtResource("14_container")
 puzzle = ExtResource("13_nos_c1_celda")
-content_item_ids = PackedStringArray("nos_llave_celda")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("ammo_9mm", "ammo_shells")
+counts = PackedInt32Array(12, 6)
 reach = 1.3
 
 [node name="EvacPlanBody" type="StaticBody3D" parent="Props"]
@@ -901,7 +900,7 @@ outline_size = 0
 position = Vector3(-4.8, 0, 2.5)
 script = ExtResource("15_examine_spot")
 reach = 1.4
-lines = PackedStringArray("Plano de evacuación: una flecha señala «CONTROL — CONSOLA DE SERVICIO», en esta misma galería.")
+lines = PackedStringArray("Plano de evacuación: el control de contención queda al este; el andén del vagón, al sur.")
 
 [node name="ObservationBoxBody" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2.9, 0.7, 3.195)
@@ -971,7 +970,7 @@ data = ExtResource("17_infected_sol")
 [node name="LeoCells" type="Marker3D" parent="."]
 position = Vector3(0, 0, 0.8)
 script = ExtResource("19_leo_hint")
-lines = PackedStringArray("Leo se asoma a la consola y olfatea el casillero CONTROL.", "Leo: La llave está donde se vigila el paso.", "Leo: Registra la consola/casillero CONTROL para obtener la llave de celda.")
+lines = PackedStringArray("Leo se asoma al casillero CONTROL.", "Leo: La llave que busca Paz está en el control, al este.", "Leo: Registra el casillero y sigue al control de contención (este).")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -983,21 +982,13 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 14
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 5, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 14
-script = ExtResource("21_flag_light")
-on_energy = 1.3
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
 position = Vector3(0, 0.55, -3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(15.3, 1.1, 0.05)
-surface = ExtResource("22_paint_red")
+surface = ExtResource("21_paint_red")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -1018,14 +1009,14 @@ solid = false
 position = Vector3(-2.8, 0.55, 3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(9.7, 1.1, 0.05)
-surface = ExtResource("22_paint_red")
+surface = ExtResource("21_paint_red")
 solid = false
 
 [node name="DadoMidS_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(5.8, 0.55, 3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(3.7, 1.1, 0.05)
-surface = ExtResource("22_paint_red")
+surface = ExtResource("21_paint_red")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -1068,15 +1059,15 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("23_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
 position = Vector3(-7.2, 0.35, 3)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("24_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("23_shelf_unit")]
 position = Vector3(-4.5305, 0, -2.65)
 rotation = Vector3(0, 0.0472, 0)
 
-[node name="Crate1" parent="Props" instance=ExtResource("25_crate")]
+[node name="Crate1" parent="Props" instance=ExtResource("24_crate")]
 position = Vector3(-2.919, 0, -2.65)
 rotation = Vector3(0, 0.0548, 0)
 

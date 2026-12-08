@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Auditoría de progresión: banderas que se piden y nadie da, llaves/fusibles sin origen, puzzles que no abren nada.
+"""Auditoría de progresión: banderas que se piden y nadie da, llaves/fusibles sin origen, puzzles que no abren nada,
+contenedores/cerraduras con un puzzle del tipo equivocado y pistas de Leo que dependen de banderas inexistentes.
 Lee levels/**/*.tscn y data/puzzles/*.tres. Uso: python3 tools/audit_progression.py"""
 import re, glob, os, collections
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -31,6 +32,15 @@ def item_of(v, ext):
         return os.path.basename(ext[m.group(1)]).replace(".tres", "")
     return None
 
+PTYPE = {}   # ruta res:// del puzzle -> (id, tipo)
+for path in glob.glob(ROOT + "/data/puzzles/*.tres"):
+    t = open(path).read()
+    pid = re.search(r'\nid = "([^"]+)"', t)
+    pt = re.search(r'puzzle_type = (\d)', t)
+    PTYPE["res://data/puzzles/" + os.path.basename(path)] = (pid.group(1) if pid else "?", int(pt.group(1)) if pt else 0)
+NEEDED_TYPE = {"container.gd": 3, "code_lock.gd": 0, "fuse_box.gd": 1, "lever.gd": 2, "lever_sequence.gd": 2}
+wrong_type = []
+hint_flags = collections.defaultdict(list)
 produce = collections.defaultdict(list)   # bandera -> [sala:nodo]
 consume = collections.defaultdict(list)
 item_src = collections.defaultdict(list)  # ítem -> fuentes
@@ -41,6 +51,23 @@ for path in sorted(glob.glob(ROOT + "/levels/*/*.tscn")):
     ext, nodes = parse(path)
     for n in nodes:
         p, where = n["props"], "%s:%s" % (n["room"], n["name"])
+        script = ext.get((re.search(r'ExtResource\("([^"]+)"', p.get("script", "")) or [None, ""])[1], "")
+        puz = ext.get((re.search(r'ExtResource\("([^"]+)"', p.get("puzzle", "")) or [None, ""])[1], "")
+        if puz in PTYPE:
+            pid, ptype = PTYPE[puz]
+            base = os.path.basename(script)
+            if base in NEEDED_TYPE and NEEDED_TYPE[base] != ptype:
+                wrong_type.append("%s usa %s (tipo %d; %s necesita %d)" % (where, pid, ptype, base, NEEDED_TYPE[base]))
+            produce["puzzle:%s:code_solved" % pid if ptype == 0 else "puzzle:%s:container_searched" % pid if ptype == 3 else "puzzle:%s:solved" % pid].append(where)
+        for key in ("sets_flag", "done_flag"):
+            if key in p:
+                for s_ in strs(p[key]):
+                    produce[s_].append(where)
+        if "leo_hint" in script:
+            for key in ("show_if", "hide_if"):
+                for s_ in strs(p.get(key, "")):
+                    if s_:
+                        hint_flags[s_].append(where)
         if "unlock_id" in p:
             for s in strs(p["unlock_id"]):
                 produce["unlocked:" + s].append(where)
@@ -90,6 +117,10 @@ for path in glob.glob(ROOT + "/data/**/*.tres", recursive=True) + glob.glob(ROOT
     for m in re.finditer(r'"(unlocked:[a-z0-9_]+)"', text):
         produce[m.group(1)].append("datos:" + os.path.basename(path))
 
+# Banderas que pide el código (jefes, escenas): has_flag("...") en scripts del juego
+for path in glob.glob(ROOT + "/levels/**/*.gd", recursive=True) + glob.glob(ROOT + "/actors/**/*.gd", recursive=True) + glob.glob(ROOT + "/ui/**/*.gd", recursive=True):
+    for m in re.finditer(r'has_flag\("([a-z_]+:[a-z0-9_:]+)"\)', open(path).read()):
+        consume[m.group(1)].append("código:" + os.path.basename(path))
 print("== BANDERAS que se piden y no las da nadie ==")
 bad = 0
 for flag, who in sorted(consume.items()):
@@ -101,6 +132,16 @@ for it, who in sorted(item_need.items()):
         print("  %-30s usado en %s" % (it, ", ".join(sorted(set(who))[:3]))); bad += 1
 print("== PUZZLES/CERROJOS que dan una bandera que nadie pide ==")
 for flag, who in sorted(produce.items()):
+    if flag.endswith(":container_searched") or flag.startswith("found:"):
+        continue   # registrar un contenedor o recoger algo no necesita que alguien lo pida
     if flag not in consume and any(w for w in who if "(puerta)" not in w):
         print("  %-42s dada por %s" % (flag, ", ".join(sorted(set(who))[:2])))
+print("== CONTENEDORES/CERRADURAS con un puzzle del tipo equivocado (no se pueden usar) ==")
+for w in wrong_type:
+    print("  " + w); bad += 1
+print("== PISTAS DE LEO que dependen de una bandera que nadie da ==")
+for flag, who in sorted(hint_flags.items()):
+    auto = flag.startswith(("found:", "read:", "visited:", "talked:paz_nos", "chapter_done:"))
+    if flag not in produce and not auto:
+        print("  %-42s en %s" % (flag, ", ".join(sorted(set(who))[:3]))); bad += 1
 print("\nPROBLEMAS: %d" % bad)

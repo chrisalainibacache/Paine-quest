@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "maestranza_tomas_file"
 title = "Ficha médica — Tomás Muñoz"
-pages = PackedStringArray("FICHA CLÍNICA — Sábado, 14:05.\n\nPaciente: Tomás Muñoz. Edad: 7 años. Procedencia: Buin.\nIngreso: traslado desde el tren sanitario. Presenta mordedura.\nEvolución: sin transformación observada. Fiebre estable durante la observación.\nNota de enfermería: en el vestuario hay un casillero identificado con la etiqueta «REJILLA».")
+pages = PackedStringArray("FICHA CLÍNICA — Sábado, 14:05.\n\nPaciente: Tomás Muñoz. Edad: 7 años. Procedencia: Buin.\nIngreso: traslado desde el tren sanitario. Presenta mordedura.\nEvolución: sin transformación observada. Fiebre estable durante la observación.\nNota de enfermería: la doctora Paz pidió que nadie lo saque de la sala de observación.")

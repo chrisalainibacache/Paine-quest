@@ -17,7 +17,7 @@ k.container("CalibrationCabinet", p, "nos_a_sushi", item_ids=("sushi",), counts=
 k.block("AutopsyTable", "Props", (0.0, 0.5, 0.4), (2.2, 1.0, 0.9), "metal")
 w, pos = S.next(); p = fix(k, w, pos, "RadioShelf", "RADIO", w=1.2, h=1.0, mat="wood")
 k.prop("Radio", "Props", "field_radio", wall_pt(w, (p[0], 1.0, p[2]), 0.3))
-k.examine("PazRadio", p, ["Paz (radio): La llave de paso de Investigación está en el archivo, en el cajón de custodia. Tiene cerradura de código: busca las fechas de ingreso."], reach=1.4)
+k.examine("PazRadio", p, ["Paz (radio): En el archivo está el registro de quien trajo esto en el tren. Léelo si quieres saber la verdad."], reach=1.4)
 foe(k, "Sleeper", "infected_pale", "lying", 1); foe(k, "Orderly", "infected_worker", "idle", 2)
 hint(k, "LeoSamples", (0.0, 0.0, 1.8), "Leo se sienta frente a la taquilla del personal.", "Aquí no hay nada que te frene.",
      "Revisa la taquilla del personal y sigue al archivo clínico.")

@@ -25,17 +25,15 @@
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="23_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="24_ammo_shells"]
 [ext_resource type="Resource" path="res://data/items/handroll.tres" id="25_handroll"]
-[ext_resource type="Script" path="res://levels/kit/flag_toggle.gd" id="26_flag_toggle"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="27_flag_light"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="28_examine_spot"]
-[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="29_chapter_exit"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="30_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="31_infected"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="33_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="34_rust"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="35_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="36_extinguisher"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="26_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="27_chapter_exit"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="28_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="29_infected"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="30_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="31_leo_hint"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="32_rust"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="33_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -56,31 +54,22 @@ emission_energy_multiplier = 1.2
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
 size = Vector3(0.1, 0.14, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(1, 0.85, 0.55, 1)
-emission_enabled = true
-emission = Color(1, 0.85, 0.55, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-size = Vector3(0.5, 0.08, 0.14)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
 size = Vector3(1.3, 1, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
 size = Vector3(1.3, 1, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(4, 3, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(4, 3, 3.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
 size = Vector3(4, 3, 3.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_9"]
-size = Vector3(4, 3, 3.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(4, 3, 3.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(4, 3, 3.5)
 
 [node name="SwitchHouse" type="Node3D"]
@@ -449,46 +438,25 @@ item = ExtResource("25_handroll")
 count = 1
 model_rotation = Vector3(0, 0.3, 0)
 
-[node name="PowerLamp" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
-script = ExtResource("26_flag_toggle")
-flag = "unlocked:tracks_fire_out"
-
-[node name="PowerBulb" type="MeshInstance3D" parent="Interactables/PowerLamp"]
-position = Vector3(0, 2.5, -2)
-mesh = SubResource("BoxMesh_5")
-material_override = SubResource("StandardMaterial3D_4")
-
-[node name="PowerLight" type="OmniLight3D" parent="Interactables/PowerLamp"]
-position = Vector3(0, 2.3, -1.6)
-script = ExtResource("27_flag_light")
-light_color = Color(1, 0.85, 0.55, 1)
-light_energy = 0.0
-omni_range = 4.5
-required_flag = "unlocked:tracks_fire_out"
-on_energy = 1.1
-
 [node name="Switchframe" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, -1.6)
-script = ExtResource("28_examine_spot")
+script = ExtResource("26_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse.", "La lámpara volvió cuando se apagó el fuego.")
+lines = PackedStringArray("El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse.")
 
 [node name="TrackExit" type="Node3D" parent="Interactables"]
 position = Vector3(2.6, 0, 0.6)
-script = ExtResource("29_chapter_exit")
+script = ExtResource("27_chapter_exit")
 reach = 1.3
 chapter = 2
-required_flags = PackedStringArray("unlocked:tracks_fire_out")
-blocked_text = "La reja de la vía no responde: sin corriente. Allá al fondo, el túnel sigue ardiendo."
 question = "Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\n¿Seguir caminando con Leo?"
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Engineer" parent="Enemies" instance=ExtResource("31_infected")]
+[node name="Engineer" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(-2, 0.36, 1.6)
 rotation = Vector3(0, 1.57, 0)
-data = ExtResource("30_infected_wor")
+data = ExtResource("28_infected_wor")
 start_state = "corpse"
 
 [node name="Cameras" type="Node3D" parent="."]
@@ -501,7 +469,7 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="LeoDawn" type="Marker3D" parent="."]
 position = Vector3(2, 0, 0.6)
-script = ExtResource("33_leo_hint")
+script = ExtResource("31_leo_hint")
 lines = PackedStringArray("Leo: Ya casi amanece, Isabella.", "Leo: Después de esa reja no hay vuelta atrás.", "Leo: Guarda en la máquina de escribir antes de salir.")
 
 [node name="Detail" type="Node3D" parent="."]
@@ -510,7 +478,7 @@ lines = PackedStringArray("Leo: Ya casi amanece, Isabella.", "Leo: Después de e
 position = Vector3(0, 0.55, -2.17)
 script = ExtResource("2_kit_block")
 size = Vector3(5.3, 1.1, 0.05)
-surface = ExtResource("34_rust")
+surface = ExtResource("32_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -531,7 +499,7 @@ solid = false
 position = Vector3(0, 0.55, 2.17)
 script = ExtResource("2_kit_block")
 size = Vector3(5.3, 1.1, 0.05)
-surface = ExtResource("34_rust")
+surface = ExtResource("32_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -550,8 +518,8 @@ solid = false
 
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-1.62, 2.2, -2.1)
-mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("35_window_glow")
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("33_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-1.62, 1.65, -2.08)
@@ -597,8 +565,8 @@ solid = false
 
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.89, 2.2, -2.1)
-mesh = SubResource("BoxMesh_9")
-material_override = ExtResource("35_window_glow")
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("33_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.89, 1.65, -2.08)
@@ -654,16 +622,16 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("36_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("34_extinguisher")]
 position = Vector3(-2.2, 0.35, 2)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, -1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_8")
+shape = SubResource("BoxShape3D_6")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(3.8, 0.9, 3.05)
@@ -674,10 +642,10 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, -1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_9")
+shape = SubResource("BoxShape3D_7")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(-0.2, 0.9, 3.05)
@@ -688,10 +656,10 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, 1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_8")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
 position = Vector3(3.8, 0.9, -0.45)
@@ -702,10 +670,10 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, 1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_9")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
 position = Vector3(-3.2, 0.9, -2.45)

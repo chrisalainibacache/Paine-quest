@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "nos_a2_codigo_fechas"
-puzzle_type = 0
-code = "1708"
+id = "station_locker"
+puzzle_type = 3

@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "maestranza_gate_order"
 title = "Orden de bloqueo — Portón de maniobras"
-pages = PackedStringArray("ORDEN DE BLOQUEO — PORTÓN DEL PATIO DE MANIOBRAS\nSábado, 16:35.\n\nPor razones de seguridad, el acceso al patio de maniobras permanecerá bloqueado hasta completar la validación de los tres sellos de la Maestranza:\n\n• Sello azul: validación administrativa.\n• Sello rojo: validación del sector sanitario y de cuarentena.\n• Sello verde: validación del sector de mantenimiento.\n\nLa apertura requiere los tres sellos registrados. No se aceptan validaciones parciales.", "Firmado:\n— Encargado de administración (sello azul).\n— Responsable de enfermería (sello rojo).\n— Encargado de mantenimiento (sello verde).")
+pages = PackedStringArray("ORDEN DE BLOQUEO — PORTÓN DEL PATIO DE MANIOBRAS\nSábado, 16:35.\n\nEl portón del patio de maniobras queda con candado. Algo grande anda entre los vagones y ya cayeron dos guardias.\n\nLa llave queda colgada en el tablero de llaves de la garita de guardia. Nadie la saca sin orden del capitán.\n\n— Capitán R. Soto")

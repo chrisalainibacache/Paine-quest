@@ -38,7 +38,7 @@ k.door("door_banos_espera", (-4.1, 0, 1.0), "res://levels/station/waiting_room.t
 k.door("door_banos_pasillo", (4.1, 0, -0.1), "res://levels/station/service_corridor.tscn", "from_banos")
 k.spawn("from_waiting_room", (-3.75, 0.05, 1.0), (1, 0))
 k.spawn("from_service_corridor", (3.75, 0.05, -0.1), (-1, 0))
-# Sala de paso y de susto: sin puzles. El fusible del baño se fue a la bodega.
+# Sala de paso y de susto: sin puzles.
 k.examine("BrokenMirror", (2.8, 0, 3.7), ["El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos."])
 # Propiedades de baño + utilería de estación, organizada en recodos.
 # Pasada oficial de detalle (mobiliario de mantenimiento + suciedad) y props propios.

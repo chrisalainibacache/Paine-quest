@@ -5,6 +5,7 @@ código termina con «Pruebas en PR» verde. Chris prueba el APK en su teléfono
 
 ## Estado general
 
+- **Puzzles mínimos y ritmo rápido (2026-12-08, pedido de Chris):** una llave por capítulo, el casillero de la metralleta (0712) como único candado con clave, un arma nueva por capítulo junto a un muerto, más hordas y munición. Ver GDD, decisión 10 y «Ritmo y combate».
 - **Capítulos completos (base):** 1 (Estación de Paine), 2 (vías y tren destruido) y 3 (Buin). El capítulo 1 está en rediseño P15 como hub de diez salas.
 - **Capítulo 4:** La Maestranza rehecha (no lineal, 13 salas, jefe del patio y aplauso); ver Hito 10.
 - **Capítulo 5:** diseño (fase 1 y 2) integrado en `docs/zonas/cap5_centro_nos*.md`; implementación en curso. **El epílogo «Para Leo» se omitió (2026-11-30).**

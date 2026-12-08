@@ -74,12 +74,12 @@ k.spawn("start", (-4.0, 0.05, 1.0), (1, 0))
 # Ropero del personal: un vendaje en el abrigo del jefe.
 k.container("StaffWardrobe", (-4.0, 0, -1.4), "station_office_coat",
             item_ids=("handroll",), counts=(1,), reach=1.3)
-# El mapa va en el estante; el fusible B, en el cajón inferior del escritorio del jefe (sin llave).
+# El mapa va en el estante; el cajón del escritorio del jefe guarda munición (sin llave).
 k.container("Archive", (3.0, 0, -3.25), "station_office_shelf",
             item_ids=("map_station",), counts=(1,), reach=1.3)
 k.container("ChiefDeskDrawer", (-1.5, 0, 0.1), "station_office_archive",
-            item_ids=("fuse_station_b",), counts=(1,), reach=1.2)
-k.note("OfficeInventory", (-0.5, 0.95, 0.7), "station_fuse_inventory", paper_rot=(0, 0.2, 0))
+            item_ids=("ammo_9mm", "ammo_shells"), counts=(12, 4), reach=1.2)
+k.reserve((-0.5, 0.95, 0.7))   # aquí estaba el inventario de fusibles
 # Decals: 16 manchas y señales de desgaste con causas visibles.
 for i, (x, z, size, seed) in enumerate([
     (-4.2, 2.2, 1.1, 0.2), (-3.2, 1.5, 0.8, 1.1), (-2.0, 0.1, 1.3, 2.0),

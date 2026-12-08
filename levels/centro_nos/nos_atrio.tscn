@@ -9,15 +9,15 @@
 [ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="7_metal"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="8_concrete_flo"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="10_note"]
-[ext_resource type="Resource" path="res://data/documents/nos_plano_centro.tres" id="11_nos_plano_ce"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="12_paper"]
-[ext_resource type="Resource" path="res://data/documents/nos_cinta_final_paz.tres" id="13_nos_cinta_fi"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_h0_mapa.tres" id="14_nos_h0_mapa"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="15_container"]
-[ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="16_iron_green"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_h1_panel_tres_llaves.tres" id="17_nos_h1_panel"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="18_fuse_box"]
+[ext_resource type="Resource" path="res://data/items/nos_llave_preaislamiento.tres" id="10_nos_llave_pr"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="11_note"]
+[ext_resource type="Resource" path="res://data/documents/nos_plano_centro.tres" id="12_nos_plano_ce"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="13_paper"]
+[ext_resource type="Resource" path="res://data/documents/nos_cinta_final_paz.tres" id="14_nos_cinta_fi"]
+[ext_resource type="Resource" path="res://data/puzzles/nos_h0_mapa.tres" id="15_nos_h0_mapa"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="16_container"]
+[ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="17_iron_green"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="18_examine_spot"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="19_window_glow"]
 [ext_resource type="Script" path="res://levels/kit/interact/state_talk.gd" id="20_state_talk"]
 [ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="21_planks"]
@@ -27,8 +27,7 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="25_infected"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="26_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="27_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="28_flag_light"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="29_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="28_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -646,12 +645,12 @@ script = ExtResource("9_door")
 reach = 1.3
 target_room = "res://levels/centro_nos/nos_preaislamiento.tscn"
 target_spawn = "from_nos_atrio"
-lock_id = "nos_tres_llaves"
-locked_text = "La puerta del preaislamiento no responde. El panel pide las tres autorizaciones."
+key_item = ExtResource("10_nos_llave_pr")
+lock_id = "nos_preaislamiento"
+locked_text = "La puerta del preaislamiento tiene cerradura. Paz dice que la llave quedó en el control de contención."
 prompt = "SEGUIR"
 marker_text = "PREAISLAMIENTO"
 metal_door = true
-requires_flag = true
 
 [node name="from_nos_preaislamiento" type="Marker3D" parent="Spawns"]
 position = Vector3(0, 0.05, -5.4)
@@ -667,30 +666,28 @@ surface = ExtResource("6_wood")
 
 [node name="PlanoCentro" type="Node3D" parent="Interactables"]
 position = Vector3(2.2, 1.14, -1.2)
-script = ExtResource("10_note")
-document = ExtResource("11_nos_plano_ce")
+script = ExtResource("11_note")
+document = ExtResource("12_nos_plano_ce")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/PlanoCentro" instance=ExtResource("12_paper")]
+[node name="Paper" parent="Interactables/PlanoCentro" instance=ExtResource("13_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
 [node name="CintaFinalPaz" type="Node3D" parent="Interactables"]
 position = Vector3(4.8, 1.14, -1.2)
-script = ExtResource("10_note")
-document = ExtResource("13_nos_cinta_fi")
+script = ExtResource("11_note")
+document = ExtResource("14_nos_cinta_fi")
 reach = 1.4
-required_flag = "unlocked:nos_tres_llaves"
-locked_text = "Paz tiene una grabadora en la mano. La guarda cuando me ve."
 
-[node name="Paper" parent="Interactables/CintaFinalPaz" instance=ExtResource("12_paper")]
+[node name="Paper" parent="Interactables/CintaFinalPaz" instance=ExtResource("13_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.65, 0.65, 0.65)
 
 [node name="MapCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(6.6, 0, -2.4)
-script = ExtResource("15_container")
-puzzle = ExtResource("14_nos_h0_mapa")
+script = ExtResource("16_container")
+puzzle = ExtResource("15_nos_h0_mapa")
 content_item_ids = PackedStringArray("map_nos")
 counts = PackedInt32Array(1)
 reach = 1.4
@@ -699,7 +696,7 @@ reach = 1.4
 position = Vector3(7.3, 0.95, -2.9)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1.9, 0.6)
-surface = ExtResource("16_iron_green")
+surface = ExtResource("17_iron_green")
 
 [node name="Details" type="Node3D" parent="."]
 
@@ -728,13 +725,9 @@ outline_size = 0
 
 [node name="KeysPanel" type="Node3D" parent="Interactables"]
 position = Vector3(4, 0, -6)
-script = ExtResource("18_fuse_box")
-puzzle = ExtResource("17_nos_h1_panel")
+script = ExtResource("18_examine_spot")
 reach = 1.5
-unlock_id = "nos_tres_llaves"
-prompt = "INSTALAR LLAVES"
-missing_text = "Tres alojamientos: INVESTIGACIÓN, ATENCIÓN y CONTENCIÓN. Faltan llaves de paso."
-solved_text = "Los tres circuitos están autorizados. Preaislamiento queda habilitado."
+lines = PackedStringArray("Un panel de autorización con tres alojamientos vacíos. Está apagado.", "La puerta del preaislamiento tiene su propia cerradura: necesita una llave.")
 
 [node name="ReceptionGlass" type="MeshInstance3D" parent="Props"]
 position = Vector3(-3.5, 1.6, 1)
@@ -760,13 +753,9 @@ position = Vector3(-3.5, 0, 2.2)
 script = ExtResource("20_state_talk")
 reach = 1.8
 prompt = "HABLAR CON PAZ"
-count_flags = PackedStringArray("puzzle:nos_a2_cajon_custodia:container_searched", "puzzle:nos_b3_armario_termico:container_searched", "puzzle:nos_c2_armario_modulos:container_searched")
-lines_0 = PackedStringArray("Paz: No pensé que ibas a encontrar este lugar. Yo tampoco sabía lo que había detrás de esas puertas.", "Paz: Isabella, el panel pide tres llaves de paso: A, B y C. Cada jefe de ala guardaba la suya en su propio mueble: el archivo, la cámara fría y el control de contención. Tráelas y yo te hablo desde la cinta.")
-lines_1 = PackedStringArray("Paz: Una llave de paso ya es tuya. Faltan dos. No te apures; revisa bien cada ala.")
-lines_2 = PackedStringArray("Paz: Ya casi está. Ojalá pudiera decirte que al otro lado termina todo.")
-lines_3 = PackedStringArray("Paz: Las tres. Llévalas al panel del muro norte, Isabella… y ten cuidado.")
-hint_flags = PackedStringArray("puzzle:nos_a2_cajon_custodia:container_searched", "puzzle:nos_b3_armario_termico:container_searched", "puzzle:nos_c2_armario_modulos:container_searched")
-hints = PackedStringArray("Paz: Investigación: el archivo clínico se abre con la llave del tablero del laboratorio. La llave de paso A está en el cajón de custodia.", "Paz: Atención: todo lo importante lo guardaban en frío. La llave de paso B está en el armario térmico de la cámara frigorífica.", "Paz: Contención: el armario de módulos del control tiene la llave de paso C. La llave de celda la dejaron en la galería.")
+count_flags = PackedStringArray("puzzle:nos_c2_armario_modulos:container_searched")
+lines_0 = PackedStringArray("Paz: No pensé que ibas a encontrar este lugar. Yo tampoco sabía lo que había detrás de esas puertas.", "Paz: La llave del preaislamiento la guardaban en el armario de módulos del control de contención: ala C, al este.", "Paz: En el andén de esa misma ala quedó el vagón de la escolta. Lo que traían adentro te puede servir.")
+lines_1 = PackedStringArray("Paz: Ya tienes la llave. La puerta del preaislamiento está ahí, al norte. Ten cuidado, Isabella.")
 
 [node name="Balcony" type="Node3D" parent="."]
 
@@ -1195,7 +1184,7 @@ start_state = "feeding"
 [node name="LeoAtrium" type="Marker3D" parent="."]
 position = Vector3(0, 0, 2)
 script = ExtResource("26_leo_hint")
-lines = PackedStringArray("Leo se sienta junto al archivador del mostrador y mira el plano.", "Leo: Este lugar tiene más de una salida.", "Leo: Registra el archivador para obtener el plano. Las tres llaves de paso van al panel del muro norte.")
+lines = PackedStringArray("Leo se sienta junto al archivador del mostrador y mira el plano.", "Leo: Este lugar tiene más de una salida.", "Leo: Registra el archivador para obtener el plano. La llave del preaislamiento está en el control de contención (ala C).")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -1206,14 +1195,6 @@ position = Vector3(0, 6.4, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 1.4
 omni_range = 15.5
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 6.2, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 15.5
-script = ExtResource("28_flag_light")
-on_energy = 1.3
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -1428,7 +1409,7 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("29_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("28_extinguisher")]
 position = Vector3(-8.2, 0.35, 6.5)
 rotation = Vector3(0, 3.1416, 0)
 

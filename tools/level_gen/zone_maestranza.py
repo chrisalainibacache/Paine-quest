@@ -14,13 +14,13 @@ A, G, H, O, E, V, P, T, K, C, F, S, Y = ("maestranza_acceso", "maestranza_guardi
     "maestranza_vestuario", "maestranza_pasillo_cuarentena", "maestranza_cuarentena_tomas", "maestranza_taller", "maestranza_cuarto_herramientas",
     "maestranza_fosa", "maestranza_puesto_sanitario", "patio_maniobras")
 # (origen, destino, llave, lock_id, un_solo_lado)
-DOORS = [(A, G, "", "", False), (G, A, "", "", False), (G, H, "", "", False), (G, O, "maestranza_llave_oficina", "maestranza_puerta_oficina", False), (H, G, "", "", False), (H, O, "maestranza_llave_oficina", "maestranza_puerta_oficina", False),
+DOORS = [(A, G, "", "", False), (G, A, "", "", False), (G, H, "", "", False), (G, O, "", "", False), (H, G, "", "", False), (H, O, "", "", False),
          (O, H, "", "", False), (O, G, "", "", False), (H, E, "", "", False), (E, H, "", "", False), (E, V, "", "", False), (E, P, "", "", False),
          (V, E, "", "", False), (V, P, "", "", False), (P, V, "", "", False), (P, E, "", "", False),
-         (P, T, "maestranza_llave_rejilla", "maestranza_rejilla", False), (T, P, "", "", False), (T, H, "", "maestranza_atajo_tomas", True),
+         (P, T, "", "", False), (T, P, "", "", False), (T, H, "", "maestranza_atajo_tomas", True),
          (H, K, "", "", False), (K, H, "", "", False), (K, C, "", "", False), (C, K, "", "", False), (C, F, "", "", False), (F, C, "", "", False),
          (F, K, "", "", False), (K, F, "", "", False), (F, H, "", "maestranza_atajo_fosa", True),
-         (H, S, "", "maestranza_dos_sellos", False), (S, H, "", "", False), (H, Y, "", "maestranza_tres_sellos", False), (Y, H, "", "maestranza_jefe", False)]
+         (H, S, "", "", False), (S, H, "", "", False), (H, Y, "maestranza_llave_porton", "maestranza_porton", False), (Y, H, "", "maestranza_jefe", False)]
 out = ['[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]', "",
        '[ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]', "", "[resource]",
        'script = ExtResource("1_map")', 'id = "maestranza"', 'display_name = "MAESTRANZA"', 'map_item_id = "map_maestranza"', "grid_size = Vector2i(5, 4)",

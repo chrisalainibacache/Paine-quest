@@ -18,13 +18,14 @@ def parse(path):
         m = re.search(r'content_item_ids = PackedStringArray\(([^)]*)\)', block)
         if m:
             ids = re.findall(r'"([^"]+)"', m.group(1))
-            cm = re.search(r"content_counts = PackedInt32Array\(([^)]*)\)", block)
+            cm = re.search(r"\ncounts = PackedInt32Array\(([^)]*)\)", block)
             counts = [int(x) for x in cm.group(1).split(",")] if cm and cm.group(1).strip() else [1] * len(ids)
             items += list(zip(ids, counts + [1] * (len(ids) - len(counts))))
         if 'parent="Enemies"' in block:
             m = re.search(r'data = ExtResource\("([^"]+)"\)', block)
-            if m:
-                foes.append(os.path.splitext(os.path.basename(ext[m.group(1)]))[0])
+            kind = os.path.splitext(os.path.basename(ext[m.group(1)]))[0] if m else "infected"
+            if 'start_state = "corpse"' not in block:     # los cadáveres de utilería no cuentan
+                foes.append(kind)
     return items, foes
 
 

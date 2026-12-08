@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "buin_pump_log"
 title = "Bitácora de bomba"
-pages = PackedStringArray("Bitácora de la bomba. 3 de abril: retorno cerrado, bomba detenida. Saqué la batería de la radio del fundo y la guardé en el gabinete, para que no la roben. Si el canal se llena, la caseta no se puede pisar. — Don Iván.")
+pages = PackedStringArray("Bitácora de la bomba. 3 de abril: retorno cerrado, bomba detenida. Dejé balas y cartuchos en el gabinete, por si vuelven los de anoche. — Don Iván.")

@@ -9,24 +9,22 @@
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="7_wood"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="8_concrete_flo"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
-[ext_resource type="Resource" path="res://data/items/nos_llave_archivo.tres" id="10_nos_llave_ar"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="11_planks"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="12_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="13_ammo_9mm"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_a1_tablero_llaves.tres" id="14_nos_a1_table"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="15_container"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_a_reactivos.tres" id="16_nos_a_reacti"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="17_note"]
-[ext_resource type="Resource" path="res://data/documents/nos_notas_turno.tres" id="18_nos_notas_tu"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="19_paper"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="20_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="22_infected_pal"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="23_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="24_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="25_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="26_rust"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="27_extinguisher"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="10_planks"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="11_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="12_ammo_9mm"]
+[ext_resource type="Resource" path="res://data/puzzles/nos_a1_tablero_llaves.tres" id="13_nos_a1_table"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
+[ext_resource type="Resource" path="res://data/puzzles/nos_a_reactivos.tres" id="15_nos_a_reacti"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="16_note"]
+[ext_resource type="Resource" path="res://data/documents/nos_notas_turno.tres" id="17_nos_notas_tu"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="18_paper"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="19_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="20_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="21_infected_pal"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="22_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="23_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="24_rust"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="25_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -297,9 +295,6 @@ script = ExtResource("9_door")
 reach = 1.3
 target_room = "res://levels/centro_nos/nos_archivo.tscn"
 target_spawn = "from_nos_laboratorio_humedo"
-key_item = ExtResource("10_nos_llave_ar")
-lock_id = "nos_archivo"
-locked_text = "La puerta del archivo clínico está cerrada con llave."
 prompt = "ENTRAR"
 marker_text = "ARCHIVO CLÍNICO"
 metal_door = true
@@ -393,7 +388,7 @@ rotation = Vector3(0, 0, 0)
 position = Vector3(4.9, 2.29, -3.05)
 script = ExtResource("2_kit_block")
 size = Vector3(3, 0.22, 1.7)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 
 [node name="PlatformBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.9, 2.08, -3.05)
@@ -730,8 +725,8 @@ solid = false
 
 [node name="PlatformAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(4.9, 2.4, -2.9)
-script = ExtResource("12_pickup")
-item = ExtResource("13_ammo_9mm")
+script = ExtResource("11_pickup")
+item = ExtResource("12_ammo_9mm")
 count = 8
 model_rotation = Vector3(0, 0, 0)
 
@@ -747,7 +742,7 @@ surface = ExtResource("7_wood")
 position = Vector3(-5.47, 0.95, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="KeyBoardHandle0" type="StaticBody3D" parent="Furniture"]
@@ -761,7 +756,7 @@ solid = false
 position = Vector3(-4.93, 0.95, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="KeyBoardHandle1" type="StaticBody3D" parent="Furniture"]
@@ -775,7 +770,7 @@ solid = false
 position = Vector3(-5.2, 1.95, 3.675)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 0.1, 0.65)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="Details" type="Node3D" parent="."]
@@ -791,10 +786,10 @@ outline_size = 0
 
 [node name="KeyBoard" type="Node3D" parent="Interactables"]
 position = Vector3(-5.2, 0, 3)
-script = ExtResource("15_container")
-puzzle = ExtResource("14_nos_a1_table")
-content_item_ids = PackedStringArray("nos_llave_archivo")
-counts = PackedInt32Array(1)
+script = ExtResource("14_container")
+puzzle = ExtResource("13_nos_a1_table")
+content_item_ids = PackedStringArray("ammo_9mm")
+counts = PackedInt32Array(12)
 reach = 1.3
 
 [node name="ReagentCabinetBody" type="StaticBody3D" parent="Furniture"]
@@ -807,7 +802,7 @@ surface = ExtResource("7_wood")
 position = Vector3(-3.57, 0.95, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="ReagentCabinetHandle0" type="StaticBody3D" parent="Furniture"]
@@ -821,7 +816,7 @@ solid = false
 position = Vector3(-3.03, 0.95, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.51, 1.72, 0.04)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="ReagentCabinetHandle1" type="StaticBody3D" parent="Furniture"]
@@ -835,7 +830,7 @@ solid = false
 position = Vector3(-3.3, 1.95, 3.675)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 0.1, 0.65)
-surface = ExtResource("11_planks")
+surface = ExtResource("10_planks")
 solid = false
 
 [node name="ReagentCabinetLabel" type="Label3D" parent="Details"]
@@ -849,8 +844,8 @@ outline_size = 0
 
 [node name="ReagentCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(-3.3, 0, 3)
-script = ExtResource("15_container")
-puzzle = ExtResource("16_nos_a_reacti")
+script = ExtResource("14_container")
+puzzle = ExtResource("15_nos_a_reacti")
 content_item_ids = PackedStringArray("ammo_9mm", "handroll")
 counts = PackedInt32Array(10, 1)
 reach = 1.3
@@ -865,11 +860,11 @@ surface = ExtResource("6_metal")
 
 [node name="ShiftNotes" type="Node3D" parent="Interactables"]
 position = Vector3(-3.8, 1.04, 2.6)
-script = ExtResource("17_note")
-document = ExtResource("18_nos_notas_tu")
+script = ExtResource("16_note")
+document = ExtResource("17_nos_notas_tu")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/ShiftNotes" instance=ExtResource("19_paper")]
+[node name="Paper" parent="Interactables/ShiftNotes" instance=ExtResource("18_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.65, 0.65, 0.65)
 
@@ -881,21 +876,21 @@ surface = ExtResource("6_metal")
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Technician" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Technician" parent="Enemies" instance=ExtResource("20_infected")]
 position = Vector3(0, 0.05, -0.5)
 rotation = Vector3(0, -1.0067, 0)
-data = ExtResource("20_infected_wor")
+data = ExtResource("19_infected_wor")
 
-[node name="Resting" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Resting" parent="Enemies" instance=ExtResource("20_infected")]
 position = Vector3(-4.5, 0.05, 1)
 rotation = Vector3(0, -2.425, 0)
-data = ExtResource("22_infected_pal")
+data = ExtResource("21_infected_pal")
 start_state = "lying"
 
 [node name="LeoLab" type="Marker3D" parent="."]
 position = Vector3(0, 0, 0)
-script = ExtResource("23_leo_hint")
-lines = PackedStringArray("Leo olfatea el tablero de llaves.", "Leo: Las llaves cuelgan donde se vigila quién entra.", "Leo: Registra el tablero de llaves para sacar la llave del archivo clínico.")
+script = ExtResource("22_leo_hint")
+lines = PackedStringArray("Leo olfatea el tablero de llaves.", "Leo: Ya no quedan llaves, pero sí balas.", "Leo: Registra el tablero y el armario de reactivos; el archivo clínico está al norte.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -907,28 +902,20 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 11.75
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 4.4, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 11.75
-script = ExtResource("25_flag_light")
-on_energy = 1.3
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
 position = Vector3(-5.05, 0.55, -3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(2.2, 1.1, 0.05)
-surface = ExtResource("26_rust")
+surface = ExtResource("24_rust")
 solid = false
 
 [node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.05, 0.55, -3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(8.2, 1.1, 0.05)
-surface = ExtResource("26_rust")
+surface = ExtResource("24_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -963,14 +950,14 @@ solid = false
 position = Vector3(-2.05, 0.55, 3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(8.2, 1.1, 0.05)
-surface = ExtResource("26_rust")
+surface = ExtResource("24_rust")
 solid = false
 
 [node name="DadoMidS_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(5.05, 0.55, 3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(2.2, 1.1, 0.05)
-surface = ExtResource("26_rust")
+surface = ExtResource("24_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -1013,13 +1000,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("27_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("25_extinguisher")]
 position = Vector3(-5.7, 0.35, 3.5)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.25, 1.35, -2)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_6")
@@ -1033,7 +1020,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(3.25, 1.35, -2)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_7")
@@ -1047,7 +1034,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(-3.25, 1.35, 2)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_8")
@@ -1061,7 +1048,7 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(3.25, 1.35, 2)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
 shape = SubResource("BoxShape3D_9")
@@ -1075,7 +1062,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(0.875, 3.225, -3)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
@@ -1090,7 +1077,7 @@ far = 60.0
 
 [node name="Hi2" type="Area3D" parent="Cameras"]
 position = Vector3(4.625, 3.225, -3)
-script = ExtResource("24_camera_zone")
+script = ExtResource("23_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]

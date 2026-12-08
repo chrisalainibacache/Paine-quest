@@ -14,14 +14,8 @@ def q(s):
 
 # ---------------- Ítems nuevos ----------------
 ITEMS = [  # id, nombre, descripción, kind (3 llave, 4 componente), modelo de llave, lock_ids (cerraduras que abre la llave)
-    ("maestranza_llave_oficina", "Llave de la oficina", "Llave administrativa con etiqueta de cartón: «ADMINISTRACIÓN — OFICINA / GABINETE DE LA RADIO».", 3, True,
-     ("maestranza_puerta_oficina", "maestranza_gabinete_garita")),
-    ("maestranza_bateria_radio", "Batería de la radio de guardia", "Batería de 12 V del gabinete de la garita. Alimenta la radio desde la que transmite Paz.", 4, False, ()),
-    ("maestranza_llave_cuarentena", "Llave del control de cuarentena", "Llave pequeña con una cinta amarilla. Abre el control del cierre de cuarentena.", 3, True, ()),
-    ("maestranza_suero", "Suero", "Una bolsa de suero para una persona con fiebre. Quedó una sola en el armario.", 4, False, ()),
-    ("maestranza_llave_rejilla", "Llave de la rejilla", "Llave delgada de latón. Abre la rejilla de servicio del pasillo de cuarentena.", 3, True, ()),
-    ("maestranza_fusible_a", "Fusible de circuito A", "Fusible cerámico destinado al circuito A del tablero eléctrico del taller.", 4, False, ()),
-    ("maestranza_llave_armero", "Llave del armero", "Llave chica con un cordón verde. «ARMERO — GARITA».", 3, True, ("maestranza_armero",)),
+    ("maestranza_llave_porton", "Llave del portón de maniobras", "Llave grande con una placa de bronce: «PORTÓN — PATIO DE MANIOBRAS». Colgaba del tablero de la garita.", 3, True,
+     ("maestranza_porton",)),
 ]
 for iid, name, desc, kind, key, locks in ITEMS:
     head = '[gd_resource type="Resource" script_class="ItemData" load_steps=%d format=3]\n\n[ext_resource type="Script" path="res://data/items/item_data.gd" id="1_data"]\n' % (3 if key else 2)
@@ -42,7 +36,7 @@ DOCS = [  # id, título, páginas
     ("maestranza_worker_testimony", "Testimonio de un operario", [
         "Testimonio de un operario (anotado por Paz, sábado 15:40). «La vi al fondo, detrás del vidrio. Pelo gris recogido, chaqueta verde oliva. No parecía perdida: miraba como si esperara a alguien. Cuando el infectado salió, se apartó para dejarla pasar. Me escondí antes de verle la cara.»"]),
     ("maestranza_tomas_file", "Ficha médica — Tomás Muñoz", [
-        "FICHA CLÍNICA — Sábado, 14:05.\n\nPaciente: Tomás Muñoz. Edad: 7 años. Procedencia: Buin.\nIngreso: traslado desde el tren sanitario. Presenta mordedura.\nEvolución: sin transformación observada. Fiebre estable durante la observación.\nNota de enfermería: en el vestuario hay un casillero identificado con la etiqueta «REJILLA»."]),
+        "FICHA CLÍNICA — Sábado, 14:05.\n\nPaciente: Tomás Muñoz. Edad: 7 años. Procedencia: Buin.\nIngreso: traslado desde el tren sanitario. Presenta mordedura.\nEvolución: sin transformación observada. Fiebre estable durante la observación.\nNota de enfermería: la doctora Paz pidió que nadie lo saque de la sala de observación."]),
     ("maestranza_paz_tape_1", "Grabación de Paz (1)", [
         "Sábado, 14:30. Grabación de radio.\n\nEstoy dejando este mensaje por si alguien consigue escuchar la frecuencia. Llevo horas intentando mantener contacto con los sectores cercanos. Si están heridos, busquen un lugar protegido antes de responder. No gasten fuerzas caminando sin saber si hay alguien esperando al otro lado. Voy a seguir aquí mientras la radio aguante."]),
     ("maestranza_paz_tape_2", "Grabación de Paz (2)", [
@@ -52,8 +46,7 @@ DOCS = [  # id, título, páginas
     ("maestranza_yard_plan", "Plano del patio de la Maestranza", [
         "PLANO GENERAL — PATIO DE LA MAESTRANZA\n\n• Acceso norte: entrada desde la vía principal y caseta de guardia.\n• Sector administrativo: oficina y dependencias de registro.\n• Sector sanitario: enfermería, vestuario y pasillo de cuarentena.\n• Sector de mantenimiento: taller, cuarto de herramientas y fosa.\n• Sector ferroviario: patio de maniobras, vías de servicio y zona de vagones.\n• Puesto sanitario: dependencia habilitada para atención y descanso."]),
     ("maestranza_gate_order", "Orden de bloqueo — Portón de maniobras", [
-        "ORDEN DE BLOQUEO — PORTÓN DEL PATIO DE MANIOBRAS\nSábado, 16:35.\n\nPor razones de seguridad, el acceso al patio de maniobras permanecerá bloqueado hasta completar la validación de los tres sellos de la Maestranza:\n\n• Sello azul: validación administrativa.\n• Sello rojo: validación del sector sanitario y de cuarentena.\n• Sello verde: validación del sector de mantenimiento.\n\nLa apertura requiere los tres sellos registrados. No se aceptan validaciones parciales.",
-        "Firmado:\n— Encargado de administración (sello azul).\n— Responsable de enfermería (sello rojo).\n— Encargado de mantenimiento (sello verde)."]),
+        "ORDEN DE BLOQUEO — PORTÓN DEL PATIO DE MANIOBRAS\nSábado, 16:35.\n\nEl portón del patio de maniobras queda con candado. Algo grande anda entre los vagones y ya cayeron dos guardias.\n\nLa llave queda colgada en el tablero de llaves de la garita de guardia. Nadie la saca sin orden del capitán.\n\n— Capitán R. Soto"]),
 ]
 for did, title, pages in DOCS:
     w("data/documents/%s.tres" % did,
@@ -71,12 +64,7 @@ def puzzle(pid, ptype, **kw):
 
 CONTAINERS = ["a1_llaves", "a5_gabinete", "a7_armero", "b1_casillero", "b2_armario", "b3_rejilla", "b7_gabinete",
               "b8_tomas_premio", "v1_casillero_luz", "c1_incidencias", "c2_componentes", "c3_herramientas",
-              "c8_altillo", "h0_archivador", "p1_ficha"]
+              "c8_altillo", "h0_archivador"]
 for c in CONTAINERS:
     puzzle("maestranza_" + c, 3)
-puzzle("maestranza_a3_control", 0, code="0427")
-puzzle("maestranza_a5_radio", 1, items=["maestranza_bateria_radio"])
-puzzle("maestranza_b4_control", 1, items=["maestranza_llave_cuarentena"])
-puzzle("maestranza_b6_tomas", 1, items=["maestranza_suero"])
-puzzle("maestranza_c6_tablero", 1, items=["maestranza_fusible_a"])
 print("datos maestranza ok")

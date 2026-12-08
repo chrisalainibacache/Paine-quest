@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/key.tscn" id="2_model"]
 
 [resource]
-lock_ids = PackedStringArray()
 script = ExtResource("1_data")
-id = "radio_cell"
-display_name = "Batería de radio (12 V)"
-description = "Batería de servicio de 12 V del gabinete de la caseta de bombas. Encaja en la radio de enlace del galpón."
+id = "maestranza_llave_porton"
+display_name = "Llave del portón de maniobras"
+description = "Llave grande con una placa de bronce: «PORTÓN — PATIO DE MANIOBRAS». Colgaba del tablero de la garita."
 kind = 3
 max_stack = 1
 heal_amount = 0
 model = ExtResource("2_model")
+lock_ids = PackedStringArray("maestranza_porton")

@@ -20,20 +20,18 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="18_door"]
 [ext_resource type="Script" path="res://levels/kit/interact/typewriter.gd" id="19_typewriter"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_wall.tres" id="20_concrete_wal"]
-[ext_resource type="Resource" path="res://data/puzzles/buin_radio_socket.tres" id="21_buin_radio_s"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="22_fuse_box"]
-[ext_resource type="Script" path="res://levels/kit/interact/storage_chest.gd" id="23_storage_ches"]
-[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="24_voice_door"]
-[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="25_chapter_exit"]
-[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="26_ammo_shells"]
-[ext_resource type="Resource" path="res://data/items/sushi.tres" id="27_sushi"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="29_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="30_rust"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="31_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="32_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="33_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="34_crate"]
+[ext_resource type="Script" path="res://levels/kit/interact/storage_chest.gd" id="21_storage_ches"]
+[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="22_voice_door"]
+[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="23_chapter_exit"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="24_ammo_shells"]
+[ext_resource type="Resource" path="res://data/items/sushi.tres" id="25_sushi"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="26_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="27_leo_hint"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="28_rust"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="29_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="30_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="31_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="32_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -705,24 +703,14 @@ size = Vector3(4.219, 0.05, 0.05)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="RadioSocket" type="Node3D" parent="Interactables"]
-position = Vector3(1.3, 0, 0.9)
-script = ExtResource("22_fuse_box")
-puzzle = ExtResource("21_buin_radio_s")
-unlock_id = "buin_radio_power"
-prompt = "INSTALAR BATERÍA"
-missing_text = "La tapa de la radio tiene dos contactos vacíos y una etiqueta: 12 V. Falta la batería."
-solved_text = "La batería encaja. El indicador de la radio se enciende, verde y estable."
-reach = 1.3
-
 [node name="StorageChest" type="Node3D" parent="Interactables"]
 position = Vector3(-2.5, 0.45, -2.5)
-script = ExtResource("23_storage_ches")
+script = ExtResource("21_storage_ches")
 reach = 1.3
 
 [node name="RosaDoor" type="Node3D" parent="Interactables"]
 position = Vector3(2.6, 0, -1)
-script = ExtResource("24_voice_door")
+script = ExtResource("22_voice_door")
 reach = 1.3
 sets_flag = "talked:rosa"
 lines = PackedStringArray("La puerta de la oficina tiene llave. Adentro alguien respira.", "Rosa: ¿Quién está ahí? ...No abras. Por favor, no abras.", "Rosa: Soy Rosa, de la boletería de Paine. Me mordieron en el puente, anoche. Ya tengo el frío del que hablaba don Héctor.", "Rosa: Algo enorme me agarró en el puente. No me terminó de matar... me miró, y se fue. Como si me hubiera dejado guardada.", "Rosa: Escúchame bien, niña. Al hombre de la mano vendada yo le vendí el boleto del 6:30.", "Rosa: Llevaba una credencial colgando: «Centro de Investigación Sanitaria — Nos». Venía de ahí.", "Rosa: Y la radio de los militares... no para de sonar. Es una mujer. Pregunta si hay sobrevivientes.", "Algo no cuadra. Rosa estaba en Paine a las once de la noche. ¿Cómo cruzó sola hasta aquí, con ellos por todos lados?", "Leo: Isabella... no le creas. Ese olor no es de persona, y tampoco es de los otros. Es distinto. Ella no es como los demás.", "Leo: No abras esa puerta. La radio está en la mesa.")
@@ -730,26 +718,26 @@ repeat_lines = PackedStringArray("Rosa: Ándate, niña. Llévate al gato. Y escu
 
 [node name="Radio" type="Node3D" parent="Interactables"]
 position = Vector3(0.6, 0, 0.9)
-script = ExtResource("25_chapter_exit")
+script = ExtResource("23_chapter_exit")
 reach = 1.3
 chapter = 3
 accept_text = "ESCUCHAR"
-required_flags = PackedStringArray("talked:rosa", "unlocked:buin_control_clear", "unlocked:buin_radio_power")
-blocked_text = "La radio solo suelta estática. Le falta la batería y no sé en qué canal buscar. Y antes quiero saber quién respira detrás de esa puerta."
+required_flags = PackedStringArray("talked:rosa")
+blocked_text = "La radio suelta estática. Antes quiero saber quién respira detrás de esa puerta."
 question = "Una radio militar encendida. Entre la estática se oye una voz de mujer.\n¿Escuchar?"
 before_lines = PackedStringArray("Paz: ...¿Hay sobrevivientes? Si alguien me escucha... Isabella, si me escuchas... soy yo, Paz.", "Paz: No vayas a Alameda. Allá ya no queda nadie.", "Paz: Me trajeron a la Maestranza de San Bernardo a atender a los enfermos. Llegan en tren, de noche, amarrados.", "Paz: Hay un vagón al fondo que nadie abre. Los militares dicen que es del Centro de Nos...", "Paz: Ven por la vía. Te espero en la entrada de...", "La señal se corta.", "Leo: San Bernardo. Yo sé el camino, Isabella. Vamos.")
 
 [node name="Shells" type="Node3D" parent="Interactables"]
 position = Vector3(-4.2, 2.2, 2.6)
 script = ExtResource("11_pickup")
-item = ExtResource("26_ammo_shells")
+item = ExtResource("24_ammo_shells")
 count = 6
 model_rotation = Vector3(0, 0.8, 0)
 
 [node name="Sushi" type="Node3D" parent="Interactables"]
 position = Vector3(3.7, 0.77, 1)
 script = ExtResource("11_pickup")
-item = ExtResource("27_sushi")
+item = ExtResource("25_sushi")
 count = 1
 model_rotation = Vector3(0, 0.3, 0)
 
@@ -761,22 +749,15 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="LeoRosa" type="Marker3D" parent="."]
 position = Vector3(2.6, 0, -0.5)
-script = ExtResource("29_leo_hint")
+script = ExtResource("27_leo_hint")
 lines = PackedStringArray("Leo: Ahí adentro está Rosa. Huele a ella... y a algo más que no me gusta.", "Leo: Háblale, Isabella, pero con cuidado. Y no abras esa puerta.", "Leo: Interactúa con la puerta para hablar con Rosa, pero no la abras.")
 hide_if_flag = "talked:rosa"
 
 [node name="LeoRadio" type="Marker3D" parent="."]
 position = Vector3(0.6, 0, 1.2)
-script = ExtResource("29_leo_hint")
+script = ExtResource("27_leo_hint")
 lines = PackedStringArray("Leo: La radio. Alguien te está llamando, Isabella.", "Leo: Acércate a la radio y escucha a Paz.")
-show_if_flag = "unlocked:buin_radio_power"
-
-[node name="LeoRadioParts" type="Marker3D" parent="."]
-position = Vector3(0.6, 0, 1.2)
-script = ExtResource("29_leo_hint")
-lines = PackedStringArray("Leo: La radio sigue muda, Isabella.", "Leo: Le falta corazón y le falta oído.", "Leo: La batería está en la caseta de bombas. La frecuencia, en la caja de mando del control.")
 show_if_flag = "talked:rosa"
-hide_if_flag = "unlocked:buin_radio_power"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -784,14 +765,14 @@ hide_if_flag = "unlocked:buin_radio_power"
 position = Vector3(-3.5, 0.55, -3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(2.3, 1.1, 0.05)
-surface = ExtResource("30_rust")
+surface = ExtResource("28_rust")
 solid = false
 
 [node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2, 0.55, -3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(5.3, 1.1, 0.05)
-surface = ExtResource("30_rust")
+surface = ExtResource("28_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -826,7 +807,7 @@ solid = false
 position = Vector3(0, 0.55, 3.67)
 script = ExtResource("2_kit_block")
 size = Vector3(9.3, 1.1, 0.05)
-surface = ExtResource("30_rust")
+surface = ExtResource("28_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -846,7 +827,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(3.29, 2.2, -3.6)
 mesh = SubResource("BoxMesh_12")
-material_override = ExtResource("31_window_glow")
+material_override = ExtResource("29_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(3.29, 1.65, -3.58)
@@ -902,25 +883,25 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("32_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("30_extinguisher")]
 position = Vector3(-4.2, 0.35, 3.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("33_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("31_shelf_unit")]
 position = Vector3(-1.4153, 0, 3.15)
 rotation = Vector3(0, 3.1851, 0)
 
-[node name="ShelfUnit1" parent="Props" instance=ExtResource("33_shelf_unit")]
+[node name="ShelfUnit1" parent="Props" instance=ExtResource("31_shelf_unit")]
 position = Vector3(1.6733, 0, 3.15)
 rotation = Vector3(0, 3.1947, 0)
 
-[node name="Crate2" parent="Props" instance=ExtResource("34_crate")]
+[node name="Crate2" parent="Props" instance=ExtResource("32_crate")]
 position = Vector3(0.0882, 0, 3.15)
 rotation = Vector3(0, 3.0148, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, -1.8)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_11")
@@ -934,7 +915,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.5, 1.35, -2)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_12")
@@ -948,7 +929,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 2.6)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_13")
@@ -962,7 +943,7 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(2.5, 1.35, 2)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
 shape = SubResource("BoxShape3D_14")
@@ -976,7 +957,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.5625, 3.125, 2.375)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
@@ -991,7 +972,7 @@ far = 60.0
 
 [node name="Hi2" type="Area3D" parent="Cameras"]
 position = Vector3(-0.6875, 3.125, 2.375)
-script = ExtResource("28_camera_zone")
+script = ExtResource("26_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]

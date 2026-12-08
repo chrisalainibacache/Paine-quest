@@ -5,10 +5,11 @@
 
 [resource]
 script = ExtResource("1_data")
-id = "fuse_station_a"
-display_name = "Fusible de 10 A (baños)"
-description = "Fusible cerámico de la caja del baño. Está húmedo, pero sirve."
-kind = 4
+id = "nos_llave_preaislamiento"
+display_name = "Llave del preaislamiento"
+description = "Llave de seguridad con una etiqueta roja: «PREAISLAMIENTO — SOLO PERSONAL DE CONTENCIÓN»."
+kind = 3
 max_stack = 1
 heal_amount = 0
+lock_ids = PackedStringArray("nos_preaislamiento")
 model = ExtResource("2_model")

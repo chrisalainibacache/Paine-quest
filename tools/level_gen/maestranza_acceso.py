@@ -1,6 +1,5 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
-import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Acceso ferroviario (17 x 8, techo 5,2): entrada del capítulo. Pasarela de vigilancia a 2,6 m sobre el muro norte.
 k = new_room("MaestranzaAcceso", "Acceso a La Maestranza", 17.0, 8.0, 5.2, wall="bricks_wall")

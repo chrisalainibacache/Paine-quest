@@ -19,8 +19,8 @@ carve(k.block, k.prop, -1, X0, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", pre
 carve(k.block, k.prop, +1, X1, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")
 fence_top(k, X0, 5.6, 3.42, 0.0, prefix="FenceA")
 fence_top(k, 8.4, X1, 3.42, 0.0, prefix="FenceB")
-# El resplandor y el fuego de adentro viven en Interactables con flag_toggle: se apagan al cortar el combustible (caseta del desvío).
-glow = k.flag_toggle("TunnelFire", "unlocked:tracks_fire_out", visible_when_set=False)
+# El resplandor y el fuego de adentro arden siempre; viven en Interactables (se dibujan en vivo).
+glow = k.live_group("TunnelFire")
 k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0.0)), rotation=v3((0, -math.pi / 2, 0)),
          mesh=k.s.subres("QuadMesh", {"size": "Vector2(3.2, 3.4)"}), material_override=k.emissive((1.0, 0.2, 0.07), 1.5))
 k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),

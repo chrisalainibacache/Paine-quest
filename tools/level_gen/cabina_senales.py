@@ -34,9 +34,7 @@ k.door_frame("ToTicket", -3.85, 0.0, "z", width=1.1, wall_side=1)
 k.door_frame("ToSouth", 3.85, 1.0, "z", width=1.1, wall_side=-1)
 k.door("door_cabina_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_signal_cabin", prompt="VOLVER")
 k.door("door_cabina_boleteria", (-3.6, 0, 0.0), "res://levels/station/ticket_office.tscn", "from_signal_cabin")
-k.door("door_cabina_sur", (3.6, 0, 1.0), "res://levels/station/south_platform.tscn", "from_signal_cabin",
-       lock_id="station_power", requires_flag=True,
-       locked_text="La puerta al andén no abre: la chapa es eléctrica y no hay energía.")
+k.door("door_cabina_sur", (3.6, 0, 1.0), "res://levels/station/south_platform.tscn", "from_signal_cabin")
 k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_ticket_office", (-3.0, 0.05, 0.0), (1, 0))
 k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
@@ -44,10 +42,6 @@ k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
 k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
             item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
 k.examine("Levers", (-1.1, 0, -2.9), ["Las palancas están soldadas. Nadie mueve esto desde los 70.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
-# Foco de servicio: vuelve con la energía (unlocked:station_power), en Interactables para verse en vivo.
-_bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
-k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (0.0, 2.75, -3.2))
-k.flag_light("ServiceBulbLight", _bulb, (0.0, 2.45, -2.7), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
 # Pasada oficial de detalle de oficina, evitando panel, puertas y caja de herramientas.
 detail.dress(k, -3.7, 3.7, -3.7, 3.7, H, theme="office", seed=503,
              avoid=[(-1.1, -3.65, 1.5), (0.0, -3.2, 1.4), (2.4, 2.3, 1.0),

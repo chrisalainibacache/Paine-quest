@@ -12,8 +12,8 @@ const CHAPTERS := [
     ["res://levels/station/", "res://levels/station/platform.tscn", "gate_key"],
     ["res://levels/tracks/", "res://levels/tracks/track_north.tscn", "engineer_key"],
     ["res://levels/buin/", "res://levels/buin/bridge.tscn", "shed_key"],
-    ["res://levels/maestranza/", "res://levels/maestranza/maestranza_acceso.tscn", "maestranza_llave_rejilla"],
-    ["res://levels/centro_nos/", "res://levels/centro_nos/nos_atrio.tscn", "nos_llave_archivo"],
+    ["res://levels/maestranza/", "res://levels/maestranza/maestranza_acceso.tscn", "maestranza_llave_porton"],
+    ["res://levels/centro_nos/", "res://levels/centro_nos/nos_atrio.tscn", "nos_llave_preaislamiento"],
 ]
 
 
@@ -126,6 +126,19 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String, needed_k
     var reached := {start_room: true}
     var keys := {}
     var exit_found := false
+    var lock_keys := {}
+    var code_locks := 0
+    for path: String in _room_paths(dir):
+        var scan := (load(path) as PackedScene).instantiate()
+        for node in scan.find_children("*", "Interactable", true, false):
+            if node.get("key_item") != null and (node is Door or node.get_script().resource_path.ends_with("chapter_exit.gd")):
+                lock_keys[node.key_item.id] = true
+            if node.get_script().resource_path.ends_with("code_lock.gd"):
+                code_locks += 1
+        scan.free()
+    # Diseño mínimo (GDD «Puzzles: diseño mínimo»): una sola llave por capítulo; el único candado con clave es el casillero del cap. 1.
+    _check(lock_keys.size() == 1 and lock_keys.has(needed_key), "capítulo %d: una sola llave abre puertas (%s)" % [chapter, str(lock_keys.keys())])
+    _check(code_locks == (1 if chapter == 1 else 0), "capítulo %d: candados con clave = %d" % [chapter, code_locks])
     var changed := true
     while changed:
         changed = false

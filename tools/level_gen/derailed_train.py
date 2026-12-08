@@ -27,8 +27,8 @@ k.block("Locomotive", "Props", (-1.0, 1.7, -2.75), (19.9, 3.4, 4.7), "train_red"
 k.block("Wagon", "Props", (0.5, 2.1, 3.95), (24.0, 4.2, 3.0), "train_blue")
 # Vagón de carga empujado contra la boca del túnel este: cierra el paso.
 k.block("JackknifeWagon", "Props", (15.6, 2.1, 0.4), (16.0, 4.2, 3.3), "rust", rot=(0, 0.18, 0))
-# El fuego de la locomotora se apaga a la vista al cortar el combustible (la sala de la caseta): vive en Interactables con flag_toggle.
-fire = k.flag_toggle("Fires", "unlocked:tracks_fire_out", visible_when_set=False)
+# El fuego de la locomotora (petróleo derramado) arde siempre; vive en Interactables (se dibuja en vivo, animado).
+fire = k.live_group("Fires")
 k.prop("FireCab", fire, "fire", (6.3, 0, -0.1))
 k.prop("FireMid", fire, "fire", (-3.6, 0, -0.3))
 for i, (x, z, r) in enumerate([(-8.5, 0.2, 0.3), (-5.2, 2.2, 1.7), (2.0, 2.0, -0.6), (-10.5, -1.5, 0.9)]):

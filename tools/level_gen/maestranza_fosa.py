@@ -1,9 +1,8 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
-import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
-# Fosa de mantenimiento (18 x 9, techo 6,2): ala C, sala de combate con munición (las palancas del desvío están cortadas; el sello verde se
-# consigue en el tablero del taller). Pasarela de servicio a 2,2 m. Atajo al hub (se abre desde aquí).
+# Fosa de mantenimiento (18 x 9, techo 6,2): sala de combate con munición (las palancas del desvío están cortadas).
+# Pasarela de servicio a 2,2 m. Atajo al hub (se abre desde aquí).
 k = new_room("MaestranzaFosa", "Fosa de mantenimiento", 18.0, 9.0, 6.2, ambience="underpass", wall="old_bricks_wall", wainscot="rust")
 me = "maestranza_fosa"
 link(k, me, "W", -0.5, "maestranza_cuarto_herramientas", prompt="VOLVER")
@@ -18,7 +17,7 @@ k.infected("Scorched", (3.5, 0.05, 0.9), yaw=2.4, kind="infected_burnt")
 hint(k, "LeoPit", (1.0, 0.0, 1.0),
      "Leo mira las palancas cortadas y luego la compuerta del fondo.",
      "Nadie va a mover ese desvío.",
-     "Aquí no hay nada que arreglar: busca munición y sigue; el sello verde está en el tablero del taller.")
+     "Aquí no hay nada que arreglar: busca munición y abre la compuerta del atajo al patio.")
 vertical.balcony(k, "ServiceWalk", -8.0, 2.4, -4.4, -2.9, y=2.2, rail_sides="SW", gap=None)
 vertical.stairs(k, "ServiceStairs", 6.0, -3.65, "-x", width=1.2, rise=2.2)
 k.pickup("WalkAmmo", (-6.0, 2.2, -3.6), "ammo_shells", 4)

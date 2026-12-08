@@ -11,15 +11,15 @@ GRID = {"nos_laboratorio_humedo": (0, 1), "nos_archivo": (0, 0), "nos_sala_muest
 L, AR, M_, SM, E, Q, MO, CF, CE, CO, TR, AN, PT, PR, SA, A = ("nos_laboratorio_humedo", "nos_archivo", None, "nos_sala_muestras", "nos_enfermeria", "nos_quirofano", "nos_mortuorio",
     "nos_camara_fria", "nos_celdas", "nos_control_contencion", "nos_transferencia", "nos_anden_vagon", "nos_pasillo_tecnico", "nos_preaislamiento", "nos_sala_aislamiento", "nos_atrio")
 # (origen, destino, llave, lock_id, un_solo_lado)
-DOORS = [(A, L, "", "", False), (L, A, "", "", False), (L, AR, "", "", False), (AR, L, "", "", False), (L, SM, "nos_llave_archivo", "nos_archivo", False),
-         (AR, SM, "nos_llave_archivo", "nos_archivo", False), (SM, L, "", "", False), (SM, AR, "", "", False),
+DOORS = [(A, L, "", "", False), (L, A, "", "", False), (L, AR, "", "", False), (AR, L, "", "", False), (L, SM, "", "", False),
+         (AR, SM, "", "", False), (SM, L, "", "", False), (SM, AR, "", "", False),
          (A, E, "", "", False), (E, A, "", "", False), (E, Q, "", "", False), (Q, E, "", "", False), (Q, MO, "", "", False), (MO, Q, "", "", False),
-         (E, CF, "nos_llave_frio", "nos_frio", False), (Q, CF, "nos_llave_frio", "nos_frio", False), (MO, CF, "nos_llave_frio", "nos_frio", False),
+         (E, CF, "", "", False), (Q, CF, "", "", False), (MO, CF, "", "", False),
          (CF, E, "", "", False), (CF, Q, "", "", False), (CF, MO, "", "", False), (MO, A, "", "nos_atajo_mortuorio", True),
          (A, CE, "", "", False), (CE, A, "", "", False), (CE, CO, "", "", False), (CO, CE, "", "", False), (CO, TR, "", "", False), (TR, CO, "", "", False),
          (TR, AN, "", "", False), (AN, TR, "", "", False), (CE, AN, "", "", False), (AN, CE, "", "", False), (CO, AN, "", "", False), (AN, CO, "", "", False),
          (CO, PT, "", "nos_atajo_control", True), (PT, A, "", "", False), (A, PT, "", "", False),
-         (A, PR, "", "nos_tres_llaves", False), (PR, A, "", "", False), (PR, SA, "", "", False), (SA, PR, "", "nos_jefe", False)]
+         (A, PR, "nos_llave_preaislamiento", "nos_preaislamiento", False), (PR, A, "", "", False), (PR, SA, "", "", False), (SA, PR, "", "nos_jefe", False)]
 out = ['[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]', "", '[ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]', "",
        "[resource]", 'script = ExtResource("1_map")', 'id = "centro_nos"', 'display_name = "CENTRO DE NOS"', 'map_item_id = "map_nos"', "grid_size = Vector2i(5, 4)", "rooms = Array[Dictionary](["]
 blocks = []

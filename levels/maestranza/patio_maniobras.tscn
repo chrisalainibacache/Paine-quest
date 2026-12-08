@@ -28,11 +28,10 @@
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="26_chapter_exit"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="27_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="29_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="32_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="33_crate"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="29_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="30_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="31_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="32_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -390,15 +389,6 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 18.5
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 5.7, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 18.5
-script = ExtResource("29_flag_light")
-on_energy = 1.3
-required_flag = "unlocked:maestranza_sello_verde"
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
@@ -446,7 +436,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-6.42, 2.2, -7.6)
 mesh = SubResource("BoxMesh_4")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("29_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-6.42, 1.65, -7.58)
@@ -493,7 +483,7 @@ solid = false
 [node name="Window1" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.07, 2.2, -7.6)
 mesh = SubResource("BoxMesh_5")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("29_window_glow")
 
 [node name="Sill1" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.07, 1.65, -7.58)
@@ -540,7 +530,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(7.49, 2.2, -7.6)
 mesh = SubResource("BoxMesh_6")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("29_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(7.49, 1.65, -7.58)
@@ -596,19 +586,19 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("31_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("30_extinguisher")]
 position = Vector3(-10.2, 0.35, 7.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("32_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("31_shelf_unit")]
 position = Vector3(6.8545, 0, 7.15)
 rotation = Vector3(0, 3.1025, 0)
 
-[node name="ShelfUnit1" parent="Props" instance=ExtResource("32_shelf_unit")]
+[node name="ShelfUnit1" parent="Props" instance=ExtResource("31_shelf_unit")]
 position = Vector3(-4.2785, 0, -7.15)
 rotation = Vector3(0, 0.0771, 0)
 
-[node name="Crate2" parent="Props" instance=ExtResource("33_crate")]
+[node name="Crate2" parent="Props" instance=ExtResource("32_crate")]
 position = Vector3(5.2016, 0, 7.15)
 rotation = Vector3(0, 3.0169, 0)
 

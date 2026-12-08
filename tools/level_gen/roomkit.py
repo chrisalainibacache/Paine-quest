@@ -348,6 +348,32 @@ class Kit:
             if sign:
                 self.wall_label(name + "Sign", g, (x + off * 2.0, base_y + 2.72, z), sign, 40, (0.86, 0.78, 0.55), "+x" if wall_side > 0 else "-x")
 
+    def reserve(self, pos):
+        """Guarda el hueco de un interactuable quitado: el relleno automático (detail.dress, _clear_approaches) queda igual que antes y
+        el fondo prerenderizado sigue coincidiendo con la sala (no hay que re-renderizar)."""
+        if not hasattr(self, "_occupied"):
+            self._occupied = []
+        self._occupied.append((pos[0], pos[2]))
+
+    def untracked(self):
+        """Bloque `with k.untracked():` para agregar interactuables nuevos SIN mover el relleno automático (no cuentan como ocupados)."""
+        kit = self
+
+        class _Untracked:
+            def __enter__(self):
+                self.n = len(getattr(kit, "_occupied", []))
+
+            def __exit__(self, *exc):
+                if hasattr(kit, "_occupied"):
+                    del kit._occupied[self.n:]
+        return _Untracked()
+
+    def live_group(self, name, pos=(0, 0, 0)):
+        """Grupo en Interactables (se dibuja en vivo, también con fondo prerenderizado). Devuelve la ruta para usarla como `parent`."""
+        self.group("Interactables")
+        self.s.node(name, "Node3D", "Interactables", position=v3(pos))
+        return "Interactables/" + name
+
     def leo_hint(self, name, pos, lines, **conditions):
         add_leo_hint(self.s, name, pos, lines, **conditions)
 

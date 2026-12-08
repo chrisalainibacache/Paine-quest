@@ -43,18 +43,16 @@ k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_fla
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0))
-# Caja fuerte (frente en z=-2.35): la cerradura manda mientras esté cerrada; la nota de Rosa (pista del código) va encima.
-k.code_lock("SafeCode", (2.8, 0, -2.5), "station_safe", unlock_id="station_safe", reach=1.2,
-            failed_text="No. La perilla vuelve a cero.", solved_text="La caja fuerte se abre. Adentro hay una pistola vieja y balas.")
+# Caja fuerte (frente en z=-2.35): quedó abierta (sin puzle). Encima, el papel de Rosa: la pista del casillero de don Héctor (código 0712).
+k.reserve((2.8, 0, -2.5))   # aquí estaba la cerradura de código: el relleno no cambia y el fondo sigue valiendo
 k.container("SafeContents", (2.55, 0, -2.5), "station_safe",
-            item_ids=("mauser", "ammo_9mm"), counts=(1, 10),
-            required_flag="puzzle:station_safe:code_solved", locked_text="La caja fuerte está cerrada con clave.", reach=1.2, focus_penalty=0.6)
+            item_ids=("ammo_9mm", "handroll"), counts=(15, 1), reach=1.2, focus_penalty=0.6)
 k.note("SignalDiagram", (2.8, 0.93, -2.65), "station_safe_note", paper_rot=(0, 0.3, 0), reach=1.2, focus_penalty=0.6)
 k.leo_hint("LeoSafe", (2.2, 0, -1.6), [
-    "Leo: Una caja fuerte. Rosa le dejó un papelito encima.",
-    "Leo: Habla de la hora en que volvieron los pasajeros. Está en el libro... y en el reloj.",
-    "Leo: 7:12. Prueba 0712."
-], hide_if="puzzle:station_safe:code_solved")
+    "Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.",
+    "Leo: Habla del casillero de Héctor, en el pasillo de servicio. La clave es una hora.",
+    "Leo: La hora en que volvieron los pasajeros: está en el libro y en el reloj de la sala de espera."
+], hide_if="puzzle:station_locker_code:code_solved")
 k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo."], reach=1.0)
 # Calcomanías.
 k.decal("SmearDesk", "blood_smear", (-3.88, 1.5, 0.95), (1.0, 0.5), "+x", rot=-0.2)

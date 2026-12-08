@@ -33,28 +33,15 @@ k.door_frame("ToCorridor", -4.35, -0.1, "z", width=1.1, wall_side=1, panel="meta
 k.door("door_maquinas_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_machine_room", prompt="VOLVER")
 k.door("door_maquinas_sur", (4.1, 0, 1.0), "res://levels/station/south_platform.tscn", "from_machine_room")
 k.door("door_maquinas_pasillo", (-4.1, 0, -0.1), "res://levels/station/service_corridor.tscn", "from_machine_room",
-       lock_id="station_power", requires_flag=True, one_way=True, one_way_origin=True,
-       locked_text="La compuerta eléctrica no libera el pestillo. El tablero necesita dos fusibles de 10 A.")
+       lock_id="station_atajo_maquinas", one_way=True, one_way_origin=True)
 k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_south_platform", (3.95, 0.05, 1.0), (-1, 0))
 k.spawn("from_service_corridor", (-3.95, 0.05, -0.1), (1, 0))
-# El tablero usa los fusibles de la oficina del jefe y de la bodega.
-k.fuse_box("FuseBoard", (0.0, 0, -3.25), "station_fuses", unlock_id="station_power", reach=1.5,
-           solved_text="Los dos fusibles encajan. Bajo el interruptor: el tablero zumba y se encienden los focos de servicio.",
-           missing_text="Dos portafusibles vacíos. Placa: “Señales — 2 × 10 A”.")
+# El tablero de señales está quemado: solo se examina (sin puzle).
+k.examine("FuseBoard", (0.0, 0, -3.25), ["El tablero de señales. Los portafusibles están negros, derretidos.", "Esto no vuelve a funcionar. Mejor así: nadie va a mandar trenes."], reach=1.5)
 k.examine("Transformer", (-2.0, 0, -2.4), ["Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto."])
 k.container("MachineCache", (-2.8, 0, -1.6), "station_machine_cache", kind="toolbox", face="+z",
-            item_ids=("ammo_9mm",), counts=(5,), required_flag="unlocked:station_power",
-            locked_text="La caja del transformador tiene chapa eléctrica. Sin energía no suelta.", reach=1.3)
-# Foco de servicio: vuelve con la energía (unlocked:station_power), en Interactables para verse en vivo.
-_bulb = k.flag_toggle("ServiceBulbToggle", "unlocked:station_power")
-k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2), (0.0, 2.9, -3.0))
-k.flag_light("ServiceBulbLight", _bulb, (0.0, 2.6, -2.6), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
-k.leo_hint("LeoFuses", (0.0, 0, -3.2), [
-    "Leo: Ese tablero está muerto, Isabella. Le faltan dos piezas.",
-    "Leo: Raúl escribió que escondió fusibles. Uno en su escritorio y otro en la bodega.",
-    "Leo: El cajón del escritorio del jefe y el cajón de la mesa de la bodega. Pon los dos aquí."
-], hide_if="unlocked:station_power")
+            item_ids=("ammo_9mm", "ammo_rifle"), counts=(10, 15), reach=1.3)
 # Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.
 detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="workshop", seed=502, windows=False,
              avoid=[(0.0, -3.25, 1.4), (-2.8, -2.4, 1.2), (0.0, 3.6, 0.9),

@@ -32,15 +32,8 @@ k.storage_chest("StorageChest", (0.0, 0.45, 1.8))
 k.note("EngineerNote", (-1.6, 0.47, 1.6), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4)
 k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
 k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
-# La lámpara del bastidor está prendida: al cortar el fuego (válvulas de la locomotora), la línea vuelve.
-power = k.flag_toggle("PowerLamp", "unlocked:tracks_fire_out", visible_when_set=True)
-k.mesh("PowerBulb", power, (0.5, 0.08, 0.14), k.emissive((1.0, 0.85, 0.55), 1.6), (0.0, 2.5, -2.0))
-k.s.node("PowerLight", "OmniLight3D", power, position=v3((0.0, 2.3, -1.6)), script=k.s.res("res://levels/kit/flag_light.gd", "Script"),
-         light_color=col((1.0, 0.85, 0.55)), light_energy="0.0", omni_range="4.5", required_flag='"unlocked:tracks_fire_out"', on_energy="1.1")
-k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse.", "La lámpara volvió cuando se apagó el fuego."], reach=1.4)
+k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse."], reach=1.4)
 k.interact("TrackExit", "chapter_exit", (2.6, 0, 0.6), reach="1.3", chapter="2",
-           required_flags='PackedStringArray("unlocked:tracks_fire_out")',
-           blocked_text='"La reja de la vía no responde: sin corriente. Allá al fondo, el túnel sigue ardiendo."',
            question='"Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\\n¿Seguir caminando con Leo?"')
 k.infected("Engineer", (-2.0, 0.36, 1.6), yaw=1.57, state="corpse", kind="infected_worker")
 # Cámaras.

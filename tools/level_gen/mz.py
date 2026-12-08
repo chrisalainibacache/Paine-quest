@@ -116,12 +116,10 @@ def fill_walls(k, avoid_rects, count, seed):
 
 
 def lamps(k, base=0.9, power=1.3):
-    """Una luz de emergencia siempre encendida (tenue) y una luz «de red» que se enciende al restablecer la energía (tablero del taller)."""
+    """Una luz de emergencia siempre encendida (tenue). Sin luz «de red»: no hay puzle de energía."""
     rng = max(k.XR, k.ZR) * 1.5 + 2.0
     k.group("Lights")
     k.light("EmergencyLamp", "Lights", (0.0, k.H - 0.6, 0.0), (1.0, 0.82, 0.6), base, rng)
-    k.s.node("PowerLamp", "OmniLight3D", "Lights", position=v3((0.0, k.H - 0.8, 0.0)), light_color=col((1.0, 0.95, 0.85)), light_energy="0.0",
-             omni_range=fmt(rng), script=k.s.res("res://levels/kit/flag_light.gd", "Script"), on_energy=fmt(power))
 
 
 def finish(k, rid, theme, seed, extra=0, avoid_rects=(), avoid=(), dir="maestranza", fill=0, base=0.9, windows=True, outdoor=False):

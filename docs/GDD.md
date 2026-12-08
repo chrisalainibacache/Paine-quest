@@ -52,6 +52,7 @@ Geografía (Línea Sur, de sur a norte): Hospital – **Paine** – Linderos –
 Santiago queda al **norte**; todo el viaje es hacia el norte por la vía.
 
 ### Capítulo 1 — La estación de Paine (P15: hub no lineal)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 
 Isabella llega a la estación vacía buscando un tren a Santiago. La estación se rehace
 como **hub con tres alas**, diez salas y dos rutas para llegar al andén sur. El mapa de
@@ -107,6 +108,7 @@ Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El 
 cuando Isabella sale desde H hacia la vía norte.
 
 ### Capítulo 2 — Las vías
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 > **Lógica de la primera sala (decisión de Chris, noviembre):** la vía **se divide en dos** en un cambio de vía (desvío) con su palanca y su lámpara roja:
 > la **vía principal** sigue al norte por un túnel que arde por dentro, y el **ramal** termina en un **tope de vía** doblado donde el último vagón quedó
 > **descarrilado y destrozado** (frente aplastado, tajo en el costado, techo rasgado, hollín, puerta y bogie sueltos). El túnel por donde vinieron (oeste)
@@ -314,6 +316,7 @@ renderizado con `tools/prerender/render_title.gd`). Título «PAINE» en **Josef
 **acento dorado**. Todo alineado a la **izquierda** y un acercamiento muy lento (22 s) del fondo.
 
 ### Capítulo 4 — La Maestranza (diseño aprobado por Chris; APROBADO D, 2026-11-21)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 
 **Marco temporal propuesto:** sábado por la tarde, continuación inmediata del capítulo 3 y hasta el atardecer. No hay salto de día.  
 **Objetivo aprobado:** Isabella sigue la señal de radio y alcanza a Paz dentro de La Maestranza. La meta del capítulo es encontrarla y llegar al puesto sanitario. Paz es personal sanitario de apoyo. Al reunirse, Paz le entrega una credencial de acceso al Centro de Nos y ambas deciden continuar juntas.  
@@ -358,6 +361,7 @@ Regla: los pasos 1–5 nunca dicen «Rosa» ni explican el origen de la infecci�
 - **Límites:** no mostrar la cara, no pronunciar el nombre Rosa, no vincular la escena con el origen de la infección y no explicar por qué la mujer busca a la niña del gato. Los dos sonidos se crearán en una etapa posterior; este documento no añade audio ni código.
 
 ### Capítulo 5 — Santiago / Centro de Nos (P3; propuesta pendiente de aprobación)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 
 **Marco:** continuación de la ruta desde La Maestranza hacia Santiago. Isabella y Paz ya están juntas y avanzan como aliadas. La función de Paz como personal sanitario de apoyo sigue siendo provisional hasta confirmación de Chris.
 
@@ -413,17 +417,16 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 
 ## 5. Armas (solo armas de fuego)
 
-**Reparto por capítulo (rediseño de puzles V2, decisión de diseño):** menos puzles y todos con sentido (1 obligatorio + 1 opcional por capítulo), objetos importantes sobre muebles reconocibles y a la vista, nada importante en el piso.
+**Reparto por capítulo (diseño mínimo, 2026-12-08, pedido de Chris):** un arma nueva por capítulo, temprano y siempre con su munición; se encuentra sobre un mueble o junto a un muerto. El único candado con clave del juego es el casillero de la metralleta (cap. 1).
 | Capítulo | Arma | Dónde | Candado |
 |---|---|---|---|
 | 1 Estación | Pistola 9 mm | Mesón de la boletería | Ninguno |
-| 1 Estación | Mauser C96 (+9 mm) | Caja fuerte de la boletería (herencia del jefe) | Código 0712 (opcional) |
-| 2 Las vías | Escopeta | Portaequipaje del vagón, sobre el asiento del carabinero | Ninguno |
-| 3 Buin | Metralleta (fusil de asalto) | Armero del control militar | Caja de mando 2100 |
-| 4 Maestranza | Rifle de francotirador | Armero de la garita | Llave que da Tomás al ayudarlo (opcional) |
-| 5 Centro de Nos | Bazuca | Vagón precintado de la escolta | Palancas aislar → liberar → confirmar (opcional) |
-El lanzagranadas sale de la campaña y queda solo en la sala de prueba del jefe (`JEFE · PRUEBA`). Máximo un arma grande por capítulo.
-
+| 1 Estación | Escopeta (+8 cartuchos) | Mesa de Raúl en la bodega, junto al carabinero muerto | Ninguno |
+| 1 Estación | Metralleta (fusil de asalto, +45) | Casillero «H. SOTO» del pasillo de servicio | Candado 0712 (pistas: papel de Rosa, libro de la boletería, reloj de la sala de espera) |
+| 2 Las vías | Mauser C96 (+20 de 9 mm) | Portaequipaje del vagón, sobre el carabinero muerto | Ninguno |
+| 3 Buin | Rifle de francotirador (+30) | Armero abierto del control militar, junto a un soldado muerto | Ninguno |
+| 4 Maestranza | Lanzagranadas (+6 granadas) | Taller, junto a un soldado muerto | Ninguno |
+| 5 Centro de Nos | Bazuca (+4 cohetes) | Vagón de la escolta en el andén, junto al soldado muerto | Ninguno |
 
 Decisión: **nada de cuerpo a cuerpo ni barra de cambio rápido**. Como en RE: el arma se
 elige desde la mochila (EQUIPAR); cada arma guarda las balas de su cargador.
@@ -441,7 +444,7 @@ packs: *Heavy Weapons Pack* (Mauser, lanzagranadas, bazuca) y Quaternius CC0
 | Lanzagranadas | Granadas 40 mm | 6 | Explota al impactar (radio 2,6 m). Cerca, daña a Isabella. |
 | Bazuca | Cohetes | 1 | Explosión grande (radio 4 m). Último recurso. |
 
-Distribución progresiva: pistola en boletería (cap. 1), escopeta junto al carabinero del vagón (cap. 2), Mauser en la bodega del galpón (cap. 3), fusil de asalto en el control militar (cap. 3), rifle de precisión en el puesto de guardia y lanzagranadas en el taller de La Maestranza (cap. 4). La bazuca queda reservada para el capítulo 5 y no aparece antes. Las armas se encuentran sobre muebles, junto a cuerpos o dentro de contenedores, nunca como pickups desnudos en el suelo. Todas las armas tienen alcance máximo configurado de 40 m; daño y caída de daño siguen sus parámetros. Recarga automática al vaciar el cargador. Sin munición: "clic".
+Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobre muebles, junto a cuerpos o dentro de contenedores, nunca como pickups desnudos en el suelo. Todas las armas tienen alcance máximo configurado de 40 m; daño y caída de daño siguen sus parámetros. Recarga automática al vaciar el cargador. Sin munición: "clic".
 
 ## 6. Mecánicas
 
@@ -475,6 +478,7 @@ Distribución progresiva: pistola en boletería (cap. 1), escopeta junto al cara
 Regla: **cada sala cabe en 1–3 cámaras** y está cerrada por todos lados.
 
 ### Capítulo 1 — Estación de Paine (Hito 4: completo)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 Isabella empieza **sin arma**. Recorrido:
 
 | # | Sala (`levels/station/`) | Qué pasa |
@@ -489,6 +493,7 @@ Isabella empieza **sin arma**. Recorrido:
 Munición del capítulo 1: cargador de 10 + 27 balas de reserva en boletería (objetivo aproximado: 25 al salir, según consumo). La resistencia queda en 5 disparos para infectados comunes y 7 para el pesado, dejando margen para fallar tiros.
 
 ### Capítulo 2 — Las vías (completo)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 Se llega con CONTINUAR al terminar el capítulo 1 (punto de control: guarda la partida).
 
 | # | Sala (`levels/tracks/`) | Qué pasa |
@@ -510,6 +515,7 @@ Se llega con CONTINUAR al terminar el capítulo 1 (punto de control: guarda la p
 - Historia: la planilla y el parte de Jorge concuerdan (choque ~6:47, parte 6:52) y Jorge se queda **dentro** de la casa de cambios («si me oyen golpear, no abran»).
 
 ### Capítulo 3 — Buin (completo)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 Se llega con CONTINUAR al terminar el capítulo 2. Sábado en la mañana: luz de día nublado
 (contraste con la noche de los capítulos 1 y 2).
 
@@ -532,6 +538,7 @@ Se llega con CONTINUAR al terminar el capítulo 2. Sábado en la mañana: luz de
 - **Historia:** la estación tiene una pizarra de salidas («TREN SANITARIO — 4:10 — SALIÓ»), no un reloj detenido. Ana escribe «esta madrugada» y en la lista del tren figura «NO SE PRESENTÓ». Munición sin arma: las granadas del control pasan a fusil (el fusil se encuentra ahí).
 
 ### Capítulo 4 — La Maestranza (8 salas propuestas; P3)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 
 Cada sala se mantiene pequeña y cerrada, con 1–3 cámaras fijas como máximo. Los ángulos y rutas de Leo son propuestas, no escenas implementadas.
 
@@ -549,6 +556,7 @@ Cada sala se mantiene pequeña y cerrada, con 1–3 cámaras fijas como máximo.
 **Balance del capítulo 4:** los recursos se reparten antes del patio; el pasillo entrega una sola granada y el taller/guardia dan munición moderada. No hay cohetes. La grúa abre una ventana táctica, pero no sustituye el daño final. El total propuesto de recompensas es 20 de 9 mm, 4 de escopeta, 10 de fusil, 1 granada y dos curaciones. Ajustar después de pruebas reales.
 
 ### Capítulo 5 — Santiago / Centro de Nos (8 salas propuestas; P3)
+> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 
 Cada sala se mantiene pequeña y cerrada, con 1–3 cámaras fijas como máximo. Los ángulos y rutas de Leo son propuestas, no escenas implementadas.
 
@@ -648,9 +656,18 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 
 6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). **Se prueba desde el título con el botón «JEFE · PRUEBA»** (partida aparte con armas; no toca el guardado).
 
-7. **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
-   **Revisión de puzles (2026-12-02):** el código 0427 sale de una suma (el tren salió de Buin a las 4:10 + trayecto de 17 min de la pizarra de la garita), sin reloj. La llave administrativa abre el archivador de la oficina y los dos gabinetes de la garita (sin sello). Se eliminan las llaves del taller y del panel de la fosa (el panel solo exige la energía del taller); el casillero 07 lleva cinta amarilla; el orden de las palancas del cierre sale del diagrama y el del desvío, del diario de Jorge (jueves 13:35). El puesto sanitario es sala segura real: máquina de escribir + baúl.
+7. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
+   *(Reemplazado por la decisión 10.)* **Revisión de puzles (2026-12-02):** el código 0427 sale de una suma (el tren salió de Buin a las 4:10 + trayecto de 17 min de la pizarra de la garita), sin reloj. La llave administrativa abre el archivador de la oficina y los dos gabinetes de la garita (sin sello). Se eliminan las llaves del taller y del panel de la fosa (el panel solo exige la energía del taller); el casillero 07 lleva cinta amarilla; el orden de las palancas del cierre sale del diagrama y el del desvío, del diario de Jorge (jueves 13:35). El puesto sanitario es sala segura real: máquina de escribir + baúl.
 
 8. **Se omite el epílogo «Para Leo» (decisión de Chris, 2026-11-30).** El juego termina con la pantalla de fin del capítulo 5 («Terminó. O eso dijeron.») y los créditos. Se elimina de los textos de fase 2 la escena, sus variantes y la dedicatoria; el arco de Leo queda solo sembrado.
 
-9. **Capítulo 5 implementado (Claude, 2026-11-30):** `docs/zonas/cap5_centro_nos.md` y `cap5_centro_nos_textos.md`. Hub = atrio; tres alas (Investigación, Atención, Contención) con su llave de paso; un solo panel exige las tres (`unlocked:nos_tres_llaves`) y abre el preaislamiento y la sala de aislamiento. Jefe final Rosa-Skull en tres fases (`final_boss.gd`), con respiro de Leo, decisión de cortar el gas y ventaja de Paz si se ayudó a Tomás. El juego termina con la pantalla de fin del capítulo 5.
+9. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 5 implementado (Claude, 2026-11-30):** `docs/zonas/cap5_centro_nos.md` y `cap5_centro_nos_textos.md`. Hub = atrio; tres alas (Investigación, Atención, Contención) con su llave de paso; un solo panel exige las tres (`unlocked:nos_tres_llaves`) y abre el preaislamiento y la sala de aislamiento. Jefe final Rosa-Skull en tres fases (`final_boss.gd`), con respiro de Leo, decisión de cortar el gas y ventaja de Paz si se ayudó a Tomás. El juego termina con la pantalla de fin del capítulo 5.
+
+10. **Puzzles: diseño mínimo (pedido de Chris, 2026-12-08).** «Solo deja una llave que hay que encontrar y unas pistas para sacar la metralleta de un locker y la escopeta en una mesa al lado de un muerto.» El capítulo 1 es la plantilla de todos:
+   - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → reja del paso bajo nivel; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
+   - **Un solo candado con clave en todo el juego:** el casillero de don Héctor («H. SOTO», pasillo de servicio) con la metralleta. Clave 0712 = la hora en que volvieron los pasajeros (papel de Rosa sobre la caja fuerte + libro de la boletería + reloj detenido de la sala de espera).
+   - **Arma por hallazgo, sin puzle:** la escopeta en la mesa de Raúl junto al carabinero muerto (cap. 1); en los capítulos siguientes, cada arma nueva junto a un muerto (ver §5).
+   - **Fuera:** códigos 2100/0427/1708/16008, la caja fuerte con clave, fusibles (estación y taller), válvulas del fuego, palancas del canal y del vagón, batería de la radio, sellos azul/rojo/verde, suero de Tomás, llaves de oficina/rejilla/armero/frío/celda/archivo y las tres llaves de paso. Sus premios quedaron sueltos en los mismos muebles (ver `docs/ECONOMIA.md`). El resto de las puertas están abiertas (los atajos de un solo lado siguen igual).
+   - Tomás ya no pide suero: hablar con él (opcional) marca `unlocked:maestranza_tomas_ayudado`, la ventaja de Paz en el jefe final. El fuego del tren y el agua del canal son escenografía. La radio de Buin solo espera que Isabella hable con Rosa.
+   - Rótulos horneados en los fondos que nombran puzles viejos (p. ej. «SELLOS · AZUL · ROJO · VERDE», «AUTORIZACIÓN · A · B · C», «CAJÓN DE CUSTODIA · DÍA Y MES») quedan como ambientación hasta el próximo re-render; los textos en vivo ya no los mencionan.
+   - `tests/levels_test.gd` comprueba que cada capítulo tenga una sola llave de puerta y que el único candado con clave sea el del cap. 1; `tools/audit_progression.py` avisa de contenedores con un puzzle del tipo equivocado y de pistas de Leo con banderas que nadie da.

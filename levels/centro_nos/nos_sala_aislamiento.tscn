@@ -17,11 +17,10 @@
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="15_chapter_exit"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="16_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="17_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="18_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="19_rust"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="20_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="21_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="22_oil_barrel"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="18_rust"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="19_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="20_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="21_oil_barrel"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -462,21 +461,13 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 18.5
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 6.7, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 18.5
-script = ExtResource("18_flag_light")
-on_energy = 1.3
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
 position = Vector3(0, 0.55, -6.67)
 script = ExtResource("2_kit_block")
 size = Vector3(21.3, 1.1, 0.05)
-surface = ExtResource("19_rust")
+surface = ExtResource("18_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -497,14 +488,14 @@ solid = false
 position = Vector3(-5.8, 0.55, 6.67)
 script = ExtResource("2_kit_block")
 size = Vector3(9.7, 1.1, 0.05)
-surface = ExtResource("19_rust")
+surface = ExtResource("18_rust")
 solid = false
 
 [node name="DadoMidS_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(5.8, 0.55, 6.67)
 script = ExtResource("2_kit_block")
 size = Vector3(9.7, 1.1, 0.05)
-surface = ExtResource("19_rust")
+surface = ExtResource("18_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -547,15 +538,15 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("20_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("19_extinguisher")]
 position = Vector3(-10.2, 0.35, 6.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("21_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("20_shelf_unit")]
 position = Vector3(6.9729, 0, 6.15)
 rotation = Vector3(0, 3.1475, 0)
 
-[node name="ShelfUnit1" parent="Props" instance=ExtResource("21_shelf_unit")]
+[node name="ShelfUnit1" parent="Props" instance=ExtResource("20_shelf_unit")]
 position = Vector3(-2.7406, 0, -6.15)
 rotation = Vector3(0, 0.0531, 0)
 
@@ -563,7 +554,7 @@ rotation = Vector3(0, 0.0531, 0)
 position = Vector3(5.311, 0, 6.15)
 rotation = Vector3(0, 3.2752, 0)
 
-[node name="OilBarrel3" parent="Props" instance=ExtResource("22_oil_barrel")]
+[node name="OilBarrel3" parent="Props" instance=ExtResource("21_oil_barrel")]
 position = Vector3(-7.5746, 0, -6.15)
 rotation = Vector3(0, 0.1382, 0)
 

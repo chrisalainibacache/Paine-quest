@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "nos_ficha_fecha_1"
 title = "Ficha de ingreso 17/08"
-pages = PackedStringArray("FICHA DE INGRESO\n\nFecha de ingreso: 17/08.\nRecepción: unidad de observación.\nDerivación: laboratorio húmedo.\nRegistrar día y mes para localizar el expediente.")
+pages = PackedStringArray("FICHA DE INGRESO\n\nFecha de ingreso: 17/08.\nRecepción: unidad de observación.\nDerivación: laboratorio húmedo.\nObservación: el sujeto no responde a estímulos, pero sigue con la mirada a quien entra.")

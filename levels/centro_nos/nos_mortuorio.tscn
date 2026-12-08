@@ -8,20 +8,18 @@
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="6_wood"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="7_concrete_flo"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="8_door"]
-[ext_resource type="Resource" path="res://data/items/nos_llave_frio.tres" id="9_nos_llave_fr"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="10_planks"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="11_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="12_ammo_rifle"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="13_rust"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="14_note"]
-[ext_resource type="Resource" path="res://data/documents/nos_lista_guardados.tres" id="15_nos_lista_gu"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="16_paper"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="17_examine_spot"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="18_field_radio"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="19_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="20_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="21_flag_light"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="9_planks"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="10_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="11_ammo_rifle"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="12_rust"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="13_note"]
+[ext_resource type="Resource" path="res://data/documents/nos_lista_guardados.tres" id="14_nos_lista_gu"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="15_paper"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="16_examine_spot"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="17_field_radio"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="18_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="19_camera_zone"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="20_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -283,9 +281,6 @@ script = ExtResource("8_door")
 reach = 1.3
 target_room = "res://levels/centro_nos/nos_camara_fria.tscn"
 target_spawn = "from_nos_mortuorio"
-key_item = ExtResource("9_nos_llave_fr")
-lock_id = "nos_frio"
-locked_text = "La puerta de la cámara frigorífica está cerrada con llave."
 prompt = "ENTRAR"
 marker_text = "CÁMARA FRIGORÍFICA"
 metal_door = true
@@ -382,7 +377,7 @@ rotation = Vector3(0, 3.1416, 0)
 position = Vector3(4.1, 2.09, -2.55)
 script = ExtResource("2_kit_block")
 size = Vector3(2.6, 0.22, 1.7)
-surface = ExtResource("10_planks")
+surface = ExtResource("9_planks")
 
 [node name="UpperBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.1, 1.88, -2.55)
@@ -698,8 +693,8 @@ solid = false
 
 [node name="UpperAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(4.1, 2.2, -2.5)
-script = ExtResource("11_pickup")
-item = ExtResource("12_ammo_rifle")
+script = ExtResource("10_pickup")
+item = ExtResource("11_ammo_rifle")
 count = 8
 model_rotation = Vector3(0, 0, 0)
 
@@ -715,42 +710,42 @@ surface = ExtResource("5_metal")
 position = Vector3(-4.2, 0.2967, 2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.1933, 0.03)
-surface = ExtResource("10_planks")
+surface = ExtResource("9_planks")
 solid = false
 
 [node name="RegistryDrawerPull0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.2, 0.2967, 2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("13_rust")
+surface = ExtResource("12_rust")
 solid = false
 
 [node name="RegistryDrawerDrawer1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.2, 0.53, 2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.1933, 0.03)
-surface = ExtResource("10_planks")
+surface = ExtResource("9_planks")
 solid = false
 
 [node name="RegistryDrawerPull1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.2, 0.53, 2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("13_rust")
+surface = ExtResource("12_rust")
 solid = false
 
 [node name="RegistryDrawerDrawer2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.2, 0.7633, 2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.1933, 0.03)
-surface = ExtResource("10_planks")
+surface = ExtResource("9_planks")
 solid = false
 
 [node name="RegistryDrawerPull2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.2, 0.7633, 2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("13_rust")
+surface = ExtResource("12_rust")
 solid = false
 
 [node name="Details" type="Node3D" parent="."]
@@ -766,11 +761,11 @@ outline_size = 0
 
 [node name="GuardedList" type="Node3D" parent="Interactables"]
 position = Vector3(-4.2, 1.04, 3.15)
-script = ExtResource("14_note")
-document = ExtResource("15_nos_lista_gu")
+script = ExtResource("13_note")
+document = ExtResource("14_nos_lista_gu")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/GuardedList" instance=ExtResource("16_paper")]
+[node name="Paper" parent="Interactables/GuardedList" instance=ExtResource("15_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
@@ -793,7 +788,7 @@ outline_size = 0
 
 [node name="TempPanelNote" type="Node3D" parent="Interactables"]
 position = Vector3(-2.3, 0, 2.5)
-script = ExtResource("17_examine_spot")
+script = ExtResource("16_examine_spot")
 reach = 1.4
 lines = PackedStringArray("Todas las gavetas marcan la misma temperatura. Tres están vacías y sin etiqueta.", "Una cuarta lleva escrita a mano la palabra «guardada».")
 
@@ -812,12 +807,12 @@ pixel_size = 0.004
 modulate = Color(0.88, 0.84, 0.66, 1)
 outline_size = 0
 
-[node name="Radio" parent="Props" instance=ExtResource("18_field_radio")]
+[node name="Radio" parent="Props" instance=ExtResource("17_field_radio")]
 position = Vector3(-0.4, 1, 3.2)
 
 [node name="PazRadio" type="Node3D" parent="Interactables"]
 position = Vector3(-0.4, 0, 2.5)
-script = ExtResource("17_examine_spot")
+script = ExtResource("16_examine_spot")
 reach = 1.4
 lines = PackedStringArray("Paz (radio): Vi la lista. No me gusta esa palabra: guardados. No parece una forma de decir que están muertos.")
 
@@ -841,7 +836,7 @@ surface = ExtResource("5_metal")
 
 [node name="LeoMorgue" type="Marker3D" parent="."]
 position = Vector3(0, 0, 1.5)
-script = ExtResource("19_leo_hint")
+script = ExtResource("18_leo_hint")
 lines = PackedStringArray("Leo se queda inmóvil ante el cajón de registros y maúlla bajo.", "Leo: Hay nombres que siguen esperando.", "Leo: Registra el cajón del mortuorio y lee la lista de los guardados.")
 
 [node name="Cameras" type="Node3D" parent="."]
@@ -853,14 +848,6 @@ position = Vector3(0, 4.2, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 10.25
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 4, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 10.25
-script = ExtResource("21_flag_light")
-on_energy = 1.3
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -960,13 +947,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("20_extinguisher")]
 position = Vector3(-4.7, 0.35, 3)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.75, 1.35, 0)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_6")
@@ -980,7 +967,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.75, 1.35, 0)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_7")
@@ -994,7 +981,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(0.875, 3.0761, -2.5)
-script = ExtResource("20_camera_zone")
+script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]

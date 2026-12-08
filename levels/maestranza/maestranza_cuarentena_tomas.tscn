@@ -11,20 +11,18 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
 [ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="10_canvas"]
 [ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="11_olive"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_b6_tomas.tres" id="12_maestranza_b"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="13_fuse_box"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="14_planks"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="15_rust"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_b8_tomas_premio.tres" id="16_maestranza_b"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="17_container"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="18_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="19_infected"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="20_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="21_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="22_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="23_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="24_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cot.tscn" id="25_cot"]
+[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="12_voice_door"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="13_planks"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="14_rust"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_b8_tomas_premio.tres" id="15_maestranza_b"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="16_container"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="17_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="18_infected"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="19_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="20_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="21_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/cot.tscn" id="23_cot"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -330,13 +328,12 @@ outline_size = 0
 
 [node name="TomasCare" type="Node3D" parent="Interactables"]
 position = Vector3(1.5, 0, -0.8)
-script = ExtResource("13_fuse_box")
-puzzle = ExtResource("12_maestranza_b")
+script = ExtResource("12_voice_door")
 reach = 1.3
-unlock_id = "maestranza_tomas_ayudado"
-prompt = "AYUDAR A TOMÁS"
-missing_text = "Tomás tiembla de fiebre en la camilla. Necesita suero y aquí no hay."
-solved_text = "Le pones el suero. Tomás abre los ojos.\nTomás respira mejor. «Gracias… Mi papá cuidaba la garita y me dejó su llave del armero. Toma. Hay un rifle con mira. No dejes que esas cosas se te acerquen.»\nTomás: La gata se quedó conmigo toda la noche."
+sets_flag = "unlocked:maestranza_tomas_ayudado"
+prompt = "HABLAR CON TOMÁS"
+lines = PackedStringArray("Tomás tiembla de fiebre en la camilla, pero abre los ojos.", "Tomás: ¿Eres amiga de la doctora Paz? Ella me cuidó toda la noche.", "Tomás: En mi mesita hay cosas de mi papá. Llévatelas. No dejes que esas cosas se te acerquen.", "Tomás: La gata se quedó conmigo. Dile a Paz que estoy bien.")
+repeat_lines = PackedStringArray("Tomás: Dile a Paz que estoy bien.")
 
 [node name="Furniture" type="Node3D" parent="."]
 
@@ -350,66 +347,64 @@ surface = ExtResource("7_metal")
 position = Vector3(3, 0.3467, -2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.2933, 0.03)
-surface = ExtResource("14_planks")
+surface = ExtResource("13_planks")
 solid = false
 
 [node name="TomasGiftPull0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 0.3467, -2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("15_rust")
+surface = ExtResource("14_rust")
 solid = false
 
 [node name="TomasGiftDrawer1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 0.68, -2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.2933, 0.03)
-surface = ExtResource("14_planks")
+surface = ExtResource("13_planks")
 solid = false
 
 [node name="TomasGiftPull1" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 0.68, -2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("15_rust")
+surface = ExtResource("14_rust")
 solid = false
 
 [node name="TomasGiftDrawer2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 1.0133, -2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.2933, 0.03)
-surface = ExtResource("14_planks")
+surface = ExtResource("13_planks")
 solid = false
 
 [node name="TomasGiftPull2" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 1.0133, -2.81)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 0.04, 0.05)
-surface = ExtResource("15_rust")
+surface = ExtResource("14_rust")
 solid = false
 
 [node name="TomasGift" type="Node3D" parent="Interactables"]
 position = Vector3(3, 0, -2.8)
-script = ExtResource("17_container")
-puzzle = ExtResource("16_maestranza_b")
-content_item_ids = PackedStringArray("maestranza_llave_armero", "handroll")
-counts = PackedInt32Array(1, 1)
+script = ExtResource("16_container")
+puzzle = ExtResource("15_maestranza_b")
+content_item_ids = PackedStringArray("handroll", "ammo_grenades")
+counts = PackedInt32Array(1, 4)
 reach = 1.8
-required_flag = "unlocked:maestranza_tomas_ayudado"
-locked_text = "Es la mesita de Tomás. Antes de revolver sus cosas, hay que ayudarlo."
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Resident" parent="Enemies" instance=ExtResource("19_infected")]
+[node name="Resident" parent="Enemies" instance=ExtResource("18_infected")]
 position = Vector3(0, 0.05, 0.3)
 rotation = Vector3(0, 0.6, 0)
-data = ExtResource("18_infected_wor")
+data = ExtResource("17_infected_wor")
 start_state = "corpse"
 
 [node name="LeoTomas" type="Marker3D" parent="."]
 position = Vector3(0.5, 0, -0.2)
-script = ExtResource("20_leo_hint")
-lines = PackedStringArray("Leo se sienta junto a la camilla y no se mueve.", "Leo: Primero ayudémoslo. El niño guarda algo del guardia de la garita.", "Leo: Usa el suero con Tomás; después revisa su mesita para tomar la llave del armero.")
+script = ExtResource("19_leo_hint")
+lines = PackedStringArray("Leo se sienta junto a la camilla y no se mueve.", "Leo: Háblale. Está asustado, pero vivo.", "Leo: Habla con Tomás y revisa su mesita; después abre el pestillo del atajo al patio.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -420,15 +415,6 @@ position = Vector3(0, 3.2, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 8
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 3, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 8
-script = ExtResource("22_flag_light")
-on_energy = 1.3
-required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -498,7 +484,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.22, 2.2, -3.1)
 mesh = SubResource("BoxMesh_4")
-material_override = ExtResource("23_window_glow")
+material_override = ExtResource("21_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.22, 1.65, -3.08)
@@ -545,7 +531,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(2.59, 2.2, -3.1)
 mesh = SubResource("BoxMesh_5")
-material_override = ExtResource("23_window_glow")
+material_override = ExtResource("21_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.59, 1.65, -3.08)
@@ -601,17 +587,17 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("24_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
 position = Vector3(-3.2, 0.35, 3)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="Cot0" parent="Props" instance=ExtResource("25_cot")]
+[node name="Cot0" parent="Props" instance=ExtResource("23_cot")]
 position = Vector3(-0.47, 0, -2.65)
 rotation = Vector3(0, -0.1465, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0.625)
-script = ExtResource("21_camera_zone")
+script = ExtResource("20_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -625,7 +611,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2, 1.35, 0.625)
-script = ExtResource("21_camera_zone")
+script = ExtResource("20_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")

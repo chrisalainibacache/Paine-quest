@@ -24,13 +24,10 @@
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="22_container"]
 [ext_resource type="Resource" path="res://data/puzzles/station_office_shelf.tres" id="23_station_offi"]
 [ext_resource type="Resource" path="res://data/puzzles/station_office_archive.tres" id="24_station_offi"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="25_note"]
-[ext_resource type="Resource" path="res://data/documents/station_fuse_inventory.tres" id="26_station_fuse"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="27_paper"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_a.png" id="28_blood_splatt"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="29_decal"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="30_damp_stain"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_splatter_a.png" id="25_blood_splatt"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="26_decal"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="27_damp_stain"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -945,137 +942,128 @@ reach = 1.3
 position = Vector3(-1.5, 0, 0.1)
 script = ExtResource("22_container")
 puzzle = ExtResource("24_station_offi")
-content_item_ids = PackedStringArray("fuse_station_b")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("ammo_9mm", "ammo_shells")
+counts = PackedInt32Array(12, 4)
 reach = 1.2
-
-[node name="OfficeInventory" type="Node3D" parent="Interactables"]
-position = Vector3(-0.5, 0.95, 0.7)
-script = ExtResource("25_note")
-document = ExtResource("26_station_fuse")
-reach = 1.4
-
-[node name="Paper" parent="Interactables/OfficeInventory" instance=ExtResource("27_paper")]
-rotation = Vector3(0, 0.2, 0)
 
 [node name="Decals" type="Node3D" parent="."]
 
-[node name="Stain0" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain0" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-4.2, 0.014, 2.2)
 rotation = Vector3(-1.5708, 0.2, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(1.1, 1.1)
 opacity = 0.9
 
-[node name="Stain1" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain1" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-3.2, 0.014, 1.5)
 rotation = Vector3(-1.5708, 1.1, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(0.8, 0.8)
 opacity = 0.65
 
-[node name="Stain2" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain2" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-2, 0.014, 0.1)
 rotation = Vector3(-1.5708, 2, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.3, 1.3)
 opacity = 0.9
 
-[node name="Stain3" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain3" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-1, 0.014, -0.8)
 rotation = Vector3(-1.5708, 3, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(0.9, 0.9)
 opacity = 0.65
 
-[node name="Stain4" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain4" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(0.4, 0.014, -1.5)
 rotation = Vector3(-1.5708, 4.1, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.2, 1.2)
 opacity = 0.9
 
-[node name="Stain5" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain5" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(1.4, 0.014, -2.4)
 rotation = Vector3(-1.5708, 5, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(0.8, 0.8)
 opacity = 0.65
 
-[node name="Stain6" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain6" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(2.5, 0.014, 1.1)
 rotation = Vector3(-1.5708, 0.5, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(1, 1)
 opacity = 0.9
 
-[node name="Stain7" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain7" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(3.5, 0.014, 0.4)
 rotation = Vector3(-1.5708, 1.5, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.4, 1.4)
 opacity = 0.65
 
-[node name="Stain8" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain8" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(4.2, 0.014, -1.8)
 rotation = Vector3(-1.5708, 2.5, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(0.9, 0.9)
 opacity = 0.9
 
-[node name="Stain9" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain9" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-4.4, 0.014, -2.5)
 rotation = Vector3(-1.5708, 3.5, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(1.3, 1.3)
 opacity = 0.65
 
-[node name="Stain10" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain10" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-3.1, 0.014, -3.2)
 rotation = Vector3(-1.5708, 4.5, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(0.8, 0.8)
 opacity = 0.9
 
-[node name="Stain11" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain11" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-1.6, 0.014, 2.4)
 rotation = Vector3(-1.5708, 5.5, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.1, 1.1)
 opacity = 0.65
 
-[node name="Stain12" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain12" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(0.2, 0.014, 2.6)
 rotation = Vector3(-1.5708, 0.8, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(0.9, 0.9)
 opacity = 0.9
 
-[node name="Stain13" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain13" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(1.8, 0.014, 2.1)
 rotation = Vector3(-1.5708, 1.8, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.2, 1.2)
 opacity = 0.65
 
-[node name="Stain14" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain14" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(3, 0.014, -2.9)
 rotation = Vector3(-1.5708, 2.8, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1, 1)
 opacity = 0.9
 
-[node name="Stain15" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain15" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(4.4, 0.014, 2.6)
 rotation = Vector3(-1.5708, 3.8, 0)
-texture = ExtResource("28_blood_splatt")
+texture = ExtResource("25_blood_splatt")
 size = Vector2(0.8, 0.8)
 opacity = 0.65
 
-[node name="Stain16" parent="Decals" instance=ExtResource("29_decal")]
+[node name="Stain16" parent="Decals" instance=ExtResource("26_decal")]
 position = Vector3(-2.6, 0.014, -1.8)
 rotation = Vector3(-1.5708, 4.8, 0)
-texture = ExtResource("30_damp_stain")
+texture = ExtResource("27_damp_stain")
 size = Vector2(1.4, 1.4)
 opacity = 0.9
 
@@ -1083,7 +1071,7 @@ opacity = 0.9
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("28_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -1097,7 +1085,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.5, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("28_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")

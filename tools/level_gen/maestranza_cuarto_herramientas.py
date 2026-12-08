@@ -1,6 +1,5 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mz import *
-import maestranza_luz  # luz de red: se enciende con el sello verde
 import math
 # Cuarto de herramientas (7 x 5, techo 4,2): ala C. Caja de herramientas con cartuchos y el diario de Jorge; el altillo (1,5 m) guarda un premio opcional.
 k = new_room("MaestranzaCuarto", "Cuarto de herramientas", 7.0, 5.0, 4.2, ambience="service_corridor", wall="bricks_wall", wainscot="rust")

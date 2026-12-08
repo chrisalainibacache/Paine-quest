@@ -5,5 +5,4 @@
 [resource]
 script = ExtResource("1_data")
 id = "station_safe"
-puzzle_type = 0
-code = "0712"
+puzzle_type = 3

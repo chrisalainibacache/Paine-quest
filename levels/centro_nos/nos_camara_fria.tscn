@@ -10,16 +10,14 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="8_door"]
 [ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="9_planks"]
 [ext_resource type="Resource" path="res://data/puzzles/nos_b3_armario_termico.tres" id="10_nos_b3_armar"]
-[ext_resource type="Resource" path="res://data/items/nos_llave_frio.tres" id="11_nos_llave_fr"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="12_container"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="13_examine_spot"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="14_cable_drum"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="15_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="16_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="17_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="18_rust"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="19_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="20_shelf_unit"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="11_container"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="12_examine_spot"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="13_cable_drum"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="14_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="15_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="16_rust"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="17_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="18_shelf_unit"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -417,29 +415,27 @@ outline_size = 0
 
 [node name="ThermalCabinet" type="Node3D" parent="Interactables"]
 position = Vector3(-2.7, 0, 2)
-script = ExtResource("12_container")
+script = ExtResource("11_container")
 puzzle = ExtResource("10_nos_b3_armar")
-content_item_ids = PackedStringArray("nos_llave_paso_atencion")
-counts = PackedInt32Array(1)
+content_item_ids = PackedStringArray("ammo_rockets", "handroll")
+counts = PackedInt32Array(2, 1)
 reach = 1.3
-key_item = ExtResource("11_nos_llave_fr")
-lock_id = "nos_armario_frio"
 
 [node name="ThermalNote" type="Node3D" parent="Interactables"]
 position = Vector3(-2.15, 0, 2.1)
-script = ExtResource("13_examine_spot")
+script = ExtResource("12_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Armario térmico. «LLAVE B — ATENCIÓN CLÍNICA». La cerradura tiene escarcha. Necesita la llave del frío de la enfermería.")
+lines = PackedStringArray("Armario térmico. La cerradura se partió con la escarcha.", "Alguien guardó aquí material de la escolta.")
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="Cable" parent="Props" instance=ExtResource("14_cable_drum")]
+[node name="Cable" parent="Props" instance=ExtResource("13_cable_drum")]
 position = Vector3(3.1, 0, -2.4)
 
 [node name="LeoCold" type="Marker3D" parent="."]
 position = Vector3(-1, 0, 0)
-script = ExtResource("15_leo_hint")
-lines = PackedStringArray("Leo olfatea el armario térmico, cubierto de escarcha.", "Leo: El frío guarda lo que importa.", "Leo: Abre el armario térmico con la llave del frío: adentro está la llave de paso B.")
+script = ExtResource("14_leo_hint")
+lines = PackedStringArray("Leo olfatea el armario térmico, cubierto de escarcha.", "Leo: La cerradura ya no sirve.", "Leo: Registra el armario térmico: hay cohetes y una curación.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -451,28 +447,20 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 8
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 3.6, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 8
-script = ExtResource("17_flag_light")
-on_energy = 1.3
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
 position = Vector3(-3.3, 0.55, -2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(0.7, 1.1, 0.05)
-surface = ExtResource("18_rust")
+surface = ExtResource("16_rust")
 solid = false
 
 [node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.3, 0.55, -2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(4.7, 1.1, 0.05)
-surface = ExtResource("18_rust")
+surface = ExtResource("16_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -507,7 +495,7 @@ solid = false
 position = Vector3(0, 0.55, 2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(7.3, 1.1, 0.05)
-surface = ExtResource("18_rust")
+surface = ExtResource("16_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -536,17 +524,17 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("19_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("17_extinguisher")]
 position = Vector3(-3.2, 0.35, 2.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("20_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("18_shelf_unit")]
 position = Vector3(1.0673, 0, 2.15)
 rotation = Vector3(0, 3.1894, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, -0.25)
-script = ExtResource("16_camera_zone")
+script = ExtResource("15_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_2")
@@ -560,7 +548,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2, 1.35, -0.25)
-script = ExtResource("16_camera_zone")
+script = ExtResource("15_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_3")

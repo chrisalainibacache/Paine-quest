@@ -16,15 +16,12 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="14_paper"]
 [ext_resource type="Resource" path="res://data/documents/nos_ficha_fecha_1.tres" id="15_nos_ficha_fe"]
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="16_soot"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_a2_codigo_fechas.tres" id="17_nos_a2_codig"]
-[ext_resource type="Script" path="res://levels/kit/interact/code_lock.gd" id="18_code_lock"]
-[ext_resource type="Resource" path="res://data/puzzles/nos_a2_cajon_custodia.tres" id="19_nos_a2_cajon"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="20_container"]
-[ext_resource type="Resource" path="res://data/documents/nos_asiento15_registro.tres" id="21_nos_asiento1"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="22_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="23_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="24_flag_light"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="25_extinguisher"]
+[ext_resource type="Resource" path="res://data/puzzles/nos_a2_cajon_custodia.tres" id="17_nos_a2_cajon"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="18_container"]
+[ext_resource type="Resource" path="res://data/documents/nos_asiento15_registro.tres" id="19_nos_asiento1"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="20_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="21_camera_zone"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -489,32 +486,19 @@ size = Vector3(0.22, 0.3, 0.06)
 surface = ExtResource("16_soot")
 solid = false
 
-[node name="DrawerLock" type="Node3D" parent="Interactables"]
-position = Vector3(0.65, 0, -2)
-script = ExtResource("18_code_lock")
-puzzle = ExtResource("17_nos_a2_codig")
-unlock_id = "nos_archivo_cajon"
-solved_text = "El pestillo se retrae. El cajón de custodia está abierto."
-failed_text = "La cerradura emite un tono grave."
-reach = 1.4
-
 [node name="CustodyDrawer" type="Node3D" parent="Interactables"]
 position = Vector3(1.5, 0, -2)
-script = ExtResource("20_container")
-puzzle = ExtResource("19_nos_a2_cajon")
-content_item_ids = PackedStringArray("nos_llave_paso_investigacion")
-counts = PackedInt32Array(1)
+script = ExtResource("18_container")
+puzzle = ExtResource("17_nos_a2_cajon")
+content_item_ids = PackedStringArray("ammo_rifle", "handroll")
+counts = PackedInt32Array(15, 1)
 reach = 1.3
-required_flag = "unlocked:nos_archivo_cajon"
-locked_text = "El cajón de custodia tiene cerradura numérica."
 
 [node name="Seat15" type="Node3D" parent="Interactables"]
 position = Vector3(1.4, 1.14, -2.65)
 script = ExtResource("12_note")
-document = ExtResource("21_nos_asiento1")
+document = ExtResource("19_nos_asiento1")
 reach = 1.4
-required_flag = "unlocked:nos_archivo_cajon"
-locked_text = "El cajón de custodia está cerrado con código."
 
 [node name="Paper" parent="Interactables/Seat15" instance=ExtResource("14_paper")]
 rotation = Vector3(0, 0, 0)
@@ -522,8 +506,8 @@ scale = Vector3(0.7, 0.7, 0.7)
 
 [node name="LeoArchive" type="Marker3D" parent="."]
 position = Vector3(0, 0, 0.5)
-script = ExtResource("22_leo_hint")
-lines = PackedStringArray("Leo se encarama al carro de fichas y mira el cajón de custodia.", "Leo: Una fecha no es lo mismo que la otra.", "Leo: Ingresa 1708: día y mes de la ficha de ingreso 17/08. Adentro está la llave de paso A.")
+script = ExtResource("20_leo_hint")
+lines = PackedStringArray("Leo se encarama al carro de fichas y mira el cajón de custodia.", "Leo: El cajón de custodia quedó abierto.", "Leo: Registra el cajón de custodia: hay balas y el registro del asiento 15.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -534,14 +518,6 @@ position = Vector3(0, 3.4, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 8
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 3.2, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 8
-script = ExtResource("24_flag_light")
-on_energy = 1.3
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -620,13 +596,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("25_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
 position = Vector3(-3.2, 0.35, 2.5)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)
-script = ExtResource("23_camera_zone")
+script = ExtResource("21_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_2")
@@ -640,7 +616,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2, 1.35, 0)
-script = ExtResource("23_camera_zone")
+script = ExtResource("21_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_3")

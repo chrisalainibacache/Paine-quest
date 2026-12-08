@@ -22,9 +22,8 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="20_infected_wor"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="21_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="22_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="23_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="24_rust"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="25_extinguisher"]
+[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="23_rust"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="24_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -765,7 +764,7 @@ position = Vector3(-1.8, 1, 3.2)
 position = Vector3(-1.8, 0, 2.5)
 script = ExtResource("17_examine_spot")
 reach = 1.4
-lines = PackedStringArray("Paz (radio): La llave de paso de Investigación está en el archivo, en el cajón de custodia. Tiene cerradura de código: busca las fechas de ingreso.")
+lines = PackedStringArray("Paz (radio): En el archivo está el registro de quien trajo esto en el tren. Léelo si quieres saber la verdad.")
 
 [node name="Enemies" type="Node3D" parent="."]
 
@@ -795,28 +794,20 @@ light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 9.5
 
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 4.2, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 9.5
-script = ExtResource("23_flag_light")
-on_energy = 1.3
-
 [node name="Detail" type="Node3D" parent="."]
 
 [node name="DadoMidN" type="StaticBody3D" parent="Detail"]
 position = Vector3(-4.3, 0.55, -3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(0.7, 1.1, 0.05)
-surface = ExtResource("24_rust")
+surface = ExtResource("23_rust")
 solid = false
 
 [node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.3, 0.55, -3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(6.7, 1.1, 0.05)
-surface = ExtResource("24_rust")
+surface = ExtResource("23_rust")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -851,7 +842,7 @@ solid = false
 position = Vector3(0, 0.55, 3.17)
 script = ExtResource("2_kit_block")
 size = Vector3(9.3, 1.1, 0.05)
-surface = ExtResource("24_rust")
+surface = ExtResource("23_rust")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -880,7 +871,7 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("25_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("24_extinguisher")]
 position = Vector3(-4.2, 0.35, 3)
 rotation = Vector3(0, 3.1416, 0)
 

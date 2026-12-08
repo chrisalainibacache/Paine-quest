@@ -35,8 +35,8 @@ k.door("DoorToStoreroom", (5.6, 0, 0.0), "res://levels/station/storeroom.tscn", 
        locked_text="Alguien trancó esta puerta con una barra, desde este lado. Para encerrar a alguien adentro.")
 k.door("door_pasillo_banos", (-4.0, 0, 1.0), "res://levels/station/banos.tscn", "from_service_corridor")
 k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maquinas.tscn", "from_service_corridor",
-       lock_id="station_power", requires_flag=True, one_way=True, one_way_origin=False,
-       locked_text="La compuerta eléctrica no tiene energía.")
+       lock_id="station_atajo_maquinas", one_way=True, one_way_origin=False,
+       one_way_locked_text="La compuerta está trabada desde el otro lado, en la sala de máquinas.")
 # La barra que atranca la puerta de la bodega se ve: dos tablones cruzados sobre la puerta que desaparecen al retirarlos.
 _bar = k.flag_toggle("BarricadeToggle", "unlocked:station_latch_removed", visible_when_set=False)
 k.block("BarricadeA", _bar, (5.42, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(0.5, 0, 0))
@@ -46,8 +46,21 @@ k.pickup("Handroll", (-1.7, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
 # Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
 k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
 k.pickup("Ammo", (3.9, 0.5, -0.62), "ammo_9mm", 10, rot=(0, 2.0, 0))
-k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables están arrancados a tirones.", "Aquí no hay fusibles."], reach=1.1)
-k.examine("Lockers", (-2.4, 0, -0.3), ["Casilleros del personal. Todos con candado.", "De uno se asoma la manga de un uniforme con sangre."], reach=1.0)
+k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables están arrancados a tirones."], reach=1.1)
+# El casillero de don Héctor (el segundo): candado de cuatro números = la hora en que volvieron los pasajeros (7:12 → 0712).
+# Pistas: el papel de Rosa sobre la caja fuerte, el libro de la boletería y el reloj detenido de la sala de espera.
+k.code_lock("LockerCode", (-2.4, 0, -0.3), "station_locker_code", reach=1.0,
+            failed_text="El candado no cede. Son cuatro números: una hora.",
+            solved_text="Clic. El candado del casillero de don Héctor se abre.")
+with k.untracked():
+    k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("assault_rifle", "ammo_rifle"), counts=(1, 45),
+                required_flag="puzzle:station_locker_code:code_solved", reach=1.1,
+                locked_text="El casillero de don Héctor tiene un candado de cuatro números.")
+    k.label("HectorTag", "Interactables", (-2.72, 1.62, -0.52), "H. SOTO", 14, (0.92, 0.85, 0.6))
+k.leo_hint("LeoLocker", (-2.0, 0, 0.3), [
+    "Leo: Ese casillero dice H. SOTO. Era de don Héctor, el guardia.",
+    "Leo: Rosa le dejó un papel sobre la caja fuerte de la boletería. Ahí dice cuál es la clave.",
+    "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712."], show_if="found:pistol", hide_if="puzzle:station_locker:container_searched")
 # Un solo infectado común finge estar muerto; el resto es vestigio ambiental.
 k.infected("Lying", (1.2, 0.05, 0.25), yaw=1.3, state="lying", kind="infected_police")
 # Calcomanías.

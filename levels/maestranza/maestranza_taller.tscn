@@ -13,31 +13,30 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="11_field_radio"]
 [ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="12_iron_green"]
 [ext_resource type="Material" path="res://levels/kit/materials/safety_yellow.tres" id="13_safety_yello"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_c6_tablero.tres" id="14_maestranza_c"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="15_fuse_box"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="16_note"]
-[ext_resource type="Resource" path="res://data/documents/maestranza_maintenance_report.tres" id="17_maestranza_m"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="18_paper"]
-[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="19_planks"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_c1_incidencias.tres" id="20_maestranza_c"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="21_container"]
-[ext_resource type="Resource" path="res://data/puzzles/maestranza_c2_componentes.tres" id="22_maestranza_c"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="23_examine_spot"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="24_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="25_ammo_rifle"]
-[ext_resource type="Resource" path="res://data/enemies/infected_heavy.tres" id="26_infected_hea"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="14_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="15_note"]
+[ext_resource type="Resource" path="res://data/documents/maestranza_maintenance_report.tres" id="16_maestranza_m"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="17_paper"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="18_planks"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_c1_incidencias.tres" id="19_maestranza_c"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="20_container"]
+[ext_resource type="Resource" path="res://data/puzzles/maestranza_c2_componentes.tres" id="21_maestranza_c"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="22_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="23_ammo_rifle"]
+[ext_resource type="Resource" path="res://data/items/ammo_grenades.tres" id="24_ammo_grenade"]
+[ext_resource type="Resource" path="res://data/items/grenade_launcher.tres" id="25_grenade_laun"]
+[ext_resource type="Resource" path="res://data/enemies/infected_soldier.tres" id="26_infected_sol"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="27_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_soldier.tres" id="28_infected_sol"]
+[ext_resource type="Resource" path="res://data/enemies/infected_heavy.tres" id="28_infected_hea"]
 [ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="29_infected_fir"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="33_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="35_oil_barrel"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="36_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="37_cable_drum"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="38_crate"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="32_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="33_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="34_oil_barrel"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="35_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="36_cable_drum"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="37_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -453,21 +452,17 @@ solid = false
 
 [node name="MainBoard" type="Node3D" parent="Interactables"]
 position = Vector3(3.8, 0, 3.9)
-script = ExtResource("15_fuse_box")
-puzzle = ExtResource("14_maestranza_c")
+script = ExtResource("14_examine_spot")
 reach = 1.5
-unlock_id = "maestranza_sello_verde"
-prompt = "INSTALAR FUSIBLE"
-missing_text = "El tablero tiene un portafusible vacío. Falta el fusible: debe estar en el cajón de componentes del taller."
-solved_text = "El fusible entra con un chasquido. Las luces del taller parpadean y la impresora del tablero saca la autorización de patio: SELLO VERDE."
+lines = PackedStringArray("El tablero eléctrico del taller está quemado. Huele a plástico derretido.")
 
 [node name="MaintenanceReport" type="Node3D" parent="Interactables"]
 position = Vector3(-3.4, 0.9, -2)
-script = ExtResource("16_note")
-document = ExtResource("17_maestranza_m")
+script = ExtResource("15_note")
+document = ExtResource("16_maestranza_m")
 reach = 1.4
 
-[node name="Paper" parent="Interactables/MaintenanceReport" instance=ExtResource("18_paper")]
+[node name="Paper" parent="Interactables/MaintenanceReport" instance=ExtResource("17_paper")]
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
@@ -483,7 +478,7 @@ surface = ExtResource("7_metal")
 position = Vector3(-6.85, 0.3467, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.03, 0.2933, 0.8)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="IncidentDrawerPull0" type="StaticBody3D" parent="Furniture"]
@@ -497,7 +492,7 @@ solid = false
 position = Vector3(-6.85, 0.68, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.03, 0.2933, 0.8)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="IncidentDrawerPull1" type="StaticBody3D" parent="Furniture"]
@@ -511,7 +506,7 @@ solid = false
 position = Vector3(-6.85, 1.0133, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.03, 0.2933, 0.8)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="IncidentDrawerPull2" type="StaticBody3D" parent="Furniture"]
@@ -532,10 +527,10 @@ outline_size = 0
 
 [node name="IncidentDrawer" type="Node3D" parent="Interactables"]
 position = Vector3(-6.5, 0, -0.8)
-script = ExtResource("21_container")
-puzzle = ExtResource("20_maestranza_c")
+script = ExtResource("20_container")
+puzzle = ExtResource("19_maestranza_c")
 content_item_ids = PackedStringArray("ammo_9mm")
-counts = PackedInt32Array(8)
+counts = PackedInt32Array(15)
 reach = 1.3
 
 [node name="ComponentDrawerBody" type="StaticBody3D" parent="Furniture"]
@@ -548,7 +543,7 @@ surface = ExtResource("7_metal")
 position = Vector3(-6.4, 0.3467, 4.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.2933, 0.03)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="ComponentDrawerPull0" type="StaticBody3D" parent="Furniture"]
@@ -562,7 +557,7 @@ solid = false
 position = Vector3(-6.4, 0.68, 4.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.2933, 0.03)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="ComponentDrawerPull1" type="StaticBody3D" parent="Furniture"]
@@ -576,7 +571,7 @@ solid = false
 position = Vector3(-6.4, 1.0133, 4.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.2933, 0.03)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 solid = false
 
 [node name="ComponentDrawerPull2" type="StaticBody3D" parent="Furniture"]
@@ -597,43 +592,57 @@ outline_size = 0
 
 [node name="ComponentDrawer" type="Node3D" parent="Interactables"]
 position = Vector3(-6.4, 0, 4)
-script = ExtResource("21_container")
-puzzle = ExtResource("22_maestranza_c")
-content_item_ids = PackedStringArray("maestranza_fusible_a")
-counts = PackedInt32Array(1)
+script = ExtResource("20_container")
+puzzle = ExtResource("21_maestranza_c")
+content_item_ids = PackedStringArray("ammo_grenades")
+counts = PackedInt32Array(4)
 reach = 1.3
 
 [node name="PowerPanel" type="Node3D" parent="Interactables"]
 position = Vector3(3, 0, 3.2)
-script = ExtResource("23_examine_spot")
+script = ExtResource("14_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El cable amarillo termina en el tablero azul. Un solo portafusible vacío, rotulado «CIRCUITO A — TALLER».", "Una etiqueta pegada abajo: «Repuestos en el cajón de COMPONENTES. Sin luz no hay autorización de patio».")
+lines = PackedStringArray("El cable amarillo termina en el tablero quemado.", "Aquí no vuelve la luz. Mejor seguir.")
 
 [node name="RifleAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(1.2, 0, 2.8)
-script = ExtResource("24_pickup")
-item = ExtResource("25_ammo_rifle")
-count = 10
+script = ExtResource("22_pickup")
+item = ExtResource("23_ammo_rifle")
+count = 15
 model_rotation = Vector3(0, 0, 0)
 
 [node name="Grenades" type="Node3D" parent="Interactables"]
 position = Vector3(5.4, 0, 2.8)
-script = ExtResource("24_pickup")
-item = ExtResource("25_ammo_rifle")
-count = 10
+script = ExtResource("22_pickup")
+item = ExtResource("24_ammo_grenade")
+count = 6
 model_rotation = Vector3(0, 0, 0)
 
+[node name="GrenadeLauncher" type="Node3D" parent="Interactables"]
+position = Vector3(4.6, 0, 2.1)
+script = ExtResource("22_pickup")
+item = ExtResource("25_grenade_laun")
+count = 1
+model_rotation = Vector3(0, 0.6, 0)
+sets_flag = "found:grenade_launcher"
+
 [node name="Enemies" type="Node3D" parent="."]
+
+[node name="DeadSoldier" parent="Enemies" instance=ExtResource("27_infected")]
+position = Vector3(5.4, 0.05, 1.6)
+rotation = Vector3(0, 2.8, 0)
+data = ExtResource("26_infected_sol")
+start_state = "corpse"
 
 [node name="Heavy" parent="Enemies" instance=ExtResource("27_infected")]
 position = Vector3(0.8, 0.05, 0)
 rotation = Vector3(0, 1.5, 0)
-data = ExtResource("26_infected_hea")
+data = ExtResource("28_infected_hea")
 
 [node name="Soldier" parent="Enemies" instance=ExtResource("27_infected")]
 position = Vector3(4.8, 0.05, -0.6)
 rotation = Vector3(0, 2.2, 0)
-data = ExtResource("28_infected_sol")
+data = ExtResource("26_infected_sol")
 
 [node name="Mechanic" parent="Enemies" instance=ExtResource("27_infected")]
 position = Vector3(-3, 0.05, 0)
@@ -643,7 +652,7 @@ data = ExtResource("29_infected_fir")
 [node name="LeoPanel" type="Marker3D" parent="."]
 position = Vector3(2.7, 0, 2.2)
 script = ExtResource("30_leo_hint")
-lines = PackedStringArray("Leo mira el tablero y el cajón de componentes.", "Leo: El tablero tiene un portafusible vacío.", "Leo: Registra el cajón de COMPONENTES para sacar el fusible y ponlo en el tablero eléctrico.")
+lines = PackedStringArray("Leo mira al soldado tirado junto al tablero.", "Leo: Ese soldado traía un lanzagranadas.", "Leo: Recoge el lanzagranadas del suelo, junto al soldado, y las granadas de al lado.")
 
 [node name="Balcony" type="Node3D" parent="."]
 
@@ -651,7 +660,7 @@ lines = PackedStringArray("Leo mira el tablero y el cajón de componentes.", "Le
 position = Vector3(-3.5, 2.69, -3.85)
 script = ExtResource("2_kit_block")
 size = Vector3(7, 0.22, 2.1)
-surface = ExtResource("19_planks")
+surface = ExtResource("18_planks")
 
 [node name="MezzanineBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.5, 2.48, -3.85)
@@ -1051,8 +1060,8 @@ solid = false
 
 [node name="MezzanineAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(-5.5, 2.8, -3.8)
-script = ExtResource("24_pickup")
-item = ExtResource("25_ammo_rifle")
+script = ExtResource("22_pickup")
+item = ExtResource("23_ammo_rifle")
 count = 10
 model_rotation = Vector3(0, 0, 0)
 
@@ -1065,15 +1074,6 @@ position = Vector3(0, 5.8, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 0.9
 omni_range = 13.25
-
-[node name="PowerLamp" type="OmniLight3D" parent="Lights"]
-position = Vector3(0, 5.6, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 0.0
-omni_range = 13.25
-script = ExtResource("32_flag_light")
-on_energy = 1.3
-required_flag = "unlocked:maestranza_sello_verde"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -1143,7 +1143,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-4.32, 2.2, -4.6)
 mesh = SubResource("BoxMesh_9")
-material_override = ExtResource("33_window_glow")
+material_override = ExtResource("32_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-4.32, 1.65, -4.58)
@@ -1190,7 +1190,7 @@ solid = false
 [node name="Window1" type="MeshInstance3D" parent="Detail"]
 position = Vector3(0.72, 2.2, -4.6)
 mesh = SubResource("BoxMesh_10")
-material_override = ExtResource("33_window_glow")
+material_override = ExtResource("32_window_glow")
 
 [node name="Sill1" type="StaticBody3D" parent="Detail"]
 position = Vector3(0.72, 1.65, -4.58)
@@ -1237,7 +1237,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(5.04, 2.2, -4.6)
 mesh = SubResource("BoxMesh_11")
-material_override = ExtResource("33_window_glow")
+material_override = ExtResource("32_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(5.04, 1.65, -4.58)
@@ -1293,27 +1293,27 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("34_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("33_extinguisher")]
 position = Vector3(-6.7, 0.35, 4.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="Fill0" parent="Props" instance=ExtResource("35_oil_barrel")]
+[node name="Fill0" parent="Props" instance=ExtResource("34_oil_barrel")]
 position = Vector3(6.95, 0, -4)
 rotation = Vector3(0, -1.7507, 0)
 
-[node name="Fill1" parent="Props" instance=ExtResource("36_shelf_unit")]
+[node name="Fill1" parent="Props" instance=ExtResource("35_shelf_unit")]
 position = Vector3(6.95, 0, -2.85)
 rotation = Vector3(0, -1.6187, 0)
 
-[node name="Fill2" parent="Props" instance=ExtResource("37_cable_drum")]
+[node name="Fill2" parent="Props" instance=ExtResource("36_cable_drum")]
 position = Vector3(6.95, 0, -1.7)
 rotation = Vector3(0, -1.4545, 0)
 
-[node name="Fill3" parent="Props" instance=ExtResource("38_crate")]
+[node name="Fill3" parent="Props" instance=ExtResource("37_crate")]
 position = Vector3(6.95, 0, -0.55)
 rotation = Vector3(0, -1.444, 0)
 
-[node name="Fill4" parent="Props" instance=ExtResource("34_extinguisher")]
+[node name="Fill4" parent="Props" instance=ExtResource("33_extinguisher")]
 position = Vector3(6.95, 0, 4.05)
 rotation = Vector3(0, -1.6485, 0)
 

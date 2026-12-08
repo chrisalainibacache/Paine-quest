@@ -12,26 +12,21 @@
 [ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="10_iron_green"]
 [ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="11_planks"]
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="12_door"]
-[ext_resource type="Resource" path="res://data/puzzles/station_fuses.tres" id="13_station_fuse"]
-[ext_resource type="Script" path="res://levels/kit/interact/fuse_box.gd" id="14_fuse_box"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="15_examine_spot"]
-[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="16_paint_red"]
-[ext_resource type="Resource" path="res://data/puzzles/station_machine_cache.tres" id="17_station_mach"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="18_container"]
-[ext_resource type="Script" path="res://levels/kit/flag_toggle.gd" id="19_flag_toggle"]
-[ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="20_flag_light"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="21_leo_hint"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/workbench.tscn" id="23_workbench"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="24_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="25_oil_barrel"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="26_cable_drum"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/tire.tscn" id="27_tire"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/ladder.tscn" id="28_ladder"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="29_crate"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="30_hanging_lamp"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="32_flicker_ligh"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="13_examine_spot"]
+[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="14_paint_red"]
+[ext_resource type="Resource" path="res://data/puzzles/station_machine_cache.tres" id="15_station_mach"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="16_container"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="17_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/workbench.tscn" id="18_workbench"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="19_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="20_oil_barrel"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="21_cable_drum"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/tire.tscn" id="22_tire"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/ladder.tscn" id="23_ladder"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="24_crate"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="25_hanging_lamp"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="26_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="27_flicker_ligh"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -43,19 +38,10 @@ fog_enabled = true
 fog_light_color = Color(0.035, 0.045, 0.06, 1)
 fog_density = 0.07
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(1, 0.85, 0.55, 1)
-emission_enabled = true
-emission = Color(1, 0.85, 0.55, 1)
-emission_energy_multiplier = 2.2
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-size = Vector3(0.3, 0.14, 0.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
 size = Vector3(5.5, 3.3, 9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(4.7, 3.3, 9)
 
 [node name="MachineRoom" type="Node3D"]
@@ -640,11 +626,9 @@ script = ExtResource("12_door")
 reach = 1.3
 target_room = "res://levels/station/service_corridor.tscn"
 target_spawn = "from_machine_room"
-lock_id = "station_power"
-locked_text = "La compuerta eléctrica no libera el pestillo. El tablero necesita dos fusibles de 10 A."
+lock_id = "station_atajo_maquinas"
 one_way = true
 one_way_origin = true
-requires_flag = true
 
 [node name="Spawns" type="Node3D" parent="."]
 
@@ -662,16 +646,13 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="FuseBoard" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, -3.25)
-script = ExtResource("14_fuse_box")
-puzzle = ExtResource("13_station_fuse")
+script = ExtResource("13_examine_spot")
 reach = 1.5
-unlock_id = "station_power"
-solved_text = "Los dos fusibles encajan. Bajo el interruptor: el tablero zumba y se encienden los focos de servicio."
-missing_text = "Dos portafusibles vacíos. Placa: “Señales — 2 × 10 A”."
+lines = PackedStringArray("El tablero de señales. Los portafusibles están negros, derretidos.", "Esto no vuelve a funcionar. Mejor así: nadie va a mandar trenes.")
 
 [node name="Transformer" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, -2.4)
-script = ExtResource("15_examine_spot")
+script = ExtResource("13_examine_spot")
 reach = 1.4
 lines = PackedStringArray("Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto.")
 
@@ -681,7 +662,7 @@ lines = PackedStringArray("Un transformador de señales.", "La carcasa está cal
 position = Vector3(-2.8, 0.17, -1.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.34, 0.3)
-surface = ExtResource("16_paint_red")
+surface = ExtResource("14_paint_red")
 
 [node name="MachineCacheLid" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-3.16, 0, -1.6)
@@ -706,38 +687,11 @@ solid = false
 
 [node name="MachineCache" type="Node3D" parent="Interactables"]
 position = Vector3(-2.8, 0, -1.6)
-script = ExtResource("18_container")
-puzzle = ExtResource("17_station_mach")
-content_item_ids = PackedStringArray("ammo_9mm")
-counts = PackedInt32Array(5)
+script = ExtResource("16_container")
+puzzle = ExtResource("15_station_mach")
+content_item_ids = PackedStringArray("ammo_9mm", "ammo_rifle")
+counts = PackedInt32Array(10, 15)
 reach = 1.3
-required_flag = "unlocked:station_power"
-locked_text = "La caja del transformador tiene chapa eléctrica. Sin energía no suelta."
-
-[node name="ServiceBulbToggle" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
-script = ExtResource("19_flag_toggle")
-flag = "unlocked:station_power"
-
-[node name="ServiceBulb" type="MeshInstance3D" parent="Interactables/ServiceBulbToggle"]
-position = Vector3(0, 2.9, -3)
-mesh = SubResource("BoxMesh_3")
-material_override = SubResource("StandardMaterial3D_2")
-
-[node name="ServiceBulbLight" type="OmniLight3D" parent="Interactables/ServiceBulbToggle"]
-position = Vector3(0, 2.6, -2.6)
-light_color = Color(1, 0.8, 0.5, 1)
-light_energy = 1.1
-omni_range = 5
-script = ExtResource("20_flag_light")
-required_flag = "unlocked:station_power"
-on_energy = 1.1
-
-[node name="LeoFuses" type="Marker3D" parent="."]
-position = Vector3(0, 0, -3.2)
-script = ExtResource("21_leo_hint")
-lines = PackedStringArray("Leo: Ese tablero está muerto, Isabella. Le faltan dos piezas.", "Leo: Raúl escribió que escondió fusibles. Uno en su escritorio y otro en la bodega.", "Leo: El cajón del escritorio del jefe y el cajón de la mesa de la bodega. Pon los dos aquí.")
-hide_if_flag = "unlocked:station_power"
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -818,46 +772,46 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("17_extinguisher")]
 position = Vector3(-3.7, 0.35, 3.5)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="Workbench" parent="Props" instance=ExtResource("23_workbench")]
+[node name="Workbench" parent="Props" instance=ExtResource("18_workbench")]
 position = Vector3(-3.4, 0, 2.8)
 
-[node name="ShelfA" parent="Props" instance=ExtResource("24_shelf_unit")]
+[node name="ShelfA" parent="Props" instance=ExtResource("19_shelf_unit")]
 position = Vector3(-1.7, 0, 3.35)
 
-[node name="ShelfB" parent="Props" instance=ExtResource("24_shelf_unit")]
+[node name="ShelfB" parent="Props" instance=ExtResource("19_shelf_unit")]
 position = Vector3(2.8, 0, 2.8)
 
-[node name="OilBarrel" parent="Props" instance=ExtResource("25_oil_barrel")]
+[node name="OilBarrel" parent="Props" instance=ExtResource("20_oil_barrel")]
 position = Vector3(-3.7, 0, -1.8)
 
-[node name="CableDrum" parent="Props" instance=ExtResource("26_cable_drum")]
+[node name="CableDrum" parent="Props" instance=ExtResource("21_cable_drum")]
 position = Vector3(-4, 0, -3.4)
 
-[node name="Tire" parent="Props" instance=ExtResource("27_tire")]
+[node name="Tire" parent="Props" instance=ExtResource("22_tire")]
 position = Vector3(-3.4, 0, -1)
 
-[node name="Ladder" parent="Props" instance=ExtResource("28_ladder")]
+[node name="Ladder" parent="Props" instance=ExtResource("23_ladder")]
 position = Vector3(3.6, 0, -2.8)
 
-[node name="CrateA" parent="Props" instance=ExtResource("29_crate")]
+[node name="CrateA" parent="Props" instance=ExtResource("24_crate")]
 position = Vector3(3.1, 0, -1.9)
 
-[node name="CrateB" parent="Props" instance=ExtResource("29_crate")]
+[node name="CrateB" parent="Props" instance=ExtResource("24_crate")]
 position = Vector3(3.1, 0.9, -1.9)
 
-[node name="LampA" parent="Props" instance=ExtResource("30_hanging_lamp")]
+[node name="LampA" parent="Props" instance=ExtResource("25_hanging_lamp")]
 position = Vector3(-1.8, 2.7, 0.5)
 
-[node name="LampB" parent="Props" instance=ExtResource("30_hanging_lamp")]
+[node name="LampB" parent="Props" instance=ExtResource("25_hanging_lamp")]
 position = Vector3(1.8, 2.7, 0.5)
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("22_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("17_extinguisher")]
 position = Vector3(4, 0, -2.8)
 
 [node name="Cameras" type="Node3D" parent="."]
@@ -873,21 +827,21 @@ position = Vector3(3, 2.5, -2.5)
 light_color = Color(0.58, 0.72, 1, 1)
 light_energy = 0.75
 omni_range = 4
-script = ExtResource("32_flicker_ligh")
+script = ExtResource("27_flicker_ligh")
 
 [node name="MachineEmergency" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 2.2, 0)
 light_color = Color(0.65, 0.08, 0.05, 1)
 light_energy = 0.5
 omni_range = 3
-script = ExtResource("32_flicker_ligh")
+script = ExtResource("27_flicker_ligh")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.2, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_4")
+shape = SubResource("BoxShape3D_2")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(6, 1.05, -2.7)
@@ -898,10 +852,10 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2.65, 1.35, 0)
-script = ExtResource("31_camera_zone")
+script = ExtResource("26_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_5")
+shape = SubResource("BoxShape3D_3")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(-5.85, 0.45, 3.3)
