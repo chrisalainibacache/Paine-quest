@@ -165,7 +165,7 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
             for pickup: Pickup in room.find_children("*", "Pickup", true, false):
                 if pickup.item == null:
                     continue
-                if pickup.item.kind == ItemData.Kind.KEY:
+                if pickup.item.kind == ItemData.Kind.KEY and not keys.has(pickup.item.id):
                     keys[pickup.item.id] = true
                     changed = true
                 elif pickup.item.kind == ItemData.Kind.WEAPON and pickup.item.weapon != null:
