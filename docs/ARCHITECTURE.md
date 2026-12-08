@@ -55,6 +55,7 @@ necesitan el árbol registran su instancia al iniciar.
 | `GameState` | estático | Mochila, arma equipada, notas, banderas, salud, cargador, sala actual. |
 | `GraphicsSettings` | estático | Modo gráfico Retro/Moderno (`user://ajustes.cfg`). `apply(nodo)` cambia materiales `ps1_surface` ↔ `modern_surface`, filtrado de texturas, ambiente (tonemap, glow), sombra en la luz más fuerte, MSAA y el filtro PS1 (grupo `ps1_filter`). Lo llaman `SceneLoader` al cargar cada sala y el botón `ui/graphics_toggle.gd`. |
 | `Inventory` | clase | 16 casillas con apilado; se serializa a rutas de recursos. |
+| `PuzzleState` | helper estático | Guarda progreso de códigos, fusibles, secuencias de palancas y contenedores como banderas `puzzle:<id>:...` dentro de `GameState`; no mantiene una base de datos aparte. |
 | `SaveSystem` | estático | Guarda/carga `GameState` en `user://partida.json` (una ranura manual). |
 | `SessionResume` | helper estático (`systems/session_resume.gd`, no autoload) | Snapshot temporal Android en `user://session_resume.json`; independiente del guardado manual. |
 | `SceneLoader` | nodo en `Main` | Cambia de sala: fundido, descarga, instancia, ubica a Isabella y Leo, elige cámara. |
@@ -138,3 +139,8 @@ infectados en salas ya publicadas** (se perdería lo guardado).
 - `class_name` solo en clases reutilizables de verdad (`Room`, `Door`, `ItemData`...).
 - Comentarios en español, breves, explicando el *por qué*.
 - Indentación con 4 espacios (sin tabs).
+
+
+## Preguntas abiertas
+
+- La documentación de capítulo 4 menciona un contador de sellos en `GameState` que produce `unlocked:maestranza_dos_sellos` y `unlocked:maestranza_tres_sellos`. En el `systems/game_state.gd` revisado no aparece ese contador ni un método equivalente. Confirmar si esa mecánica está pendiente, vive en otro módulo o la documentación de zona quedó desactualizada antes de describirla como comportamiento implementado.
