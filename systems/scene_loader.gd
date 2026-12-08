@@ -65,7 +65,6 @@ func enter_first_room() -> void:
     await _settle()
     await _play_opening()
     await _fade_to(0.0)
-    _announce_place()
     await _play_intro()
 
 
@@ -92,14 +91,7 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     player.controls_locked = false
     await _fade_to(0.0)
     busy = false
-    _announce_place()
     await _play_intro()
-
-
-## Cartel con el nombre del lugar al entrar a una sala.
-func _announce_place() -> void:
-    if room != null and not room.room_name.is_empty():
-        get_tree().call_group("hud", "show_place", room.room_name)
 
 
 func _end_chapter(chapter: int) -> void:

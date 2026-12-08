@@ -92,30 +92,6 @@ func _on_help_tapped() -> void:
         leo.explain_news()
 
 
-## Cartel con el nombre del lugar: entra, se queda un rato y se apaga.
-func show_place(place: String) -> void:
-    var label := get_node_or_null("PlaceBanner") as Label
-    if label == null:
-        label = Label.new()
-        label.name = "PlaceBanner"
-        label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-        label.offset_top = 16.0
-        label.offset_bottom = 60.0
-        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        label.add_theme_font_size_override("font_size", 26)
-        label.add_theme_color_override("font_color", Color(0.93, 0.88, 0.75))
-        label.add_theme_color_override("font_outline_color", Color(0.03, 0.03, 0.03))
-        label.add_theme_constant_override("outline_size", 8)
-        add_child(label)
-    label.text = place.to_upper()
-    label.modulate.a = 0.0
-    var tween := create_tween()
-    tween.tween_property(label, "modulate:a", 1.0, 0.5)
-    tween.tween_interval(2.4)
-    tween.tween_property(label, "modulate:a", 0.0, 0.9)
-
-
 ## Aviso chico y discreto del último uso (sirve para ver si un toque llegó).
 func _on_used(target: Interactable) -> void:
     var label := get_node_or_null("UseNotice") as Label
