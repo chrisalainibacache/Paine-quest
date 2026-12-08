@@ -38,6 +38,8 @@ func _ready() -> void:
     reward_continue_button.visible = false
     reward_continue_button.pressed.connect(_offer_rewarded_continue)
     _create_help_button()
+    get_viewport().size_changed.connect(_apply_safe_area)
+    _apply_safe_area()
 
 
 func bind(new_player: Player) -> void:
@@ -71,6 +73,7 @@ func _create_help_button() -> void:
     _help_button.name = "HelpButton"
     _help_button.text = "AYUDA"
     _help_button.custom_minimum_size = Vector2(116, 64)
+    _help_button.size = _help_button.custom_minimum_size
     _help_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
     _help_button.anchor_left = 1.0
     _help_button.anchor_right = 1.0
@@ -90,6 +93,39 @@ func _on_help_tapped() -> void:
     var leo: Node = get_tree().get_first_node_in_group("leo")
     if leo != null and leo.has_news():
         leo.explain_news()
+
+
+func _safe_area_rect() -> Rect2:
+    var viewport_size := get_viewport().get_visible_rect().size
+    var window_size := DisplayServer.window_get_size()
+    if window_size.x <= 0 or window_size.y <= 0:
+        return Rect2(Vector2.ZERO, viewport_size)
+    var physical_safe := DisplayServer.get_display_safe_area()
+    var scale := viewport_size / Vector2(window_size)
+    var safe := Rect2(Vector2(physical_safe.position) * scale, Vector2(physical_safe.size) * scale)
+    return safe.intersection(Rect2(Vector2.ZERO, viewport_size))
+
+
+func _apply_safe_area() -> void:
+    var safe := _safe_area_rect()
+    var bottom := safe.end.y
+    var right := safe.end.x
+    _place_control(aim_button, Vector2(safe.position.x + 118.0, bottom - 452.0))
+    _place_control(fire_button, Vector2(right - 208.0, bottom - 208.0))
+    _place_control(action_button, Vector2(right - 208.0, bottom - 208.0))
+    _place_control($BagButton, Vector2(right - 132.0, safe.position.y + 20.0))
+    _place_control(ammo_label, Vector2(right - 250.0, bottom - 270.0))
+    _place_control(condition_label, safe.position + Vector2(28.0, 20.0))
+    if _help_button:
+        _place_control(_help_button, Vector2(right - 260.0, safe.position.y + 38.0))
+    var stick := get_node_or_null("VirtualStick")
+    if stick != null:
+        stick.call("set_safe_rect", safe)
+
+
+func _place_control(control: Control, top_left: Vector2) -> void:
+    control.set_anchors_preset(Control.PRESET_TOP_LEFT)
+    control.position = top_left
 
 
 ## Aviso chico y discreto del último uso (sirve para ver si un toque llegó).
