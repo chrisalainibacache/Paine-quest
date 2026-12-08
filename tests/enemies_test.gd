@@ -12,9 +12,9 @@ var stage: Node3D
 
 func _run() -> void:
     GameState.new_game()
-    _retarget_name_contract()
     stage = Node3D.new()
     root.add_child(stage)
+    await _retarget_name_contract()
     var previous := GraphicsSettings.is_modern()
     for modern in [true, false]:
         GraphicsSettings.set_modern(modern)
