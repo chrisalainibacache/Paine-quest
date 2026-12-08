@@ -125,6 +125,7 @@ func _check_room(path: String) -> void:
 func _check_chapter_flow(chapter: int, dir: String, start_room: String,
         needed_key: String, weapon_id: String) -> void:
     var saved_flags := GameState.flags.duplicate()
+    var saved_revision := GameState.progress_revision
     GameState.flags.clear()
     var reached := {start_room: true}
     var keys := {}
@@ -196,7 +197,7 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                         weapons[stored.id] = true
 
             for door: Door in room.find_children("*", "Door", true, false):
-                if door.target_room.is_empty() or reached.has(door.target_room):
+                if door.target_room.is_empty():
                     continue
                 var lock_key := door._lock_key()
                 if door.one_way and not door.one_way_origin \
@@ -210,6 +211,8 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                     GameState.set_flag("one_way_open:" + lock_key)
                 if door.key_item != null and door.key_item.id == needed_key:
                     key_lock_opened = true
+                if reached.has(door.target_room):
+                    continue
                 reached[door.target_room] = true
                 changed = true
             room.free()
@@ -228,6 +231,7 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
     _check(exit_found and keys.has(needed_key) and weapons.has(weapon_id),
         "capítulo %d: llave → puerta → arma → salida se puede completar sin saltos" % chapter)
     GameState.flags = saved_flags
+    GameState.progress_revision = saved_revision
 
 
 ## P12-d: la sala de prueba existe fuera de los capítulos y contiene todas las mecánicas.
