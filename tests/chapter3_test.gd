@@ -10,7 +10,7 @@ const ROOMS := ["bridge", "checkpoint", "station", "warehouse", "field", "vineya
 
 func _run() -> void:
     GameState.new_game()
-    _seals_exist()
+    await _seals_exist()
     _reachability()
     _radio_in_any_order()
     _finish()
