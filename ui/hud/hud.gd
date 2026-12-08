@@ -121,6 +121,8 @@ func _apply_safe_area() -> void:
     _place_control($BagButton, Vector2(right - 132.0, safe.position.y + 20.0))
     _place_control(ammo_label, Vector2(right - 250.0, bottom - 270.0))
     _place_control(condition_label, safe.position + Vector2(28.0, 20.0))
+    _place_control($UseNotice, Vector2(safe.position.x + 24.0,
+        bottom - $UseNotice.size.y - 24.0))
     if _help_button:
         _place_control(_help_button, Vector2(right - 260.0, safe.position.y + 38.0))
     var stick := get_node_or_null("VirtualStick")
