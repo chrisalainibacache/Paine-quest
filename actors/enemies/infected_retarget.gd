@@ -69,7 +69,13 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
     for source_bone: String in source_to_target:
         var target_bone: String = source_to_target[source_bone]
         if skeleton.find_bone(target_bone) >= 0:
-            target_to_source[target_bone] = source_bone
+            # El importador usa los nombres del perfil humanoide en las pistas fuente.
+            # El esqueleto destino puede conservar el prefijo Mixamo.
+            var profile_bone := target_bone
+            var separator := profile_bone.rfind(":")
+            if separator >= 0:
+                profile_bone = profile_bone.substr(separator + 1)
+            target_to_source[target_bone] = profile_bone
     for i in skeleton.get_bone_count():
         target_rest[skeleton.get_bone_name(i)] = i
     # Gesto de lanzar: parte de la pose de reposo (Zombie_Idle) y se sobrescribe el brazo derecho.
@@ -79,11 +85,24 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
         throw.length = THROW_LENGTH
         library.add_animation("Zombie_Throw", throw)
     for anim_name: StringName in library.get_animation_list():
-        _convert(anim_name, library.get_animation(anim_name), skeleton, target_rest, to_target_q, skeleton_path, target_to_source)
+        _convert(anim_name, library.get_animation(anim_name), skeleton, target_rest, to_target_q, skeleton_path, target_to_source, source_to_target)
 
 
-static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, target_to_source: Dictionary) -> void:
-    # Pista de rotación de cada hueso fuente.
+static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, target_to_source: Dictionary, source_to_target: Dictionary) -> void:
+    # Conserva las pistas de posición/escala (incluida la traslación de pelvis)
+    # y las vincula al hueso equivalente del esqueleto destino.
+    for t in animation.get_track_count():
+        if animation.track_get_type(t) == Animation.TYPE_ROTATION_3D:
+            continue
+        var path := animation.track_get_path(t)
+        if path.get_subname_count() == 0:
+            continue
+        var source_bone := String(path.get_subname(0))
+        var target_bone: String = source_to_target.get(source_bone, "")
+        if target_bone != "":
+            animation.track_set_path(t, NodePath("%s:%s" % [skeleton_path, target_bone]))
+
+    # Pistas de rotación de cada hueso fuente.
     var tracks: Dictionary = {}
     for t in animation.get_track_count():
         if animation.track_get_type(t) != Animation.TYPE_ROTATION_3D:
