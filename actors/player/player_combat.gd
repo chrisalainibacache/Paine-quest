@@ -50,6 +50,7 @@ func sync_from_state() -> void:
     if previous_weapon != weapon:
         cancel_actions()
     clip = clampi(GameState.clip, 0, weapon.clip_size) if weapon else 0
+    GameState.clip = clip
     _reload_timer = 0.0
     _emit_ammo()
     _refresh_held()
