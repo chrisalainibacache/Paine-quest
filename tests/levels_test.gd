@@ -142,7 +142,11 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
             if node.get("key_item") != null and (node is Door
                     or script.resource_path.ends_with("chapter_exit.gd")):
                 lock_keys[node.key_item.id] = true
-        code_locks += scan.find_children("*", "CodeLock", true, false).size()
+        var room_codes: Array = scan.find_children("*", "CodeLock", true, false)
+        code_locks += room_codes.size()
+        for code: CodeLock in room_codes:
+            _check(code.puzzle != null and code.puzzle.is_valid(),
+                "capítulo %d: código %s tiene PuzzleData válido" % [chapter, code.name])
         scan.free()
     _check(lock_keys.size() == 1 and lock_keys.has(needed_key),
         "capítulo %d: una sola llave de avance (%s)" % [chapter, str(lock_keys.keys())])
@@ -156,13 +160,16 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
             var room := (load(path) as PackedScene).instantiate()
             # Los códigos válidos del capítulo se resuelven con su dato real.
             for code: CodeLock in room.find_children("*", "CodeLock", true, false):
-                _check(code.puzzle != null and code.puzzle.is_valid() and not code.unlock_id.is_empty(),
-                    "capítulo %d: código %s tiene solución y bandera" % [chapter, code.name])
-                if code.puzzle != null and code.puzzle.is_valid() and not code.unlock_id.is_empty():
-                    var code_flag := "unlocked:" + code.unlock_id
-                    if not GameState.has_flag(code_flag):
-                        GameState.set_flag(code_flag)
+                if code.puzzle != null and code.puzzle.is_valid():
+                    var solved_flag := "puzzle:" + code.puzzle.id + ":code_solved"
+                    if not GameState.has_flag(solved_flag):
+                        PuzzleState.set_code_solved(code.puzzle.id)
                         changed = true
+                    if not code.unlock_id.is_empty():
+                        var code_flag := "unlocked:" + code.unlock_id
+                        if not GameState.has_flag(code_flag):
+                            GameState.set_flag(code_flag)
+                            changed = true
 
             if ROUTE_PUZZLES.solve_lever_sequences(room):
                 changed = true
