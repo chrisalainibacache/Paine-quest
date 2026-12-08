@@ -95,9 +95,15 @@ func _check_walkable_approaches(checkpoint: Node3D, targets: Array[Interactable]
         approach.y = 0.05
         var origin := spawn.global_position + Vector3.UP * 0.85
         var destination := approach + Vector3.UP * 0.85
-        var query := PhysicsRayQueryParameters3D.create(origin, destination)
-        query.collision_mask = 1
-        var clear_route := space.intersect_ray(query).is_empty()
+        var route_direction := (destination - origin).normalized()
+        var side := Vector3(route_direction.z, 0.0, -route_direction.x) * 0.24
+        var clear_route := true
+        for offset: Vector3 in [Vector3.ZERO, side, -side]:
+            var query := PhysicsRayQueryParameters3D.create(origin + offset, destination + offset)
+            query.collision_mask = 1
+            if not space.intersect_ray(query).is_empty():
+                clear_route = false
+                break
         _check(clear_route, "carpa: ruta despejada desde la entrada hasta " + target.name)
         if clear_route:
             player.global_position = approach
