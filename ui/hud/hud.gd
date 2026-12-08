@@ -44,6 +44,9 @@ func _ready() -> void:
 
 func bind(new_player: Player) -> void:
     player = new_player
+    var stick := get_node_or_null("VirtualStick")
+    if stick != null:
+        stick.call("set_player", new_player)
     player.health_changed.connect(_on_health_changed)
     player.damaged.connect(_on_damaged)
     player.died.connect(_on_died)
