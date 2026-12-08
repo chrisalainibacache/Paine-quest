@@ -19,7 +19,7 @@
 [ext_resource type="Resource" path="res://data/items/handroll.tres" id="17_handroll"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="18_ammo_9mm"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="19_examine_spot"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="20_infected_pal"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="20_infected_pol"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
 [ext_resource type="Texture2D" path="res://assets/environment/graffiti/graffiti_noche.png" id="22_graffiti_noc"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="23_decal"]
@@ -542,7 +542,7 @@ lines = PackedStringArray("Casilleros del personal. Todos con candado.", "De uno
 [node name="Lying" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(1.2, 0.05, 0.25)
 rotation = Vector3(0, 1.3, 0)
-data = ExtResource("20_infected_pal")
+data = ExtResource("20_infected_pol")
 start_state = "lying"
 
 [node name="Decals" type="Node3D" parent="."]

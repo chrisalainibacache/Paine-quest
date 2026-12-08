@@ -16,7 +16,7 @@
 [ext_resource type="Resource" path="res://data/documents/buin_radio_battery_note.tres" id="14_buin_radio_b"]
 [ext_resource type="Resource" path="res://data/puzzles/buin_pump_cabinet.tres" id="15_buin_pump_ca"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="16_container"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="17_infected_pal"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="17_infected_fir"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="18_infected"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="19_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="20_leo_hint"]
@@ -698,7 +698,7 @@ reach = 1.8
 [node name="Flooded" parent="Enemies" instance=ExtResource("18_infected")]
 position = Vector3(0.3, 0.05, 0.2)
 rotation = Vector3(0, 0.8, 0)
-data = ExtResource("17_infected_pal")
+data = ExtResource("17_infected_fir")
 start_state = "lying"
 
 [node name="Cameras" type="Node3D" parent="."]

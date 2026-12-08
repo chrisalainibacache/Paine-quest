@@ -19,7 +19,7 @@ for i, (x, z) in enumerate(((-6.0, -4.0), (-6.0, 4.0), (3.0, 0.0), (9.0, 0.0))):
 k.pickup("ArenaAmmo", (-9.5, 0.0, -6.5), "ammo_9mm", 15)
 k.pickup("ArenaShells", (-9.5, 0.0, 6.5), "ammo_shells", 6)
 k.pickup("ArenaHeal", (-8.5, 0.0, 2.5), "sushi")
-k.infected("Gatekeeper1", (-1.5, 0.05, 6.0), yaw=1.0, state="lying", kind="infected_pale")
+k.infected("Gatekeeper1", (-1.5, 0.05, 6.0), yaw=1.0, state="lying", kind="infected_firefighter")
 k.infected("Gatekeeper2", (4.5, 0.05, -6.0), yaw=2.4, state="lying", kind="infected_worker")
 # El jefe aparece al fondo cuando Isabella se acerca (barra de vida sin nombre); después, el aplauso.
 k.s.node("BossEncounter", "Node3D", ".", position=v3((0.0, 0.0, 0.0)), script=k.s.res("res://levels/kit/boss_encounter.gd", "Script"),

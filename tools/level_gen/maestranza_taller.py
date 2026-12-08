@@ -29,7 +29,7 @@ k.pickup("RifleAmmo", (1.2, 0.0, 2.8), "ammo_rifle", 10)
 k.pickup("Grenades", (5.4, 0.0, 2.8), "ammo_rifle", 10)
 k.infected("Heavy", (0.8, 0.05, 0.0), yaw=1.5, kind="infected_heavy")
 k.infected("Soldier", (4.8, 0.05, -0.6), yaw=2.2, kind="infected_soldier")
-k.infected("Mechanic", (-3.0, 0.05, 0.0), yaw=0.8, kind="infected_worker")
+k.infected("Mechanic", (-3.0, 0.05, 0.0), yaw=0.8, kind="infected_firefighter")
 hint(k, "LeoPanel", (2.7, 0.0, 2.2),
      "Leo mira el tablero y el cajón de componentes.",
      "El tablero tiene un portafusible vacío.",

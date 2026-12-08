@@ -32,7 +32,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/flag_lift.gd" id="30_flag_lift"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="31_examine_spot"]
 [ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="33_infected_pal"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="33_infected_pol"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="34_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="35_infected_wor"]
 [ext_resource type="Texture2D" path="res://assets/environment/graffiti/mural_station_b.png" id="36_mural_statio"]
@@ -1014,7 +1014,7 @@ lines = PackedStringArray("Un carro de equipaje volcado a medias.", "Las maletas
 [node name="Feeding" parent="Enemies" instance=ExtResource("34_infected")]
 position = Vector3(3.4, 0.05, 1.2)
 rotation = Vector3(0, -2.2, 0)
-data = ExtResource("33_infected_pal")
+data = ExtResource("33_infected_pol")
 start_state = "feeding"
 
 [node name="Lying" parent="Enemies" instance=ExtResource("34_infected")]

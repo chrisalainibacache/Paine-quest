@@ -28,7 +28,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_heavy.tres" id="26_infected_hea"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="27_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_soldier.tres" id="28_infected_sol"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="29_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="29_infected_fir"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/flag_light.gd" id="32_flag_light"]
@@ -638,7 +638,7 @@ data = ExtResource("28_infected_sol")
 [node name="Mechanic" parent="Enemies" instance=ExtResource("27_infected")]
 position = Vector3(-3, 0.05, 0)
 rotation = Vector3(0, 0.8, 0)
-data = ExtResource("29_infected_wor")
+data = ExtResource("29_infected_fir")
 
 [node name="LeoPanel" type="Marker3D" parent="."]
 position = Vector3(2.7, 0, 2.2)

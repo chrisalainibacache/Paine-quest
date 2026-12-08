@@ -92,7 +92,7 @@ k.mesh("ServiceBulb", _bulb, (0.3, 0.14, 0.1), k.emissive((1.0, 0.85, 0.55), 2.2
 k.flag_light("ServiceBulbLight", _bulb, (-1.6, 2.45, 4.2), (1.0, 0.8, 0.5), 1.1, 5.0, "unlocked:station_power")
 k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
-k.infected("Feeding", (3.4, 0.05, 1.2), yaw=-2.2, state="feeding", kind="infected_pale")
+k.infected("Feeding", (3.4, 0.05, 1.2), yaw=-2.2, state="feeding", kind="infected_police")
 k.infected("Lying", (-0.8, 0.05, 1.0), yaw=0.8, state="lying")
 k.infected("Body", (4.3, 0.05, 1.7), yaw=1.9, state="corpse", kind="infected_worker")
 # Calcomanías.

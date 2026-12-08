@@ -89,7 +89,7 @@ k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), p
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))
 k.pickup("Sushi", (-6.3, 0.0, -3.0), "sushi", rot=(0, 1.2, 0))
 # Infectados: uno caminando y el primer rápido.
-k.infected("Walker", (3.0, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_worker")
+k.infected("Walker", (3.0, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_police")
 k.infected("Runner", (5.4, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Body1", (0.4, 0.05, 1.9), yaw=0.8, state="corpse", kind="infected_burnt")
 k.infected("Body2", (2.2, 0.05, 2.5), yaw=2.4, state="corpse")

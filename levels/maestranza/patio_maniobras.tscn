@@ -19,7 +19,7 @@
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="17_ammo_9mm"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="18_ammo_shells"]
 [ext_resource type="Resource" path="res://data/items/sushi.tres" id="19_sushi"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="20_infected_pal"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="20_infected_fir"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="22_infected_wor"]
 [ext_resource type="Script" path="res://levels/kit/boss_encounter.gd" id="23_boss_encount"]
@@ -328,7 +328,7 @@ model_rotation = Vector3(0, 0, 0)
 [node name="Gatekeeper1" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(-1.5, 0.05, 6)
 rotation = Vector3(0, 1, 0)
-data = ExtResource("20_infected_pal")
+data = ExtResource("20_infected_fir")
 start_state = "lying"
 
 [node name="Gatekeeper2" parent="Enemies" instance=ExtResource("21_infected")]

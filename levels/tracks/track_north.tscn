@@ -31,7 +31,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="29_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="30_ammo_shells"]
 [ext_resource type="Resource" path="res://data/items/sushi.tres" id="31_sushi"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="32_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="32_infected_pol"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="33_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="34_infected_fas"]
 [ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="35_infected_bur"]
@@ -700,7 +700,7 @@ model_rotation = Vector3(0, 1.2, 0)
 [node name="Walker" parent="Enemies" instance=ExtResource("33_infected")]
 position = Vector3(3, 0.05, 1.3)
 rotation = Vector3(0, -1.5708, 0)
-data = ExtResource("32_infected_wor")
+data = ExtResource("32_infected_pol")
 
 [node name="Runner" parent="Enemies" instance=ExtResource("33_infected")]
 position = Vector3(5.4, 0.05, 1.3)

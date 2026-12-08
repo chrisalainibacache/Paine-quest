@@ -35,7 +35,7 @@ k.examine("Pipe", (0.0, 0, -1.3), ["Se cortó la luz en todo el paso.", "Escucho
 # Infectados.
 k.infected("RunnerA", (2.2, 0.05, 0.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("RunnerB", (5.2, 0.05, -0.8), yaw=-math.pi / 2, kind="infected_fast")
-k.infected("Lying", (-2.6, 0.05, -0.6), yaw=0.2, state="lying", kind="infected_worker")
+k.infected("Lying", (-2.6, 0.05, -0.6), yaw=0.2, state="lying", kind="infected_police")
 k.infected("Body", (4.3, 0.05, 1.2), yaw=2.6, state="corpse", kind="infected_burnt")
 # Cámaras: tres tramos del túnel.
 k.camera("West", (-4.7, 1.4, 0.0), (4.6, 2.8, 3.6), (-2.0, 2.5, 1.5), (-6.5, 0.4, -0.4), fov=64)

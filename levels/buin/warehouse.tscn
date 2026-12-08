@@ -30,7 +30,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="28_examine_spot"]
 [ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="29_infected_fas"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="30_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="31_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="31_infected_fir"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="33_leo_hint"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="34_window_glow"]
@@ -885,7 +885,7 @@ start_state = "lying"
 [node name="Body" parent="Enemies" instance=ExtResource("30_infected")]
 position = Vector3(0.6, 0.05, -2.8)
 rotation = Vector3(0, 0.4, 0)
-data = ExtResource("31_infected_wor")
+data = ExtResource("31_infected_fir")
 start_state = "corpse"
 
 [node name="Cameras" type="Node3D" parent="."]

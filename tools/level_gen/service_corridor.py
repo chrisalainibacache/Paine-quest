@@ -49,7 +49,7 @@ k.pickup("Ammo", (3.9, 0.5, -0.62), "ammo_9mm", 10, rot=(0, 2.0, 0))
 k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables están arrancados a tirones.", "Aquí no hay fusibles."], reach=1.1)
 k.examine("Lockers", (-2.4, 0, -0.3), ["Casilleros del personal. Todos con candado.", "De uno se asoma la manga de un uniforme con sangre."], reach=1.0)
 # Un solo infectado común finge estar muerto; el resto es vestigio ambiental.
-k.infected("Lying", (1.2, 0.05, 0.25), yaw=1.3, state="lying", kind="infected_pale")
+k.infected("Lying", (1.2, 0.05, 0.25), yaw=1.3, state="lying", kind="infected_police")
 # Calcomanías.
 k.decal("GraffitiNoche", "graffiti_noche", (-4.6, 2.05, -0.98), (2.4, 1.2), "+z", wear=0.4)
 k.decal("GraffitiSignal", "graffiti_no_signal", (3.4, 1.85, -0.98), (2.8, 1.4), "+z", wear=0.3)
