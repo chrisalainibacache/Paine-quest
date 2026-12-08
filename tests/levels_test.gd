@@ -130,7 +130,6 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
     var reached := {start_room: true}
     var keys := {}
     var weapons := {}
-    var opened_one_way := {}
     var exit_found := false
     var key_lock_opened := false
     var lock_keys := {}
@@ -156,6 +155,8 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
             var room := (load(path) as PackedScene).instantiate()
             # Los códigos válidos del capítulo se resuelven con su dato real.
             for code: CodeLock in room.find_children("*", "CodeLock", true, false):
+                _check(code.puzzle != null and code.puzzle.is_valid() and not code.unlock_id.is_empty(),
+                    "capítulo %d: código %s tiene solución y bandera" % [chapter, code.name])
                 if code.puzzle != null and code.puzzle.is_valid() and not code.unlock_id.is_empty():
                     var code_flag := "unlocked:" + code.unlock_id
                     if not GameState.has_flag(code_flag):
