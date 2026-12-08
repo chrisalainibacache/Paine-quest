@@ -112,7 +112,10 @@ func _audit_room(path: String) -> void:
             if problem != "":
                 total_bad_spawns += 1
                 print("   ✗ SPAWN %s %s: %s" % [spawn.name, _fmt(p), problem])
-    room.free()
+    # Libera la sala en el ciclo de vida del árbol; free() inmediato dispara
+    # errores del renderer dummy al destruir MeshInstance3D durante la auditoría headless.
+    room.queue_free()
+    await process_frame
     await physics_frame
 
 
