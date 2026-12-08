@@ -13,6 +13,7 @@ var _center := Vector2.ZERO
 var _knob := Vector2.ZERO
 var _vector := Vector2.ZERO
 var _safe_rect := Rect2()
+var player: Player
 
 
 func _ready() -> void:
@@ -25,6 +26,21 @@ func _ready() -> void:
 func set_safe_rect(rect: Rect2) -> void:
     _safe_rect = rect
     queue_redraw()
+
+
+func set_player(new_player: Player) -> void:
+    player = new_player
+
+
+func _touches_player(screen_position: Vector2) -> bool:
+    if player == null or not is_instance_valid(player):
+        return false
+    var camera := get_viewport().get_camera_3d()
+    if camera == null:
+        return false
+    var center := camera.unproject_position(player.global_position + Vector3.UP * 0.9)
+    var character_rect := Rect2(center - Vector2(72.0, 120.0), Vector2(144.0, 240.0))
+    return character_rect.has_point(screen_position)
 
 
 func _notification(what: int) -> void:
@@ -42,7 +58,8 @@ func _input(event: InputEvent) -> void:
         var touch := event as InputEventScreenTouch
         var left_limit := _safe_rect.position.x + _safe_rect.size.x * 0.5
         if touch.pressed and _touch_index == -1 and not get_tree().paused \
-                and _safe_rect.has_point(touch.position) and touch.position.x < left_limit:
+                and _safe_rect.has_point(touch.position) and touch.position.x < left_limit \
+                and not _touches_player(touch.position):
             _touch_index = touch.index
             _center = touch.position
             _set_knob(touch.position)
