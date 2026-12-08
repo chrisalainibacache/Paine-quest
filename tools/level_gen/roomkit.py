@@ -1,5 +1,6 @@
 # Utilidades compartidas para armar salas (genera .tscn legibles).
 import math
+from contextlib import contextmanager
 from tscn import *
 KB = "res://levels/kit/kit_block.gd"
 M = lambda n: "res://levels/kit/materials/%s.tres" % n
@@ -23,6 +24,7 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
 class Kit:
     def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
         self.s = Scene()
+        self._track_occupied_enabled = True
         extra = {}
         if ambience:
             extra["ambience"] = '&"%s"' % ambience
@@ -36,6 +38,22 @@ class Kit:
         for n in ("Interactables", "Enemies", "Cameras", "Spawns"):
             pass
         self._groups = set()
+
+    def reserve(self, pos):
+        """Reserva una posición para que el relleno generado no la ocupe."""
+        if not hasattr(self, "_occupied"):
+            self._occupied = []
+        self._occupied.append((pos[0], pos[2]))
+
+    @contextmanager
+    def untracked(self):
+        """Suspende temporalmente el registro de ocupación dentro del bloque."""
+        previous = self._track_occupied_enabled
+        self._track_occupied_enabled = False
+        try:
+            yield
+        finally:
+            self._track_occupied_enabled = previous
 
     def group(self, name, parent="."):
         if (parent, name) not in self._groups:
@@ -485,12 +503,13 @@ def _track_occupied(name):
     original = getattr(Kit, name)
 
     def wrapped(self, *args, **kw):
-        for a in args:
-            if isinstance(a, (tuple, list)) and len(a) == 3 and all(isinstance(v, (int, float)) for v in a):
-                if not hasattr(self, "_occupied"):
-                    self._occupied = []
-                self._occupied.append((a[0], a[2]))
-                break
+        if getattr(self, "_track_occupied_enabled", True):
+            for a in args:
+                if isinstance(a, (tuple, list)) and len(a) == 3 and all(isinstance(v, (int, float)) for v in a):
+                    if not hasattr(self, "_occupied"):
+                        self._occupied = []
+                    self._occupied.append((a[0], a[2]))
+                    break
         return original(self, *args, **kw)
     setattr(Kit, name, wrapped)
 
