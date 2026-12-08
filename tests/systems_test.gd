@@ -797,6 +797,13 @@ func _chapter_route(player: Player) -> void:
 ## Armas del arsenal: daño de la escopeta según distancia, ráfaga del fusil,
 ## cargador propio por arma y explosión que alcanza a varios infectados.
 func _weapons(player: Player) -> void:
+    for weapon_id: String in ["pistol", "shotgun", "assault_rifle", "mauser",
+            "grenade_launcher", "bazooka", "sniper_rifle"]:
+        var weapon_data := load("res://data/weapons/%s.tres" % weapon_id) as WeaponData
+        _check(weapon_data != null and weapon_data.ammo_item != null
+            and weapon_data.clip_size > 0 and weapon_data.burst > 0
+            and weapon_data.fire_interval > 0.0 and weapon_data.reload_time > 0.0,
+            "arsenal: %s tiene cargador, reserva y tiempos válidos" % weapon_id)
     var shotgun := load("res://data/weapons/shotgun.tres") as WeaponData
     _check(shotgun.damage_at(1.5) == 5 and shotgun.damage_at(9.0) == 1, "la escopeta pega fuerte de cerca y casi nada de lejos")
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
