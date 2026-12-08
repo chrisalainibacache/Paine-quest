@@ -1403,7 +1403,7 @@ func _touch_controls() -> void:
     stick.call("_set_knob", safe.position + Vector2(200.0, 100.0))
     _check(Input.is_action_pressed(&"move_right"), "táctil: el stick activa movimiento")
     stick.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-    _check(stick.get("touch_index") == null or int(stick.get("_touch_index")) == -1,
+    _check(int(stick.get("_touch_index")) == -1,
         "táctil: el stick se libera al perder foco")
     _check(stick.call("get_vector") == Vector2.ZERO and not Input.is_action_pressed(&"move_right"),
         "táctil: no queda movimiento pegado al volver de otra app")
