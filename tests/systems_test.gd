@@ -1389,8 +1389,9 @@ func _touch_controls() -> void:
         _check(safe.encloses(rect), "táctil: %s queda dentro de la zona segura" % path)
 
     var camera := main.room.get_active_camera()
+    var player_screen := Vector2.ZERO
     if camera != null:
-        var player_screen := camera.unproject_position(main.player.global_position + Vector3.UP * 0.9)
+        player_screen = camera.unproject_position(main.player.global_position + Vector3.UP * 0.9)
         var character_rect := Rect2(player_screen - Vector2(80.0, 130.0), Vector2(160.0, 260.0))
         for path: String in button_paths:
             var button := hud.get_node(path) as Control
@@ -1399,6 +1400,10 @@ func _touch_controls() -> void:
 
     var stick := hud.get_node("VirtualStick")
     stick.call("set_safe_rect", safe)
+    stick.call("set_player", main.player)
+    if camera != null:
+        _check(bool(stick.call("_touches_player", player_screen)),
+            "táctil: el stick detecta la zona de Isabella y no aparece encima");
     stick.set("_center", safe.position + Vector2(100.0, 100.0))
     stick.call("_set_knob", safe.position + Vector2(200.0, 100.0))
     _check(Input.is_action_pressed(&"move_right"), "táctil: el stick activa movimiento")
