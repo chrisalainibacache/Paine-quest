@@ -157,7 +157,10 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
             # Los códigos válidos del capítulo se resuelven con su dato real.
             for code: CodeLock in room.find_children("*", "CodeLock", true, false):
                 if code.puzzle != null and code.puzzle.is_valid() and not code.unlock_id.is_empty():
-                    GameState.set_flag("unlocked:" + code.unlock_id)
+                    var code_flag := "unlocked:" + code.unlock_id
+                    if not GameState.has_flag(code_flag):
+                        GameState.set_flag(code_flag)
+                        changed = true
 
             for pickup: Pickup in room.find_children("*", "Pickup", true, false):
                 if pickup.item == null:
@@ -167,8 +170,9 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                     changed = true
                 elif pickup.item.kind == ItemData.Kind.WEAPON and pickup.item.weapon != null:
                     weapons[pickup.item.id] = true
-                if not pickup.sets_flag.is_empty():
+                if not pickup.sets_flag.is_empty() and not GameState.has_flag(pickup.sets_flag):
                     GameState.set_flag(pickup.sets_flag)
+                    changed = true
 
             for node in room.find_children("*", "Interactable", true, false):
                 var script: Script = node.get_script()
@@ -185,7 +189,10 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                 if node.key_item != null:
                     if not keys.has(node.key_item.id):
                         continue
-                    GameState.set_flag("unlocked:" + node._container_lock_id())
+                    var container_flag := "unlocked:" + node._container_lock_id()
+                    if not GameState.has_flag(container_flag):
+                        GameState.set_flag(container_flag)
+                        changed = true
                 for item_id: String in node.content_item_ids:
                     var stored := load("res://data/items/%s.tres" % item_id) as ItemData
                     if stored == null:
@@ -208,7 +215,10 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                 if door.key_item != null and not keys.has(door.key_item.id):
                     continue
                 if door.one_way and door.one_way_origin:
-                    GameState.set_flag("one_way_open:" + lock_key)
+                    var one_way_flag := "one_way_open:" + lock_key
+                    if not GameState.has_flag(one_way_flag):
+                        GameState.set_flag(one_way_flag)
+                        changed = true
                 if door.key_item != null and door.key_item.id == needed_key:
                     key_lock_opened = true
                 if reached.has(door.target_room):
