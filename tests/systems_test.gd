@@ -61,6 +61,7 @@ func _run() -> void:
     _combine_rules()
     _zone_maps()
     _leo_hint_levels()
+    _touch_controls()
     _coop_network()
     _coop_lines()
     await _leo_warns(player)
@@ -1367,3 +1368,50 @@ func _leo_hint_levels() -> void:
     _check(GameState.progress_revision == revision + 1,
         "P12: leer un documento reinicia el contador de progreso")
     GameState.flags.erase("read:p12_progress_test")
+
+
+
+## Controles táctiles: zona segura, tamaño mínimo y liberación al perder foco.
+func _touch_controls() -> void:
+    var hud: Node = main.get_node("HUD")
+    var safe: Rect2 = hud.call("_safe_area_rect")
+    var viewport_size := root.get_viewport().get_visible_rect().size
+    _check(safe.position.x >= 0.0 and safe.position.y >= 0.0
+        and safe.end.x <= viewport_size.x and safe.end.y <= viewport_size.y,
+        "táctil: la zona segura queda dentro del viewport")
+
+    var button_paths := ["AimButton", "FireButton", "ActionButton", "BagButton", "HelpButton"]
+    for path: String in button_paths:
+        var button := hud.get_node(path) as Control
+        var rect := button.get_global_rect()
+        _check(button.custom_minimum_size.x >= 48.0 and button.custom_minimum_size.y >= 48.0,
+            "táctil: %s supera el mínimo de 48 dp" % path)
+        _check(safe.encloses(rect), "táctil: %s queda dentro de la zona segura" % path)
+
+    var camera := main.room.get_active_camera()
+    if camera != null:
+        var player_screen := camera.unproject_position(main.player.global_position + Vector3.UP * 0.9)
+        var character_rect := Rect2(player_screen - Vector2(80.0, 130.0), Vector2(160.0, 260.0))
+        for path: String in button_paths:
+            var button := hud.get_node(path) as Control
+            _check(not button.get_global_rect().intersects(character_rect),
+                "táctil: %s no cubre a Isabella" % path)
+
+    var stick := hud.get_node("VirtualStick")
+    stick.call("set_safe_rect", safe)
+    stick.set("_center", safe.position + Vector2(100.0, 100.0))
+    stick.call("_set_knob", safe.position + Vector2(200.0, 100.0))
+    _check(Input.is_action_pressed(&"move_right"), "táctil: el stick activa movimiento")
+    stick.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+    _check(stick.get("touch_index") == null or int(stick.get("_touch_index")) == -1,
+        "táctil: el stick se libera al perder foco")
+    _check(stick.call("get_vector") == Vector2.ZERO and not Input.is_action_pressed(&"move_right"),
+        "táctil: no queda movimiento pegado al volver de otra app")
+
+    var fire := hud.get_node("FireButton")
+    fire.set("_touch_index", 7)
+    fire.set("_pressed_at", Time.get_ticks_msec() / 1000.0 - 0.2)
+    Input.action_press(&"fire")
+    fire.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+    _check(not bool(fire.call("is_pressed")) and not Input.is_action_pressed(&"fire"),
+        "táctil: el botón suelta el disparo cuando Android pausa la app")
