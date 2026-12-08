@@ -44,6 +44,16 @@ func _arms_forward(type_name: String, modern: bool) -> void:
     var bone_map: Dictionary = infected._build_ual_target_map(skeleton)
     _check(bone_map.has("pelvis") and bone_map.has("upperarm_l") and bone_map.has("upperarm_r"),
         "%s: el esqueleto destino reconoce pelvis y ambos brazos (mapeados %d)" % [label, bone_map.size()])
+    var walk_animation := infected._anim.get_animation("z/Zombie_Walk_Fwd")
+    var hips_path := NodePath("%s:%s" % [infected.model.get_path_to(skeleton), bone_map["pelvis"]])
+    var pelvis_translation_mapped := false
+    for track in walk_animation.get_track_count():
+        if walk_animation.track_get_type(track) == Animation.TYPE_POSITION_3D \
+                and walk_animation.track_get_path(track) == hips_path:
+            pelvis_translation_mapped = true
+            break
+    _check(pelvis_translation_mapped,
+        "%s: la traslación de pelvis llega al hueso destino %s" % [label, bone_map["pelvis"]])
     var worst := 1.0
     for t in [0.0, 0.3, 0.6, 0.9, 1.2]:
         infected._anim.seek(t, true)
