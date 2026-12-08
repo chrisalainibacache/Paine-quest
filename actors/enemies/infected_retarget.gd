@@ -75,9 +75,6 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
     var to_target_q := to_target.get_rotation_quaternion()
     var target_rest: Dictionary = {}
     var target_to_source := _build_reverse_map(source_to_target, source_profile_names)
-    for target_bone: String in target_to_source:
-        if skeleton.find_bone(target_bone) < 0:
-            target_to_source.erase(target_bone)
     for i in skeleton.get_bone_count():
         target_rest[skeleton.get_bone_name(i)] = i
     # Gesto de lanzar: parte de la pose de reposo (Zombie_Idle) y se sobrescribe el brazo derecho.
