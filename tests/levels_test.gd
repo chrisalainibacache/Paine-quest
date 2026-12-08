@@ -190,7 +190,7 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
                 if node.key_item != null:
                     if not keys.has(node.key_item.id):
                         continue
-                    var container_flag := "unlocked:" + node._container_lock_id()
+                    var container_flag: String = "unlocked:" + node._container_lock_id()
                     if not GameState.has_flag(container_flag):
                         GameState.set_flag(container_flag)
                         changed = true
