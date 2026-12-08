@@ -12,18 +12,37 @@ var _touch_index := -1
 var _center := Vector2.ZERO
 var _knob := Vector2.ZERO
 var _vector := Vector2.ZERO
+var _safe_rect := Rect2()
 
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_preset(Control.PRESET_FULL_RECT)
+    _safe_rect = get_viewport_rect()
+
+
+func set_safe_rect(rect: Rect2) -> void:
+    _safe_rect = rect
+    queue_redraw()
+
+
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT,
+            NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        _release()
+
+
+func _exit_tree() -> void:
+    _release()
 
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
-        if touch.pressed and _touch_index == -1 and not get_tree().paused and touch.position.x < get_viewport_rect().size.x * 0.5:
+        var left_limit := _safe_rect.position.x + _safe_rect.size.x * 0.5
+        if touch.pressed and _touch_index == -1 and not get_tree().paused \
+                and _safe_rect.has_point(touch.position) and touch.position.x < left_limit:
             _touch_index = touch.index
             _center = touch.position
             _set_knob(touch.position)
@@ -67,8 +86,10 @@ func _apply(action: StringName, strength: float) -> void:
 
 
 func _draw() -> void:
-    var size_px := get_viewport_rect().size
-    var center := _center if _touch_index != -1 else Vector2(RADIUS + 70.0, size_px.y - RADIUS - 60.0)
+    var center := _center if _touch_index != -1 else Vector2(
+        _safe_rect.position.x + RADIUS + 24.0,
+        _safe_rect.end.y - RADIUS - 24.0
+    )
     var knob := _knob if _touch_index != -1 else center
     var alpha := 1.0 if _touch_index != -1 else 0.5
     draw_arc(center, RADIUS, 0.0, TAU, 48, RING_COLOR * Color(1, 1, 1, alpha), 3.0)
