@@ -57,25 +57,27 @@ static func _frame_of(skeleton: Node3D, root: Node3D) -> Basis:
     return basis
 
 
+## El mapa inverso usa siempre el nombre canónico que genera el importador, aunque el destino difiera en mayúsculas.
+static func _build_reverse_map(source_to_target: Dictionary, source_profile_names: Dictionary) -> Dictionary:
+    var result: Dictionary = {}
+    for source_bone: String in source_to_target:
+        var target_bone: String = source_to_target[source_bone]
+        result[target_bone] = String(source_profile_names.get(source_bone, source_bone))
+    return result
+
+
 ## Convierte las pistas UAL originales al esqueleto destino usando el mapa explícito de huesos.
-static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String, source_to_target: Dictionary) -> void:
+static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String, source_to_target: Dictionary, source_profile_names: Dictionary) -> void:
     _load_source()
     var target_frame := _frame_of(skeleton, model)
     # Giro que lleva del espacio del esqueleto fuente al del destino.
     var to_target := (target_frame.inverse() * _source_frame)
     var to_target_q := to_target.get_rotation_quaternion()
     var target_rest: Dictionary = {}
-    var target_to_source: Dictionary = {}
-    for source_bone: String in source_to_target:
-        var target_bone: String = source_to_target[source_bone]
-        if skeleton.find_bone(target_bone) >= 0:
-            # El importador usa los nombres del perfil humanoide en las pistas fuente.
-            # El esqueleto destino puede conservar el prefijo Mixamo.
-            var profile_bone := target_bone
-            var separator := profile_bone.rfind(":")
-            if separator >= 0:
-                profile_bone = profile_bone.substr(separator + 1)
-            target_to_source[target_bone] = profile_bone
+    var target_to_source := _build_reverse_map(source_to_target, source_profile_names)
+    for target_bone: String in target_to_source:
+        if skeleton.find_bone(target_bone) < 0:
+            target_to_source.erase(target_bone)
     for i in skeleton.get_bone_count():
         target_rest[skeleton.get_bone_name(i)] = i
     # Gesto de lanzar: parte de la pose de reposo (Zombie_Idle) y se sobrescribe el brazo derecho.
