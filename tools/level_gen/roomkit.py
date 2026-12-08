@@ -60,6 +60,11 @@ class Kit:
             self.s.node(name, "Node3D", parent)
             self._groups.add((parent, name))
 
+    def live_group(self, name):
+        """Agrupa mallas y luces dinámicas bajo Interactables."""
+        self.group(name, "Interactables")
+        return "Interactables/" + name
+
     def env(self, bg, ambient, energy, fog, fog_density):
         e = self.s.subres("Environment", {"background_mode": "1", "background_color": col(bg),
             "ambient_light_source": "2", "ambient_light_color": col(ambient), "ambient_light_energy": fmt(energy),
