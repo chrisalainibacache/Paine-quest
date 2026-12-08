@@ -101,6 +101,8 @@ func _safe_area_rect() -> Rect2:
     if window_size.x <= 0 or window_size.y <= 0:
         return Rect2(Vector2.ZERO, viewport_size)
     var physical_safe := DisplayServer.get_display_safe_area()
+    if physical_safe.size.x <= 0 or physical_safe.size.y <= 0:
+        return Rect2(Vector2.ZERO, viewport_size)
     var scale := viewport_size / Vector2(window_size)
     var safe := Rect2(Vector2(physical_safe.position) * scale, Vector2(physical_safe.size) * scale)
     return safe.intersection(Rect2(Vector2.ZERO, viewport_size))
