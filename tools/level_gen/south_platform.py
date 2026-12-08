@@ -65,6 +65,7 @@ k.door_frame("FrameCabina", 3.3, 4.9, "x", width=1.1, wall_side=-1, panel="plank
 k.door("door_sur_cabina", (3.3, 0, 4.5), "res://levels/station/cabina_senales.tscn", "from_south_platform", prompt="VOLVER")
 # Las balas van sobre el carro de equipaje (visible desde las tres cámaras), no en el piso.
 k.pickup("Ammo", (2.15, 0.49, 3.6), "ammo_9mm", 10, rot=(0, 2.6, 0))
+k.interact("Typewriter", "typewriter", (5.0, 0.8, 3.6), reach="1.4", with_table="true")
 # La salida es la reja de la rampa: un candado; la llave está en la bodega (el único cerrojo con llave del capítulo).
 k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1",
            key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',

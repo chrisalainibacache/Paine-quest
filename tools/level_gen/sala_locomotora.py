@@ -19,6 +19,7 @@ vertical.stairs(k, "CatwalkStairs", -3.1, -2.6, "+x", width=1.3, rise=2.1)
 for _pos in ((3.0, 0, 0.0), (3.6, 0, -0.9), (3.6, 0, 0.0), (3.6, 0, 0.9), (3.75, 1.35, -1.5)):
     k.reserve(_pos)   # aquí estaban las válvulas y la placa: el relleno automático no cambia
 k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque ya están cerradas.", "El petróleo que se derramó con el choque va a arder hasta acabarse."], reach=1.6)
+k.interact("Typewriter", "typewriter", (-2.5, 0.8, -3.0), reach="1.4", with_table="true")
 k.examine("MaintenanceNote", (2.9, 2.1, -2.6), ["Parte del maquinista, 6:52: la cañería del estanque se cortó con el choque y el petróleo prende la locomotora."], reach=1.4)
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
             reach=1.3)

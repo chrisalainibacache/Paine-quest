@@ -37,6 +37,7 @@ k.block("DeparturesBoard", "Interactables", (-4.94, 2.4, -1.0), (0.05, 0.6, 1.3)
 k.label("DeparturesLabel", "Interactables", (-4.9, 2.4, -1.0), "TREN SANITARIO\\n4:10 — SALIÓ", 18, (0.9, 0.9, 0.85), rot=(0, math.pi / 2, 0))
 k.examine("Clock", (-4.4, 0, -1.0), ["Una pizarra de salidas, escrita con tiza: “TREN SANITARIO — 4:10 — SALIÓ”.", "Debajo alguien agregó: “sin vuelta”."], reach=1.3)
 k.pickup("Ammo", (3.9, 1.8, 2.9), "ammo_9mm", 15, rot=(0, 0.8, 0))
+k.interact("Typewriter", "typewriter", (1.0, 0.8, 2.9), reach="1.4", with_table="true")
 # Balcón del archivo (1,8 m) sobre el lado sur, con escalera desde el oeste.
 vertical.balcony(k, "Archive", 1.5, 4.9, 2.3, 3.4, y=1.8, rail_sides="N", columns=True)
 vertical.stairs(k, "ArchiveStairs", -1.5, 2.85, "+x", width=1.1, rise=1.8)
