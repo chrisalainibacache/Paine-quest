@@ -671,3 +671,19 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
    - Tomás ya no pide suero: hablar con él (opcional) marca `unlocked:maestranza_tomas_ayudado`, la ventaja de Paz en el jefe final. El fuego del tren y el agua del canal son escenografía. La radio de Buin solo espera que Isabella hable con Rosa.
    - Rótulos horneados en los fondos que nombran puzles viejos (p. ej. «SELLOS · AZUL · ROJO · VERDE», «AUTORIZACIÓN · A · B · C», «CAJÓN DE CUSTODIA · DÍA Y MES») quedan como ambientación hasta el próximo re-render; los textos en vivo ya no los mencionan.
    - `tests/levels_test.gd` comprueba que cada capítulo tenga una sola llave de puerta y que el único candado con clave sea el del cap. 1; `tools/audit_progression.py` avisa de contenedores con un puzzle del tipo equivocado y de pistas de Leo con banderas que nadie da.
+
+11. **Ritmo y combate (pedido de Chris, 2026-12-08: «que el juego avance rápido y matar muchos zombis»).** Objetivo: 15–25 min por capítulo, textos cortos, muchos infectados y munición a la vista.
+   - **Hordas:** `tools/plan_hordes.gd` busca huecos caminables (lejos de puertas ≥2,4 m, de interactuables y de otros enemigos) y escribe `tools/level_gen/horde_spots.json`; `tools/level_gen/hordes.py` decide cuántos y de qué tipo por sala y `Scene.save` los agrega (`Horde<n>` en «Enemies», `Supply<n>` en «Interactables»). Todo se dibuja en vivo: no toca los fondos. Tipos según el lugar: policías en la estación, bomberos y obreros en las vías y la maestranza, soldados en Buin y Nos.
+   - **Límites Android:** máximo 6 enemigos vivos por sala; grupos de 1 a 4 nuevos por sala. Salas angostas (vagón, pasillo de servicio, tren descarrilado, cuarto de herramientas) llevan pocos o ninguno. `tools/audit_reach.gd` comprueba que ningún enemigo quede atascado fuera del área caminable.
+   - **Armas:** cap. 1 pistola + escopeta (mesa de Raúl) + metralleta (casillero H. SOTO); cap. 2 Mauser (vagón, junto al carabinero); cap. 3 rifle de francotirador (casillero del control de Buin, junto al soldado); cap. 4 lanzagranadas (taller, junto al soldado); cap. 5 bazuca (vagón del andén, junto al escolta).
+   - **Cifras (jefes aparte; antes → después):**
+
+     | Cap. | Enemigos | 9mm | Cartuchos | Fusil | Granadas | Cohetes | Curas |
+     |---|---|---|---|---|---|---|---|
+     | 1 Estación | 7 → 18 | 108 → 164 | 0 → 20 | 0 → 75 | – | – | 3 → 5 |
+     | 2 Las vías | 15 → 36 | 55 → 108 | 38 → 56 | – | – | – | 6 → 8 |
+     | 3 Buin | 16 → 33 | 73 → 93 | 20 → 40 | 115 → 165 | – | – | 7 → 10 |
+     | 4 Maestranza | 27 → 49 | 101 → 152 | 34 → 60 | 75 → 105 | 0 → 26 | – | 9 → 13 |
+     | 5 Centro de Nos | 14 → 27 | 77 → 121 | 24 → 50 | 28 → 73 | – | 3 → 7 | 6 → 10 |
+
+   - Detalle y lectura en `docs/ECONOMIA.md` (`python3 tools/audit_economy.py`).

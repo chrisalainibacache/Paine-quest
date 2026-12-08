@@ -49,6 +49,9 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="47_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="48_crate"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="49_travel_poste"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="50_infected"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="51_ammo_shells"]
+[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="52_ammo_rifle"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1346,3 +1349,33 @@ rotation = Vector3(-0.4417, -1.7492, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("32_infected")]
+position = Vector3(-3.1, 0.05, -0.4)
+rotation = Vector3(0, 2.21, 0)
+data = ExtResource("31_infected_pol")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("32_infected")]
+position = Vector3(1.4, 0.05, -0.4)
+rotation = Vector3(0, 2.38, 0)
+data = ExtResource("31_infected_pol")
+
+[node name="Horde2" parent="Enemies" instance=ExtResource("32_infected")]
+position = Vector3(-5.2, 0.05, -0.4)
+rotation = Vector3(0, -3.02, 0)
+data = ExtResource("50_infected")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(1.4, 0, 1.7)
+script = ExtResource("23_pickup")
+item = ExtResource("51_ammo_shells")
+count = 4
+model_rotation = Vector3(0, 0.96, 0)
+
+[node name="Supply1" type="Node3D" parent="Interactables"]
+position = Vector3(-2.5, 0, 1.4)
+script = ExtResource("23_pickup")
+item = ExtResource("52_ammo_rifle")
+count = 15
+model_rotation = Vector3(0, 0.79, 0)

@@ -916,3 +916,8 @@ rotation = Vector3(-0.6337, 2.593, 0)
 fov = 68
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("17_infected")]
+position = Vector3(3.2, 0.05, -0.7)
+rotation = Vector3(0, 2.08, 0)
+data = ExtResource("16_infected_fir")

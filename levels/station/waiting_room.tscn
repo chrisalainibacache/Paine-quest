@@ -43,6 +43,8 @@
 [ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="41_paint_red"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="42_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="43_shelf_unit"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="44_infected_pal"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="45_handroll"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -860,3 +862,23 @@ rotation = Vector3(-0.4076, -1.8086, 0)
 fov = 62
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("37_infected")]
+position = Vector3(3.8, 0.05, 2.6)
+rotation = Vector3(0, -1.64, 0)
+data = ExtResource("44_infected_pal")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(0.5, 0, 0.2)
+script = ExtResource("34_pickup")
+item = ExtResource("45_handroll")
+count = 1
+model_rotation = Vector3(0, 1.07, 0)
+
+[node name="Supply1" type="Node3D" parent="Interactables"]
+position = Vector3(3.8, 0, -0.1)
+script = ExtResource("34_pickup")
+item = ExtResource("36_ammo_9mm")
+count = 10
+model_rotation = Vector3(0, 3.14, 0)

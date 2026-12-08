@@ -8,7 +8,7 @@ func _run() -> void:
     await _start_game("user://test_smoke.json")
     var player: Player = main.player
     var room: Room = main.room
-    _check(room.get_tree().get_nodes_in_group("enemies").size() == 2, "la sala trae 2 infectados")
+    _check(room.get_tree().get_nodes_in_group("enemies").size() == 5, "la sala trae 5 infectados (2 + la horda)")
     # Las pruebas de movimiento se hacen sin infectados; el combate se prueba aparte.
     for enemy in room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()

@@ -47,6 +47,8 @@
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="45_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="46_ammo_9mm"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="47_leo_hint"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="48_infected_pol"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="49_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1108,3 +1110,29 @@ rotation = Vector3(-0.5334, -2.9531, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("30_infected")]
+position = Vector3(-1, 0.05, 3.8)
+rotation = Vector3(0, 2.78, 0)
+data = ExtResource("48_infected_pol")
+requires_flag = "found:pistol"
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("30_infected")]
+position = Vector3(-0.7, 0.05, -0.4)
+rotation = Vector3(0, -1.74, 0)
+data = ExtResource("49_infected")
+start_state = "feeding"
+requires_flag = "found:pistol"
+
+[node name="Horde2" parent="Enemies" instance=ExtResource("30_infected")]
+position = Vector3(6.2, 0.05, -0.4)
+rotation = Vector3(0, -0.87, 0)
+data = ExtResource("49_infected")
+requires_flag = "found:pistol"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(-2.5, 0, 1.4)
+script = ExtResource("45_pickup")
+item = ExtResource("46_ammo_9mm")
+count = 8
+model_rotation = Vector3(0, 1.16, 0)

@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="19_camera_zone"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="20_window_glow"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="21_extinguisher"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -645,3 +646,8 @@ rotation = Vector3(-0.8164, -0.3444, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("16_infected")]
+position = Vector3(-3.1, 0.05, -2.2)
+rotation = Vector3(0, -0.97, 0)
+data = ExtResource("22_infected")

@@ -26,6 +26,11 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/pipe_rack.tscn" id="24_pipe_rack"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="25_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="26_flicker_ligh"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="27_infected"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="28_infected"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="29_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="30_ammo_shells"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="31_ammo_9mm"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -792,3 +797,24 @@ rotation = Vector3(-0.3457, -2.1421, 0)
 fov = 62
 near = 0.1
 far = 60.0
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("28_infected")]
+position = Vector3(1.4, 0.05, -3.1)
+rotation = Vector3(0, -2.22, 0)
+data = ExtResource("27_infected")
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(0.2, 0, -0.1)
+script = ExtResource("29_pickup")
+item = ExtResource("30_ammo_shells")
+count = 4
+model_rotation = Vector3(0, 2, 0)
+
+[node name="Supply1" type="Node3D" parent="Interactables"]
+position = Vector3(3.2, 0, -1.6)
+script = ExtResource("29_pickup")
+item = ExtResource("31_ammo_9mm")
+count = 8
+model_rotation = Vector3(0, 2.12, 0)

@@ -25,6 +25,9 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="23_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="24_crate"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="25_oil_barrel"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="26_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="27_infected"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="28_handroll"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1052,3 +1055,33 @@ rotation = Vector3(-0.3555, -1.3797, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("16_infected")]
+position = Vector3(-2.2, 0.05, -1.9)
+rotation = Vector3(0, -2.83, 0)
+data = ExtResource("26_infected_wor")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("16_infected")]
+position = Vector3(8.3, 0.05, 2.3)
+rotation = Vector3(0, -2.07, 0)
+data = ExtResource("26_infected_wor")
+start_state = "feeding"
+
+[node name="Horde2" parent="Enemies" instance=ExtResource("16_infected")]
+position = Vector3(-2.5, 0.05, 2.3)
+rotation = Vector3(0, -0.31, 0)
+data = ExtResource("27_infected")
+start_state = "lying"
+
+[node name="Horde3" parent="Enemies" instance=ExtResource("16_infected")]
+position = Vector3(1.7, 0.05, -2.2)
+rotation = Vector3(0, 1.59, 0)
+data = ExtResource("27_infected")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(-4.9, 0, 0.2)
+script = ExtResource("17_pickup")
+item = ExtResource("28_handroll")
+count = 1
+model_rotation = Vector3(0, 2.22, 0)

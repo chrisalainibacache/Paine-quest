@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="18_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="19_camera_zone"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="20_extinguisher"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="21_infected_pal"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="22_infected"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="23_handroll"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -993,3 +996,18 @@ rotation = Vector3(-0.7992, 1.0321, 0)
 fov = 62
 near = 0.1
 far = 60.0
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("22_infected")]
+position = Vector3(0.8, 0.05, -1.3)
+rotation = Vector3(0, -0.54, 0)
+data = ExtResource("21_infected_pal")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(4.4, 0, -1.3)
+script = ExtResource("10_pickup")
+item = ExtResource("23_handroll")
+count = 1
+model_rotation = Vector3(0, 2.12, 0)

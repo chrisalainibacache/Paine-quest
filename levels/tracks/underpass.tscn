@@ -28,6 +28,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="26_infected_bur"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="27_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="28_leo_hint"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="29_ammo_shells"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -553,3 +554,15 @@ rotation = Vector3(-0.2977, -1.6904, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("24_infected")]
+position = Vector3(-0.4, 0.05, 1.1)
+rotation = Vector3(0, -1.34, 0)
+data = ExtResource("23_infected_fas")
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(1.1, 0, -1)
+script = ExtResource("19_pickup")
+item = ExtResource("29_ammo_shells")
+count = 6
+model_rotation = Vector3(0, 0.75, 0)

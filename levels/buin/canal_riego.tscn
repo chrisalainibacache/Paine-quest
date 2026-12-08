@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="21_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="22_crate"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="23_oil_barrel"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="24_infected_fir"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="25_ammo_shells"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1033,3 +1035,21 @@ rotation = Vector3(-0.2973, -1.4064, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("14_infected")]
+position = Vector3(-2.5, 0.05, -1.6)
+rotation = Vector3(0, 2.62, 0)
+data = ExtResource("24_infected_fir")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("14_infected")]
+position = Vector3(-5.5, 0.05, -0.1)
+rotation = Vector3(0, -1.57, 0)
+data = ExtResource("13_infected_pal")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(0.5, 0, -0.1)
+script = ExtResource("15_pickup")
+item = ExtResource("25_ammo_shells")
+count = 6
+model_rotation = Vector3(0, 1.35, 0)

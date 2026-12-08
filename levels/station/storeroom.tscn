@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/cable_drum.tscn" id="41_cable_drum"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/ladder.tscn" id="42_ladder"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/pipe_rack.tscn" id="43_pipe_rack"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="44_infected_wor"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -756,3 +757,9 @@ rotation = Vector3(-0.4875, -0.9828, 0)
 fov = 68
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("20_infected")]
+position = Vector3(-1, 0.05, -1.6)
+rotation = Vector3(0, -0.19, 0)
+data = ExtResource("44_infected_wor")
+start_state = "feeding"

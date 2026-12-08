@@ -27,6 +27,10 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="25_hanging_lamp"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="26_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="27_flicker_ligh"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="28_infected_wor"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="29_infected"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="30_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="31_ammo_9mm"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -863,3 +867,23 @@ rotation = Vector3(-0.1988, -0.9828, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("29_infected")]
+position = Vector3(1.1, 0.05, -2.8)
+rotation = Vector3(0, -0.42, 0)
+data = ExtResource("28_infected_wor")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("29_infected")]
+position = Vector3(-0.7, 0.05, -0.1)
+rotation = Vector3(0, -0.76, 0)
+data = ExtResource("28_infected_wor")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(1.7, 0, -0.4)
+script = ExtResource("30_pickup")
+item = ExtResource("31_ammo_9mm")
+count = 8
+model_rotation = Vector3(0, 0.28, 0)

@@ -381,6 +381,10 @@ func _inventory_rules() -> void:
 func _leo_warns(player: Player) -> void:
     var leo: Node3D = main.leo
     var lying: Node3D = main.room.get_node("Enemies/Lying")
+    # La horda del andén se prueba aparte: aquí solo el que se hace el muerto.
+    for enemy in main.room.get_node("Enemies").get_children():
+        if str(enemy.name).begins_with("Horde"):
+            enemy.free()
     player.global_position = Vector3(-1.6, 0.05, 2.6)
     leo.global_position = Vector3(-0.6, 0.05, 2.0)
     await _seconds(0.8)
@@ -761,7 +765,7 @@ func _chapter_route(player: Player) -> void:
     # Con la pistola, el andén ya tiene infectados.
     SceneLoader.go_to(GameState.START_ROOM, "from_south_platform")
     await _seconds(1.4)
-    _check(main.room.get_tree().get_nodes_in_group("enemies").size() == 2, "al volver armada, llegaron infectados al andén")
+    _check(main.room.get_tree().get_nodes_in_group("enemies").size() == 5, "al volver armada, llegaron infectados al andén (2 + la horda)")
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     # P15: el portón del andén norte es un atajo de un solo lado; al andén sur se llega por el pasillo y la bodega.

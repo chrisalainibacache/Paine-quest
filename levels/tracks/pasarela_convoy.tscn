@@ -21,6 +21,9 @@
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="19_window_glow"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="20_extinguisher"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="21_concrete_flo"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="23_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="24_infected_pal"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -950,3 +953,36 @@ rotation = Vector3(-0.1938, -1.6513, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("23_infected")]
+position = Vector3(-4.3, 0.05, -1.3)
+rotation = Vector3(0, -1.94, 0)
+data = ExtResource("22_infected")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("23_infected")]
+position = Vector3(4.4, 0.05, 1.1)
+rotation = Vector3(0, 1.57, 0)
+data = ExtResource("24_infected_pal")
+start_state = "lying"
+
+[node name="Horde2" parent="Enemies" instance=ExtResource("23_infected")]
+position = Vector3(2.6, 0.05, -1.3)
+rotation = Vector3(0, 0.92, 0)
+data = ExtResource("24_infected_pal")
+start_state = "lying"
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(-5.8, 0, 1.1)
+script = ExtResource("13_pickup")
+item = ExtResource("14_ammo_9mm")
+count = 8
+model_rotation = Vector3(0, 1.91, 0)
+
+[node name="Supply1" type="Node3D" parent="Interactables"]
+position = Vector3(5.9, 0, -1.3)
+script = ExtResource("13_pickup")
+item = ExtResource("14_ammo_9mm")
+count = 10
+model_rotation = Vector3(0, 2.5, 0)

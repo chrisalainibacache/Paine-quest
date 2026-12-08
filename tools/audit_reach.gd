@@ -86,6 +86,21 @@ func _audit(path: String) -> void:
             if not ok:
                 print("%-30s %s (%s) NO se puede alcanzar @%s cerca: %s" % [name, it.name, it.get_script().get_global_name() if it.get_script() else "?", str(it.global_position.snapped(Vector3(0.1, 0.1, 0.1))), _blockers(space, query, it.global_position)])
                 bad += 1
+    # Enemigos vivos a ras de suelo: deben estar en la zona caminable (si no, quedan atascados en un mueble).
+    var foes := room.get_node_or_null("Enemies")
+    if foes != null:
+        for e: Node3D in foes.get_children():
+            if not e is CharacterBody3D or e.global_position.y > 0.6 or e.get("start_state") == "corpse":
+                continue
+            var c1 := _cell(e.global_position)
+            var near := false
+            for dx in range(-1, 2):
+                for dz in range(-1, 2):
+                    if seen.has(c1 + Vector2i(dx, dz)):
+                        near = true
+            if not near:
+                print("%-30s enemigo %s atascado o fuera del área caminable @%s cerca: %s" % [name, e.name, str(e.global_position.snapped(Vector3(0.1, 0.1, 0.1))), _blockers(space, query, e.global_position)])
+                bad += 1
     if OS.get_environment("PAINE_MAPA") == name:
         _print_map(spawns, inter, free, seen)
     room.free()

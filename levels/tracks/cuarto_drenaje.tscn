@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="15_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="16_crate"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="17_oil_barrel"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="18_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -377,3 +378,14 @@ rotation = Vector3(-0.4517, -1.9554, 0)
 fov = 62
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("10_infected")]
+position = Vector3(-1, 0.05, -1)
+rotation = Vector3(0, -2.76, 0)
+data = ExtResource("9_infected_pal")
+start_state = "lying"
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("10_infected")]
+position = Vector3(2.3, 0.05, 2.3)
+rotation = Vector3(0, 0.64, 0)
+data = ExtResource("18_infected")

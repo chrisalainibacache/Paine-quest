@@ -28,6 +28,8 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="26_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="27_camera_zone"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="28_extinguisher"]
+[ext_resource type="Resource" path="res://data/enemies/infected_soldier.tres" id="29_infected_sol"]
+[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="30_ammo_rifle"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1554,3 +1556,20 @@ rotation = Vector3(-0.7767, -1.1791, 0)
 fov = 56
 near = 0.1
 far = 60.0
+
+[node name="Horde0" parent="Enemies" instance=ExtResource("25_infected")]
+position = Vector3(-8.2, 0.05, 2.3)
+rotation = Vector3(0, 0.44, 0)
+data = ExtResource("29_infected_sol")
+
+[node name="Horde1" parent="Enemies" instance=ExtResource("25_infected")]
+position = Vector3(2.9, 0.05, 2)
+rotation = Vector3(0, -1.47, 0)
+data = ExtResource("24_infected_pal")
+
+[node name="Supply0" type="Node3D" parent="Interactables"]
+position = Vector3(-7.9, 0, 6.2)
+script = ExtResource("22_pickup")
+item = ExtResource("30_ammo_rifle")
+count = 10
+model_rotation = Vector3(0, 1.77, 0)
