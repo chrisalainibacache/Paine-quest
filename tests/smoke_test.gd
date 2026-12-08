@@ -6,6 +6,12 @@ extends "res://tests/test_case.gd"
 
 func _run() -> void:
     await _start_game("user://test_smoke.json")
+    var hud_script := preload("res://ui/hud/hud.gd")
+    var safe_insets: Vector4 = hud_script.calculate_safe_insets(
+        Vector2(1600.0, 720.0), Rect2(48.0, 0.0, 1552.0, 680.0)
+    )
+    _check(safe_insets == Vector4(48.0, 0.0, 0.0, 40.0),
+        "el cálculo de zona segura respeta los márgenes 20:9")
     var player: Player = main.player
     var room: Room = main.room
     _check(room.get_tree().get_nodes_in_group("enemies").size() == 5, "la sala trae 5 infectados (2 + la horda)")
