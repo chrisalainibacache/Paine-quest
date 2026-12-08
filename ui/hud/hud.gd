@@ -38,6 +38,84 @@ func _ready() -> void:
     reward_continue_button.visible = false
     reward_continue_button.pressed.connect(_offer_rewarded_continue)
     _create_help_button()
+    _apply_safe_area()
+    get_viewport().size_changed.connect(_apply_safe_area)
+
+
+static func calculate_safe_insets(viewport_size: Vector2, safe_rect: Rect2) -> Vector4:
+    return Vector4(
+        maxf(0.0, safe_rect.position.x),
+        maxf(0.0, safe_rect.position.y),
+        maxf(0.0, viewport_size.x - safe_rect.end.x),
+        maxf(0.0, viewport_size.y - safe_rect.end.y)
+    )
+
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+        _release_touch_inputs()
+
+
+func _release_touch_inputs() -> void:
+    var stick := get_node_or_null("VirtualStick") as Control
+    if stick:
+        stick.set("_touch_index", -1)
+        stick.set("_vector", Vector2.ZERO)
+        stick.queue_redraw()
+    for action in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
+        Input.action_release(action)
+    _force_release_button(fire_button, &"fire")
+    _force_release_button(action_button, &"interact")
+    _force_release_button(aim_button, &"aim")
+    _force_release_button(get_node_or_null("BagButton") as Control, &"inventory")
+
+
+func _force_release_button(button: Control, action: StringName) -> void:
+    if button == null:
+        return
+    button.set("_touch_index", -1)
+    button.set("_release_token", int(button.get("_release_token")) + 1)
+    button.queue_redraw()
+    Input.action_release(action)
+
+
+func _apply_safe_area() -> void:
+    var viewport_size := get_viewport().get_visible_rect().size
+    var window_size := Vector2(DisplayServer.window_get_size())
+    if window_size.x <= 0.0 or window_size.y <= 0.0:
+        return
+    var safe_area := DisplayServer.get_display_safe_area()
+    if safe_area.size.x <= 0 or safe_area.size.y <= 0:
+        return
+    var window_position := DisplayServer.window_get_position()
+    var scale := viewport_size / window_size
+    var safe_rect := Rect2(Vector2(safe_area.position - window_position) * scale, Vector2(safe_area.size) * scale)
+    var insets := calculate_safe_insets(viewport_size, safe_rect)
+    aim_button.offset_left = 118.0 + insets.x
+    aim_button.offset_top = -452.0 - insets.w
+    aim_button.offset_right = 242.0 + insets.x
+    aim_button.offset_bottom = -328.0 - insets.w
+    for button: Control in [fire_button, action_button]:
+        button.offset_left = -208.0 - insets.z
+        button.offset_top = -208.0 - insets.w
+        button.offset_right = -92.0 - insets.z
+        button.offset_bottom = -92.0 - insets.w
+    var bag := get_node_or_null("BagButton") as Control
+    if bag:
+        bag.offset_left = -132.0 - insets.z
+        bag.offset_top = 20.0 + insets.y
+        bag.offset_right = -32.0 - insets.z
+        bag.offset_bottom = 120.0 + insets.y
+    ammo_label.offset_left = -250.0 - insets.z
+    ammo_label.offset_top = -270.0 - insets.w
+    ammo_label.offset_right = -50.0 - insets.z
+    ammo_label.offset_bottom = -230.0 - insets.w
+    condition_label.position = Vector2(28.0 + insets.x, 20.0 + insets.y)
+    if _help_button:
+        _help_button.offset_left = -260.0 - insets.z
+        _help_button.offset_top = 38.0 + insets.y
+        _help_button.offset_right = -144.0 - insets.z
+        _help_button.offset_bottom = 102.0 + insets.y
 
 
 func bind(new_player: Player) -> void:
