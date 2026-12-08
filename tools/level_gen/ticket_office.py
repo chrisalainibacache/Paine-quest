@@ -44,7 +44,7 @@ k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0))
 # Caja fuerte (frente en z=-2.35): quedó abierta (sin puzle). Encima, el papel de Rosa: la pista del casillero de don Héctor (código 0712).
-k.reserve((2.8, 0, -2.5))   # aquí estaba la cerradura de código: el relleno no cambia y el fondo sigue valiendo
+# Marcador histórico: el generador actual no tiene relleno automático ni reserva espacial.
 k.container("SafeContents", (2.55, 0, -2.5), "station_safe",
             item_ids=("ammo_9mm", "handroll"), counts=(15, 1), reach=1.2, focus_penalty=0.6)
 k.note("SignalDiagram", (2.8, 0.93, -2.65), "station_safe_note", paper_rot=(0, 0.3, 0), reach=1.2, focus_penalty=0.6)
