@@ -1395,7 +1395,7 @@ func _touch_controls() -> void:
             "táctil: %s supera el mínimo de 48 dp" % path)
         _check(safe.encloses(rect), "táctil: %s queda dentro de la zona segura" % path)
 
-    var camera := main.room.get_active_camera()
+    var camera: Camera3D = main.room.get_active_camera()
     var player_screen := Vector2.ZERO
     if camera != null:
         player_screen = camera.unproject_position(main.player.global_position + Vector3.UP * 0.9)
