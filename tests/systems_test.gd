@@ -901,7 +901,7 @@ func _weapons(player: Player) -> void:
     player.health = 1
     GameState.health = 1
     player._invulnerable_time = 0.0
-    get_tree().create_timer(0.03).timeout.connect(func() -> void:
+    root.get_tree().create_timer(0.03).timeout.connect(func() -> void:
         player.take_damage(1, player.global_position + Vector3.RIGHT)
     )
     await combat._fire()
