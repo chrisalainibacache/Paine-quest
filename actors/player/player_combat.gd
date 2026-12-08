@@ -35,12 +35,10 @@ var _fire_timer := 0.0
 var _reload_timer := 0.0
 var _retarget_timer := 0.0
 
-
 func _ready() -> void:
     GameState.inventory.changed.connect(_emit_ammo)
     sync_from_state()
     _attach_hand.call_deferred()
-
 
 ## Toma el arma equipada y la munición del cargador desde GameState.
 func sync_from_state() -> void:
@@ -55,7 +53,6 @@ func sync_from_state() -> void:
     _emit_ammo()
     _refresh_held()
 
-
 ## Cancela apuntado y recarga al morir o cambiar de arma.
 func cancel_actions() -> void:
     var was_aiming := aiming
@@ -67,11 +64,9 @@ func cancel_actions() -> void:
     if was_aiming:
         aiming_changed.emit(false)
 
-
 ## Interrumpe una recarga sin consumir munición.
 func cancel_reload() -> void:
     _cancel_reload()
-
 
 func _cancel_reload() -> void:
     reloading = false
@@ -79,14 +74,11 @@ func _cancel_reload() -> void:
     if held:
         held.visible = aiming
 
-
 func has_weapon() -> bool:
     return weapon != null
 
-
 func _emit_ammo() -> void:
     ammo_changed.emit(clip, reserve)
-
 
 func _attach_hand() -> void:
     var skeleton := player.model.find_child("GeneralSkeleton", true, false) as Skeleton3D
@@ -102,7 +94,6 @@ func _attach_hand() -> void:
     _hand.bone_name = RIGHT_HAND_BONE
     skeleton.add_child(_hand)
     _refresh_held()
-
 
 ## Pone en la mano el modelo del arma equipada.
 func _refresh_held() -> void:
@@ -122,7 +113,6 @@ func _refresh_held() -> void:
         _hand.add_child(held)
         held.setup(weapon)
     held.visible = aiming or reloading
-
 
 func _physics_process(delta: float) -> void:
     _fire_timer = maxf(_fire_timer - delta, 0.0)
@@ -158,7 +148,6 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed(&"fire") and _fire_timer <= 0.0 and not reloading:
         _fire()
 
-
 func _fire() -> void:
     if weapon == null or not player.is_alive() or not aiming or reloading:
         return
@@ -183,11 +172,9 @@ func _fire() -> void:
                 _start_reload()
         )
 
-
 func _can_fire_burst(firing_weapon: WeaponData) -> bool:
     return weapon == firing_weapon and clip > 0 and aiming and not reloading \
             and player.is_alive() and not player.is_hurt() and not player.controls_locked
-
 
 func _fire_one(used_weapon: WeaponData) -> bool:
     if used_weapon == null or weapon != used_weapon or clip <= 0 or not aiming \
@@ -211,7 +198,6 @@ func _fire_one(used_weapon: WeaponData) -> bool:
         target.take_hit(used_weapon.damage_at(distance), origin, point, used_weapon.stagger_chance)
     return true
 
-
 ## Granada o cohete: vuela hasta el blanco (o hasta lo primero que choque) y explota.
 func _launch(origin: Vector3, used_weapon: WeaponData) -> void:
     var muzzle: Vector3 = held.get_muzzle_position() if held and held.has_method("get_muzzle_position") else origin
@@ -222,7 +208,6 @@ func _launch(origin: Vector3, used_weapon: WeaponData) -> void:
     var impact: Vector3 = hit.position if not hit.is_empty() else aim
     var is_rocket := used_weapon.explosive_radius >= 3.5
     Projectile.launch(player.get_parent(), muzzle, impact, used_weapon.projectile_speed, is_rocket, _explode.bind(used_weapon))
-
 
 func _explode(at: Vector3, used: WeaponData) -> void:
     if not is_inside_tree():
@@ -240,7 +225,6 @@ func _explode(at: Vector3, used: WeaponData) -> void:
     if player.global_position.distance_to(at) < used.explosive_radius * 0.5:
         player.take_damage(25, at)
 
-
 func _start_reload() -> void:
     if weapon == null or reloading or reserve <= 0 or clip >= weapon.clip_size \
             or not player.is_alive() or player.is_hurt() or player.controls_locked:
@@ -249,7 +233,6 @@ func _start_reload() -> void:
     _reload_timer = weapon.reload_time
     Sfx.play("reload", null, -3.0)
     player.play_action("Pistol_Reload", weapon.reload_time)
-
 
 func _finish_reload() -> void:
     if weapon == null or not player.is_alive():
@@ -262,13 +245,11 @@ func _finish_reload() -> void:
     _cancel_reload()
     _emit_ammo()
 
-
 func _set_target(new_target: Node3D) -> void:
     if new_target == target:
         return
     target = new_target
     target_changed.emit(target)
-
 
 ## El infectado vivo más cercano frente a Isabella, a la vista y a distancia de tiro.
 func _find_target() -> Node3D:
@@ -296,7 +277,6 @@ func _find_target() -> Node3D:
             best_score = score
             best = enemy
     return best
-
 
 func _has_line_of_sight(from: Vector3, to: Vector3) -> bool:
     var query := PhysicsRayQueryParameters3D.create(from, to)
