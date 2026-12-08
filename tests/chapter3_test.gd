@@ -30,17 +30,16 @@ func _count(room: Node, script_name: String) -> int:
 
 func _seals_exist() -> void:
     var checkpoint := _room("checkpoint")
+    root.add_child(checkpoint)
+    await _frames(2)
     _check(_count(checkpoint, "code_lock.gd") == 1, "ala A: el control tiene la caja de mando con código")
     var order: Interactable = checkpoint.get_node("Interactables/Order")
     var order_paper: Node3D = checkpoint.get_node("Interactables/Order/Paper")
     var typewriter: Interactable = checkpoint.get_node("Interactables/Typewriter")
     var control_anchor: Interactable = checkpoint.get_node("Interactables/ControlFolder")
-    _check(absf(order.position.z + 1.5) < 0.01
-        and absf(typewriter.position.z + 1.5) < 0.01
-        and absf(control_anchor.position.z + 1.5) < 0.01,
-        "carpa: orden, máquina y caja de mando se interactúan desde la entrada abierta")
     _check(order_paper.global_position.distance_to(Vector3(-4.7, 0.78, -3.6)) < 0.01,
         "carpa: el papel de la orden permanece visualmente sobre la mesa")
+    await _check_walkable_approaches(checkpoint, [order, typewriter, control_anchor])
     var box: Interactable = checkpoint.get_node("Interactables/ControlFolder")
     _check(box.puzzle.code == "2100" and box.unlock_id == "buin_control_clear", "ala A: la caja de mando se abre con 2100 (hora de la orden del día) y despeja el control")
     _check(checkpoint.get_node_or_null("Interactables/CampClock") == null, "ala A: no hay un reloj detenido que dé la clave")
@@ -49,7 +48,8 @@ func _seals_exist() -> void:
     _check("assault_rifle" in locker.content_item_ids and "ammo_rifle" in locker.content_item_ids, "armas: la metralleta y sus balas están en el ARMERO del control")
     _check(checkpoint.get_node_or_null("Interactables/ArmoryLabel") != null, "el armero tiene su rótulo")
     _check(checkpoint.get_node_or_null("Interactables/MilitaryAssaultRifle") == null, "la metralleta ya no está suelta en la caja de armas")
-    checkpoint.free()
+    checkpoint.queue_free()
+    await _frames(2)
     var station := _room("station")
     var cabinet: Interactable = station.get_node("Interactables/AttendanceCabinet")
     _check("map_buin" in cabinet.content_item_ids and str(cabinet.required_flag).is_empty(), "hub: el mapa está en el archivador de atención, sin requisitos")
@@ -81,6 +81,33 @@ func _seals_exist() -> void:
     var shed_ammo: Node = shed.get_node_or_null("Interactables/HuntingMauser")
     _check(shed_ammo != null and shed_ammo.get("item") != null and shed_ammo.item.id == "ammo_rifle", "galpón: sobre la mesa hay cartuchos de rifle (el Mauser se fue al cap. 1)")
     shed.free()
+
+
+## Verifica un trayecto despejado desde la entrada y la selección real del interactuable.
+func _check_walkable_approaches(checkpoint: Node3D, targets: Array[Interactable]) -> void:
+    var spawn := checkpoint.get_node("Spawns/from_bridge") as Node3D
+    var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    root.add_child(player)
+    await _frames(2)
+    var space := checkpoint.get_world_3d().direct_space_state
+    for target: Interactable in targets:
+        var approach := target.global_position + Vector3(0.0, -0.73, 0.75)
+        approach.y = 0.05
+        var origin := spawn.global_position + Vector3.UP * 0.85
+        var destination := approach + Vector3.UP * 0.85
+        var query := PhysicsRayQueryParameters3D.create(origin, destination)
+        query.collision_mask = 1
+        var clear_route := space.intersect_ray(query).is_empty()
+        _check(clear_route, "carpa: ruta despejada desde la entrada hasta " + target.name)
+        if clear_route:
+            player.global_position = approach
+            var direction := target.global_position - player.global_position
+            player.model.rotation.y = atan2(direction.x, direction.z)
+            await _frames(1)
+            _check(player.interaction.call("_find_focus") == target,
+                "carpa: el selector permite interactuar con " + target.name + " dentro de su alcance")
+    player.queue_free()
+    await _frames(2)
 
 
 ## Recorre el grafo sin ningún objeto: las puertas de un solo lado y las que piden llave o palanca están cerradas hasta ganar el acceso.
