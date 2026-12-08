@@ -89,6 +89,73 @@ func is_open() -> bool:
     return visible
 
 
+## Estado visual mínimo para reconstruir la mochila si Android destruye el proceso.
+func get_session_state() -> Dictionary:
+    var tab := "items"
+    if notes_panel.visible:
+        tab = "notes"
+    elif keys_panel.visible:
+        tab = "keys"
+    elif map_panel.visible:
+        tab = "map"
+    elif _chest_mode:
+        tab = "chest"
+    return {
+        "visible": visible,
+        "selected": selected,
+        "tab": tab,
+        "chest_open": _chest_open,
+        "chest_mode": _chest_mode,
+        "examine_visible": examine.visible,
+        "examine_name": examine_name.text,
+        "examine_text": examine_text.text,
+    }
+
+
+## Restaura la misma pestaña y selección sin abrir siempre la mochila por defecto.
+func restore_session_state(new_player: Player, state: Dictionary) -> void:
+    if not bool(state.get("visible", false)):
+        return
+    player = new_player
+    _paused_before = false
+    get_tree().paused = true
+    visible = true
+    _opened_frame = Engine.get_process_frames()
+    _chest_open = bool(state.get("chest_open", false))
+    _chest_mode = false
+    _choose_discard_mode = false
+    _pending_pickup = null
+    $Root/Header/NotesTab.disabled = _chest_open
+    $Root/Header/KeysTab.disabled = _chest_open
+
+    match str(state.get("tab", "items")):
+        "notes":
+            _show_tab(true)
+        "keys":
+            _show_keys()
+        "map":
+            _show_map()
+            if not map_panel.visible:
+                _show_tab(false)
+        "chest":
+            if _chest_open:
+                _show_chest()
+            else:
+                _show_tab(false)
+        _:
+            _show_tab(false)
+
+    _chest_mode = bool(state.get("chest_mode", _chest_mode)) and _chest_open
+    selected = int(state.get("selected", -1))
+    var active: Inventory = _active_inventory()
+    if selected < -1 or selected >= active.capacity:
+        selected = _first_filled()
+    examine.visible = bool(state.get("examine_visible", false))
+    examine_name.text = str(state.get("examine_name", ""))
+    examine_text.text = str(state.get("examine_text", ""))
+    _refresh()
+
+
 func open(new_player: Player) -> void:
     if visible:
         return

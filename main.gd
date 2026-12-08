@@ -5,6 +5,7 @@ extends Node
 
 const PLAYER_SCENE := preload("res://actors/player/player.tscn")
 const LEO_SCENE := preload("res://actors/companion/leo.tscn")
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
 
 @onready var loader: SceneLoader = $SceneLoader
 
@@ -16,7 +17,15 @@ var room: Room:
 
 
 func _ready() -> void:
-    if not GameState.started:
+    # Si Android destruyó el proceso, reconstruimos primero el estado persistido
+    # antes de que SceneLoader decida qué sala y punto de aparición cargar.
+    var resume_data: Dictionary = SESSION_RESUME.pending_session
+    if resume_data.is_empty():
+        resume_data = SESSION_RESUME.load_session()
+    if not resume_data.is_empty():
+        GameState.from_data(resume_data.get("game_state", {}))
+        SESSION_RESUME.pending_session = resume_data
+    elif not GameState.started:
         GameState.new_game()
 
     player = PLAYER_SCENE.instantiate() as Player
@@ -33,6 +42,7 @@ func _ready() -> void:
     $HUD.rewarded_continue_requested.connect(continue_after_reward)
     loader.setup($World, player, leo, $Fade/Black)
     await loader.enter_first_room()
+    SESSION_RESUME.apply_pending(player, room, $InventoryMenu)
 
 
 func _process(delta: float) -> void:
@@ -42,6 +52,7 @@ func _process(delta: float) -> void:
 
 ## Tras morir: vuelve a la última máquina de escribir (o empieza de nuevo).
 func retry() -> void:
+    SESSION_RESUME.clear_session()
     if not SaveSystem.load_game():
         GameState.new_game()
     get_tree().paused = false
@@ -50,8 +61,28 @@ func retry() -> void:
 
 ## Tras ver un anuncio con recompensa: vuelve al último guardado con media salud.
 func continue_after_reward() -> void:
+    SESSION_RESUME.clear_session()
     if not SaveSystem.load_game():
         GameState.new_game()
     GameState.health = 50
     get_tree().paused = false
     get_tree().reload_current_scene()
+
+
+## Android puede pausar la aplicación al abrir otra app. Guardamos una sesión
+## temporal independiente del guardado manual de las máquinas de escribir.
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_RESUMED:
+        # Si seguimos en el mismo proceso, no necesitamos restaurar nada: la
+        # escena y la UI siguen vivas. Borra el snapshot de la pausa anterior.
+        if SESSION_RESUME.pending_session.is_empty():
+            SESSION_RESUME.clear_persisted_snapshot()
+        return
+    if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
+        return
+    if player != null and player.is_alive() and loader.room != null and not loader.busy and not Dialogue.is_open():
+        var saved: bool = SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
+        if not saved:
+            SESSION_RESUME.clear_session()
+    else:
+        SESSION_RESUME.clear_session()

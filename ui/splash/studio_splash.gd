@@ -3,6 +3,8 @@ extends Control
 ## Se salta tocando la pantalla (después de un instante, para no saltarla sin querer).
 
 const TITLE_SCENE := "res://ui/title/title_screen.tscn"
+const GAME_SCENE := "res://main.tscn"
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
 const FADE_IN := 0.7
 const HOLD := 1.9
 const FADE_OUT := 0.6
@@ -16,6 +18,12 @@ var _leaving := false
 
 
 func _ready() -> void:
+    var session := SESSION_RESUME.load_session()
+    if not session.is_empty():
+        GameState.from_data(session.get("game_state", {}))
+        SESSION_RESUME.pending_session = session
+        get_tree().change_scene_to_file(GAME_SCENE)
+        return
     cover.color = Color(0.004, 0.016, 0.039, 1.0)
     cover.modulate.a = 1.0
     var tween := create_tween()

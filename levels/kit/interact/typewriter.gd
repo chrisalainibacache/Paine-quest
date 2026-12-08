@@ -1,6 +1,8 @@
 extends Interactable
 ## Máquina de escribir: guarda la partida (una ranura, sin cintas de tinta).
 
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
+
 
 func _init() -> void:
     prompt = "USAR"
@@ -17,6 +19,8 @@ func interact(player: Player) -> void:
     GameState.clip = player.combat.clip
     Sfx.play("typewriter", null, -3.0)
     if SaveSystem.save_game():
+        # Un snapshot antiguo nunca debe imponerse sobre este guardado manual.
+        SESSION_RESUME.clear_session()
         await Dialogue.say(["Partida guardada."])
     else:
         await Dialogue.say(["No se pudo guardar la partida."])
