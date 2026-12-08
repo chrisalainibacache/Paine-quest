@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 ## modos gráficos, y objetos arrojadizos (botella, ladrillo): daño, munición y efectos.
 ## Uso: godot --headless --path . -s res://tests/enemies_test.gd
 
+const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const TYPES := ["infected", "infected_pale", "infected_worker", "infected_burnt", "infected_heavy", "infected_fast", "infected_soldier"]
 
 
@@ -11,6 +12,7 @@ var stage: Node3D
 
 func _run() -> void:
     GameState.new_game()
+    _retarget_name_contract()
     stage = Node3D.new()
     root.add_child(stage)
     var previous := GraphicsSettings.is_modern()
@@ -24,6 +26,28 @@ func _run() -> void:
     await _skull_boss()
     await _boss_encounter()
     _finish()
+
+
+## El importador usa nombres de perfil exactos aunque el esqueleto destino varíe en mayúsculas.
+func _retarget_name_contract() -> void:
+    RETARGET._load_source()
+    _check(RETARGET._source.has("LeftUpperArm") and RETARGET._source.has("Head"),
+        "retarget: la importación expone nombres de perfil humanoide")
+    var infected := _spawn("infected")
+    var case_skeleton := Skeleton3D.new()
+    case_skeleton.add_bone("mixamorig:leftupperarm")
+    case_skeleton.add_bone("Head")
+    var source_to_target: Dictionary = infected._build_ual_target_map(case_skeleton)
+    var target_to_source: Dictionary = RETARGET._build_reverse_map(
+        source_to_target, Infected.UAL_TO_HUMANOID_BONES)
+    _check(source_to_target.get("upperarm_l") == "mixamorig:leftupperarm",
+        "retarget: el mapa directo tolera mayúsculas distintas")
+    _check(target_to_source.get("mixamorig:leftupperarm") == "LeftUpperArm"
+        and target_to_source.get("Head") == "Head",
+        "retarget: el mapa inverso conserva el nombre canónico de importación")
+    case_skeleton.free()
+    infected.queue_free()
+    await _frames(1)
 
 
 func _spawn(type_name: String) -> Infected:
