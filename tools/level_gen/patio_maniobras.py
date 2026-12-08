@@ -22,7 +22,18 @@ k.infected("Gatekeeper1", (-1.5, 0.05, 6.0), yaw=1.0, state="lying", kind="infec
 k.infected("Gatekeeper2", (4.5, 0.05, -6.0), yaw=2.4, state="lying", kind="infected_worker")
 # El jefe aparece al fondo cuando Isabella se acerca (barra de vida sin nombre); después, el aplauso.
 k.s.node("BossEncounter", "Node3D", ".", position=v3((0.0, 0.0, 0.0)), script=k.s.res("res://levels/kit/boss_encounter.gd", "Script"),
-         boss_data=k.s.res("res://data/enemies/skull.tres", "Resource"), spawn_position=v3((8.5, 0.05, 0.5)), trigger_radius="7.0")
+         boss_data=k.s.res("res://data/enemies/skull.tres", "Resource"), spawn_position=v3((8.5, 0.05, 0.5)), trigger_radius="7.0", boss_group='"cap4_boss"')
+# Daño de entorno (una vez cada uno): palanca de desvío (lanza un vagón) y barril de combustible (el de la esquina norte).
+k.block("DesvioBox", "Props", (-9.7, 0.9, -3.0), (0.5, 1.8, 0.5), "metal")
+k.label("DesvioSign", "Details", (-9.4, 2.2, -3.0), "DESVÍO", 22, (0.9, 0.8, 0.5), rot=(0, math.pi / 2, 0))
+k.interact("DesvioLever", "boss_hazard", (-9.0, 0.0, -3.0), reach="1.5", damage="28", boss_group='"cap4_boss"',
+    prompt_text='"ACCIONAR DESVÍO"', sfx_use='"gate_chain"',
+    miss_text='"El desvío cruje y un vagón rueda solo. Todavía no hay nada que atrapar."',
+    hit_text='"Un vagón se suelta de la pendiente y arrolla a la criatura. Se tambalea."')
+k.interact("FuelBarrel", "boss_hazard", (3.5, 0.0, -6.0), reach="1.5", damage="32", boss_group='"cap4_boss"',
+    prompt_text='"PRENDER BARRIL DE COMBUSTIBLE"', sfx_use='"gate_chain"',
+    miss_text='"Mejor guardar el combustible para cuando haga falta."',
+    hit_text='"El barril revienta en llamas y la criatura se arquea, gritando."')
 k.s.node("Applause", "Node3D", ".", position=v3((0.0, 0.0, 0.0)), script=k.s.res("res://levels/kit/applause_scene.gd", "Script"))
 # Portón a la vía (E): se abre solo después del jefe y de haber visto a Paz.
 k.block("TrackGate", "Props", (10.8, 1.4, 0.0), (0.3, 2.8, 4.0), "metal", solid=False)
@@ -35,6 +46,6 @@ k.interact("TrackExit", "chapter_exit", (10.2, 0.0, 0.0), reach="1.5", chapter="
 hint(k, "LeoYard", (-8.0, 0.0, 0.0),
      "Leo se eriza y mira entre los vagones.",
      "Los vagones sirven de cobertura; no te quedes quieta.",
-     "Hiere al jefe con balas y con el entorno: la embestida contra un vagón lo aturde y recibe doble daño.")
+     "Hiere al jefe con balas y con el entorno: la palanca de desvío, el barril de combustible o la embestida contra un vagón.")
 cams(k, 2, 1, cam_h=5.8)
 finish(k, me, "storage", 813, extra=8, avoid_rects=[(-5.5, -0.5, -5.8, -1.8), (-1.5, 4.0, 2.2, 6.2), (4.5, 8.7, -4.6, -0.6)])

@@ -24,14 +24,15 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="22_infected_wor"]
 [ext_resource type="Script" path="res://levels/kit/boss_encounter.gd" id="23_boss_encount"]
 [ext_resource type="Resource" path="res://data/enemies/skull.tres" id="24_skull"]
-[ext_resource type="Script" path="res://levels/kit/applause_scene.gd" id="25_applause_sce"]
-[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="26_chapter_exit"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="27_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="29_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="30_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="31_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="32_crate"]
+[ext_resource type="Script" path="res://levels/kit/interact/boss_hazard.gd" id="25_boss_hazard"]
+[ext_resource type="Script" path="res://levels/kit/applause_scene.gd" id="26_applause_sce"]
+[ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="27_chapter_exit"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="28_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="29_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="32_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="33_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -342,10 +343,50 @@ script = ExtResource("23_boss_encount")
 boss_data = ExtResource("24_skull")
 spawn_position = Vector3(8.5, 0.05, 0.5)
 trigger_radius = 7.0
+boss_group = "cap4_boss"
+
+[node name="DesvioBox" type="StaticBody3D" parent="Props"]
+position = Vector3(-9.7, 0.9, -3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.5, 1.8, 0.5)
+surface = ExtResource("7_metal")
+
+[node name="Details" type="Node3D" parent="."]
+
+[node name="DesvioSign" type="Label3D" parent="Details"]
+position = Vector3(-9.4, 2.2, -3)
+rotation = Vector3(0, 1.5708, 0)
+text = "DESVÍO"
+font_size = 22
+pixel_size = 0.004
+modulate = Color(0.9, 0.8, 0.5, 1)
+outline_size = 0
+
+[node name="DesvioLever" type="Node3D" parent="Interactables"]
+position = Vector3(-9, 0, -3)
+script = ExtResource("25_boss_hazard")
+reach = 1.5
+damage = 28
+boss_group = "cap4_boss"
+prompt_text = "ACCIONAR DESVÍO"
+sfx_use = "gate_chain"
+miss_text = "El desvío cruje y un vagón rueda solo. Todavía no hay nada que atrapar."
+hit_text = "Un vagón se suelta de la pendiente y arrolla a la criatura. Se tambalea."
+
+[node name="FuelBarrel" type="Node3D" parent="Interactables"]
+position = Vector3(3.5, 0, -6)
+script = ExtResource("25_boss_hazard")
+reach = 1.5
+damage = 32
+boss_group = "cap4_boss"
+prompt_text = "PRENDER BARRIL DE COMBUSTIBLE"
+sfx_use = "gate_chain"
+miss_text = "Mejor guardar el combustible para cuando haga falta."
+hit_text = "El barril revienta en llamas y la criatura se arquea, gritando."
 
 [node name="Applause" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
-script = ExtResource("25_applause_sce")
+script = ExtResource("26_applause_sce")
 
 [node name="TrackGate" type="StaticBody3D" parent="Props"]
 position = Vector3(10.8, 1.4, 0)
@@ -353,8 +394,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.3, 2.8, 4)
 surface = ExtResource("7_metal")
 solid = false
-
-[node name="Details" type="Node3D" parent="."]
 
 [node name="TrackSign" type="Label3D" parent="Details"]
 position = Vector3(10.6, 3, 0)
@@ -367,7 +406,7 @@ outline_size = 0
 
 [node name="TrackExit" type="Node3D" parent="Interactables"]
 position = Vector3(10.2, 0, 0)
-script = ExtResource("26_chapter_exit")
+script = ExtResource("27_chapter_exit")
 reach = 1.5
 chapter = 4
 required_flags = PackedStringArray("unlocked:maestranza_jefe", "talked:paz")
@@ -378,8 +417,8 @@ before_lines = PackedStringArray("Paz: Vamos juntas, Isabella. La credencial deb
 
 [node name="LeoYard" type="Marker3D" parent="."]
 position = Vector3(-8, 0, 0)
-script = ExtResource("27_leo_hint")
-lines = PackedStringArray("Leo se eriza y mira entre los vagones.", "Leo: Los vagones sirven de cobertura; no te quedes quieta.", "Leo: Hiere al jefe con balas y con el entorno: la embestida contra un vagón lo aturde y recibe doble daño.")
+script = ExtResource("28_leo_hint")
+lines = PackedStringArray("Leo se eriza y mira entre los vagones.", "Leo: Los vagones sirven de cobertura; no te quedes quieta.", "Leo: Hiere al jefe con balas y con el entorno: la palanca de desvío, el barril de combustible o la embestida contra un vagón.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -436,7 +475,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-6.42, 2.2, -7.6)
 mesh = SubResource("BoxMesh_4")
-material_override = ExtResource("29_window_glow")
+material_override = ExtResource("30_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-6.42, 1.65, -7.58)
@@ -483,7 +522,7 @@ solid = false
 [node name="Window1" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.07, 2.2, -7.6)
 mesh = SubResource("BoxMesh_5")
-material_override = ExtResource("29_window_glow")
+material_override = ExtResource("30_window_glow")
 
 [node name="Sill1" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.07, 1.65, -7.58)
@@ -530,7 +569,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(7.49, 2.2, -7.6)
 mesh = SubResource("BoxMesh_6")
-material_override = ExtResource("29_window_glow")
+material_override = ExtResource("30_window_glow")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(7.49, 1.65, -7.58)
@@ -586,19 +625,19 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("30_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("31_extinguisher")]
 position = Vector3(-10.2, 0.35, 7.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("31_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("32_shelf_unit")]
 position = Vector3(6.8545, 0, 7.15)
 rotation = Vector3(0, 3.1025, 0)
 
-[node name="ShelfUnit1" parent="Props" instance=ExtResource("31_shelf_unit")]
+[node name="ShelfUnit1" parent="Props" instance=ExtResource("32_shelf_unit")]
 position = Vector3(-4.2785, 0, -7.15)
 rotation = Vector3(0, 0.0771, 0)
 
-[node name="Crate2" parent="Props" instance=ExtResource("32_crate")]
+[node name="Crate2" parent="Props" instance=ExtResource("33_crate")]
 position = Vector3(5.2016, 0, 7.15)
 rotation = Vector3(0, 3.0169, 0)
 
@@ -608,7 +647,7 @@ rotation = Vector3(0, 0.0265, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-8.125, 1.35, -5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_5")
@@ -622,7 +661,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(-2.625, 1.35, -5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_6")
@@ -636,7 +675,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(2.625, 1.35, -5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_7")
@@ -650,7 +689,7 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(8.125, 1.35, -5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
 shape = SubResource("BoxShape3D_8")
@@ -664,7 +703,7 @@ far = 60.0
 
 [node name="Cam5" type="Area3D" parent="Cameras"]
 position = Vector3(-8.125, 1.35, 0)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
 shape = SubResource("BoxShape3D_9")
@@ -678,7 +717,7 @@ far = 60.0
 
 [node name="Cam6" type="Area3D" parent="Cameras"]
 position = Vector3(-2.625, 1.35, 0)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam6"]
 shape = SubResource("BoxShape3D_10")
@@ -692,7 +731,7 @@ far = 60.0
 
 [node name="Cam7" type="Area3D" parent="Cameras"]
 position = Vector3(2.625, 1.35, 0)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam7"]
 shape = SubResource("BoxShape3D_11")
@@ -706,7 +745,7 @@ far = 60.0
 
 [node name="Cam8" type="Area3D" parent="Cameras"]
 position = Vector3(8.125, 1.35, 0)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam8"]
 shape = SubResource("BoxShape3D_12")
@@ -720,7 +759,7 @@ far = 60.0
 
 [node name="Cam9" type="Area3D" parent="Cameras"]
 position = Vector3(-8.125, 1.35, 5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam9"]
 shape = SubResource("BoxShape3D_13")
@@ -734,7 +773,7 @@ far = 60.0
 
 [node name="Cam10" type="Area3D" parent="Cameras"]
 position = Vector3(-2.625, 1.35, 5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam10"]
 shape = SubResource("BoxShape3D_14")
@@ -748,7 +787,7 @@ far = 60.0
 
 [node name="Cam11" type="Area3D" parent="Cameras"]
 position = Vector3(2.625, 1.35, 5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam11"]
 shape = SubResource("BoxShape3D_15")
@@ -762,7 +801,7 @@ far = 60.0
 
 [node name="Cam12" type="Area3D" parent="Cameras"]
 position = Vector3(8.125, 1.35, 5.25)
-script = ExtResource("28_camera_zone")
+script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam12"]
 shape = SubResource("BoxShape3D_16")

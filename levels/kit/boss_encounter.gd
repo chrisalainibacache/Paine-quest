@@ -12,6 +12,8 @@ const INFECTED := preload("res://actors/enemies/infected.tscn")
 ## Distancia a Isabella (en el piso) a la que se dispara el encuentro.
 @export var trigger_radius := 9.0
 @export var done_flag := "boss:skull:dead"
+## Grupo al que se agrega el jefe (para que palancas y barriles de la sala lo encuentren).
+@export var boss_group := ""
 
 var boss: Infected
 var _bar: ProgressBar
@@ -44,6 +46,8 @@ func start() -> void:
     _started = true
     boss = INFECTED.instantiate() as Infected
     boss.data = boss_data
+    if boss_group != "":
+        boss.add_to_group(boss_group)
     get_parent().add_child(boss)
     boss.global_position = global_position + spawn_position
     boss.model.rotation.y = PI

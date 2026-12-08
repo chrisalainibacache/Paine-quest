@@ -12,6 +12,7 @@ func _run() -> void:
     _structure()
     _reachability()
     _exit_requirements()
+    await _yard_hazards()
     _finish()
 
 
@@ -128,4 +129,17 @@ func _exit_requirements() -> void:
     _check(exit.call("requirements_met"), "con el jefe vencido y Paz vista se abre la salida")
     for f in ["unlocked:maestranza_jefe", "talked:paz"]:
         GameState.flags.erase(f)
+    yard.queue_free()
+
+
+## El patio tiene palanca de desvío y barril de combustible que hieren al jefe (una vez cada uno).
+func _yard_hazards() -> void:
+    var yard := _room("patio_maniobras")
+    root.add_child(yard)
+    var lever: Interactable = yard.get_node("Interactables/DesvioLever")
+    var barrel: Interactable = yard.get_node("Interactables/FuelBarrel")
+    _check(lever.get("boss_group") == "cap4_boss" and barrel.get("boss_group") == "cap4_boss", "patio: los peligros apuntan al jefe del capítulo 4")
+    _check(yard.get_node("BossEncounter").get("boss_group") == "cap4_boss", "patio: el jefe se agrega al grupo de los peligros")
+    _check(lever.prompt == "ACCIONAR DESVÍO" and barrel.prompt == "PRENDER BARRIL DE COMBUSTIBLE", "patio: textos propios de la palanca y el barril")
+    _check(lever.can_interact() and barrel.can_interact(), "patio: los peligros empiezan disponibles")
     yard.queue_free()

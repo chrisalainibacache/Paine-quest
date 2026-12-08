@@ -592,4 +592,4 @@ Construido y probado (`tests/chapter4_test.gd` + auditoría de detalle + 9 prueb
 - **Puzzles:** los de la «Revisión de Claude» (A1–A5, B1–B8, C1–C8, atajos y contador de sellos). Las cintas 2 y 3 de Paz están en la enfermería y el puesto sanitario; la 1 suena (se lee) al instalar la batería en la radio de la guardia (retroceso tras el sello azul).
 - **Luz:** cada sala tiene una luz de emergencia tenue; `unlocked:maestranza_energia` (tablero del taller) enciende una luz de red en todas.
 - **Cambios respecto al diseño:** la cabeza libre del acceso se resolvió con techo 5,2 m; la fosa tiene el suelo a 0 m (pasarela a 2,2 m); se quitaron las vallas del pasillo de cuarentena que cortaban el paso; el texto de fin de capítulo dice «El del patio cayó» (nadie dice «Skull»).
-- **Pendiente:** palanca de desvío y barril de combustible como daño de entorno al jefe; figura de Tomás.
+- **Hecho (2026-12-08):** palanca de desvío (`DesvioLever`, 28 de daño) y barril de combustible (`FuelBarrel`, 32), una vez cada uno, vía `boss_hazard.gd` y el grupo `cap4_boss`. **Pendiente:** figura de Tomás.

@@ -172,7 +172,8 @@ y pasarela de la viña.
 - [x] Patio de maniobras con el jefe (`boss_encounter`) y la escena del aplauso (`levels/kit/applause_scene.gd`); la salida a la vía exige haber vencido al jefe y visto a Paz.
 - [x] El vagón del Centro de Nos permanece sellado y sin interior visible (la puerta del precinto no lleva a ninguna sala).
 - [x] Pruebas: `tests/chapter4_test.gd` (sellos en su ala, alcanzabilidad, contador de sellos, salida).
-- [ ] Pendiente: palanca de desvío y barril de combustible como daño de entorno al jefe (hoy solo la embestida contra un vagón); aspecto de Tomás (figura); re-render si se quiere fondo prerenderizado.
+- [x] Daño de entorno al jefe del patio (2026-12-08): palanca de desvío (28) y barril de combustible (32), una vez cada uno, con `boss_hazard.gd` configurable; además de la embestida contra un vagón.
+- [ ] Pendiente: aspecto de Tomás (figura); re-render si se quiere fondo prerenderizado.
 
 ## Hito 11 — Capítulo 5, epílogo y pulido
 
