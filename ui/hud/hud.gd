@@ -100,14 +100,18 @@ func _on_help_tapped() -> void:
 
 func _safe_area_rect() -> Rect2:
     var viewport_size := get_viewport().get_visible_rect().size
-    var window_size := DisplayServer.window_get_size()
-    if window_size.x <= 0 or window_size.y <= 0:
-        return Rect2(Vector2.ZERO, viewport_size)
-    var physical_safe := DisplayServer.get_display_safe_area()
-    if physical_safe.size.x <= 0 or physical_safe.size.y <= 0:
+    return _safe_area_to_viewport(DisplayServer.get_display_safe_area(),
+        DisplayServer.window_get_size(), viewport_size)
+
+
+func _safe_area_to_viewport(physical_safe: Rect2i, window_size: Vector2i,
+        viewport_size: Vector2) -> Rect2:
+    if window_size.x <= 0 or window_size.y <= 0 \
+            or physical_safe.size.x <= 0 or physical_safe.size.y <= 0:
         return Rect2(Vector2.ZERO, viewport_size)
     var scale := viewport_size / Vector2(window_size)
-    var safe := Rect2(Vector2(physical_safe.position) * scale, Vector2(physical_safe.size) * scale)
+    var safe := Rect2(Vector2(physical_safe.position) * scale,
+        Vector2(physical_safe.size) * scale)
     return safe.intersection(Rect2(Vector2.ZERO, viewport_size))
 
 
