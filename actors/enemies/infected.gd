@@ -220,7 +220,7 @@ func _retarget_animation_library(skeleton: Skeleton3D) -> AnimationLibrary:
     # Conservamos las rutas UAL originales hasta que el conversor las lea.
     # Renombrarlas antes hacía que _convert buscara pelvis/spine_01 con nombres
     # humanoides y perdiera todas las pistas de animación.
-    RETARGET.apply(library, skeleton, model, skeleton_path, source_to_target, UAL_TO_HUMANOID_BONES)
+    RETARGET.apply(library, skeleton, model, skeleton_path, source_to_target)
     _library_cache[key] = library
     return library
 
