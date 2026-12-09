@@ -2,6 +2,7 @@ extends SceneTree
 ## Extrae las animaciones de la biblioteca Quaternius (ya reasignadas al
 ## esqueleto humanoide al importar) y las guarda como recurso para Isabella.
 ## Uso: godot --headless --path . -s res://tools/bake_animations.gd
+## Después hay que correr tools/fix_arm_gait.gd (brazos de Walk y Jog), porque este bake regenera la biblioteca.
 
 const SOURCE := "res://assets/characters/animations/ual_humanoid.glb"
 const TARGET := "res://actors/player/cony_animations.res"
