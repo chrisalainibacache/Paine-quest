@@ -20,6 +20,16 @@ func _ready() -> void:
     set_anchors_preset(Control.PRESET_FULL_RECT)
 
 
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT,
+            NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        _release()
+
+
+func _exit_tree() -> void:
+    _release()
+
+
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch

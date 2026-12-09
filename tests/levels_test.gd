@@ -8,12 +8,13 @@ extends "res://tests/test_case.gd"
 ## Cada capítulo: carpeta de salas, sala inicial y llave necesaria para avanzar.
 const TEST_ROOMS := ["res://levels/test/puzzle_lab.tscn"]
 
+const ROUTE_PUZZLES := preload("res://tests/route_puzzle_solver.gd")
 const CHAPTERS := [
-    ["res://levels/station/", "res://levels/station/platform.tscn", "gate_key"],
-    ["res://levels/tracks/", "res://levels/tracks/track_north.tscn", "engineer_key"],
-    ["res://levels/buin/", "res://levels/buin/bridge.tscn", "shed_key"],
-    ["res://levels/maestranza/", "res://levels/maestranza/maestranza_acceso.tscn", "maestranza_llave_porton"],
-    ["res://levels/centro_nos/", "res://levels/centro_nos/nos_atrio.tscn", "nos_llave_preaislamiento"],
+    ["res://levels/station/", "res://levels/station/platform.tscn", "gate_key", "pistol"],
+    ["res://levels/tracks/", "res://levels/tracks/track_north.tscn", "engineer_key", "mauser"],
+    ["res://levels/buin/", "res://levels/buin/bridge.tscn", "shed_key", "sniper_rifle"],
+    ["res://levels/maestranza/", "res://levels/maestranza/maestranza_acceso.tscn", "maestranza_llave_porton", "grenade_launcher"],
+    ["res://levels/centro_nos/", "res://levels/centro_nos/nos_atrio.tscn", "nos_llave_preaislamiento", "bazooka"],
 ]
 
 
@@ -27,7 +28,7 @@ func _run() -> void:
         _check(rooms.size() >= 6, "el capítulo %d tiene sus 6 salas (hay %d)" % [i + 1, rooms.size()])
         for path in rooms:
             await _check_room(path)
-        _check_chapter_flow(i + 1, chapter[0], chapter[1], chapter[2])
+        _check_chapter_flow(i + 1, chapter[0], chapter[1], chapter[2], chapter[3])
     for test_path: String in TEST_ROOMS:
         await _check_room(test_path)
         await _check_puzzle_room(test_path)
@@ -120,55 +121,144 @@ func _check_room(path: String) -> void:
     await _frames(1)
 
 
-## Recorre las salas desde el inicio como lo haría el jugador: una puerta con
-## llave solo se cruza si la llave está en alguna sala ya alcanzada.
-func _check_chapter_flow(chapter: int, dir: String, start_room: String, needed_key: String) -> void:
+## Recorre el capítulo con sus datos reales: resuelve llaves, candados y códigos
+## antes de cruzar; confirma que el arma y la salida quedan alcanzables.
+func _check_chapter_flow(chapter: int, dir: String, start_room: String,
+        needed_key: String, weapon_id: String) -> void:
+    var saved_flags := GameState.flags.duplicate()
+    var saved_revision := GameState.progress_revision
+    GameState.flags.clear()
     var reached := {start_room: true}
     var keys := {}
+    var weapons := {}
     var exit_found := false
+    var key_lock_opened := false
     var lock_keys := {}
     var code_locks := 0
     for path: String in _room_paths(dir):
         var scan := (load(path) as PackedScene).instantiate()
         for node in scan.find_children("*", "Interactable", true, false):
-            if node.get("key_item") != null and (node is Door or node.get_script().resource_path.ends_with("chapter_exit.gd")):
+            var script: Script = node.get_script()
+            if node.get("key_item") != null and (node is Door
+                    or script.resource_path.ends_with("chapter_exit.gd")):
                 lock_keys[node.key_item.id] = true
-            if node.get_script().resource_path.ends_with("code_lock.gd"):
-                code_locks += 1
+        var room_codes: Array = scan.find_children("*", "CodeLock", true, false)
+        code_locks += room_codes.size()
+        for code: CodeLock in room_codes:
+            _check(code.puzzle != null and code.puzzle.is_valid(),
+                "capítulo %d: código %s tiene PuzzleData válido" % [chapter, code.name])
         scan.free()
-    # Diseño mínimo (GDD «Puzzles: diseño mínimo»): una sola llave por capítulo; el único candado con clave es el casillero del cap. 1.
-    _check(lock_keys.size() == 1 and lock_keys.has(needed_key), "capítulo %d: una sola llave abre puertas (%s)" % [chapter, str(lock_keys.keys())])
-    _check(code_locks == (1 if chapter == 1 else 0), "capítulo %d: candados con clave = %d" % [chapter, code_locks])
+    _check(lock_keys.size() == 1 and lock_keys.has(needed_key),
+        "capítulo %d: una sola llave de avance (%s)" % [chapter, str(lock_keys.keys())])
+    _check(code_locks == (1 if chapter == 1 else 0),
+        "capítulo %d: candados con clave = %d" % [chapter, code_locks])
+
     var changed := true
     while changed:
         changed = false
         for path: String in reached.keys():
             var room := (load(path) as PackedScene).instantiate()
+            # Los códigos válidos del capítulo se resuelven con su dato real.
+            for code: CodeLock in room.find_children("*", "CodeLock", true, false):
+                if code.puzzle != null and code.puzzle.is_valid():
+                    var solved_flag := "puzzle:" + code.puzzle.id + ":code_solved"
+                    if not GameState.has_flag(solved_flag):
+                        PuzzleState.set_code_solved(code.puzzle.id)
+                        changed = true
+                    if not code.unlock_id.is_empty():
+                        var code_flag := "unlocked:" + code.unlock_id
+                        if not GameState.has_flag(code_flag):
+                            GameState.set_flag(code_flag)
+                            changed = true
+
+            if ROUTE_PUZZLES.solve_lever_sequences(room):
+                changed = true
             for pickup: Pickup in room.find_children("*", "Pickup", true, false):
-                if pickup.item and pickup.item.kind == ItemData.Kind.KEY and not keys.has(pickup.item.id):
+                if pickup.item == null:
+                    continue
+                if pickup.item.kind == ItemData.Kind.KEY and not keys.has(pickup.item.id):
                     keys[pickup.item.id] = true
                     changed = true
-            for node in room.find_children("*", "Interactable", true, false):
-                if node.get_script().resource_path.ends_with("chapter_exit.gd"):
-                    exit_found = true
-                # Las llaves también pueden estar en contenedores (REGISTRAR): cuentan como encontradas.
-                if node.get_script().resource_path.ends_with("container.gd"):
-                    for item_id: String in node.content_item_ids:
-                        var stored := load("res://data/items/%s.tres" % item_id) as ItemData
-                        if stored != null and stored.kind == ItemData.Kind.KEY and not keys.has(stored.id):
-                            keys[stored.id] = true
-                            changed = true
-            for door: Door in room.find_children("*", "Door", true, false):
-                if door.target_room.is_empty() or reached.has(door.target_room):
-                    continue
-                if door.key_item == null or keys.has(door.key_item.id):
-                    reached[door.target_room] = true
+                elif pickup.item.kind == ItemData.Kind.WEAPON and pickup.item.weapon != null:
+                    weapons[pickup.item.id] = true
+                if not pickup.sets_flag.is_empty() and not GameState.has_flag(pickup.sets_flag):
+                    GameState.set_flag(pickup.sets_flag)
                     changed = true
+
+            for node in room.find_children("*", "Interactable", true, false):
+                var script: Script = node.get_script()
+                # La barra caída se retira sin objetos: libera la puerta de la bodega.
+                if script.resource_path.ends_with("bar_latch.gd"):
+                    var latch_flag: String = "unlocked:" + str(node.lock_id)
+                    if not GameState.has_flag(latch_flag):
+                        GameState.set_flag(latch_flag)
+                        changed = true
+                if script.resource_path.ends_with("chapter_exit.gd"):
+                    exit_found = true
+                    if node.key_item != null and node.key_item.id == needed_key and keys.has(needed_key):
+                        key_lock_opened = true
+                if not script.resource_path.ends_with("container.gd"):
+                    continue
+                if not node.can_interact():
+                    continue
+                if not node.required_flag.is_empty() and not GameState.has_flag(node.required_flag):
+                    continue
+                if node.key_item != null:
+                    if not keys.has(node.key_item.id):
+                        continue
+                    var container_flag: String = "unlocked:" + node._container_lock_id()
+                    if not GameState.has_flag(container_flag):
+                        GameState.set_flag(container_flag)
+                        changed = true
+                for item_id: String in node.content_item_ids:
+                    var stored := load("res://data/items/%s.tres" % item_id) as ItemData
+                    if stored == null:
+                        continue
+                    if stored.kind == ItemData.Kind.KEY and not keys.has(stored.id):
+                        keys[stored.id] = true
+                        changed = true
+                    elif stored.kind == ItemData.Kind.WEAPON and stored.weapon != null:
+                        weapons[stored.id] = true
+
+            for door: Door in room.find_children("*", "Door", true, false):
+                if door.target_room.is_empty():
+                    continue
+                var lock_key := door._lock_key()
+                if door.one_way and not door.one_way_origin \
+                        and not GameState.has_flag("one_way_open:" + lock_key):
+                    continue
+                if door.requires_flag and not GameState.has_flag("unlocked:" + lock_key):
+                    continue
+                if door.key_item != null and not keys.has(door.key_item.id):
+                    continue
+                if door.one_way and door.one_way_origin:
+                    var one_way_flag := "one_way_open:" + lock_key
+                    if not GameState.has_flag(one_way_flag):
+                        GameState.set_flag(one_way_flag)
+                        changed = true
+                if door.key_item != null and door.key_item.id == needed_key:
+                    key_lock_opened = true
+                if reached.has(door.target_room):
+                    continue
+                reached[door.target_room] = true
+                changed = true
             room.free()
+
     var total := _room_paths(dir).size()
-    _check(reached.size() == total, "capítulo %d: desde el inicio se llega a todas las salas (%d de %d)" % [chapter, reached.size(), total])
-    _check(keys.has(needed_key), "capítulo %d: la llave %s se encuentra antes de su puerta" % [chapter, needed_key])
-    _check(exit_found, "capítulo %d: se llega a la salida que cierra el capítulo" % chapter)
+    _check(reached.size() == total,
+        "capítulo %d: desde el inicio se llega a todas las salas (%d de %d)" % [chapter, reached.size(), total])
+    _check(keys.has(needed_key),
+        "capítulo %d: la llave %s se obtiene desde una sala alcanzable" % [chapter, needed_key])
+    _check(key_lock_opened,
+        "capítulo %d: la llave %s abre su puerta o la salida" % [chapter, needed_key])
+    var weapon_data := load("res://data/items/%s.tres" % weapon_id) as ItemData
+    _check(weapons.has(weapon_id) and weapon_data != null
+        and weapon_data.kind == ItemData.Kind.WEAPON and weapon_data.weapon != null,
+        "capítulo %d: el arma %s está alcanzable y tiene datos válidos" % [chapter, weapon_id])
+    _check(exit_found and keys.has(needed_key) and weapons.has(weapon_id),
+        "capítulo %d: llave → puerta → arma → salida se puede completar sin saltos" % chapter)
+    GameState.flags = saved_flags
+    GameState.progress_revision = saved_revision
 
 
 ## P12-d: la sala de prueba existe fuera de los capítulos y contiene todas las mecánicas.

@@ -51,6 +51,24 @@ func is_pressed() -> bool:
     return _touch_index != -1
 
 
+## Al pausar la app o perder el foco el dedo ya no existe: suelta la acción para que no quede pegada.
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT,
+            NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        _cancel_touch()
+
+
+func _exit_tree() -> void:
+    _cancel_touch()
+
+
+func _cancel_touch() -> void:
+    _touch_index = -1
+    _release_token += 1
+    Input.action_release(action)
+    queue_redraw()
+
+
 func _release() -> void:
     _touch_index = -1
     queue_redraw()
