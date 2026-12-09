@@ -24,7 +24,7 @@ for i, (x, z, r) in enumerate([(-1.2, -2.6, 0.0), (-1.2, 2.6, 0.0), (6.0, -3.6, 
 k.block("FloodPole", "Props", (-0.4, 2.0, -4.4), (0.14, 4.0, 0.14), "olive")
 k.block("FloodHead", "Props", (-0.4, 3.9, -4.2), (0.6, 0.4, 0.3), "olive", solid=False)
 for i, (x, z) in enumerate([(7.6, -0.4), (8.0, 0.4), (7.7, 1.2)]):
-    k.block("Drum%d" % i, "Props", (x, 0.45, z), (0.55, 0.9, 0.55), "olive")
+    k.prop("Drum%d" % i, "Props", "oil_barrel", (x, 0, z), rot=(0, 0.7 * i, 0))   # bidón de verdad (antes un cubo verde suelto)
 k.decal("Pool", "blood_pool", (-2.6, 0.02, 0.6), 1.6, "up")
 k.decal("Drag", "blood_drag", (2.6, 0.02, -0.6), (3.0, 1.0), "up", rot=-0.3)
 k.decal("Footprints", "blood_footprints", (-4.0, 0.02, 1.8), (2.0, 1.0), "up", rot=0.6)

@@ -86,18 +86,69 @@ blk(s, "TableLegs", (0.8, 0.36, -0.9), (1.1, 0.7, 0.6), "metal")
 s.nodes[-1][1]["visible"] = "false"
 s.save(OUT + "army_tent.tscn")
 
-# --- Camión militar (6 m), mirando a +X.
+# --- Camión militar (6 m), mirando a +X: chasis con neumáticos negros, cabina con parabrisas y ventanas, parrilla, faros,
+# caja de tablas con lona sobre arcos, rueda de repuesto y luces traseras.
 s = Scene(); s.node("ArmyTruck", "Node3D")
-blk(s, "Chassis", (0, 0.75, 0), (5.8, 0.35, 2.1), "olive")
-blk(s, "Cab", (2.2, 1.55, 0), (1.5, 1.3, 2.1), "olive")
-blk(s, "Windshield", (2.96, 1.75, 0), (0.04, 0.6, 1.8), "metal", solid=False)
-blk(s, "Hood", (2.95, 1.1, 0), (0.4, 0.5, 1.9), "olive", solid=False)
-blk(s, "Bed", (-0.8, 1.15, 0), (4.0, 0.45, 2.1), "olive")
+glass = s.subres("StandardMaterial3D", {"albedo_color": col((0.08, 0.1, 0.11)), "metallic": "0.3", "roughness": "0.25"})
+headlight = emissive(s, (1.0, 0.92, 0.7), 0.8)
+taillight = emissive(s, (0.9, 0.12, 0.08), 0.6)
+# Chasis y largueros (oscuros, a la vista bajo la caja).
+blk(s, "Chassis", (0, 0.72, 0), (5.8, 0.3, 1.5), "soot")
+blk(s, "Frame", (0, 0.58, 0), (5.9, 0.12, 1.2), "metal", solid=False)
+# Cabina: carrocería baja, cabina alta, techo, parabrisas inclinado, ventanas y puertas.
+blk(s, "CabBody", (2.1, 1.25, 0), (1.5, 0.9, 2.0), "olive")
+blk(s, "CabTop", (1.95, 1.95, 0), (1.15, 0.7, 1.92), "olive")
+blk(s, "CabRoof", (1.95, 2.33, 0), (1.3, 0.07, 2.05), "olive", solid=False)
+blk(s, "Windshield", (2.55, 1.98, 0), (0.05, 0.58, 1.7), "soot", solid=False, rot=(0, 0, -0.22))
 for side in (1, -1):
-    blk(s, "Cover%s" % ("L" if side > 0 else "R"), (-0.8, 2.0, side * 0.75), (4.0, 0.05, 0.75), "canvas", solid=False, rot=(side * 0.45, 0, 0))
-    blk(s, "CoverSide%s" % ("L" if side > 0 else "R"), (-0.8, 1.7, side * 1.04), (4.0, 0.7, 0.04), "canvas", solid=False)
-    for x in (-2.2, -0.9, 2.2):
-        cyl(s, "Wheel%s%s" % ("L" if side > 0 else "R", fmt(x).replace("-", "m").replace(".", "_")), (x, 0.48, side * 1.0), 0.48, 0.48, 0.32, "rust", seg=12, rot=(math.pi / 2, 0, 0))
+    tag = "L" if side > 0 else "R"
+    blk(s, "SideWindow" + tag, (2.0, 2.0, side * 0.97), (0.78, 0.46, 0.03), "soot", solid=False)
+    blk(s, "DoorLine" + tag, (1.45, 1.55, side * 1.01), (0.03, 0.95, 0.02), "soot", solid=False)
+    blk(s, "Step" + tag, (2.1, 0.78, side * 1.1), (1.0, 0.07, 0.3), "metal", solid=False)
+    blk(s, "Mirror" + tag, (2.5, 2.05, side * 1.2), (0.05, 0.3, 0.16), "soot", solid=False)
+    blk(s, "Fender" + tag, (2.45, 0.98, side * 1.0), (1.1, 0.07, 0.34), "olive", solid=False)
+    blk(s, "Headlight" + tag, (3.2, 1.1, side * 0.7), (0.06, 0.2, 0.28), "metal", solid=False)
+    cyl(s, "HeadlightLens" + tag, (3.24, 1.1, side * 0.7), 0.11, 0.11, 0.05, headlight, seg=10, rot=(0, 0, math.pi / 2))
+    blk(s, "TailLight" + tag, (-2.93, 1.0, side * 0.9), (0.05, 0.22, 0.2), "metal", solid=False)
+    cyl(s, "TailLens" + tag, (-2.97, 1.0, side * 0.9), 0.09, 0.09, 0.04, taillight, seg=8, rot=(0, 0, math.pi / 2))
+# Capó, parrilla con rejillas, paragolpes y manija de arrastre.
+blk(s, "Hood", (3.0, 1.15, 0), (0.95, 0.5, 1.6), "olive")
+blk(s, "Grille", (3.5, 1.1, 0), (0.05, 0.4, 1.2), "soot", solid=False)
+for i in range(5):
+    blk(s, "GrilleBar%d" % i, (3.53, 1.1, -0.48 + i * 0.24), (0.03, 0.38, 0.04), "metal", solid=False)
+blk(s, "Bumper", (3.55, 0.7, 0), (0.18, 0.22, 2.0), "metal", solid=False)
+# Escape vertical tras la cabina.
+cyl(s, "Exhaust", (1.2, 1.75, 0.95), 0.05, 0.05, 1.5, "metal", seg=8)
+# Caja de carga: piso, laterales de tablas y trasera.
+blk(s, "Bed", (-0.9, 1.0, 0), (4.1, 0.14, 2.1), "wood")
+for side in (1, -1):
+    tag = "L" if side > 0 else "R"
+    blk(s, "BedSide" + tag, (-0.9, 1.38, side * 1.0), (4.1, 0.6, 0.07), "planks", solid=False)
+    blk(s, "BedRail" + tag, (-0.9, 1.7, side * 1.0), (4.1, 0.06, 0.1), "metal", solid=False)
+blk(s, "Tailgate", (-2.93, 1.38, 0), (0.07, 0.6, 2.0), "planks", solid=False)
+blk(s, "Front", (1.12, 1.55, 0), (0.07, 1.0, 2.0), "olive", solid=False)
+# Lona sobre arcos (más alta al centro): costillas y paneles.
+for x in (-2.5, -1.6, -0.7, 0.2):
+    blk(s, "Hoop%s" % fmt(x).replace("-", "m").replace(".", "_"), (x, 2.2, 0), (0.06, 0.1, 2.05), "wood", solid=False)
+    for side in (1, -1):
+        blk(s, "HoopPost%s%s" % (fmt(x).replace("-", "m").replace(".", "_"), "L" if side > 0 else "R"), (x, 1.95, side * 1.0), (0.06, 0.55, 0.06), "wood", solid=False)
+blk(s, "CanvasTop", (-1.2, 2.52, 0), (3.9, 0.05, 1.3), "canvas", solid=False)
+for side in (1, -1):
+    tag = "L" if side > 0 else "R"
+    blk(s, "CanvasSlope" + tag, (-1.2, 2.3, side * 0.85), (3.9, 0.05, 0.62), "canvas", solid=False, rot=(side * 0.62, 0, 0))
+    blk(s, "CanvasSide" + tag, (-1.2, 1.98, side * 1.04), (3.9, 0.38, 0.03), "canvas", solid=False)
+blk(s, "CanvasBack", (-3.0, 2.0, 0), (0.04, 1.0, 1.95), "canvas", solid=False)
+# Neumáticos negros con llantas (eje delantero y dos ejes traseros en pareja).
+for side in (1, -1):
+    tag = "L" if side > 0 else "R"
+    for x in (2.5, -1.7, -2.45):
+        n = fmt(x).replace("-", "m").replace(".", "_")
+        cyl(s, "Tire%s%s" % (tag, n), (x, 0.5, side * 1.0), 0.5, 0.5, 0.36, "soot", seg=14, rot=(math.pi / 2, 0, 0))
+        cyl(s, "Rim%s%s" % (tag, n), (x, 0.5, side * 1.19), 0.27, 0.27, 0.05, "metal", seg=12, rot=(math.pi / 2, 0, 0))
+    blk(s, "RearFender" + tag, (-2.05, 0.98, side * 1.0), (1.55, 0.07, 0.4), "olive", solid=False)
+# Rueda de repuesto bajo la caja y bidón de combustible en el costado.
+cyl(s, "SpareTire", (-0.3, 0.62, -0.55), 0.4, 0.4, 0.3, "soot", seg=12, rot=(math.pi / 2, 0, 0))
+cyl(s, "Jerrycan", (0.9, 1.3, 1.1), 0.13, 0.13, 0.4, "olive", seg=8)
 s.save(OUT + "army_truck.tscn")
 
 # --- Barrera de control (pluma roja y blanca) sobre un poste. Pluma a lo largo de +X.

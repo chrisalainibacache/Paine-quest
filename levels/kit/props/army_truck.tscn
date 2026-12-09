@@ -1,149 +1,656 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/kit/kit_block.gd" id="1_kit_block"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="2_olive"]
+[ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="2_soot"]
 [ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="3_metal"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="4_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="5_rust"]
+[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="4_olive"]
+[ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="5_wood"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="6_planks"]
+[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="7_canvas"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
-radial_segments = 12
-rings = 1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.08, 0.1, 0.11, 1)
+metallic = 0.3
+roughness = 0.25
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
-radial_segments = 12
-rings = 1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(1, 0.92, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.7, 1)
+emission_energy_multiplier = 0.8
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
-radial_segments = 12
-rings = 1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.9, 0.12, 0.08, 1)
+emission_enabled = true
+emission = Color(0.9, 0.12, 0.08, 1)
+emission_energy_multiplier = 0.6
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
-radial_segments = 12
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.05
+radial_segments = 10
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_5"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
-radial_segments = 12
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.04
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6"]
-top_radius = 0.48
-bottom_radius = 0.48
-height = 0.32
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.05
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.04
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
 radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_16"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_17"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_19"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_20"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_22"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.4
+radial_segments = 8
 rings = 1
 
 [node name="ArmyTruck" type="Node3D"]
 
 [node name="Chassis" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.75, 0)
+position = Vector3(0, 0.72, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(5.8, 0.35, 2.1)
-surface = ExtResource("2_olive")
+size = Vector3(5.8, 0.3, 1.5)
+surface = ExtResource("2_soot")
 
-[node name="Cab" type="StaticBody3D" parent="."]
-position = Vector3(2.2, 1.55, 0)
+[node name="Frame" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.58, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(1.5, 1.3, 2.1)
-surface = ExtResource("2_olive")
-
-[node name="Windshield" type="StaticBody3D" parent="."]
-position = Vector3(2.96, 1.75, 0)
-script = ExtResource("1_kit_block")
-size = Vector3(0.04, 0.6, 1.8)
+size = Vector3(5.9, 0.12, 1.2)
 surface = ExtResource("3_metal")
 solid = false
 
-[node name="Hood" type="StaticBody3D" parent="."]
-position = Vector3(2.95, 1.1, 0)
+[node name="CabBody" type="StaticBody3D" parent="."]
+position = Vector3(2.1, 1.25, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(0.4, 0.5, 1.9)
-surface = ExtResource("2_olive")
+size = Vector3(1.5, 0.9, 2)
+surface = ExtResource("4_olive")
+
+[node name="CabTop" type="StaticBody3D" parent="."]
+position = Vector3(1.95, 1.95, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(1.15, 0.7, 1.92)
+surface = ExtResource("4_olive")
+
+[node name="CabRoof" type="StaticBody3D" parent="."]
+position = Vector3(1.95, 2.33, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(1.3, 0.07, 2.05)
+surface = ExtResource("4_olive")
 solid = false
+
+[node name="Windshield" type="StaticBody3D" parent="."]
+position = Vector3(2.55, 1.98, 0)
+rotation = Vector3(0, 0, -0.22)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.58, 1.7)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="SideWindowL" type="StaticBody3D" parent="."]
+position = Vector3(2, 2, 0.97)
+script = ExtResource("1_kit_block")
+size = Vector3(0.78, 0.46, 0.03)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="DoorLineL" type="StaticBody3D" parent="."]
+position = Vector3(1.45, 1.55, 1.01)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.95, 0.02)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="StepL" type="StaticBody3D" parent="."]
+position = Vector3(2.1, 0.78, 1.1)
+script = ExtResource("1_kit_block")
+size = Vector3(1, 0.07, 0.3)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="MirrorL" type="StaticBody3D" parent="."]
+position = Vector3(2.5, 2.05, 1.2)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.3, 0.16)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="FenderL" type="StaticBody3D" parent="."]
+position = Vector3(2.45, 0.98, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(1.1, 0.07, 0.34)
+surface = ExtResource("4_olive")
+solid = false
+
+[node name="HeadlightL" type="StaticBody3D" parent="."]
+position = Vector3(3.2, 1.1, 0.7)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.2, 0.28)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="HeadlightLensL" type="MeshInstance3D" parent="."]
+position = Vector3(3.24, 1.1, 0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="TailLightL" type="StaticBody3D" parent="."]
+position = Vector3(-2.93, 1, 0.9)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.22, 0.2)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="TailLensL" type="MeshInstance3D" parent="."]
+position = Vector3(-2.97, 1, 0.9)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="SideWindowR" type="StaticBody3D" parent="."]
+position = Vector3(2, 2, -0.97)
+script = ExtResource("1_kit_block")
+size = Vector3(0.78, 0.46, 0.03)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="DoorLineR" type="StaticBody3D" parent="."]
+position = Vector3(1.45, 1.55, -1.01)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.95, 0.02)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="StepR" type="StaticBody3D" parent="."]
+position = Vector3(2.1, 0.78, -1.1)
+script = ExtResource("1_kit_block")
+size = Vector3(1, 0.07, 0.3)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="MirrorR" type="StaticBody3D" parent="."]
+position = Vector3(2.5, 2.05, -1.2)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.3, 0.16)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="FenderR" type="StaticBody3D" parent="."]
+position = Vector3(2.45, 0.98, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(1.1, 0.07, 0.34)
+surface = ExtResource("4_olive")
+solid = false
+
+[node name="HeadlightR" type="StaticBody3D" parent="."]
+position = Vector3(3.2, 1.1, -0.7)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.2, 0.28)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="HeadlightLensR" type="MeshInstance3D" parent="."]
+position = Vector3(3.24, 1.1, -0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="TailLightR" type="StaticBody3D" parent="."]
+position = Vector3(-2.93, 1, -0.9)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.22, 0.2)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="TailLensR" type="MeshInstance3D" parent="."]
+position = Vector3(-2.97, 1, -0.9)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_7")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Hood" type="StaticBody3D" parent="."]
+position = Vector3(3, 1.15, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.95, 0.5, 1.6)
+surface = ExtResource("4_olive")
+
+[node name="Grille" type="StaticBody3D" parent="."]
+position = Vector3(3.5, 1.1, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.05, 0.4, 1.2)
+surface = ExtResource("2_soot")
+solid = false
+
+[node name="GrilleBar0" type="StaticBody3D" parent="."]
+position = Vector3(3.53, 1.1, -0.48)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.38, 0.04)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="GrilleBar1" type="StaticBody3D" parent="."]
+position = Vector3(3.53, 1.1, -0.24)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.38, 0.04)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="GrilleBar2" type="StaticBody3D" parent="."]
+position = Vector3(3.53, 1.1, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.38, 0.04)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="GrilleBar3" type="StaticBody3D" parent="."]
+position = Vector3(3.53, 1.1, 0.24)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.38, 0.04)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="GrilleBar4" type="StaticBody3D" parent="."]
+position = Vector3(3.53, 1.1, 0.48)
+script = ExtResource("1_kit_block")
+size = Vector3(0.03, 0.38, 0.04)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="Bumper" type="StaticBody3D" parent="."]
+position = Vector3(3.55, 0.7, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.18, 0.22, 2)
+surface = ExtResource("3_metal")
+solid = false
+
+[node name="Exhaust" type="MeshInstance3D" parent="."]
+position = Vector3(1.2, 1.75, 0.95)
+mesh = SubResource("CylinderMesh_8")
+material_override = ExtResource("3_metal")
 
 [node name="Bed" type="StaticBody3D" parent="."]
-position = Vector3(-0.8, 1.15, 0)
+position = Vector3(-0.9, 1, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(4, 0.45, 2.1)
-surface = ExtResource("2_olive")
+size = Vector3(4.1, 0.14, 2.1)
+surface = ExtResource("5_wood")
 
-[node name="CoverL" type="StaticBody3D" parent="."]
-position = Vector3(-0.8, 2, 0.75)
-rotation = Vector3(0.45, 0, 0)
+[node name="BedSideL" type="StaticBody3D" parent="."]
+position = Vector3(-0.9, 1.38, 1)
 script = ExtResource("1_kit_block")
-size = Vector3(4, 0.05, 0.75)
-surface = ExtResource("4_canvas")
+size = Vector3(4.1, 0.6, 0.07)
+surface = ExtResource("6_planks")
 solid = false
 
-[node name="CoverSideL" type="StaticBody3D" parent="."]
-position = Vector3(-0.8, 1.7, 1.04)
+[node name="BedRailL" type="StaticBody3D" parent="."]
+position = Vector3(-0.9, 1.7, 1)
 script = ExtResource("1_kit_block")
-size = Vector3(4, 0.7, 0.04)
-surface = ExtResource("4_canvas")
+size = Vector3(4.1, 0.06, 0.1)
+surface = ExtResource("3_metal")
 solid = false
 
-[node name="WheelLm2_2" type="MeshInstance3D" parent="."]
-position = Vector3(-2.2, 0.48, 1)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_1")
-material_override = ExtResource("5_rust")
-
-[node name="WheelLm0_9" type="MeshInstance3D" parent="."]
-position = Vector3(-0.9, 0.48, 1)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_2")
-material_override = ExtResource("5_rust")
-
-[node name="WheelL2_2" type="MeshInstance3D" parent="."]
-position = Vector3(2.2, 0.48, 1)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_3")
-material_override = ExtResource("5_rust")
-
-[node name="CoverR" type="StaticBody3D" parent="."]
-position = Vector3(-0.8, 2, -0.75)
-rotation = Vector3(-0.45, 0, 0)
+[node name="BedSideR" type="StaticBody3D" parent="."]
+position = Vector3(-0.9, 1.38, -1)
 script = ExtResource("1_kit_block")
-size = Vector3(4, 0.05, 0.75)
-surface = ExtResource("4_canvas")
+size = Vector3(4.1, 0.6, 0.07)
+surface = ExtResource("6_planks")
 solid = false
 
-[node name="CoverSideR" type="StaticBody3D" parent="."]
-position = Vector3(-0.8, 1.7, -1.04)
+[node name="BedRailR" type="StaticBody3D" parent="."]
+position = Vector3(-0.9, 1.7, -1)
 script = ExtResource("1_kit_block")
-size = Vector3(4, 0.7, 0.04)
-surface = ExtResource("4_canvas")
+size = Vector3(4.1, 0.06, 0.1)
+surface = ExtResource("3_metal")
 solid = false
 
-[node name="WheelRm2_2" type="MeshInstance3D" parent="."]
-position = Vector3(-2.2, 0.48, -1)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_4")
-material_override = ExtResource("5_rust")
+[node name="Tailgate" type="StaticBody3D" parent="."]
+position = Vector3(-2.93, 1.38, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.07, 0.6, 2)
+surface = ExtResource("6_planks")
+solid = false
 
-[node name="WheelRm0_9" type="MeshInstance3D" parent="."]
-position = Vector3(-0.9, 0.48, -1)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_5")
-material_override = ExtResource("5_rust")
+[node name="Front" type="StaticBody3D" parent="."]
+position = Vector3(1.12, 1.55, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.07, 1, 2)
+surface = ExtResource("4_olive")
+solid = false
 
-[node name="WheelR2_2" type="MeshInstance3D" parent="."]
-position = Vector3(2.2, 0.48, -1)
+[node name="Hoopm2_5" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 2.2, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.1, 2.05)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm2_5L" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 1.95, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm2_5R" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 1.95, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="Hoopm1_6" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 2.2, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.1, 2.05)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm1_6L" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 1.95, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm1_6R" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 1.95, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="Hoopm0_7" type="StaticBody3D" parent="."]
+position = Vector3(-0.7, 2.2, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.1, 2.05)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm0_7L" type="StaticBody3D" parent="."]
+position = Vector3(-0.7, 1.95, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPostm0_7R" type="StaticBody3D" parent="."]
+position = Vector3(-0.7, 1.95, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="Hoop0_2" type="StaticBody3D" parent="."]
+position = Vector3(0.2, 2.2, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.1, 2.05)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPost0_2L" type="StaticBody3D" parent="."]
+position = Vector3(0.2, 1.95, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="HoopPost0_2R" type="StaticBody3D" parent="."]
+position = Vector3(0.2, 1.95, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(0.06, 0.55, 0.06)
+surface = ExtResource("5_wood")
+solid = false
+
+[node name="CanvasTop" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 2.52, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(3.9, 0.05, 1.3)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="CanvasSlopeL" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 2.3, 0.85)
+rotation = Vector3(0.62, 0, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(3.9, 0.05, 0.62)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="CanvasSideL" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 1.98, 1.04)
+script = ExtResource("1_kit_block")
+size = Vector3(3.9, 0.38, 0.03)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="CanvasSlopeR" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 2.3, -0.85)
+rotation = Vector3(-0.62, 0, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(3.9, 0.05, 0.62)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="CanvasSideR" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 1.98, -1.04)
+script = ExtResource("1_kit_block")
+size = Vector3(3.9, 0.38, 0.03)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="CanvasBack" type="StaticBody3D" parent="."]
+position = Vector3(-3, 2, 0)
+script = ExtResource("1_kit_block")
+size = Vector3(0.04, 1, 1.95)
+surface = ExtResource("7_canvas")
+solid = false
+
+[node name="TireL2_5" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.5, 1)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_6")
-material_override = ExtResource("5_rust")
+mesh = SubResource("CylinderMesh_9")
+material_override = ExtResource("2_soot")
+
+[node name="RimL2_5" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.5, 1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_10")
+material_override = ExtResource("3_metal")
+
+[node name="TireLm1_7" type="MeshInstance3D" parent="."]
+position = Vector3(-1.7, 0.5, 1)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_11")
+material_override = ExtResource("2_soot")
+
+[node name="RimLm1_7" type="MeshInstance3D" parent="."]
+position = Vector3(-1.7, 0.5, 1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = ExtResource("3_metal")
+
+[node name="TireLm2_45" type="MeshInstance3D" parent="."]
+position = Vector3(-2.45, 0.5, 1)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_13")
+material_override = ExtResource("2_soot")
+
+[node name="RimLm2_45" type="MeshInstance3D" parent="."]
+position = Vector3(-2.45, 0.5, 1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_14")
+material_override = ExtResource("3_metal")
+
+[node name="RearFenderL" type="StaticBody3D" parent="."]
+position = Vector3(-2.05, 0.98, 1)
+script = ExtResource("1_kit_block")
+size = Vector3(1.55, 0.07, 0.4)
+surface = ExtResource("4_olive")
+solid = false
+
+[node name="TireR2_5" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.5, -1)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_15")
+material_override = ExtResource("2_soot")
+
+[node name="RimR2_5" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.5, -1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_16")
+material_override = ExtResource("3_metal")
+
+[node name="TireRm1_7" type="MeshInstance3D" parent="."]
+position = Vector3(-1.7, 0.5, -1)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_17")
+material_override = ExtResource("2_soot")
+
+[node name="RimRm1_7" type="MeshInstance3D" parent="."]
+position = Vector3(-1.7, 0.5, -1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_18")
+material_override = ExtResource("3_metal")
+
+[node name="TireRm2_45" type="MeshInstance3D" parent="."]
+position = Vector3(-2.45, 0.5, -1)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_19")
+material_override = ExtResource("2_soot")
+
+[node name="RimRm2_45" type="MeshInstance3D" parent="."]
+position = Vector3(-2.45, 0.5, -1.19)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("3_metal")
+
+[node name="RearFenderR" type="StaticBody3D" parent="."]
+position = Vector3(-2.05, 0.98, -1)
+script = ExtResource("1_kit_block")
+size = Vector3(1.55, 0.07, 0.4)
+surface = ExtResource("4_olive")
+solid = false
+
+[node name="SpareTire" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, 0.62, -0.55)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_21")
+material_override = ExtResource("2_soot")
+
+[node name="Jerrycan" type="MeshInstance3D" parent="."]
+position = Vector3(0.9, 1.3, 1.1)
+mesh = SubResource("CylinderMesh_22")
+material_override = ExtResource("4_olive")

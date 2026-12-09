@@ -300,7 +300,7 @@ SHOOTOUT = {"waiting_room": 3, "ticket_office": 2, "station": 3, "service_corrid
 
 
 # autos abandonados contra los muros de los patios (cubierta de disparo): sala -> autos
-CARS_ROOMS = {"patio_maniobras": ["Car_04", "Car_01"], "patio_herramientas": ["Car_03"], "maestranza_acceso": ["Car_02"]}
+CARS_ROOMS = {"patio_maniobras": ["Car_04", "Car_01"], "patio_herramientas": ["Car_03"]}  # el acceso (interior de ladrillo) ya no lleva auto: salía cortado por la esquina
 
 
 def _slots(room: str):
