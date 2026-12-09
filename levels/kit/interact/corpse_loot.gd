@@ -20,6 +20,10 @@ const HOLD_TIME := 2.2
 const CLOSE_FOV := 32.0
 const GRAB_FOV := 24.0
 ## Plano de agarre: la cámara baja y se acerca al arma mientras el jugador mantiene el botón.
+## Plano del rostro: al llegar la cámara se acerca despacio a la cara del cuerpo antes de que el jugador decida.
+const FACE_TIME := 3.5
+const FACE_FOV := 24.0
+const FACE_DISTANCE := 0.7
 const GRAB_DISTANCE := 0.95
 const GRAB_HEIGHT := 0.42
 
@@ -85,6 +89,7 @@ func interact(player: Player) -> void:
     var close_view := Transform3D(Basis.looking_at(look_at_point - close_pos, Vector3.UP), close_pos)
     var grab_pos := focus + away * GRAB_DISTANCE + Vector3.UP * GRAB_HEIGHT
     var grab_view := Transform3D(Basis.looking_at(focus + Vector3.UP * 0.05 - grab_pos, Vector3.UP), grab_pos)
+    var face_view := _face_view(close_view, away)
     # Luz dramática, polvo, viñeta y barras de cine.
     var fx := FX.new()
     add_child(fx)
@@ -111,12 +116,15 @@ func interact(player: Player) -> void:
         bar.value = _progress
         # Mientras la toma, la cámara baja hacia el arma (más cerca, más lenta) y el corazón late más rápido.
         var t := smoothstep(0.0, 1.0, _progress)
-        var view := close_view.interpolate_with(grab_view, t)
+        # Primero la cámara se acerca despacio al rostro; al sostener el botón baja hacia el arma.
+        var face_t := smoothstep(0.0, 1.0, clampf(clock / FACE_TIME, 0.0, 1.0))
+        var base_view := close_view.interpolate_with(face_view, face_t)
+        var view := base_view.interpolate_with(grab_view, t)
         # Pulso de mano: un temblor leve que crece al acercarse.
         var shake := 0.004 + 0.006 * t
         view.origin += Vector3(sin(clock * 1.7), sin(clock * 2.3 + 1.0), sin(clock * 1.3 + 2.0)) * shake
         cam.global_transform = view
-        cam.fov = lerpf(CLOSE_FOV, GRAB_FOV, t)
+        cam.fov = lerpf(lerpf(CLOSE_FOV, FACE_FOV, face_t), GRAB_FOV, t)
         beat += delta * (0.9 + 1.6 * t)
         if beat >= 1.0:
             beat = 0.0
@@ -158,6 +166,27 @@ func interact(player: Player) -> void:
         # Mochila llena: el ítem sigue ahí y vuelve a verse.
         if is_instance_valid(self) and not is_queued_for_deletion() and count > 0:
             visible = true
+
+
+## Vista del rostro del cadáver más cercano (el que tiene el ítem): de frente y un poco de lado. Si no hay, la misma vista.
+func _face_view(fallback: Transform3D, away: Vector3) -> Transform3D:
+    var body: Infected = null
+    var best := 2.5
+    for node: Node in get_parent().get_parent().find_children("*", "Infected", true, false):
+        var d := (node as Node3D).global_position.distance_to(global_position)
+        if d < best:
+            best = d
+            body = node as Infected
+    if body == null:
+        return fallback
+    var skeleton := body._skeleton_of_model()
+    if skeleton == null or skeleton.find_bone("Head") < 0:
+        return fallback
+    var head := (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Head"))).origin + Vector3(0, 0.1, 0)
+    var forward := -(body.model.global_basis * Vector3.FORWARD).slide(Vector3.UP).normalized()
+    var direction := (forward * 0.8 + away * 0.5).normalized()
+    var position := head + direction * FACE_DISTANCE + Vector3(0, 0.1, 0)
+    return Transform3D(Basis.looking_at(head - position, Vector3.UP), position)
 
 
 ## Texto, barra y botones del acercamiento (se arman por código: son pocos).

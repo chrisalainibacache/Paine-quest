@@ -159,8 +159,8 @@ def splat(seed):
 
 
 def face(seed):
-    """Rostro de infectado: ojeras negras, ojos inyectados, red de venas, sangre en boca y nariz, mejillas hundidas.
-    Se proyecta de frente sobre la cabeza (coordenadas centradas en el rostro)."""
+    """Rostro de infectado, de frente: piel necrótica con manchas verdosas, ojeras negras, ojos lechosos inyectados,
+    lágrimas de sangre, red de venas, herida en la mejilla, labios rotos, dientes y sangre en nariz, boca y mentón."""
     rng = np.random.default_rng(seed)
     x, y = coords()
     alpha = np.zeros_like(x)
@@ -172,50 +172,61 @@ def face(seed):
         rgb = rgb * (1 - m[..., None]) + np.array(color, np.float32) * m[..., None]
         alpha = np.maximum(alpha, m)
 
-    # mejillas hundidas y piel enferma (verde-gris translúcido)
-    skin = np.clip(fbm(rng, base=5) * 1.3 - 0.35, 0, 1) * (1 - smoothstep(0.55, 0.95, np.sqrt(x ** 2 + (y * 0.8) ** 2)))
-    paint(skin, (0.30, 0.34, 0.26), 0.45)
-    hollow = np.exp(-(((np.abs(x) - 0.42) ** 2) / 0.02 + ((y - 0.25) ** 2) / 0.05))
-    paint(hollow, (0.10, 0.07, 0.09), 0.45)
-    # ojeras / cuencas
+    oval = 1 - smoothstep(0.55, 0.95, np.sqrt(x ** 2 + (y * 0.8) ** 2))
+    # necrosis: manchones verdes, amarillentos y morados sobre la piel
+    patches = np.clip(fbm(rng, base=4) * 1.6 - 0.55, 0, 1) * oval
+    paint(patches, (0.24, 0.30, 0.17), 0.85)
+    paint(np.clip(fbm(rng, base=6) * 1.5 - 0.8, 0, 1) * oval, (0.34, 0.20, 0.30), 0.5)
+    # mejillas hundidas y sienes oscuras
+    for sx in (-1, 1):
+        paint(np.exp(-(((x - sx * 0.44) ** 2) / 0.02 + ((y - 0.28) ** 2) / 0.05)), (0.09, 0.06, 0.08), 0.5)
+        paint(np.exp(-(((x - sx * 0.55) ** 2) / 0.015 + ((y + 0.1) ** 2) / 0.08)), (0.12, 0.08, 0.1), 0.4)
+    # cuencas y ojos
     for sx in (-1, 1):
         ex, ey = sx * 0.30, -0.12
-        socket = np.exp(-(((x - ex) ** 2) / 0.030 + ((y - ey) ** 2) / 0.016))
-        paint(socket, (0.06, 0.02, 0.05), 0.85)
-        ring = np.exp(-(((x - ex) ** 2) / 0.05 + ((y - ey - 0.02) ** 2) / 0.035))
-        paint(ring, (0.28, 0.10, 0.20), 0.45)
-        eye = np.exp(-(((x - ex) ** 2) / 0.006 + ((y - ey) ** 2) / 0.003))
-        paint(eye, (0.78, 0.74, 0.55), 0.9)
-        pupil = np.exp(-(((x - ex) ** 2) / 0.0012 + ((y - ey) ** 2) / 0.0012))
-        paint(pupil, (0.06, 0.05, 0.05), 0.95)
-        # venitas rojas saliendo del ojo
-        for _ in range(7):
+        paint(np.exp(-(((x - ex) ** 2) / 0.034 + ((y - ey) ** 2) / 0.019)), (0.04, 0.01, 0.03), 0.95)
+        paint(np.exp(-(((x - ex) ** 2) / 0.06 + ((y - ey - 0.03) ** 2) / 0.04)), (0.26, 0.09, 0.19), 0.5)
+        paint(np.exp(-(((x - ex) ** 2) / 0.0075 + ((y - ey) ** 2) / 0.0035)), (0.80, 0.78, 0.60), 0.95)   # esclera lechosa
+        paint(np.exp(-(((x - ex) ** 2) / 0.0016 + ((y - ey) ** 2) / 0.0016)), (0.20, 0.17, 0.12), 0.9)   # iris velado
+        paint(np.exp(-(((x - ex) ** 2) / 0.0004 + ((y - ey) ** 2) / 0.0004)), (0.03, 0.03, 0.03), 0.95)  # pupila
+        for _ in range(9):
             a = rng.uniform(0, 2 * np.pi)
-            for t in np.linspace(0.04, 0.16, 20):
-                px, py = ex + t * np.cos(a) * 1.4, ey + t * np.sin(a)
-                paint(np.exp(-(((x - px) ** 2 + (y - py) ** 2) / 0.00005)), (0.45, 0.04, 0.05), 0.6)
-    # red de venas violáceas en frente y mejillas
-    for _ in range(26):
-        px, py = rng.uniform(-0.6, 0.6), rng.uniform(-0.7, 0.5)
+            for t in np.linspace(0.05, 0.18, 22):
+                px, py = ex + t * np.cos(a) * 1.5, ey + t * np.sin(a)
+                paint(np.exp(-(((x - px) ** 2 + (y - py) ** 2) / 0.00005)), (0.55, 0.05, 0.06), 0.7)
+        # lágrima de sangre que baja por la mejilla
+        px = ex + sx * 0.02
+        for t in np.linspace(0, 0.55, 60):
+            px += rng.normal(0, 0.003)
+            width = 0.011 * (1 - 0.5 * t / 0.55)
+            paint(np.exp(-(((x - px) ** 2) / width ** 2 + ((y - ey - 0.05 - t) ** 2) / 0.0006)), (0.30, 0.01, 0.02), 0.85)
+    # red de venas
+    for _ in range(40):
+        px, py = rng.uniform(-0.65, 0.65), rng.uniform(-0.75, 0.55)
         a = rng.uniform(0, 2 * np.pi)
         for t in range(34):
             a += rng.normal(0, 0.28)
             px += 0.012 * np.cos(a)
             py += 0.012 * np.sin(a)
-            paint(np.exp(-(((x - px) ** 2 + (y - py) ** 2) / 0.00004)), (0.22, 0.12, 0.30), 0.55)
-    # nariz sangrando y boca desgarrada
+            paint(np.exp(-(((x - px) ** 2 + (y - py) ** 2) / 0.00004)), (0.20, 0.14, 0.32), 0.6)
+    # herida abierta en la mejilla izquierda del rostro (derecha de la imagen)
+    r = np.sqrt(((x - 0.40) * 1.3) ** 2 + ((y - 0.28) * 0.9) ** 2) + (fbm(rng, base=7) - 0.5) * 0.09
+    gash = 1 - smoothstep(0.08, 0.12, r)
+    paint(gash, (0.36, 0.03, 0.04), 1.0)
+    paint(1 - smoothstep(0.0, 0.07, r), (0.08, 0.0, 0.01), 1.0)
+    paint((1 - smoothstep(0.12, 0.2, r)) * (r > 0.1), (0.30, 0.10, 0.12), 0.55)
+    # nariz, boca desgarrada, dientes, mentón
     for sx in (-0.05, 0.05):
-        nose = np.exp(-(((x - sx) ** 2) / 0.0008 + ((y - 0.12) ** 2) / 0.003))
-        paint(nose, (0.06, 0.0, 0.01), 0.6)
-    drip = np.exp(-(((x - 0.04) ** 2) / 0.0006)) * ((y > 0.12) & (y < 0.62))
-    paint(drip, (0.30, 0.01, 0.02), 0.9)
-    mouth = np.exp(-(((x) ** 2) / 0.04 + ((y - 0.40) ** 2) / 0.003))
-    paint(mouth, (0.07, 0.0, 0.01), 0.95)
-    for k in range(9):
-        tx = -0.18 + k * 0.045
-        paint(np.exp(-(((x - tx) ** 2) / 0.00025 + ((y - 0.385) ** 2) / 0.0006)), (0.72, 0.66, 0.52), 0.8)
-    chin = np.exp(-(((x - 0.02) ** 2) / 0.02 + ((y - 0.62) ** 2) / 0.02))
-    paint(chin, (0.34, 0.01, 0.02), 0.8)
+        paint(np.exp(-(((x - sx) ** 2) / 0.0008 + ((y - 0.12) ** 2) / 0.003)), (0.05, 0.0, 0.01), 0.7)
+    paint(np.exp(-(((x - 0.04) ** 2) / 0.0006)) * ((y > 0.12) & (y < 0.62)), (0.30, 0.01, 0.02), 0.9)
+    mouth = np.exp(-(((x) ** 2) / 0.05 + ((y - 0.40) ** 2) / 0.004))
+    paint(mouth, (0.06, 0.0, 0.01), 0.97)
+    paint(np.exp(-(((x) ** 2) / 0.06 + ((y - 0.36) ** 2) / 0.0007)), (0.45, 0.10, 0.12), 0.8)     # labio agrietado
+    for k in range(11):
+        tx = -0.2 + k * 0.04
+        paint(np.exp(-(((x - tx) ** 2) / 0.00022 + ((y - 0.383) ** 2) / 0.0007)), (0.72, 0.66, 0.46), 0.85)
+        paint(np.exp(-(((x - tx) ** 2) / 0.00022 + ((y - 0.43) ** 2) / 0.0005)), (0.62, 0.55, 0.40), 0.7)
+    paint(np.exp(-(((x - 0.02) ** 2) / 0.025 + ((y - 0.64) ** 2) / 0.025)), (0.32, 0.01, 0.02), 0.85)
     alpha *= 1 - smoothstep(0.78, 1.0, np.sqrt(x ** 2 + y ** 2))
     save("corpse_face.png", rgb, alpha)
 

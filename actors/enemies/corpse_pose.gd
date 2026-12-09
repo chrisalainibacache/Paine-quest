@@ -25,7 +25,7 @@ static func sit_wall(skeleton: Skeleton3D, model: Node3D) -> void:
 
     # Torso desplomado hacia adelante y a un lado; la cabeza cae más.
     _aim(skeleton, to_model, "Spine", "Chest", Vector3(0.10, 1.0, 0.16))
-    _aim(skeleton, to_model, "Neck", "Head", Vector3(0.30, 0.78, 0.55))
+    _aim(skeleton, to_model, "Neck", "Head", Vector3(0.34, 0.93, 0.2))
     # Pierna izquierda doblada con la rodilla arriba, pierna derecha estirada y abierta.
     _aim(skeleton, to_model, "LeftUpperLeg", "LeftLowerLeg", Vector3(0.18, 0.62, 0.77))
     _aim(skeleton, to_model, "LeftLowerLeg", "LeftFoot", Vector3(0.22, -0.85, 0.45))
@@ -56,6 +56,7 @@ static func _aim(skeleton: Skeleton3D, to_model: Transform3D, bone_name: String,
     skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * turned).get_rotation_quaternion())
 
 
+const GEAR := preload("res://actors/enemies/corpse_gear.gd")
 const ATLAS: Texture2D = preload("res://assets/characters/infected/gore/corpse_atlas.png")
 const BLOOD_SHADER: Shader = preload("res://actors/enemies/corpse_blood.gdshader")
 ## Celdas del atlas (tools/make_corpse_gore.py).
@@ -108,6 +109,8 @@ static func dress_sitting(zombie: Node3D, skeleton: Skeleton3D) -> void:
             var at := (skeleton.global_transform * skeleton.get_bone_global_pose(bone)).origin + (spot[1] as Vector3)
             stamps.append([at, spot[2], spot[3], spot[4], spot[5]])
     _paint_body(model, stamps)
+    GEAR.recolor(model)
+    GEAR.attach(zombie, skeleton, forward, side)
     var parent := zombie.get_parent()
     # Charco bajo y delante del cuerpo.
     _flat_stain(parent, zombie.global_position + forward * 0.4 + side * 0.1 + Vector3(0, 0.012, 0), Vector3.UP, 1.5, SPLAT[1], 0.95)
