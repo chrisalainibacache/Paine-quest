@@ -8,7 +8,7 @@
 script = ExtResource("1_data")
 id = "shotgun"
 display_name = "Escopeta"
-description = "Escopeta de corredera. Derriba de un tiro a corta distancia; de lejos casi no hace daño."
+description = "Escopeta de caza de dos cañones, con la culata de nogal. Derriba de un tiro a corta distancia; de lejos casi no hace daño."
 kind = 0
 max_stack = 1
 heal_amount = 0

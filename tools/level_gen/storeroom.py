@@ -49,7 +49,7 @@ with k.untracked():
     k.infected("Carabinero", (-3.23, 0.0, -0.9), yaw=math.pi / 2, state="corpse", kind="infected_police", pose="sit_wall")
     k.corpse_loot("CorpseShotgun", (-2.9, 0.3, -0.78), "shotgun", rot=(0, 1.57, 0), sets_flag="found:shotgun",
                   look_text="El carabinero aún aprieta la escopeta contra el pecho.", reach=1.4,
-                  closeup_from=(0.8, 0, 0.55), closeup_distance=1.9, closeup_height=0.6, closeup_look_up=0.1)
+                  closeup_from=(0.8, 0, 0.55), closeup_distance=2.3, closeup_height=0.55, closeup_look_up=0.15)
     k.pickup("TableShells", (3.1, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.examine("CarabineroLook", (-2.6, 0, -0.6), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
                                                    "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)

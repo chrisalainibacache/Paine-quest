@@ -64,6 +64,7 @@ func _ready() -> void:
     _streams["menu"] = _make(0.07, _menu)
     _streams["page"] = _make(0.3, _page)
     _streams["typewriter"] = _make(1.1, _typewriter)
+    _streams["heartbeat"] = _make(0.6, _heartbeat)
     for i in POOL_SIZE:
         var p3 := AudioStreamPlayer3D.new()
         p3.unit_size = 4.0
@@ -249,6 +250,14 @@ func _unlock(t: float, _length: float, _prev: float) -> float:
 func _pickup(t: float, length: float, _prev: float) -> float:
     var f := 660.0 if t < length * 0.4 else 990.0
     return sin(TAU * f * t) * exp(-fmod(t, length * 0.4) * 12.0) * 0.3
+
+
+## Latido grave (lub-dub), para los planos tensos.
+func _heartbeat(t: float, _length: float, _prev: float) -> float:
+    var first := sin(TAU * 52.0 * t) * exp(-t * 22.0)
+    var t2 := maxf(t - 0.2, 0.0)
+    var second := sin(TAU * 44.0 * t2) * exp(-t2 * 26.0) * (0.0 if t < 0.2 else 0.7)
+    return (first + second) * 0.8
 
 
 func _menu(t: float, _length: float, _prev: float) -> float:

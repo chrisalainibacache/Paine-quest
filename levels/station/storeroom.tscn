@@ -529,9 +529,9 @@ reach = 1.4
 sets_flag = "found:shotgun"
 look_text = "El carabinero aún aprieta la escopeta contra el pecho."
 closeup_from = Vector3(0.8, 0, 0.55)
-closeup_distance = 1.9
-closeup_height = 0.6
-closeup_look_up = 0.1
+closeup_distance = 2.3
+closeup_height = 0.55
+closeup_look_up = 0.15
 
 [node name="TableShells" type="Node3D" parent="Interactables"]
 position = Vector3(3.1, 0.78, 2.5)
