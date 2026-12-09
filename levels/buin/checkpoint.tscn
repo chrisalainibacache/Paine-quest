@@ -418,7 +418,7 @@ modulate = Color(0.9, 0.88, 0.8, 1)
 outline_size = 0
 
 [node name="Order" type="Node3D" parent="Interactables"]
-position = Vector3(-4.7, 0.78, -3.6)
+position = Vector3(-4.7, 0.78, -1.5)
 script = ExtResource("24_note")
 document = ExtResource("25_military_ord")
 reach = 1.4
@@ -426,9 +426,10 @@ reach = 1.4
 [node name="Paper" parent="Interactables/Order" instance=ExtResource("26_paper")]
 rotation = Vector3(0, 0.3, 0)
 scale = Vector3(0.7, 0.7, 0.7)
+position = Vector3(0, 0, -2.1)
 
 [node name="Typewriter" type="Node3D" parent="Interactables"]
-position = Vector3(-6.2, 0.78, -3.6)
+position = Vector3(-6.2, 0.78, -1.5)
 script = ExtResource("27_typewriter")
 reach = 1.3
 

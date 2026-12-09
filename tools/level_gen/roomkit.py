@@ -120,7 +120,7 @@ class Kit:
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0):
+    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0)):
         self.group("Interactables")
         props = {"position": v3(pos), "script": self.s.res(IA("note"), "Script"),
                  "document": self.s.res(DOC(doc), "Resource"), "reach": fmt(reach)}
@@ -129,6 +129,7 @@ class Kit:
         if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
         self.s.node(name, "Node3D", "Interactables", **props)
         extra = {"scale": v3((paper_scale,) * 3)} if paper_scale != 1.0 else {}
+        if paper_offset != (0, 0, 0): extra["position"] = v3(paper_offset)   # papel visual separado del punto de interacción
         self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
                     rotation=v3(paper_rot), **extra)
 

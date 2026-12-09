@@ -11,9 +11,49 @@ const ROOMS := ["bridge", "checkpoint", "station", "warehouse", "field", "vineya
 func _run() -> void:
     GameState.new_game()
     _layout()
+    await _tent_access()
     _reachability()
     _radio_needs_only_rosa()
     _finish()
+
+
+## La orden del día y la máquina de escribir de la carpa deben poder alcanzarse caminando desde la entrada
+## y el selector real de interacción debe elegirlas desde su punto de acercamiento.
+func _tent_access() -> void:
+    var checkpoint := _room("checkpoint")
+    root.add_child(checkpoint)
+    await _frames(2)
+    var spawn := checkpoint.get_node("Spawns/from_bridge") as Node3D
+    var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    root.add_child(player)
+    await _frames(2)
+    var space: PhysicsDirectSpaceState3D = checkpoint.get_world_3d().direct_space_state
+    for target_name: String in ["Order", "Typewriter"]:
+        var target: Interactable = checkpoint.get_node("Interactables/" + target_name)
+        var approach := target.global_position + Vector3(0.0, -0.73, 0.75)
+        approach.y = 0.05
+        var origin := spawn.global_position + Vector3.UP * 0.85
+        var destination := approach + Vector3.UP * 0.85
+        var direction := (destination - origin).normalized()
+        var side := Vector3(direction.z, 0.0, -direction.x) * 0.24
+        var clear_route := true
+        for offset: Vector3 in [Vector3.ZERO, side, -side]:
+            var query := PhysicsRayQueryParameters3D.create(origin + offset, destination + offset)
+            query.collision_mask = 1
+            if not space.intersect_ray(query).is_empty():
+                clear_route = false
+                break
+        _check(clear_route, "carpa: ruta despejada desde la entrada hasta " + target_name)
+        if clear_route:
+            player.global_position = approach
+            var look := target.global_position - player.global_position
+            player.model.rotation.y = atan2(look.x, look.z)
+            await _frames(1)
+            _check(player.interaction.call("_find_focus") == target,
+                "carpa: el selector permite interactuar con " + target_name)
+    player.queue_free()
+    checkpoint.queue_free()
+    await _frames(2)
 
 
 func _room(name: String) -> Node:
