@@ -137,7 +137,16 @@ static func mark_checkpoint() -> void:
 static func restore_checkpoint() -> bool:
     if run_checkpoint.is_empty():
         return false
+    # Lo ya visto (apertura, cinemáticas, intros) no se repite al reintentar: el video
+    # de apertura dejaba la pantalla negra y los controles bloqueados ~10 s.
+    var seen: Array[String] = []
+    for flag: String in flags:
+        if flag != "cinematic:intro_pending" and (flag.begins_with("cinematic:") or flag.begins_with("intro:")):
+            seen.append(flag)
     from_data(run_checkpoint)
+    flags.erase("cinematic:intro_pending")
+    for flag in seen:
+        flags[flag] = true
     return true
 
 

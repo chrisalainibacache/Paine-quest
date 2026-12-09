@@ -65,6 +65,19 @@ func _death_retry_rules() -> void:
     GameState.room_path = "res://levels/buin/station.tscn"
     _check(GameState.restore_checkpoint() and GameState.room_path == "res://levels/buin/checkpoint.tscn",
         "muerte: tras guardar, el reintento vuelve a la última máquina de escribir")
+    GameState.new_game()
+    GameState.flags.erase("cinematic:intro_pending")
+    GameState.set_flag("cinematic:res://levels/tracks/track_north.tscn")
+    GameState.mark_checkpoint()
+    GameState.flags["cinematic:intro_pending"] = true
+    GameState.set_flag("cinematic:res://levels/station/platform.tscn")
+    GameState.set_flag("intro:res://levels/station/platform.tscn")
+    GameState.restore_checkpoint()
+    _check(not GameState.has_flag("cinematic:intro_pending"),
+        "muerte: el reintento no repite el video de apertura")
+    _check(GameState.has_flag("cinematic:res://levels/station/platform.tscn")
+        and GameState.has_flag("intro:res://levels/station/platform.tscn"),
+        "muerte: el reintento no repite cinemáticas ni intros ya vistas")
     GameState.from_data(saved_data)
 
 
