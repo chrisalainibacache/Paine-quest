@@ -148,7 +148,7 @@ func _ready() -> void:
         _enable_specular()
     _vary_look()
     InfectedGore.dress(self)  # GORE: manchas de sangre propias de este infectado
-    if data.helmet:
+    if data.helmet and not "/vinish/" in model.scene_file_path:   # el soldado nuevo ya trae casco
         var gear_skeleton := _find_model_skeleton(model)
         if gear_skeleton != null:
             SOLDIER_KIT.dress(model, gear_skeleton)

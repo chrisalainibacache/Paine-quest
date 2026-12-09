@@ -18,7 +18,7 @@ func _run() -> void:
         var content := screen.get_node_or_null("Panel/Layout/Scroll/Content") as RichTextLabel
         _check(content != null and not content.text.strip_edges().is_empty(), "la pantalla muestra créditos desde CREDITS.md")
         if content != null:
-            for required in ["Kevin MacLeod", "Attribution 4.0", "Pixelhouse", "JashiPSX"]:
+            for required in ["Kevin MacLeod", "Attribution 4.0", "Pixelhouse", "JashiPSX", "vinish.dev"]:
                 _check(required in content.text, "créditos incluyen %s" % required)
             _check("`" not in content.text, "créditos sin acentos graves de Markdown")
             _check("**" not in content.text, "créditos sin marcadores dobles de Markdown")

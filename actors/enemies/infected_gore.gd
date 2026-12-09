@@ -126,74 +126,86 @@ static func _gib(zombie: Node3D, skeleton: Skeleton3D, root_bone: String, push: 
     var rest := skeleton.get_bone_global_rest(root_index)
     var pose_world := skeleton.global_transform * skeleton.get_bone_global_pose(root_index)
     for mi: MeshInstance3D in (zombie.get("model") as Node3D).find_children("*", "MeshInstance3D", true, false):
-        if mi.mesh == null or mi.mesh.get_surface_count() != 1 or mi.skin == null:
+        if mi.mesh == null or mi.skin == null:
             continue
-        var arrays := mi.mesh.surface_get_arrays(0)
-        var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-        var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
-        var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
-        var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-        if bones.is_empty() or verts.is_empty():
-            continue
-        var per := bones.size() / verts.size()
-        var inside := PackedFloat32Array()
-        inside.resize(verts.size())
         # Tabla «índice de la piel -> ¿es del miembro?»: se calcula una vez (antes se buscaba el hueso por nombre en cada vértice: lentísimo en el celular).
         var in_part := PackedByteArray()
         in_part.resize(mi.skin.get_bind_count())
-        for b in in_part.size():
-            in_part[b] = 1 if subtree.has(_bind_bone(mi, skeleton, b)) else 0
-        for v in verts.size():
-            for k in per:
-                var bind_index := bones[v * per + k]
-                if bind_index < in_part.size() and in_part[bind_index] == 1:
-                    inside[v] += weights[v * per + k]
-        var kept := PackedInt32Array()
-        var cut := PackedInt32Array()
-        for t in range(0, indices.size(), 3):
-            var avg := (inside[indices[t]] + inside[indices[t + 1]] + inside[indices[t + 2]]) / 3.0
-            var target := cut if avg > 0.5 else kept
-            target.append_array([indices[t], indices[t + 1], indices[t + 2]])
-        if cut.is_empty():
-            continue
-        # La parte: malla sin esqueleto, centrada en su centro; el cuerpo: la misma malla sin esos triángulos.
+        for bind in in_part.size():
+            in_part[bind] = 1 if subtree.has(_bind_bone(mi, skeleton, bind)) else 0
+        # Primera pasada: qué triángulos de cada superficie (un modelo puede tener varias: piel, ropa, ojos...) son del miembro.
+        var surfaces: Array[Dictionary] = []
         var center := Vector3.ZERO
-        var used := {}
-        for i in cut:
-            used[i] = true
-        for i in used:
-            center += verts[i]
-        center /= float(used.size())
-        var gib_arrays := []
-        gib_arrays.resize(Mesh.ARRAY_MAX)
-        var remap := {}
-        var gv := PackedVector3Array()
-        var gn := PackedVector3Array()
-        var guv := PackedVector2Array()
-        var gi := PackedInt32Array()
-        var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-        var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
-        for i in cut:
-            if not remap.has(i):
-                remap[i] = gv.size()
-                gv.append(verts[i] - center)
-                gn.append(normals[i])
-                guv.append(uvs[i] if not uvs.is_empty() else Vector2.ZERO)
-            gi.append(remap[i])
-        gib_arrays[Mesh.ARRAY_VERTEX] = gv
-        gib_arrays[Mesh.ARRAY_NORMAL] = gn
-        gib_arrays[Mesh.ARRAY_TEX_UV] = guv
-        gib_arrays[Mesh.ARRAY_INDEX] = gi
+        var used_count := 0
+        for sidx in mi.mesh.get_surface_count():
+            var arrays := mi.mesh.surface_get_arrays(sidx)
+            var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+            var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+            var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+            var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+            var kept := PackedInt32Array()
+            var cut := PackedInt32Array()
+            if not (bones.is_empty() or verts.is_empty() or indices.is_empty()):
+                var per := bones.size() / verts.size()
+                var inside := PackedFloat32Array()
+                inside.resize(verts.size())
+                for v in verts.size():
+                    for k in per:
+                        var bind_index := bones[v * per + k]
+                        if bind_index < in_part.size() and in_part[bind_index] == 1:
+                            inside[v] += weights[v * per + k]
+                for t in range(0, indices.size(), 3):
+                    var avg := (inside[indices[t]] + inside[indices[t + 1]] + inside[indices[t + 2]]) / 3.0
+                    var target := cut if avg > 0.5 else kept
+                    target.append_array([indices[t], indices[t + 1], indices[t + 2]])
+            var used := {}
+            for i in cut:
+                used[i] = true
+            for i in used:
+                center += verts[i]
+            used_count += used.size()
+            surfaces.append({"arrays": arrays, "kept": kept, "cut": cut, "material": mi.get_active_material(sidx)})
+        if used_count == 0:
+            continue
+        center /= float(used_count)
+        # Segunda pasada: la parte (malla sin esqueleto, centrada) y el cuerpo (la misma malla sin esos triángulos).
         var gib_mesh := ArrayMesh.new()
-        gib_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, gib_arrays)
-        var material := mi.get_active_material(0)
-        if material:
-            gib_mesh.surface_set_material(0, material)
-        arrays[Mesh.ARRAY_INDEX] = kept
         var body_mesh := ArrayMesh.new()
-        body_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-        if material:
-            body_mesh.surface_set_material(0, material)
+        for entry in surfaces:
+            var arrays: Array = entry["arrays"]
+            var cut: PackedInt32Array = entry["cut"]
+            var kept: PackedInt32Array = entry["kept"]
+            var material: Material = entry["material"]
+            if not cut.is_empty():
+                var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+                var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL] if arrays[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
+                var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+                var remap := {}
+                var gv := PackedVector3Array()
+                var gn := PackedVector3Array()
+                var guv := PackedVector2Array()
+                var gi := PackedInt32Array()
+                for i in cut:
+                    if not remap.has(i):
+                        remap[i] = gv.size()
+                        gv.append(verts[i] - center)
+                        gn.append(normals[i] if not normals.is_empty() else Vector3.UP)
+                        guv.append(uvs[i] if not uvs.is_empty() else Vector2.ZERO)
+                    gi.append(remap[i])
+                var gib_arrays := []
+                gib_arrays.resize(Mesh.ARRAY_MAX)
+                gib_arrays[Mesh.ARRAY_VERTEX] = gv
+                gib_arrays[Mesh.ARRAY_NORMAL] = gn
+                gib_arrays[Mesh.ARRAY_TEX_UV] = guv
+                gib_arrays[Mesh.ARRAY_INDEX] = gi
+                gib_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, gib_arrays)
+                if material:
+                    gib_mesh.surface_set_material(gib_mesh.get_surface_count() - 1, material)
+            # El cuerpo conserva todas las superficies (mismos índices de material); si no queda nada, un triángulo degenerado.
+            arrays[Mesh.ARRAY_INDEX] = kept if not kept.is_empty() else PackedInt32Array([0, 0, 0])
+            body_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+            if material:
+                body_mesh.surface_set_material(body_mesh.get_surface_count() - 1, material)
         mi.mesh = body_mesh
         _launch(zombie, gib_mesh, pose_world * rest.affine_inverse() * Transform3D(Basis.IDENTITY, center), push, root_bone == "Head")
         _add_stump(skeleton, root_index)

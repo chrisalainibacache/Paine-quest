@@ -50,9 +50,9 @@ k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxSha
 # Interactuables.
 k.door("ToTrackNorth", (-12.5, 0, SDZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
-k.door("ToWagon", (5.4, 0, 1.55), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
+k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
 k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada contra el suelo.", "El asiento del maquinista está vacío. Hay sangre en la palanca de freno.", "En el costado de la locomotora, pintado en blanco: D-16008."], reach=1.4)
-k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga se metió a la fuerza en el túnel. Por aquí no se puede pasar.", "Tendré que cruzar por dentro del coche de pasajeros."], reach=1.3)
+k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga se metió a la fuerza en el túnel. Por aquí no se puede pasar.", "Tendré que cruzar por dentro del coche de pasajeros: su puerta está en el otro extremo, junto al túnel oeste."], reach=1.3)
 k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))
 # Ala A: la locomotora (cabina de inspección). Ala B/C: se llega por el coche de pasajeros y el costado del convoy.
 k.door("ToLocomotive", (-3.2, 0, -0.3), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="COMBUSTIBLE")
@@ -73,11 +73,11 @@ k.camera("West", (-8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (-12.0, 4.8, 3.6), (-6.0, 0
 k.camera("Mid", (0.0, 1.5, 0.4), (8.8, 3.0, 11.2), (-4.0, 4.8, 3.6), (3.0, 0.4, 0.8), fov=58)
 k.camera("East", (8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (3.5, 4.8, 3.6), (9.5, 0.4, 0.6), fov=58)
 k.spawn("from_track_north", (-12.2, 0.05, 3.3), (0, -1))
-k.spawn("from_wagon", (4.4, 0.05, 0.9), (-1, 0))
+k.spawn("from_wagon", (-9.6, 0.05, 1.4), (0, -1))
 k.spawn("from_locomotive", (-3.2, 0.05, 0.3), (0, 1))
 k.spawn("from_walkway", (-7.6, 0.05, 0.6), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoWagon', (4.6, 0, 1.25), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel.', 'Leo: Hay que subirse al coche de pasajeros y cruzarlo por dentro.'])
+k.leo_hint('LeoWagon', (-8.4, 0, 1.3), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.', 'Leo: La puerta del coche de pasajeros está aquí, en el extremo oeste. Hay que entrar y cruzarlo por dentro.'])
 # La locomotora está volcada: en su costado (el vientre) no cabe una puerta de casa. Se entra por una escotilla de mantención
 # y se sube por una escalera fija al convoy (antes eran marcos de puerta sueltos delante del casco).
 HZ = -0.46

@@ -1,0 +1,3 @@
+Modelos «Zombie Nurse», «Zombie Soldier», «Zombie Brute», «Zombie Office Worker», «Zombie Prisoner» y «Zombie Woman»
+por vinish.dev (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Cambios: malla simplificada (menos triángulos) y texturas reducidas a 512 px para el celular.

@@ -4,10 +4,9 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_worker.glb" id="2_model"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_prisoner.glb" id="n_prisoner"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_office_worker.glb" id="n_office_worker"]
 
-[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_butcher.glb" id="v_butcher"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_chef.glb" id="v_chef"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_grocer.glb" id="v_grocer"]
 
 [resource]
 script = ExtResource("1_data")
@@ -25,4 +24,4 @@ throw_kind = "brick"
 throw_ammo = 1
 throw_damage = 10
 throw_cooldown = 6.0
-modern_variants = Array[PackedScene]([ExtResource("v_butcher"), ExtResource("v_chef"), ExtResource("v_grocer")])
+modern_variants = Array[PackedScene]([ExtResource("n_prisoner"), ExtResource("n_office_worker")])

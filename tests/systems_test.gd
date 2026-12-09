@@ -538,14 +538,14 @@ func _graphics_modes() -> void:
     _diagnostics()
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     main.room.add_child(zombie)
-    _check("/infected/pack/" in zombie.model.scene_file_path and zombie._anim.has_animation("z/Zombie_Walk_Fwd"),
-        "gráficos modernos: infectado con modelo del pack y sus animaciones")
+    _check("/infected/vinish/" in zombie.model.scene_file_path and zombie._anim.has_animation("z/Zombie_Walk_Fwd"),
+        "gráficos modernos: infectado con modelo realista y sus animaciones")
     zombie.free()
     var worker := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     worker.data = load("res://data/enemies/infected_worker.tres")
     main.room.add_child(worker)
-    _check("/infected/pack/" in worker.model.scene_file_path and worker._anim.has_animation("z/Zombie_Walk_Fwd"),
-        "gráficos modernos: obrero con modelo del pack y animaciones")
+    _check("/infected/vinish/" in worker.model.scene_file_path and worker._anim.has_animation("z/Zombie_Walk_Fwd"),
+        "gráficos modernos: obrero con modelo realista y animaciones")
     worker.free()
     GraphicsSettings.set_modern(false)
     GraphicsSettings.apply(main)
