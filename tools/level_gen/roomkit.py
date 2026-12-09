@@ -120,13 +120,17 @@ class Kit:
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def corpse_loot(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, look_text="", reach=1.3):
+    def corpse_loot(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, look_text="", reach=1.3, closeup_from=None, closeup_distance=None, closeup_height=None, closeup_look_up=None):
         """Ítem sobre un cuerpo: al registrarlo, acercamiento de cámara y toma lenta (ver corpse_loot.gd)."""
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("corpse_loot"), "Script"), "item": self.s.res(ITEM(item), "Resource"),
              "count": str(count), "model_rotation": v3(rot), "reach": fmt(reach)}
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
         if look_text: p["look_text"] = '"%s"' % look_text
+        if closeup_from: p["closeup_from"] = v3(closeup_from)
+        if closeup_distance: p["closeup_distance"] = fmt(closeup_distance)
+        if closeup_height: p["closeup_height"] = fmt(closeup_height)
+        if closeup_look_up: p["closeup_look_up"] = fmt(closeup_look_up)
         self.s.node(name, "Node3D", "Interactables", **p)
 
     def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0)):
@@ -277,13 +281,14 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
         if heavy: kind = "infected_heavy"
         if kind: p["data"] = self.s.res("res://data/enemies/%s.tres" % kind, "Resource")
         if state != "idle": p["start_state"] = '"%s"' % state
+        if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 

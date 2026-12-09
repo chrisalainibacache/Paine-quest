@@ -16,13 +16,13 @@ const BLAST_DAMAGE := 9
 
 
 ## Cada infectado sale distinto: manchas de sangre propias (textura, posición y cantidad al azar) sobre el cuerpo.
-static func dress(zombie: Node3D) -> void:
+static func dress(zombie: Node3D, min_strength := 0.45) -> void:
     var model := zombie.get("model") as Node3D
     if model == null:
         return
     var overlay_texture: Texture2D = OVERLAYS[randi() % OVERLAYS.size()]
     var offset := Vector3(randf(), randf(), 0.0)
-    var strength := randf_range(0.45, 1.0)
+    var strength := randf_range(min_strength, 1.0)
     for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
         var material := StandardMaterial3D.new()
         material.albedo_texture = overlay_texture

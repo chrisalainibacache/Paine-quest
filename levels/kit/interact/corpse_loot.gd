@@ -6,6 +6,12 @@ extends Pickup
 
 ## Texto que se ve durante el acercamiento.
 @export var look_text: String = "Aún lo aprieta contra el pecho."
+## Desde dónde se mira (dirección horizontal del objeto hacia la cámara). Cero = desde donde mira la cámara de la sala.
+@export var closeup_from: Vector3 = Vector3.ZERO
+@export var closeup_distance: float = 1.1
+@export var closeup_height: float = 0.8
+## Cuánto sube el punto al que apunta la cámara (para que entre el rostro del cuerpo).
+@export var closeup_look_up: float = 0.0
 
 const ZOOM_TIME := 1.4
 const BACK_TIME := 0.9
@@ -33,6 +39,24 @@ func interact(player: Player) -> void:
     _busy = true
     var was_locked := player.controls_locked
     player.controls_locked = true
+    # Los infectados vivos se quedan quietos durante el acercamiento (no atacan ni se cruzan en el plano).
+    var frozen: Array[Node] = []
+    var hidden: Array[Node3D] = []
+    for enemy: Node in get_tree().get_nodes_in_group("enemies"):
+        if enemy.process_mode != Node.PROCESS_MODE_DISABLED:
+            frozen.append(enemy)
+            enemy.process_mode = Node.PROCESS_MODE_DISABLED
+        # Los que estén cerca del cuerpo se esconden: no deben taparle la cámara.
+        var enemy_3d := enemy as Node3D
+        if enemy_3d != null and enemy_3d.visible and enemy_3d.global_position.distance_to(global_position) < 3.5:
+            hidden.append(enemy_3d)
+            enemy_3d.visible = false
+    var player_was_visible := player.model.visible
+    player.model.visible = false
+    var leo := get_tree().get_first_node_in_group("leo") as Node3D
+    var leo_was_visible := leo.visible if leo else false
+    if leo:
+        leo.visible = false
     var hud := get_tree().get_first_node_in_group("hud") as CanvasLayer
     var hud_was_visible := hud.visible if hud else false
     if hud:
@@ -48,10 +72,13 @@ func interact(player: Player) -> void:
     cam.make_current()
     var focus := global_position + Vector3.UP * 0.1
     var away := room_camera.global_position - focus
+    if closeup_from != Vector3.ZERO:
+        away = closeup_from
     away.y = 0.0
     away = away.normalized()
-    var close_pos := focus + away * 1.1 + Vector3.UP * 0.8
-    var close_view := Transform3D(Basis.looking_at(focus - close_pos, Vector3.UP), close_pos)
+    var close_pos := focus + away * closeup_distance + Vector3.UP * closeup_height
+    var look_at_point := focus + Vector3.UP * closeup_look_up
+    var close_view := Transform3D(Basis.looking_at(look_at_point - close_pos, Vector3.UP), close_pos)
     var zoom := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
     zoom.tween_property(cam, "global_transform", close_view, ZOOM_TIME)
     zoom.tween_property(cam, "fov", CLOSE_FOV, ZOOM_TIME)
@@ -87,6 +114,15 @@ func interact(player: Player) -> void:
     if hud:
         hud.visible = hud_was_visible
     player.controls_locked = was_locked
+    for enemy: Node in frozen:
+        if is_instance_valid(enemy):
+            enemy.process_mode = Node.PROCESS_MODE_INHERIT
+    for enemy_3d: Node3D in hidden:
+        if is_instance_valid(enemy_3d):
+            enemy_3d.visible = true
+    player.model.visible = player_was_visible
+    if leo:
+        leo.visible = leo_was_visible
     _busy = false
     if _chose == 1:
         await super.interact(player)
@@ -116,12 +152,13 @@ func _build_overlay() -> CanvasLayer:
     root.add_child(title)
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 14)
-    column.anchor_left = 0.5
-    column.anchor_right = 0.5
+    # A la derecha abajo: deja libre el centro de la pantalla, donde está el cuerpo.
+    column.anchor_left = 1.0
+    column.anchor_right = 1.0
     column.anchor_top = 1.0
     column.anchor_bottom = 1.0
-    column.offset_left = -260.0
-    column.offset_right = 260.0
+    column.offset_left = -400.0
+    column.offset_right = -30.0
     column.offset_top = -250.0
     column.offset_bottom = -30.0
     root.add_child(column)

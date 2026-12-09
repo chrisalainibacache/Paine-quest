@@ -48,10 +48,11 @@ func _run() -> void:
     _check(before.dot(after) > 0.95, "tras el corte, la dirección se mantiene con el stick quieto")
     # ...y al girar el stick manda la cámara nueva.
     Input.action_release(&"move_right")
-    Input.action_press(&"move_forward", 1.0)
-    await _seconds(0.2)
-    # La cámara «nueva» es la que tenga activa ahora (las zonas pueden haberla cambiado según hasta dónde llegó).
+    # La cámara «nueva» es la que está activa al girar el stick; se mide enseguida para que una zona
+    # de cámara no la cambie a mitad de la prueba (depende de cuánto alcanzó a avanzar).
     var expected := -Player._flat_basis(player._camera.global_basis).z
+    Input.action_press(&"move_forward", 1.0)
+    await _seconds(0.1)
     var now := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
     _check(now.dot(expected) > 0.95, "al corregir el stick, se usa la cámara nueva")
     Input.action_release(&"move_forward")

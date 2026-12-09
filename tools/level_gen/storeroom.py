@@ -43,15 +43,16 @@ k.door("door_bodega_sur", (3.1, 0, 1.0), "res://levels/station/south_platform.ts
        lock_id="station_bodega_sur", metal_door=True, one_way=True, one_way_origin=True)
 # Cajón de la mesa de Raúl: la llave del portón de la rampa (la única llave que hay que encontrar en el capítulo).
 k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.0, focus_penalty=0.6)
-# La escopeta sigue en el cuerpo del carabinero, caído en el rincón sur junto a la mesa: al registrarlo la
-# cámara se acerca y Isabella la toma despacio (corpse_loot.gd). Los cartuchos quedaron sobre la mesa.
+# La escopeta sigue en el cuerpo del carabinero: sentado contra la pared oeste, bajo el grafiti «KM 42», mordido y
+# desangrado. Al registrarlo la cámara se acerca y Isabella la toma despacio (corpse_loot.gd). Los cartuchos quedaron sobre la mesa.
 with k.untracked():
-    k.corpse_loot("CorpseShotgun", (1.55, 0.16, 2.05), "shotgun", rot=(0, 0.2, 0), sets_flag="found:shotgun",
-                  look_text="El carabinero aún aprieta la escopeta contra el pecho.")
+    k.infected("Carabinero", (-3.23, 0.0, -0.9), yaw=math.pi / 2, state="corpse", kind="infected_police", pose="sit_wall")
+    k.corpse_loot("CorpseShotgun", (-2.9, 0.3, -0.78), "shotgun", rot=(0, 1.57, 0), sets_flag="found:shotgun",
+                  look_text="El carabinero aún aprieta la escopeta contra el pecho.", reach=1.4,
+                  closeup_from=(0.8, 0, 0.55), closeup_distance=1.9, closeup_height=0.6, closeup_look_up=0.1)
     k.pickup("TableShells", (3.1, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
-    k.infected("Carabinero", (1.75, 0.05, 2.2), yaw=2.6, state="corpse", kind="infected_police")
-    k.examine("CarabineroLook", (1.4, 0, 1.8), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
-                                                 "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)
+    k.examine("CarabineroLook", (-2.6, 0, -0.6), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
+                                                   "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
 k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
 k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0))

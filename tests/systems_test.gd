@@ -1369,7 +1369,8 @@ func _p15_station_puzzles() -> void:
     var shotgun: Node3D = storeroom.get_node("Interactables/CorpseShotgun")
     var corpse: Node3D = storeroom.get_node("Enemies/Carabinero")
     _check(shotgun.item.id == "shotgun" and shotgun.has_method("_build_overlay") and shotgun.position.distance_to(corpse.position) < 1.0
-        and corpse.start_state == "corpse", "la escopeta está sobre el carabinero muerto (registro con acercamiento de cámara)")
+        and corpse.start_state == "corpse" and corpse.corpse_pose == "sit_wall",
+        "la escopeta está sobre el carabinero muerto, sentado contra la pared (registro con acercamiento de cámara)")
     _check(storeroom.get_node_or_null("Interactables/TableShotgun") == null, "la escopeta ya no está sobre la mesa")
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()

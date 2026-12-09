@@ -16,6 +16,7 @@ const SOLDIER_KIT := preload("res://actors/enemies/infected_soldier_kit.gd")
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const FIREFIGHTER_KIT := preload("res://actors/enemies/infected_firefighter_kit.gd")
 const STAIN_SCENE := preload("res://levels/kit/props/stain.tscn")
+const CORPSE_POSE := preload("res://actors/enemies/corpse_pose.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -84,6 +85,8 @@ const FEEDING_WAKE_RANGE := 4.0
 
 @export var data: EnemyData = preload("res://data/enemies/infected.tres")
 @export_enum("idle", "feeding", "lying", "corpse") var start_state: String = "idle"
+## Pose del cadáver decorativo (start_state «corpse»): tendido (muerte normal) o sentado contra la pared.
+@export_enum("lying", "sit_wall") var corpse_pose: String = "lying"
 ## Solo aparece si esta bandera de GameState ya existe (p. ej. "found:pistol").
 @export var requires_flag: String = ""
 
@@ -191,6 +194,10 @@ func _ready() -> void:
 
 
 ## Cada infectado se ve un poco distinto: tono, brillo y estatura al azar.
+
+func _skeleton_of_model() -> Skeleton3D:
+    return _find_model_skeleton(model) if model != null else null
+
 
 ## Busca cualquier esqueleto, aunque el importador cambie el nombre del nodo.
 func _find_model_skeleton(root_node: Node) -> Skeleton3D:
@@ -489,6 +496,14 @@ func _lie_dead() -> void:
     state = State.DEAD
     remove_from_group("enemies")
     collision_layer = 0
+    if _thrower != null:
+        _thrower.hide_prop()
+    var posed := _skeleton_of_model()
+    if corpse_pose == "sit_wall" and posed != null:
+        _anim.stop()
+        CORPSE_POSE.sit_wall(posed, model)
+        CORPSE_POSE.dress_sitting.call_deferred(self, posed)
+        return
     _anim.play("z/Death01")
     _anim.seek(_anim_length("Death01"), true)
     _anim.pause()

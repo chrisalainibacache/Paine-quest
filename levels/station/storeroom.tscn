@@ -15,12 +15,12 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="13_door"]
 [ext_resource type="Resource" path="res://data/puzzles/station_gate_locker.tres" id="14_station_gate"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="15_container"]
-[ext_resource type="Script" path="res://levels/kit/interact/corpse_loot.gd" id="16_corpse_loot"]
-[ext_resource type="Resource" path="res://data/items/shotgun.tres" id="17_shotgun"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="18_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="19_ammo_shells"]
-[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="20_infected_pol"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="16_infected_pol"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="17_infected"]
+[ext_resource type="Script" path="res://levels/kit/interact/corpse_loot.gd" id="18_corpse_loot"]
+[ext_resource type="Resource" path="res://data/items/shotgun.tres" id="19_shotgun"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="20_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="21_ammo_shells"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="22_examine_spot"]
 [ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="23_rust"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="24_note"]
@@ -510,33 +510,38 @@ counts = PackedInt32Array(1)
 reach = 1
 focus_penalty = 0.6
 
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Carabinero" parent="Enemies" instance=ExtResource("17_infected")]
+position = Vector3(-3.23, 0, -0.9)
+rotation = Vector3(0, 1.5708, 0)
+data = ExtResource("16_infected_pol")
+start_state = "corpse"
+corpse_pose = "sit_wall"
+
 [node name="CorpseShotgun" type="Node3D" parent="Interactables"]
-position = Vector3(1.55, 0.16, 2.05)
-script = ExtResource("16_corpse_loot")
-item = ExtResource("17_shotgun")
+position = Vector3(-2.9, 0.3, -0.78)
+script = ExtResource("18_corpse_loot")
+item = ExtResource("19_shotgun")
 count = 1
-model_rotation = Vector3(0, 0.2, 0)
-reach = 1.3
+model_rotation = Vector3(0, 1.57, 0)
+reach = 1.4
 sets_flag = "found:shotgun"
 look_text = "El carabinero aún aprieta la escopeta contra el pecho."
+closeup_from = Vector3(0.8, 0, 0.55)
+closeup_distance = 1.9
+closeup_height = 0.6
+closeup_look_up = 0.1
 
 [node name="TableShells" type="Node3D" parent="Interactables"]
 position = Vector3(3.1, 0.78, 2.5)
-script = ExtResource("18_pickup")
-item = ExtResource("19_ammo_shells")
+script = ExtResource("20_pickup")
+item = ExtResource("21_ammo_shells")
 count = 8
 model_rotation = Vector3(0, 0.9, 0)
 
-[node name="Enemies" type="Node3D" parent="."]
-
-[node name="Carabinero" parent="Enemies" instance=ExtResource("21_infected")]
-position = Vector3(1.75, 0.05, 2.2)
-rotation = Vector3(0, 2.6, 0)
-data = ExtResource("20_infected_pol")
-start_state = "corpse"
-
 [node name="CarabineroLook" type="Node3D" parent="Interactables"]
-position = Vector3(1.4, 0, 1.8)
+position = Vector3(-2.6, 0, -0.6)
 script = ExtResource("22_examine_spot")
 reach = 1
 lines = PackedStringArray("Un carabinero. Le dispararon a quemarropa... o se disparó él.", "Los cartuchos que le quedaban están sobre la mesa de Raúl.")
@@ -566,14 +571,14 @@ rotation = Vector3(0, 1.4, 0)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(-1.9, 0.43, -2.5)
-script = ExtResource("18_pickup")
+script = ExtResource("20_pickup")
 item = ExtResource("27_ammo_9mm")
 count = 15
 model_rotation = Vector3(0, 0.3, 0)
 
 [node name="Sushi" type="Node3D" parent="Interactables"]
 position = Vector3(0.9, 1.13, -2.5)
-script = ExtResource("18_pickup")
+script = ExtResource("20_pickup")
 item = ExtResource("28_sushi")
 count = 1
 model_rotation = Vector3(0, 0.2, 0)
@@ -584,7 +589,7 @@ script = ExtResource("22_examine_spot")
 reach = 1
 lines = PackedStringArray("Sacos de ripio para la vía.", "Alguien se escondió detrás: hay un abrigo y una botella vacía.")
 
-[node name="Guard" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Guard" parent="Enemies" instance=ExtResource("17_infected")]
 position = Vector3(2.4, 0.05, -2.2)
 rotation = Vector3(0, 3.1416, 0)
 data = ExtResource("29_infected_hea")
@@ -762,7 +767,7 @@ fov = 68
 near = 0.1
 far = 60.0
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Horde0" parent="Enemies" instance=ExtResource("17_infected")]
 position = Vector3(-1, 0.05, -1.6)
 rotation = Vector3(0, -0.19, 0)
 data = ExtResource("45_infected_wor")

@@ -52,6 +52,12 @@ func release(target: Node3D) -> void:
         _prop.visible = ammo > 0
 
 
+## Esconde el objeto de la mano (cadáveres decorativos: no deben sostener un ladrillo).
+func hide_prop() -> void:
+    if _prop != null:
+        _prop.visible = false
+
+
 func _hand_position() -> Vector3:
     if _skeleton != null and _skeleton.find_bone("RightHand") >= 0:
         var pose := _skeleton.get_bone_global_pose(_skeleton.find_bone("RightHand"))
