@@ -29,7 +29,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="27_chapter_exit"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="28_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="29_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="30_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="32_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="33_crate"]
@@ -466,7 +466,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-6.42, 2.2, -7.6)
 mesh = SubResource("BoxMesh_4")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("30_window_night")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-6.42, 1.65, -7.58)
@@ -513,7 +513,7 @@ solid = false
 [node name="Window1" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.07, 2.2, -7.6)
 mesh = SubResource("BoxMesh_5")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("30_window_night")
 
 [node name="Sill1" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.07, 1.65, -7.58)
@@ -560,7 +560,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(7.49, 2.2, -7.6)
 mesh = SubResource("BoxMesh_6")
-material_override = ExtResource("30_window_glow")
+material_override = ExtResource("30_window_night")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(7.49, 1.65, -7.58)

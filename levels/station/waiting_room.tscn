@@ -41,9 +41,10 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="39_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="40_leo_hint"]
 [ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="41_paint_red"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="42_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="43_shelf_unit"]
-[ext_resource type="Resource" path="res://data/items/handroll.tres" id="44_handroll"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="42_window_night"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="43_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="44_shelf_unit"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="45_handroll"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -727,7 +728,7 @@ solid = false
 
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("8_window_glow")
+material_override = ExtResource("42_window_night")
 position = Vector3(-2.7, 2.2, -3.4)
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
@@ -786,13 +787,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("42_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("43_extinguisher")]
 position = Vector3(-4, 0.35, 3.3)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("43_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("44_shelf_unit")]
 position = Vector3(0.305, 0, 2.95)
 rotation = Vector3(0, 3.0298, 0)
 
@@ -859,7 +860,7 @@ far = 60.0
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(3.8, 0, 2.6)
 script = ExtResource("34_pickup")
-item = ExtResource("44_handroll")
+item = ExtResource("45_handroll")
 count = 1
 model_rotation = Vector3(0, 0.75, 0)
 

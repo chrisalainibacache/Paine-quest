@@ -29,7 +29,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="27_infected_pal"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="29_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="30_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]

@@ -10,7 +10,7 @@
 [ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="8_metal"]
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="9_soot"]
 [ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="10_rust"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="11_window_glow"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="11_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="12_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="13_office_desk"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/filing_cabinet.tscn" id="14_filing_cabin"]
@@ -509,7 +509,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.82, 2.2, -3.6)
 mesh = SubResource("BoxMesh_2")
-material_override = ExtResource("11_window_glow")
+material_override = ExtResource("11_window_night")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.82, 1.65, -3.58)
@@ -556,7 +556,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(3.29, 2.2, -3.6)
 mesh = SubResource("BoxMesh_3")
-material_override = ExtResource("11_window_glow")
+material_override = ExtResource("11_window_night")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(3.29, 1.65, -3.58)

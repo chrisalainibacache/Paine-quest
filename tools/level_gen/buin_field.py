@@ -11,8 +11,6 @@ open_field(k, X0, X1, Z0, Z1, gates=(("W", -2.0), ("E", -2.0)))
 # Pasto seco en manchones y algunos fardos de paja: el resto, despejado.
 for i, (x, z, r) in enumerate([(-7.5, -4.2, 0.2), (6.8, 4.4, 1.1), (-6.4, 4.6, 0.6), (7.6, -4.6, 2.0)]):
     k.block("Bale%d" % i, "Props", (x, 0.4, z), (1.2, 0.8, 0.8), "sandbag", rot=(0, r, 0))
-k.prop("PlantA", "Props", "plant_pot", (-8.8, 0, 2.6))
-k.prop("PlantB", "Props", "plant_pot", (9.0, 0, 2.6))
 k.block("Trough", "Props", (0.0, 0.3, -5.2), (2.4, 0.6, 0.7), "metal")
 k.decal("Drag", "blood_drag", (3.0, 0.02, -2.0), (3.0, 1.0), "up", rot=0.4)
 k.decal("Pool", "blood_pool", (-3.5, 0.02, 2.5), 1.6, "up")

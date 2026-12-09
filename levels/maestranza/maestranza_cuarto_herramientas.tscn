@@ -29,7 +29,6 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/ladder.tscn" id="27_ladder"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="28_shelf_unit"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="29_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -50,22 +49,16 @@ size = Vector3(0.06, 1, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(2.8302, 0.25, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-size = Vector3(1.3, 1, 0.03)
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(4.5, 3.3, 6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-size = Vector3(1.3, 1, 0.03)
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(4.5, 3.3, 6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(4.5, 3.3, 6)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(4.5, 3.3, 6)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
 size = Vector3(3.875, 2.05, 2.75)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
 size = Vector3(3.875, 2.05, 2.75)
 
 [node name="MaestranzaCuarto" type="Node3D"]
@@ -727,100 +720,6 @@ size = Vector3(6.3, 0.14, 0.09)
 surface = ExtResource("4_concrete_wal")
 solid = false
 
-[node name="Window0" type="MeshInstance3D" parent="Detail"]
-position = Vector3(-1.92, 2.2, -2.1)
-mesh = SubResource("BoxMesh_7")
-material_override = ExtResource("30_window_glow")
-
-[node name="Sill0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-1.92, 1.65, -2.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.08, 0.16)
-surface = ExtResource("8_wood")
-solid = false
-
-[node name="Lintel0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-1.92, 2.78, -2.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.1, 0.16)
-surface = ExtResource("8_wood")
-solid = false
-
-[node name="Bar0_0" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.37, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar0_1" type="StaticBody3D" parent="Detail"]
-position = Vector3(-2.07, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar0_2" type="StaticBody3D" parent="Detail"]
-position = Vector3(-1.77, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar0_3" type="StaticBody3D" parent="Detail"]
-position = Vector3(-1.47, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Window2" type="MeshInstance3D" parent="Detail"]
-position = Vector3(2.24, 2.2, -2.1)
-mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("30_window_glow")
-
-[node name="Sill2" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.24, 1.65, -2.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.08, 0.16)
-surface = ExtResource("8_wood")
-solid = false
-
-[node name="Lintel2" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.24, 2.78, -2.08)
-script = ExtResource("2_kit_block")
-size = Vector3(1.5, 0.1, 0.16)
-surface = ExtResource("8_wood")
-solid = false
-
-[node name="Bar2_0" type="StaticBody3D" parent="Detail"]
-position = Vector3(1.79, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar2_1" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.09, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar2_2" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.39, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
-[node name="Bar2_3" type="StaticBody3D" parent="Detail"]
-position = Vector3(2.69, 2.2, -2.11)
-script = ExtResource("2_kit_block")
-size = Vector3(0.035, 1, 0.035)
-surface = ExtResource("7_metal")
-solid = false
-
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
 position = Vector3(-1.408, 3.7, -1)
 light_color = Color(1, 0.84, 0.6, 1)
@@ -842,7 +741,7 @@ position = Vector3(-1.75, 1.35, 0)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_7")
+shape = SubResource("BoxShape3D_5")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(4.55, 2.35, -0.2)
@@ -856,7 +755,7 @@ position = Vector3(1.75, 1.35, 0)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_8")
+shape = SubResource("BoxShape3D_6")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(-3.95, 1.05, -1.2)
@@ -871,7 +770,7 @@ script = ExtResource("29_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_9")
+shape = SubResource("BoxShape3D_7")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
 position = Vector3(2.8625, 0.925, 1.425)
@@ -886,7 +785,7 @@ script = ExtResource("29_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_8")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
 position = Vector3(-4.0125, 0.925, 0.425)

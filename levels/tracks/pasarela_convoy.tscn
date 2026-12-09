@@ -18,7 +18,7 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="16_leo_hint"]
 [ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="17_paint_red"]
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="18_wood"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="19_window_glow"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="19_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="20_extinguisher"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="21_concrete_flo"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
@@ -570,7 +570,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-5.82, 2.2, -1.7)
 mesh = SubResource("BoxMesh_6")
-material_override = ExtResource("19_window_glow")
+material_override = ExtResource("19_window_night")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-5.82, 1.65, -1.68)
@@ -617,7 +617,7 @@ solid = false
 [node name="Window1" type="MeshInstance3D" parent="Detail"]
 position = Vector3(0.97, 2.2, -1.7)
 mesh = SubResource("BoxMesh_7")
-material_override = ExtResource("19_window_glow")
+material_override = ExtResource("19_window_night")
 
 [node name="Sill1" type="StaticBody3D" parent="Detail"]
 position = Vector3(0.97, 1.65, -1.68)
@@ -664,7 +664,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(6.79, 2.2, -1.7)
 mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("19_window_glow")
+material_override = ExtResource("19_window_night")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(6.79, 1.65, -1.68)

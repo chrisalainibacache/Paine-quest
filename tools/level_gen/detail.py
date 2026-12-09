@@ -44,8 +44,8 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
         k.block("DadoCap" + tag, "Detail", P(cx, 1.12, zw + 0.02 * face), (W - 0.1, 0.06, 0.09), "wood", solid=False)
         k.block("Base" + tag, "Detail", P(cx, 0.07, zw + 0.02 * face), (W - 0.1, 0.14, 0.09), "concrete_wall", solid=False)
     for i, x in enumerate((x0 + W * 0.2, x0 + W * 0.55, x0 + W * 0.85) if windows else ()):
-        if abs(x - x0 - W * 0.5) > 0.6 or i != 1:
-            k.mesh("Window%d" % i, "Detail", (1.3, 1.0, 0.03), k.s.res("res://levels/kit/materials/window_glow.tres", "Material"), P(x, 2.2, z0 + 0.1))
+        if (abs(x - x0 - W * 0.5) > 0.6 or i != 1) and not inrect(x, z0 + 0.4, 0.8) and not outdoor:   # no sobre escaleras/balcones ni a la intemperie
+            k.mesh("Window%d" % i, "Detail", (1.3, 1.0, 0.03), k.s.res("res://levels/kit/materials/window_night.tres", "Material"), P(x, 2.2, z0 + 0.1))
             k.block("Sill%d" % i, "Detail", P(x, 1.65, z0 + 0.12), (1.5, 0.08, 0.16), "wood", solid=False)
             k.block("Lintel%d" % i, "Detail", P(x, 2.78, z0 + 0.12), (1.5, 0.1, 0.16), "wood", solid=False)
             for j in range(4):

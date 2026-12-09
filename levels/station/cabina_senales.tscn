@@ -15,7 +15,7 @@
 [ext_resource type="Resource" path="res://data/puzzles/station_signal_toolbox.tres" id="13_station_sign"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="15_examine_spot"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="16_window_glow"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="16_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="17_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="18_office_desk"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/notice_board.tscn" id="19_notice_board"]
@@ -597,7 +597,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.22, 2.2, -3.6)
 mesh = SubResource("BoxMesh_2")
-material_override = ExtResource("16_window_glow")
+material_override = ExtResource("16_window_night")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.22, 1.65, -3.58)
@@ -644,7 +644,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(2.59, 2.2, -3.6)
 mesh = SubResource("BoxMesh_3")
-material_override = ExtResource("16_window_glow")
+material_override = ExtResource("16_window_night")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.59, 1.65, -3.58)
