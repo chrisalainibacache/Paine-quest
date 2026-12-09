@@ -130,8 +130,8 @@ y pasarela de la viña.
 - [x] Moderno aplica materiales de mayor detalle, suavizado, sombras limitadas y fondos
   prerenderizados cuando existen.
 - [x] Retro conserva el aspecto PS1 y el filtro de pantalla.
-- [x] Los fondos prerenderizados están preparados para el capítulo 1; capítulos 2 y 3 usan
-  geometría renderizada en vivo.
+- [x] Los fondos prerenderizados cubren los capítulos 1 a 5 (re-renderizados con la geometría
+  actual en dic. 2026). Quedan en vivo `underpass`, `creature_door` y `galpon_carga`.
 
 ### Señalización y orientación
 
