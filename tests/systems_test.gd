@@ -797,6 +797,13 @@ func _chapter_route(player: Player) -> void:
 ## Armas del arsenal: daño de la escopeta según distancia, ráfaga del fusil,
 ## cargador propio por arma y explosión que alcanza a varios infectados.
 func _weapons(player: Player) -> void:
+    for weapon_id: String in ["pistol", "shotgun", "assault_rifle", "mauser",
+            "grenade_launcher", "bazooka", "sniper_rifle"]:
+        var weapon_data := load("res://data/weapons/%s.tres" % weapon_id) as WeaponData
+        _check(weapon_data != null and weapon_data.ammo_item != null
+            and weapon_data.clip_size > 0 and weapon_data.burst > 0
+            and weapon_data.fire_interval > 0.0 and weapon_data.reload_time > 0.0,
+            "arsenal: %s tiene cargador, reserva y tiempos válidos" % weapon_id)
     var shotgun := load("res://data/weapons/shotgun.tres") as WeaponData
     _check(shotgun.damage_at(1.5) == 5 and shotgun.damage_at(9.0) == 1, "la escopeta pega fuerte de cerca y casi nada de lejos")
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
@@ -824,11 +831,93 @@ func _weapons(player: Player) -> void:
     await _tap(&"fire")
     await _seconds(0.5)
     _check(combat.clip == 27, "una ráfaga del fusil gasta 3 balas (quedan %d)" % combat.clip)
+    _check(dummy.health == 97, "cada bala de la ráfaga aplica daño una sola vez (vida %d)" % dummy.health)
+    var clip_before_empty := combat.clip
+    combat.clip = 0
+    GameState.clip = 0
+    _check(not combat._fire_one(rifle_item.weapon) and combat.clip == 0,
+        "un disparo sin balas no deja el cargador en negativo")
+    combat.clip = clip_before_empty
+    GameState.clip = clip_before_empty
     Input.action_release(&"aim")
     dummy.free()
     GameState.equip(PISTOL)
     combat.sync_from_state()
     _check(combat.clip == pistol_clip, "al volver a la pistola conserva su cargador (%d)" % combat.clip)
+
+    # Recarga completa y cambio de arma: cada cargador conserva su propio saldo.
+    GameState.inventory.add(AMMO, 10)
+    combat.clip = 4
+    GameState.clip = 4
+    var pistol_reserve_before := GameState.inventory.count_of(AMMO)
+    combat._start_reload()
+    _check(combat.reloading, "la pistola inicia la recarga cuando tiene reserva")
+    await _seconds(PISTOL.weapon.reload_time + 0.15)
+    _check(not combat.reloading and combat.clip == PISTOL.weapon.clip_size
+        and GameState.inventory.count_of(AMMO) == pistol_reserve_before - 6,
+        "la recarga completa carga solo las balas disponibles y descuenta seis")
+
+    GameState.equip(rifle_item)
+    combat.sync_from_state()
+    _check(combat.clip == 27, "cambiar al fusil recupera su cargador independiente")
+    GameState.equip(PISTOL)
+    combat.sync_from_state()
+    _check(combat.clip == 10, "volver a la pistola conserva el cargador recargado")
+
+    # Cambiar de arma durante la recarga la cancela sin consumir reserva.
+    combat.clip = 4
+    GameState.clip = 4
+    var reserve_before_switch := GameState.inventory.count_of(AMMO)
+    combat._start_reload()
+    GameState.equip(rifle_item)
+    combat.sync_from_state()
+    _check(not combat.reloading and GameState.inventory.count_of(AMMO) == reserve_before_switch,
+        "cambiar de arma interrumpe la recarga sin gastar munición")
+    GameState.equip(PISTOL)
+    combat.sync_from_state()
+    _check(combat.clip == 4, "la pistola conserva el cargador parcial tras interrumpir la recarga")
+
+    # Recibir daño interrumpe la recarga sin consumir balas.
+    var reserve_before_hit := GameState.inventory.count_of(AMMO)
+    combat._start_reload()
+    player._invulnerable_time = 0.0
+    player.take_damage(1, player.global_position + Vector3.RIGHT)
+    _check(not combat.reloading and GameState.inventory.count_of(AMMO) == reserve_before_hit,
+        "recibir daño cancela la recarga y conserva la reserva")
+    player.health = Player.MAX_HEALTH
+    GameState.health = Player.MAX_HEALTH
+    player._hurt_time = 0.0
+    player._invulnerable_time = 0.0
+    player._action_anim = ""
+    player._action_time = 0.0
+    player._play("Idle")
+
+    # Una ráfaga se detiene en cuanto Isabella muere durante la pausa entre tiros.
+    GameState.equip(rifle_item)
+    combat.sync_from_state()
+    combat.clip = 3
+    GameState.clip = 3
+    combat.aiming = true
+    player.health = 1
+    GameState.health = 1
+    player._invulnerable_time = 0.0
+    root.get_tree().create_timer(0.03).timeout.connect(func() -> void:
+        player.take_damage(1, player.global_position + Vector3.RIGHT)
+    )
+    await combat._fire()
+    _check(not player.is_alive() and combat.clip == 2,
+        "morir durante una ráfaga detiene los disparos restantes")
+    var clip_after_death := combat.clip
+    _check(not combat._fire_one(rifle_item.weapon) and combat.clip == clip_after_death,
+        "no se puede disparar durante la animación de muerte")
+    player.health = Player.MAX_HEALTH
+    GameState.health = Player.MAX_HEALTH
+    player._hurt_time = 0.0
+    player._invulnerable_time = 0.0
+    player._action_anim = ""
+    player._action_time = 0.0
+    player._play("Idle")
+    combat.cancel_actions()
 
     # Lanzagranadas: una explosión mata a dos infectados juntos.
     var launcher := load("res://data/items/grenade_launcher.tres") as ItemData

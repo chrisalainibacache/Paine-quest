@@ -155,11 +155,13 @@ func take_damage(amount: int, from_position: Vector3) -> void:
     health_changed.emit(health, MAX_HEALTH)
     damaged.emit(amount)
     if health <= 0:
+        combat.cancel_actions()
         _action_anim = ""
         _play("Death01")
         Sfx.play("fall", global_position, -2.0)
         died.emit()
     else:
+        combat.cancel_reload()
         _hurt_time = HURT_TIME
         play_action("Hit_Chest", HURT_TIME)
 
