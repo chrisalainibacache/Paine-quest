@@ -3,7 +3,6 @@ extends SceneTree
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/capture_zombies.gd -- <archivo.png>
 
 const NEW := ["nurse", "soldier", "brute", "office_worker", "prisoner", "woman"]
-const OLD := ["butcher", "chef", "brute"]
 
 
 func _init() -> void:
@@ -29,8 +28,6 @@ func _run() -> void:
     var all: Array = []
     for n in NEW:
         all.append("res://assets/characters/infected/vinish/zombie_%s.glb" % n)
-    for n in OLD:
-        all.append("res://assets/characters/infected/pack/zombie_%s.glb" % n)
     for i in all.size():
         var inf := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
         var data := (load("res://data/enemies/infected_worker.tres") as EnemyData).duplicate() as EnemyData

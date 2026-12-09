@@ -152,12 +152,10 @@ func _ready() -> void:
         var gear_skeleton := _find_model_skeleton(model)
         if gear_skeleton != null:
             SOLDIER_KIT.dress(model, gear_skeleton)
-            _fit_gear_to_pack_body(gear_skeleton)
     if data.kit == "firefighter":
         var fire_skeleton := _find_model_skeleton(model)
         if fire_skeleton != null:
             FIREFIGHTER_KIT.dress(fire_skeleton)
-            _fit_gear_to_pack_body(fire_skeleton)
     if data.kit == "skull":
         var boss_skeleton := _find_model_skeleton(model)
         if boss_skeleton != null:
@@ -193,28 +191,6 @@ func _ready() -> void:
 
 
 ## Cada infectado se ve un poco distinto: tono, brillo y estatura al azar.
-
-## Los cuerpos del pack tienen cabeza y torso más grandes que los realistas: el equipo (casco, chaleco, cinturón)
-## se agranda para que no quede escondido dentro del cuerpo.
-func _fit_gear_to_pack_body(skeleton: Skeleton3D) -> void:
-    if not "/pack/" in model.scene_file_path:
-        return
-    var scale_of := {"Head": 1.8, "Chest": 1.6, "Hips": 1.5}
-    for child: Node in skeleton.get_children():
-        var attachment := child as BoneAttachment3D
-        if attachment == null or not scale_of.has(attachment.bone_name):
-            continue
-        # BoneAttachment3D fija su propia transformación al hueso: el ajuste va en un nodo intermedio.
-        var fit := Node3D.new()
-        fit.name = "Fit"
-        fit.scale = Vector3.ONE * float(scale_of[attachment.bone_name])
-        if attachment.bone_name == "Head":
-            fit.position.y = 0.08   # el hueso de la cabeza está en el cuello: la cabeza del pack sube más de 40 cm
-        for piece: Node in attachment.get_children():
-            attachment.remove_child(piece)
-            fit.add_child(piece)
-        attachment.add_child(fit)
-
 
 ## Busca cualquier esqueleto, aunque el importador cambie el nombre del nodo.
 func _find_model_skeleton(root_node: Node) -> Skeleton3D:

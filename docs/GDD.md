@@ -723,6 +723,6 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - Desmembrar a un infectado reparte las partes en cuadros distintos y ya no busca huesos por nombre vértice a vértice (congelaba el celular).
 
 ## Infectados «realistas» y puerta del coche (ronda siguiente)
-- Modo Moderno: civil, pálido, obrero, pesado y soldado usan los modelos de vinish.dev (Nurse, Office Worker, Woman, Prisoner, Brute, Soldier; CC BY 4.0, en CREDITS.md). El pack «caricatura» queda solo para policía, quemado, rápido y bombero.
+- Modo Moderno: civil, pálido, obrero, pesado y soldado usan los modelos de vinish.dev (Nurse, Office Worker, Woman, Prisoner, Brute, Soldier; CC BY 4.0, en CREDITS.md). El pack «caricatura» se borró: policía, quemado, rápido y bombero también usan estos modelos.
 - El desmembramiento funciona con modelos de varias superficies (piel, ropa, ojos…).
 - Tren descarrilado: la puerta del coche de pasajeros ya está donde el modelo tiene su puerta (extremo oeste, junto al túnel); antes el botón de entrar estaba en un punto sin puerta a la vista.

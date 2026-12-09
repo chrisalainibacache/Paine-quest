@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_worker.glb" id="2_model"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_prisoner.glb" id="n_prisoner"]
 
 
-[ext_resource type="PackedScene" path="res://assets/characters/infected/pack/zombie_firefighter.glb" id="v_firefighter"]
 
 [resource]
 script = ExtResource("1_data")
@@ -25,4 +25,4 @@ throw_ammo = 1
 throw_damage = 10
 throw_cooldown = 6.0
 kit = "firefighter"
-modern_variants = Array[PackedScene]([ExtResource("v_firefighter")])
+modern_variants = Array[PackedScene]([ExtResource("n_prisoner")])

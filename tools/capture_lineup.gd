@@ -3,8 +3,6 @@ extends SceneTree
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/capture_lineup.gd -- <archivo.png>
 
 const TYPES := ["infected_police", "infected_firefighter", "infected_soldier", "infected", "infected_worker", "infected_heavy", "infected_burnt"]
-## Con el 2º argumento «pack» muestra, uno por uno, los modelos del pack de zombis (assets/characters/infected/pack).
-const PACK := ["office_clerk", "green_sweater", "red_dress", "grocer", "butcher", "chef", "runner", "brute", "bloater", "cop"]
 
 
 func _init() -> void:
@@ -31,20 +29,14 @@ func _run() -> void:
     environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     environment.environment.ambient_light_color = Color(0.5, 0.5, 0.55)
     room.add_child(environment)
-    var pack := OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "pack"
     # PAINE_SOLO=<tipo> muestra solo ese tipo, grande y de frente (revisión de detalle del equipo).
     var solo := OS.get_environment("PAINE_SOLO")
-    var count := 1 if solo != "" else (PACK.size() if pack else TYPES.size())
+    var count := 1 if solo != "" else TYPES.size()
     for i in count:
         var infected: Infected = (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate()
-        if pack:
-            infected.data = (load("res://data/enemies/infected.tres") as EnemyData).duplicate()
-            infected.data.modern_variants = []
-            infected.data.modern_model_scene = load("res://assets/characters/infected/pack/zombie_%s.glb" % PACK[i])
-        else:
-            infected.data = (load("res://data/enemies/%s.tres" % (solo if solo != "" else TYPES[i])) as EnemyData).duplicate()
-            if OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "base":
-                infected.data.modern_variants = []   # solo el modelo original de cada tipo
+        infected.data = (load("res://data/enemies/%s.tres" % (solo if solo != "" else TYPES[i])) as EnemyData).duplicate()
+        if OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "base":
+            infected.data.modern_variants = []   # solo el modelo original de cada tipo
         room.add_child(infected)
         infected.global_position = Vector3(-3.3 + i * (6.6 / maxf(count - 1, 1)), 0.05, 1.8) if solo == "" else Vector3(0, 0.05, 1.8)
         infected.set_physics_process(false)

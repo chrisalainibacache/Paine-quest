@@ -67,4 +67,4 @@ Leyenda: ✅ lo tenemos · ⚠️ lo tenemos pero hay que revisar/adaptar · ❌
 - Cada pack lleva su licencia en un `LICENSE.txt` dentro de su carpeta.
 - Binarios en git normal (sin LFS) mientras el total sea razonable; cada archivo < 50 MB.
 
-| Infectados de realismo medio (modo Moderno) | ✅ | `infected/vinish/zombie_*.glb`: Nurse, Soldier, Brute, Office Worker, Prisoner, Woman de vinish.dev (CC BY 4.0, exige crédito: está en CREDITS.md). Esqueleto Mixamo (mismo `mixamo_bone_map`), mallas simplificadas a 12–16k vértices y texturas 512 px. Reemplazan las variantes «caricatura» del pack Polyy.AI en civil, pálido, obrero, pesado y soldado (policía, quemado, rápido y bombero siguen con el pack). |
+| Infectados de realismo medio (modo Moderno) | ✅ | `infected/vinish/zombie_*.glb`: Nurse, Soldier, Brute, Office Worker, Prisoner, Woman de vinish.dev (CC BY 4.0, exige crédito: está en CREDITS.md). Esqueleto Mixamo (mismo `mixamo_bone_map`), mallas simplificadas a 12–16k vértices y texturas 512 px. Reemplazan por completo al pack «caricatura» de Polyy.AI (borrado del proyecto): todos los tipos de infectado Moderno usan estos seis modelos. |

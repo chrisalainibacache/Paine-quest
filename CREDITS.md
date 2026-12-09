@@ -17,8 +17,6 @@
 - Infectado con polera y jeans (modo Moderno): **"Zombie" de Pixelhouse**
   (https://pixelhouse.com.ar), licencia CC-BY 3.0 —
   https://opengameart.org/content/zombie
-- Variantes de infectados (modo Moderno): **"3D Zombies Pack" de Polyy.AI**, CC0 —
-  https://polyy.ai (11 de los 16 modelos, más variantes de bombero y soldado recoloreadas por nosotros; texturas reducidas a 512 px).
 - Infectados de realismo medio (modo Moderno): **"Zombie Nurse", "Zombie Soldier", "Zombie Brute", "Zombie Office Worker",
   "Zombie Prisoner" y "Zombie Woman" de vinish.dev** (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 —
   https://creativecommons.org/licenses/by/4.0/ (mallas simplificadas y texturas reducidas a 512 px por nosotros).
