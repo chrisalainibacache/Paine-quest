@@ -742,15 +742,6 @@ size = Vector3(1.34, 0.06, 0.26)
 surface = ExtResource("19_concrete_flo")
 solid = false
 
-[node name="ToTicketOfficeSign" type="Label3D" parent="Doors"]
-position = Vector3(-2, 2.72, 3.77)
-rotation = Vector3(0, 3.1416, 0)
-text = "BOLETERÍA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="ToSignalCabinPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(4.81, 1.1, 0)
 script = ExtResource("2_kit_block")
@@ -807,15 +798,6 @@ size = Vector3(0.26, 0.06, 1.34)
 surface = ExtResource("19_concrete_flo")
 solid = false
 
-[node name="ToSignalCabinSign" type="Label3D" parent="Doors"]
-position = Vector3(4.77, 2.72, 0)
-rotation = Vector3(0, -1.5708, 0)
-text = "CABINA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="ToMachineRoomPanel" type="StaticBody3D" parent="Doors"]
 position = Vector3(0, 1.1, -3.81)
 script = ExtResource("2_kit_block")
@@ -871,15 +853,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.34, 0.06, 0.26)
 surface = ExtResource("19_concrete_flo")
 solid = false
-
-[node name="ToMachineRoomSign" type="Label3D" parent="Doors"]
-position = Vector3(0, 2.72, -3.77)
-rotation = Vector3(0, 0, 0)
-text = "MÁQUINAS"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Interactables" type="Node3D" parent="."]
 

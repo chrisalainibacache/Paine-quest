@@ -695,3 +695,9 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 ## Cooperativo en pausa (2026-12-08)
 
 Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera entrega**. Se oculta el botón «COOPERATIVO (PRUEBA)» del título (`COOP_VISIBLE` en `ui/title/title_screen.gd`) y el selector de personaje de Opciones. Código, escenas, datos y pruebas se conservan; para reactivarlo basta poner `COOP_VISIBLE := true` y mostrar de nuevo `Panel/Layout/Character`.
+
+## Ajustes tras la prueba en el teléfono (2026-12-09)
+- **Muerte:** el reintento vuelve al último punto de *esta* partida (inicio o máquina de escribir), nunca a un guardado viejo de otra partida (antes «Nueva partida» no borraba el guardado y morir te mandaba al capítulo 2). «VER ANUNCIO: SEGUIR AQUÍ» deja a Isabella en la misma sala, por su entrada, con vida llena y el mismo inventario.
+- **Dificultad:** la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código. El casillero de don Héctor guarda solo munición. Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
+- **Letreros:** se quitaron los carteles blancos con el destino sobre los dinteles de las puertas (`door_frame` ignora `sign`). Los carteles de pared del escenario se mantienen. Las flechas de puertas siguen apagadas por defecto.
+- **Objetos del suelo:** ya no brillan todo el rato; destellan ~0,5 s cada 4,5 s (`Pickup.FLASH_PERIOD`).

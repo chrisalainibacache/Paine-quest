@@ -36,7 +36,7 @@ k.door("ToStation", (8.4, 0, -2.6), B % "station", "from_checkpoint", prompt="SE
 k.label("StationSign", "Details", (8.97, 2.6, -2.6), "ESTACIÓN BUIN →", 34, (0.9, 0.88, 0.8), rot=(0, -math.pi / 2, 0))
 # El punto de interacción va más al frente (z -1.5) para poder acercarse; el papel sigue visualmente sobre la mesa.
 k.note("Order", (-4.7, 0.78, -1.5), "military_order", paper_rot=(0, 0.3, 0), paper_scale=0.7, paper_offset=(0, 0, -2.1), reach=1.4)
-k.interact("Typewriter", "typewriter", (-6.2, 0.78, -1.5), reach="1.3")
+k.interact("Typewriter", "typewriter", (-6.2, 0.8, -1.5), reach="1.3", with_table="true")
 k.note("Register", (-4.0, 0.78, -3.8), "buin_control_register", paper_rot=(0, -0.2, 0), paper_scale=0.7, reach=1.2)
 k.storage_chest("StorageChest", (2.0, 0.45, 0.0))
 k.examine("WeaponCrateLook", (-3.6, 0, -2.4), ["Cajas de fusiles vacías. Se llevaron todo menos lo que quedó bajo llave."], reach=1.3)

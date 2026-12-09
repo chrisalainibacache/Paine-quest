@@ -199,15 +199,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("9_concrete_flo")
 solid = false
 
-[node name="Framenos_celdasSign" type="Label3D" parent="Doors"]
-position = Vector3(-7.42, 2.72, 2)
-rotation = Vector3(0, 1.5708, 0)
-text = "GALERÍA DE CELDAS"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doornos_celdas" type="Node3D" parent="Interactables"]
@@ -281,15 +272,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("9_concrete_flo")
 solid = false
 
-[node name="Framenos_control_contencionSign" type="Label3D" parent="Doors"]
-position = Vector3(-2, 2.72, -3.92)
-rotation = Vector3(0, 0, 0)
-text = "CONTROL DE CONTENCIÓN"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doornos_control_contencion" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, -3.6)
 script = ExtResource("10_door")
@@ -359,15 +341,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("9_concrete_flo")
 solid = false
-
-[node name="Framenos_transferenciaSign" type="Label3D" parent="Doors"]
-position = Vector3(7.42, 2.72, 0)
-rotation = Vector3(0, -1.5708, 0)
-text = "PASILLO DE TRANSFERENCIA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doornos_transferencia" type="Node3D" parent="Interactables"]
 position = Vector3(7.1, 0, 0)

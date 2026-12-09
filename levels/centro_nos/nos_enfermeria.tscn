@@ -197,15 +197,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("8_concrete_flo")
 solid = false
 
-[node name="Framenos_atrioSign" type="Label3D" parent="Doors"]
-position = Vector3(-4, 2.72, -4.42)
-rotation = Vector3(0, 0, 0)
-text = "ATRIO DE RECEPCIÓN"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doornos_atrio" type="Node3D" parent="Interactables"]
@@ -279,15 +270,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("8_concrete_flo")
 solid = false
 
-[node name="Framenos_quirofanoSign" type="Label3D" parent="Doors"]
-position = Vector3(5.92, 2.72, 1)
-rotation = Vector3(0, -1.5708, 0)
-text = "QUIRÓFANO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doornos_quirofano" type="Node3D" parent="Interactables"]
 position = Vector3(5.6, 0, 1)
 script = ExtResource("9_door")
@@ -357,15 +339,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("8_concrete_flo")
 solid = false
-
-[node name="Framenos_camara_friaSign" type="Label3D" parent="Doors"]
-position = Vector3(3, 2.72, 4.42)
-rotation = Vector3(0, 3.1416, 0)
-text = "CÁMARA FRIGORÍFICA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doornos_camara_fria" type="Node3D" parent="Interactables"]
 position = Vector3(3, 0, 4.1)

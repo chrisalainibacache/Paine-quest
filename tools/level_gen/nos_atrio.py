@@ -35,6 +35,8 @@ k.interact("Paz", "state_talk", (-3.5, 0.0, 2.2), reach="1.8", prompt='"HABLAR C
     lines_1='PackedStringArray("Paz: Ya tienes la llave. La puerta del preaislamiento está ahí, al norte. Ten cuidado, Isabella.")')
 loft(k, 3.2, side="W", depth=1.7, slab=2.2, name="Gallery")
 k.pickup("GalleryAmmo", (-8.0, 3.2, -6.1), "ammo_9mm", 12)
+with k.untracked():
+    k.pickup("StartRifleAmmo", (2.5, 0.0, 5.6), "ammo_rifle", 20)
 k.interact("Typewriter", "typewriter", (-7.0, 0.8, 5.5), reach="1.4", with_table="true")
 foe(k, "Resident1", "infected_pale", "lying", 1); foe(k, "Resident2", None, "feeding", 2)
 hint(k, "LeoAtrium", (0.0, 0.0, 2.0), "Leo se sienta junto al archivador del mostrador y mira el plano.", "Este lugar tiene más de una salida.",

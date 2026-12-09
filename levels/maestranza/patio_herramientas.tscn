@@ -233,15 +233,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_guardiaSign" type="Label3D" parent="Doors"]
-position = Vector3(-11.92, 2.72, -3)
-rotation = Vector3(0, 1.5708, 0)
-text = "A · GUARDIA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_guardia" type="Node3D" parent="Interactables"]
@@ -316,15 +307,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_oficinaSign" type="Label3D" parent="Doors"]
-position = Vector3(-11.92, 2.72, 3)
-rotation = Vector3(0, 1.5708, 0)
-text = "A · ADMINISTRACIÓN"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doormaestranza_oficina" type="Node3D" parent="Interactables"]
 position = Vector3(-11.6, 0, 3)
 script = ExtResource("9_door")
@@ -395,15 +377,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_enfermeriaSign" type="Label3D" parent="Doors"]
-position = Vector3(-4, 2.72, 8.92)
-rotation = Vector3(0, 3.1416, 0)
-text = "B · ENFERMERÍA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doormaestranza_enfermeria" type="Node3D" parent="Interactables"]
 position = Vector3(-4, 0, 8.6)
 script = ExtResource("9_door")
@@ -473,15 +446,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framemaestranza_cuarentena_tomasSign" type="Label3D" parent="Doors"]
-position = Vector3(-8, 2.72, 8.92)
-rotation = Vector3(0, 3.1416, 0)
-text = "OBSERVACIÓN"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doormaestranza_cuarentena_tomas" type="Node3D" parent="Interactables"]
 position = Vector3(-8, 0, 8.6)
@@ -556,15 +520,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_tallerSign" type="Label3D" parent="Doors"]
-position = Vector3(11.92, 2.72, 3)
-rotation = Vector3(0, -1.5708, 0)
-text = "C · TALLER"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doormaestranza_taller" type="Node3D" parent="Interactables"]
 position = Vector3(11.6, 0, 3)
 script = ExtResource("9_door")
@@ -634,15 +589,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framemaestranza_fosaSign" type="Label3D" parent="Doors"]
-position = Vector3(11.92, 2.72, -2.5)
-rotation = Vector3(0, -1.5708, 0)
-text = "FOSA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doormaestranza_fosa" type="Node3D" parent="Interactables"]
 position = Vector3(11.6, 0, -2.5)
@@ -717,15 +663,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_puesto_sanitarioSign" type="Label3D" parent="Doors"]
-position = Vector3(6, 2.72, 8.92)
-rotation = Vector3(0, 3.1416, 0)
-text = "PUESTO SANITARIO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doormaestranza_puesto_sanitario" type="Node3D" parent="Interactables"]
 position = Vector3(6, 0, 8.6)
 script = ExtResource("9_door")
@@ -795,15 +732,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framepatio_maniobrasSign" type="Label3D" parent="Doors"]
-position = Vector3(11.92, 2.72, -6.5)
-rotation = Vector3(0, -1.5708, 0)
-text = "PATIO DE MANIOBRAS"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doorpatio_maniobras" type="Node3D" parent="Interactables"]
 position = Vector3(11.6, 0, -6.5)

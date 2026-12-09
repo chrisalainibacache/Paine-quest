@@ -198,15 +198,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("8_concrete_flo")
 solid = false
 
-[node name="Framenos_atrioSign" type="Label3D" parent="Doors"]
-position = Vector3(0, 2.72, 4.42)
-rotation = Vector3(0, 3.1416, 0)
-text = "ATRIO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doornos_atrio" type="Node3D" parent="Interactables"]
@@ -280,15 +271,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("8_concrete_flo")
 solid = false
-
-[node name="Framenos_sala_aislamientoSign" type="Label3D" parent="Doors"]
-position = Vector3(0, 2.72, -4.42)
-rotation = Vector3(0, 0, 0)
-text = "SALA DE AISLAMIENTO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doornos_sala_aislamiento" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, -4.1)

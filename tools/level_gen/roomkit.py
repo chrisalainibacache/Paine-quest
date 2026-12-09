@@ -323,7 +323,8 @@ class Kit:
     def door_frame(self, name, x, z, axis, width=1.1, wall_side=1, panel="planks", group="Doors", base_y=0.0, sign=None):
         """Puerta dibujada en un muro. axis 'x' = muro a lo largo de X (norte/sur); 'z' = muro este/oeste.
         wall_side: hacia dónde queda la sala respecto del muro (+1/-1) para separar del muro.
-        Lleva hoja con tableros, manija, umbral y, si se pasa `sign`, un cartel con el destino sobre el dintel."""
+        Lleva hoja con tableros, manija y umbral. `sign` se ignora a propósito: el cartel con el destino sobre
+        el dintel se quitó (se veía mal); queda el parámetro para no tocar los generadores."""
         g = group
         off = 0.04 * wall_side
         if axis == "x":
@@ -335,8 +336,6 @@ class Kit:
                 self.block(name + "Inset" + tag, g, (x, base_y + y, z + off * 1.6), (width * 0.72, 0.85, 0.02), "wood", solid=False)
             self.block(name + "Handle", g, (x + width * 0.36, base_y + 1.05, z + off * 2.4), (0.07, 0.11, 0.05), "metal", solid=False)
             self.block(name + "Sill", g, (x, base_y + 0.03, z + off * 3.0), (width + 0.24, 0.06, 0.26), "concrete_floor", solid=False)
-            if sign:
-                self.wall_label(name + "Sign", g, (x, base_y + 2.72, z + off * 2.0), sign, 40, (0.86, 0.78, 0.55), "+z" if wall_side > 0 else "-z")
         else:
             self.block(name + "Panel", g, (x + off, base_y + 1.1, z), (0.06, 2.2, width), panel, solid=False)
             self.block(name + "FrameL", g, (x + off * 1.5, base_y + 1.2, z - width / 2 - 0.06), (0.1, 2.4, 0.1), "wood", solid=False)
@@ -346,8 +345,6 @@ class Kit:
                 self.block(name + "Inset" + tag, g, (x + off * 1.6, base_y + y, z), (0.02, 0.85, width * 0.72), "wood", solid=False)
             self.block(name + "Handle", g, (x + off * 2.4, base_y + 1.05, z + width * 0.36), (0.05, 0.11, 0.07), "metal", solid=False)
             self.block(name + "Sill", g, (x + off * 3.0, base_y + 0.03, z), (0.26, 0.06, width + 0.24), "concrete_floor", solid=False)
-            if sign:
-                self.wall_label(name + "Sign", g, (x + off * 2.0, base_y + 2.72, z), sign, 40, (0.86, 0.78, 0.55), "+x" if wall_side > 0 else "-x")
 
     def reserve(self, pos):
         """Guarda el hueco de un interactuable quitado: el relleno automático (detail.dress, _clear_approaches) queda igual que antes y

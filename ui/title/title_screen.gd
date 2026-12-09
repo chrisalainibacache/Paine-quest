@@ -58,6 +58,7 @@ func _boss_test() -> void:
     GameState.inventory.add(load("res://data/items/ammo_shells.tres") as ItemData, 12)
     GameState.inventory.add(load("res://data/items/ammo_rifle.tres") as ItemData, 30)
     GameState.room_path = "res://levels/test/skull_arena.tscn"
+    GameState.mark_checkpoint()
     get_tree().change_scene_to_file(GAME_SCENE)
 
 

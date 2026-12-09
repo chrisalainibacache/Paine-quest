@@ -167,7 +167,7 @@ offset_right = 140.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "REINTENTAR"
+text = "VOLVER A GUARDADO"
 theme_override_font_sizes/font_size = 30
 
 [node name="RewardContinue" type="Button" parent="DeathScreen"]
@@ -182,5 +182,5 @@ offset_right = 230.0
 offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "VER ANUNCIO: CONTINUAR"
+text = "VER ANUNCIO: SEGUIR AQUÍ"
 theme_override_font_sizes/font_size = 22

@@ -200,15 +200,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_tallerSign" type="Label3D" parent="Doors"]
-position = Vector3(-3.42, 2.72, 0.8)
-rotation = Vector3(0, 1.5708, 0)
-text = "TALLER DE MANTENIMIENTO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_taller" type="Node3D" parent="Interactables"]
@@ -281,15 +272,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framemaestranza_fosaSign" type="Label3D" parent="Doors"]
-position = Vector3(3.42, 2.72, 0.8)
-rotation = Vector3(0, -1.5708, 0)
-text = "FOSA DE MANTENIMIENTO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doormaestranza_fosa" type="Node3D" parent="Interactables"]
 position = Vector3(3.1, 0, 0.8)

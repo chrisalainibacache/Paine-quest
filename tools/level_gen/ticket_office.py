@@ -42,6 +42,10 @@ k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_se
 k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_flag="found:pistol")
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
+# Ayuda de dificultad: la metralleta y sus balas están desde el inicio, junto a la pistola (sin código).
+with k.untracked():
+    k.pickup("GuardRifle", (-3.25, 0.78, 0.3), "assault_rifle", rot=(0, 0.3, 0), sets_flag="found:assault_rifle")
+    k.pickup("GuardRifleAmmo", (-3.2, 0.77, 0.62), "ammo_rifle", 30, rot=(0, 0.8, 0))
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0))
 # Caja fuerte (frente en z=-2.35): quedó abierta (sin puzle). Encima, el papel de Rosa: la pista del casillero de don Héctor (código 0712).
 k.reserve((2.8, 0, -2.5))   # aquí estaba la cerradura de código: el relleno no cambia y el fondo sigue valiendo

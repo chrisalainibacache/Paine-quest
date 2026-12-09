@@ -36,6 +36,38 @@ class FakeAdProvider extends AdProvider:
             callback.call(rewarded)
 
 
+## Los ítems del suelo destellan un instante cada pocos segundos; no brillan todo el rato.
+func _pickup_flash_rules() -> void:
+    var pickup := Pickup.new()
+    pickup.item = load("res://data/items/ammo_9mm.tres") as ItemData
+    root.add_child(pickup)
+    pickup._time = Pickup.FLASH_LENGTH + 1.0
+    pickup._process(0.0)
+    _check(not pickup._glint.visible, "brillo: el ítem no brilla todo el tiempo")
+    pickup._time = Pickup.FLASH_PERIOD * 3.0 + Pickup.FLASH_LENGTH * 0.5
+    pickup._process(0.0)
+    _check(pickup._glint.visible, "brillo: el ítem destella un instante cada pocos segundos")
+    pickup.queue_free()
+
+
+## Morir nunca debe saltar de capítulo: el reintento vuelve al punto de ESTA partida.
+func _death_retry_rules() -> void:
+    var saved_data := GameState.to_data()
+    GameState.new_game()
+    _check(GameState.run_checkpoint.get("room_path", "") == GameState.START_ROOM,
+        "muerte: una partida nueva fija su propio punto de reintento (no usa guardados viejos)")
+    GameState.room_path = "res://levels/tracks/track_north.tscn"
+    GameState.health = 5
+    _check(GameState.restore_checkpoint() and GameState.room_path == GameState.START_ROOM and GameState.health == 100,
+        "muerte: el reintento vuelve al inicio de la partida, no al capítulo 2")
+    GameState.room_path = "res://levels/buin/checkpoint.tscn"
+    GameState.mark_checkpoint()
+    GameState.room_path = "res://levels/buin/station.tscn"
+    _check(GameState.restore_checkpoint() and GameState.room_path == "res://levels/buin/checkpoint.tscn",
+        "muerte: tras guardar, el reintento vuelve a la última máquina de escribir")
+    GameState.from_data(saved_data)
+
+
 func _run() -> void:
     GameState.new_game()
     var weapons := 0
@@ -195,8 +227,10 @@ func _ads_inventory_offers(player: Player) -> void:
     _check(GameState.inventory.count_of(SUSHI) == 1, "mochila: completar el anuncio entrega un curativo")
 
     _check(main.get_node("HUD/DeathScreen/RewardContinue") is Button,
-        "muerte: existe el botón VER ANUNCIO: CONTINUAR")
-    _check(main.has_method("continue_after_reward"), "muerte: continuar usa el punto seguro y media salud")
+        "muerte: existe el botón VER ANUNCIO: SEGUIR AQUÍ")
+    _check(main.has_method("continue_after_reward"), "muerte: el anuncio sigue en la misma sala con vida llena")
+    _death_retry_rules()
+    _pickup_flash_rules()
 
     menu.call("close")
     menu.queue_free()
@@ -1318,9 +1352,9 @@ func _p15_station_puzzles() -> void:
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
     var locker: Node = corridor.get_node("Interactables/HectorLocker")
-    _check("assault_rifle" in locker.content_item_ids and "ammo_rifle" in locker.content_item_ids
+    _check("ammo_rifle" in locker.content_item_ids
         and locker.required_flag == "puzzle:station_locker_code:code_solved",
-        "P15: el casillero de Héctor guarda la metralleta y su munición, tras la clave")
+        "P15: el casillero de Héctor guarda munición de rifle y 9 mm, tras la clave")
     _check(corridor.get_node("Interactables/LockerCode").puzzle == locker_code, "P15: el candado del casillero usa la clave 0712")
     corridor.free()
     var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()

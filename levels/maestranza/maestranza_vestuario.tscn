@@ -185,15 +185,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_enfermeriaSign" type="Label3D" parent="Doors"]
-position = Vector3(-4.42, 2.72, 0.5)
-rotation = Vector3(0, 1.5708, 0)
-text = "ENFERMERÍA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_enfermeria" type="Node3D" parent="Interactables"]
@@ -266,15 +257,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framemaestranza_pasillo_cuarentenaSign" type="Label3D" parent="Doors"]
-position = Vector3(4.42, 2.72, 0.5)
-rotation = Vector3(0, -1.5708, 0)
-text = "PASILLO DE CUARENTENA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doormaestranza_pasillo_cuarentena" type="Node3D" parent="Interactables"]
 position = Vector3(4.1, 0, 0.5)

@@ -53,7 +53,7 @@ k.code_lock("LockerCode", (-2.4, 0, -0.3), "station_locker_code", reach=1.0,
             failed_text="El candado no cede. Son cuatro números: una hora.",
             solved_text="Clic. El candado del casillero de don Héctor se abre.")
 with k.untracked():
-    k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("assault_rifle", "ammo_rifle"), counts=(1, 45),
+    k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("ammo_rifle", "ammo_9mm"), counts=(45, 20),
                 required_flag="puzzle:station_locker_code:code_solved", reach=1.1,
                 locked_text="El casillero de don Héctor tiene un candado de cuatro números.")
     k.label("HectorTag", "Interactables", (-2.72, 1.62, -0.52), "H. SOTO", 14, (0.92, 0.85, 0.6))

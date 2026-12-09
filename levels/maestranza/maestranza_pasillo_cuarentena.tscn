@@ -207,15 +207,6 @@ size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_vestuarioSign" type="Label3D" parent="Doors"]
-position = Vector3(-10.92, 2.72, 0)
-rotation = Vector3(0, 1.5708, 0)
-text = "VESTUARIO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doormaestranza_vestuario" type="Node3D" parent="Interactables"]
@@ -289,15 +280,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framemaestranza_enfermeriaSign" type="Label3D" parent="Doors"]
-position = Vector3(7.5, 2.72, 2.42)
-rotation = Vector3(0, 3.1416, 0)
-text = "ENFERMERÍA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Doormaestranza_enfermeria" type="Node3D" parent="Interactables"]
 position = Vector3(7.5, 0, 2.1)
 script = ExtResource("8_door")
@@ -367,15 +349,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.26, 0.06, 1.54)
 surface = ExtResource("3_concrete_flo")
 solid = false
-
-[node name="Framemaestranza_cuarentena_tomasSign" type="Label3D" parent="Doors"]
-position = Vector3(10.92, 2.72, -0.5)
-rotation = Vector3(0, -1.5708, 0)
-text = "REJILLA"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
 
 [node name="Doormaestranza_cuarentena_tomas" type="Node3D" parent="Interactables"]
 position = Vector3(10.6, 0, -0.5)

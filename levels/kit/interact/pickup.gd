@@ -1,7 +1,7 @@
 class_name Pickup
 extends Interactable
-## Ítem en el suelo o sobre un mueble. Muestra el modelo del ítem con un brillo
-## que pulsa (para que se note en la cámara fija) y desaparece al recogerlo.
+## Ítem en el suelo o sobre un mueble. Muestra el modelo del ítem con un destello
+## breve cada pocos segundos (para que se note en la cámara fija) y desaparece al recogerlo.
 ## Lo recogido queda anotado en GameState y no vuelve a aparecer.
 
 @export var item: ItemData
@@ -12,7 +12,10 @@ extends Interactable
 @export var sets_flag: String = ""
 
 var _glint: MeshInstance3D
-var _time := randf() * TAU
+## Cada cuántos segundos destella el ítem y cuánto dura el destello.
+const FLASH_PERIOD := 4.5
+const FLASH_LENGTH := 0.55
+var _time := randf() * FLASH_PERIOD
 
 
 func _init() -> void:
@@ -37,9 +40,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
     _time += delta
-    var pulse := pow(maxf(sin(_time * 2.2), 0.0), 6.0)
-    # Siempre visible (más grande) para que un ítem chico se note desde la cámara fija; pulsa más fuerte cada tanto.
-    _glint.scale = Vector3.ONE * (0.9 + pulse * 0.9)
+    # Destello breve cada pocos segundos (no un brillo fijo): se nota sin gritar «estoy aquí».
+    var phase := fmod(_time, FLASH_PERIOD)
+    var flash := sin(phase / FLASH_LENGTH * PI) if phase < FLASH_LENGTH else 0.0
+    _glint.visible = flash > 0.02
+    _glint.scale = Vector3.ONE * (0.35 + flash * 0.55)
 
 
 func interact(player: Player) -> void:

@@ -36,6 +36,9 @@ static var use_spawn_transform := false
 static var play_time := 0.0
 ## Cambia cuando Isabella recoge, lee, abre o resuelve algo relevante.
 static var progress_revision := 0
+## Punto de reintento de ESTA partida: inicio, última máquina de escribir o inicio de capítulo.
+## Evita que morir cargue un guardado viejo de otra partida.
+static var run_checkpoint: Dictionary = {}
 
 
 static func new_game() -> void:
@@ -57,6 +60,7 @@ static func new_game() -> void:
     # La partida empieza sin armas ni munición; se encuentran durante el recorrido.
     equipped = null
     clip = 0
+    mark_checkpoint()
 
 
 ## Asegura la pistola equipada y balas extra (pruebas y capturas).
@@ -121,6 +125,19 @@ static func add_document(document: DocumentData) -> bool:
     documents.append(document.resource_path)
     # Bandera "read:<id>" (las pistas de Leo la usan para saber qué ya se leyó).
     set_flag("read:" + document.id)
+    return true
+
+
+## Fija el estado actual como punto de reintento al morir.
+static func mark_checkpoint() -> void:
+    run_checkpoint = to_data()
+
+
+## Vuelve al punto de reintento. Falso si no hay ninguno.
+static func restore_checkpoint() -> bool:
+    if run_checkpoint.is_empty():
+        return false
+    from_data(run_checkpoint)
     return true
 
 

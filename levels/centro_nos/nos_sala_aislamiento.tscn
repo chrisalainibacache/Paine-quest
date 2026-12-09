@@ -209,15 +209,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("7_concrete_flo")
 solid = false
 
-[node name="Framenos_preaislamientoSign" type="Label3D" parent="Doors"]
-position = Vector3(0, 2.72, 6.92)
-rotation = Vector3(0, 3.1416, 0)
-text = "PREAISLAMIENTO"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doornos_preaislamiento" type="Node3D" parent="Interactables"]

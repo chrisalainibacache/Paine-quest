@@ -11,6 +11,8 @@ k.prop("Radio", "Props", "field_radio", (-4.0, 0.8, 2.8))
 k.prop("Crate", "Props", "crate", (-6.4, 0.0, -3.0), rot=(0.0, 0.6, 0.0))
 k.note("GuardPart", (-3.5, 0.9, 2.8), "maestranza_guard_part", paper_scale=0.75)
 k.pickup("PistolAmmo", (6.0, 0.0, 2.6), "ammo_9mm", 20)
+with k.untracked():
+    k.pickup("StartRifleAmmo", (-5.6, 0.0, 2.2), "ammo_rifle", 20)
 k.interact("Typewriter", "typewriter", (4.5, 0.8, -3.2), reach="1.4", with_table="true")
 k.infected("Worker", (2.0, 0.05, 0.8), yaw=2.4, kind="infected_worker")
 k.infected("SoldierDown", (-1.0, 0.05, 3.0), yaw=0.6, state="lying", kind="infected_soldier")

@@ -16,6 +16,7 @@ static func save_game() -> bool:
         push_error("No se pudo guardar en %s" % save_path)
         return false
     file.store_string(JSON.stringify(GameState.to_data(), "  "))
+    GameState.mark_checkpoint()
     return true
 
 
@@ -27,6 +28,7 @@ static func load_game() -> bool:
         push_error("Partida guardada dañada: %s" % save_path)
         return false
     GameState.from_data(data)
+    GameState.mark_checkpoint()
     return true
 
 

@@ -88,6 +88,8 @@ k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie la cambió desd
 k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=0.6)
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))
 k.pickup("Sushi", (-6.3, 0.0, -3.0), "sushi", rot=(0, 1.2, 0))
+with k.untracked():
+    k.pickup("StartRifleAmmo", (-5.6, 0.0, 2.4), "ammo_rifle", 20, rot=(0, 0.9, 0))
 # Infectados: uno caminando y el primer rápido.
 k.infected("Walker", (3.0, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_police")
 k.infected("Runner", (5.4, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_fast")

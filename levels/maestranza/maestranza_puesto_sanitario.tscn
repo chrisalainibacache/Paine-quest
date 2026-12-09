@@ -209,15 +209,6 @@ size = Vector3(1.54, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
 
-[node name="Framepatio_herramientasSign" type="Label3D" parent="Doors"]
-position = Vector3(-5.5, 2.72, -4.92)
-rotation = Vector3(0, 0, 0)
-text = "PATIO DE HERRAMIENTAS"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
 
 [node name="Doorpatio_herramientas" type="Node3D" parent="Interactables"]

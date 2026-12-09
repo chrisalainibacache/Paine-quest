@@ -50,21 +50,22 @@ func _process(delta: float) -> void:
         GameState.play_time += delta
 
 
-## Tras morir: vuelve a la última máquina de escribir (o empieza de nuevo).
+## Tras morir: vuelve al último punto de ESTA partida (máquina de escribir o inicio),
+## nunca a un guardado viejo de otra partida.
 func retry() -> void:
     SESSION_RESUME.clear_session()
-    if not SaveSystem.load_game():
+    if not GameState.restore_checkpoint():
         GameState.new_game()
     get_tree().paused = false
     get_tree().reload_current_scene()
 
 
-## Tras ver un anuncio con recompensa: vuelve al último guardado con media salud.
+## Tras ver un anuncio con recompensa: sigue en la MISMA sala (por su entrada), con la
+## vida llena y el mismo inventario y balas. No salta de capítulo ni pierde el avance.
 func continue_after_reward() -> void:
     SESSION_RESUME.clear_session()
-    if not SaveSystem.load_game():
-        GameState.new_game()
-    GameState.health = 50
+    GameState.health = 100
+    GameState.use_spawn_transform = false
     get_tree().paused = false
     get_tree().reload_current_scene()
 

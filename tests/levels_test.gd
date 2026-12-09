@@ -60,6 +60,11 @@ func _check_room(path: String) -> void:
             var document := note.get("document") as DocumentData
             _check(document != null and not document.pages.is_empty(), "%s: la nota %s tiene texto" % [name, note.name])
 
+    # Sin carteles de destino sobre los dinteles (se veían mal): ningún texto cuelga del grupo de puertas.
+    var door_group := room.get_node_or_null("Doors")
+    if door_group != null:
+        _check(door_group.find_children("*", "Label3D", true, false).is_empty(),
+            "%s: las puertas no llevan letreros blancos sobre el dintel" % name)
     # Puertas: la sala y el punto de aparición de destino existen.
     for door: Door in room.find_children("*", "Door", true, false):
         if door.target_room.is_empty():
