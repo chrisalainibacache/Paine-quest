@@ -707,3 +707,9 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Puntos de examinar sin objeto:** se quitaron los que apuntaban a cosas que ya no existen (válvulas del estanque, huella gigante, calendario, rejilla del canal, palancas de la fosa, cañería del paso). El parte del maquinista pasó a ser una nota visible sobre la pasarela. Regla: todo punto de examinar debe tener un objeto dibujado al lado.
 - **Tren descarrilado:** la vía sale por un túnel al oeste (antes terminaba en una puerta); la puerta de servicio está al suroeste, fuera del eje de la vía; la vía es continua hasta el vagón y solo quedan dos rieles arrancados a un lado. Los trenes de los fondos son los modelos reales (`fetch_trains.py`), no cajas de colores.
 - **Salas seguras (máquina de escribir):** toda sala con máquina de escribir queda sin infectados ni hordas, como en Resident Evil: entrar ahí es respirar. Lo hace `Scene.save` (tools/level_gen/tscn.py): si la sala tiene `typewriter`, borra los infectados vivos (los cadáveres de decorado se quedan) y `hordes.py` no agrega hordas. Salas seguras hoy: andén sur, sala de espera, caseta de combustible, casa de cambios, control militar, galpón de Buin, estación de Buin, acceso y puesto sanitario de la maestranza, atrio y preaislamiento de Nos.
+
+## Coherencia visual: ventanas y exteriores
+- Las ventanas del decorado automático (`detail.dress`) son vidrio nocturno oscuro con marco y barrotes
+  (`window_night.tres`), no tarjetas naranjas. No se ponen sobre escaleras/balcones ni a la intemperie.
+- El potrero (Buin) no tiene macetas: un campo abierto no lleva muebles de interior.
+- Cada vez que cambia un generador de sala hay que re-renderizar su fondo (ver `tools/prerender/run_all.sh`).
