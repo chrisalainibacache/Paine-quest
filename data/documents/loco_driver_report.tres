@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "loco_driver_report"
+title = "Parte del maquinista"
+pages = PackedStringArray("Parte del maquinista, 6:52: la cañería del estanque se cortó con el choque y el petróleo prende la locomotora. Cerré las válvulas antes de bajar. Nadie respondió por radio.")

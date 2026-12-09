@@ -13,13 +13,17 @@ night(k, 0.055)
 X0, X1, Z0, Z1 = -13.0, 13.0, -5.2, 6.0
 TZ = 1.0                                           # eje de la vía
 track_bed(k, X0, X1, Z0, Z1, track_z=TZ, track_len=7.0, track_x=-9.5)
-# La vía se tuerce donde descarriló el tren y quedan tramos de riel sueltos.
-for name, pos, yaw, ln in (("TrackBent", (-3.8, 0.0, 1.05), 0.16, 6.0), ("TrackTorn1", (1.2, 0.0, 0.55), 0.55, 3.2),
-                           ("TrackTorn2", (-0.6, 0.0, 2.1), -0.3, 2.6), ("TrackTorn3", (6.2, 0.0, 1.5), 0.2, 3.0)):
+# La vía corre de túnel a túnel: tramo recto al oeste, un tramo torcido donde descarriló el tren y el resto hasta el vagón del este.
+# Los trozos sueltos quedan como rieles arrancados, tirados junto a la vía (no flotando en medio).
+for name, pos, yaw, ln in (("TrackBent", (-3.8, 0.0, 1.05), 0.16, 6.0), ("TrackEast", (3.9, 0.0, 1.0), -0.02, 9.6),
+                           ("TrackTorn1", (1.4, 0.0, 2.05), 0.3, 2.2), ("TrackTorn2", (-1.6, 0.0, -0.05), -0.25, 2.0)):
     k.s.node(name, "Node3D", "Ground", position=v3(pos), rotation=v3((0, yaw, 0)),
              script=k.s.res("res://levels/kit/rail_track.gd", "Script"), length=fmt(ln),
              sleeper_material=k.s.res(M("wood"), "Material"), rail_material=k.s.res(M("metal"), "Material"))
-walls(k, X0, X1, Z0, Z1, north="old_bricks_wall", south="concrete_wall", skip=("E",))
+walls(k, X0, X1, Z0, Z1, north="old_bricks_wall", south="concrete_wall", skip=("W", "E"))
+carve(k.block, k.prop, -1, X0, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="WestTunnel")   # de ahí vino el tren: la vía sale por un túnel
+k.s.node("WestMouthBlock", "StaticBody3D", ".", position=v3((X0 + 0.25, 1.5, TZ)))
+k.s.node("Shape", "CollisionShape3D", "WestMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
 carve(k.block, k.prop, +1, X1, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")   # túnel este, tapado por el vagón
 # Locomotora volcada de costado (norte): 19,9 x 4,7 de alto (de costado) x 3,4. Solo choque/oclusión.
 k.block("Locomotive", "Props", (-1.0, 1.7, -2.75), (19.9, 3.4, 4.7), "train_red")
@@ -37,13 +41,14 @@ k.decal("Pool", "blood_pool", (2.5, 0.03, 1.2), 1.5, "up")
 k.decal("Drag", "blood_drag", (-2.2, 0.03, 1.3), (2.6, 0.9), "up", rot=-0.2)
 k.decal("Oil", "oil_stain", (4.8, 0.025, 0.1), 1.8, "up", rot=0.8)
 # Puerta de servicio en el muro oeste: por ahí se llega desde la trinchera de «Vía norte» (la misma que se ve allá en el muro sur).
-k.door_frame("ServiceWest", X0, TZ, "z", width=1.2, wall_side=1, panel="metal")
-k.light("ServiceWestLamp", "Lights", (X0 + 0.5, 2.6, TZ), (1.0, 0.45, 0.2), 0.8, 3.5)
+SDZ = 4.3   # puerta fuera del eje de la vía
+k.door_frame("ServiceWest", X0, SDZ, "z", width=1.2, wall_side=1, panel="metal")
+k.light("ServiceWestLamp", "Lights", (X0 + 0.5, 2.6, SDZ), (1.0, 0.45, 0.2), 0.8, 3.5)
 # Rincón muerto al noroeste, detrás de la locomotora: pared invisible (nada que hacer ahí y ninguna cámara lo ve).
 k.s.node("NorthWestBlock", "StaticBody3D", ".", position=v3((-12.0, 1.5, -3.0)))
 k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxShape3D", {"size": v3((2.2, 3.0, 4.8))}))
 # Interactuables.
-k.door("ToTrackNorth", (-12.3, 0, TZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
+k.door("ToTrackNorth", (-12.5, 0, SDZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
 k.door("ToWagon", (5.4, 0, 1.55), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
 k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada contra el suelo.", "El asiento del maquinista está vacío. Hay sangre en la palanca de freno.", "En el costado de la locomotora, pintado en blanco: D-16008."], reach=1.4)
@@ -67,7 +72,7 @@ k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_wor
 k.camera("West", (-8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (-12.0, 4.8, 3.6), (-6.0, 0.4, 0.8), fov=58)
 k.camera("Mid", (0.0, 1.5, 0.4), (8.8, 3.0, 11.2), (-4.0, 4.8, 3.6), (3.0, 0.4, 0.8), fov=58)
 k.camera("East", (8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (3.5, 4.8, 3.6), (9.5, 0.4, 0.6), fov=58)
-k.spawn("from_track_north", (-11.5, 0.05, TZ), (1, 0))
+k.spawn("from_track_north", (-12.2, 0.05, 3.3), (0, -1))
 k.spawn("from_wagon", (4.4, 0.05, 0.9), (-1, 0))
 k.spawn("from_locomotive", (-3.2, 0.05, 0.3), (0, 1))
 k.spawn("from_walkway", (-7.6, 0.05, 0.6), (1, 0))

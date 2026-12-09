@@ -27,16 +27,15 @@
 [ext_resource type="Resource" path="res://data/documents/worker_letter.tres" id="25_worker_lette"]
 [ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="26_paper"]
 [ext_resource type="Resource" path="res://data/items/sushi.tres" id="27_sushi"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="28_examine_spot"]
-[ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="29_infected_fas"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="30_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="31_infected_fir"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="33_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="34_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="35_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="36_shelf_unit"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="37_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="28_infected_fas"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="29_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="30_infected_fir"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="33_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="35_shelf_unit"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="36_infected_wor"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -864,29 +863,23 @@ item = ExtResource("27_sushi")
 count = 1
 model_rotation = Vector3(0, 1, 0)
 
-[node name="Calendar" type="Node3D" parent="Interactables"]
-position = Vector3(5.5, 0, -0.6)
-script = ExtResource("28_examine_spot")
-reach = 1.2
-lines = PackedStringArray("Un calendario de la viña. Viernes marcado con lápiz rojo:", "«Vendimia. Llegan los temporeros de Paine.»")
-
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Runner1" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Runner1" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(4, 0.05, 2.4)
 rotation = Vector3(0, -2.2, 0)
-data = ExtResource("29_infected_fas")
+data = ExtResource("28_infected_fas")
 
-[node name="Runner2" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Runner2" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(-2.5, 0.05, 0.9)
 rotation = Vector3(0, 1.2, 0)
-data = ExtResource("29_infected_fas")
+data = ExtResource("28_infected_fas")
 start_state = "lying"
 
-[node name="Body" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Body" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(0.6, 0.05, -2.8)
 rotation = Vector3(0, 0.4, 0)
-data = ExtResource("31_infected_fir")
+data = ExtResource("30_infected_fir")
 start_state = "corpse"
 
 [node name="Cameras" type="Node3D" parent="."]
@@ -897,13 +890,13 @@ rotation = Vector3(0, 0, 0)
 
 [node name="LeoTractor" type="Marker3D" parent="."]
 position = Vector3(2.2, 0, -0.4)
-script = ExtResource("33_leo_hint")
+script = ExtResource("32_leo_hint")
 lines = PackedStringArray("Leo: Aquí adentro no ves nada. Yo sí: sígueme.", "Leo: Ana dejó la llave donde dijo.", "Leo: Abre la caja de herramientas del tractor y lee la carta que dejaron.")
 hide_if_item = "shed_key"
 
 [node name="LeoOut" type="Marker3D" parent="."]
 position = Vector3(-1.5, 0, 2.9)
-script = ExtResource("33_leo_hint")
+script = ExtResource("32_leo_hint")
 lines = PackedStringArray("Leo: Ya la tienes. Salgamos de aquí, que esos corren.", "Leo: Sal por la puerta SALIR; volverás a la ESTACIÓN DE BUIN.")
 show_if_item = "shed_key"
 
@@ -996,7 +989,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-3.42, 2.2, -3.6)
 mesh = SubResource("BoxMesh_13")
-material_override = ExtResource("34_window_glow")
+material_override = ExtResource("33_window_glow")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-3.42, 1.65, -3.58)
@@ -1052,17 +1045,17 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("35_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("34_extinguisher")]
 position = Vector3(-5.2, 0.35, 3.5)
 rotation = Vector3(0, 3.1416, 0)
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("36_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("35_shelf_unit")]
 position = Vector3(-2.5001, 0, -3.15)
 rotation = Vector3(0, -0.0052, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3, 1.35, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_13")
@@ -1076,7 +1069,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(3, 1.35, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_14")
@@ -1090,7 +1083,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.8125, 2.8965, -1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
@@ -1105,7 +1098,7 @@ far = 60.0
 
 [node name="Hi2" type="Area3D" parent="Cameras"]
 position = Vector3(-0.9375, 2.8965, -1.25)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
@@ -1118,15 +1111,15 @@ fov = 68
 near = 0.1
 far = 60.0
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Horde0" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(1.1, 0.05, 0.5)
 rotation = Vector3(0, 2.42, 0)
-data = ExtResource("37_infected_wor")
+data = ExtResource("36_infected_wor")
 
-[node name="Horde1" parent="Enemies" instance=ExtResource("30_infected")]
+[node name="Horde1" parent="Enemies" instance=ExtResource("29_infected")]
 position = Vector3(-4.9, 0.05, -0.4)
 rotation = Vector3(0, 1.02, 0)
-data = ExtResource("37_infected_wor")
+data = ExtResource("36_infected_wor")
 start_state = "lying"
 
 [node name="Supply0" type="Node3D" parent="Interactables"]

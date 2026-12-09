@@ -21,6 +21,8 @@ const EDGE := 1.0
 ## Se acepta la primera distribución con la peor zona ≥ 96 % y media ≥ 98 %.
 const TARGET_WORST := 0.96
 const TARGET_MEAN := 0.98
+const HIGH_WORST := 0.90
+const HIGH_MEAN := 0.95
 const MAX_SAMPLES := 260
 const CELL := 1.0
 ## Alcance de las cámaras (el mismo que escribe camera_plan.py).
@@ -133,7 +135,8 @@ func _plan_level(path: String, space: PhysicsDirectSpaceState3D, points: Array) 
         if score > best_score:
             best_score = score
             best_plan = plan
-        if worst >= TARGET_WORST and mean >= TARGET_MEAN:
+        # El nivel alto (pasarelas chicas) se conforma con menos: 12 cámaras para una pasarela no valen el peso del APK.
+        if (worst >= HIGH_WORST and mean >= HIGH_MEAN) if _level_high else (worst >= TARGET_WORST and mean >= TARGET_MEAN):
             best_plan = plan
             break
     return best_plan

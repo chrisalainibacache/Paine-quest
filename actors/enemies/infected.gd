@@ -95,6 +95,8 @@ var _anim: AnimationPlayer
 var _state_time := 0.0
 var _cooldown := 0.0
 var _attack_landed := false
+## Diferencia de altura máxima para poder tocar a Isabella (más que eso: está en otro piso).
+const LEVEL_TOLERANCE := 1.3
 var _groan_timer := 0.0
 var _sprinting := false
 var _sprint_timer := 0.0
@@ -326,10 +328,14 @@ func _physics_process(delta: float) -> void:
     _cooldown = maxf(_cooldown - delta, 0.0)
     var to_target := Vector3.ZERO
     var distance := INF
+    var level_gap := 0.0
     if target and is_instance_valid(target):
         to_target = target.global_position - global_position
+        level_gap = absf(to_target.y)
         to_target.y = 0.0
         distance = to_target.length()
+    # En otro piso (pasarela, entrepiso) no puede morder ni cargar: se queda abajo gruñendo.
+    var same_level: bool = level_gap < LEVEL_TOLERANCE
     var target_alive: bool = target != null and target.has_method("is_alive") and target.is_alive()
 
     var move := Vector3.ZERO
@@ -351,20 +357,20 @@ func _physics_process(delta: float) -> void:
                 _enter(State.IDLE)
             else:
                 _face(to_target, delta)
-                if distance <= data.attack_range and _cooldown <= 0.0:
+                if same_level and distance <= data.attack_range and _cooldown <= 0.0:
                     _enter(State.ATTACK)
-                elif _charger != null and _charger.wants_charge(distance) and _can_see_target():
+                elif same_level and _charger != null and _charger.wants_charge(distance) and _can_see_target():
                     _enter(State.CHARGE)
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
-                elif distance > data.attack_range * 0.8:
+                elif distance > data.attack_range * 0.8 or not same_level:
                     move = _forward() * _chase_speed(delta)
         State.ATTACK:
             _face(to_target, delta * 0.5)
             var length := _anim_length("Zombie_Scratch")
             if not _attack_landed and _state_time > length * 0.45:
                 _attack_landed = true
-                if target_alive and distance < data.attack_range + 0.35 and target.has_method("take_damage"):
+                if target_alive and same_level and distance < data.attack_range + 0.35 and target.has_method("take_damage"):
                     target.take_damage(data.attack_damage, global_position)
                     Sfx.play("bite", target.global_position + Vector3.UP * 1.4)
             if _state_time > length:

@@ -32,8 +32,7 @@ vertical.stairs(k, "CatwalkStairs", -2.0, -1.55, "+x", width=1.1, rise=2.3)
 # Sin palancas: la compuerta quedó cerrada y el agua corre por el lado sur sin tapar la caseta.
 for _pos in ((-4.5, 0, -1.7), (-5.6, 0, -1.7), (-3.4, 0, -1.7), (-7.0, 0.95, -2.1)):
     k.reserve(_pos)   # aquí estaban las palancas y el plano: el relleno no cambia
-k.examine("Grate", (6.5, 0, 0.0), ["La rejilla del canal. El agua corre por el lado sur, pegada al muro.",
-                                    "Una marca en el muro: “NIVEL MÁX.”. Hoy el agua no llega ni a la mitad."], reach=1.4)
+k.reserve((6.5, 0, 0.0))   # antes aquí había un punto de examinar sin objeto visible; se quitó (el relleno no cambia)
 k.infected("Drifter", (4.0, 0.05, 0.3), yaw=2.0, state="lying", kind="infected_pale")
 k.pickup("CanalAmmo", (-8.2, 0.0, -0.8), "ammo_9mm", 12, rot=(0, 0.4, 0))
 k.camera("West", (-5.0, 2.3, 0.0), (10.0, 4.6, 4.3), (-0.5, 4.2, 1.9), (-6.0, 0.4, -0.6), fov=62)

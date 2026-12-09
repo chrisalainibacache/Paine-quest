@@ -9,7 +9,7 @@ link(k, me, "W", -0.5, "maestranza_cuarto_herramientas", prompt="VOLVER")
 link(k, me, "W", 2.5, "maestranza_taller", prompt="SUBIR", marker="TALLER")
 link(k, me, "E", 0.0, "patio_herramientas", prompt="ABRIR COMPUERTA", lock_id="maestranza_atajo_fosa", one_way=True, origin=True, marker="PATIO DE HERRAMIENTAS")
 # Las palancas del desvío están cortadas: la fosa es sala de combate con munición (ya no hay puzle aquí).
-k.examine("PitLevers", (3.8, 0.0, 3.4), ["Las palancas del desvío están cortadas con esmeril. Alguien quiso asegurarse de que ningún tren saliera de aquí."], reach=1.5)
+k.reserve((3.8, 0.0, 3.4))   # antes aquí había un punto de examinar sin objeto visible; se quitó (el relleno no cambia)
 k.infected("Drowned1", (-2.0, 0.05, 0.4), yaw=1.0)
 k.infected("Drowned2", (4.0, 0.05, -0.4), yaw=-2.0)
 k.infected("Runner", (-5.0, 0.05, -0.8), yaw=0.6, kind="infected_fast")

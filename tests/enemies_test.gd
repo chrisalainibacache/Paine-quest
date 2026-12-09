@@ -21,6 +21,7 @@ func _run() -> void:
     GraphicsSettings.set_modern(previous)
     await _throwing("infected_pale", "bottle", 6)
     await _throwing("infected_worker", "brick", 10)
+    await _other_floor()
     await _skull_boss()
     await _boss_encounter()
     _finish()
@@ -91,6 +92,53 @@ func _throwing(type_name: String, kind: String, damage: int) -> void:
     _check(Sfx.play_count(sound) >= 1 and Sfx.play_count("thrown_hit") >= 1, "%s: suena el impacto (%s)" % [type_name, sound])
     # Sin visión/distancia correcta no lanza: de cerca ataca en vez de lanzar.
     _check(not infected._thrower.wants_throw(1.0), "%s: de cerca no lanza" % type_name)
+    infected.queue_free()
+    player.queue_free()
+    ground.queue_free()
+    await _frames(2)
+
+
+## Un infectado no puede morder a Isabella si ella está en otro piso (pasarela a 2 m): se queda abajo; en el mismo piso sí muerde.
+func _other_floor() -> void:
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var shape := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(30, 1, 30)
+    shape.shape = box
+    shape.position = Vector3(0, -0.5, 0)
+    ground.add_child(shape)
+    stage.add_child(ground)
+    var deck := StaticBody3D.new()
+    deck.collision_layer = 1
+    var deck_shape := CollisionShape3D.new()
+    var deck_box := BoxShape3D.new()
+    deck_box.size = Vector3(3, 0.2, 3)
+    deck_shape.shape = deck_box
+    deck_shape.position = Vector3(0, 2.0, 0)
+    deck.add_child(deck_shape)
+    stage.add_child(deck)
+    var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(player)
+    player.global_position = Vector3(0, 2.2, 0)
+    var infected := _spawn("infected")
+    infected.global_position = Vector3(0, 0.05, 1.4)
+    await _frames(2)
+    var health_before := player.health
+    infected._enter(Infected.State.CHASE)
+    for i in 60:
+        await _frames(3)
+    _check(player.health == health_before, "infectado abajo no muerde a Isabella en la pasarela (vida %d)" % player.health)
+    deck.queue_free()
+    await _frames(30)
+    player.global_position = Vector3(0, 0.05, 0.0)
+    infected.global_position = Vector3(0, 0.05, 1.2)
+    infected._enter(Infected.State.CHASE)
+    for i in 60:
+        await _frames(3)
+        if player.health < health_before:
+            break
+    _check(player.health < health_before, "en el mismo piso el infectado sí muerde (vida %d)" % player.health)
     infected.queue_free()
     player.queue_free()
     ground.queue_free()

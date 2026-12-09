@@ -13,7 +13,31 @@ func _run() -> void:
     # Acceso: pasarela de vigilancia a 2,6 m.
     var walkway := await _walk("res://levels/maestranza/maestranza_acceso.tscn", Vector3(7.0, 0.05, -3.05), Vector3(-1, 0, 0))
     _check(absf(walkway.y - 2.6) < 0.15 and walkway.x < 0.0, "acceso: se sube a la pasarela (y=%.2f x=%.2f)" % [walkway.y, walkway.x])
+    # Caseta de combustible: la pasarela (2,1 m) tiene techo de sobra y se llega arriba.
+    var loco := await _walk("res://levels/tracks/sala_locomotora.tscn", Vector3(-3.0, 0.05, -2.6), Vector3(1, 0, 0))
+    _check(absf(loco.y - 2.1) < 0.15 and loco.x > 0.6, "caseta de combustible: se sube a la pasarela (y=%.2f x=%.2f)" % [loco.y, loco.x])
+    _headroom()
     _finish()
+
+
+## En TODAS las salas, entre cada entrepiso/pasarela y el techo cabe Isabella de pie (1,7 m + margen).
+func _headroom() -> void:
+    var checked := 0
+    for dir in ["station", "tracks", "buin", "maestranza", "centro_nos"]:
+        for file in DirAccess.get_files_at("res://levels/%s/" % dir):
+            if not file.ends_with(".tscn"):
+                continue
+            var room := (load("res://levels/%s/%s" % [dir, file]) as PackedScene).instantiate()
+            var balcony := room.get_node_or_null("Balcony")
+            var ceiling := room.get_node_or_null("Shell/Ceiling") as Node3D
+            if balcony != null and ceiling != null:
+                for slab in balcony.get_children():
+                    if slab.name.ends_with("Slab"):
+                        var clearance := ceiling.position.y - 0.05 - ((slab as Node3D).position.y + 0.11)
+                        checked += 1
+                        _check(clearance >= 1.85, "%s/%s: techo a %.2f m sobre la pasarela (mín. 1,85)" % [file, slab.name, clearance])
+            room.free()
+    _check(checked > 20, "se revisó el techo de %d pasarelas" % checked)
 
 
 ## Carga la sala, pone una cápsula como Isabella y la empuja 6,5 s; devuelve dónde queda.

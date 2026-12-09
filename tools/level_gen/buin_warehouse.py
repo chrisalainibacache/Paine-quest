@@ -44,7 +44,7 @@ k.pickup("LoftShells", (-5.0, 2.1, -2.4), "ammo_shells", 4, rot=(0, 0.4, 0))
 k.note("Letter", (3.0, 1.5, -1.3), "worker_letter", paper_rot=(0, 0.6, 0), paper_scale=0.6, reach=1.5)
 k.pickup("Shells", (1.15, 0.74, 3.2), "ammo_shells", 6, rot=(0, 0.2, 0))   # sobre los sacos, a la vista
 k.pickup("Sushi", (-4.2, 0.85, 2.8), "sushi", rot=(0, 1.0, 0))
-k.examine("Calendar", (5.5, 0, -0.6), ["Un calendario de la viña. Viernes marcado con lápiz rojo:", "«Vendimia. Llegan los temporeros de Paine.»"], reach=1.2)
+k.reserve((5.5, 0, -0.6))   # antes aquí había un punto de examinar sin objeto visible; se quitó (el relleno no cambia)
 k.infected("Runner1", (4.0, 0.05, 2.4), yaw=-2.2, kind="infected_fast")
 k.infected("Runner2", (-2.5, 0.05, 0.9), yaw=1.2, kind="infected_fast", state="lying")
 k.infected("Body", (0.6, 0.05, -2.8), yaw=0.4, state="corpse", kind="infected_firefighter")

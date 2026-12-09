@@ -7,7 +7,7 @@ T = "res://levels/tracks/%s.tscn"
 # Caseta de combustible del desvío (cap. 2, ala A): sala de recursos con una pasarela de inspección y un compartimento de herramientas.
 k = Kit("LocomotiveRoom", "Caseta de combustible", ambience="fire_wreck")
 k.env((0.05, 0.03, 0.025), (0.36, 0.3, 0.28), 0.65, (0.12, 0.06, 0.04), 0.03)
-H = 3.4
+H = 4.8   # la pasarela está a 2,1 m: con menos techo Isabella (1,7 m) no cabía arriba
 k.shell(-4.5, 4.5, -3.5, 3.5, H, floor="concrete_floor", wall="old_bricks_wall", ceiling="concrete_wall", wainscot="rust")
 k.door_frame("ToHub", -4.5, 0.0, "z", width=1.1, wall_side=1, panel="metal")
 k.door("ToHub", (-4.1, 0, 0.0), T % "derailed_train", "from_locomotive", prompt="VOLVER", reach=1.3)
@@ -20,7 +20,7 @@ for _pos in ((3.0, 0, 0.0), (3.6, 0, -0.9), (3.6, 0, 0.0), (3.6, 0, 0.9), (3.75,
     k.reserve(_pos)   # aquí estaban las válvulas y la placa: el relleno automático no cambia
 k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque ya están cerradas.", "El petróleo que se derramó con el choque va a arder hasta acabarse."], reach=1.6)
 k.interact("Typewriter", "typewriter", (-2.5, 0.8, -3.0), reach="1.4", with_table="true")
-k.examine("MaintenanceNote", (2.9, 2.1, -2.6), ["Parte del maquinista, 6:52: la cañería del estanque se cortó con el choque y el petróleo prende la locomotora."], reach=1.4)
+k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4)   # papel visible sobre la pasarela
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
             reach=1.3)
 k.infected("Stoker", (2.4, 0.05, 1.0), yaw=-2.0, kind="infected_worker")

@@ -31,7 +31,7 @@ k.door("ToDrain", (-3.0, 0, 1.4), T % "cuarto_drenaje", "from_underpass", prompt
        lock_id="tracks_shortcut_drain", one_way=True, one_way_origin=False, metal_door=True)
 k.pickup("Ammo", (-1.5, 0.0, -1.5), "ammo_9mm", 15, rot=(0, 0.6, 0))
 k.pickup("Handroll", (3.6, 0.0, 1.5), "handroll", rot=(0, 1.0, 0))
-k.examine("Pipe", (0.0, 0, -1.3), ["Se cortó la luz en todo el paso.", "Escucho algo correr al fondo."], reach=1.1)
+k.reserve((0.0, 0, -1.3))   # antes aquí había un punto de examinar sin objeto visible; se quitó (el relleno no cambia)
 # Infectados.
 k.infected("RunnerA", (2.2, 0.05, 0.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("RunnerB", (5.2, 0.05, -0.8), yaw=-math.pi / 2, kind="infected_fast")

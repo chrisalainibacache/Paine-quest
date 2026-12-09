@@ -29,8 +29,7 @@ k.spawn("from_warehouse", (-4.6, 0.05, 4.3), (0, -1))
 k.spawn("from_canal", (5.0, 0.05, -4.3), (0, 1))
 k.spawn("from_checkpoint", (-4.5, 0.05, -4.3), (0, 1))
 # La huella: lo único que se ve de lo que pasó por aquí (nunca el cuerpo).
-k.examine("GiantPrint", (3.6, 0, -1.2), ["Una huella en el barro, más ancha que un camión. El borde está húmedo.",
-    "Más allá, entre los árboles, hay ramas quebradas a seis metros de altura.", "Leo bufa con el pelo erizado. Lo que sea que pasó por aquí ya no está."], reach=1.6)
+k.reserve((3.6, 0, -1.2))   # antes aquí había un punto de examinar sin objeto visible; se quitó (el relleno no cambia)
 k.pickup("Ammo", (2.0, 0.0, 4.8), "ammo_9mm", 20, rot=(0, 0.6, 0))
 k.pickup("Handroll", (-2.4, 0.0, -4.8), "handroll", rot=(0, 1.0, 0))
 k.camera("West", (-5.0, 1.5, 0.0), (10.0, 3.0, 12.0), (0.5, 4.4, 5.6), (-5.5, 0.3, -0.8), fov=60)

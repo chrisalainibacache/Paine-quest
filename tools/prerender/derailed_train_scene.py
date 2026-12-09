@@ -68,8 +68,8 @@ s.node("SmokeTunnel", "FogVolume", ".", position=v3((14.0, 2.4, 0.8)), size=v3((
        material=s.subres("FogMaterial", {"density": "1.2", "albedo": col((0.3, 0.27, 0.26)), "emission": col((0.3, 0.1, 0.03)),
                                          "height_falloff": "0.8", "edge_fade": "0.5"}))
 # Lámpara de la puerta de servicio (muro oeste): que se vea la puerta por la que llegó Isabella.
-s.node("DoorLamp", "OmniLight3D", ".", position=v3((-12.0, 2.5, 1.0)), light_color=col((1.0, 0.6, 0.28)), light_energy="7.0",
-       omni_range="9.0", shadow_enabled="true", light_volumetric_fog_energy="1.5")
+s.node("DoorLamp", "OmniLight3D", ".", position=v3((-11.6, 2.5, 4.3)), light_color=col((1.0, 0.6, 0.28)), light_energy="3.0",
+       omni_range="6.0", shadow_enabled="true", light_volumetric_fog_energy="1.5")
 # Relleno frío en el extremo oeste, para que se vea la puerta y la llegada de Isabella.
 s.node("WestFill", "OmniLight3D", ".", position=v3((-9.0, 3.2, 1.0)), light_color=col((0.55, 0.65, 0.95)), light_energy="3.0",
        omni_range="9.0", shadow_enabled="true")
