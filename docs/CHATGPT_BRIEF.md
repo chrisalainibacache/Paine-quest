@@ -80,6 +80,8 @@ el 5 (Santiago / Centro de Nos) y el epílogo "Para Leo". Ver `docs/ROADMAP.md`.
 - No subas `.godot/`, builds ni archivos de más de 50 MB.
 
 ## 6. Tareas
+> **Encargo vigente (2026-12-09):** revisión de coherencia de todas las salas — ver `docs/CHATGPT_REVISION_COHERENCIA.md`.
+
 **La cola vigente está en `docs/CHATGPT_LOG.md`, sección «Cola de tareas» (tickets T1–T6 y D).**
 Claude planifica y revisa; tú implementas. En cada PR corre solo el workflow «Pruebas en PR»
 (3 pruebas, auditoría de cámaras, paquete exportado y `.tscn` al día): **solo cuando está en verde

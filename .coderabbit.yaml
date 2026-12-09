@@ -1,0 +1,41 @@
+# Configuración de CodeRabbit para Paine. Revisa los PR que van hacia main (los de chatgpt/* incluidos).
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "es-ES"
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: true
+    base_branches:
+      - "main"
+  path_filters:
+    - "!assets/backgrounds/**"
+    - "!render_src/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.import"
+    - "!**/*.uid"
+    - "!tools/level_gen/cameras.json"
+    - "!tools/level_gen/horde_spots.json"
+  path_instructions:
+    - path: "tools/level_gen/**/*.py"
+      instructions: >
+        Generadores de salas (las salas se arman con roomkit.Kit; nunca se edita el .tscn a mano).
+        Revisa coherencia espacial: puertas fuera del eje de las vías, props que no flotan ni atraviesan muros,
+        todo k.examine con un objeto visible al lado, techo con al menos 1,85 m libres sobre pasarelas,
+        sin infectados vivos en salas con máquina de escribir, textos con la línea de tiempo del GDD.
+    - path: "levels/**/*.tscn"
+      instructions: >
+        Archivos GENERADOS por tools/level_gen. Si el PR cambia un .tscn, debe haber un cambio equivalente
+        en su generador .py; avisa si parece una edición manual.
+    - path: "**/*.gd"
+      instructions: >
+        GDScript tipado, 4 espacios, comentarios breves en español, scripts de menos de ~300 líneas,
+        class_name solo en clases base reutilizables. Señala errores reales antes que estilo.
+    - path: "docs/**"
+      instructions: >
+        Documentación en español. Verifica que no contradiga docs/GDD.md (nombres Isabella y Paz,
+        línea de tiempo) y que las decisiones de diseño nuevas estén anotadas en el GDD.
