@@ -851,22 +851,6 @@ item = ExtResource("33_ammo_rifle")
 count = 10
 model_rotation = Vector3(0, 0.3, 0)
 
-[node name="Soldier1" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(1.8, 0.05, 0.8)
-rotation = Vector3(0, -1.5708, 0)
-data = ExtResource("37_infected_sol")
-
-[node name="Soldier2" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(-2.6, 0.05, 0.6)
-rotation = Vector3(0, 1.2, 0)
-data = ExtResource("37_infected_sol")
-start_state = "feeding"
-
-[node name="Civilian" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(6.2, 0.05, 0.2)
-rotation = Vector3(0, -1.5708, 0)
-start_state = "lying"
-
 [node name="Body" parent="Enemies" instance=ExtResource("38_infected")]
 position = Vector3(-3, 0.05, 1.6)
 rotation = Vector3(0, 0.3, 0)
@@ -1071,32 +1055,16 @@ fov = 62
 near = 0.1
 far = 60.0
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(0.5, 0.05, -4.3)
-rotation = Vector3(0, 2.38, 0)
-data = ExtResource("37_infected_sol")
-
-[node name="Horde1" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(8.3, 0.05, 4.1)
-rotation = Vector3(0, -2.22, 0)
-data = ExtResource("37_infected_sol")
-
-[node name="Horde2" parent="Enemies" instance=ExtResource("38_infected")]
-position = Vector3(-0.1, 0.05, 4.1)
-rotation = Vector3(0, -0.55, 0)
-data = ExtResource("37_infected_sol")
-start_state = "lying"
-
 [node name="Supply0" type="Node3D" parent="Interactables"]
-position = Vector3(3.8, 0, -2.8)
+position = Vector3(0.5, 0, -4.3)
 script = ExtResource("32_pickup")
 item = ExtResource("33_ammo_rifle")
 count = 15
-model_rotation = Vector3(0, 0.37, 0)
+model_rotation = Vector3(0, 2.76, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
-position = Vector3(-2.8, 0, -4.3)
+position = Vector3(8.3, 0, 4.1)
 script = ExtResource("32_pickup")
 item = ExtResource("44_handroll")
 count = 1
-model_rotation = Vector3(0, 2.44, 0)
+model_rotation = Vector3(0, 0.46, 0)

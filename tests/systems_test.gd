@@ -681,10 +681,6 @@ func _doors_and_rooms(player: Player) -> void:
         var misses := await _count_void_rays(zone.get_camera())
         _check(misses == 0, "la cámara %s de la sala de espera no ve huecos (rayos perdidos: %d)" % [zone.name, misses])
 
-    # El infectado de la sala muere y eso queda anotado.
-    var standing: Infected = room.get_node("Enemies/Feeding")
-    standing.take_hit(100, player.global_position, standing.get_aim_point(), 0.0)
-    _check(GameState.has_flag("dead:" + GameState.node_key(standing)), "la muerte del infectado queda anotada")
 
     # Máquina de escribir: guardar.
     var typewriter: Interactable = room.get_node("Interactables/Typewriter")
@@ -701,17 +697,28 @@ func _doors_and_rooms(player: Player) -> void:
 
     # Volver al andén: la caja de balas ya no está.
     var back: Door = room.get_node("Interactables/DoorToPlatform")
+    GameState.set_flag("found:pistol")   # con la pistola en mano aparecen los infectados del andén
     player.interaction.use(back)
     await _seconds(1.4)
     _check(main.room.scene_file_path == GameState.START_ROOM, "la puerta de vuelta lleva al andén")
     _check(player.global_position.distance_to(main.room.get_spawn("from_waiting_room").origin) < 0.3, "Isabella sale por la puerta de la sala")
     _check(main.room.get_node_or_null("Interactables/Ammo") == null, "lo recogido no vuelve a aparecer")
 
-    # Y otra vez a la sala: el infectado sigue muerto en el suelo.
+    # El infectado del andén muere, eso queda anotado, y sigue muerto al volver (la sala de espera es segura: sin infectados).
+    var standing: Infected = main.room.get_node("Enemies/Feeding")
+    standing.take_hit(100, player.global_position, standing.get_aim_point(), 0.0)
+    _check(GameState.has_flag("dead:" + GameState.node_key(standing)), "la muerte del infectado queda anotada")
+    var corpse_key := GameState.node_key(standing)
     player.interaction.use(main.room.get_node("Interactables/DoorToWaitingRoom"))
+    await _seconds(1.4)
+    _check(main.room.get_node_or_null("Enemies") == null or main.room.get_node("Enemies").get_child_count() == 0, "la sala de espera (con máquina de escribir) no tiene infectados")
+    player.interaction.use(main.room.get_node("Interactables/DoorToPlatform"))
     await _seconds(1.4)
     var corpse: Infected = main.room.get_node("Enemies/Feeding")
     _check(corpse.state == Infected.State.DEAD and not corpse.is_in_group("enemies"), "el infectado muerto sigue muerto al volver")
+    player.interaction.use(main.room.get_node("Interactables/DoorToWaitingRoom"))
+    await _seconds(1.4)
+    SaveSystem.save_game()   # guarda de nuevo con el infectado ya muerto
 
     # Cargar la partida restaura la mochila y la sala de la máquina de escribir.
     GameState.inventory.clear()
@@ -719,7 +726,7 @@ func _doors_and_rooms(player: Player) -> void:
     _check(SaveSystem.load_game(), "la partida guardada se puede cargar")
     _check(GameState.inventory.count_of(AMMO) == 30 and GameState.equipped == PISTOL, "al cargar vuelve la mochila")
     _check(GameState.room_path == WAITING_ROOM and GameState.use_spawn_transform, "al cargar se vuelve a la sala donde se guardó")
-    _check(GameState.has_flag("dead:" + GameState.node_key(corpse)), "al cargar se recuerdan los infectados muertos")
+    _check(GameState.has_flag("dead:" + corpse_key), "al cargar se recuerdan los infectados muertos")
     GameState.use_spawn_transform = false
 
 

@@ -87,7 +87,7 @@ def apply(scene, path):
         spots = json.load(f).get(room, [])
     foes, supplies = PLAN[room]
     room_cap = max(0, MAX_ALIVE - _alive(scene))
-    foes = foes[:min(room_cap, len(spots))]
+    foes = [] if getattr(scene, "safe_room", False) else foes[:min(room_cap, len(spots))]
     rnd = random.Random(room)
     if foes and not any(h.startswith('[node name="Enemies"') for h, _ in scene.nodes):
         scene.node("Enemies", "Node3D", ".")

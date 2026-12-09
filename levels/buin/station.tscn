@@ -31,7 +31,6 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="29_leo_hint"]
 [ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="30_window_glow"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="31_extinguisher"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="32_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -883,17 +882,6 @@ rotation = Vector3(0, 3.1416, 0)
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Feeder" parent="Enemies" instance=ExtResource("26_infected")]
-position = Vector3(-1, 0.05, 0.3)
-rotation = Vector3(0, 2.6, 0)
-start_state = "feeding"
-
-[node name="Lying" parent="Enemies" instance=ExtResource("26_infected")]
-position = Vector3(2.6, 0.05, 0.4)
-rotation = Vector3(0, 1, 0)
-data = ExtResource("27_infected_pal")
-start_state = "lying"
-
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="from_checkpoint" type="Marker3D" parent="Spawns"]
@@ -1080,20 +1068,9 @@ fov = 62
 near = 0.1
 far = 60.0
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("26_infected")]
-position = Vector3(-3.1, 0.05, -0.7)
-rotation = Vector3(0, 0.74, 0)
-data = ExtResource("32_infected")
-
-[node name="Horde1" parent="Enemies" instance=ExtResource("26_infected")]
-position = Vector3(4.1, 0.05, 1.7)
-rotation = Vector3(0, -1.79, 0)
-data = ExtResource("27_infected_pal")
-start_state = "feeding"
-
 [node name="Supply0" type="Node3D" parent="Interactables"]
-position = Vector3(0.8, 0, 0.2)
+position = Vector3(-3.1, 0, -0.7)
 script = ExtResource("21_pickup")
 item = ExtResource("22_ammo_9mm")
 count = 10
-model_rotation = Vector3(0, 0.84, 0)
+model_rotation = Vector3(0, 1.94, 0)

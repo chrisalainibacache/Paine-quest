@@ -22,6 +22,7 @@ func _run() -> void:
     await _throwing("infected_pale", "bottle", 6)
     await _throwing("infected_worker", "brick", 10)
     await _other_floor()
+    _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
     _finish()
@@ -96,6 +97,30 @@ func _throwing(type_name: String, kind: String, damage: int) -> void:
     player.queue_free()
     ground.queue_free()
     await _frames(2)
+
+
+## Toda sala con máquina de escribir es segura: ningún infectado vivo (los cadáveres de decorado sí valen).
+func _safe_rooms() -> void:
+    var safe := 0
+    for dir in ["station", "tracks", "buin", "maestranza", "centro_nos"]:
+        for file in DirAccess.get_files_at("res://levels/%s/" % dir):
+            if not file.ends_with(".tscn"):
+                continue
+            var room := (load("res://levels/%s/%s" % [dir, file]) as PackedScene).instantiate()
+            var has_typewriter := false
+            for node in room.find_children("*", "Node3D", true, false):
+                var script: Script = node.get_script()
+                if script != null and script.resource_path.ends_with("typewriter.gd"):
+                    has_typewriter = true
+            if has_typewriter:
+                safe += 1
+                var alive := 0
+                for enemy in room.find_children("*", "Infected", true, false):
+                    if (enemy as Infected).start_state != "corpse":
+                        alive += 1
+                _check(alive == 0, "%s: sala con máquina de escribir sin infectados vivos (%d)" % [file, alive])
+            room.free()
+    _check(safe >= 10, "se revisaron %d salas seguras" % safe)
 
 
 ## Un infectado no puede morder a Isabella si ella está en otro piso (pasarela a 2 m): se queda abajo; en el mismo piso sí muerde.

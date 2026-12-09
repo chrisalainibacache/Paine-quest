@@ -36,6 +36,15 @@ class Scene:
         # Si hay un plan de cámaras para esta sala (tools/plan_cameras.gd), manda ese.
         import camera_plan
         camera_plan.apply(self, path)
+        # Sala segura (como en Resident Evil): si tiene máquina de escribir, no tiene infectados ni hordas.
+        tw_ids = [rid for typ, pth, rid in self.ext if pth.endswith("interact/typewriter.gd")]
+        self.safe_room = any(('ExtResource("%s")' % rid) == str(props.get("script")) for rid in tw_ids for _, props in self.nodes)
+        if self.safe_room:
+            inf_ids = [rid for typ, pth, rid in self.ext if pth.endswith("enemies/infected.tscn")]
+            # Los cadáveres (start_state corpse) se quedan: son decorado, no amenaza.
+            self.nodes = [(h, pr) for h, pr in self.nodes
+                          if pr.get("start_state") == '"corpse"'
+                          or not ('parent="Enemies"' in h and any(('instance=ExtResource("%s")' % rid) in h for rid in inf_ids))]
         # Hordas y provisiones extra (tools/level_gen/hordes.py + horde_spots.json de tools/plan_hordes.gd).
         import hordes
         hordes.apply(self, path)
