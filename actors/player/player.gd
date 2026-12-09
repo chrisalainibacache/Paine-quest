@@ -19,7 +19,7 @@ const JOG_NATURAL_SPEED := 1.45
 ## anim.speed_scale = velocidad / este valor los pies no patinan sobre el suelo.
 const WALK_NATURAL_SPEED := 1.0
 ## Arranque y frenada: la velocidad sube y baja en vez de saltar (se ve más natural y evita el patinaje).
-const ACCELERATION := 9.0
+const ACCELERATION := 13.0
 const DECELERATION := 14.0
 ## En "Peligro" Isabella cojea: todo más lento.
 const DANGER_SPEED_FACTOR := 0.7
@@ -30,9 +30,9 @@ const RELOCK_ANGLE := deg_to_rad(30.0)
 const TURN_SPEED := 10.0
 const AIM_STICK_TURN_SPEED := 3.5
 const GRAVITY := 18.0
-const ANIM_BLEND := 0.2
+const ANIM_BLEND := 0.12
 const MAX_HEALTH := 100
-const HURT_TIME := 0.55
+const HURT_TIME := 0.3
 const INVULNERABLE_TIME := 0.9
 const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
@@ -151,7 +151,8 @@ func take_damage(amount: int, from_position: Vector3) -> void:
     if get_condition() == "Peligro":
         _danger_breath_timer = 2.5
     Input.vibrate_handheld(180)
-    face_direction(from_position - global_position, 1.0)
+    if not combat.aiming and not combat.reloading:
+        face_direction(from_position - global_position, 1.0)
     health_changed.emit(health, MAX_HEALTH)
     damaged.emit(amount)
     if health <= 0:
@@ -161,9 +162,11 @@ func take_damage(amount: int, from_position: Vector3) -> void:
         Sfx.play("fall", global_position, -2.0)
         died.emit()
     else:
-        combat.cancel_reload()
-        _hurt_time = HURT_TIME
-        play_action("Hit_Chest", HURT_TIME)
+        # Un golpe no interrumpe la recarga ni el apuntado (acorralada, Isabella debe poder
+        # recargar y disparar); solo la frena un instante si no está en combate.
+        if not combat.reloading:
+            _hurt_time = HURT_TIME
+            play_action("Hit_Chest", HURT_TIME)
 
 
 func _play_hurt_sound() -> void:
@@ -188,6 +191,13 @@ func heal(amount: int) -> void:
 
 ## Animación de una acción (disparar, recargar, recibir golpe) por encima del
 ## movimiento; al terminar se vuelve sola a la pose que corresponda.
+## Corta la pose de disparo al bajar el arma (no esperar a que termine la animación).
+func end_shoot_action() -> void:
+    if _action_anim == "Pistol_Shoot":
+        _action_anim = ""
+        _action_time = 0.0
+
+
 func play_action(anim_name: String, duration: float) -> void:
     _action_anim = anim_name
     _action_time = duration

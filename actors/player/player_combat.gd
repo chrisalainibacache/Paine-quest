@@ -10,7 +10,7 @@ signal aiming_changed(aiming: bool)
 signal target_changed(target: Node3D)
 
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
-const AIM_TURN_SPEED := 9.0
+const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
 
 ## Arma equipada (null = Isabella no tiene arma y no puede apuntar).
@@ -116,7 +116,7 @@ func _refresh_held() -> void:
 
 func _physics_process(delta: float) -> void:
     _fire_timer = maxf(_fire_timer - delta, 0.0)
-    var can_act := weapon != null and player.is_alive() and not player.is_hurt() and not player.controls_locked
+    var can_act := weapon != null and player.is_alive() and not player.controls_locked
 
     if reloading:
         if not can_act:
@@ -129,8 +129,11 @@ func _physics_process(delta: float) -> void:
     var want_aim := can_act and Input.is_action_pressed(&"aim")
     if want_aim != aiming:
         aiming = want_aim
-        if not aiming:
+        if aiming:
+            _retarget_timer = 0.0
+        else:
             _set_target(null)
+            player.end_shoot_action()
         aiming_changed.emit(aiming)
     if held:
         held.visible = aiming or reloading
@@ -174,11 +177,11 @@ func _fire() -> void:
 
 func _can_fire_burst(firing_weapon: WeaponData) -> bool:
     return weapon == firing_weapon and clip > 0 and aiming and not reloading \
-            and player.is_alive() and not player.is_hurt() and not player.controls_locked
+            and player.is_alive() and not player.controls_locked
 
 func _fire_one(used_weapon: WeaponData) -> bool:
     if used_weapon == null or weapon != used_weapon or clip <= 0 or not aiming \
-            or reloading or not player.is_alive() or player.is_hurt() or player.controls_locked:
+            or reloading or not player.is_alive() or player.controls_locked:
         return false
     clip = maxi(clip - 1, 0)
     GameState.clip = clip
@@ -249,7 +252,7 @@ func _explode(at: Vector3, used: WeaponData) -> void:
 
 func _start_reload() -> void:
     if weapon == null or reloading or reserve <= 0 or clip >= weapon.clip_size \
-            or not player.is_alive() or player.is_hurt() or player.controls_locked:
+            or not player.is_alive() or player.controls_locked:
         return
     reloading = true
     _reload_timer = weapon.reload_time

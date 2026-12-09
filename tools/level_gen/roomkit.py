@@ -120,6 +120,15 @@ class Kit:
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", **p)
 
+    def corpse_loot(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, look_text="", reach=1.3):
+        """Ítem sobre un cuerpo: al registrarlo, acercamiento de cámara y toma lenta (ver corpse_loot.gd)."""
+        self.group("Interactables")
+        p = {"position": v3(pos), "script": self.s.res(IA("corpse_loot"), "Script"), "item": self.s.res(ITEM(item), "Resource"),
+             "count": str(count), "model_rotation": v3(rot), "reach": fmt(reach)}
+        if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
+        if look_text: p["look_text"] = '"%s"' % look_text
+        self.s.node(name, "Node3D", "Interactables", **p)
+
     def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0)):
         self.group("Interactables")
         props = {"position": v3(pos), "script": self.s.res(IA("note"), "Script"),

@@ -931,13 +931,14 @@ func _weapons(player: Player) -> void:
     combat.sync_from_state()
     _check(combat.clip == 4, "la pistola conserva el cargador parcial tras interrumpir la recarga")
 
-    # Recibir daño interrumpe la recarga sin consumir balas.
+    # Recibir daño NO interrumpe la recarga (acorralada, Isabella debe poder recargar) y no gasta balas hasta terminar.
     var reserve_before_hit := GameState.inventory.count_of(AMMO)
     combat._start_reload()
     player._invulnerable_time = 0.0
     player.take_damage(1, player.global_position + Vector3.RIGHT)
-    _check(not combat.reloading and GameState.inventory.count_of(AMMO) == reserve_before_hit,
-        "recibir daño cancela la recarga y conserva la reserva")
+    _check(combat.reloading and GameState.inventory.count_of(AMMO) == reserve_before_hit,
+        "recibir daño no cancela la recarga")
+    combat._cancel_reload()
     player.health = Player.MAX_HEALTH
     GameState.health = Player.MAX_HEALTH
     player._hurt_time = 0.0
@@ -1365,10 +1366,11 @@ func _p15_station_puzzles() -> void:
     var storeroom := (load("res://levels/station/storeroom.tscn") as PackedScene).instantiate()
     var drawer: Node = storeroom.get_node("Interactables/TableDrawer")
     _check(drawer.content_item_ids == PackedStringArray(["gate_key"]), "P15: el cajón de la bodega guarda la llave del portón")
-    var shotgun: Node3D = storeroom.get_node("Interactables/TableShotgun")
+    var shotgun: Node3D = storeroom.get_node("Interactables/CorpseShotgun")
     var corpse: Node3D = storeroom.get_node("Enemies/Carabinero")
-    _check(shotgun.item.id == "shotgun" and shotgun.position.y > 0.7 and shotgun.position.distance_to(corpse.position) < 2.0
-        and corpse.start_state == "corpse", "P15: la escopeta está sobre la mesa, junto al carabinero muerto")
+    _check(shotgun.item.id == "shotgun" and shotgun.has_method("_build_overlay") and shotgun.position.distance_to(corpse.position) < 1.0
+        and corpse.start_state == "corpse", "la escopeta está sobre el carabinero muerto (registro con acercamiento de cámara)")
+    _check(storeroom.get_node_or_null("Interactables/TableShotgun") == null, "la escopeta ya no está sobre la mesa")
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
     var locker: Node = corridor.get_node("Interactables/HectorLocker")

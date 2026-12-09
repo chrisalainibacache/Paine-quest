@@ -1,0 +1,148 @@
+extends Pickup
+## Ítem que quedó en un cuerpo (p. ej. la escopeta del carabinero). Al registrarlo la cámara
+## se acerca en plano directo hasta el objeto; aparece «MANTÉN PARA COGER» y Isabella lo
+## toma despacio (hay que sostener el botón; si lo suelta, la barra retrocede).
+## Sin cinemáticas (pruebas) se comporta como un ítem normal.
+
+## Texto que se ve durante el acercamiento.
+@export var look_text: String = "Aún lo aprieta contra el pecho."
+
+const ZOOM_TIME := 1.4
+const BACK_TIME := 0.9
+const HOLD_TIME := 1.8
+const CLOSE_FOV := 28.0
+const CREEP_FOV := 5.0
+
+var _busy := false
+var _holding := false
+var _progress := 0.0
+var _chose := 0  # 1 = cogió, -1 = lo dejó
+
+
+func _ready() -> void:
+    if prompt == "RECOGER":
+        prompt = "REGISTRAR"
+    super()
+
+
+func interact(player: Player) -> void:
+    var room_camera := get_viewport().get_camera_3d()
+    if not SceneLoader.cinematics_enabled or room_camera == null or _busy:
+        await super.interact(player)
+        return
+    _busy = true
+    var was_locked := player.controls_locked
+    player.controls_locked = true
+    var hud := get_tree().get_first_node_in_group("hud") as CanvasLayer
+    var hud_was_visible := hud.visible if hud else false
+    if hud:
+        hud.visible = false
+
+    # Acercamiento: la cámara de la sala se desliza hasta un plano corto del objeto.
+    var cam := Camera3D.new()
+    cam.near = room_camera.near
+    cam.far = room_camera.far
+    add_child(cam)
+    cam.global_transform = room_camera.global_transform
+    cam.fov = room_camera.fov
+    cam.make_current()
+    var focus := global_position + Vector3.UP * 0.1
+    var away := room_camera.global_position - focus
+    away.y = 0.0
+    away = away.normalized()
+    var close_pos := focus + away * 1.1 + Vector3.UP * 0.8
+    var close_view := Transform3D(Basis.looking_at(focus - close_pos, Vector3.UP), close_pos)
+    var zoom := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    zoom.tween_property(cam, "global_transform", close_view, ZOOM_TIME)
+    zoom.tween_property(cam, "fov", CLOSE_FOV, ZOOM_TIME)
+    await zoom.finished
+
+    var layer := _build_overlay()
+    _chose = 0
+    _progress = 0.0
+    _holding = false
+    var bar: ProgressBar = layer.find_child("Bar", true, false)
+    while _chose == 0 and is_inside_tree():
+        await get_tree().process_frame
+        var delta := get_process_delta_time()
+        _progress = clampf(_progress + (delta / HOLD_TIME if _holding else -delta / (HOLD_TIME * 0.5)), 0.0, 1.0)
+        bar.value = _progress
+        # Mientras la toma, la cámara se va acercando un poco más.
+        cam.fov = CLOSE_FOV - CREEP_FOV * _progress
+        if _progress >= 1.0:
+            _chose = 1
+    layer.queue_free()
+    if _chose == 1:
+        Sfx.play("pickup", null, -4.0)
+        visible = false
+
+    # Vuelve al plano de la sala.
+    var back := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    back.tween_property(cam, "global_transform", room_camera.global_transform, BACK_TIME)
+    back.tween_property(cam, "fov", room_camera.fov, BACK_TIME)
+    await back.finished
+    if is_instance_valid(room_camera):
+        room_camera.make_current()
+    cam.queue_free()
+    if hud:
+        hud.visible = hud_was_visible
+    player.controls_locked = was_locked
+    _busy = false
+    if _chose == 1:
+        await super.interact(player)
+        # Mochila llena: el ítem sigue ahí y vuelve a verse.
+        if is_instance_valid(self) and not is_queued_for_deletion() and count > 0:
+            visible = true
+
+
+## Texto, barra y botones del acercamiento (se arman por código: son pocos).
+func _build_overlay() -> CanvasLayer:
+    var layer := CanvasLayer.new()
+    layer.layer = 60
+    var root := Control.new()
+    root.set_anchors_preset(Control.PRESET_FULL_RECT)
+    root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    layer.add_child(root)
+    var title := Label.new()
+    title.text = look_text
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 30)
+    title.add_theme_color_override("font_shadow_color", Color.BLACK)
+    title.add_theme_constant_override("shadow_offset_x", 2)
+    title.add_theme_constant_override("shadow_offset_y", 2)
+    title.set_anchors_preset(Control.PRESET_TOP_WIDE)
+    title.offset_top = 36.0
+    title.offset_bottom = 90.0
+    root.add_child(title)
+    var column := VBoxContainer.new()
+    column.add_theme_constant_override("separation", 14)
+    column.anchor_left = 0.5
+    column.anchor_right = 0.5
+    column.anchor_top = 1.0
+    column.anchor_bottom = 1.0
+    column.offset_left = -260.0
+    column.offset_right = 260.0
+    column.offset_top = -250.0
+    column.offset_bottom = -30.0
+    root.add_child(column)
+    var bar := ProgressBar.new()
+    bar.name = "Bar"
+    bar.max_value = 1.0
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 22)
+    column.add_child(bar)
+    var grab := Button.new()
+    grab.text = "MANTÉN PARA COGER"
+    grab.custom_minimum_size = Vector2(0, 88)
+    grab.add_theme_font_size_override("font_size", 30)
+    grab.button_down.connect(func() -> void: _holding = true)
+    grab.button_up.connect(func() -> void: _holding = false)
+    column.add_child(grab)
+    var leave := Button.new()
+    leave.text = "DEJAR"
+    leave.custom_minimum_size = Vector2(0, 64)
+    leave.add_theme_font_size_override("font_size", 24)
+    leave.pressed.connect(func() -> void: _chose = -1)
+    column.add_child(leave)
+    add_child(layer)
+    return layer

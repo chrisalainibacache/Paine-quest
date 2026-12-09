@@ -43,13 +43,15 @@ k.door("door_bodega_sur", (3.1, 0, 1.0), "res://levels/station/south_platform.ts
        lock_id="station_bodega_sur", metal_door=True, one_way=True, one_way_origin=True)
 # Cajón de la mesa de Raúl: la llave del portón de la rampa (la única llave que hay que encontrar en el capítulo).
 k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.0, focus_penalty=0.6)
-# La escopeta del carabinero, sobre la mesa; él quedó tirado al lado (hallazgo, sin puzle).
+# La escopeta sigue en el cuerpo del carabinero, caído en el rincón sur junto a la mesa: al registrarlo la
+# cámara se acerca y Isabella la toma despacio (corpse_loot.gd). Los cartuchos quedaron sobre la mesa.
 with k.untracked():
-    k.pickup("TableShotgun", (3.05, 0.79, 1.95), "shotgun", rot=(0, 0.2, 0), sets_flag="found:shotgun")
+    k.corpse_loot("CorpseShotgun", (1.55, 0.16, 2.05), "shotgun", rot=(0, 0.2, 0), sets_flag="found:shotgun",
+                  look_text="El carabinero aún aprieta la escopeta contra el pecho.")
     k.pickup("TableShells", (3.1, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
-    k.infected("Carabinero", (1.9, 0.05, 2.45), yaw=2.6, state="corpse", kind="infected_police")
-    k.examine("CarabineroLook", (2.0, 0, 2.0), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
-                                                 "Dejó la escopeta sobre la mesa de Raúl, con los cartuchos al lado."], reach=1.0)
+    k.infected("Carabinero", (1.75, 0.05, 2.2), yaw=2.6, state="corpse", kind="infected_police")
+    k.examine("CarabineroLook", (1.4, 0, 1.8), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
+                                                 "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
 k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
 k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0))
