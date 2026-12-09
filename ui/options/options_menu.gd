@@ -4,6 +4,8 @@ extends Control
 
 const CREDITS_SCENE := preload("res://ui/title/credits_screen.tscn")
 const STORE_LINKS_PATH := "res://data/store_links.tres"
+const TITLE_SCENE := "res://ui/title/title_screen.tscn"
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
 const SOLUTION_PANEL := preload("res://ui/options/solucion_panel.gd")
 
 @onready var sfx_slider: HSlider = $Panel/Layout/SfxRow/Slider
@@ -40,6 +42,23 @@ func _ready() -> void:
     solution_button.pressed.connect(solution.call.bind("open"))
     $Panel/Layout.add_child(solution_button)
     $Panel/Layout.move_child(solution_button, $Panel/Layout/DoorMarkers.get_index() + 1)
+    var title_button := Button.new()
+    title_button.text = "VOLVER AL TÍTULO"
+    title_button.custom_minimum_size = Vector2(0, 56)
+    title_button.focus_mode = Control.FOCUS_NONE
+    title_button.pressed.connect(_back_to_title)
+    $Panel/Layout.add_child(title_button)
+    $Panel/Layout.move_child(title_button, $Panel/Layout/Buttons.get_index())
+
+
+## Sale de la partida al menú principal (el avance sin guardar se pierde).
+func _back_to_title() -> void:
+    var choice: int = await Dialogue.ask("¿Volver al título? Perderás el avance desde la última máquina de escribir.", ["Volver al título", "Cancelar"])
+    if choice != 0:
+        return
+    SESSION_RESUME.clear_session()
+    get_tree().paused = false
+    get_tree().change_scene_to_file(TITLE_SCENE)
 
 
 func open() -> void:

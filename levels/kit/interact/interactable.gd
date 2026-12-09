@@ -20,6 +20,11 @@ func can_interact() -> bool:
     return true
 
 
+## Costo al elegir foco (menor gana). Los vaciados/agotados pueden subirlo.
+func focus_cost() -> float:
+    return focus_penalty
+
+
 ## Se sobrescribe en cada tipo. Puede esperar (await) diálogos o cambios de sala.
 func interact(_player: Player) -> void:
     pass

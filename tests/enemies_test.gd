@@ -22,6 +22,7 @@ func _run() -> void:
     await _throwing("infected_pale", "bottle", 6)
     await _throwing("infected_worker", "brick", 10)
     await _other_floor()
+    await _shotgun_spread()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -124,6 +125,36 @@ func _safe_rooms() -> void:
 
 
 ## Un infectado no puede morder a Isabella si ella está en otro piso (pasarela a 2 m): se queda abajo; en el mismo piso sí muerde.
+## La escopeta alcanza a los infectados agrupados dentro del cono, no a los que están de lado ni lejos.
+func _shotgun_spread() -> void:
+    var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(player)
+    player.global_position = Vector3(8, 0.05, 0)
+    var gun := load("res://data/weapons/shotgun.tres") as WeaponData
+    _check(gun.spread_degrees > 0.0, "la escopeta tiene dispersión en cono")
+    var pistol := load("res://data/weapons/pistol.tres") as WeaponData
+    _check(pistol.spread_degrees == 0.0, "la pistola no tiene dispersión")
+    var main_target := _spawn("infected_worker")
+    main_target.global_position = Vector3(8, 0.05, 4.0)
+    var beside := _spawn("infected_worker")
+    beside.global_position = Vector3(9.0, 0.05, 4.2)
+    var side := _spawn("infected_worker")
+    side.global_position = Vector3(14.0, 0.05, 1.0)
+    for e: Infected in [main_target, beside, side]:
+        e.set_physics_process(false)
+    await _frames(2)
+    player.combat.target = main_target
+    var origin := player.global_position + Vector3.UP * 1.35
+    var hp_beside := beside.health
+    var hp_side := side.health
+    player.combat._spread_hit(origin, main_target.get_aim_point(), gun)
+    _check(beside.health < hp_beside, "el perdigón alcanza al infectado agrupado junto al blanco")
+    _check(side.health == hp_side, "no alcanza al que está de lado, fuera del cono")
+    for e: Node in [main_target, beside, side, player]:
+        e.queue_free()
+    await _frames(2)
+
+
 func _other_floor() -> void:
     var ground := StaticBody3D.new()
     ground.collision_layer = 1

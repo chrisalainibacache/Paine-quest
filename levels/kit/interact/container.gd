@@ -21,6 +21,13 @@ func can_interact() -> bool:
     return puzzle != null and puzzle.is_valid() and puzzle.puzzle_type == PuzzleData.PuzzleType.CONTAINER
 
 
+## Un cajón ya vaciado no le gana a lo que haya al lado (ítems, puertas).
+func focus_cost() -> float:
+    if puzzle != null and PuzzleState.is_container_searched(puzzle.id):
+        return focus_penalty + 2.0
+    return focus_penalty
+
+
 func interact(_player: Player) -> void:
     if not can_interact():
         await Dialogue.say(["No encuentro nada que registrar."])

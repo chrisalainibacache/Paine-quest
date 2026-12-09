@@ -5,6 +5,8 @@ extends CanvasLayer
 
 signal inventory_requested
 signal retry_requested
+signal restart_requested
+signal title_requested
 signal rewarded_continue_requested
 
 const CONDITION_COLORS := {
@@ -35,9 +37,26 @@ func _ready() -> void:
     damage_flash.color.a = 0.0
     death_screen.visible = false
     $DeathScreen/Retry.pressed.connect(func() -> void: retry_requested.emit())
+    _add_death_button("EMPEZAR DE NUEVO", 200.0, restart_requested)
+    _add_death_button("VOLVER AL TÍTULO", 270.0, title_requested)
     reward_continue_button.visible = false
     reward_continue_button.pressed.connect(_offer_rewarded_continue)
     _create_help_button()
+
+
+## Botón extra de la pantalla de muerte (reiniciar la partida o salir al título).
+func _add_death_button(text: String, top: float, request: Signal) -> void:
+    var button := Button.new()
+    button.text = text
+    button.set_anchors_preset(Control.PRESET_CENTER)
+    button.offset_left = -140.0
+    button.offset_right = 140.0
+    button.offset_top = top
+    button.offset_bottom = top + 56.0
+    button.add_theme_font_size_override("font_size", 24)
+    button.focus_mode = Control.FOCUS_NONE
+    button.pressed.connect(func() -> void: request.emit())
+    death_screen.add_child(button)
 
 
 func bind(new_player: Player) -> void:

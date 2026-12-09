@@ -713,3 +713,11 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
   (`window_night.tres`), no tarjetas naranjas. No se ponen sobre escaleras/balcones ni a la intemperie.
 - El potrero (Buin) no tiene macetas: un campo abierto no lleva muebles de interior.
 - Cada vez que cambia un generador de sala hay que re-renderizar su fondo (ver `tools/prerender/run_all.sh`).
+
+## Muerte, escopeta y coherencia (ronda de pruebas en el celular)
+- Pantalla de muerte: «VOLVER A GUARDADO», «EMPEZAR DE NUEVO» (partida nueva desde el inicio) y «VOLVER AL TÍTULO».
+  Opciones también tiene «VOLVER AL TÍTULO» (pide confirmación: se pierde el avance sin guardar).
+- La escopeta dispara en cono (`spread_degrees`, 20°): además del blanco alcanza a los infectados agrupados, con el daño según su distancia.
+- Un cajón ya vaciado pierde el foco frente a ítems y puertas; «examinar» pierde contra los ítems (penalización 1,1).
+- Locomotora volcada: no lleva marcos de puerta en el vientre; se entra por una escotilla de mantención y se sube por una escalera fija.
+- Desmembrar a un infectado reparte las partes en cuadros distintos y ya no busca huesos por nombre vértice a vértice (congelaba el celular).

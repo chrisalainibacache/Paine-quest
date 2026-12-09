@@ -32,7 +32,8 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="30_infected_wor"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
-[ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="33_infected_bur"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/ladder.tscn" id="33_ladder"]
+[ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="34_infected_bur"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -581,117 +582,50 @@ position = Vector3(4.6, 0, 1.25)
 script = ExtResource("32_leo_hint")
 lines = PackedStringArray("Leo: Por fuera no se pasa: el vagón de carga cerró el túnel.", "Leo: Hay que subirse al coche de pasajeros y cruzarlo por dentro.")
 
-[node name="FrameLocoPanel" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.2, 1.1, -0.41)
+[node name="HatchPlate" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-3.2, 1.1, -0.46)
 script = ExtResource("2_kit_block")
-size = Vector3(1.1, 2.2, 0.06)
+size = Vector3(1, 1, 0.06)
+surface = ExtResource("12_rust")
+solid = false
+
+[node name="HatchRim0" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-3.75, 1.1, -0.48)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 1.2, 0.08)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="FrameLocoFrameL" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.81, 1.2, -0.39)
+[node name="HatchRim1" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-2.65, 1.1, -0.48)
 script = ExtResource("2_kit_block")
-size = Vector3(0.1, 2.4, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameLocoFrameR" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.59, 1.2, -0.39)
-script = ExtResource("2_kit_block")
-size = Vector3(0.1, 2.4, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameLocoLintel" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.2, 2.45, -0.39)
-script = ExtResource("2_kit_block")
-size = Vector3(1.32, 0.1, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameLocoInsetTop" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.2, 1.65, -0.386)
-script = ExtResource("2_kit_block")
-size = Vector3(0.792, 0.85, 0.02)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameLocoInsetLow" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.2, 0.62, -0.386)
-script = ExtResource("2_kit_block")
-size = Vector3(0.792, 0.85, 0.02)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameLocoHandle" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.804, 1.05, -0.354)
-script = ExtResource("2_kit_block")
-size = Vector3(0.07, 0.11, 0.05)
+size = Vector3(0.1, 1.2, 0.08)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="FrameLocoSill" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.2, 0.03, -0.33)
+[node name="HatchRim2" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-3.2, 1.7, -0.48)
 script = ExtResource("2_kit_block")
-size = Vector3(1.34, 0.06, 0.26)
-surface = ExtResource("19_concrete_flo")
-solid = false
-
-[node name="FrameWalkwayPanel" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.4, 1.1, -0.41)
-script = ExtResource("2_kit_block")
-size = Vector3(1, 2.2, 0.06)
+size = Vector3(1.2, 0.1, 0.08)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="FrameWalkwayFrameL" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.96, 1.2, -0.39)
+[node name="HatchRim3" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-3.2, 0.5, -0.48)
 script = ExtResource("2_kit_block")
-size = Vector3(0.1, 2.4, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameWalkwayFrameR" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-7.84, 1.2, -0.39)
-script = ExtResource("2_kit_block")
-size = Vector3(0.1, 2.4, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameWalkwayLintel" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.4, 2.45, -0.39)
-script = ExtResource("2_kit_block")
-size = Vector3(1.22, 0.1, 0.1)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameWalkwayInsetTop" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.4, 1.65, -0.386)
-script = ExtResource("2_kit_block")
-size = Vector3(0.72, 0.85, 0.02)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameWalkwayInsetLow" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.4, 0.62, -0.386)
-script = ExtResource("2_kit_block")
-size = Vector3(0.72, 0.85, 0.02)
-surface = ExtResource("5_wood")
-solid = false
-
-[node name="FrameWalkwayHandle" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.04, 1.05, -0.354)
-script = ExtResource("2_kit_block")
-size = Vector3(0.07, 0.11, 0.05)
+size = Vector3(1.2, 0.1, 0.08)
 surface = ExtResource("6_metal")
 solid = false
 
-[node name="FrameWalkwaySill" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-8.4, 0.03, -0.33)
+[node name="HatchWheel" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-3.2, 1.1, -0.53)
 script = ExtResource("2_kit_block")
-size = Vector3(1.24, 0.06, 0.26)
-surface = ExtResource("19_concrete_flo")
+size = Vector3(0.28, 0.28, 0.05)
+surface = ExtResource("6_metal")
 solid = false
+
+[node name="WalkwayLadder" parent="Interactables" instance=ExtResource("33_ladder")]
+position = Vector3(-8.4, 0, -0.22)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-9.4583, 1.5, 0.9375)
@@ -752,4 +686,4 @@ far = 60.0
 [node name="Horde0" parent="Enemies" instance=ExtResource("28_infected")]
 position = Vector3(1.1, 0.05, 0.5)
 rotation = Vector3(0, 1.39, 0)
-data = ExtResource("33_infected_bur")
+data = ExtResource("34_infected_bur")

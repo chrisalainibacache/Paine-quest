@@ -196,7 +196,29 @@ func _fire_one(used_weapon: WeaponData) -> bool:
         var point: Vector3 = target.get_aim_point() + Vector3(randf_range(-0.1, 0.1), randf_range(-0.15, 0.1), randf_range(-0.1, 0.1))
         var distance := origin.distance_to(point)
         target.take_hit(used_weapon.damage_at(distance), origin, point, used_weapon.stagger_chance)
+        if used_weapon.spread_degrees > 0.0:
+            _spread_hit(origin, point, used_weapon)
     return true
+
+## Perdigones: alcanza a los demás infectados dentro del cono, con el daño según su distancia.
+func _spread_hit(origin: Vector3, aim_point: Vector3, used_weapon: WeaponData) -> void:
+    var axis := aim_point - origin
+    axis.y = 0.0
+    if axis.length() < 0.01:
+        return
+    for enemy: Node3D in get_tree().get_nodes_in_group("enemies"):
+        if enemy == target or not enemy.is_alive():
+            continue
+        var to_enemy: Vector3 = enemy.get_aim_point() - origin
+        to_enemy.y = 0.0
+        var distance := to_enemy.length()
+        if distance < 0.01 or distance > used_weapon.max_range:
+            continue
+        if rad_to_deg(axis.angle_to(to_enemy)) > used_weapon.spread_degrees:
+            continue
+        if absf(enemy.global_position.y - player.global_position.y) > 1.3 or not _has_line_of_sight(origin, enemy.get_aim_point()):
+            continue
+        enemy.take_hit(used_weapon.damage_at(distance), origin, enemy.get_aim_point(), used_weapon.stagger_chance)
 
 ## Granada o cohete: vuela hasta el blanco (o hasta lo primero que choque) y explota.
 func _launch(origin: Vector3, used_weapon: WeaponData) -> void:

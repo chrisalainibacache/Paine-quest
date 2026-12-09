@@ -78,7 +78,13 @@ k.spawn("from_locomotive", (-3.2, 0.05, 0.3), (0, 1))
 k.spawn("from_walkway", (-7.6, 0.05, 0.6), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoWagon', (4.6, 0, 1.25), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel.', 'Leo: Hay que subirse al coche de pasajeros y cruzarlo por dentro.'])
-k.door_frame("FrameLoco", -3.2, -0.45, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
-k.door_frame("FrameWalkway", -8.4, -0.45, "x", width=1.0, wall_side=1, panel="metal", group="Interactables")
+# La locomotora está volcada: en su costado (el vientre) no cabe una puerta de casa. Se entra por una escotilla de mantención
+# y se sube por una escalera fija al convoy (antes eran marcos de puerta sueltos delante del casco).
+HZ = -0.46
+k.block("HatchPlate", "Interactables", (-3.2, 1.1, HZ), (1.0, 1.0, 0.06), "rust", solid=False)
+for i, (dx, dy, sx, sy) in enumerate(((-0.55, 0.0, 0.1, 1.2), (0.55, 0.0, 0.1, 1.2), (0.0, 0.6, 1.2, 0.1), (0.0, -0.6, 1.2, 0.1))):
+    k.block("HatchRim%d" % i, "Interactables", (-3.2 + dx, 1.1 + dy, HZ - 0.02), (sx, sy, 0.08), "metal", solid=False)
+k.block("HatchWheel", "Interactables", (-3.2, 1.1, HZ - 0.07), (0.28, 0.28, 0.05), "metal", solid=False)
+k.prop("WalkwayLadder", "Interactables", "ladder", (-8.4, 0.0, -0.22))
 k.save(REPO + "/levels/tracks/derailed_train.tscn")
 print("derailed ok")

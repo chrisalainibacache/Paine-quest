@@ -99,9 +99,21 @@ static func death_gore(zombie: Node3D, hit_point: Vector3, from_position: Vector
     if parts.is_empty():
         return
     zombie.set_meta("gibbed", true)
-    for part_name in parts:
-        _gib(zombie, skeleton, part_name, push)
+    # Una parte por cuadro: varias a la vez congelaban el celular (cada una reconstruye la malla).
+    for i in parts.size():
+        if i == 0:
+            _gib(zombie, skeleton, parts[i], push)
+        else:
+            zombie.get_tree().create_timer(0.15 * i).timeout.connect(_gib_later.bind(zombie, parts[i], push))
     BloodBurst.spawn(zombie.get_parent(), hit_point, push * -1.0 + Vector3.UP, 3.0)
+
+
+static func _gib_later(zombie: Node3D, part_name: String, push: Vector3) -> void:
+    if not is_instance_valid(zombie) or not zombie.is_inside_tree():
+        return
+    var skeleton := _skeleton(zombie)
+    if skeleton != null:
+        _gib(zombie, skeleton, part_name, push)
 
 
 ## Separa del cuerpo la parte que cuelga del hueso `root_bone` y la lanza como un objeto con física.
@@ -126,10 +138,15 @@ static func _gib(zombie: Node3D, skeleton: Skeleton3D, root_bone: String, push: 
         var per := bones.size() / verts.size()
         var inside := PackedFloat32Array()
         inside.resize(verts.size())
+        # Tabla «índice de la piel -> ¿es del miembro?»: se calcula una vez (antes se buscaba el hueso por nombre en cada vértice: lentísimo en el celular).
+        var in_part := PackedByteArray()
+        in_part.resize(mi.skin.get_bind_count())
+        for b in in_part.size():
+            in_part[b] = 1 if subtree.has(_bind_bone(mi, skeleton, b)) else 0
         for v in verts.size():
             for k in per:
-                var bone_index := _bind_bone(mi, skeleton, bones[v * per + k])
-                if subtree.has(bone_index):
+                var bind_index := bones[v * per + k]
+                if bind_index < in_part.size() and in_part[bind_index] == 1:
                     inside[v] += weights[v * per + k]
         var kept := PackedInt32Array()
         var cut := PackedInt32Array()

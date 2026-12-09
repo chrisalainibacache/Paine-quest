@@ -40,6 +40,8 @@ func _ready() -> void:
     $HUD.inventory_requested.connect(func() -> void: $InventoryMenu.open(player))
     $HUD.retry_requested.connect(retry)
     $HUD.rewarded_continue_requested.connect(continue_after_reward)
+    $HUD.restart_requested.connect(restart_game)
+    $HUD.title_requested.connect(back_to_title)
     loader.setup($World, player, leo, $Fade/Black)
     await loader.enter_first_room()
     SESSION_RESUME.apply_pending(player, room, $InventoryMenu)
@@ -58,6 +60,21 @@ func retry() -> void:
         GameState.new_game()
     get_tree().paused = false
     get_tree().reload_current_scene()
+
+
+## Tras morir: empieza la partida desde el principio (sin guardado).
+func restart_game() -> void:
+    SESSION_RESUME.clear_session()
+    GameState.new_game()
+    get_tree().paused = false
+    get_tree().reload_current_scene()
+
+
+## Tras morir: sale al menú principal.
+func back_to_title() -> void:
+    SESSION_RESUME.clear_session()
+    get_tree().paused = false
+    get_tree().change_scene_to_file("res://ui/title/title_screen.tscn")
 
 
 ## Tras ver un anuncio con recompensa: sigue en la MISMA sala (por su entrada), con la

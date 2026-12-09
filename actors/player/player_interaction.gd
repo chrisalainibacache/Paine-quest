@@ -92,7 +92,7 @@ func _find_focus() -> Interactable:
         var angle := 0.0 if distance < CLOSE_DISTANCE else forward.angle_to(to_target)
         if angle > FACING_ANGLE:
             continue
-        var score := distance + angle * 0.6 + target.focus_penalty
+        var score := distance + angle * 0.6 + target.focus_cost()
         if score < best_score:
             best_score = score
             best = target

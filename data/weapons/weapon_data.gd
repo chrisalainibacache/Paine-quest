@@ -25,6 +25,10 @@ extends Resource
 ## Balas por toque de DISPARAR (ráfaga del fusil).
 @export var burst: int = 1
 
+## Dispersión en cono (escopeta): medio ángulo en grados en que el disparo alcanza
+## a todos los infectados agrupados, no solo al apuntado (0 = bala simple).
+@export_range(0.0, 45.0) var spread_degrees: float = 0.0
+
 @export_group("Explosivo")
 ## Radio de la explosión (0 = bala normal). El daño baja hacia el borde.
 @export var explosive_radius: float = 0.0

@@ -6,7 +6,7 @@ extends Interactable
 
 func _init() -> void:
     # Cerca de una nota, un ítem o una puerta, esos mandan sobre "examinar".
-    focus_penalty = 0.7
+    focus_penalty = 1.1
 
 
 func interact(_player: Player) -> void:
