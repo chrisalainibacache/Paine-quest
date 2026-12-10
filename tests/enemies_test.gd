@@ -26,6 +26,7 @@ func _run() -> void:
     await _ambush()
     await _rise_clumsy()
     await _wounds_cap()
+    await _blood_pool()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -414,3 +415,34 @@ func _wounds_cap() -> void:
         zombie.queue_free()
         await _frames(2)
     GraphicsSettings.set_modern(before)
+
+
+## Z12: el chorro de sangre sale de un pool de 4 emisores por sala (no uno por infectado ni uno por tiro).
+func _blood_pool() -> void:
+    var room := Node3D.new()
+    stage.add_child(room)
+    var zombies: Array[Infected] = []
+    for i in 3:
+        var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+        room.add_child(zombie)
+        zombie.set_physics_process(false)
+        zombie.global_position = ORIGIN + Vector3(i * 2.0, 0.05, 50)
+        zombie.health = 999
+        zombies.append(zombie)
+    await _frames(2)
+    for k in 5:
+        for zombie in zombies:
+            zombie.take_hit(1, zombie.global_position + Vector3(0, 1.2, 4), zombie.global_position + Vector3(0, 1.1 + 0.4 * (k % 2), 0.1), 0.0)
+    var emitters := 0
+    var emitting := 0
+    for child in room.get_children():
+        if child is BloodBurst:
+            emitters += 1
+            if (child as BloodBurst).emitting:
+                emitting += 1
+    _check(emitters == 4, "chorros: 15 tiros a 3 infectados usan solo 4 emisores en la sala (%d)" % emitters)
+    _check(emitting >= 1, "chorros: los emisores del pool están disparando")
+    var first := room.get_child(3) as BloodBurst
+    _check(first != null and first.amount == 12 and absf(first.lifetime - 0.35) < 0.001, "chorros: 12 partículas y 0,35 s")
+    room.queue_free()
+    await _frames(2)

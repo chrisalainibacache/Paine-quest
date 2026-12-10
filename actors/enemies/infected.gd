@@ -335,7 +335,7 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
     _last_hit = hit_point
     _last_from = from_position
     _last_damage = damage
-    BloodBurst.spawn(get_parent(), hit_point, hit_point - from_position, 1.0 + minf(float(damage) * 0.25, 2.0))
+    BloodBurst.spurt(get_parent(), hit_point, hit_point - from_position, hit_point.y - global_position.y > 1.45)  # chorro del pool de la sala (Z12)
     InfectedGore.wound(self, hit_point, from_position)  # GORE: herida en el cuerpo donde pegó el tiro
     Sfx.play("hit", hit_point, -2.0)
     if health <= 0:
