@@ -78,7 +78,7 @@ for path in sorted(glob.glob(ROOT + "/levels/*/*.tscn")):
             for s in strs(p["lock_id"]):
                 if s:
                     produce["unlocked:" + s].append(where + "(puerta)")
-        for key in ("required_flag", "required_flags"):
+        for key in ("required_flag", "required_flags", "appear_flag"):
             if key in p:
                 for s in strs(p[key]):
                     if s:

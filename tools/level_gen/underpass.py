@@ -4,7 +4,8 @@ from roomkit import *
 T = "res://levels/tracks/%s.tscn"
 # Paso bajo nivel en apagón: solo la linterna de Isabella y una luz roja de
 # emergencia al fondo. Infectados rápidos.
-k = Kit("Underpass", "Paso bajo nivel", dark=True, ambience="underpass")
+INTRO = ['Arriba, sobre el techo del paso, algo enorme camina. Con cada paso cae polvo.', 'Leo: Corre, Isabella. No es para pelear.']
+k = Kit("Underpass", "Paso bajo nivel", dark=True, intro=INTRO, ambience="underpass")
 k.env((0.02, 0.02, 0.03), (0.3, 0.31, 0.38), 0.75, (0.05, 0.05, 0.065), 0.05)
 X0, X1, Z0, Z1, H = -7.0, 7.0, -1.8, 1.8, 2.8
 k.shell(X0, X1, Z0, Z1, H, floor="concrete_floor", wall="concrete_wall", ceiling="concrete_wall", wainscot="tiles_wall")
@@ -36,7 +37,13 @@ k.reserve((0.0, 0, -1.3))   # antes aquí había un punto de examinar sin objeto
 k.infected("RunnerA", (2.2, 0.05, 0.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("RunnerB", (5.2, 0.05, -0.8), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Lying", (-2.6, 0.05, -0.6), yaw=0.2, state="lying", kind="infected_police")
+# Estallido 2: al cruzar la mitad del paso aparecen dos más a la espalda de Isabella (zona invisible que marca la bandera).
+k.flag_zone("MidZone", (0.0, 1.0, 0.0), (0.6, 2.0, 3.6), "zone:underpass_mid")
+k.infected("Ambush0", (-4.8, 0.05, -0.6), yaw=-math.pi / 2, kind="infected_fast", appear_flag="zone:underpass_mid")
+k.infected("Ambush1", (-4.8, 0.05, 0.7), yaw=-math.pi / 2, kind="infected_pale", appear_flag="zone:underpass_mid")
 k.infected("Body", (4.3, 0.05, 1.2), yaw=2.6, state="corpse", kind="infected_burnt")
+# O9: mochila junto al estallido, hacia la salida, con balas para lo que se gastó.
+k.bag("BurstBag", (5.9, 0.0, -1.35), "supply_underpass_burst", ["ammo_9mm", "ammo_shells"], [10, 4], "mochila", yaw=0.3)
 # Cámaras: tres tramos del túnel.
 k.camera("West", (-4.7, 1.4, 0.0), (4.6, 2.8, 3.6), (-2.0, 2.5, 1.5), (-6.5, 0.4, -0.4), fov=64)
 k.camera("Middle", (0.0, 1.4, 0.0), (4.8, 2.8, 3.6), (-2.6, 2.5, -1.5), (2.8, 0.4, 0.4), fov=64)

@@ -399,6 +399,16 @@ class Kit:
         self.s.node(name, "Node3D", "Interactables", position=v3(pos))
         return "Interactables/" + name
 
+    def bag(self, name, pos, puzzle, items, counts, kind="bolso", yaw=0.0):
+        """Bolso o mochila de munición junto a un estallido (tools/level_gen/bags.py). `pos` con y en el piso."""
+        import bags
+        bags.add_bag(self.s, name, pos, puzzle, items, counts, kind, yaw)
+
+    def flag_zone(self, name, center, size, flag):
+        """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag` (dispara infectados con appear_flag)."""
+        self.s.node(name, "Area3D", ".", position=v3(center), script=self.s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag)
+        self.s.node("Zone", "CollisionShape3D", name, shape=self.s.subres("BoxShape3D", {"size": v3(size)}))
+
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)
 

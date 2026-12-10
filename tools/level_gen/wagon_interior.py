@@ -44,16 +44,23 @@ k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", it
 # Arma nueva del capítulo: el Mauser del carabinero, sobre el portaequipaje encima de su asiento (él quedó sentado, muerto).
 k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
 with k.untracked():
-    k.pickup("MauserAmmo", (-4.0, 0.47, 1.15), "ammo_9mm", 20, rot=(0, 0.3, 0))
+    k.pickup("MauserAmmo", (-4.2, 0.0, 0.55), "ammo_9mm", 20, rot=(0, 0.3, 0))
 k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.6, reach=1.3)
 k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones."], reach=1.0)
 # Infectados.
 k.infected("Lying", (0.2, 0.05, 0.0), yaw=1.57, state="lying", kind="infected_burnt")
 k.infected("Standing", (5.7, 0.05, 0.0), yaw=math.pi / 2, kind="infected_pale")
 k.infected("Seated", (-5.5, 0.05, 0.9), yaw=0.3, state="corpse")
+# Estallido 1: al sacar la llave del estuche suben tres infectados por el extremo este (el coche es angosto: no más).
+_BURST = "puzzle:cap2_tool_case:container_searched"
+k.story_beat("StoryEstallido", ["Golpes en las ventanas. Están subiendo al coche."], requires_flag=_BURST, once_flag="beat:estallido_coche", play_now=True)
+for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infected_worker"), (4.6, 0.0, "infected_pale")]):
+    k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=math.pi / 2, kind=_kind, appear_flag=_BURST)
 # El sargento Rojas (el cadáver sentado): homenaje; Interactables, no toca el fondo.
 with k.untracked():
     k.examine("RojasLook", (-5.0, 0, 0.5), ["Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.", "Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.", "Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»"], reach=1.2)
+# O9: bolso junto al estallido (en el hueco de los asientos arrancados), con balas para lo que se gastó.
+k.bag("BurstBag", (1.1, 0.0, 1.2), "supply_wagon_burst", ["ammo_9mm"], [15], "bolso", yaw=0.6)
 # Cámaras: tres tramos del pasillo.
 k.camera("West", (-4.7, 1.25, 0.0), (4.6, 2.5, 2.7), (-2.0, 2.2, 1.05), (-6.5, 0.5, -0.3), fov=64)
 k.camera("Middle", (0.0, 1.25, 0.0), (4.8, 2.5, 2.7), (-2.6, 2.2, -1.05), (2.6, 0.5, 0.3), fov=64)

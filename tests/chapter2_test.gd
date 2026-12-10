@@ -11,6 +11,7 @@ const ROOMS := ["track_north", "derailed_train", "sala_locomotora", "wagon_inter
 func _run() -> void:
     GameState.new_game()
     _no_puzzles()
+    _ambushes()
     _reachability()
     _exit_is_free()
     _finish()
@@ -63,6 +64,27 @@ func _no_puzzles() -> void:
     _check(mauser.item.id == "mauser" and mauser.position.y > 1.9, "el Mauser está sobre el portaequipaje, a la vista")
     _check(wagon.get_node("Enemies/Seated").start_state == "corpse", "el carabinero muerto sigue sentado bajo su Mauser")
     wagon.free()
+
+
+## Emboscadas: 3 infectados en el coche al sacar la llave del estuche; 2 en el paso bajo nivel al cruzar la mitad.
+func _ambushes() -> void:
+    var wagon := _room("wagon_interior")
+    var burst := "puzzle:cap2_tool_case:container_searched"
+    var n := 0
+    for e in wagon.get_node("Enemies").get_children():
+        if e.appear_flag == burst:
+            n += 1
+    _check(n == 3, "coche: 3 infectados esperan la llave del estuche (hay %d)" % n)
+    _check(wagon.get_node("StoryEstallido").play_now and wagon.get_node("StoryEstallido").requires_flag == burst, "coche: el texto del estallido suena al sacar la llave")
+    wagon.free()
+    var under := _room("underpass")
+    var zone: Area3D = under.get_node("MidZone")
+    n = 0
+    for e in under.get_node("Enemies").get_children():
+        if e.appear_flag == zone.sets_flag:
+            n += 1
+    _check(n == 2 and not zone.sets_flag.is_empty(), "paso bajo nivel: 2 infectados aparecen al cruzar la mitad (hay %d)" % n)
+    under.free()
 
 
 ## Recorre el grafo sin ningún objeto: las puertas de un solo lado y las que piden llave están cerradas hasta ganar el acceso.
