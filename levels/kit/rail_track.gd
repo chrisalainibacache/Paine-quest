@@ -41,12 +41,13 @@ func _rebuild() -> void:
     steel.metallic = 0.35
     steel.roughness = 0.7
 
-    # Balasto: lecho de piedra chancada con hombros inclinados, más ancho que los durmientes.
-    _add_box(Vector3(length, 0.16, GAUGE + 1.5), Vector3(0.0, 0.07, 0.0), BALLAST)
-    _add_box(Vector3(length, 0.07, GAUGE + 2.5), Vector3(0.0, 0.035, 0.0), BALLAST)
+    # Balasto casi a ras del piso: la vía no tiene choque (se camina por encima), así que todo va bajo
+    # para que los pies de Isabella y de los infectados no se hundan en la piedra ni en los rieles.
+    _add_box(Vector3(length, 0.04, GAUGE + 1.5), Vector3(0.0, 0.02, 0.0), BALLAST)
+    _add_box(Vector3(length, 0.02, GAUGE + 2.5), Vector3(0.0, 0.01, 0.0), BALLAST)
 
     var sleeper := BoxMesh.new()
-    sleeper.size = Vector3(0.24, 0.13, GAUGE + 0.9)
+    sleeper.size = Vector3(0.24, 0.06, GAUGE + 0.9)
     var plate := BoxMesh.new()
     plate.size = Vector3(0.2, 0.025, 0.2)
     var multimesh := MultiMesh.new()
@@ -62,12 +63,12 @@ func _rebuild() -> void:
         var x := -length * 0.5 + (i + 0.5) * SLEEPER_STEP
         # Desorden: durmientes viejos, hundidos y girados a distinto grado.
         var jitter := sin(i * 12.9898) * 0.05
-        var sink := 0.02 * sin(i * 4.7)
+        var sink := 0.008 * sin(i * 4.7)
         var basis := Basis(Vector3.UP, jitter)
-        multimesh.set_instance_transform(i, Transform3D(basis, Vector3(x, 0.14 + sink, jitter * 0.6)))
+        multimesh.set_instance_transform(i, Transform3D(basis, Vector3(x, 0.03 + sink, jitter * 0.6)))
         for k in 2:
             var side := -1.0 if k == 0 else 1.0
-            plates.set_instance_transform(i * 2 + k, Transform3D(basis, Vector3(x, 0.215 + sink, side * GAUGE * 0.5 + jitter * 0.6)))
+            plates.set_instance_transform(i * 2 + k, Transform3D(basis, Vector3(x, 0.07 + sink, side * GAUGE * 0.5 + jitter * 0.6)))
     var sleepers := MultiMeshInstance3D.new()
     sleepers.multimesh = multimesh
     sleepers.material_override = sleeper_material
@@ -84,9 +85,10 @@ func _rebuild() -> void:
     worn.roughness = 0.38
     for side in [-1.0, 1.0]:
         var z: float = side * GAUGE * 0.5
-        _add_box(Vector3(length, 0.03, 0.15), Vector3(0.0, 0.24, z), steel)
-        _add_box(Vector3(length, 0.12, 0.045), Vector3(0.0, 0.315, z), steel)
-        _add_box(Vector3(length, 0.05, 0.085), Vector3(0.0, 0.4, z), worn)
+        # Riel de 0,15 m sobre el piso (hongo arriba): bajo, para que el paso no lo atraviese a la vista.
+        _add_box(Vector3(length, 0.02, 0.15), Vector3(0.0, 0.07, z), steel)
+        _add_box(Vector3(length, 0.05, 0.045), Vector3(0.0, 0.105, z), steel)
+        _add_box(Vector3(length, 0.02, 0.085), Vector3(0.0, 0.14, z), worn)
 
 
 func _add_box(size: Vector3, pos: Vector3, material: Material) -> void:

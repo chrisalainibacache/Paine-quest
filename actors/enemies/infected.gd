@@ -529,6 +529,7 @@ func _die() -> void:
     _enter(State.DEAD)
     remove_from_group("enemies")
     collision_layer = 0
+    collision_mask = 1  # muerto: solo choca con el piso; Isabella ya no lo empuja ni lo arrastra
     GameState.set_flag(_dead_flag())
     _play_death_sound()
     died.emit(self)
@@ -540,6 +541,7 @@ func _lie_dead() -> void:
     state = State.DEAD
     remove_from_group("enemies")
     collision_layer = 0
+    collision_mask = 1
     if _thrower != null:
         _thrower.hide_prop()
     var posed := _skeleton_of_model()
