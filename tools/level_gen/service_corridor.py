@@ -61,6 +61,12 @@ k.leo_hint("LeoLocker", (-2.0, 0, 0.3), [
     "Leo: Ese casillero dice H. SOTO. Era de don Héctor, el guardia.",
     "Leo: Rosa le dejó un papel sobre la caja fuerte de la boletería. Ahí dice cuál es la clave.",
     "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712."], show_if="found:pistol", hide_if="puzzle:station_locker:container_searched")
+# Hernán (chaqueta de trabajo), gente viva que huye: con la pistola ya encontrada, al cruzar el centro del pasillo sale corriendo desde el
+# fondo (el extremo de la bodega) hacia el andén. Su cadáver aparece en el tren descarrilado (capítulo 2). Pasa sin bloquear a Isabella.
+k.flag_zone("ZoneHernan", (-0.6, 1.0, 0.0), (1.2, 2.0, 2.0), "zone:hernan_corridor")
+k.runner("Hernan", "brute", [(5.2, 0.05, -0.45), (-5.4, 0.05, -0.25), (-7.2, 0.05, -0.25)],
+         ["¿Vio a una mujer de abrigo rojo? ¡Es mi esposa! ¡Venía en el tren de las 6:30!", "¡Tengo que encontrarla!", "Isabella: ¡Espere! ¡Por ahí no!"],
+         "zone:hernan_corridor", "seen:hernan_runs", requires_flag="found:pistol", cloth={"Tank_Grey": (0.28, 0.36, 0.25)})
 # Un solo infectado común finge estar muerto; el resto es vestigio ambiental.
 k.infected("Lying", (1.2, 0.05, 0.25), yaw=1.3, state="lying", kind="infected_police")
 # Calcomanías.

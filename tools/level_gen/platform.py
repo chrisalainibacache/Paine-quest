@@ -172,6 +172,15 @@ s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.
        lock_id='"station_shortcut_1"', one_way="true", one_way_origin="false",
        locked_text='"El portón al andén sur. Está trancado con una barra por el otro lado."', metal_door="true")
 
+# --- Don Arturo (terno gris y maletín), gente viva que huye: apenas Isabella se mueve cerca del inicio sale de la sala de espera,
+# cruza el andén, baja a la vía y se mete al túnel este. Dice su grito sin bloquear (Dialogue.shout); el cadáver aparece en track_north.
+from roomkit import add_flag_zone, add_runner
+add_flag_zone(s, "ZoneArturo", (-3.0, 1.0, 3.0), (1.6, 2.0, 3.4), "zone:arturo_platform")
+add_runner(s, "Arturo", "office_worker", [(3.0, 0.05, 5.1), (3.6, 0.05, 3.2), (5.6, 0.05, 0.4), (6.5, 0.05, -1.0), (6.9, -1.0, -2.6), (10.5, -1.0, -3.3)],
+           ["¡Sal de aquí, niña! ¡Vienen por la vía, son un montón!"], "zone:arturo_platform", "seen:arturo_runs",
+           after_sfx="hurt", after_pitch=1.8, after_lines=["Leo: No lo sigas, Isabella. Ese grito ya no era de él."],
+           cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True)
+
 # --- Puntos de aparición -------------------------------------------------
 s.node("Spawns", "Node3D", ".")
 s.node("start", "Marker3D", "Spawns", position=v3((-5.0, 0.05, 3.0)), rotation=v3((0, -math.pi / 2, 0)))

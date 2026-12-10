@@ -43,6 +43,14 @@ k.door("ToUnderpass", (X1 - 0.6, 0, 1.6), T % "underpass", "from_convoy", key="e
 k.door("ToShed", (3.0, 0, 3.1), T % "galpon_carga", "from_convoy", prompt="ENTRAR", reach=1.3, marker="GALPÓN DE CARGA")
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
+# La muchacha del uniforme escolar (gente viva que huye): a la mitad de la sala sale corriendo desde el este hacia Paine, en sentido contrario a
+# Isabella, y se pierde por el túnel oeste. 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella.
+k.flag_zone("ZoneMuchacha", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
+k.runner("Muchacha", "woman", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.2), (-4.0, 0.05, 0.2), (-12.8, 0.05, 0.9)],
+         ["¡No vayas a Buin! ¡Allá los juntan a todos en el andén!", "¡No dejes que te muerdan! ¡No dejes que te—!"],
+         "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Venía de Buin. Corría como si algo la siguiera."],
+         chaser_flag="chase:muchacha", speed=5.0, cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)})
+k.infected("Chaser", (12.2, 0.05, 1.8), yaw=-math.pi / 2, kind="infected_fast", appear_flag="chase:muchacha")
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Feeding", (9.6, 0.05, 0.4), yaw=-2.0, state="feeding", kind="infected_worker")

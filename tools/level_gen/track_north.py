@@ -97,6 +97,12 @@ k.infected("Walker", (3.0, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_police")
 k.infected("Runner", (5.4, 0.05, 1.3), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Body1", (0.4, 0.05, 1.9), yaw=0.8, state="corpse", kind="infected_burnt")
 k.infected("Body2", (2.2, 0.05, 2.5), yaw=2.4, state="corpse")
+# Don Arturo, el del andén norte: boca abajo entre los durmientes, con su maletín (el cadáver es del capítulo 2; el grito se oyó en el capítulo 1).
+with k.untracked():
+    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)})
+    k.block("ArturoCase", "Interactables", (-1.75, 0.09, -0.45), (0.42, 0.13, 0.3), "wood", solid=False, rot=(0, 0.5, 0))
+    k.examine("ArturoLook", (-2.3, 0, -0.1), ["Un hombre de terno, boca abajo entre los durmientes. Todavía aprieta un maletín.",
+                                              "Es el que gritó en el andén. Corrió hacia el lado equivocado."], reach=1.3)
 # Cámaras.
 k.camera("West", (-4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (1.6, 3.2, 3.1), (-6.5, 0.3, -1.0), fov=58)
 k.camera("East", (4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (-1.6, 3.2, 3.1), (6.5, 0.5, -0.4), fov=58)

@@ -71,6 +71,15 @@ k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tr
 k.infected("Heavy", (-0.5, 0.05, 1.5), yaw=-math.pi / 2, state="feeding", heavy=True)
 k.infected("Lying", (-4.6, 0.05, 0.4), yaw=1.0, state="lying", kind="infected_pale")
 k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_worker")
+# Escena de Hernán junto a la puerta del coche: su cadáver (misma chaqueta que cuando huyó) con una foto en la mano, el celular con la pantalla
+# trizada entre los dos y, a 2 m, su esposa de abrigo rojo, infectada, fingiéndose muerta: se levanta cuando Isabella se acerca a leer el celular.
+with k.untracked():
+    k.infected("Hernan", (-10.9, 0.05, 3.5), yaw=0.6, state="corpse", kind="infected_laborer", cloth={"Tank_Grey": (0.28, 0.36, 0.25)})
+    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre del pasillo de servicio. Tiene una mordida en el cuello y una foto en la mano: él y una mujer de abrigo rojo.",
+                                              "Leo: La encontró, Isabella."], reach=1.3)
+    k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
+    k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.0)
+    k.infected("Esposa", (-8.1, 0.05, 3.9), yaw=-1.2, state="lying", kind="infected_woman", cloth={"Blouse": (0.75, 0.06, 0.06)})
 # Cámaras (tres franjas; el plan definitivo lo calcula tools/plan_cameras.gd).
 k.camera("West", (-8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (-12.0, 4.8, 3.6), (-6.0, 0.4, 0.8), fov=58)
 k.camera("Mid", (0.0, 1.5, 0.4), (8.8, 3.0, 11.2), (-4.0, 4.8, 3.6), (3.0, 0.4, 0.8), fov=58)
