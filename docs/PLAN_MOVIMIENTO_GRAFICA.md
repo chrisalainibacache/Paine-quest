@@ -75,11 +75,142 @@ Archivos: `actors/player/player_combat.gd` (efectos de disparo), escena nueva `u
 | G5 | **Objetos legibles:** los bolsos de munición (O9, los hace S2) usan el destello que ya existe en los pickups (`Pickup.FLASH_PERIOD`). Revisar las puertas que marca `tools/audit_doors.gd` en los capítulos 1 y 2 y dibujar marco en `Interactables` donde de verdad no se vea. | | Capturas. |
 | G1 | **Al final de todo:** re-render de `banos`, `storeroom`, `track_north` y `wagon_interior`, más todas las salas que S1, S2 o S4 hayan cambiado en geometría prerenderizada, y primer fondo de `galpon_carga`. Con `tools/prerender/run_all.sh`. Ese script hace `git commit` sin filtrar rutas: **antes de lanzarlo, no puede quedar nada staged**. | | `check_bg.py` OK y capturas. |
 
+## 3b. Agente S5 (Sonnet) — Mordidos que hablan («moribundos») y milicia
+
+Pedido de Chris: 2 o 3 personas mordidas que todavía son gente. Hablan con Isabella como cualquier persona y mueren.
+Un rato después se levantan como infectados. **Va después de S4b**, porque se levantan con la caída torpe de Z10.
+
+**Nombre:** en el juego ya no hay «carabineros». Se dice **milicia** («miliciano», «sargento de la milicia»), y el parche del uniforme dice `MILICIA` (Opus ya lo cambió en `corpse_gear.gd`).
+Cambiar todo texto que se ve en pantalla: `display_name` de `corpse_carabinero.tres` → «Miliciano», exámenes, pistas de Leo, notas y `ui/options/solucion_texto.gd`.
+Los ids internos (`corpse_carabinero`, `carabinero_notebook`, nombres de nodos) **se quedan como están**, para no romper partidas guardadas ni pruebas.
+
+### Motor
+- Nuevo `start_state = "dying"` en `infected.gd`. Mientras está así:
+  - no ataca, no persigue y no recibe daño (sin hurtbox);
+  - su IA está apagada y los demás infectados lo ignoran;
+  - respira: el pecho sube y baja a 0,35 Hz, de forma sutil;
+  - cada 6–10 s tose (reutilizar un audio existente con el pitch más alto);
+  - tiene la piel más gris y la herida visible (Z11).
+- La lógica va en un componente aparte: `actors/enemies/dying_survivor.gd`, hijo del infectado, como los otros `*_kit.gd`. `infected.gd` ya pasa de 600 líneas: ahí solo se agrega el estado y un método público `turn()`, que hace la caída torpe de Z10, gruñe y lo pone en `CHASE`.
+- La interacción (prompt **HABLAR**) dice `lines` con `Dialogue.say` y bloquea a Isabella como `voice_door`. Después hace esto:
+  1. entrega `gives_item` (si hay) y marca `gives_flag`;
+  2. dice `death_lines`;
+  3. la cabeza cae hacia adelante en 1,5 s;
+  4. marca `talked:<id>`;
+  5. empieza a contar `rise_after_s`.
+- Al terminar ese tiempo, o al activarse `rise_flag`, llama a `turn()`. **`rise_flag` solo cuenta si ya habló.** Si no ha hablado, sigue vivo aunque estalle la emboscada, porque nunca se puede perder el arma que entrega.
+- Al volver a cargar la sala:
+  - si tiene `talked:<id>` y no está muerto (ya pasó el tiempo), aparece como infectado en `lying` (se hace el muerto y se levanta al acercarse);
+  - si no habló, sigue moribundo, sin apuro.
+- Nunca en salas seguras (con máquina de escribir): `Scene.save` borra los infectados vivos.
+- `roomkit.py`: `k.dying(name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="", rise_after_s=20.0, rise_flag="")`. La pista de Leo va aparte con `hide_if="talked:<id>"`.
+- Pruebas en `enemies_test.gd`:
+  - no recibe daño antes de hablar;
+  - hablar entrega el ítem una sola vez;
+  - `rise_flag` sin haber hablado no lo levanta;
+  - con haber hablado, se levanta y persigue;
+  - al recargar la sala aparece en `lying`.
+
+### Los tres (textos finales, tal cual)
+
+**1. Cabo Fuentes — bodega (`storeroom.py`, capítulo 1).** Reemplaza al cadáver `Carabinero` y a `CorpseShotgun`. Usa el mismo modelo y el mismo equipo, con el parche MILICIA, en pose `sit_wall`.
+`gives_item="shotgun"`, `gives_flag="found:shotgun"` (mismo flag de hoy: no cambia la progresión). `rise_flag` = bandera del cajón (`_BURST`) y `rise_after_s=25`. Se quitan los exámenes `CarabineroLook` y el `look_text` del cuerpo.
+```
+(Un hombre de uniforme, sentado contra la pared. Respira con un silbido. Tiene el cuello envuelto en un trapo rojo.)
+Fuentes: No se acerque tanto, señorita. Me mordieron subiendo al andén.
+Fuentes: A mí ya no me miran. Saben que soy de ellos.
+Fuentes: El sargento Rojas se quedó en el tren volcado, con los heridos. Si lo ve… dígale que llegué a Paine.
+Fuentes: Tome la escopeta. Quedan cinco cartuchos.
+Fuentes: Y si me levanto, no me hable. A la cabeza.
+```
+`death_lines`:
+```
+Isabella: ¿Cabo?
+No contesta. El pecho ya no se mueve.
+Leo: Aléjate de él, Isabella. Ahora.
+```
+Pista de Leo junto a él: `Leo: Huele a sangre fresca. Ese hombre todavía respira.` / `Leo: Háblale. Y cuando se calle, aléjate.`
+`LeoKey`, tercera línea: `Leo: Registra el cajón de la mesa: ahí está la llave del candado. Y el hombre del rincón todavía respira.`
+
+Libreta del cabo (`carabinero_notebook.tres`). La línea de tiempo pasa a la noche, porque llega vivo poco antes que Isabella:
+```
+Viernes, 6:50. Llamado del tren 6:30: incidente en el coche 3. Salimos de Buin a pie por la vía, el sargento Rojas y yo.
+
+8:20. El tren está volcado en el desvío, antes de Linderos. Nos quedamos con los heridos todo el día. No llegó nadie.
+```
+```
+22:30. Rojas me mandó a Paine a pedir ayuda.
+
+Algo me siguió por la vía. Alto. Mucho más alto que un hombre. No corría. Cada vez que me daba vuelta estaba un poco más cerca.
+```
+```
+Uno me mordió subiendo al andén. Llegué a la bodega. Aquí hay un guardia tapado con una frazada. No se mueve.
+
+Me quedan cinco cartuchos.
+
+— Cabo Fuentes, Milicia de Buin
+```
+Diario de Raúl (`stationmaster_diary.tres`): la página 1 no cambia. La página 2:
+```
+En la noche llegó un miliciano desde la vía, mordido en el cuello. Se sentó en el suelo de la bodega, abrazado a su escopeta, y no quiso que lo tocáramos.
+
+Le puse candado a la reja de la rampa para que no suban más desde la vía. La llave está en el cajón de esta mesa.
+```
+Página 3 (la última frase cambia):
+```
+Don Héctor se está moviendo debajo de la frazada.
+
+Le hablo y no contesta. Se le oyen los dientes.
+
+Si alguien lee esto: el miliciano tiene una escopeta. Pídasela mientras pueda hablar. La llave está en el cajón. Yo no alcan
+
+(La letra se corta. Una raya de lápiz cruza la hoja hasta el borde.)
+```
+
+**2. Sargento Rojas — coche de pasajeros (`wagon_interior.py`, capítulo 2).** Reemplaza al cadáver `Seated` y al examen `RojasLook` de S2. Lleva el modelo de miliciano, sentado.
+No entrega nada: el Mauser sigue en el portaequipaje. `rise_flag` = bandera del estuche (estallido 1), así que se levanta junto con los de las ventanas. `rise_after_s=40`.
+```
+(Un sargento de la milicia, sentado en un asiento del coche. Tiene la mano vendada y negra hasta el codo.)
+Rojas: ¿Usted viene de Paine? ¿Llegó Fuentes?
+Isabella: Llegó, sargento. Llegó.
+Rojas: Bien… Mi Mauser está arriba, en el portaequipaje. Lléveselo. Usa las mismas balas que su pistola.
+Rojas: Lo alto que siguió a Fuentes anda por el patio del desvío. No lo enfrente. Corra.
+```
+`death_lines`:
+```
+Rojas cierra los ojos. Por un momento parece dormido.
+Leo: Toma el arma, Isabella. Rápido.
+```
+`LeoMauser`, primera línea: `Leo: El sargento dejó su arma arriba, en el portaequipaje.`
+
+**3. Don Lucho, guardavías — cuarto de drenaje (`cuarto_drenaje.py`, capítulo 2).** Está tendido junto a la escotilla, con chaleco naranjo (modelo de infectado civil con tinte naranjo en el torso; si no se puede, uno civil sin tinte).
+`gives_item` = munición 9 mm, 15 balas (ítem de munición que ya exista). `rise_after_s=8`: se levanta casi al tiro y hay pelea antes de bajar.
+Antes, revisar que `cuarto_drenaje` **no** sea sala segura. Si lo es, ponerlo en la sala anterior del recorrido y anotarlo en §5.
+```
+(Un hombre con chaleco naranjo de la vía, tendido junto a la escotilla. Se aprieta una pierna mordida.)
+Lucho: No baje todavía, niña. Escuche.
+Lucho: Abajo, en el paso, se cortó la luz. Arriba camina algo grande. Usted corra derecho y no pare.
+Lucho: En mi bolso quedan balas. Lléveselas. Yo ya no las voy a ocupar.
+```
+`death_lines`:
+```
+Don Lucho suelta la pierna. Se queda mirando el techo.
+Leo: Isabella… se está moviendo de nuevo.
+```
+La pista de Leo de §3.2-E («…y a alguien que no alcanzó a salir») se queda: ahora habla de él.
+
+### Comprobación
+- Las 3 pruebas nuevas, `run_tests.sh` completo y `audit_progression.py` sin problemas: la escopeta sigue saliendo en el capítulo 1.
+- Capturas con `tools/capture_rooms.gd` de los tres antes de hablar. Deben verse como personas: sentados o tendidos, sin ojos lechosos en Fuentes y Rojas (los ojos lechosos solo después de `turn()`).
+- `grep -ri carabiner` sobre los textos visibles (`data/`, `tools/level_gen/`, `ui/`) debe quedar sin resultados en lo que se muestra en pantalla.
+- Anotar en GDD §2 los moribundos y el cambio a milicia.
+
 ## 4. Orden y verificación
 1. S1 (motor + cap. 1, ya en curso) → **H** verifica.
 2. S2 (cap. 2 + física + bolsos) → **H** verifica.
-3. S4a (Isabella) → S4b (infectados) → **H** verifica (pruebas, `audit_chase`, `audit_bounds`).
-4. S3 (G4, G2, G3, G5) → **H** verifica → G1 (render, tiempo de máquina) → APK.
+3. S4b (infectados, Z10–Z13 primero) → S5 (moribundos y milicia) → **H** verifica → **APK para Chris**.
+4. S4a (Isabella) → **H** verifica (pruebas, `audit_chase`, `audit_bounds`).
+5. S3 (G4, G2, G3, G5) → **H** verifica → G1 (render, tiempo de máquina) → APK.
 5. Opus revisa capturas de cada etapa y decide. Chris prueba en el teléfono el APK de cada etapa grande (después de 2, de 3 y de 4).
 
 Los agentes trabajan **de a uno** en el mismo checkout: comparten generadores, `infected.gd`, Godot y las pruebas de 6 minutos.

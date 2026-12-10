@@ -1,6 +1,6 @@
 extends RefCounted
-## Uniforme y equipo del carabinero sentado (bodega): paño verde, ojos lechosos, pistolera, tolete, radio, insignia con
-## la leyenda «CARABINEROS» y cartuchos rojos en el suelo. El cuerpo no se mueve, así que todo se coloca una vez en el mundo.
+## Uniforme y equipo del miliciano sentado (bodega): paño verde, ojos lechosos, pistolera, tolete, radio, insignia con
+## la leyenda «MILICIA» y cartuchos rojos en el suelo. El cuerpo no se mueve, así que todo se coloca una vez en el mundo.
 
 const UNIFORM: Texture2D = preload("res://assets/characters/infected/uniform_carabinero.png")
 
@@ -61,9 +61,9 @@ static func attach(zombie: Node3D, skeleton: Skeleton3D, forward: Vector3, side:
     _box(zombie, Vector3(0.006, 0.2, 0.006), radio_at + Vector3(0.0, 0.14, 0.0) - side * 0.015, forward, side, black)
     # Parche con la leyenda y chapa dorada en el pecho.
     var patch_at := chest + side * 0.09 + forward * 0.235 + Vector3(0, 0.08, 0)
-    _box(zombie, Vector3(0.175, 0.036, 0.004), patch_at, forward, side, white)
+    _box(zombie, Vector3(0.12, 0.036, 0.004), patch_at, forward, side, white)
     var label := Label3D.new()
-    label.text = "CARABINEROS"
+    label.text = "MILICIA"
     label.font_size = 36
     label.pixel_size = 0.0007
     label.modulate = Color(0.05, 0.1, 0.05)
