@@ -492,6 +492,12 @@ Isabella empieza **sin arma**. Recorrido:
 
 Munición del capítulo 1: cargador de 10 + 27 balas de reserva en boletería (objetivo aproximado: 25 al salir, según consumo). La resistencia queda en 5 disparos para infectados comunes y 7 para el pesado, dejando margen para fallar tiros.
 
+### Versión Google Play: capítulos 1 y 2 (decisión de diciembre)
+Primero se publican los capítulos 1 y 2; el 3 y el 4 llegan en una actualización. El capítulo 2 termina **en suspenso**:
+fondo de andén oscurecido, cartel de estación **«BUIN»**, la radio de Leo se enciende sola («No bajen en Buin.») y
+«CONTINUARÁ…». En esa versión no hay botón CONTINUAR (`RELEASE_LAST_CHAPTER := 2` en `ui/chapter_end/chapter_end.gd`;
+subirlo a 5 vuelve a ofrecer el resto).
+
 ### Capítulo 2 — Las vías (completo)
 > **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
 Se llega con CONTINUAR al terminar el capítulo 1 (punto de control: guarda la partida).
