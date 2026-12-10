@@ -75,7 +75,8 @@ func _run() -> void:
             var slider := options.get_node_or_null(path) as HSlider
             _check(slider != null and slider.min_value == 0.0 and slider.max_value == 100.0,
                 "el control %s permite 0–100 %%" % path)
-        _check(options.get_node_or_null("Panel/Layout/Buttons/Graphics") is Button, "opciones incluye el interruptor gráfico existente")
+        var graphics := options.get_node_or_null("Panel/Layout/Buttons/Graphics") as Button
+        _check(graphics == null or not graphics.visible, "opciones ya no muestra el interruptor gráfico (solo moderno)")
         _check(options.get_node_or_null("Panel/Layout/Buttons/Credits") is Button, "opciones incluye CRÉDITOS")
         _check(options.get_node_or_null("Panel/Layout/Buttons/Privacy") is Button, "opciones incluye POLÍTICA DE PRIVACIDAD")
         options.open()

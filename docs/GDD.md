@@ -545,7 +545,7 @@ Cada sala se mantiene pequeña y cerrada, con 1–3 cámaras fijas como máximo.
 
 Ver `docs/ART_PIPELINE.md` (texturas, variación sin repetición visible, sin huecos negros).
 
-**Dos modos gráficos (decisión de Chris, prototipo):** botón **GRÁFICOS: RETRO / MODERNO** en
+**Solo gráficos modernos (decisión de Chris, diciembre):** el botón GRÁFICOS ya no aparece y un «retro» guardado se ignora; el modo Retro queda solo para pruebas internas. **Historia — dos modos gráficos (prototipo):** botón **GRÁFICOS: RETRO / MODERNO** en
 el título y en la mochila; cambia al tiro y queda guardado. La jugabilidad es la misma.
 - **Retro:** el look PS1 de siempre (texturas pixeladas, filtro de pantalla con tramado).
 - **Moderno:** texturas 1K con relieve (mapa normal) y rugosidad, filtrado suave, brillos,

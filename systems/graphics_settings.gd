@@ -12,8 +12,7 @@ const MODERN_TEX := "res://assets/environment/textures_modern/"
 const SHADOW_LIGHTS := 1
 const PRERENDERED := preload("res://systems/prerendered_background.gd")
 
-## Moderno es el modo por defecto. Al subir esta versión se deja de respetar un
-## "retro" guardado por un valor antiguo (el modo se elige otra vez con GRÁFICOS).
+## Moderno es el único modo del juego (el retro queda solo para pruebas internas con set_modern).
 const SETTINGS_VERSION := 2
 static var _modern := true
 ## Brillo elegido (índice en BRIGHTNESS_LEVELS); se ajusta a cada teléfono.
@@ -72,8 +71,8 @@ static func _load() -> void:
     _loaded = true
     var cfg := ConfigFile.new()
     if cfg.load(PATH) == OK:
-        if int(cfg.get_value("graficos", "version", 1)) >= SETTINGS_VERSION:
-            _modern = cfg.get_value("graficos", "modo", "moderno") == "moderno"
+        # Solo gráficos modernos (decisión de Chris): un "retro" guardado ya no se respeta.
+        _modern = true
         _brightness = clampi(int(cfg.get_value("graficos", "brillo", DEFAULT_BRIGHTNESS)), 0, BRIGHTNESS_LEVELS.size() - 1)
 
 

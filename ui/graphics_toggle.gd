@@ -1,10 +1,11 @@
 extends Button
-## Botón "GRÁFICOS: RETRO / MODERNO" (título y mochila). Cambia el modo al tiro,
-## sobre lo que está en pantalla.
+## Antes era el botón "GRÁFICOS: RETRO / MODERNO". Decisión de Chris: el juego usa solo gráficos modernos,
+## así que el botón queda oculto y solo aplica los ajustes guardados (brillo) al abrir la pantalla.
 
 
 func _ready() -> void:
     focus_mode = Control.FOCUS_NONE
+    visible = false
     pressed.connect(_on_pressed)
     _refresh()
     # Al abrir la pantalla deja todo según el modo guardado (filtro incluido).
