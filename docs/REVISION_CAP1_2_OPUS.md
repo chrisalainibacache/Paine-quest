@@ -394,3 +394,26 @@ Orden: G4 y G2 primero (los siente quien juega), después G3, G1 al final de tod
 - S1: estallido de la bodega: 4 infectados `Ambush0-3` (infected, worker, police, pale) junto a la puerta del pasillo, en x -3,0 a -2,4. `audit_bounds` sin problemas en storeroom, oficina_jefe, waiting_room, platform.
 - S1: munición del estallido (cap. 1) no revisada con `audit_economy.py`; queda para la verificación final.
 - S1: beats de Paz 2 (`requires_item="gate_key"`): en `service_corridor` y `south_platform`; el de Paz 1 también está en `service_corridor`, así que ahí suena primero Paz 1 y Paz 2 en la entrada siguiente.
+
+### H2 (verificación de S1)
+
+Verificado sobre HEAD 71df6a9 (entregas 14ff967 y 826d050). Sin cambios de código, salas ni datos.
+
+**Textos (§3.1 A–H y tabla «Capítulo 1 — escalada» de §6):** OK en todas las líneas. Ninguna FALTA ni DISTINTA. Cada línea aparece literal en su archivo: A y E en `tools/level_gen/*.py`, B en `oficina_jefe.py`, C/D/F/G en `data/documents/*.tres`, H en `banos.py`, `cabina_senales.py`, `service_corridor.py` y `south_platform.py`.
+
+**Lógica:**
+- a) `StorageChest` no aparece en `waiting_room.py` ni en `waiting_room.tscn`. OK.
+- b) `storeroom.tscn` tiene 4 nodos `Ambush0-3` con `appear_flag = "puzzle:station_gate_locker:container_searched"`. OK.
+- c) `waiting_room.tscn` no tiene nodos bajo `Enemies`. `south_platform.tscn` tiene solo `Body` con `start_state = "corpse"`. OK.
+- d) `data/documents/carabinero_notebook.tres` existe con 3 páginas, y `storeroom.tscn` y `storeroom.py` lo referencian. OK.
+
+**Auditorías:**
+- `audit_bounds` (9 salas): 0 «SCRIPT ERROR». Sin líneas «se atraviesa». Avisos: (1) 9438 líneas «AABB size is negative» en `tools/audit_bounds.gd:131`, causadas por `get_aabb().grow(-0.15)` sobre cajas pequeñas. Es un fallo de la herramienta, no de las salas. (2) Una «pared invisible»: `cabina_senales` `ShelfAutoCollision` (0.6 x 1.0 x 0.2) en (-3.0, 0.5, 2.6). No está en el `.tscn`, así que se genera en ejecución. No sé si es nueva. (3) `leo.gd:120` «!is_inside_tree», error del motor no de script.
+- `audit_progression`: PROBLEMAS: 0. `talked:raul` figura como «bandera que nadie pide», pero la consume `hide_if` de la pista de Leo, que el auditor no cuenta como petición.
+- `audit_economy`, capítulo 1: 18 → 15 enemigos. Munición: 9mm 164 → 184, fusil 75 → 105, escopetas 20 igual, curas 5 igual, armas igual.
+
+**Problemas a decidir:**
+1. Economía cap. 1: la emboscada suma 4 (infected +1, worker +1, police +1, pale +1). El total neto baja 3, así que se quitaron 7 enemigos: police −3, infected −2, worker −1, pale −1. Solo 2 están explicados: los infectados de `waiting_room` (sala segura, consistente con §6). Los otros 5 no están en §5. Hay que confirmar si fue intencional.
+2. Munición del estallido (pendiente de S1): sube 9mm y fusil, pero no puedo confirmar que sea el bolso O9 junto al estallido sin revisar las escenas.
+
+Textos y lógica: OK. Auditorías: sin errores de script. Queda el punto 1 de economía.
