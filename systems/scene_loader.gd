@@ -196,13 +196,24 @@ func _play_intro() -> void:
     if room == null:
         return
     await _play_cinematic()
-    if room.intro_lines.is_empty() or not intros_enabled:
+    if not intros_enabled:
         return
     var flag := "intro:" + GameState.room_path
-    if GameState.has_flag(flag):
-        return
-    GameState.set_flag(flag)
-    await Dialogue.say(Array(room.intro_lines))
+    if not room.intro_lines.is_empty() and not GameState.has_flag(flag):
+        GameState.set_flag(flag)
+        await Dialogue.say(Array(room.intro_lines))
+    await _play_story_beat()
+
+
+## Después de la intro suena a lo más una pieza de historia por entrada (la primera que cumpla las condiciones).
+func _play_story_beat() -> void:
+    for node in get_tree().get_nodes_in_group("story_beats"):
+        var beat := node as StoryBeat
+        if beat == null or beat.play_now or not room.is_ancestor_of(beat):
+            continue
+        if beat.is_ready_to_play():
+            await beat.play()
+            return
 
 
 ## Las áreas de cámara detectan a Isabella recién en el siguiente paso de física.

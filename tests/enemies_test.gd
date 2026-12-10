@@ -23,6 +23,7 @@ func _run() -> void:
     await _throwing("infected_worker", "brick", 10)
     await _other_floor()
     await _shotgun_spread()
+    await _ambush()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -34,6 +35,46 @@ func _spawn(type_name: String) -> Infected:
     infected.data = load("res://data/enemies/%s.tres" % type_name)
     stage.add_child(infected)
     return infected
+
+
+## Emboscada en vivo (appear_flag) y apagado de procesos con requires_flag (L3).
+func _ambush() -> void:
+    GameState.flags.erase("test:ambush")
+    var scene := load("res://actors/enemies/infected.tscn") as PackedScene
+    # Un blanco vivo: sin él, el infectado en persecución vuelve a IDLE.
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = Vector3(8.0, 0.05, 0.0)
+    var ambusher := scene.instantiate() as Infected
+    ambusher.appear_flag = "test:ambush"
+    stage.add_child(ambusher)
+    await _frames(3)
+    _check(not ambusher.visible and ambusher.collision_layer == 0 and ambusher.collision_mask == 0,
+        "emboscada: sin la bandera está oculto y sin colisión")
+    _check(not ambusher.is_physics_processing() and not ambusher.is_in_group("enemies"),
+        "emboscada: sin la bandera no tiene procesos ni cuenta como enemigo")
+    GameState.set_flag("test:ambush")
+    await _seconds(0.6)
+    _check(ambusher.visible and ambusher.collision_layer == 8 and ambusher.is_in_group("enemies"),
+        "emboscada: con la bandera aparece, con colisión y como enemigo")
+    _check(ambusher.state == Infected.State.CHASE and ambusher.is_physics_processing(),
+        "emboscada: aparece en persecución")
+    ambusher.queue_free()
+    # Una sala cargada con la bandera ya puesta: persigue desde el primer cuadro.
+    var late := scene.instantiate() as Infected
+    late.appear_flag = "test:ambush"
+    stage.add_child(late)
+    await _frames(2)
+    _check(late.visible and late.state == Infected.State.CHASE, "emboscada: con la bandera ya puesta empieza persiguiendo")
+    late.queue_free()
+    victim.queue_free()
+    GameState.flags.erase("test:ambush")
+    # requires_flag ausente: se borra sin dejar correr su física (antes daba SCRIPT ERROR).
+    var absent := scene.instantiate() as Infected
+    absent.requires_flag = "test:never"
+    stage.add_child(absent)
+    await _frames(3)
+    _check(not is_instance_valid(absent) or absent.is_queued_for_deletion(), "requires_flag ausente: el infectado se borra")
 
 
 ## Al caminar, el brazo y el antebrazo apuntan hacia delante (+Z del modelo), no hacia atrás.

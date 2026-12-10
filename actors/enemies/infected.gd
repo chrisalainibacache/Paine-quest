@@ -89,6 +89,9 @@ const FEEDING_WAKE_RANGE := 4.0
 @export_enum("lying", "sit_wall") var corpse_pose: String = "lying"
 ## Solo aparece si esta bandera de GameState ya existe (p. ej. "found:pistol").
 @export var requires_flag: String = ""
+## Emboscada en vivo: si no está vacía, empieza oculto, sin colisión ni procesos hasta que
+## exista esta bandera; entonces aparece en su sitio, en CHASE, con un gruñido.
+@export var appear_flag: String = ""
 
 var health := 1
 var state := State.IDLE
@@ -123,6 +126,9 @@ var _stun_extra := 0.0
 
 func _ready() -> void:
     if not requires_flag.is_empty() and not GameState.has_flag(requires_flag):
+        # Apagar los procesos: si no, _physics_process alcanza a correr un cuadro sin modelo.
+        set_physics_process(false)
+        set_process(false)
         queue_free()
         return
     add_to_group("enemies")
@@ -187,10 +193,48 @@ func _ready() -> void:
     if start_state == "corpse" or GameState.has_flag(_dead_flag()):
         _lie_dead()
         return
+    if not appear_flag.is_empty():
+        if GameState.has_flag(appear_flag):
+            _enter(State.CHASE)   # la sala se cargó con la emboscada ya activa
+        else:
+            _wait_to_appear()
+        return
     match start_state:
         "feeding": _enter(State.FEEDING)
         "lying": _enter(State.LYING)
         _: _enter(State.IDLE)
+
+
+## Emboscada: oculto, sin colisión ni procesos; revisa la bandera cada 0,25 s.
+func _wait_to_appear() -> void:
+    remove_from_group("enemies")
+    visible = false
+    collision_layer = 0
+    collision_mask = 0
+    set_physics_process(false)
+    set_process(false)
+    var timer := Timer.new()
+    timer.name = "AppearTimer"
+    timer.wait_time = 0.25
+    add_child(timer)
+    timer.timeout.connect(_check_appear)
+    timer.start()
+
+
+func _check_appear() -> void:
+    if not GameState.has_flag(appear_flag):
+        return
+    var timer := get_node_or_null("AppearTimer")
+    if timer:
+        timer.queue_free()
+    visible = true
+    collision_layer = 8
+    collision_mask = 1 | 2
+    add_to_group("enemies")
+    set_physics_process(true)
+    set_process(true)
+    _enter(State.CHASE)
+    Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -2.0, 0.1)
 
 
 ## Cada infectado se ve un poco distinto: tono, brillo y estatura al azar.

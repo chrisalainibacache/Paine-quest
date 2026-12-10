@@ -114,6 +114,7 @@ func _run() -> void:
     _documents_fit()
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
+    await _story_beats()
     await _pickup_and_note(player)
     await _backpack_menu(player)
     await _doors_and_rooms(player)
@@ -124,6 +125,56 @@ func _run() -> void:
     await _cinematic()
     await _ignacia()
     _finish()
+
+
+## StoryBeat: suena una sola vez y no se repite; con play_now suena en cuanto se cumple la bandera.
+func _story_beats() -> void:
+    var room: Room = main.room
+    var loader: SceneLoader = main.loader
+    var beat := StoryBeat.new()
+    beat.name = "TestBeat"
+    beat.lines = PackedStringArray(["Línea de prueba."])
+    beat.requires_flag = "test:beat_gate"
+    beat.once_flag = "beat:test"
+    room.add_child(beat)
+    SceneLoader.intros_enabled = true
+    loader._play_story_beat()
+    await _frames(4)
+    _check(not Dialogue.is_open(), "story_beat: sin la bandera requerida no suena")
+    GameState.set_flag("test:beat_gate")
+    loader._play_story_beat()
+    await _frames(4)
+    _check(Dialogue.is_open() and GameState.has_flag("beat:test"), "story_beat: suena al cumplirse y marca su bandera antes de hablar")
+    await _close_dialogues()
+    loader._play_story_beat()
+    await _frames(4)
+    _check(not Dialogue.is_open(), "story_beat: no se repite al volver a entrar")
+    # Con intros apagadas (las pruebas) no suena.
+    GameState.flags.erase("beat:test")
+    SceneLoader.intros_enabled = false
+    loader._play_intro()
+    await _frames(4)
+    _check(not Dialogue.is_open() and not GameState.has_flag("beat:test"), "story_beat: respeta intros_enabled")
+    beat.queue_free()
+    # play_now: no espera a entrar a una sala.
+    var now_beat := StoryBeat.new()
+    now_beat.name = "TestBeatNow"
+    now_beat.lines = PackedStringArray(["Estallido de prueba."])
+    now_beat.requires_flag = "test:now_gate"
+    now_beat.once_flag = "beat:test_now"
+    now_beat.play_now = true
+    room.add_child(now_beat)
+    SceneLoader.intros_enabled = true
+    await _seconds(0.6)
+    _check(not Dialogue.is_open(), "story_beat play_now: espera a su bandera")
+    GameState.set_flag("test:now_gate")
+    await _seconds(0.6)
+    _check(Dialogue.is_open() and GameState.has_flag("beat:test_now"), "story_beat play_now: suena en cuanto se cumple la bandera")
+    await _close_dialogues()
+    await _seconds(0.6)
+    _check(not Dialogue.is_open(), "story_beat play_now: suena una sola vez")
+    SceneLoader.intros_enabled = false
+    now_beat.queue_free()
 
 
 ## Anuncios: proveedor falso, límites de frecuencia y compra para quitar anuncios.

@@ -20,6 +20,18 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
     s.node(name, "Marker3D", ".", **p)
 
 
+def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0)):
+    """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now."""
+    q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+    p = {"position": v3(pos), "script": s.res("res://levels/kit/story_beat.gd", "Script"),
+         "lines": "PackedStringArray(%s)" % ", ".join('"%s"' % q(l) for l in lines)}
+    if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
+    if requires_item: p["requires_item"] = '"%s"' % requires_item
+    if once_flag: p["once_flag"] = '"%s"' % once_flag
+    if play_now: p["play_now"] = "true"
+    s.node(name, "Node3D", ".", **p)
+
+
 class Kit:
     def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
         self.s = Scene()
@@ -281,7 +293,7 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
@@ -290,6 +302,7 @@ class Kit:
         if state != "idle": p["start_state"] = '"%s"' % state
         if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
+        if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     # --- Cámaras y apariciones
@@ -385,6 +398,9 @@ class Kit:
         self.group("Interactables")
         self.s.node(name, "Node3D", "Interactables", position=v3(pos))
         return "Interactables/" + name
+
+    def story_beat(self, name, lines, **conditions):
+        add_story_beat(self.s, name, lines, **conditions)
 
     def leo_hint(self, name, pos, lines, **conditions):
         add_leo_hint(self.s, name, pos, lines, **conditions)
