@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ZoneMapData" format=3]
 
 [ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]
 
@@ -9,82 +9,653 @@ display_name = "ESTACIÓN DE PAINE"
 map_item_id = "map_station"
 grid_size = Vector2i(4, 3)
 rooms = Array[Dictionary]([{
-"id": "platform",
-"name": "Andén norte",
-"scene_path": "res://levels/station/platform.tscn",
-"grid_position": Vector2i(1, 0),
 "connections": PackedStringArray("waiting_room", "service_corridor", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Sala de espera","target":"waiting_room","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Atajo al andén sur","target":"south_platform","key_item_id":"","lock_id":"station_shortcut_1","one_way":true,"origin":false,"requires_flag":false}])
-},
-{
-"id": "waiting_room",
-"name": "Sala de espera",
-"scene_path": "res://levels/station/waiting_room.tscn",
-"grid_position": Vector2i(0, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Sala de espera",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"key_item_id": "",
+"label": "Pasillo de servicio",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "service_corridor"
+}, {
+"key_item_id": "",
+"label": "Atajo al andén sur",
+"lock_id": "station_shortcut_1",
+"one_way": true,
+"origin": false,
+"requires_flag": false,
+"target": "south_platform"
+}]),
+"grid_position": Vector2i(1, 0),
+"id": "platform",
+"map_doors": [{
+"dir": Vector2(-0.05804152, 0.9983142),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(2.9938855, 5.0551677),
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-6.775, 0.5),
+"requires_flag": false,
+"target": "service_corridor"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "station_shortcut_1",
+"locked": true,
+"one_way": true,
+"origin": false,
+"pos": Vector2(6.775, 2.6000004),
+"requires_flag": false,
+"target": "south_platform"
+}],
+"map_offset": Vector2(0, 0),
+"map_offset_fix": Vector2(0, 0),
+"name": "Andén norte",
+"outline": [PackedVector2Array(6.775, 5.275, 2.475, 5.025, 2.475, 4.275, -0.475, 4.275, -0.475, 4.525, -1.225, 4.525, -1.225, 5.275, -2.275, 5.275, -2.275, 4.275, -4.225, 4.275, -4.225, 5.275, -6.775, 5.275, -6.775, 4.725, -5.775, 4.725, -5.775, 2.525, -6.775, 2.525, -6.775, -1.025, 6.775, -1.025)],
+"scene_path": "res://levels/station/platform.tscn"
+}, {
 "connections": PackedStringArray("platform", "ticket_office", "banos"),
-"doors": Array[Dictionary]([{"label":"Andén norte","target":"platform","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Boletería","target":"ticket_office","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Baños","target":"banos","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "ticket_office",
-"name": "Boletería",
-"scene_path": "res://levels/station/ticket_office.tscn",
-"grid_position": Vector2i(1, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Andén norte",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "platform"
+}, {
+"key_item_id": "",
+"label": "Boletería",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"key_item_id": "",
+"label": "Baños",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "banos"
+}]),
+"grid_position": Vector2i(0, 1),
+"id": "waiting_room",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-2.5, 3.525),
+"requires_flag": false,
+"target": "platform"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(2.8999996, -3.525),
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-4.275, -0.4000001),
+"requires_flag": false,
+"target": "banos"
+}],
+"map_offset": Vector2(5.0817904, 8.618197),
+"map_offset_fix": Vector2(0, 0),
+"name": "Sala de espera",
+"outline": [PackedVector2Array(4.275, 3.275, 0.975, 3.275, 0.975, 2.525, -0.475, 2.525, -0.475, 3.525, -3.775, 3.525, -3.775, 2.525, -4.275, 2.525, -4.275, -2.025, -3.775, -2.525, -3.775, -3.525, 4.275, -3.525)],
+"scene_path": "res://levels/station/waiting_room.tscn"
+}, {
 "connections": PackedStringArray("waiting_room", "oficina_jefe", "cabina_senales"),
-"doors": Array[Dictionary]([{"label":"Sala de espera","target":"waiting_room","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "oficina_jefe",
-"name": "Oficina del jefe",
-"scene_path": "res://levels/station/oficina_jefe.tscn",
-"grid_position": Vector2i(2, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Sala de espera",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"key_item_id": "",
+"label": "Oficina del jefe",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"key_item_id": "",
+"label": "Cabina de señales",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "cabina_senales"
+}]),
+"grid_position": Vector2i(1, 1),
+"id": "ticket_office",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(1.7, 3.275),
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(4.025, -0.5999999),
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-3.775, -2.2),
+"requires_flag": false,
+"target": "cabina_senales"
+}],
+"map_offset": Vector2(6.28179, -4.2818027),
+"map_offset_fix": Vector2(0, 0),
+"name": "Boletería",
+"outline": [PackedVector2Array(-1.975, -2.775, -1.225, -2.775, -1.225, -2.275, 0.475, -2.275, 0.475, -2.775, 0.975, -3.275, 4.025, -3.275, 4.025, 3.275, 1.475, 3.275, 1.475, 2.275, -2.975, 2.275, -2.975, 3.275, -3.775, 3.275, -3.775, 0.475, -2.775, 0.475, -2.775, -1.225, -3.775, -1.225, -3.775, -2.775, -3.275, -2.775, -3.025, -3.275, -1.975, -3.275)],
+"scene_path": "res://levels/station/ticket_office.tscn"
+}, {
 "connections": PackedStringArray("ticket_office", "cabina_senales", "sala_maquinas"),
-"doors": Array[Dictionary]([{"label":"Boletería","target":"ticket_office","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Sala de máquinas","target":"sala_maquinas","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "banos",
-"name": "Baños",
-"scene_path": "res://levels/station/banos.tscn",
-"grid_position": Vector2i(0, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Boletería",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"key_item_id": "",
+"label": "Cabina de señales",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "cabina_senales"
+}, {
+"key_item_id": "",
+"label": "Sala de máquinas",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "sala_maquinas"
+}]),
+"grid_position": Vector2i(2, 1),
+"id": "oficina_jefe",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-1.9999999, 3.775),
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(4.775, 0),
+"requires_flag": false,
+"target": "cabina_senales"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(0, -3.775),
+"requires_flag": false,
+"target": "sala_maquinas"
+}],
+"map_offset": Vector2(14.90679, -8.656803),
+"map_offset_fix": Vector2(0, 0),
+"name": "Oficina del jefe",
+"outline": [PackedVector2Array(1.775, -3.275, 4.225, -3.275, 4.225, -3.775, 4.775, -3.775, 4.775, 3.775, 2.225, 3.775, 2.225, 3.025, 1.725, 3.025, 1.725, 2.775, -0.725, 2.775, -0.725, 3.775, -4.775, 3.775, -4.775, -2.525, -3.275, -2.525, -3.275, -3.775, 1.775, -3.775)],
+"scene_path": "res://levels/station/oficina_jefe.tscn"
+}, {
 "connections": PackedStringArray("waiting_room", "service_corridor"),
-"doors": Array[Dictionary]([{"label":"Sala de espera","target":"waiting_room","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "service_corridor",
-"name": "Pasillo de servicio",
-"scene_path": "res://levels/station/service_corridor.tscn",
-"grid_position": Vector2i(2, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Sala de espera",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"key_item_id": "",
+"label": "Pasillo de servicio",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "service_corridor"
+}]),
+"grid_position": Vector2i(0, 2),
+"id": "banos",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-4.275, 1),
+"requires_flag": false,
+"target": "waiting_room"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(4.275, -0.099999905),
+"requires_flag": false,
+"target": "service_corridor"
+}],
+"map_offset": Vector2(-6.5182095, 7.218197),
+"map_offset_fix": Vector2(0, 0),
+"name": "Baños",
+"outline": [PackedVector2Array(-2.725, -1.775, -2.475, -1.525, 2.475, -1.525, 2.475, -2.275, 4.275, -2.275, 4.275, 3.775, -2.525, 3.775, -2.525, 3.025, -4.275, 3.025, -4.275, -3.775, -2.725, -3.775)],
+"scene_path": "res://levels/station/banos.tscn"
+}, {
 "connections": PackedStringArray("platform", "banos", "storeroom", "sala_maquinas"),
-"doors": Array[Dictionary]([{"label":"Andén norte","target":"platform","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Baños","target":"banos","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Bodega","target":"storeroom","key_item_id":"","lock_id":"station_latch_removed","one_way":false,"origin":true,"requires_flag":true}, {"label":"Sala de máquinas","target":"sala_maquinas","key_item_id":"","lock_id":"station_atajo_maquinas","one_way":true,"origin":false,"requires_flag":false}])
-},
-{
-"id": "storeroom",
-"name": "Bodega",
-"scene_path": "res://levels/station/storeroom.tscn",
-"grid_position": Vector2i(3, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Andén norte",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "platform"
+}, {
+"key_item_id": "",
+"label": "Baños",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "banos"
+}, {
+"key_item_id": "",
+"label": "Bodega",
+"lock_id": "station_latch_removed",
+"one_way": false,
+"origin": true,
+"requires_flag": true,
+"target": "storeroom"
+}, {
+"key_item_id": "",
+"label": "Sala de máquinas",
+"lock_id": "station_atajo_maquinas",
+"one_way": true,
+"origin": false,
+"requires_flag": false,
+"target": "sala_maquinas"
+}]),
+"grid_position": Vector2i(2, 2),
+"id": "service_corridor",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-6.025, 0),
+"requires_flag": false,
+"target": "platform"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "station_latch_removed",
+"locked": true,
+"one_way": false,
+"origin": true,
+"pos": Vector2(5.775, 0),
+"requires_flag": true,
+"target": "storeroom"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-3.9999995, 0.775),
+"requires_flag": false,
+"target": "banos"
+}, {
+"dir": Vector2(-0.026306681, -0.9996539),
+"key_item_id": "",
+"lock_id": "station_atajo_maquinas",
+"locked": true,
+"one_way": true,
+"origin": false,
+"pos": Vector2(0.5043082, -0.6362976),
+"requires_flag": false,
+"target": "sala_maquinas"
+}],
+"map_offset": Vector2(-12.35, 0.5),
+"map_offset_fix": Vector2(0, 0),
+"name": "Pasillo de servicio",
+"outline": [PackedVector2Array(-3.725, -0.525, 5.775, -0.775, 5.775, 0.775, -6.025, 0.775, -6.025, -0.775, -3.725, -0.775)],
+"scene_path": "res://levels/station/service_corridor.tscn"
+}, {
 "connections": PackedStringArray("service_corridor", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"station_latch_removed","one_way":false,"origin":true,"requires_flag":true}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"station_bodega_sur","one_way":true,"origin":true,"requires_flag":false}])
-},
-{
-"id": "south_platform",
-"name": "Andén sur",
-"scene_path": "res://levels/station/south_platform.tscn",
-"grid_position": Vector2i(1, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Pasillo de servicio",
+"lock_id": "station_latch_removed",
+"one_way": false,
+"origin": true,
+"requires_flag": true,
+"target": "service_corridor"
+}, {
+"key_item_id": "",
+"label": "Andén sur",
+"lock_id": "station_bodega_sur",
+"one_way": true,
+"origin": true,
+"requires_flag": false,
+"target": "south_platform"
+}]),
+"grid_position": Vector2i(3, 2),
+"id": "storeroom",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "station_latch_removed",
+"locked": true,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-3.525, 1.6),
+"requires_flag": true,
+"target": "service_corridor"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "station_bodega_sur",
+"locked": true,
+"one_way": true,
+"origin": true,
+"pos": Vector2(3.1, 1.025),
+"requires_flag": false,
+"target": "south_platform"
+}],
+"map_offset": Vector2(13.549999, -1.1),
+"map_offset_fix": Vector2(0, 0),
+"name": "Bodega",
+"outline": [PackedVector2Array(-0.225, -2.525, 0.025, -2.275, 2.225, -2.275, 2.225, -3.025, 2.775, -3.025, 2.775, -2.525, 3.275, -2.525, 3.275, 1.025, 2.525, 1.025, 2.525, 2.775, 0.475, 2.775, 0.225, 2.025, -2.225, 2.025, -2.475, 2.775, -3.525, 2.775, -3.525, -1.525, -1.775, -1.525, -1.775, -2.275, -0.775, -2.275, -0.775, -3.025, -0.225, -3.025)],
+"scene_path": "res://levels/station/storeroom.tscn"
+}, {
 "connections": PackedStringArray("platform", "storeroom", "sala_maquinas", "cabina_senales"),
-"doors": Array[Dictionary]([{"label":"Atajo al andén norte","target":"platform","key_item_id":"","lock_id":"station_shortcut_1","one_way":true,"origin":true,"requires_flag":false}, {"label":"Bodega","target":"storeroom","key_item_id":"","lock_id":"station_bodega_sur","one_way":true,"origin":false,"requires_flag":false}, {"label":"Sala de máquinas","target":"sala_maquinas","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Cabina de señales","target":"cabina_senales","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "sala_maquinas",
-"name": "Sala de máquinas",
-"scene_path": "res://levels/station/sala_maquinas.tscn",
-"grid_position": Vector2i(2, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atajo al andén norte",
+"lock_id": "station_shortcut_1",
+"one_way": true,
+"origin": true,
+"requires_flag": false,
+"target": "platform"
+}, {
+"key_item_id": "",
+"label": "Bodega",
+"lock_id": "station_bodega_sur",
+"one_way": true,
+"origin": false,
+"requires_flag": false,
+"target": "storeroom"
+}, {
+"key_item_id": "",
+"label": "Sala de máquinas",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "sala_maquinas"
+}, {
+"key_item_id": "",
+"label": "Cabina de señales",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "cabina_senales"
+}]),
+"grid_position": Vector2i(1, 2),
+"id": "south_platform",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "station_shortcut_1",
+"locked": true,
+"one_way": true,
+"origin": true,
+"pos": Vector2(-5.775, 2),
+"requires_flag": false,
+"target": "platform"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "station_bodega_sur",
+"locked": true,
+"one_way": true,
+"origin": false,
+"pos": Vector2(-4.4, 4.775),
+"requires_flag": false,
+"target": "storeroom"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-1.5999999, 4.775),
+"requires_flag": false,
+"target": "sala_maquinas"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(3.3, 4.775),
+"requires_flag": false,
+"target": "cabina_senales"
+}],
+"map_offset": Vector2(25.25679, -10.2568035),
+"map_offset_fix": Vector2(0, 0),
+"name": "Andén sur",
+"outline": [PackedVector2Array(5.775, 4.775, -5.775, 4.775, -5.775, -1.025, 5.775, -1.025)],
+"scene_path": "res://levels/station/south_platform.tscn"
+}, {
 "connections": PackedStringArray("oficina_jefe", "service_corridor", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Pasillo de servicio","target":"service_corridor","key_item_id":"","lock_id":"station_atajo_maquinas","one_way":true,"origin":true,"requires_flag":false}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
-},
-{
-"id": "cabina_senales",
-"name": "Cabina de señales",
-"scene_path": "res://levels/station/cabina_senales.tscn",
-"grid_position": Vector2i(3, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Oficina del jefe",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"key_item_id": "",
+"label": "Pasillo de servicio",
+"lock_id": "station_atajo_maquinas",
+"one_way": true,
+"origin": true,
+"requires_flag": false,
+"target": "service_corridor"
+}, {
+"key_item_id": "",
+"label": "Andén sur",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "south_platform"
+}]),
+"grid_position": Vector2i(2, 0),
+"id": "sala_maquinas",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(0, 3.775),
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(4.275, 0.99999976),
+"requires_flag": false,
+"target": "south_platform"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "station_atajo_maquinas",
+"locked": true,
+"one_way": true,
+"origin": true,
+"pos": Vector2(-4.275, -0.10000014),
+"requires_flag": false,
+"target": "service_corridor"
+}],
+"map_offset": Vector2(14.90679, -16.806803),
+"map_offset_fix": Vector2(0, 0),
+"name": "Sala de máquinas",
+"outline": [PackedVector2Array(-1.225, -3.525, 3.525, -3.775, 3.525, -2.775, 4.275, -2.775, 4.275, 3.775, -1.025, 3.775, -1.025, 3.025, -2.275, 3.025, -2.525, 2.275, -4.275, 2.275, -4.275, -1.275, -2.525, -1.525, -2.525, -2.975, -3.525, -2.975, -3.525, -3.775, -1.225, -3.775)],
+"scene_path": "res://levels/station/sala_maquinas.tscn"
+}, {
 "connections": PackedStringArray("oficina_jefe", "ticket_office", "south_platform"),
-"doors": Array[Dictionary]([{"label":"Oficina del jefe","target":"oficina_jefe","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Boletería","target":"ticket_office","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}, {"label":"Andén sur","target":"south_platform","key_item_id":"","lock_id":"","one_way":false,"origin":true,"requires_flag":false}])
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Oficina del jefe",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"key_item_id": "",
+"label": "Boletería",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"key_item_id": "",
+"label": "Andén sur",
+"lock_id": "",
+"one_way": false,
+"origin": true,
+"requires_flag": false,
+"target": "south_platform"
+}]),
+"grid_position": Vector2i(3, 0),
+"id": "cabina_senales",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(0, 3.775),
+"requires_flag": false,
+"target": "oficina_jefe"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(-3.775, 0),
+"requires_flag": false,
+"target": "ticket_office"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"origin": true,
+"pos": Vector2(3.775, 0.9999995),
+"requires_flag": false,
+"target": "south_platform"
+}],
+"map_offset": Vector2(-1.3182101, -6.481803),
+"map_offset_fix": Vector2(0, 0),
+"name": "Cabina de señales",
+"outline": [PackedVector2Array(-2.975, -3.525, -2.475, -3.525, -2.475, -3.025, 0.225, -3.025, 0.225, -3.525, 0.725, -3.525, 0.725, -3.775, 3.775, -3.775, 3.775, 3.775, -1.275, 3.775, -1.525, 2.525, -3.775, 2.525, -3.775, -3.775, -2.975, -3.775)],
+"scene_path": "res://levels/station/cabina_senales.tscn"
 }])

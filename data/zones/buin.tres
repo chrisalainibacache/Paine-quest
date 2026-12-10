@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ZoneMapData" format=3]
 
 [ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]
 
@@ -8,93 +8,537 @@ id = "buin"
 display_name = "BUIN"
 map_item_id = "map_buin"
 grid_size = Vector2i(4, 4)
-rooms = Array[Dictionary]([
-{
-"id": "bridge",
-"name": "Puente del Maipo",
-"scene_path": "res://levels/buin/bridge.tscn",
-"grid_position": Vector2i(0, 0),
+rooms = Array[Dictionary]([{
 "connections": PackedStringArray("checkpoint"),
-"doors": Array[Dictionary]([{"label": "Control militar", "target": "checkpoint", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "checkpoint",
-"name": "Control militar",
-"scene_path": "res://levels/buin/checkpoint.tscn",
-"grid_position": Vector2i(1, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Control militar",
+"lock_id": "",
+"one_way": false,
+"target": "checkpoint"
+}]),
+"grid_position": Vector2i(0, 0),
+"id": "bridge",
+"map_doors": [{
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(10.2, -0.025),
+"target": "checkpoint"
+}],
+"map_offset": Vector2(0, 0),
+"map_offset_fix": Vector2(0, 0),
+"name": "Puente del Maipo",
+"outline": [PackedVector2Array(-8.475, -1.275, -6.275, -1.275, -6.275, -2.275, -1.725, -2.275, -1.725, -1.525, 1.725, -1.525, 1.725, -2.275, 9.775, -2.275, 9.775, -0.025, 11.025, -0.025, 11.025, 2.275, 9.725, 2.275, 9.725, 1.275, 6.775, 1.275, 6.775, 2.275, 1.725, 2.275, 1.475, 1.275, -0.725, 1.275, -0.725, 2.275, -10.775, 2.275, -10.775, -2.275, -8.475, -2.275)],
+"scene_path": "res://levels/buin/bridge.tscn"
+}, {
 "connections": PackedStringArray("bridge", "station"),
-"doors": Array[Dictionary]([{"label": "Puente del Maipo", "target": "bridge", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Estación de Buin", "target": "station", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "warehouse",
-"name": "Bodega agrícola",
-"scene_path": "res://levels/buin/warehouse.tscn",
-"grid_position": Vector2i(0, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Puente del Maipo",
+"lock_id": "",
+"one_way": false,
+"target": "bridge"
+}, {
+"key_item_id": "",
+"label": "Estación de Buin",
+"lock_id": "",
+"one_way": false,
+"target": "station"
+}]),
+"grid_position": Vector2i(1, 0),
+"id": "checkpoint",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-8.775, 0),
+"target": "bridge"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(9.025, -2.5999997),
+"target": "station"
+}, {
+"dir": Vector2(-1, 0),
+"locked": false,
+"pos": Vector2(-8.775, 2.4000003),
+"target": "field"
+}],
+"map_offset": Vector2(18.974998, -4.625),
+"map_offset_fix": Vector2(0, 0),
+"name": "Control militar",
+"outline": [PackedVector2Array(-7.475, -1.275, -3.275, -1.275, -3.275, -4.775, 9.025, -4.775, 9.025, 0.025, 7.525, 0.025, 7.275, 1.775, 1.275, 1.775, 1.275, 4.775, -8.775, 4.775, -8.775, -4.775, -7.475, -4.775)],
+"scene_path": "res://levels/buin/checkpoint.tscn"
+}, {
 "connections": PackedStringArray("station", "field", "patio_cosecha"),
-"doors": Array[Dictionary]([{"label": "Estación de Buin", "target": "station", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Potrero", "target": "field", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de cosecha", "target": "patio_cosecha", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "station",
-"name": "Estación de Buin",
-"scene_path": "res://levels/buin/station.tscn",
-"grid_position": Vector2i(1, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Estación de Buin",
+"lock_id": "",
+"one_way": false,
+"target": "station"
+}, {
+"key_item_id": "",
+"label": "Potrero",
+"lock_id": "",
+"one_way": false,
+"target": "field"
+}, {
+"key_item_id": "",
+"label": "Patio de cosecha",
+"lock_id": "",
+"one_way": false,
+"target": "patio_cosecha"
+}]),
+"grid_position": Vector2i(0, 1),
+"id": "warehouse",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-1.5, 4.025),
+"target": "station"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(5.775, 1.2000003),
+"target": "field"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(4.2, -3.775),
+"target": "patio_cosecha"
+}],
+"map_offset": Vector2(33.625, -16.724998),
+"map_offset_fix": Vector2(0, 0),
+"name": "Bodega agrícola",
+"outline": [PackedVector2Array(5.775, 4.025, 2.225, 4.025, 2.225, 2.775, 0.025, 2.775, 0.025, 4.025, -5.775, 4.025, -5.775, 2.475, -5.025, 2.475, -5.025, 0.275, -5.775, 0.275, -5.775, -0.525, -4.275, -1.025, -4.275, -2.525, -1.775, -2.775, -1.775, -3.775, 5.775, -3.775)],
+"scene_path": "res://levels/buin/warehouse.tscn"
+}, {
 "connections": PackedStringArray("checkpoint", "warehouse", "field"),
-"doors": Array[Dictionary]([{"label": "Control militar", "target": "checkpoint", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Bodega agrícola", "target": "warehouse", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Potrero", "target": "field", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "field",
-"name": "Potrero",
-"scene_path": "res://levels/buin/field.tscn",
-"grid_position": Vector2i(2, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Control militar",
+"lock_id": "",
+"one_way": false,
+"target": "checkpoint"
+}, {
+"key_item_id": "",
+"label": "Bodega agrícola",
+"lock_id": "",
+"one_way": false,
+"target": "warehouse"
+}, {
+"key_item_id": "",
+"label": "Potrero",
+"lock_id": "",
+"one_way": false,
+"target": "field"
+}]),
+"grid_position": Vector2i(1, 1),
+"id": "station",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-5.025, 1.5999999),
+"target": "checkpoint"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-1.5, -3.275),
+"target": "warehouse"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(4.775, -1.3999999),
+"target": "field"
+}, {
+"dir": Vector2(0, -1),
+"locked": true,
+"pos": Vector2(1.7999996, -3.275),
+"target": "caseta_bomba"
+}],
+"map_offset": Vector2(33.625, -8.824999),
+"map_offset_fix": Vector2(0, 0),
+"name": "Estación de Buin",
+"outline": [PackedVector2Array(4.775, 3.525, -5.025, 3.525, -5.025, -2.025, -1.775, -2.025, -1.775, -3.275, 4.775, -3.275)],
+"scene_path": "res://levels/buin/station.tscn"
+}, {
 "connections": PackedStringArray("station", "vineyard", "warehouse", "canal_riego", "checkpoint"),
-"doors": Array[Dictionary]([{"label": "Estación de Buin", "target": "station", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Viña Santa Rosa", "target": "vineyard", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Bodega agrícola", "target": "warehouse", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Canal de riego", "target": "canal_riego", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Control militar", "target": "checkpoint", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "canal_riego",
-"name": "Canal de riego",
-"scene_path": "res://levels/buin/canal_riego.tscn",
-"grid_position": Vector2i(3, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Estación de Buin",
+"lock_id": "",
+"one_way": false,
+"target": "station"
+}, {
+"key_item_id": "",
+"label": "Viña Santa Rosa",
+"lock_id": "",
+"one_way": false,
+"target": "vineyard"
+}, {
+"key_item_id": "",
+"label": "Bodega agrícola",
+"lock_id": "",
+"one_way": false,
+"target": "warehouse"
+}, {
+"key_item_id": "",
+"label": "Canal de riego",
+"lock_id": "",
+"one_way": false,
+"target": "canal_riego"
+}, {
+"key_item_id": "",
+"label": "Control militar",
+"lock_id": "",
+"one_way": false,
+"target": "checkpoint"
+}]),
+"grid_position": Vector2i(2, 1),
+"id": "field",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.775, -2),
+"target": "station"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(10.025, -2),
+"target": "vineyard"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.6000004, 5.775),
+"target": "warehouse"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(5, -6.025),
+"target": "canal_riego"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.4999995, -6.025),
+"target": "checkpoint"
+}],
+"map_offset": Vector2(-20.900002, 3.8000004),
+"map_offset_fix": Vector2(0, 0),
+"name": "Potrero",
+"outline": [PackedVector2Array(-0.975, -4.775, 1.225, -4.775, 1.225, -6.025, 10.025, -6.025, 10.025, 5.775, -9.775, 5.775, -9.775, -6.025, -0.975, -6.025)],
+"scene_path": "res://levels/buin/field.tscn"
+}, {
 "connections": PackedStringArray("field", "caseta_bomba"),
-"doors": Array[Dictionary]([{"label": "Potrero", "target": "field", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Caseta de bombas", "target": "caseta_bomba", "key_item_id": "", "lock_id": "buin_canal", "one_way": false}])
-},
-{
-"id": "patio_cosecha",
-"name": "Patio de cosecha",
-"scene_path": "res://levels/buin/patio_cosecha.tscn",
-"grid_position": Vector2i(0, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Potrero",
+"lock_id": "",
+"one_way": false,
+"target": "field"
+}, {
+"key_item_id": "",
+"label": "Caseta de bombas",
+"lock_id": "buin_canal",
+"one_way": false,
+"target": "caseta_bomba"
+}]),
+"grid_position": Vector2i(3, 1),
+"id": "canal_riego",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.775, 5.9604645e-08),
+"target": "field"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "buin_canal",
+"locked": false,
+"one_way": false,
+"pos": Vector2(9.775, 0),
+"target": "caseta_bomba"
+}, {
+"dir": Vector2(-0.012786679, -0.9999182),
+"locked": true,
+"pos": Vector2(7.494936, -2.2458432),
+"target": "pasarela_vina"
+}],
+"map_offset": Vector2(-6.125002, -3.3249998),
+"map_offset_fix": Vector2(0, 0),
+"name": "Canal de riego",
+"outline": [PackedVector2Array(9.775, 0.775, 8.775, 0.775, 8.775, 1.025, 7.975, 1.025, 7.975, 0.775, -7.975, 0.775, -7.975, 1.025, -8.775, 1.025, -8.775, 0.775, -9.775, 0.775, -9.775, -2.025, 9.775, -2.275)],
+"scene_path": "res://levels/buin/canal_riego.tscn"
+}, {
 "connections": PackedStringArray("warehouse", "pasarela_vina", "shed"),
-"doors": Array[Dictionary]([{"label": "Bodega agrícola", "target": "warehouse", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasarela de la viña", "target": "pasarela_vina", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galpón de la viña", "target": "shed", "key_item_id": "", "lock_id": "buin_shortcut_patio_shed", "one_way": true}])
-},
-{
-"id": "vineyard",
-"name": "Viña Santa Rosa",
-"scene_path": "res://levels/buin/vineyard.tscn",
-"grid_position": Vector2i(2, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Bodega agrícola",
+"lock_id": "",
+"one_way": false,
+"target": "warehouse"
+}, {
+"key_item_id": "",
+"label": "Pasarela de la viña",
+"lock_id": "",
+"one_way": false,
+"target": "pasarela_vina"
+}, {
+"key_item_id": "",
+"label": "Galpón de la viña",
+"lock_id": "buin_shortcut_patio_shed",
+"one_way": true,
+"target": "shed"
+}]),
+"grid_position": Vector2i(0, 2),
+"id": "patio_cosecha",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-6.775, 1.2),
+"target": "warehouse"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "buin_shortcut_patio_shed",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-1.4999986, 4.025),
+"target": "shed"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(6.775, -2.4),
+"target": "pasarela_vina"
+}],
+"map_offset": Vector2(44.600002, -24.3),
+"map_offset_fix": Vector2(0, 0),
+"name": "Patio de cosecha",
+"outline": [PackedVector2Array(6.775, 4.025, -6.775, 4.025, -6.775, -1.525, -4.025, -1.525, -4.025, -3.775, -2.475, -3.775, -2.475, -2.775, -0.025, -2.775, -0.025, -3.025, 1.975, -3.025, 1.975, -3.775, 2.725, -3.775, 2.725, -4.025, 6.775, -4.025)],
+"scene_path": "res://levels/buin/patio_cosecha.tscn"
+}, {
 "connections": PackedStringArray("field", "shed", "pasarela_vina"),
-"doors": Array[Dictionary]([{"label": "Potrero", "target": "field", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galpón de la viña", "target": "shed", "key_item_id": "shed_key", "lock_id": "shed_door", "one_way": false}, {"label": "Pasarela de la viña", "target": "pasarela_vina", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "caseta_bomba",
-"name": "Caseta de bombas",
-"scene_path": "res://levels/buin/caseta_bomba.tscn",
-"grid_position": Vector2i(3, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Potrero",
+"lock_id": "",
+"one_way": false,
+"target": "field"
+}, {
+"key_item_id": "shed_key",
+"label": "Galpón de la viña",
+"lock_id": "shed_door",
+"one_way": false,
+"target": "shed"
+}, {
+"key_item_id": "",
+"label": "Pasarela de la viña",
+"lock_id": "",
+"one_way": false,
+"target": "pasarela_vina"
+}]),
+"grid_position": Vector2i(2, 2),
+"id": "vineyard",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.775, 0),
+"target": "field"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "shed_key",
+"lock_id": "shed_door",
+"locked": true,
+"one_way": false,
+"pos": Vector2(9.525, 0),
+"target": "shed"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.199999, -4.775),
+"target": "pasarela_vina"
+}],
+"map_offset": Vector2(29.999998, 1.8000004),
+"map_offset_fix": Vector2(0, 0),
+"name": "Viña Santa Rosa",
+"outline": [PackedVector2Array(9.525, 4.775, -9.775, 4.775, -9.775, -4.775, 9.525, -4.775)],
+"scene_path": "res://levels/buin/vineyard.tscn"
+}, {
 "connections": PackedStringArray("canal_riego", "station"),
-"doors": Array[Dictionary]([{"label": "Canal de riego", "target": "canal_riego", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Estación de Buin", "target": "station", "key_item_id": "", "lock_id": "buin_shortcut_pump_station", "one_way": true}])
-},
-{
-"id": "pasarela_vina",
-"name": "Pasarela de la viña",
-"scene_path": "res://levels/buin/pasarela_vina.tscn",
-"grid_position": Vector2i(1, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Canal de riego",
+"lock_id": "",
+"one_way": false,
+"target": "canal_riego"
+}, {
+"key_item_id": "",
+"label": "Estación de Buin",
+"lock_id": "buin_shortcut_pump_station",
+"one_way": true,
+"target": "station"
+}]),
+"grid_position": Vector2i(3, 2),
+"id": "caseta_bomba",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.025, 2.3841858e-07),
+"target": "canal_riego"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "buin_shortcut_pump_station",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-2, 2.775),
+"target": "station"
+}],
+"map_offset": Vector2(48.274998, -3.325),
+"map_offset_fix": Vector2(0, 0),
+"name": "Caseta de bombas",
+"outline": [PackedVector2Array(3.775, 0.275, 1.275, 0.275, 1.275, 2.275, 0.275, 2.275, 0.275, 2.775, -4.025, 2.775, -4.025, -1.275, -3.525, -1.275, -3.525, -1.525, 2.975, -1.525, 2.975, -1.775, 3.775, -1.775)],
+"scene_path": "res://levels/buin/caseta_bomba.tscn"
+}, {
 "connections": PackedStringArray("vineyard", "patio_cosecha", "canal_riego"),
-"doors": Array[Dictionary]([{"label": "Viña Santa Rosa", "target": "vineyard", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Patio de cosecha", "target": "patio_cosecha", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Canal de riego", "target": "canal_riego", "key_item_id": "", "lock_id": "buin_shortcut_walkway_canal", "one_way": true}])
-},
-{
-"id": "shed",
-"name": "Galpón de la viña",
-"scene_path": "res://levels/buin/shed.tscn",
-"grid_position": Vector2i(2, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Viña Santa Rosa",
+"lock_id": "",
+"one_way": false,
+"target": "vineyard"
+}, {
+"key_item_id": "",
+"label": "Patio de cosecha",
+"lock_id": "",
+"one_way": false,
+"target": "patio_cosecha"
+}, {
+"key_item_id": "",
+"label": "Canal de riego",
+"lock_id": "buin_shortcut_walkway_canal",
+"one_way": true,
+"target": "canal_riego"
+}]),
+"grid_position": Vector2i(1, 3),
+"id": "pasarela_vina",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-7.775, 0),
+"target": "vineyard"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.775, 0),
+"target": "patio_cosecha"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "buin_shortcut_walkway_canal",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-0.025, 1.275),
+"target": "canal_riego"
+}],
+"map_offset": Vector2(44.975, -4.075),
+"map_offset_fix": Vector2(0, 0),
+"name": "Pasarela de la viña",
+"outline": [PackedVector2Array(7.775, 1.275, 0.775, 1.275, 0.775, 1.525, -0.025, 1.525, -0.025, 1.275, -7.775, 1.275, -7.775, -1.275, 7.775, -1.275)],
+"scene_path": "res://levels/buin/pasarela_vina.tscn"
+}, {
 "connections": PackedStringArray("vineyard"),
-"doors": Array[Dictionary]([{"label": "Viña Santa Rosa", "target": "vineyard", "key_item_id": "", "lock_id": "", "one_way": false}])
-}
-])
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Viña Santa Rosa",
+"lock_id": "",
+"one_way": false,
+"target": "vineyard"
+}]),
+"grid_position": Vector2i(2, 3),
+"id": "shed",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.775, 0),
+"target": "vineyard"
+}, {
+"dir": Vector2(0, -1),
+"locked": true,
+"pos": Vector2(-1.5000002, -3.775),
+"target": "patio_cosecha"
+}],
+"map_offset": Vector2(44.899998, 1.8000004),
+"map_offset_fix": Vector2(0, 0),
+"name": "Galpón de la viña",
+"outline": [PackedVector2Array(0.275, -1.525, 0.525, -1.275, 4.775, -1.275, 4.775, 3.775, 2.475, 3.775, 2.475, 2.775, 0.725, 2.775, 0.725, 2.525, -3.475, 2.525, -3.475, 3.775, -4.775, 3.775, -4.775, -0.525, -3.775, -0.525, -3.775, -3.775, 0.275, -3.775)],
+"scene_path": "res://levels/buin/shed.tscn"
+}])

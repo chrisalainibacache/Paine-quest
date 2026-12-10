@@ -1523,9 +1523,34 @@ func _zone_maps() -> void:
         "P12: el mapa de zona sobrevive al guardado y carga de inventario")
     var map_view := ZoneMapView.new()
     map_view.render(station)
-    _check(map_view.get_child_count() == station.rooms.size(),
-        "P12: la vista dibuja una casilla por sala del grafo")
+    _check(map_view.room_count() == station.rooms.size(),
+        "P12: la vista arma un polígono por sala de la zona")
+    map_view.render(tracks)
+    _check(map_view.room_count() == tracks.rooms.size(), "S6: render() arma el plano de las vías sin fallar")
+    map_view.render(null)
     map_view.free()
+    # Plano generado (tools/build_zone_maps.gd): cada sala trae su contorno y ninguna se encima con otra.
+    for zone: ZoneMapData in [station, tracks]:
+        var placed: Array = []
+        var all_outlined := true
+        var all_doors := true
+        for room: Dictionary in zone.rooms:
+            var outline: Array = room.get("outline", [])
+            var shape_ok := not outline.is_empty()
+            for poly in outline:
+                shape_ok = shape_ok and poly is PackedVector2Array and poly.size() >= 3
+            all_outlined = all_outlined and shape_ok
+            all_doors = all_doors and not (room.get("map_doors", []) as Array).is_empty()
+            placed.append(ZoneMapData.map_polygons(room))
+        _check(all_outlined, "S6: toda sala de %s tiene contorno en el plano" % zone.id)
+        _check(all_doors, "S6: toda sala de %s trae sus puertas ubicadas" % zone.id)
+        var overlaps := 0
+        for i in placed.size():
+            for j in range(i + 1, placed.size()):
+                if ZoneMapData.polygons_overlap(placed[i], placed[j], 0.3):
+                    overlaps += 1
+                    print("  encimadas en %s: %s y %s" % [zone.id, zone.rooms[i]["id"], zone.rooms[j]["id"]])
+        _check(overlaps == 0, "S6: ninguna sala de %s se encima con otra más de 0,3 m" % zone.id)
     map_inventory.clear()
     restored.clear()
     _check(MAP_TRACKS != null and MAP_BUIN != null and MAP_MAESTRANZA != null,

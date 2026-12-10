@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ZoneMapData" format=3]
 
 [ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]
 
@@ -8,85 +8,422 @@ id = "tracks"
 display_name = "VÍAS"
 map_item_id = "map_tracks"
 grid_size = Vector2i(4, 3)
-rooms = Array[Dictionary]([
-{
-"id": "track_north",
-"name": "Vía norte",
-"scene_path": "res://levels/tracks/track_north.tscn",
+rooms = Array[Dictionary]([{
+"connections": PackedStringArray("derailed_train"),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Tren descarrilado",
+"lock_id": "",
+"one_way": false,
+"target": "derailed_train"
+}]),
 "grid_position": Vector2i(0, 1),
-"connections": PackedStringArray("derailed_train"),
-"doors": Array[Dictionary]([{"label": "Tren descarrilado", "target": "derailed_train", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "derailed_train",
-"name": "Tren descarrilado",
-"scene_path": "res://levels/tracks/derailed_train.tscn",
-"grid_position": Vector2i(1, 1),
+"id": "track_north",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7, 3.275),
+"target": "derailed_train"
+}],
+"map_offset": Vector2(0, 0),
+"map_offset_fix": Vector2(0, 0),
+"name": "Vía norte",
+"outline": [PackedVector2Array(0.525, -3.775, 0.775, -3.775, 1.025, -1.775, 2.725, -1.775, 2.725, -2.025, 3.725, -2.025, 3.725, -2.275, 4.975, -2.275, 4.975, -2.525, 8.775, -3.275, 8.775, -2.225, 8.275, -2.225, 8.275, -1.475, 8.025, -1.475, 8.025, 1.475, 8.775, 2.225, 8.775, 3.275, -9.025, 3.275, -9.025, 2.225, -8.275, 1.475, -8.275, -1.475, -8.525, -1.475, -8.525, -2.225, -9.025, -2.225, -9.025, -5.025, 0.525, -5.025)],
+"scene_path": "res://levels/tracks/track_north.tscn"
+}, {
 "connections": PackedStringArray("track_north", "wagon_interior", "sala_locomotora", "pasarela_convoy"),
-"doors": Array[Dictionary]([{"label": "Vía norte", "target": "track_north", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Interior del vagón", "target": "wagon_interior", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Caseta de combustible", "target": "sala_locomotora", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasarela del convoy", "target": "pasarela_convoy", "key_item_id": "", "lock_id": "tracks_shortcut_walkway", "one_way": true}])
-},
-{
-"id": "sala_locomotora",
-"name": "Caseta de combustible",
-"scene_path": "res://levels/tracks/sala_locomotora.tscn",
-"grid_position": Vector2i(0, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Vía norte",
+"lock_id": "",
+"one_way": false,
+"target": "track_north"
+}, {
+"key_item_id": "",
+"label": "Interior del vagón",
+"lock_id": "",
+"one_way": false,
+"target": "wagon_interior"
+}, {
+"key_item_id": "",
+"label": "Caseta de combustible",
+"lock_id": "",
+"one_way": false,
+"target": "sala_locomotora"
+}, {
+"key_item_id": "",
+"label": "Pasarela del convoy",
+"lock_id": "tracks_shortcut_walkway",
+"one_way": true,
+"target": "pasarela_convoy"
+}]),
+"grid_position": Vector2i(1, 1),
+"id": "derailed_train",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-13.025, 4.3),
+"target": "track_north"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.6, 2.275),
+"target": "wagon_interior"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-3.1999998, -0.275),
+"target": "sala_locomotora"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "tracks_shortcut_walkway",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-8.4, -0.275),
+"target": "pasarela_convoy"
+}],
+"map_offset": Vector2(20.025, 3.5749998),
+"map_offset_fix": Vector2(0, 0),
+"name": "Tren descarrilado",
+"outline": [PackedVector2Array(-10.975, -0.275, 7.275, -0.275, 7.525, 2.275, -11.725, 2.275, -11.725, 5.775, -13.025, 5.775, -13.025, 3.225, -12.525, 3.225, -12.525, -0.525, -10.975, -0.525)],
+"scene_path": "res://levels/tracks/derailed_train.tscn"
+}, {
 "connections": PackedStringArray("derailed_train"),
-"doors": Array[Dictionary]([{"label": "Tren descarrilado", "target": "derailed_train", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "wagon_interior",
-"name": "Interior del vagón",
-"scene_path": "res://levels/tracks/wagon_interior.tscn",
-"grid_position": Vector2i(2, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Tren descarrilado",
+"lock_id": "",
+"one_way": false,
+"target": "derailed_train"
+}]),
+"grid_position": Vector2i(0, 0),
+"id": "sala_locomotora",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.275, 0),
+"target": "derailed_train"
+}],
+"map_offset": Vector2(21.1, 0.19999981),
+"map_offset_fix": Vector2(0, 0),
+"name": "Caseta de combustible",
+"outline": [PackedVector2Array(4.275, -3.025, 4.525, -3.025, 4.525, 3.275, 1.225, 3.275, 1.225, 2.275, -3.225, 2.275, -3.225, 3.275, -4.275, 3.275, -4.275, -3.275, 4.275, -3.275)],
+"scene_path": "res://levels/tracks/sala_locomotora.tscn"
+}, {
 "connections": PackedStringArray("derailed_train", "convoy_side"),
-"doors": Array[Dictionary]([{"label": "Tren descarrilado", "target": "derailed_train", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Lateral del convoy", "target": "convoy_side", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "convoy_side",
-"name": "Lateral del convoy",
-"scene_path": "res://levels/tracks/convoy_side.tscn",
-"grid_position": Vector2i(2, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Tren descarrilado",
+"lock_id": "",
+"one_way": false,
+"target": "derailed_train"
+}, {
+"key_item_id": "",
+"label": "Lateral del convoy",
+"lock_id": "",
+"one_way": false,
+"target": "convoy_side"
+}]),
+"grid_position": Vector2i(2, 1),
+"id": "wagon_interior",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-7.025, 0),
+"target": "derailed_train"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(6.775, 0),
+"target": "convoy_side"
+}],
+"map_offset": Vector2(17.449999, 7.45),
+"map_offset_fix": Vector2(0, 0),
+"name": "Interior del vagón",
+"outline": [PackedVector2Array(-2.225, -1.025, 0.475, -1.025, 0.475, -1.525, 5.775, -1.525, 5.775, -0.775, 6.775, -0.775, 6.775, 0.775, 5.775, 0.775, 5.775, 1.525, -0.275, 1.525, -0.275, 1.025, -1.525, 1.025, -1.525, 0.775, -2.975, 0.775, -2.975, 1.025, -5.225, 0.775, -5.225, 1.525, -7.025, 1.525, -7.025, -1.525, -2.225, -1.525)],
+"scene_path": "res://levels/tracks/wagon_interior.tscn"
+}, {
 "connections": PackedStringArray("wagon_interior", "galpon_carga", "underpass"),
-"doors": Array[Dictionary]([{"label": "Interior del vagón", "target": "wagon_interior", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galpón de carga", "target": "galpon_carga", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Paso bajo nivel", "target": "underpass", "key_item_id": "engineer_key", "lock_id": "underpass_gate", "one_way": false}])
-},
-{
-"id": "galpon_carga",
-"name": "Galpón de carga",
-"scene_path": "res://levels/tracks/galpon_carga.tscn",
-"grid_position": Vector2i(3, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Interior del vagón",
+"lock_id": "",
+"one_way": false,
+"target": "wagon_interior"
+}, {
+"key_item_id": "",
+"label": "Galpón de carga",
+"lock_id": "",
+"one_way": false,
+"target": "galpon_carga"
+}, {
+"key_item_id": "engineer_key",
+"label": "Paso bajo nivel",
+"lock_id": "underpass_gate",
+"one_way": false,
+"target": "underpass"
+}]),
+"grid_position": Vector2i(2, 2),
+"id": "convoy_side",
+"map_doors": [{
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-6, -0.275),
+"target": "wagon_interior"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "engineer_key",
+"lock_id": "underpass_gate",
+"locked": true,
+"one_way": false,
+"pos": Vector2(12.775, 1.6000001),
+"target": "underpass"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3.000001, 3.525),
+"target": "galpon_carga"
+}],
+"map_offset": Vector2(36.824997, 7.725),
+"map_offset_fix": Vector2(0, 0),
+"name": "Lateral del convoy",
+"outline": [PackedVector2Array(12.775, 3.525, -12.775, 3.525, -12.775, -0.275, 12.775, -0.275)],
+"scene_path": "res://levels/tracks/convoy_side.tscn"
+}, {
 "connections": PackedStringArray("convoy_side", "pasarela_convoy"),
-"doors": Array[Dictionary]([{"label": "Lateral del convoy", "target": "convoy_side", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasarela del convoy", "target": "pasarela_convoy", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "pasarela_convoy",
-"name": "Pasarela del convoy",
-"scene_path": "res://levels/tracks/pasarela_convoy.tscn",
-"grid_position": Vector2i(3, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Lateral del convoy",
+"lock_id": "",
+"one_way": false,
+"target": "convoy_side"
+}, {
+"key_item_id": "",
+"label": "Pasarela del convoy",
+"lock_id": "",
+"one_way": false,
+"target": "pasarela_convoy"
+}]),
+"grid_position": Vector2i(3, 2),
+"id": "galpon_carga",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-8.775, 0),
+"target": "convoy_side"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.3999996, -2.775),
+"target": "pasarela_convoy"
+}],
+"map_offset": Vector2(48.6, 13.85),
+"map_offset_fix": Vector2(0, 0),
+"name": "Galpón de carga",
+"outline": [PackedVector2Array(8.775, 2.775, 1.475, 2.775, 1.475, 1.775, -1.475, 1.775, -1.475, 2.775, -8.775, 2.775, -8.775, -2.775, 8.775, -2.775)],
+"scene_path": "res://levels/tracks/galpon_carga.tscn"
+}, {
 "connections": PackedStringArray("galpon_carga", "cuarto_drenaje", "derailed_train"),
-"doors": Array[Dictionary]([{"label": "Galpón de carga", "target": "galpon_carga", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cuarto de drenaje", "target": "cuarto_drenaje", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Tren descarrilado", "target": "derailed_train", "key_item_id": "", "lock_id": "tracks_shortcut_walkway", "one_way": true}])
-},
-{
-"id": "cuarto_drenaje",
-"name": "Cuarto de drenaje",
-"scene_path": "res://levels/tracks/cuarto_drenaje.tscn",
-"grid_position": Vector2i(3, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Galpón de carga",
+"lock_id": "",
+"one_way": false,
+"target": "galpon_carga"
+}, {
+"key_item_id": "",
+"label": "Cuarto de drenaje",
+"lock_id": "",
+"one_way": false,
+"target": "cuarto_drenaje"
+}, {
+"key_item_id": "",
+"label": "Tren descarrilado",
+"lock_id": "tracks_shortcut_walkway",
+"one_way": true,
+"target": "derailed_train"
+}]),
+"grid_position": Vector2i(3, 1),
+"id": "pasarela_convoy",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.775, 0),
+"target": "galpon_carga"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(9.775, 0),
+"target": "cuarto_drenaje"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "tracks_shortcut_walkway",
+"locked": true,
+"one_way": true,
+"pos": Vector2(0, 1.525),
+"target": "derailed_train"
+}],
+"map_offset": Vector2(65.775, 5.4750004),
+"map_offset_fix": Vector2(0, 0),
+"name": "Pasarela del convoy",
+"outline": [PackedVector2Array(9.775, 1.525, -9.775, 1.525, -9.775, -1.525, 9.775, -1.525)],
+"scene_path": "res://levels/tracks/pasarela_convoy.tscn"
+}, {
 "connections": PackedStringArray("pasarela_convoy", "underpass"),
-"doors": Array[Dictionary]([{"label": "Pasarela del convoy", "target": "pasarela_convoy", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Paso bajo nivel", "target": "underpass", "key_item_id": "", "lock_id": "tracks_shortcut_drain", "one_way": true}])
-},
-{
-"id": "underpass",
-"name": "Paso bajo nivel",
-"scene_path": "res://levels/tracks/underpass.tscn",
-"grid_position": Vector2i(2, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Pasarela del convoy",
+"lock_id": "",
+"one_way": false,
+"target": "pasarela_convoy"
+}, {
+"key_item_id": "",
+"label": "Paso bajo nivel",
+"lock_id": "tracks_shortcut_drain",
+"one_way": true,
+"target": "underpass"
+}]),
+"grid_position": Vector2i(3, 0),
+"id": "cuarto_drenaje",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.025, 0),
+"target": "pasarela_convoy"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "tracks_shortcut_drain",
+"locked": true,
+"one_way": true,
+"pos": Vector2(3.775, 0),
+"target": "underpass"
+}],
+"map_offset": Vector2(80.175, 5.4750004),
+"map_offset_fix": Vector2(0, 0),
+"name": "Cuarto de drenaje",
+"outline": [PackedVector2Array(-1.225, -1.775, 0.225, -1.775, 0.225, -2.775, 3.775, -2.775, 3.775, 2.775, -1.525, 2.775, -1.525, 1.775, -2.975, 1.775, -2.975, 2.775, -4.025, 2.775, -4.025, -2.775, -1.225, -2.775)],
+"scene_path": "res://levels/tracks/cuarto_drenaje.tscn"
+}, {
 "connections": PackedStringArray("convoy_side", "switch_house", "cuarto_drenaje"),
-"doors": Array[Dictionary]([{"label": "Lateral del convoy", "target": "convoy_side", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Casa de cambios", "target": "switch_house", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cuarto de drenaje", "target": "cuarto_drenaje", "key_item_id": "", "lock_id": "tracks_shortcut_drain", "one_way": true}])
-},
-{
-"id": "switch_house",
-"name": "Casa de cambios",
-"scene_path": "res://levels/tracks/switch_house.tscn",
-"grid_position": Vector2i(1, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Lateral del convoy",
+"lock_id": "",
+"one_way": false,
+"target": "convoy_side"
+}, {
+"key_item_id": "",
+"label": "Casa de cambios",
+"lock_id": "",
+"one_way": false,
+"target": "switch_house"
+}, {
+"key_item_id": "",
+"label": "Cuarto de drenaje",
+"lock_id": "tracks_shortcut_drain",
+"one_way": true,
+"target": "cuarto_drenaje"
+}]),
+"grid_position": Vector2i(2, 0),
+"id": "underpass",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-6.775, 0),
+"target": "convoy_side"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.025, 0),
+"target": "switch_house"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "tracks_shortcut_drain",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-2.9999995, 1.775),
+"target": "cuarto_drenaje"
+}],
+"map_offset": Vector2(56.975, 9.325),
+"map_offset_fix": Vector2(0, 0),
+"name": "Paso bajo nivel",
+"outline": [PackedVector2Array(7.025, 1.775, -6.775, 1.775, -6.775, -1.775, 7.025, -1.775)],
+"scene_path": "res://levels/tracks/underpass.tscn"
+}, {
 "connections": PackedStringArray("underpass"),
-"doors": Array[Dictionary]([{"label": "Paso bajo nivel", "target": "underpass", "key_item_id": "", "lock_id": "", "one_way": false}])
-}
-])
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Paso bajo nivel",
+"lock_id": "",
+"one_way": false,
+"target": "underpass"
+}]),
+"grid_position": Vector2i(1, 0),
+"id": "switch_house",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-2.775, 0),
+"target": "underpass"
+}],
+"map_offset": Vector2(67.375, 9.325),
+"map_offset_fix": Vector2(0, 0),
+"name": "Casa de cambios",
+"outline": [PackedVector2Array(-1.725, -1.775, 2.275, -1.775, 2.275, -0.775, 3.025, -0.775, 3.025, 2.275, -1.525, 2.275, -1.525, 1.525, -2.775, 1.525, -2.775, -2.275, -1.725, -2.275)],
+"scene_path": "res://levels/tracks/switch_house.tscn"
+}])

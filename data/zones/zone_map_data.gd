@@ -119,17 +119,57 @@ func is_room_pending(room_id: String) -> bool:
 func has_locked_door(room_id: String) -> bool:
     var room_data := room_for(room_id)
     for door: Dictionary in room_data.get("doors", []):
-        var lock_id := String(door.get("lock_id", ""))
-        if bool(door.get("one_way", false)) and not bool(door.get("origin", true)) \
-                and not GameState.has_flag("one_way_open:" + lock_id):
+        if door_closed(door):
             return true
-        var requires_flag: bool = bool(door.get("requires_flag", false))
-        if requires_flag and not GameState.has_flag("unlocked:" + lock_id):
-            return true
-        var key_item_id: String = String(door.get("key_item_id", ""))
-        if not key_item_id.is_empty() and not GameState.has_flag("unlocked:" + lock_id) \
-                and not GameState.inventory.has_id(key_item_id):
-            return true
+    return false
+
+
+## true si esa puerta sigue cerrada según la partida (mismas reglas que has_locked_door).
+func door_closed(door: Dictionary) -> bool:
+    var lock_id := String(door.get("lock_id", ""))
+    if bool(door.get("one_way", false)) and not bool(door.get("origin", true)) \
+            and not GameState.has_flag("one_way_open:" + lock_id):
+        return true
+    if bool(door.get("requires_flag", false)) and not GameState.has_flag("unlocked:" + lock_id):
+        return true
+    var key_item_id := String(door.get("key_item_id", ""))
+    return not key_item_id.is_empty() and not GameState.has_flag("unlocked:" + lock_id) \
+            and not GameState.inventory.has_id(key_item_id)
+
+
+## Desplazamiento de la sala en el plano (metros): el generado más el ajuste manual.
+static func room_offset(room: Dictionary) -> Vector2:
+    return Vector2(room.get("map_offset", Vector2.ZERO)) + Vector2(room.get("map_offset_fix", Vector2.ZERO))
+
+
+## Polígonos de la sala ya puestos en el plano. Sin `outline` devuelve un rectángulo en su grid_position.
+static func map_polygons(room: Dictionary) -> Array[PackedVector2Array]:
+    var result: Array[PackedVector2Array] = []
+    var outline: Array = room.get("outline", [])
+    var offset := room_offset(room)
+    for poly: PackedVector2Array in outline:
+        if poly.size() < 3:
+            continue
+        var moved := PackedVector2Array()
+        for point in poly:
+            moved.append(point + offset)
+        result.append(moved)
+    if result.is_empty():
+        var grid: Vector2i = room.get("grid_position", Vector2i.ZERO)
+        var origin := Vector2(grid.x * 9.0, grid.y * 7.0)
+        result.append(PackedVector2Array([origin, origin + Vector2(7.0, 0), origin + Vector2(7.0, 5.0), origin + Vector2(0, 5.0)]))
+    return result
+
+
+## true si dos juegos de polígonos se meten uno en otro más de `depth` metros.
+static func polygons_overlap(a: Array, b: Array, depth: float = 0.3) -> bool:
+    var shrink := depth * 0.5
+    for pa: PackedVector2Array in a:
+        for sa: PackedVector2Array in Geometry2D.offset_polygon(pa, -shrink):
+            for pb: PackedVector2Array in b:
+                for sb: PackedVector2Array in Geometry2D.offset_polygon(pb, -shrink):
+                    if not Geometry2D.intersect_polygons(sa, sb).is_empty():
+                        return true
     return false
 
 

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ZoneMapData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ZoneMapData" format=3]
 
 [ext_resource type="Script" path="res://data/zones/zone_map_data.gd" id="1_map"]
 
@@ -8,125 +8,739 @@ id = "centro_nos"
 display_name = "CENTRO DE NOS"
 map_item_id = "map_nos"
 grid_size = Vector2i(5, 4)
-rooms = Array[Dictionary]([
-{
-"id": "nos_laboratorio_humedo",
-"name": "Laboratorio húmedo",
-"scene_path": "res://levels/centro_nos/nos_laboratorio_humedo.tscn",
-"grid_position": Vector2i(0, 1),
+rooms = Array[Dictionary]([{
 "connections": PackedStringArray("nos_atrio", "nos_archivo", "nos_sala_muestras"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Archivo clínico", "target": "nos_archivo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_archivo",
-"name": "Archivo clínico",
-"scene_path": "res://levels/centro_nos/nos_archivo.tscn",
-"grid_position": Vector2i(0, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "",
+"one_way": false,
+"target": "nos_atrio"
+}, {
+"key_item_id": "",
+"label": "Archivo clínico",
+"lock_id": "",
+"one_way": false,
+"target": "nos_archivo"
+}, {
+"key_item_id": "",
+"label": "Sala de muestras",
+"lock_id": "",
+"one_way": false,
+"target": "nos_sala_muestras"
+}]),
+"grid_position": Vector2i(0, 1),
+"id": "nos_laboratorio_humedo",
+"map_doors": [{
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(6.525, 0.5),
+"target": "nos_atrio"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-3, -3.775),
+"target": "nos_archivo"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3, 3.775),
+"target": "nos_sala_muestras"
+}],
+"map_offset": Vector2(0, 0),
+"map_offset_fix": Vector2(0, 0),
+"name": "Laboratorio húmedo",
+"outline": [PackedVector2Array(6.525, 3.775, -2.525, 3.775, -2.525, 3.275, -5.725, 3.275, -5.725, 3.775, -6.275, 3.775, -6.275, -3.775, 6.525, -3.775)],
+"scene_path": "res://levels/centro_nos/nos_laboratorio_humedo.tscn"
+}, {
 "connections": PackedStringArray("nos_laboratorio_humedo", "nos_sala_muestras"),
-"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de muestras", "target": "nos_sala_muestras", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_sala_muestras",
-"name": "Sala de muestras",
-"scene_path": "res://levels/centro_nos/nos_sala_muestras.tscn",
-"grid_position": Vector2i(1, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Laboratorio húmedo",
+"lock_id": "",
+"one_way": false,
+"target": "nos_laboratorio_humedo"
+}, {
+"key_item_id": "",
+"label": "Sala de muestras",
+"lock_id": "",
+"one_way": false,
+"target": "nos_sala_muestras"
+}]),
+"grid_position": Vector2i(0, 0),
+"id": "nos_archivo",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-1.9999999, 3.025),
+"target": "nos_laboratorio_humedo"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3.775, 0.49999976),
+"target": "nos_sala_muestras"
+}],
+"map_offset": Vector2(-1.0000001, -7.4),
+"map_offset_fix": Vector2(0, 0),
+"name": "Archivo clínico",
+"outline": [PackedVector2Array(3.775, 3.025, 1.725, 3.025, 1.725, 2.525, 0.275, 2.525, 0.275, 3.025, -3.775, 3.025, -3.775, -0.275, -1.525, -0.275, -1.525, -2.025, 1.725, -2.275, 1.725, -2.775, 3.775, -2.775)],
+"scene_path": "res://levels/centro_nos/nos_archivo.tscn"
+}, {
 "connections": PackedStringArray("nos_laboratorio_humedo", "nos_archivo"),
-"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Archivo clínico", "target": "nos_archivo", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_atrio",
-"name": "Atrio de recepción",
-"scene_path": "res://levels/centro_nos/nos_atrio.tscn",
-"grid_position": Vector2i(2, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Laboratorio húmedo",
+"lock_id": "",
+"one_way": false,
+"target": "nos_laboratorio_humedo"
+}, {
+"key_item_id": "",
+"label": "Archivo clínico",
+"lock_id": "",
+"one_way": false,
+"target": "nos_archivo"
+}]),
+"grid_position": Vector2i(1, 0),
+"id": "nos_sala_muestras",
+"map_doors": [{
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-3, -3.525),
+"target": "nos_laboratorio_humedo"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.775, -0.5),
+"target": "nos_archivo"
+}],
+"map_offset": Vector2(6, 13.9),
+"map_offset_fix": Vector2(0, 0),
+"name": "Sala de muestras",
+"outline": [PackedVector2Array(-0.975, -3.275, 4.775, -3.525, 4.775, 3.275, -1.025, 3.275, -1.025, 2.775, -2.475, 2.775, -2.475, 3.275, -3.025, 3.275, -3.025, 2.775, -4.775, 2.775, -4.775, -3.525, -0.975, -3.525)],
+"scene_path": "res://levels/centro_nos/nos_sala_muestras.tscn"
+}, {
 "connections": PackedStringArray("nos_laboratorio_humedo", "nos_enfermeria", "nos_celdas", "nos_pasillo_tecnico", "nos_preaislamiento"),
-"doors": Array[Dictionary]([{"label": "Laboratorio húmedo", "target": "nos_laboratorio_humedo", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galería de celdas", "target": "nos_celdas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo técnico", "target": "nos_pasillo_tecnico", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Preaislamiento", "target": "nos_preaislamiento", "key_item_id": "nos_llave_preaislamiento", "lock_id": "nos_preaislamiento", "one_way": false}])
-},
-{
-"id": "nos_preaislamiento",
-"name": "Preaislamiento",
-"scene_path": "res://levels/centro_nos/nos_preaislamiento.tscn",
-"grid_position": Vector2i(2, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Laboratorio húmedo",
+"lock_id": "",
+"one_way": false,
+"target": "nos_laboratorio_humedo"
+}, {
+"key_item_id": "",
+"label": "Enfermería",
+"lock_id": "",
+"one_way": false,
+"target": "nos_enfermeria"
+}, {
+"key_item_id": "",
+"label": "Galería de celdas",
+"lock_id": "",
+"one_way": false,
+"target": "nos_celdas"
+}, {
+"key_item_id": "",
+"label": "Pasillo técnico",
+"lock_id": "",
+"one_way": false,
+"target": "nos_pasillo_tecnico"
+}, {
+"key_item_id": "nos_llave_preaislamiento",
+"label": "Preaislamiento",
+"lock_id": "nos_preaislamiento",
+"one_way": false,
+"target": "nos_preaislamiento"
+}]),
+"grid_position": Vector2i(2, 1),
+"id": "nos_atrio",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-8.775, -2.9999995),
+"target": "nos_laboratorio_humedo"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4, 6.775),
+"target": "nos_enfermeria"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(8.775, 2.9999995),
+"target": "nos_celdas"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(8.775, -4),
+"target": "nos_pasillo_tecnico"
+}, {
+"dir": Vector2(0, 1),
+"locked": true,
+"pos": Vector2(5, 6.775),
+"target": "nos_mortuorio"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "nos_llave_preaislamiento",
+"lock_id": "nos_preaislamiento",
+"locked": true,
+"one_way": false,
+"pos": Vector2(0, -6.775),
+"target": "nos_preaislamiento"
+}],
+"map_offset": Vector2(15.9, 3.4999995),
+"map_offset_fix": Vector2(0, 0),
+"name": "Atrio de recepción",
+"outline": [PackedVector2Array(2.775, -6.275, 5.225, -6.275, 5.225, -6.775, 8.775, -6.775, 8.775, 6.775, -8.775, 6.775, -8.775, -6.775, 2.775, -6.775)],
+"scene_path": "res://levels/centro_nos/nos_atrio.tscn"
+}, {
 "connections": PackedStringArray("nos_atrio", "nos_sala_aislamiento"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Sala de aislamiento", "target": "nos_sala_aislamiento", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_sala_aislamiento",
-"name": "Sala de aislamiento",
-"scene_path": "res://levels/centro_nos/nos_sala_aislamiento.tscn",
-"grid_position": Vector2i(3, 0),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "",
+"one_way": false,
+"target": "nos_atrio"
+}, {
+"key_item_id": "",
+"label": "Sala de aislamiento",
+"lock_id": "",
+"one_way": false,
+"target": "nos_sala_aislamiento"
+}]),
+"grid_position": Vector2i(2, 0),
+"id": "nos_preaislamiento",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(4.7683716e-07, 4.525),
+"target": "nos_atrio"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(0, -4.275),
+"target": "nos_sala_aislamiento"
+}],
+"map_offset": Vector2(15.9, -8.400001),
+"map_offset_fix": Vector2(0, 0),
+"name": "Preaislamiento",
+"outline": [PackedVector2Array(5.775, 4.525, -3.525, 4.525, -3.525, 4.025, -5.775, 4.025, -5.775, -4.275, 5.775, -4.275)],
+"scene_path": "res://levels/centro_nos/nos_preaislamiento.tscn"
+}, {
 "connections": PackedStringArray("nos_preaislamiento"),
-"doors": Array[Dictionary]([{"label": "Preaislamiento", "target": "nos_preaislamiento", "key_item_id": "", "lock_id": "nos_jefe", "one_way": false}])
-},
-{
-"id": "nos_enfermeria",
-"name": "Enfermería",
-"scene_path": "res://levels/centro_nos/nos_enfermeria.tscn",
-"grid_position": Vector2i(1, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Preaislamiento",
+"lock_id": "nos_jefe",
+"one_way": false,
+"target": "nos_preaislamiento"
+}]),
+"grid_position": Vector2i(3, 0),
+"id": "nos_sala_aislamiento",
+"map_doors": [{
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "nos_jefe",
+"locked": true,
+"one_way": false,
+"pos": Vector2(0, 7.025),
+"target": "nos_preaislamiento"
+}],
+"map_offset": Vector2(15.9, -20.300001),
+"map_offset_fix": Vector2(0, 0),
+"name": "Sala de aislamiento",
+"outline": [PackedVector2Array(-9.725, -6.525, -6.275, -6.525, -6.275, -6.775, -5.725, -6.775, -5.725, -6.525, -3.475, -6.525, -3.475, -5.775, -2.025, -5.775, -2.025, -6.525, 1.725, -6.525, 1.725, -6.775, 2.275, -6.775, 2.275, -6.525, 5.725, -6.525, 5.725, -6.775, 6.275, -6.775, 6.275, -6.525, 9.725, -6.525, 9.725, -6.775, 10.775, -6.775, 10.775, -4.225, 10.275, -4.225, 10.275, -2.775, 10.775, -2.525, 10.775, -0.725, 10.275, -0.725, 10.275, 0.725, 10.775, 0.975, 10.775, 2.775, 10.275, 2.775, 10.275, 4.225, 10.775, 4.475, 10.775, 7.025, 7.475, 7.025, 7.475, 6.025, 4.775, 6.025, 4.775, 7.025, -10.775, 7.025, -10.775, -6.775, -9.725, -6.775)],
+"scene_path": "res://levels/centro_nos/nos_sala_aislamiento.tscn"
+}, {
 "connections": PackedStringArray("nos_atrio", "nos_quirofano", "nos_camara_fria"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_quirofano",
-"name": "Quirófano",
-"scene_path": "res://levels/centro_nos/nos_quirofano.tscn",
-"grid_position": Vector2i(1, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "",
+"one_way": false,
+"target": "nos_atrio"
+}, {
+"key_item_id": "",
+"label": "Quirófano",
+"lock_id": "",
+"one_way": false,
+"target": "nos_quirofano"
+}, {
+"key_item_id": "",
+"label": "Cámara frigorífica",
+"lock_id": "",
+"one_way": false,
+"target": "nos_camara_fria"
+}]),
+"grid_position": Vector2i(1, 2),
+"id": "nos_enfermeria",
+"map_doors": [{
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4, -4.525),
+"target": "nos_atrio"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(5.775, 1.0000005),
+"target": "nos_quirofano"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(2.9999998, 4.275),
+"target": "nos_camara_fria"
+}],
+"map_offset": Vector2(15.9, 21.4),
+"map_offset_fix": Vector2(0, 0),
+"name": "Enfermería",
+"outline": [PackedVector2Array(0.775, -4.275, 5.775, -4.525, 5.775, 4.275, -0.275, 4.275, -0.275, 3.775, -5.775, 3.775, -5.775, -4.525, 0.775, -4.525)],
+"scene_path": "res://levels/centro_nos/nos_enfermeria.tscn"
+}, {
 "connections": PackedStringArray("nos_enfermeria", "nos_mortuorio", "nos_camara_fria"),
-"doors": Array[Dictionary]([{"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Mortuorio", "target": "nos_mortuorio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_mortuorio",
-"name": "Mortuorio",
-"scene_path": "res://levels/centro_nos/nos_mortuorio.tscn",
-"grid_position": Vector2i(2, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Enfermería",
+"lock_id": "",
+"one_way": false,
+"target": "nos_enfermeria"
+}, {
+"key_item_id": "",
+"label": "Mortuorio",
+"lock_id": "",
+"one_way": false,
+"target": "nos_mortuorio"
+}, {
+"key_item_id": "",
+"label": "Cámara frigorífica",
+"lock_id": "",
+"one_way": false,
+"target": "nos_camara_fria"
+}]),
+"grid_position": Vector2i(1, 3),
+"id": "nos_quirofano",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-4.525, 0.5),
+"target": "nos_enfermeria"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(4.275, 0.5),
+"target": "nos_mortuorio"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(2, 3.775),
+"target": "nos_camara_fria"
+}],
+"map_offset": Vector2(26.8, 21.9),
+"map_offset_fix": Vector2(0, 0),
+"name": "Quirófano",
+"outline": [PackedVector2Array(4.275, 3.775, -2.275, 3.775, -2.525, 3.275, -4.525, 3.525, -4.525, -3.775, 4.275, -3.775)],
+"scene_path": "res://levels/centro_nos/nos_quirofano.tscn"
+}, {
 "connections": PackedStringArray("nos_quirofano", "nos_camara_fria", "nos_atrio"),
-"doors": Array[Dictionary]([{"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Cámara frigorífica", "target": "nos_camara_fria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "nos_atajo_mortuorio", "one_way": true}])
-},
-{
-"id": "nos_camara_fria",
-"name": "Cámara frigorífica",
-"scene_path": "res://levels/centro_nos/nos_camara_fria.tscn",
-"grid_position": Vector2i(0, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Quirófano",
+"lock_id": "",
+"one_way": false,
+"target": "nos_quirofano"
+}, {
+"key_item_id": "",
+"label": "Cámara frigorífica",
+"lock_id": "",
+"one_way": false,
+"target": "nos_camara_fria"
+}, {
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "nos_atajo_mortuorio",
+"one_way": true,
+"target": "nos_atrio"
+}]),
+"grid_position": Vector2i(2, 3),
+"id": "nos_mortuorio",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-5.525, 0.50000024),
+"target": "nos_quirofano"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3, 3.275),
+"target": "nos_camara_fria"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "nos_atajo_mortuorio",
+"locked": true,
+"one_way": true,
+"pos": Vector2(-3, -3.275),
+"target": "nos_atrio"
+}],
+"map_offset": Vector2(37.2, 21.9),
+"map_offset_fix": Vector2(0, 0),
+"name": "Mortuorio",
+"outline": [PackedVector2Array(5.275, 3.275, 0.225, 3.275, 0.225, 2.775, -1.225, 2.775, -1.225, 3.025, -1.775, 3.025, -1.775, 2.775, -4.975, 2.775, -4.975, 3.275, -5.525, 3.275, -5.525, -3.275, 5.275, -3.275)],
+"scene_path": "res://levels/centro_nos/nos_mortuorio.tscn"
+}, {
 "connections": PackedStringArray("nos_enfermeria", "nos_quirofano", "nos_mortuorio"),
-"doors": Array[Dictionary]([{"label": "Enfermería", "target": "nos_enfermeria", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Quirófano", "target": "nos_quirofano", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Mortuorio", "target": "nos_mortuorio", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_celdas",
-"name": "Galería de celdas",
-"scene_path": "res://levels/centro_nos/nos_celdas.tscn",
-"grid_position": Vector2i(3, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Enfermería",
+"lock_id": "",
+"one_way": false,
+"target": "nos_enfermeria"
+}, {
+"key_item_id": "",
+"label": "Quirófano",
+"lock_id": "",
+"one_way": false,
+"target": "nos_quirofano"
+}, {
+"key_item_id": "",
+"label": "Mortuorio",
+"lock_id": "",
+"one_way": false,
+"target": "nos_mortuorio"
+}]),
+"grid_position": Vector2i(0, 3),
+"id": "nos_camara_fria",
+"map_doors": [{
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-2, -3.025),
+"target": "nos_enfermeria"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3.775, -1.2),
+"target": "nos_quirofano"
+}, {
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-3.775, 0.49999988),
+"target": "nos_mortuorio"
+}],
+"map_offset": Vector2(20.9, 29.3),
+"map_offset_fix": Vector2(0, 0),
+"name": "Cámara frigorífica",
+"outline": [PackedVector2Array(2.525, -2.025, 3.775, -2.025, 3.775, 0.275, 1.525, 0.275, 1.275, 0.525, 1.275, 1.775, 0.525, 1.775, 0.525, 2.775, -2.025, 2.775, -2.025, 2.275, -3.775, 2.275, -3.775, -3.025, 2.525, -3.025)],
+"scene_path": "res://levels/centro_nos/nos_camara_fria.tscn"
+}, {
 "connections": PackedStringArray("nos_atrio", "nos_control_contencion", "nos_anden_vagon"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Control de contención", "target": "nos_control_contencion", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Andén del vagón", "target": "nos_anden_vagon", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_control_contencion",
-"name": "Control de contención",
-"scene_path": "res://levels/centro_nos/nos_control_contencion.tscn",
-"grid_position": Vector2i(4, 1),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "",
+"one_way": false,
+"target": "nos_atrio"
+}, {
+"key_item_id": "",
+"label": "Control de contención",
+"lock_id": "",
+"one_way": false,
+"target": "nos_control_contencion"
+}, {
+"key_item_id": "",
+"label": "Andén del vagón",
+"lock_id": "",
+"one_way": false,
+"target": "nos_anden_vagon"
+}]),
+"grid_position": Vector2i(3, 1),
+"id": "nos_celdas",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-8.025, 0.50000024),
+"target": "nos_atrio"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.775, 2),
+"target": "nos_control_contencion"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(3, 3.525),
+"target": "nos_anden_vagon"
+}],
+"map_offset": Vector2(33.3, 5.999999),
+"map_offset_fix": Vector2(0, 0),
+"name": "Galería de celdas",
+"outline": [PackedVector2Array(0.525, -3.275, 7.775, -3.275, 7.775, 3.525, -2.275, 3.525, -2.275, 2.775, -5.725, 2.775, -5.725, 3.025, -8.025, 3.275, -8.025, -3.275, -5.475, -3.275, -5.475, -2.525, -2.525, -2.525, -2.525, -3.525, 0.525, -3.525)],
+"scene_path": "res://levels/centro_nos/nos_celdas.tscn"
+}, {
 "connections": PackedStringArray("nos_celdas", "nos_transferencia", "nos_anden_vagon", "nos_pasillo_tecnico"),
-"doors": Array[Dictionary]([{"label": "Galería de celdas", "target": "nos_celdas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo de transferencia", "target": "nos_transferencia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Andén del vagón", "target": "nos_anden_vagon", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Pasillo técnico", "target": "nos_pasillo_tecnico", "key_item_id": "", "lock_id": "nos_atajo_control", "one_way": true}])
-},
-{
-"id": "nos_transferencia",
-"name": "Pasillo de transferencia",
-"scene_path": "res://levels/centro_nos/nos_transferencia.tscn",
-"grid_position": Vector2i(4, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Galería de celdas",
+"lock_id": "",
+"one_way": false,
+"target": "nos_celdas"
+}, {
+"key_item_id": "",
+"label": "Pasillo de transferencia",
+"lock_id": "",
+"one_way": false,
+"target": "nos_transferencia"
+}, {
+"key_item_id": "",
+"label": "Andén del vagón",
+"lock_id": "",
+"one_way": false,
+"target": "nos_anden_vagon"
+}, {
+"key_item_id": "",
+"label": "Pasillo técnico",
+"lock_id": "nos_atajo_control",
+"one_way": true,
+"target": "nos_pasillo_tecnico"
+}]),
+"grid_position": Vector2i(4, 1),
+"id": "nos_control_contencion",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-6.525, 0.49999952),
+"target": "nos_celdas"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(6.275, 2),
+"target": "nos_transferencia"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-2, 4.275),
+"target": "nos_anden_vagon"
+}, {
+"dir": Vector2(0, 1),
+"key_item_id": "",
+"lock_id": "nos_atajo_control",
+"locked": true,
+"one_way": true,
+"pos": Vector2(3.0000002, 4.275),
+"target": "nos_pasillo_tecnico"
+}],
+"map_offset": Vector2(48.2, 7.4999995),
+"map_offset_fix": Vector2(0, 0),
+"name": "Control de contención",
+"outline": [PackedVector2Array(-5.975, -4.025, -4.525, -4.025, -4.525, -4.275, 6.275, -4.275, 6.275, 4.275, 2.225, 4.275, 1.975, 3.775, -1.225, 3.775, -1.225, 4.275, -4.525, 4.275, -4.525, 3.775, -5.975, 3.775, -5.975, 4.275, -6.525, 4.275, -6.525, -4.275, -5.975, -4.275)],
+"scene_path": "res://levels/centro_nos/nos_control_contencion.tscn"
+}, {
 "connections": PackedStringArray("nos_control_contencion", "nos_anden_vagon"),
-"doors": Array[Dictionary]([{"label": "Control de contención", "target": "nos_control_contencion", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Andén del vagón", "target": "nos_anden_vagon", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_anden_vagon",
-"name": "Andén del vagón",
-"scene_path": "res://levels/centro_nos/nos_anden_vagon.tscn",
-"grid_position": Vector2i(3, 2),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Control de contención",
+"lock_id": "",
+"one_way": false,
+"target": "nos_control_contencion"
+}, {
+"key_item_id": "",
+"label": "Andén del vagón",
+"lock_id": "",
+"one_way": false,
+"target": "nos_anden_vagon"
+}]),
+"grid_position": Vector2i(4, 2),
+"id": "nos_transferencia",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-10.525, 0),
+"target": "nos_control_contencion"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(10.275, 0),
+"target": "nos_anden_vagon"
+}],
+"map_offset": Vector2(65.6, 9.5),
+"map_offset_fix": Vector2(0, 0),
+"name": "Pasillo de transferencia",
+"outline": [PackedVector2Array(-6.225, -1.025, -4.775, -1.025, -4.775, -2.025, 10.275, -2.025, 10.275, 2.025, -10.525, 2.025, -10.525, -2.025, -6.225, -2.025)],
+"scene_path": "res://levels/centro_nos/nos_transferencia.tscn"
+}, {
 "connections": PackedStringArray("nos_transferencia", "nos_celdas", "nos_control_contencion"),
-"doors": Array[Dictionary]([{"label": "Pasillo de transferencia", "target": "nos_transferencia", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Galería de celdas", "target": "nos_celdas", "key_item_id": "", "lock_id": "", "one_way": false}, {"label": "Control de contención", "target": "nos_control_contencion", "key_item_id": "", "lock_id": "", "one_way": false}])
-},
-{
-"id": "nos_pasillo_tecnico",
-"name": "Pasillo técnico",
-"scene_path": "res://levels/centro_nos/nos_pasillo_tecnico.tscn",
-"grid_position": Vector2i(3, 3),
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Pasillo de transferencia",
+"lock_id": "",
+"one_way": false,
+"target": "nos_transferencia"
+}, {
+"key_item_id": "",
+"label": "Galería de celdas",
+"lock_id": "",
+"one_way": false,
+"target": "nos_celdas"
+}, {
+"key_item_id": "",
+"label": "Control de contención",
+"lock_id": "",
+"one_way": false,
+"target": "nos_control_contencion"
+}]),
+"grid_position": Vector2i(3, 2),
+"id": "nos_anden_vagon",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-7.525, 2),
+"target": "nos_celdas"
+}, {
+"dir": Vector2(0, -1),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-2, -3.775),
+"target": "nos_control_contencion"
+}, {
+"dir": Vector2(1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(7.275, 0),
+"target": "nos_transferencia"
+}],
+"map_offset": Vector2(43.825, 15.625),
+"map_offset_fix": Vector2(0, 0),
+"name": "Andén del vagón",
+"outline": [PackedVector2Array(7.275, 3.775, 2.975, 3.775, 2.975, 1.525, -5.225, 1.525, -5.225, 3.275, -7.525, 3.275, -7.525, -3.775, 7.275, -3.775)],
+"scene_path": "res://levels/centro_nos/nos_anden_vagon.tscn"
+}, {
 "connections": PackedStringArray("nos_atrio"),
-"doors": Array[Dictionary]([{"label": "Atrio de recepción", "target": "nos_atrio", "key_item_id": "", "lock_id": "", "one_way": false}])
-}
-])
+"doors": Array[Dictionary]([{
+"key_item_id": "",
+"label": "Atrio de recepción",
+"lock_id": "",
+"one_way": false,
+"target": "nos_atrio"
+}]),
+"grid_position": Vector2i(3, 3),
+"id": "nos_pasillo_tecnico",
+"map_doors": [{
+"dir": Vector2(-1, 0),
+"key_item_id": "",
+"lock_id": "",
+"locked": false,
+"one_way": false,
+"pos": Vector2(-9.025, 1.1920929e-07),
+"target": "nos_atrio"
+}, {
+"dir": Vector2(1, 0),
+"locked": true,
+"pos": Vector2(8.775, 0),
+"target": "nos_control_contencion"
+}],
+"map_offset": Vector2(34.3, -0.5000006),
+"map_offset_fix": Vector2(0, 0),
+"name": "Pasillo técnico",
+"outline": [PackedVector2Array(8.775, 1.775, -2.275, 1.775, -2.275, 1.275, -3.725, 1.275, -3.725, 1.775, -4.525, 1.775, -4.525, 1.275, -6.225, 1.275, -6.225, 1.775, -6.775, 1.775, -6.775, 1.275, -9.025, 1.275, -9.025, -1.775, 8.775, -1.775)],
+"scene_path": "res://levels/centro_nos/nos_pasillo_tecnico.tscn"
+}])
