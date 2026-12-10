@@ -99,17 +99,14 @@ Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.
 ```
 
 **B. Raúl detrás de la puerta** (`voice_door`, `oficina_jefe.py`). Puerta nueva «BAÑO PERSONAL» en un muro libre de la oficina, con marco dibujado en `Interactables` (mismo patrón que `BanosPanel` en `waiting_room.py`). Prompt `LLAMAR`. `sets_flag="talked:raul"`.
-`lines`:
+`lines` (cortas: el juego tiene que ser rápido):
 ```
 (Alguien respira al otro lado. Una voz de hombre, cansada.)
-Raúl: No abra. Por favor, no abra la puerta.
-Raúl: Soy Raúl, el jefe de estación. Me mordió uno en el andén hace media hora. En el brazo. Ya tengo el frío.
-Raúl: ¿Viene por el tren? No hay tren, mijita. Cerraron la línea en Buin.
-Raúl: La llave del candado de la rampa quedó en el cajón de mi mesa, en la bodega. Con don Héctor adentro.
-Raúl: Héctor era un buen hombre. Si lo ve, no lo mire a la cara. Dispárele nomás.
-Raúl: Dicen que a las cuatro pasa un tren militar recogiendo a los mordidos. Que en San Bernardo tienen cómo curar esto. Yo lo voy a esperar aquí.
-Isabella: «Le voy a avisar a alguien.»
-Raúl: No hay a quién, mija. Váyase por la vía. Y no se detenga.
+Raúl: No abra. Soy Raúl, el jefe de estación. Me mordió uno en el andén. Ya tengo el frío.
+Raúl: No hay tren, mijita. Cerraron la línea en Buin.
+Raúl: La llave del candado está en el cajón de mi mesa, en la bodega. Con don Héctor adentro. Si lo ve, no lo mire a la cara. Dispárele.
+Raúl: A las cuatro pasa un tren militar recogiendo a los mordidos. Yo lo voy a esperar aquí.
+Raúl: Váyase por la vía, mija. Y no se detenga.
 ```
 `repeat_lines`:
 ```
@@ -295,6 +292,7 @@ La radio de Jorge se enciende sola. Entre la estática, una voz que no es la de 
    `@export var requires_flag := ""`, `@export var requires_item := ""`, `@export var once_flag := ""`, `@export var lines: PackedStringArray`.
    En `SceneLoader._play_intro()`, después de la intro: recorrer los `StoryBeat` de la sala y reproducir **el primero** que
    cumpla las condiciones y no tenga `once_flag`. Marcar la bandera **antes** de `Dialogue.say`. Uno por entrada a sala.
+   Con `@export var play_now := false`, el `StoryBeat` no espera a entrar a la sala: revisa su bandera cada 0,25 s y suena en cuanto se cumple (emboscadas de §6).
    Respetar `intros_enabled` (las pruebas lo apagan). Agregar `k.story_beat(...)` en `roomkit.py`. Agregar una prueba en
    `systems_test.gd`: suena una vez y no se repite al volver a entrar.
 3. **Textos del capítulo 1** (§3.1 A–H, O1–O5) y libreta del cabo. Regenerar las salas tocadas con su `.py`.
@@ -315,6 +313,72 @@ infectados en salas seguras (cualquier sala con máquina de escribir), no editar
 **Tamaño:** pasos 1–6 son texto y datos (unas 2–3 horas de trabajo de Sonnet). El paso 7 es lo más delicado (hordas en salas elevadas).
 
 ---
+
+## 6. Pase de suspenso y acción (pedido de Chris: pocos puzles, harto disparo, juego rápido)
+
+Esta sección **manda sobre las anteriores** si chocan.
+
+### Reglas
+- **Puzles:** capítulo 1 = una llave (cajón de Raúl) + el casillero 0712 **opcional** (solo munición). Capítulo 2 = una llave (estuche del conductor). Nada más.
+- **Textos cortos:** máximo 3 líneas por examen o pista; Raúl tiene 6 y es la excepción. Las notas son opcionales: nunca hace falta leerlas para avanzar.
+- **Escalada de tres tiempos por capítulo:** *señal* (algo se oye o se ve) → *amenaza* (se acerca) → *estallido* (emboscada a tiros). Después del estallido, una sala segura para respirar.
+- **Ninguna sala vacía:** en cada sala hay disparos o una pieza de historia. En las salas seguras (con máquina de escribir) nunca hay infectados.
+
+### Motor: emboscadas en vivo (`appear_flag`)
+`requires_flag` solo se mira al cargar la sala. Para emboscadas **dentro** de la sala, `infected.gd` recibe `@export var appear_flag := ""`:
+si no está vacío, el infectado empieza oculto, sin colisión y sin procesos. Revisa la bandera cada 0,25 s y, cuando se activa,
+aparece en su sitio en estado `chase`, con un gruñido. Además `k.infected(..., appear_flag=...)` en `roomkit.py`. Una prueba en `enemies_test.gd`.
+Para el texto del estallido sirve un `story_beat` con `play_now=true`: se dispara al activarse la bandera, sin esperar a cambiar de sala.
+
+### Capítulo 1 — escalada
+| Tiempo | Dónde | Qué pasa |
+|---|---|---|
+| Señal | Andén norte (intro) | Calma. Isabella sin arma. (Intro actual.) |
+| Señal | Sala de espera, al volver con la pistola | `story_beat` (requiere `found:pistol`, va antes del de Paz 1): «Arriba, en el techo de la estación, algo pesado camina. Se detiene justo encima de mí.» / «Leo: No es un pájaro, Isabella.» |
+| Amenaza | Pasillo y bodega | Raúl tras la puerta (§3.1-B) y la puerta trancada que arrastra los pies (§3.1-H). |
+| **Estallido** | Bodega, al sacar la llave del cajón | Bandera del cajón → `story_beat` inmediato: «Un crujido. La barra del pasillo cede.» / «Leo: ¡Vienen por la puerta, Isabella!». **4 infectados** con `appear_flag` en la puerta del pasillo, más don Héctor (pesado) que ya estaba. Salida rápida por el pestillo al andén sur (sala segura). |
+| Cierre | Andén sur → reja | Mensaje de Paz 2 (§3.1-G) y siluetas en la vía (§3.1-H). Fin del capítulo. |
+
+### Capítulo 2 — escalada
+| Tiempo | Dónde | Qué pasa |
+|---|---|---|
+| Señal | Vía norte | Intro (§3.2-A) + video de Skull (existe) + primer infectado rápido (existe). |
+| Amenaza | Coche de pasajeros | Rojas (§3.2-B). |
+| **Estallido 1** | Coche de pasajeros, al sacar la llave del estuche | `story_beat` inmediato: «Golpes en las ventanas. Están subiendo al coche.». **3 infectados** con `appear_flag` en el extremo este (no más: el coche es angosto). |
+| Amenaza | Pasarela | Skull a lo lejos (§3.2-C) + **3 infectados sobre la pasarela** (corrige L2). |
+| **Estallido 2** | Paso bajo nivel (apagón) | Intro de la sala: «Arriba, sobre el techo del paso, algo enorme camina. Con cada paso cae polvo.» / «Leo: Corre, Isabella. No es para pelear.». Los infectados rápidos que ya hay + **2 más** con `appear_flag` al cruzar la mitad (bandera de un `story_beat` de zona, o `visited` de la cámara del medio si es más simple). |
+| Cierre | Casa de cambios | Jorge golpea, la radio, guardar, salir. Final en suspenso (§3.2-F). |
+
+Munición: cada estallido deja cerca un bolso (O9) con balas para lo que se gastó. Revisar con `tools/audit_economy.py` que el capítulo 1 siga entre 15 y 25 minutos de juego.
+
+---
+
+## 7. Plan para mejorar la gráfica (cap. 1–2, para Google Play)
+
+Límite: Redmi 13C, renderer Compatibility, 30 fps estables. Cada punto se puede apagar en GRÁFICOS si baja los fps.
+
+| # | Mejora | Por qué | Costo |
+|---|---|---|---|
+| G1 | **Re-render de fondos desactualizados:** `banos`, `storeroom`, `track_north` y `wagon_interior` (el generador es más nuevo que el fondo). **Primer fondo** para `galpon_carga`. `underpass` queda en vivo (la linterna lo ilumina). Se hace **al final**, después de los cambios de §4 y §6. | Hoy se notan saltos de calidad entre salas, y objetos que están en vivo pero no en el fondo. | Tiempo de máquina (`tools/prerender/run_all.sh`), poco trabajo. |
+| G2 | **Look de cine en vivo:** una capa a pantalla completa (un `ColorRect` con shader, un solo pase): grano fino, viñeta y tinte por capítulo (cap. 1 sodio y azul frío, cap. 2 naranjo del fuego que pasa a gris de amanecer en la casa de cambios). Se activa con `GraphicsSettings`. | Une fondos y personajes en una sola imagen; es lo más barato que más se nota. | 1 shader + 1 escena; medir fps. |
+| G3 | **Integrar a Isabella con el fondo:** una luz de recorte (rim) suave en Isabella y los infectados, con la dirección de la luz principal de cada cámara. Las sombras de contacto ya existen. | En salas oscuras Isabella se pierde o parece «pegada» encima. | Poco: luz direccional por zona de cámara. |
+| G4 | **Sensación de disparo:** destello con luz breve en la boca del arma, sacudida pequeña de cámara (escopeta más fuerte), 40 ms de pausa al impacto y casquillos. Revisar primero qué ya hace `player_combat.gd` y sumar solo lo que falte. | «Harto disparo» tiene que sentirse bien en el teléfono. | Poco; sin arte nuevo. |
+| G5 | **Lenguaje visual de los objetos:** bolsos de munición (O9) con un brillo leve; marcos de puertas legibles en todas las salas (revisar las capturas que marca `audit_doors`). | Que el jugador sepa qué se puede tomar y por dónde se sale sin leer. | Poco. |
+| G6 | **Imágenes para la tienda:** capturas a 2× con `tools/capture_rooms.gd` y gráfico de 1024×500 armado en Canva. Se le muestran 2–3 opciones a Chris y él elige. | Requisito de Google Play. | Bajo. |
+| G7 | **Inventario con el estilo de las referencias de Chris:** marcos por color, contador de casillas, pestañas. **Espera** a que Chris reenvíe sus dos imágenes. | Pedido pendiente. | Medio. |
+
+Orden: G4 y G2 primero (los siente quien juega), después G3, G1 al final de todo, G6 antes de publicar y G7 cuando lleguen las imágenes.
+
+---
+
+## 8. Quién hace qué (decisión de Opus para ahorrar tokens)
+
+| Quién | Hace | No hace |
+|---|---|---|
+| **Opus** | Guion, decisiones y revisión final con capturas y diffs. Poco volumen. | Implementación larga. |
+| **Sonnet (agentes)** | Toda la implementación, **en serie y en el mismo checkout**. Comparten generadores, pruebas de 6 min y Godot: dos agentes a la vez se pisan. **S1** = §4 pasos 1–4, más `appear_flag` y el capítulo 1 de §6. **S2** = §4 pasos 5–7 y el capítulo 2 de §6. **S3** = gráfica G4, G2, G3, G5 y al final G1. Cada uno corre las 13 pruebas, hace un commit por paso y sube a `main`. | Escribir textos nuevos o cambiar decisiones. |
+| **Haiku (agente)** | Verificación mecánica después de cada agente Sonnet: comprobar que cada texto del documento esté **tal cual** en los archivos, correr `audit_bounds`, `audit_progression` y `audit_economy`, y anotar diferencias al final de este archivo. Es barato y no necesita criterio. | GDScript nuevo, diseño, commits de código. |
+| **ChatGPT** | Solo textos **fuera del código** (`docs/CHATGPT_P22_PROMPT.md`): ficha de Google Play y política de privacidad para la versión de los capítulos 1 y 2, y una revisión del habla chilena de los diálogos de §3 y §6, devuelta como sugerencias en un `.md`. | Tocar generadores, escenas o scripts. En P15 dejó generadores rotos y apariciones dentro de muros, y en P16 no subió la implementación. En diseño y textos rindió bien. |
 
 ## 5. Notas de ejecución (Sonnet anota aquí lo que no calzó)
 

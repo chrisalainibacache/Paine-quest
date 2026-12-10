@@ -30,3 +30,10 @@ Antes de trabajar, lee `docs/GDD.md` (diseño), `docs/ARCHITECTURE.md` (código)
 - Ejecutar las 3 pruebas headless con `GODOT=... ./tools/run_tests.sh` (falla también ante "SCRIPT ERROR"; las pruebas sueltas pueden decir OK con un script roto): `tests/smoke_test.gd`, `tests/systems_test.gd`,
   `tests/levels_test.gd` (las mismas que corre GitHub antes de publicar el APK).
 - No subir archivos de `.godot/` ni builds.
+
+## Plan vigente (memoria del equipo, diciembre)
+- **Publicar en Google Play solo los capítulos 1 y 2.** El capítulo 2 termina en suspenso (cartel BUIN). El 3 y el 4 llegan después.
+- Dirección de Chris: **pocos puzles, harto disparo, juego rápido, suspenso.** Sin baúl.
+- Plan maestro: `docs/REVISION_CAP1_2_OPUS.md` (límites, lógica de objetos, guion con textos finales, suspenso y acción, gráfica, quién hace qué). Los textos de ese documento se usan **tal cual**.
+- Reparto: Opus decide y revisa; **agentes Sonnet implementan en serie** (S1 motor + cap. 1, S2 cap. 2 + física, S3 gráfica); un **agente Haiku** verifica cada entrega; ChatGPT solo textos de tienda y revisión del habla (`docs/CHATGPT_P22_PROMPT.md`), nunca código.
+- Las notas de avance de cada agente van al final del documento maestro (§5).
