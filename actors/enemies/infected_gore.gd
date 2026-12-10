@@ -6,10 +6,8 @@ extends RefCounted
 
 const OVERLAYS: Array[Texture2D] = [preload("res://assets/characters/infected/gore/overlay_0.png"), preload("res://assets/characters/infected/gore/overlay_1.png"),
     preload("res://assets/characters/infected/gore/overlay_2.png"), preload("res://assets/characters/infected/gore/overlay_3.png")]
-const WOUNDS: Array[Texture2D] = [preload("res://assets/characters/infected/gore/wound_0.png"), preload("res://assets/characters/infected/gore/wound_1.png"),
-    preload("res://assets/characters/infected/gore/wound_2.png")]
+const WOUNDS := preload("res://actors/enemies/infected_wounds.gd")
 const STUMP: Texture2D = preload("res://assets/characters/infected/gore/stump.png")
-const MAX_WOUNDS := 6
 ## Daño desde el que un tiro mortal puede arrancar la cabeza / varios miembros (escopeta, francotirador, explosivos).
 const HEAD_DAMAGE := 5
 const BLAST_DAMAGE := 9
@@ -44,36 +42,16 @@ static func reaction(hit_point: Vector3, feet_y: float, damage: int) -> String:
     return "Hit_Chest"
 
 
-## Herida que queda pegada al hueso más cercano al impacto (se mueve con el cuerpo).
+## Herida de bala en el cuerpo, donde pegó el tiro (máx. 8). Se dibuja con un shader de proyección en el material_overlay
+## (los Decal no se ven en Compatibility); ver infected_wounds.gd.
 static func wound(zombie: Node3D, hit_point: Vector3, from_position: Vector3) -> void:
-    var skeleton := _skeleton(zombie)
-    if skeleton == null:
-        return
-    var count := int(zombie.get_meta("wounds", 0))
-    if count >= MAX_WOUNDS:
-        return
-    zombie.set_meta("wounds", count + 1)
-    var bone := _nearest_bone(skeleton, hit_point)
-    var attachment := BoneAttachment3D.new()
-    attachment.bone_name = skeleton.get_bone_name(bone)
-    skeleton.add_child(attachment)
-    var normal := (from_position - hit_point).normalized()
-    if normal.length() < 0.01:
-        normal = Vector3.UP
-    # La herida es un Decal: se proyecta sobre el cuerpo y se corta en su silueta (antes era un disco plano que sobresalía).
-    var decal := Decal.new()
-    var width := randf_range(0.2, 0.3)
-    decal.size = Vector3(width, 0.2, width)
-    decal.texture_albedo = WOUNDS[randi() % WOUNDS.size()]
-    decal.upper_fade = 0.5
-    decal.lower_fade = 0.5
-    # Eje Y del decal = normal hacia afuera (proyecta hacia el cuerpo); giro al azar sobre la normal.
-    var side := normal.cross(Vector3.UP if absf(normal.y) < 0.95 else Vector3.RIGHT).normalized()
-    var basis := Basis(side, normal, side.cross(normal).normalized()).rotated(normal, randf() * TAU)
-    var world_target := Transform3D(basis, hit_point + normal * 0.04)
-    var bone_world := skeleton.global_transform * skeleton.get_bone_global_pose(bone)
-    decal.transform = bone_world.affine_inverse() * world_target
-    attachment.add_child(decal)
+    var wounds := zombie.get_node_or_null("Wounds")
+    if wounds == null:
+        wounds = WOUNDS.new()
+        wounds.name = "Wounds"
+        zombie.add_child(wounds)
+        wounds.setup(zombie)
+    wounds.add(hit_point, from_position)
 
 
 ## Al morir: la cabeza vuela con un tiro alto o fuerte; con daño de explosivo también salen brazos y piernas.

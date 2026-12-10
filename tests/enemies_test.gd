@@ -25,6 +25,7 @@ func _run() -> void:
     await _shotgun_spread()
     await _ambush()
     await _rise_clumsy()
+    await _wounds_cap()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -383,3 +384,33 @@ func _rise_clumsy() -> void:
     victim.queue_free()
     ground.queue_free()
     await _frames(2)
+
+
+## Z11: las heridas se dibujan con un shader en el material_overlay (no con Decal) y no pasan de 8 por infectado.
+func _wounds_cap() -> void:
+    var before := GraphicsSettings.is_modern()
+    for modern in [true, false]:
+        GraphicsSettings.set_modern(modern)
+        var zombie := _spawn("infected")
+        zombie.set_physics_process(false)
+        zombie.global_position = ORIGIN + Vector3(0, 0.05, 30)
+        zombie.health = 999
+        await _frames(2)
+        for i in 12:
+            zombie.take_hit(1, zombie.global_position + Vector3(0, 1.2, 4), zombie.global_position + Vector3(0.05 * i - 0.3, 0.9 + 0.04 * i, 0.1), 0.0)
+        var wounds := zombie.get_node_or_null("Wounds")
+        var label := "moderno" if modern else "retro"
+        _check(wounds != null and wounds.count == 8, "heridas (%s): 12 tiros dejan 8 heridas (máximo)" % label)
+        var decals := zombie.find_children("*", "Decal", true, false)
+        _check(decals.is_empty(), "heridas (%s): ya no usa Decal (Compatibility no los dibuja)" % label)
+        var shaded := 0
+        for mi: MeshInstance3D in zombie.model.find_children("*", "MeshInstance3D", true, false):
+            var overlay := mi.material_overlay
+            while overlay != null:
+                if overlay is ShaderMaterial:
+                    shaded += 1
+                overlay = overlay.next_pass
+        _check(shaded > 0, "heridas (%s): el cuerpo lleva el shader de heridas en material_overlay" % label)
+        zombie.queue_free()
+        await _frames(2)
+    GraphicsSettings.set_modern(before)
