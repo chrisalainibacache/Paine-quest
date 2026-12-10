@@ -1,0 +1,321 @@
+# Revisión de los capítulos 1 y 2 (Opus, diciembre)
+
+Alcance: lo que va a Google Play (capítulos 1 y 2). Tres frentes: **límites del personaje con el entorno**,
+**lógica de los objetos** y **guion** («están fomes»).
+
+Este documento es para que **Sonnet lo ejecute tal cual**. Los textos nuevos ya están escritos (sección 3).
+Se pegan como están, sin reescribirlos ni inventar diálogos nuevos. Las decisiones de diseño ya están tomadas.
+Si algo no encaja con el código, Sonnet lo anota al final de este archivo y sigue con el resto.
+
+---
+
+## 0. Resumen
+
+| Frente | Estado | Gravedad |
+|---|---|---|
+| Colisiones y límites | Bien en general: 15 de las 20 salas pasan limpias con el cuerpo real de Isabella; las otras 5 tienen errores puntuales. | Baja–media |
+| Lógica de objetos | 7 contradicciones entre lo que dicen las notas o Leo y lo que hay en el juego. Hay 2 baúles que Chris pidió quitar y munición tirada sin motivo. | **Media–alta**: el jugador deja de creerle al juego |
+| Guion | Todo lo importante ya pasó y se lee en notas. En el presente no ocurre nada, Paz desaparece después de la intro y no hay ningún humano vivo. | **Alta**: es lo que hace que se sienta fome |
+
+**¿Lo puede hacer Sonnet?** Sí. Todo usa piezas que ya existen (generadores de salas, `voice_door`, notas,
+`examine`, intros de sala, `requires_flag`). Lo único nuevo es un componente pequeño (`story_beat.gd`, unas 40 líneas).
+Condición: Sonnet **no** escribe guion ni rediseña. Copia los textos de la sección 3 y sigue el orden de la sección 4.
+
+---
+
+## 1. Límites del personaje (medidos, no supuestos)
+
+Herramienta nueva: `tools/audit_bounds.gd`. Recorre cada sala con el **CharacterBody3D real de Isabella**
+(`test_move` en celdas de 0,3 m, subiendo rampas y escaleras, con los enemigos apagados porque se pueden matar). Avisa de:
+apariciones dentro de un sólido, zonas sin cámara, objetos visibles que se atraviesan, sólidos sin nada dibujado,
+interactuables fuera de alcance y enemigos fuera del área caminable.
+Uso: `godot --headless --path . -s res://tools/audit_bounds.gd -- [sala ...]` (sin argumentos revisa las 20 salas de los capítulos 1 y 2).
+
+Resultado: **ninguna zona caminable queda sin cámara**, ninguna aparición queda encerrada y no hay salidas
+al vacío. Problemas reales:
+
+| # | Sala | Problema | Arreglo |
+|---|---|---|---|
+| L1 | `track_north` | El **bogie suelto** (`LooseBogie`, 2,2 × 0,8 m) se atraviesa caminando. | En `tools/level_gen/track_north.py`, `LooseBogie` con `solid=True`. No cambia el fondo: no hace falta re-render. |
+| L2 | `pasarela_convoy` | `Supply0` y `Supply1` (munición de hordas) están en el **suelo, 2,6 m bajo la pasarela**: no se pueden recoger. Los 3 infectados de horda (`Horde0–2`) también están abajo: no pueden subir (`LEVEL_TOLERANCE`) y solo gruñen. | Que `hordes.py` y `plan_hordes.gd` tomen la altura de la pasarela en salas elevadas (o mover a mano estos 5 a y = 2,6, sobre la pasarela). Tres infectados en una pasarela angosta dan tensión de verdad. |
+| L3 | `platform` (y toda sala con `requires_flag`) | **SCRIPT ERROR** en `Infected._play` (`_anim` nulo). `_ready()` hace `queue_free()` si falta la bandera, pero `_physics_process` alcanza a correr un cuadro. Pasa al entrar al andén **antes** de tener la pistola. Las pruebas no lo ven porque empiezan armadas. | `actors/enemies/infected.gd`: antes del `queue_free()` agregar `set_physics_process(false)` y `set_process(false)`. |
+| L4 | `track_north`, `derailed_train` | Boca del túnel de regreso: pared invisible (`TunnelMouthBlock`, `WestMouthBlock`). Se ve un túnel abierto, pero no se puede entrar. | Poner algo **visible** que explique el bloqueo: escombros o una reja caída en vivo (en `Interactables`, como los marcos de puertas). El texto «No hay vuelta atrás» ya existe. |
+| L5 | `cabina_senales` | El estante (`ShelfAutoCollision`) tiene colisión sin malla visible encima (0,6 × 1,0 × 0,2). | Revisar en captura (`tools/capture_rooms.gd`). Si la caja quedó corrida respecto del mueble, ajustar la posición del estante. |
+| L6 | Visibilidad (`tools/audit_visibility.gd`) | Objetos tapados por un mueble desde la cámara que los encuadra: `storeroom/TableShells` (tras el estante, Cam2), `waiting_room/Ammo` (tras la banca, Cam1), `wagon_interior/MauserAmmo` (tras los asientos, Cam1). | Mover cada uno 0,4–0,6 m hacia el pasillo, o sobre el mueble que lo tapa. |
+
+Falsos positivos que **no** hay que tocar: los zócalos (`Wainscot*`, `Tiles*`) en `audit_solids` y la «aparición
+dentro de un sólido» de `derailed_train` en el `audit_reach` antiguo (con el cuerpo real se camina bien).
+`audit_doors` marca puertas sin hoja en las salas de vías; ahí la hoja está en el fondo prerenderizado. Basta revisar las capturas.
+
+---
+
+## 2. Lógica de los objetos (lo que el juego dice y no se cumple)
+
+Cada caso rompe la confianza del jugador: sigue una pista y no encuentra lo prometido.
+
+| # | Dónde | Contradicción | Arreglo |
+|---|---|---|---|
+| O1 | `waiting_room.py`, pista `LeoTicketOffice` | Leo dice «el que come junto a la máquina… no lo despiertes». **Ese infectado no existe**: la sala es segura (tiene máquina de escribir) y `Scene.save` borra los vivos. | Reemplazar la pista por el texto de §3.1-E. Quitar del generador el `Feeding` muerto y corregir la fila 2 del GDD §8. |
+| O2 | `station_safe_note.tres` (papel de Rosa) | Dice que el **fusil** quedó en el casillero de Héctor. La metralleta está en el escritorio de la boletería y el casillero solo tiene balas. | Texto nuevo en §3.1-C. |
+| O3 | `ticket_log.tres` | Rosa dice que dejó «su pistola y sus balas»; no menciona el arma larga, que está ahí. | Texto nuevo en §3.1-C. |
+| O4 | `stationmaster_diary.tres`, pág. 3 | Dice que el carabinero dejó la escopeta **sobre la mesa**. Hoy la tiene él en el cuerpo. Además Raúl escribe «lo dejé encerrado aquí» desde dentro de la sala del monstruo. | Diario reescrito en §3.1-D. |
+| O5 | `storeroom.py`, pista `LeoKey` | «La escopeta está sobre la mesa.» | «La escopeta la tiene el carabinero, en el rincón.» (§3.1-E) |
+| O6 | `engineer_note.tres` + `switch_house.py` | Jorge escribe «me quedo aquí adentro, si me oyen golpear no abran», pero su cadáver está tirado a la vista en la sala. | Jorge pasa a estar **detrás de una puerta que golpea** (`voice_door`). Se quita el cadáver `Engineer`. §3.2-D. |
+| O7 | `chapter_end.gd`, final del capítulo 2 | «La radio **de Leo**». Leo es una gata: no tiene radio (error de Sonnet en el commit anterior). | Isabella toma la **radio portátil de Jorge** en la casa de cambios y el final usa esa radio. §3.2-D y §3.2-F. |
+| O8 | `waiting_room.py` y `switch_house.py` | Hay **dos baúles** (`StorageChest`). Chris pidió el juego **sin baúl**. | Quitar los dos `StorageChest` de los capítulos 1 y 2. El código del baúl se queda, sin usarse. |
+| O9 | Munición de hordas (`Supply<n>`, unas 13 cajas en los capítulos 1 y 2) | Cajas de balas tiradas en medio del piso, sin motivo. | Cada `Supply` pasa a ser un **contenedor visible con dueño**: «REGISTRAR BOLSO» (bolso de pasajero) en la estación, «REGISTRAR MOCHILA» (de obrero) en las vías. Mismas cantidades, junto a un muro o mueble. Usar el patrón de `LostLuggage` en `derailed_train.py` (maleta en `Interactables` + `container`). |
+| O10 | `docs/GDD.md` §2 y §8 | Las tablas de los capítulos 1 y 2 describen 6 salas (hay 10 en cada uno) y puzles que ya no existen (fusibles, palancas, válvulas, código 16008). | Reescribir esas secciones según lo que hay hoy. Una sola versión, sin capas de «reemplazado por». |
+
+---
+
+## 3. Guion
+
+### Diagnóstico: por qué se siente fome
+1. **Todo pasó antes.** Rosa, Raúl, Héctor, Jorge y el carabinero existen solo en papeles. Isabella lee, no vive nada.
+2. **Paz desaparece** después del mensaje de la intro. Sin ella no hay reloj ni nada en juego.
+3. **No hay nadie vivo.** En dos capítulos no se escucha una sola voz humana.
+4. **Salas de relleno.** Baños, sala de máquinas, cabina de señales y cuarto de drenaje solo dicen «aquí no hay nada».
+5. **Los cabos no se atan.** El carabinero muerto del capítulo 1 y el del vagón no tienen relación. Skull aparece una vez en video y nunca más.
+
+### Qué cambia (poco código, mucho efecto)
+- **Hilo de Paz:** dos mensajes más que llegan en momentos clave y cambian el objetivo. Paz ya no espera en Alameda: a ella también la están sacando.
+- **Un humano vivo:** Raúl, el jefe de estación, mordido, habla con Isabella **a través de una puerta**. No abre. Es la primera voz humana del juego, y en el capítulo 3 aparece en la lista del tren sanitario.
+- **Dos carabineros con nombre:** el cabo Fuentes (bodega, capítulo 1) y el sargento Rojas (vagón, capítulo 2). Salieron juntos de Buin cuando el conductor pidió apoyo. Su libreta une los dos capítulos y anuncia a Skull («algo alto me siguió por la vía»).
+- **Skull se deja ver** desde la pasarela del capítulo 2, sin combate, solo en texto.
+- **Jorge golpea** tras una puerta de la casa de cambios, y su radio da paso al final en suspenso.
+- Cada sala de relleno recibe **una** razón para entrar (una línea, sin puzle).
+
+Las líneas que empiezan con `Leo: ` salen en verde. Las de Isabella van con `Isabella: «…»`. Los paréntesis son acotaciones.
+
+### 3.1 Capítulo 1 — La estación
+
+**A. Mensaje de Paz 1** (componente nuevo `story_beat`, §4 paso 2). Requiere `found:pistol`; bandera única `beat:paz_1`.
+Se pone en `waiting_room`, `oficina_jefe`, `service_corridor` y `cabina_senales`: suena en la primera de esas salas a la que entre Isabella después de la pistola.
+```
+El teléfono vibra. Un mensaje de Paz, 23:52.
+«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»
+Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.
+Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.
+```
+
+**B. Raúl detrás de la puerta** (`voice_door`, `oficina_jefe.py`). Puerta nueva «BAÑO PERSONAL» en un muro libre de la oficina, con marco dibujado en `Interactables` (mismo patrón que `BanosPanel` en `waiting_room.py`). Prompt `LLAMAR`. `sets_flag="talked:raul"`.
+`lines`:
+```
+(Alguien respira al otro lado. Una voz de hombre, cansada.)
+Raúl: No abra. Por favor, no abra la puerta.
+Raúl: Soy Raúl, el jefe de estación. Me mordió uno en el andén hace media hora. En el brazo. Ya tengo el frío.
+Raúl: ¿Viene por el tren? No hay tren, mijita. Cerraron la línea en Buin.
+Raúl: La llave del candado de la rampa quedó en el cajón de mi mesa, en la bodega. Con don Héctor adentro.
+Raúl: Héctor era un buen hombre. Si lo ve, no lo mire a la cara. Dispárele nomás.
+Raúl: Dicen que a las cuatro pasa un tren militar recogiendo a los mordidos. Que en San Bernardo tienen cómo curar esto. Yo lo voy a esperar aquí.
+Isabella: «Le voy a avisar a alguien.»
+Raúl: No hay a quién, mija. Váyase por la vía. Y no se detenga.
+```
+`repeat_lines`:
+```
+(Raúl no contesta. Solo se oye su respiración, cada vez más lenta.)
+```
+Pista de Leo junto a la puerta (`hide_if="talked:raul"`):
+```
+Leo: Ahí adentro hay alguien. Vivo. Todavía.
+Leo: Toca la puerta, Isabella. Despacio.
+```
+
+**C. Rosa** (corrige O2 y O3).
+`station_safe_note.tres`, página única:
+```
+Raúl: la pistola y el arma larga de don Héctor quedaron en el escritorio de la boletería. Las balas que sobraron se las guardé en su casillero del pasillo de servicio, el que dice H. SOTO.
+
+Le puse el candado de números con la clave que usted dijo: la hora en que volvieron los pasajeros del 6:30. La anoté en el libro, por si se le olvida. El reloj de la sala de espera se paró a esa misma hora.
+
+— Rosa
+```
+`ticket_log.tres`, página 2:
+```
+7:20 — Don Héctor está herido en el brazo. Lo llevamos a la bodega para que descanse. Dice que tiene frío.
+
+7:40 — Ya no contesta cuando le hablamos por la puerta.
+
+Dejé su pistola, su arma larga y las balas aquí, en el escritorio. Yo no sé disparar.
+
+— Rosa, boletería
+```
+
+**D. Diario de Raúl** (`stationmaster_diary.tres`, corrige O4). Sigue sobre la mesa de la bodega.
+Página 1 (sin cambios):
+```
+Viernes, 13:00.
+
+El 6:30 quedó volcado en el desvío, antes de Linderos. Jorge, el maquinista, lo metió ahí a propósito: había mordidos en el coche 3.
+
+Los que alcanzaron a bajar volvieron caminando por la vía. Llegaron mordidos. Al rato ya no eran ellos.
+```
+Página 2:
+```
+En la mañana llegó un carabinero desde la vía, mordido en el cuello. Se sentó en el suelo de la bodega, abrazado a su escopeta, y no quiso que lo tocáramos.
+
+A las diez se oyó un disparo. No he sido capaz de entrar a quitarle el arma.
+
+Le puse candado a la reja de la rampa para que no suban más desde la vía. La llave está en el cajón de esta mesa.
+```
+Página 3:
+```
+Don Héctor se está moviendo debajo de la frazada.
+
+Le hablo y no contesta. Se le oyen los dientes.
+
+Si alguien lee esto: la escopeta del carabinero sirve más que rezar. La llave está en el cajón. Yo no alcan
+
+(La letra se corta. Una raya de lápiz cruza la hoja hasta el borde.)
+```
+
+**E. Pistas de Leo corregidas.**
+`waiting_room.py`, `LeoTicketOffice` (corrige O1):
+```
+Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.
+Leo: Aquí no hay nadie, Isabella. Todavía.
+Leo: Entra por la puerta SOLO PERSONAL hacia la boletería.
+```
+`storeroom.py`, `LeoKey` (corrige O5):
+```
+Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.
+Leo: Raúl escribió dónde dejó la llave.
+Leo: Registra el cajón de la mesa: ahí está la llave del candado. La escopeta la tiene el carabinero, en el rincón.
+```
+
+**F. Libreta del cabo** (documento nuevo `data/documents/carabinero_notebook.tres`, título «Libreta del cabo Fuentes»).
+Nota en el suelo junto al carabinero de la bodega (`k.note`, `paper_scale=0.6`, sin tapar el `CorpseShotgun`).
+```
+Viernes, 6:50. Llamado del tren 6:30: incidente en el coche 3. Salimos de Buin a pie por la vía, el sargento Rojas y yo.
+
+8:20. El tren está volcado en el desvío, antes de Linderos. Rojas se quedó adentro con los heridos. Me mandó a Paine a pedir ayuda.
+```
+```
+Algo me siguió por la vía. Alto. Mucho más alto que un hombre. No corría. Cada vez que me daba vuelta estaba un poco más cerca.
+
+Uno me mordió subiendo al andén. Llegué a la bodega. Aquí hay un guardia tapado con una frazada. No se mueve.
+```
+```
+Me quedan cinco cartuchos. Ya sé para qué es el último.
+
+A quien encuentre la escopeta: sirve. Úsela mejor que yo.
+
+— Cabo Fuentes, Tenencia Buin
+```
+
+**G. Mensaje de Paz 2** (`story_beat`). Requiere tener `gate_key`; bandera única `beat:paz_2`. En `south_platform` y `service_corridor`.
+```
+Otro mensaje. Paz, 00:31. Llega de a pedazos.
+«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»
+«Te quiero, hermanita.»
+Isabella: «Voy igual, Paz. Voy caminando.»
+```
+
+**H. Una razón para cada sala de relleno.**
+- `banos.py`: el examen `BrokenMirror` agrega al final: `En una esquina del espejo, con lápiz labial: «ME FUI A BUIN POR LA VÍA. NO ME ESPEREN. — ROSA»`
+- `cabina_senales.py`: examen nuevo `TrackWindow` junto a la ventana hacia la vía:
+  `Desde aquí se ve la vía sur, hacia el norte.` / `Muy lejos, una linterna se mueve entre los durmientes. Alguien camina hacia Buin.` / `Isabella: «Rosa…»`
+- `service_corridor.py`: el `locked_text` de `DoorToStoreroom` pasa a ser:
+  `Alguien trancó esta puerta con una barra, desde este lado. Al otro lado, algo arrastra los pies. Despacio. Como si no tuviera apuro.`
+- `south_platform.py`: el examen de la reja de la rampa (o `RampBarrierLook`) agrega:
+  `Abajo, en la vía, hay siluetas quietas. Todas miran hacia la estación.`
+
+### 3.2 Capítulo 2 — Las vías
+
+**A. Intro de la vía norte** (`track_north.py`, `INTRO`). Se agrega la tercera línea:
+```
+Pasada la medianoche. La vía hacia el norte.
+Allá adelante se ve un resplandor rojo y humo. Tiene que ser el tren de las 6:30, el que nunca llegó a Santiago.
+El teléfono ya no tiene señal. El último mensaje de Paz dice: «No vengas a la estación.»
+Paz, aguanta. Vamos caminando.
+Leo: Yo voy adelante, como siempre.
+```
+
+**B. El sargento Rojas** (`wagon_interior.py`). Examen nuevo `RojasLook` junto al cadáver `Seated`:
+```
+Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.
+Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.
+Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»
+```
+(La última línea se dice aunque no se haya leído la libreta: funciona igual como homenaje.)
+
+**C. Skull desde la pasarela** (`pasarela_convoy.py`, `intro` de la sala):
+```
+Desde la pasarela se ve todo el patio del desvío.
+Allá, al fondo, entre los durmientes, hay alguien parado. Muy alto. Demasiado alto.
+Parpadeo, y ya no está.
+Leo: No lo mires, Isabella. Él espera que lo mires.
+```
+
+**D. Jorge y su radio** (`switch_house.py`, corrige O6 y O7).
+1. Quitar el cadáver `Engineer`.
+2. Puerta nueva «CUARTO DE RELÉS» (marco dibujado en `Interactables`), `voice_door` con prompt `ESCUCHAR`, `sets_flag="heard:jorge"`.
+   `lines`:
+   ```
+   (Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)
+   En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»
+   Leo: Es él, Isabella. El que detuvo el tren para que no llegara a la ciudad.
+   Leo: Déjalo descansar.
+   ```
+   `repeat_lines`:
+   ```
+   (Silencio. Después, un solo golpe.)
+   ```
+3. Ítem nuevo `data/items/radio_jorge.tres` («Radio del maquinista», objeto de historia, **no** es llave de puerta; si `levels_test` cuenta llaves, esta no debe contar). Sobre la mesa, junto a la nota:
+   pickup con `sets_flag="found:radio_jorge"`. Texto de examen o descripción del ítem:
+   `La radio portátil de Jorge. Todavía tiene batería. Solo se oye estática.`
+   Modelo: reutilizar uno que ya exista (radio de Buin o un bloque pequeño); no hace falta arte nuevo.
+
+**E. Cuarto de drenaje** (`cuarto_drenaje.py`). La pista de Leo deja de decir «nada que hacer aquí»:
+```
+Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.
+Leo: La escotilla del fondo baja al paso bajo nivel. Es de una sola vía: no se puede volver por ahí.
+```
+
+**F. Final del capítulo 2** (`ui/chapter_end/chapter_end.gd`, `TEXTS[2]`, corrige O7):
+```
+Amanece sobre el río. Al otro lado, la estación de Buin está en silencio.
+La radio de Jorge se enciende sola. Entre la estática, una voz que no es la de Paz:
+«No bajen en Buin.»
+```
+`Next` sigue siendo `CONTINUARÁ…`.
+
+### 3.3 Coherencia con los capítulos 3–5 (no se tocan ahora)
+- Raúl aparece en la lista del tren sanitario del capítulo 3 («Cifuentes, Raúl — mordido (brazo)»): calza con lo que dice tras la puerta.
+- Rosa camina a Buin de noche (carta de la temporera, capítulo 3): calza con el espejo y la linterna.
+- Paz «no sé adónde» deja para el capítulo 3 la revelación de la Maestranza de San Bernardo.
+- Skull: el maquinista (nota), el cabo (libreta) y la pasarela lo anuncian. Sigue sin pelea en los capítulos 1 y 2.
+
+---
+
+## 4. Plan para Sonnet (en este orden, un commit por paso)
+
+1. **L3:** `infected.gd`, apagar los procesos antes del `queue_free()`. Correr `tools/audit_bounds.gd -- platform` y confirmar que ya no hay SCRIPT ERROR.
+2. **Componente `story_beat`:** `levels/kit/story_beat.gd` (`class_name StoryBeat`, `extends Node3D`) con
+   `@export var requires_flag := ""`, `@export var requires_item := ""`, `@export var once_flag := ""`, `@export var lines: PackedStringArray`.
+   En `SceneLoader._play_intro()`, después de la intro: recorrer los `StoryBeat` de la sala y reproducir **el primero** que
+   cumpla las condiciones y no tenga `once_flag`. Marcar la bandera **antes** de `Dialogue.say`. Uno por entrada a sala.
+   Respetar `intros_enabled` (las pruebas lo apagan). Agregar `k.story_beat(...)` en `roomkit.py`. Agregar una prueba en
+   `systems_test.gd`: suena una vez y no se repite al volver a entrar.
+3. **Textos del capítulo 1** (§3.1 A–H, O1–O5) y libreta del cabo. Regenerar las salas tocadas con su `.py`.
+4. **Raúl** (§3.1-B): puerta, `voice_door` y pista de Leo en `oficina_jefe.py`. La puerta va en `Interactables`: **no**
+   cambia el fondo, así que no hay re-render.
+5. **Capítulo 2** (§3.2 A–F, O6–O7): Rojas, pasarela, Jorge, radio, drenaje y final. Actualizar `tests/systems_test.gd` si mira el texto del final.
+6. **Baúles fuera** (O8) en `waiting_room.py` y `switch_house.py`.
+7. **Física** (L1, L2, L4, L6) y **bolsos de munición** (O9). Si se mueve algo que el fondo prerenderizado dibuja,
+   re-renderizar esa sala con `tools/prerender/run_all.sh` (lo que vive en `Interactables` no lo necesita).
+8. **GDD** (O10): reescribir §2 (capítulos 1 y 2) y §8 (tablas de salas) según el juego real, y anotar este cambio de guion.
+9. Verificación final: `GODOT=… ./tools/run_tests.sh` (13 pruebas), `tools/audit_bounds.gd` sin problemas en las 20 salas,
+   `python3 tools/audit_progression.py` y `tools/audit_economy.py` sin avisos nuevos, más capturas de `oficina_jefe`,
+   `switch_house` y `pasarela_convoy` con `tools/capture_rooms.gd`.
+
+**Qué no hacer:** no escribir diálogos que no estén aquí, no agregar puzles, no tocar los capítulos 3–5, no meter
+infectados en salas seguras (cualquier sala con máquina de escribir), no editar `.tscn` a mano.
+
+**Tamaño:** pasos 1–6 son texto y datos (unas 2–3 horas de trabajo de Sonnet). El paso 7 es lo más delicado (hordas en salas elevadas).
+
+---
+
+## 5. Notas de ejecución (Sonnet anota aquí lo que no calzó)
+
+-
