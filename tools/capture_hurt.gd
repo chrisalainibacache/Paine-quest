@@ -76,15 +76,30 @@ func _run() -> void:
     root.get_viewport().get_texture().get_image().save_png(out + "/a_antes.png")
     # Ráfaga: 6 infectados, 3 tiros cada uno en 0,6 s (pecho, cabeza, pierna).
     var shots := [[1.15, 0.0], [1.7, 0.0], [0.35, 0.0]]
+    var hit_usec := 0
     for round_index in 3:
+        var t0 := Time.get_ticks_usec()
         for z in zs:
             var h: float = shots[round_index][0]
             z.take_hit(1, z.global_position + Vector3(0, 1.2, -4.0), z.global_position + Vector3(randf_range(-0.15, 0.15), h, -0.2), 0.0)
+        hit_usec += Time.get_ticks_usec() - t0
         if round_index == 1:
             await create_timer(0.12).timeout
             root.get_viewport().get_texture().get_image().save_png(out + "/b_chorros.png")
         await create_timer(0.2).timeout
-    var burst := await _frame_ms(1.0)
+    var process_ms := 0.0
+    var samples := 0
+    var burst := 0.0
+    var end := Time.get_ticks_msec() + 1000
+    var total := 0
+    while Time.get_ticks_msec() < end:
+        var t := Time.get_ticks_usec()
+        await process_frame
+        total += Time.get_ticks_usec() - t
+        process_ms += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+        samples += 1
+    burst = float(total) / 1000.0 / maxf(float(samples), 1.0)
+    print("18 tiros (6 infectados x 3): %.2f ms en total (%.2f ms por tiro); proceso medio por cuadro tras la rafaga: %.3f ms" % [hit_usec / 1000.0, hit_usec / 1000.0 / 18.0, process_ms / maxf(float(samples), 1.0)])
     await create_timer(0.8).timeout
     root.get_viewport().get_texture().get_image().save_png(out + "/c_heridas.png")
     print("CUADRO ms: antes=%.2f  durante la rafaga=%.2f" % [base, burst])

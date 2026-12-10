@@ -251,4 +251,28 @@ Haiku puede trabajar en paralelo **solo** si lo que hace es de lectura.
 
 ## 5. Notas de ejecución (cada agente anota aquí mediciones y desvíos)
 
--
+### S4b (Sonnet, diciembre) — Z10 a Z13 hechos; Z1 a Z9 pendientes
+Commits: Z10 `6c2ec8d`, Z11 `f76f4bd`, Z12 `eef0219`, Z13 `88fcafa` (más la nota final). Pruebas nuevas en `tests/enemies_test.gd`
+(`_rise_clumsy`, `_wounds_cap`, `_blood_pool`, `_hurt_state`); `run_tests.sh` terminó en EXIT 0 antes de cada commit (una corrida de Z11 falló en
+`systems_test` P12 por cambios ajenos sin commitear en `data/zones` y `ui/inventory`; en la corrida siguiente ya pasaba).
+- **Z10 (`infected_rise.gd`):** RISING = tirado `delay` (0,6–1,4 s según `hash(get_path())`) con 2–3 espasmos de cadera de ±4° (hueso `Hips`, por código) y luego
+  `LayToIdle` a 0,45× (el clip dura 1,53 s → 3,41 s; total medido desde el disparo hasta CHASE: 4,38 s con delay 1,15). Un disparo mientras está tirado o en los primeros
+  2/3 del clip lo vuelve a LYING y queda 1,2 s tirado (`_lie_hold`); un disparo estando LYING con `_lie_hold` activo no lo despierta. Sirve tal cual para el derribo de Z7.
+  `turn()` de S5 puede hacer `_enter(State.RISING)` desde LYING (no hace falta tocar nada más).
+- **Z11 (`infected_wounds.gd` + `infected_wound.gdshader`):** shader propio (agujero oscuro, borde de sangre irregular y chorreado hacia abajo, procedural, sin texturas), máx. 8 por infectado.
+  Se engancha como `next_pass` del overlay de sangre que ya pone `InfectedGore.dress` (el `material_overlay` es uno solo por malla). Las heridas siguen al hueso: se recalculan a 20 Hz
+  solo mientras hay heridas y el cuerpo está visible; muerto y quieto (4 s) se apagan. Verificado con `--rendering-driver opengl3` (capturas abajo). Ya no hay `Decal`.
+  Las texturas `wound_*.png` quedaron sin uso (no las borré).
+- **Z12 (`BloodBurst.spurt`):** pool de 4 `CPUParticles3D` colgados de la sala (meta `blood_pool` del padre del infectado), 12 partículas, 0,35 s; en la cabeza más rápido y más grande.
+  Con 6 infectados disparados a la vez solo hay 4 chorros (así es el pool). `BloodBurst.spawn` queda para el desmembramiento y los objetos arrojados.
+- **Z13 (`infected_hurt.gd`):** `health*2 <= data.health` → herido (clip ×0,8, avance ×0,85, trompicón 0,4 con `sin` de la fase del clip: 2 pasos por ciclo). Pierna = impacto a < 0,6 m de los pies
+  estando de pie: cojera, trompicón 0,45 y freno ×0,25 durante 0,5 s. Cabeza = > 1,45 m: fuerza STAGGER con `Hit_Head` (aunque no caiga el azar del stagger), más 0,8 s de tambaleo (`_daze_hold`)
+  y balanceo del modelo en Z. Skull (jefe) queda exento. Medido en la prueba: 4 s de persecución, sano 3,01 m vs herido 2,56 m (−15 %).
+- **Costo (escritorio, llvmpipe, 1600×720):** 18 tiros (6 infectados × 3) = 18,5 ms en total (≈1 ms por tiro, incluye la búsqueda del hueso y el primer refresco). Tiempo de cuadro con software
+  rendering: 96 ms antes de la ráfaga, 106 ms durante (+10 %); no es representativo del teléfono, medir en el Redmi 13C. Nada por cuadro asigna memoria salvo el refresco de 3 arreglos pequeños a 20 Hz por infectado herido.
+- **Capturas:** `/tmp/claude-0/-home-user/701dc0e9-18a3-556a-8004-4ee670e89427/scratchpad/s4b_heridas.png` (heridas con tiros al pecho, 5 tipos), `.../s4b_heridas_6.png` y `.../s4b_chorros.png`
+  (6 infectados con ráfaga, herramienta nueva `tools/capture_hurt.gd`).
+- **Lo que no calzó:** `Infected.State` y el orden de `_enter` no cambiaron; pero el trompicón usa la posición del clip de caminar, y con el «rápido» (Walk acelerado) la fase se ve distinta.
+  En las pruebas hay que usar una arena lejos (`ORIGIN`) porque las pruebas anteriores dejan muros y suelos en `stage` que empujaban a los infectados.
+- **Pendiente (no alcancé):** Z1 (steering y `tools/audit_chase.gd`), Z2 a Z9 (giro constante, andar distinto, clips nuevos de vinish con `bake_infected_animations.gd`, grito, Run, reacción por arma, mordida, muertes). Z7 puede reutilizar RISING y `_lie_hold` tal cual.
+
