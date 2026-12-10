@@ -52,6 +52,15 @@ Archivos: `actors/enemies/infected.gd` (solo los enganches), **nuevos** `actors/
 | Z8 | **Mordida de frente:** si Isabella está de frente a < 0,8 m, `Zombie_Bite` en vez de Scratch, con el mismo daño y el golpe al 45 %. | | Prueba de estado. |
 | Z9 | **Muertes variadas:** Death01 o Death02 según la semilla. | | Revisión visual. |
 
+**PRIORIDAD (reclamo de Chris tras probar: «se paran del piso como karatecas» y «que muestren más daño a las balas»). Hacer Z10–Z13 ANTES que Z1–Z9.**
+
+| # | Tarea | Valores | Comprobación |
+|---|---|---|---|
+| Z10 | **Levantarse torpe, no de un salto.** Antes de levantarse, se queda tirado 0,6–1,4 s (según la semilla) con 2–3 espasmos (sacudidas de la cadera de ±4° hechas por código, sin clip nuevo). Después reproduce `LayToIdle` a **0,45×** (≈3,4 s) y se puede volver a derribar con un disparo durante los primeros 2/3. Los que se hacen los muertos (`lying` inicial) hacen lo mismo. Aplica también al derribo de Z7. | 0,45× | Prueba: desde que recibe el disparo hasta volver a CHASE pasan ≥ 3,5 s; un disparo durante RISING lo devuelve a LYING. |
+| Z11 | **Heridas de bala visibles en el teléfono.** `InfectedGore.wound()` usa `Decal`, que **el renderer Compatibility no dibuja**: hoy las heridas no se ven en el celular. Reescribirla con el método del carabinero: proyección en `material_overlay` con un shader del estilo de `actors/enemies/corpse_blood.gdshader`, con hasta 8 heridas por infectado como uniforms (posición local al hueso más cercano y radio). Herida = agujero oscuro + chorreado hacia abajo. | máx. 8 | Captura con `--rendering-driver opengl3` (Compatibility) de un infectado con 3 impactos: se ven. |
+| Z12 | **Chorro de sangre en cada impacto:** `GPUParticles3D` o `CPUParticles3D` con **un pool de 4 emisores por sala** (no uno por infectado), 12 partículas y 0,35 s, en el punto y la dirección del impacto. En la cabeza, más grande. | pool 4 | Captura del impacto. Sin caída de fps con 6 infectados disparados (medir en escritorio y anotar). |
+| Z13 | **El daño se nota en el cuerpo:** con vida ≤ 50 %, el infectado pasa a «herido»: clip −20 %, trompicón de 0,4 y cojera (los valores de Z3). Un impacto en una pierna (punto de impacto < 0,6 m sobre los pies) lo hace cojear al tiro y lo frena 0,5 s. Un tiro en la cabeza que no mata lo echa hacia atrás con `Hit_Head` y lo deja tambaleando 0,8 s. | | Prueba: a la mitad de la vida, su velocidad de avance baja; un tiro en la pierna activa la cojera. |
+
 No hacer: NavigationServer ni navmesh (costo y riesgo en Android para salas de 1–3 cámaras), ragdoll ni agarre con forcejeo.
 
 ## 3. Agente S3 (Sonnet) — Gráfica
