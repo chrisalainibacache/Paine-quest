@@ -46,79 +46,31 @@ Te espero en Alameda.» El juego empieza con esa intro (se muestra una vez, al l
 | Tarde | Aviso oficial: «un tren de evacuación pasará esta noche». | Aviso de la estación |
 | 23:00 | Rosa escribe abajo: el tren no vendrá, cerraron la línea en Buin. | Aviso (2ª página) |
 | 23:40 | **Llega Isabella** con Leo. Capítulo 1. | Intro del andén norte |
-| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios. Final: caminan a Santiago, Paz las espera. | Intro de la vía norte, finales |
+| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios. Final en suspenso: la radio de Jorge, «No bajen en Buin». | Intro de la vía norte, finales |
 
 Geografía (Línea Sur, de sur a norte): Hospital – **Paine** – Linderos – Buin – … – Alameda.
 Santiago queda al **norte**; todo el viaje es hacia el norte por la vía.
 
-### Capítulo 1 — La estación de Paine (P15: hub no lineal)
-> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
+### Capítulo 1 — La estación de Paine
+Isabella llega a la estación vacía buscando un tren a Santiago. La estación es un **hub de diez salas** (ver §8). Sin puzles de fusibles, palancas ni válvulas: un **objeto de paso** (la llave del candado, en el cajón de la mesa de Raúl, en la bodega) y un casillero opcional (0712, solo munición). Objetivo: bajar a la vía por la rampa del andén sur, cerrada con candado. El mapa de zona está en el estante de la oficina del jefe.
 
-Isabella llega a la estación vacía buscando un tren a Santiago. La estación se rehace
-como **hub con tres alas**, diez salas y dos rutas para llegar al andén sur. El mapa de
-zona está en el estante de la oficina del jefe (abierto, sin llave); no aparece como pickup en
-el suelo. Objetivo: bajar a la vía por la rampa del andén sur, cerrada por **un candado y una pluma** (revisión de puzles, 2026-12-02).
+**Escalada en tres tiempos**
+- *Señal:* andén norte en calma; con la pistola, algo pesado camina sobre el techo de la sala de espera.
+- *Amenaza:* **Raúl**, el jefe de estación, mordido, habla con Isabella a través de la puerta «BAÑO PERSONAL» de su oficina (primera voz humana; no abre; dice dónde está la llave). Una puerta trancada del pasillo arrastra pies.
+- *Estallido:* al sacar la llave del cajón en la bodega ceden la barra y entran 4 infectados, además de don Héctor. Un bolso deja balas. Después, el andén sur (sala segura) y la reja.
 
-**Grafo de salas**
-- **A — Andén norte:** inicio; conecta con B y F. El portón hacia H es un atajo de regreso
-  que se abre desde el andén sur.
-- **B — Sala de espera:** conecta A, C y E; reloj detenido en **7:12** (el único reloj de la
-  estación), máquina de bebidas que solo se examina (sin zumbido interactivo) y un infectado que se alimenta.
-- **C — Boletería:** conecta B, D y J; caja fuerte y libro de registro. La puerta a D se rotula JEFATURA.
-- **D — Oficina del jefe:** conecta C, J e I; abrigo con llave de servicio, cajón del escritorio
-  (fusible B) y estante con el mapa.
-- **E — Baños:** conecta B y F; caja de fusibles mojada por la cisterna, con llave de paso.
-- **F — Pasillo de servicio:** conecta A, E, G e I; barra caída (tranca de Raúl) y acceso eléctrico.
-- **G — Bodega:** conecta F y H; infectado pesado y mesa de Raúl con la llave del candado.
-- **H — Andén sur:** objetivo de zona; conecta G, I y J, además del atajo de regreso a A. Reja de la
-  rampa con candado y pluma levantable.
-- **I — Sala de máquinas:** conecta D, F y H; tablero que requiere dos fusibles.
-- **J — Cabina de señales:** conecta D, C y H; panel de tres palancas, marco de diagrama vacío y caja de herramientas (balas).
-
-**Tres objetos de paso** (revisión de puzles, 2026-12-02; ya no son «tres sellos» abstractos)
-1. **Llave del candado:** en el cajón de la mesa de Raúl, en la bodega (el diario y el aviso de Rosa lo dicen).
-   La bodega↔andén sur solo tiene un pestillo interior (atajo de un solo lado, abre desde G).
-2. **Energía de estación:** fusible A (caja de fusibles del baño, tras cerrar la llave de paso) + fusible B
-   (cajón del escritorio del jefe, con la llave de servicio del abrigo), instalados en I. Enciende los focos de I, J y H
-   y libera I↔F, J↔H y las palancas.
-3. **Pluma del paso arriba:** las palancas de la cabina (2 → 1 → 3, orden en la copia del diagrama de la caja fuerte)
-   levantan la pluma de la rampa en H; requieren energía. La llave de servicio abre la puerta C↔J (`station_cabina_puerta`).
-
-**Puzzles y pistas**
-- **PZ-01 — Caja fuerte:** código **0712**, deducido del reloj de B (el único) y del libro de C;
-  recompensa: munición y la **copia del diagrama de señales** (necesaria para PZ-04).
-- **PZ-02 — Tablero de fusibles:** instalar los dos fusibles de 10 A (baño y escritorio) en I; tras restaurar energía se puede registrar un escondite opcional con 5 balas (caja del transformador).
-- **PZ-03 — Barra caída:** retirar la tranca de Raúl desde F; después F↔G queda abierto desde ambos lados.
-- **PZ-04 — Palancas:** con energía y la copia del diagrama, seguir **2 → 1 → 3** (desvío, libre, bloqueo);
-  «afuera sube la pluma». La caja de herramientas de la cabina solo guarda balas (se elimina la `signal_key`).
-- **PZ-05 — Llave de paso y caja de fusibles del baño:** la cisterna gotea sobre la caja de fusibles; cerrar la llave de paso antes de **REGISTRAR** la caja (fusible A).
-- **PZ-06 — Cajón de la mesa de Raúl:** la llave del candado, en la bodega. Ninguna llave queda como pickup suelto en el suelo.
-- **PZ-07 — Máquina de bebidas: ELIMINADO.** La sala de espera solo la examina (zumbido y sangre en el vidrio);
-  la bandera `noise:station_vending` ya no se activa desde ningún objeto del capítulo.
-- **PZ-08 — Salida:** la reja de la rampa en H pide el candado (`gate_key`, bandera `unlocked:gate_south`) y la pluma arriba (`unlocked:station_cabina`).
-
-**Rutas**
-- **Corta/peligrosa:** A → F → G → H (barra, llave de la mesa de Raúl y pestillo interior).
-- **Larga/con puzzle:** A → B → C → D → I → H (oficina y energía); J ofrece la ruta
-  de señales y el segundo atajo.
-- **Bucles:** A–B–E–F–A y F–G–H–I–F, con atajos que abren desde el otro lado.
-  Las puertas de retorno muestran «VOLVER» y no dibujan flecha.
-
-Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina
-cuando Isabella sale desde H hacia la vía norte.
+**Hilo de Paz:** dos mensajes (23:52 y 00:31) que cambian el objetivo: Paz no espera en Alameda, a ella también la sacan en buses. «No vengas a la estación.»
+**Carabineros:** el cabo **Fuentes** (bodega) deja su libreta: salió de Buin con el sargento Rojas y «algo alto» lo siguió por la vía. **Rosa** se fue caminando a Buin (mensaje en el espejo de los baños, linterna vista desde la cabina).
+Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina cuando Isabella baja a la vía desde el andén sur.
 
 ### Capítulo 2 — Las vías
-> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
-> **Lógica de la primera sala (decisión de Chris, noviembre):** la vía **se divide en dos** en un cambio de vía (desvío) con su palanca y su lámpara roja:
-> la **vía principal** sigue al norte por un túnel que arde por dentro, y el **ramal** termina en un **tope de vía** doblado donde el último vagón quedó
-> **descarrilado y destrozado** (frente aplastado, tajo en el costado, techo rasgado, hollín, puerta y bogie sueltos). El túnel por donde vinieron (oeste)
-> está **abierto pero a oscuras** y no se puede volver. El paso sigue por una **puerta de servicio** en el muro sur. Las vías **nunca terminan en una pared**.
-Siguiendo las vías encuentran **el tren de las 6:30 ya destruido** (descarrilado y volcado;
-no se ve el choque, se encuentra así). No sirve para viajar: hay que seguir a pie,
-atravesando el convoy, un paso bajo nivel en apagón y una casa de cambios. El maquinista
-frenó el tren contra el desvío para que los infectados no llegaran a la ciudad. Termina
-con Isabella y Leo caminando por la vía hacia el norte al amanecer; **el capítulo 2 no es el final**: sigue con Buin
-(capítulo 3), La Maestranza (4) y Santiago (5).
+Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel de regreso está cerrado por escombros: no hay vuelta atrás. Las vías nunca terminan en una pared.
+
+**Escalada en tres tiempos**
+- *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, muerto en su asiento («Cuidó a los heridos de este coche hasta el final»).
+- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, la pasarela: se ve a Skull a lo lejos y hay 3 infectados sobre ella.
+- *Estallido 2:* paso bajo nivel en apagón: algo enorme camina sobre el techo; al cruzar la mitad aparecen 2 infectados más a la espalda.
+- *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.»); su radio portátil, sobre la cama, se enciende sola en el final: **«No bajen en Buin.»** El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
 
 ### Leo: guía y la última aventura (decisión de Chris)
 Leo es la gata de Isabella. **Este juego es su última aventura**: todo lo que hace Leo se
@@ -477,48 +429,52 @@ Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobr
 
 Regla: **cada sala cabe en 1–3 cámaras** y está cerrada por todos lados.
 
-### Capítulo 1 — Estación de Paine (Hito 4: completo)
-> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
-Isabella empieza **sin arma**. Recorrido:
+### Capítulo 1 — Estación de Paine (completo)
+Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y un casillero opcional (código 0712, solo munición). Sin baúl. Hay dos máquinas de escribir (sala de espera y andén sur).
 
 | # | Sala (`levels/station/`) | Qué pasa |
 | --- | --- | --- |
-| 1 | Andén norte (`platform`) | Inicio tranquilo, nota en la banca, balas junto a los cajones. El portón al andén sur tiene candado. Al volver con la pistola, llegaron 2 infectados desde la vía (uno comiendo, uno haciéndose el muerto). |
-| 2 | Sala de espera (`waiting_room`) | Máquina de escribir. Un infectado come junto a la máquina de bebidas: se puede pasar por el lado este sin despertarlo. Aviso de la estación (pistola en la boletería, llave en la bodega). |
-| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola cargada** sobre el escritorio del guardia y 27 balas de 9 mm (12 + 15) en dos pickups registrables; libro de la boletería. |
-| 4 | Pasillo de servicio (`service_corridor`) | 3 cámaras, luz que parpadea. Un cadáver de verdad (Leo no le bufa), uno haciéndose el muerto (Leo sí) y uno de espaldas. Handroll y balas. |
-| 5 | Bodega (`storeroom`) | El guardia convertido (infectado pesado, 11 balazos). **Llave del candado** en el cajón de la mesa de Raúl y diario del jefe de estación sobre la mesa; pestillo interior hacia el andén sur. |
-| 6 | Andén sur (`south_platform`) | Por la bodega o la sala de máquinas (el portón del andén norte se abre desde aquí). Infectados, carro de equipaje, reja de la rampa con candado y pluma, túnel con resplandor rojo. **Bajar a la vía** (candado + pluma arriba) cierra el capítulo (pantalla de fin). |
+| 1 | Andén norte (`platform`) | Inicio tranquilo, nota en la banca. Al volver con la pistola llegan infectados de la vía. |
+| 2 | Sala de espera (`waiting_room`) | **Sala segura** (máquina de escribir). Aviso de la estación, reloj parado a las 7:12. Con la pistola: «algo pesado camina en el techo». Bolso con munición. |
+| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola** y **metralleta** de Rosa sobre el escritorio, balas, libro de la boletería, caja fuerte (0712). |
+| 4 | Oficina del jefe (`oficina_jefe`) | Mapa en el estante. **Raúl tras la puerta «BAÑO PERSONAL»** (primera voz humana: mordido, no abre; dice dónde está la llave). |
+| 5 | Pasillo de servicio (`service_corridor`) | Barra caída; la puerta a la bodega está trancada y se oye arrastrar los pies. Casillero de Héctor (código 0712, opcional). |
+| 6 | Baños (`banos`) | Espejo con el mensaje de Rosa («ME FUI A BUIN POR LA VÍA»). |
+| 7 | Sala de máquinas (`sala_maquinas`) | Munición; une oficina, pasillo y andén sur. |
+| 8 | Cabina de señales (`cabina_senales`) | Caja de herramientas con balas; desde aquí se ve la linterna de Rosa en la vía. |
+| 9 | Bodega (`storeroom`) | Don Héctor (infectado pesado), el carabinero muerto con la **escopeta** y la libreta del cabo Fuentes. **Llave del candado** en el cajón de la mesa de Raúl. **Estallido:** al sacar la llave ceden la barra y entran 4 infectados; un bolso deja balas. Salida por el pestillo al andén sur. |
+| 10 | Andén sur (`south_platform`) | **Sala segura** (máquina de escribir). Mensaje de Paz 2, siluetas quietas en la vía. La reja de la rampa pide el candado; **bajar a la vía** cierra el capítulo. |
 
-Munición del capítulo 1: cargador de 10 + 27 balas de reserva en boletería (objetivo aproximado: 25 al salir, según consumo). La resistencia queda en 5 disparos para infectados comunes y 7 para el pesado, dejando margen para fallar tiros.
+Mensajes de Paz (`story_beat`): el 1.º al entrar a una sala de la estación después de la pistola; el 2.º tras tener la llave. Raúl aparece en la lista del tren sanitario del capítulo 3.
+
+Munición: ver `tools/audit_economy.py`. Resistencia: 5 disparos para infectados comunes y 7 para el pesado, con margen para fallar.
 
 ### Versión Google Play: capítulos 1 y 2 (decisión de diciembre)
 Primero se publican los capítulos 1 y 2; el 3 y el 4 llegan en una actualización. El capítulo 2 termina **en suspenso**:
-fondo de andén oscurecido, cartel de estación **«BUIN»**, la radio de Leo se enciende sola («No bajen en Buin.») y
+fondo de andén oscurecido, cartel de estación **«BUIN»**, la radio de Jorge se enciende sola («No bajen en Buin.») y
 «CONTINUARÁ…». En esa versión no hay botón CONTINUAR (`RELEASE_LAST_CHAPTER := 2` en `ui/chapter_end/chapter_end.gd`;
 subirlo a 5 vuelve a ofrecer el resto).
 
+**Cambio de guion (diciembre, revisión de Opus):** el guion ya no es solo papeles. Hay una voz humana viva (Raúl), dos carabineros con nombre (cabo Fuentes y sargento Rojas), mensajes de Paz que cambian el objetivo, Skull visto desde la pasarela y Jorge golpeando tras una puerta. Texto final en `docs/REVISION_CAP1_2_OPUS.md` §3. Cada capítulo tiene tres tiempos: señal, amenaza, estallido, y después una sala segura. Se quitaron todos los baúles de la versión publicada (el código queda sin usarse).
+
 ### Capítulo 2 — Las vías (completo)
-> **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».
-Se llega con CONTINUAR al terminar el capítulo 1 (punto de control: guarda la partida).
+Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre la reja del paso bajo nivel). Sin puzles; el fuego es escenografía.
 
 | # | Sala (`levels/tracks/`) | Qué pasa |
 | --- | --- | --- |
-| 1 | Vía norte (`track_north`) | Inicio. Vagón volcado de través y fuego al fondo. Primer **infectado rápido**. Boleto con mensaje. |
-| 2 | Tren descarrilado (`derailed_train`) | Locomotora volcada y vagón fuera de la vía; el guardia pesado comiendo. Se entra al vagón. |
-| 3 | Interior del vagón (`wagon_interior`) | Pasillo entre asientos, 3 cámaras. **Llave del maquinista**, planilla del conductor y escopeta del carabinero sentado. |
-| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Reja del paso bajo nivel (se abre con la llave del maquinista). |
-| 5 | Paso bajo nivel (`underpass`) | **Apagón**: Isabella usa la linterna. Dos infectados rápidos. |
-| 6 | Casa de cambios (`switch_house`) | Sala segura: máquina de escribir, nota del maquinista. La salida a la vía termina el juego. |
+| 1 | Vía norte (`track_north`) | Intro con el último mensaje de Paz. Video de Skull, primer infectado rápido. El túnel de regreso está cerrado por escombros y una reja caída. |
+| 2 | Tren descarrilado (`derailed_train`) | Locomotora volcada, vagón fuera de la vía, mapa de la zona en una maleta, rieles sueltos junto al coche. |
+| 3 | Interior del vagón (`wagon_interior`) | El **sargento Rojas** (cadáver sentado), **Mauser** en el portaequipaje, estuche con la llave. **Estallido 1:** al sacar la llave suben 3 infectados por el extremo este; un bolso deja balas. |
+| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Reja del paso bajo nivel (llave del maquinista); atajo al galpón. |
+| 5 | Galpón de carga (`galpon_carga`) | Estiba con munición; sube a la pasarela. |
+| 6 | Pasarela del convoy (`pasarela_convoy`) | Sobre el patio: se ve a Skull a lo lejos. **3 infectados sobre la pasarela.** Atajo de regreso al patio. |
+| 7 | Cuarto de drenaje (`cuarto_drenaje`) | Pasillo del atajo; la escotilla baja al paso bajo nivel (una sola vía). |
+| 8 | Caseta de combustible (`sala_locomotora`) | **Sala segura** (máquina de escribir), curas y balas. |
+| 9 | Paso bajo nivel (`underpass`) | **Apagón** (linterna). Algo enorme camina sobre el techo. Infectados rápidos; al cruzar la mitad aparecen 2 más. Mochila con balas. |
+| 10 | Casa de cambios (`switch_house`) | **Sala segura.** Jorge golpea tras la puerta del cuarto de relés; su **radio** (objeto de historia, opcional) sobre la cama. La salida a la vía termina el capítulo en suspenso. |
 
-**Cadena de puzles del capítulo 2 (revisión de puzles, diciembre):** la reja de la vía está **enclavada al cambio** y el túnel norte **arde** hasta que se corte el combustible.
-- **Fuego (`tracks_fire_out`):** la «sala de la locomotora» pasa a ser la **caseta de combustible** del desvío (placa 2 · 3 · 1; el parte del maquinista es de las 6:52). Al cerrar las válvulas el fuego del hub y del túnel norte **se apaga a la vista** (`flag_toggle`). El compartimento de herramientas explica por qué no se abre mientras arde.
-- **Estuche del conductor:** clave **16008** = n.º del tren (planilla y costado de la locomotora). Se quita el reloj roto del vagón: el único reloj-pista del juego es el de las 7:12 del capítulo 1.
-- **Energía (`tracks_power`):** el fusible de la estiba alta del galpón alimenta el **motor de agujas** de la casa de cambios (se ve un foco encenderse allá).
-- **Desagüe:** una sola **válvula** (`cistern_valve`, `puzzle:cap2_drain:valve_closed`) en lugar de la secuencia bomba→compuerta; el agua baja a la vista y deja libre el gabinete con la **clavija**.
-- **Casa de cambios:** la clavija solo encaja con energía; las tres palancas (desvío → freno → norte, el orden está en la página 2 del plano) solo giran con la clavija y destraban la reja. La salida exige los cuatro pasos.
-- Sin munición sin arma: se quitan los cohetes (casa de cambios), las granadas (costado del convoy → escopeta) y el fusil (hub → 9 mm).
-- Historia: la planilla y el parte de Jorge concuerdan (choque ~6:47, parte 6:52) y Jorge se queda **dentro** de la casa de cambios («si me oyen golpear, no abran»).
+Historia: la planilla y el parte de Jorge concuerdan (choque ~6:47). Jorge se quedó dentro de la casa de cambios y golpea desde el cuarto de relés.
+
 
 ### Capítulo 3 — Buin (completo)
 > **2026-12-08:** los puzzles de este capítulo se redujeron a una llave (y, en el cap. 1, el casillero de la metralleta). Manda la decisión 10 («Puzzles: diseño mínimo») y la sección «Ritmo y combate».

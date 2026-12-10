@@ -417,3 +417,29 @@ Verificado sobre HEAD 71df6a9 (entregas 14ff967 y 826d050). Sin cambios de códi
 2. Munición del estallido (pendiente de S1): sube 9mm y fusil, pero no puedo confirmar que sea el bolso O9 junto al estallido sin revisar las escenas.
 
 Textos y lógica: OK. Auditorías: sin errores de script. Queda el punto 1 de economía.
+
+### S2 (capítulo 2, escalada, física, bolsos y GDD)
+
+**Hecho (un commit por tema; los archivos compartidos fuerzan algunos agrupamientos):**
+- Cap. 2 §3.2 A–F: intro de `track_north` (3.ª línea), `RojasLook` (wagon_interior), intro de la pasarela (Skull), Jorge tras la puerta «CUARTO DE RELÉS» (`voice_door`, `heard:jorge`), cadáver `Engineer` fuera, ítem `data/items/radio_jorge.tres` (KEY sin `lock_ids`, modelo `field_radio`, pickup `JorgeRadio` con `found:radio_jorge` sobre la cama), pista de Leo del drenaje y final «La radio de Jorge…» (`chapter_end.gd`). `systems_test` no mira ese texto: sin cambios.
+- Estallido 1 (coche): 3 `Ambush` con `appear_flag = puzzle:cap2_tool_case:container_searched` + `StoryEstallido` `play_now`. Estallido 2 (paso bajo nivel): intro de la sala, componente nuevo `levels/kit/flag_zone.gd` (Area3D que marca `zone:underpass_mid` al cruzar x = 0; helper `k.flag_zone`) y 2 `Ambush` con esa bandera. `audit_progression.py` ahora cuenta `appear_flag` como bandera pedida. Prueba `_ambushes()` en `chapter2_test.gd`.
+- O8: sin `StorageChest` en `switch_house` (el de `waiting_room` ya lo había quitado S1).
+- L1 `LooseBogie` sólido. L4: `tracks_common.mouth_debris` (montón + reja caída, en Interactables) en la boca oeste de `track_north` y `derailed_train`, y también en la boca este de `track_north` (el audit la marcaba como pared invisible). L6: `TableShells` (3,1, 2,0), `waiting_room/Ammo` (-3,0, -2,3), `MauserAmmo` (-4,2, 0,55); `audit_visibility` sin problemas.
+- L2: `hordes.py` con `ELEVATION` (pasarela 2,6): `Horde0–2` y `Supply0–1` quedan sobre la pasarela; los dos pálidos ya no están «lying» (3 infectados despiertos en la pasarela).
+- O9: `tools/level_gen/bags.py` (`add_bag`, `k.bag`); los `Supply` de los capítulos 1 y 2 (tabla `BAGS` en hordes.py) son bolsos («REGISTRAR BOLSO», estación) o mochilas («REGISTRAR MOCHILA», vías) con las mismas cantidades; puzzles `data/puzzles/supply_*.tres`. Bolsos nuevos junto a cada estallido: bodega (9 mm 12 + cartuchos 4), vagón (9 mm 15), paso bajo nivel (9 mm 10 + cartuchos 4).
+- Pedido de Opus: `infected.gd` (muerto con `collision_mask = 1`) y `rail_track.gd` (vía baja) ya venían modificados: commit aparte. Rieles de `derailed_train`: `TrackTorn1/2` fuera; 4 barras sueltas sólidas (`LooseRailA/B`, `BentRailA/B` doblado) contra el coche, z ≈ 2,3; `TrackBent` alineado con `TrackEast` (z = 1,0, giro 0,03).
+- GDD §2 (caps. 1 y 2) y §8 reescritos según el juego real, con la nota «Cambio de guion».
+
+**No calzó / decisiones:**
+- Los bolsos de hordes van donde `plan_hordes` dejó el hueco, no pegados a un muro o mueble (el plan no conoce los muros). Los 3 bolsos de estallido sí están junto a un muro/hueco de asientos.
+- Los rieles del norte (z ≈ -1,2) caen dentro del bloque de la locomotora: se pusieron solo al sur.
+- El de la bodega y los demás bolsos se dibujan en vivo (Interactables); no tocan el fondo.
+- `audit_economy` (munición): cap. 1 9 mm 196, cartuchos 24, fusil 105; cap. 2 cartuchos 60, 9 mm 133, fusil 20. Cap. 1 antes (H2): 9 mm 184, fusil 105.
+- `levels/kit/flag_zone.gd.uid` no se generó (Godot headless no lo crea); el motor lo hará al abrir el proyecto.
+
+**Salas que necesitan re-render (el generador cambió algo del fondo):** `track_north` (escombros en las bocas, bogie sólido), `derailed_train` (escombros, rieles sueltos, vías `TrackBent` y sin `TrackTorn`), `rail_track.gd` afecta a todas las salas con vía. Lo demás (bolsos, Jorge, radio, Rojas, bolsos de estallido) vive en Interactables y no necesita re-render. `waiting_room` y `storeroom` solo movieron pickups.
+
+**Infectados cap. 2 (`grep -c 'parent="Enemies"' levels/tracks/*.tscn`):** antes 38, después 42 (+3 coche, +2 paso bajo nivel, −1 cadáver `Engineer` de la casa de cambios). Vivos no cuentan el cadáver: +5 netos.
+
+**audit_bounds (cap. 2: las 10 salas):** sin «se atraviesa», sin «fuera de alcance», sin zonas separadas; solo el aviso conocido de `leo.gd:120` en el motor. Cap. 1 revisado además: `cabina_senales` mantiene la pared invisible `ShelfAutoCollision` (ya existía).
+Pruebas: `run_tests.sh` EXIT 0.
