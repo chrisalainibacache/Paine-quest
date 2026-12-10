@@ -123,7 +123,10 @@ func _audit(path: String) -> void:
             continue
         # Prueba en el espacio propio del objeto (cajas giradas sin esquinas vacías).
         var inv := mesh_node.global_transform.affine_inverse()
-        var local_box := mesh_node.get_aabb().grow(-0.15)
+        var raw_box := mesh_node.get_aabb()
+        if raw_box.size.x < 0.4 or raw_box.size.y < 0.4 or raw_box.size.z < 0.4:
+            continue
+        var local_box := raw_box.grow(-0.15)
         var inside := 0
         for key in cells:
             var p: Vector3 = cells[key]
