@@ -42,7 +42,10 @@
 [ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="40_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="41_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="42_shelf_unit"]
-[ext_resource type="Resource" path="res://data/items/handroll.tres" id="43_handroll"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="43_seat_fabric"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="44_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_0.tres" id="45_supply_waiti"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_1.tres" id="46_supply_waiti"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -598,7 +601,7 @@ item = ExtResource("34_sushi")
 model_rotation = Vector3(0, 0.4, 0)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
-position = Vector3(-3.55, 0, -1.9)
+position = Vector3(-3, 0, -2.3)
 script = ExtResource("33_pickup")
 item = ExtResource("35_ammo_9mm")
 count = 15
@@ -860,16 +863,52 @@ fov = 62
 near = 0.1
 far = 60.0
 
+[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
+position = Vector3(3.8, 0.15, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(0.5, 0.3, 0.3)
+surface = ExtResource("43_seat_fabric")
+solid = false
+rotation = Vector3(0, 0.75, 0)
+
+[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
+position = Vector3(3.8, 0.32, 2.6)
+script = ExtResource("2_kit_block")
+size = Vector3(0.25, 0.04, 0.06)
+surface = ExtResource("9_metal")
+solid = false
+rotation = Vector3(0, 0.75, 0)
+
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(3.8, 0, 2.6)
-script = ExtResource("33_pickup")
-item = ExtResource("43_handroll")
-count = 1
-model_rotation = Vector3(0, 0.75, 0)
+script = ExtResource("44_container")
+puzzle = ExtResource("45_supply_waiti")
+content_item_ids = PackedStringArray("handroll")
+counts = PackedInt32Array(1)
+reach = 1.3
+prompt = "REGISTRAR BOLSO"
+
+[node name="Supply1Body" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.5, 0.15, 0.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.5, 0.3, 0.3)
+surface = ExtResource("43_seat_fabric")
+solid = false
+rotation = Vector3(0, 1.07, 0)
+
+[node name="Supply1Strap" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.5, 0.32, 0.2)
+script = ExtResource("2_kit_block")
+size = Vector3(0.25, 0.04, 0.06)
+surface = ExtResource("9_metal")
+solid = false
+rotation = Vector3(0, 1.07, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(0.5, 0, 0.2)
-script = ExtResource("33_pickup")
-item = ExtResource("35_ammo_9mm")
-count = 10
-model_rotation = Vector3(0, 1.07, 0)
+script = ExtResource("44_container")
+puzzle = ExtResource("46_supply_waiti")
+content_item_ids = PackedStringArray("ammo_9mm")
+counts = PackedInt32Array(10)
+reach = 1.3
+prompt = "REGISTRAR BOLSO"

@@ -14,14 +14,17 @@ X0, X1, Z0, Z1 = -13.0, 13.0, -5.2, 6.0
 TZ = 1.0                                           # eje de la vía
 track_bed(k, X0, X1, Z0, Z1, track_z=TZ, track_len=7.0, track_x=-9.5)
 # La vía corre de túnel a túnel: tramo recto al oeste, un tramo torcido donde descarriló el tren y el resto hasta el vagón del este.
-# Los trozos sueltos quedan como rieles arrancados, tirados junto a la vía (no flotando en medio).
-for name, pos, yaw, ln in (("TrackBent", (-3.8, 0.0, 1.05), 0.16, 6.0), ("TrackEast", (3.9, 0.0, 1.0), -0.02, 9.6),
-                           ("TrackTorn1", (1.4, 0.0, 2.05), 0.3, 2.2), ("TrackTorn2", (-1.6, 0.0, -0.05), -0.25, 2.0)):
+# Rieles arrancados: barras sueltas (sin balasto ni durmientes), tiradas contra el costado del coche, fuera del paso. Con choque.
+for name, pos, yaw, ln in (("LooseRailA", (4.4, 0.075, 2.3), 0.04, 2.4), ("LooseRailB", (-3.35, 0.075, 2.3), -0.05, 1.0),
+                           ("BentRailA", (7.0, 0.075, 2.3), 0.0, 1.6), ("BentRailB", (8.33, 0.075, 2.16), 0.25, 1.1)):
+    k.block(name, "Props", pos, (ln, 0.15, 0.085), "metal", solid=True, rot=(0, yaw, 0))
+for name, pos, yaw, ln in (("TrackBent", (-3.8, 0.0, 1.0), 0.03, 6.0), ("TrackEast", (3.9, 0.0, 1.0), -0.02, 9.6)):
     k.s.node(name, "Node3D", "Ground", position=v3(pos), rotation=v3((0, yaw, 0)),
              script=k.s.res("res://levels/kit/rail_track.gd", "Script"), length=fmt(ln),
              sleeper_material=k.s.res(M("wood"), "Material"), rail_material=k.s.res(M("metal"), "Material"))
 walls(k, X0, X1, Z0, Z1, north="old_bricks_wall", south="concrete_wall", skip=("W", "E"))
 carve(k.block, k.prop, -1, X0, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="WestTunnel")   # de ahí vino el tren: la vía sale por un túnel
+mouth_debris(k, X0, TZ, +1, "WestMouth")   # L4: algo visible explica el bloqueo
 k.s.node("WestMouthBlock", "StaticBody3D", ".", position=v3((X0 + 0.25, 1.5, TZ)))
 k.s.node("Shape", "CollisionShape3D", "WestMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
 carve(k.block, k.prop, +1, X1, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")   # túnel este, tapado por el vagón

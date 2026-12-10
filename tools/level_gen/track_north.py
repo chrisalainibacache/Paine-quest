@@ -30,6 +30,8 @@ k.prop("TunnelFlames", glow, "fire", (X1 + 6.0, 0, 0.0))
 # una pared invisible en la boca evita que Isabella se meta a un tubo sin salida. Sin reja: nadie la cerró.
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))
 k.s.node("Shape", "CollisionShape3D", "TunnelMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
+mouth_debris(k, X0, 0.0, +1, "WestMouth", solid=True)
+mouth_debris(k, X1, 0.0, -1, "EastMouth", solid=True)   # L4: algo visible explica el bloqueo
 # Puerta de servicio de la trinchera (muro sur): el personal la usaba para rodear el desvío. Es el paso que sigue.
 DX = 7.0
 for s in (-1, 1):
@@ -63,7 +65,7 @@ k.block("BufferBeam", "Props", (ex - 0.1, 0.2, ez), (0.5, 0.3, 1.9), "metal", so
 k.prop("CrossWagon", "Props", "train_wagon_half_wrecked", (ex - 1.0, 0.12, ez - 1.35), rot=(-0.2, ANG - 0.04, 0))
 # Restos tirados en el suelo: una puerta arrancada y un bogie salido del vagón.
 k.block("FallenDoor", "Props", (ex - 3.6, 0.04, ez + 0.9), (0.9, 0.07, 1.9), "rust", solid=False, rot=(0, 0.9, 0.0))
-k.block("LooseBogie", "Props", (ex - 0.2, 0.3, ez + 2.0), (1.9, 0.6, 1.0), "rust", solid=False, rot=(0, 0.5, 0.12))
+k.block("LooseBogie", "Props", (ex - 0.2, 0.3, ez + 2.0), (1.9, 0.6, 1.0), "rust", solid=True, rot=(0, 0.5, 0.12))
 k.prop("FireEast", "Props", "fire", (ex + 0.9, 0, ez + 1.2))
 # Poste de señales con la luz roja.
 k.block("SignalPole", "Props", (-3.5, 2.0, -2.9), (0.15, 4.0, 0.15), "metal")

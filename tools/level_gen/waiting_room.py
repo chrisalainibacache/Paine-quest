@@ -143,7 +143,7 @@ interact("Ticket", "examine_spot", (-1.2, 0, -D / 2 + 0.45), reach="1.5",
          lines=lines("Las ventanillas tienen rejas.", "Adentro hay una lámpara encendida. Se entra por la puerta de SOLO PERSONAL."))
 s.node("Sushi", "Node3D", "Interactables", position=v3((-1.0, 0.49, -1.0)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("sushi"), "Resource"), model_rotation=v3((0, 0.4, 0)))
-s.node("Ammo", "Node3D", "Interactables", position=v3((-3.55, 0.0, -1.9)), script=s.res(IA("pickup"), "Script"),
+s.node("Ammo", "Node3D", "Interactables", position=v3((-3.0, 0.0, -2.3)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("ammo_9mm"), "Resource"), count="15", model_rotation=v3((0, 0.9, 0)))
 
 # Sala segura (máquina de escribir): sin infectados.

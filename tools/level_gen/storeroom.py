@@ -50,7 +50,7 @@ with k.untracked():
     k.corpse_loot("CorpseShotgun", (-2.9, 0.3, -0.78), "shotgun", rot=(0, 1.57, 0), sets_flag="found:shotgun",
                   look_text="El carabinero aún aprieta la escopeta contra el pecho.", reach=1.4,
                   closeup_from=(0.8, 0, 0.55), closeup_distance=2.3, closeup_height=0.55, closeup_look_up=0.15)
-    k.pickup("TableShells", (3.1, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
+    k.pickup("TableShells", (3.1, 0.78, 2.0), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.examine("CarabineroLook", (-2.6, 0, -0.6), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
                                                    "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
@@ -68,6 +68,8 @@ k.story_beat("StoryEstallido", ["Un crujido. La barra del pasillo cede.", "Leo: 
 for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.8, "infected"), (-3.0, 2.4, "infected_worker"),
                                       (-2.4, 1.2, "infected_police"), (-2.4, 2.0, "infected_pale")]):
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=-math.pi / 2, kind=_kind, appear_flag=_BURST)
+# O9: bolso junto al estallido, con balas para lo que se gastó (un bolso de pasajero que quedó en la bodega).
+k.bag("BurstBag", (3.2, 0.0, 0.3), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
 # Libreta del cabo Fuentes, en el suelo junto al carabinero (sin tapar la escopeta).
 with k.untracked():
     k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.6, reach=1.0)
