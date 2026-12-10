@@ -46,7 +46,7 @@ k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gat
 # La escopeta sigue en el cuerpo del carabinero: sentado contra la pared oeste, bajo el grafiti «KM 42», mordido y
 # desangrado. Al registrarlo la cámara se acerca y Isabella la toma despacio (corpse_loot.gd). Los cartuchos quedaron sobre la mesa.
 with k.untracked():
-    k.infected("Carabinero", (-3.23, 0.0, -0.9), yaw=math.pi / 2, state="corpse", kind="infected_police", pose="sit_wall")
+    k.infected("Carabinero", (-3.23, 0.0, -0.9), yaw=math.pi / 2, state="corpse", kind="corpse_carabinero", pose="sit_wall")
     k.corpse_loot("CorpseShotgun", (-2.9, 0.3, -0.78), "shotgun", rot=(0, 1.57, 0), sets_flag="found:shotgun",
                   look_text="El carabinero aún aprieta la escopeta contra el pecho.", reach=1.4,
                   closeup_from=(0.8, 0, 0.55), closeup_distance=2.3, closeup_height=0.55, closeup_look_up=0.15)

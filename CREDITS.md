@@ -20,6 +20,8 @@
 - Infectados de realismo medio (modo Moderno): **"Zombie Nurse", "Zombie Soldier", "Zombie Brute", "Zombie Office Worker",
   "Zombie Prisoner" y "Zombie Woman" de vinish.dev** (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 —
   https://creativecommons.org/licenses/by/4.0/ (mallas simplificadas y texturas reducidas a 512 px por nosotros).
+- Carabinero del cadáver de la bodega: **"Soldier" de grab3d.com**, CC0 — https://grab3d.com/models/characters/soldier/
+  (reducido y re-teñido por nosotros).
 - Infectado detallado (modo Moderno): **"Male City Zombie" de Rikindle3D**, CC0 —
   https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines
 - **Ignacia** (modelo base, pelo y esqueleto, «Universal Base Characters»), Leo, animaciones de infectados (UAL), escopeta, fusil y rifle: **Quaternius**, CC0 —
