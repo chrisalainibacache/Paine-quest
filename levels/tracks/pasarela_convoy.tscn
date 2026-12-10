@@ -66,6 +66,7 @@ size = Vector3(6.25, 3.15, 4.5)
 script = ExtResource("1_room")
 room_name = "Pasarela del convoy"
 ambience = &"tracks_night"
+intro_lines = PackedStringArray("Desde la pasarela se ve todo el patio del desvío.", "Allá, al fondo, entre los durmientes, hay alguien parado. Muy alto. Demasiado alto.", "Parpadeo, y ya no está.", "Leo: No lo mires, Isabella. Él espera que lo mires.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")

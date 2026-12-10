@@ -269,7 +269,7 @@ start_state = "lying"
 [node name="LeoDrain" type="Marker3D" parent="."]
 position = Vector3(0, 0, -1.2)
 script = ExtResource("12_leo_hint")
-lines = PackedStringArray("Leo: Huele a agua estancada. Nada que hacer aquí.", "Leo: La escotilla del fondo baja al paso bajo nivel. Es de una sola vía: no se puede volver por ahí.")
+lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla del fondo baja al paso bajo nivel. Es de una sola vía: no se puede volver por ahí.")
 
 [node name="Detail" type="Node3D" parent="."]
 

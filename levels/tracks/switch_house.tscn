@@ -27,8 +27,8 @@
 [ext_resource type="Resource" path="res://data/items/handroll.tres" id="25_handroll"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="26_examine_spot"]
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="27_chapter_exit"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="28_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="29_infected"]
+[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="28_voice_door"]
+[ext_resource type="Resource" path="res://data/items/radio_jorge.tres" id="29_radio_jorge"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="30_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="31_leo_hint"]
 [ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="32_rust"]
@@ -451,13 +451,87 @@ reach = 1.3
 chapter = 2
 question = "Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\n¿Seguir caminando con Leo?"
 
-[node name="Enemies" type="Node3D" parent="."]
+[node name="RelayDoorPanel" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.6, 1.1, 2.46)
+script = ExtResource("2_kit_block")
+size = Vector3(1, 2.2, 0.06)
+surface = ExtResource("7_metal")
+solid = false
 
-[node name="Engineer" parent="Enemies" instance=ExtResource("29_infected")]
-position = Vector3(-2, 0.36, 1.6)
-rotation = Vector3(0, 1.57, 0)
-data = ExtResource("28_infected_wor")
-start_state = "corpse"
+[node name="RelayDoorFrameL" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.04, 1.2, 2.44)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="RelayDoorFrameR" type="StaticBody3D" parent="Interactables"]
+position = Vector3(1.16, 1.2, 2.44)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="RelayDoorLintel" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.6, 2.45, 2.44)
+script = ExtResource("2_kit_block")
+size = Vector3(1.22, 0.1, 0.1)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="RelayDoorInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.6, 1.65, 2.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.72, 0.85, 0.02)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="RelayDoorInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.6, 0.62, 2.436)
+script = ExtResource("2_kit_block")
+size = Vector3(0.72, 0.85, 0.02)
+surface = ExtResource("6_wood")
+solid = false
+
+[node name="RelayDoorHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.96, 1.05, 2.404)
+script = ExtResource("2_kit_block")
+size = Vector3(0.07, 0.11, 0.05)
+surface = ExtResource("7_metal")
+solid = false
+
+[node name="RelayDoorSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.6, 0.03, 2.38)
+script = ExtResource("2_kit_block")
+size = Vector3(1.24, 0.06, 0.26)
+surface = ExtResource("8_concrete_flo")
+solid = false
+
+[node name="RelaySign" type="Label3D" parent="Interactables"]
+position = Vector3(0.6, 2.05, 2.44)
+rotation = Vector3(0, 3.1416, 0)
+text = "CUARTO DE RELÉS"
+font_size = 14
+pixel_size = 0.004
+modulate = Color(0.86, 0.78, 0.55, 1)
+outline_size = 0
+
+[node name="JorgeDoor" type="Node3D" parent="Interactables"]
+position = Vector3(0.6, 0, 2.1)
+script = ExtResource("28_voice_door")
+reach = 1.4
+prompt = "ESCUCHAR"
+sets_flag = "heard:jorge"
+lines = PackedStringArray("(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)", "En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»", "Leo: Es él, Isabella. El que detuvo el tren para que no llegara a la ciudad.", "Leo: Déjalo descansar.")
+repeat_lines = PackedStringArray("(Silencio. Después, un solo golpe.)")
+
+[node name="JorgeRadio" type="Node3D" parent="Interactables"]
+position = Vector3(-2.3, 0.45, 1.85)
+script = ExtResource("23_pickup")
+item = ExtResource("29_radio_jorge")
+count = 1
+model_rotation = Vector3(0, 0.6, 0)
+sets_flag = "found:radio_jorge"
 
 [node name="Cameras" type="Node3D" parent="."]
 

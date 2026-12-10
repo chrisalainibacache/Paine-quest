@@ -591,6 +591,12 @@ position = Vector3(-5.5, 0.05, 0.9)
 rotation = Vector3(0, 0.3, 0)
 start_state = "corpse"
 
+[node name="RojasLook" type="Node3D" parent="Interactables"]
+position = Vector3(-5, 0, 0.5)
+script = ExtResource("20_examine_spot")
+reach = 1.2
+lines = PackedStringArray("Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.", "Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.", "Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»")
+
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="Spawns" type="Node3D" parent="."]

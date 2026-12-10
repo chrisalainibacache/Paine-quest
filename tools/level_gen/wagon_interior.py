@@ -51,6 +51,9 @@ k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora vol
 k.infected("Lying", (0.2, 0.05, 0.0), yaw=1.57, state="lying", kind="infected_burnt")
 k.infected("Standing", (5.7, 0.05, 0.0), yaw=math.pi / 2, kind="infected_pale")
 k.infected("Seated", (-5.5, 0.05, 0.9), yaw=0.3, state="corpse")
+# El sargento Rojas (el cadáver sentado): homenaje; Interactables, no toca el fondo.
+with k.untracked():
+    k.examine("RojasLook", (-5.0, 0, 0.5), ["Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.", "Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.", "Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»"], reach=1.2)
 # Cámaras: tres tramos del pasillo.
 k.camera("West", (-4.7, 1.25, 0.0), (4.6, 2.5, 2.7), (-2.0, 2.2, 1.05), (-6.5, 0.5, -0.3), fov=64)
 k.camera("Middle", (0.0, 1.25, 0.0), (4.8, 2.5, 2.7), (-2.6, 2.2, -1.05), (2.6, 0.5, 0.3), fov=64)

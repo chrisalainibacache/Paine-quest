@@ -35,7 +35,17 @@ k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
 k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse."], reach=1.4)
 k.interact("TrackExit", "chapter_exit", (2.6, 0, 0.6), reach="1.3", chapter="2",
            question='"Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\\n¿Seguir caminando con Leo?"')
-k.infected("Engineer", (-2.0, 0.36, 1.6), yaw=1.57, state="corpse", kind="infected_worker")
+# Jorge, el maquinista, está encerrado en el cuarto de relés y golpea (ya no hay cadáver a la vista). Marco en vivo: no toca el fondo.
+JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es él, Isabella. El que detuvo el tren para que no llegara a la ciudad.', 'Leo: Déjalo descansar.']
+JORGE_REPEAT = ['(Silencio. Después, un solo golpe.)']
+with k.untracked():
+    k.door_frame("RelayDoor", 0.6, 2.5, "x", width=1.0, wall_side=-1, panel="metal", group="Interactables")
+    k.label("RelaySign", "Interactables", (0.6, 2.05, 2.44), "CUARTO DE RELÉS", 14, (0.86, 0.78, 0.55), rot=(0, math.pi, 0))
+    k.interact("JorgeDoor", "voice_door", (0.6, 0, 2.1), reach="1.4", prompt='"ESCUCHAR"', sets_flag='"heard:jorge"',
+        lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_LINES) + ")",
+        repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")
+    # Su radio portátil sobre la cama, junto a la nota (objeto de historia, no abre nada).
+    k.pickup("JorgeRadio", (-2.3, 0.45, 1.85), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
 # Cámaras.
 k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4, -0.6), fov=64)
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)

@@ -20,7 +20,7 @@ k.infected("Drowned", (0.6, 0.05, 1.0), yaw=1.0, state="lying", kind="infected_p
 k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [
-    "Leo: Huele a agua estancada. Nada que hacer aquí.",
+    "Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.",
     "Leo: La escotilla del fondo baja al paso bajo nivel. Es de una sola vía: no se puede volver por ahí."])
 detail.dress(k, -3.7, 3.7, -2.7, 2.7, H, theme="storage", seed=604, extra=6, windows=False)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")

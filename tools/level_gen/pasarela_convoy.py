@@ -5,7 +5,8 @@ import detail
 import vertical
 T = "res://levels/tracks/%s.tscn"
 # Pasarela elevada sobre el convoy (cap. 2): une el galpón de carga con el cuarto de drenaje y abre un retorno al patio.
-k = Kit("ConvoyWalkway", "Pasarela del convoy", ambience="tracks_night")
+INTRO = ['Desde la pasarela se ve todo el patio del desvío.', 'Allá, al fondo, entre los durmientes, hay alguien parado. Muy alto. Demasiado alto.', 'Parpadeo, y ya no está.', 'Leo: No lo mires, Isabella. Él espera que lo mires.']
+k = Kit("ConvoyWalkway", "Pasarela del convoy", intro=INTRO, ambience="tracks_night")
 k.env((0.04, 0.045, 0.06), (0.38, 0.42, 0.5), 0.7, (0.07, 0.08, 0.1), 0.02)
 H = 5.6
 k.shell(-10.0, 10.0, -2.0, 2.0, H, floor="gravel", wall="old_bricks_wall", ceiling="concrete_wall", wainscot="rust")
