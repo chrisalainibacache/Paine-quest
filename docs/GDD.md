@@ -60,17 +60,23 @@ Isabella llega a la estación vacía buscando un tren a Santiago. La estación e
 - *Estallido:* al sacar la llave del cajón en la bodega ceden la barra y entran 4 infectados, además de don Héctor. Un bolso deja balas. Después, el andén sur (sala segura) y la reja.
 
 **Hilo de Paz:** dos mensajes (23:52 y 00:31) que cambian el objetivo: Paz no espera en Alameda, a ella también la sacan en buses. «No vengas a la estación.»
-**Carabineros:** el cabo **Fuentes** (bodega) deja su libreta: salió de Buin con el sargento Rojas y «algo alto» lo siguió por la vía. **Rosa** se fue caminando a Buin (mensaje en el espejo de los baños, linterna vista desde la cabina).
+**Milicia (parche MILICIA):** el cabo **Fuentes** (bodega) deja su libreta: salió de Buin con el sargento Rojas y «algo alto» lo siguió por la vía. **Rosa** se fue caminando a Buin (mensaje en el espejo de los baños, linterna vista desde la cabina).
 Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina cuando Isabella baja a la vía desde el andén sur.
 
 ### Capítulo 2 — Las vías
 Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel de regreso está cerrado por escombros: no hay vuelta atrás. Las vías nunca terminan en una pared.
 
 **Escalada en tres tiempos**
-- *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, muerto en su asiento («Cuidó a los heridos de este coche hasta el final»).
+- *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
 - *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, la pasarela: se ve a Skull a lo lejos y hay 3 infectados sobre ella.
 - *Estallido 2:* paso bajo nivel en apagón: algo enorme camina sobre el techo; al cruzar la mitad aparecen 2 infectados más a la espalda.
 - *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.»); su radio portátil, sobre la cama, se enciende sola en el final: **«No bajen en Buin.»** El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
+
+### Moribundos que hablan, gente que huye y la milicia (S5, diciembre)
+- **No hay «carabineros»: es la milicia** (parche MILICIA). Nombres internos (`corpse_carabinero`, `carabinero_notebook`) se mantienen; el texto visible dice milicia / miliciano.
+- **Moribundos que hablan** (`start_state = "dying"`, `actors/enemies/dying_survivor.gd`): un infectado en estado DYING es una persona viva, herida, que respira, tose y no recibe daño. Isabella lo interroga (ENTRAR), él habla, entrega su ítem una sola vez y muere; tras una cuenta regresiva (o la bandera de estallido, solo si ya habló) **se levanta infectado** (`turn()`, estado RISING). Si se recarga la sala tras hablar, queda tendido. Son tres: **cabo Fuentes** (bodega, sentado contra la pared, entrega la escopeta y la bandera `found:shotgun`), **sargento Rojas** (vagón, sentado en el asiento, Mauser) y **don Lucho** (cuarto de drenaje, tendido, 15 balas de 9 mm; no es sala segura).
+- **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y **la muchacha** (`convoy_side`; tras ella sube un infectado rápido). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí.
+- Regla: nunca infectados en salas seguras; los moribundos y corredores no cuentan como tales.
 
 ### Leo: guía y la última aventura (decisión de Chris)
 Leo es la gata de Isabella. **Este juego es su última aventura**: todo lo que hace Leo se
@@ -374,9 +380,9 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 | Capítulo | Arma | Dónde | Candado |
 |---|---|---|---|
 | 1 Estación | Pistola 9 mm | Mesón de la boletería | Ninguno |
-| 1 Estación | Escopeta (+8 cartuchos) | Mesa de Raúl en la bodega, junto al carabinero muerto | Ninguno |
+| 1 Estación | Escopeta (+8 cartuchos) | Mesa de Raúl en la bodega, junto al miliciano moribundo (cabo Fuentes) | Ninguno |
 | 1 Estación | Metralleta (fusil de asalto, +45) | Casillero «H. SOTO» del pasillo de servicio | Candado 0712 (pistas: papel de Rosa, libro de la boletería, reloj de la sala de espera) |
-| 2 Las vías | Mauser C96 (+20 de 9 mm) | Portaequipaje del vagón, sobre el carabinero muerto | Ninguno |
+| 2 Las vías | Mauser C96 (+20 de 9 mm) | Portaequipaje del vagón, junto al sargento Rojas, moribundo | Ninguno |
 | 3 Buin | Rifle de francotirador (+30) | Armero abierto del control militar, junto a un soldado muerto | Ninguno |
 | 4 Maestranza | Lanzagranadas (+6 granadas) | Taller, junto a un soldado muerto | Ninguno |
 | 5 Centro de Nos | Bazuca (+4 cohetes) | Vagón de la escolta en el andén, junto al soldado muerto | Ninguno |
@@ -443,7 +449,7 @@ Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y u
 | 6 | Baños (`banos`) | Espejo con el mensaje de Rosa («ME FUI A BUIN POR LA VÍA»). |
 | 7 | Sala de máquinas (`sala_maquinas`) | Munición; une oficina, pasillo y andén sur. |
 | 8 | Cabina de señales (`cabina_senales`) | Caja de herramientas con balas; desde aquí se ve la linterna de Rosa en la vía. |
-| 9 | Bodega (`storeroom`) | Don Héctor (infectado pesado), el carabinero muerto con la **escopeta** y la libreta del cabo Fuentes. **Llave del candado** en el cajón de la mesa de Raúl. **Estallido:** al sacar la llave ceden la barra y entran 4 infectados; un bolso deja balas. Salida por el pestillo al andén sur. |
+| 9 | Bodega (`storeroom`) | Don Héctor (infectado pesado), el cabo Fuentes, moribundo, que entrega la **escopeta** y la libreta del cabo Fuentes. **Llave del candado** en el cajón de la mesa de Raúl. **Estallido:** al sacar la llave ceden la barra y entran 4 infectados; un bolso deja balas. Salida por el pestillo al andén sur. |
 | 10 | Andén sur (`south_platform`) | **Sala segura** (máquina de escribir). Mensaje de Paz 2, siluetas quietas en la vía. La reja de la rampa pide el candado; **bajar a la vía** cierra el capítulo. |
 
 Mensajes de Paz (`story_beat`): el 1.º al entrar a una sala de la estación después de la pistola; el 2.º tras tener la llave. Raúl aparece en la lista del tren sanitario del capítulo 3.
@@ -456,7 +462,7 @@ fondo de andén oscurecido, cartel de estación **«BUIN»**, la radio de Jorge 
 «CONTINUARÁ…». En esa versión no hay botón CONTINUAR (`RELEASE_LAST_CHAPTER := 2` en `ui/chapter_end/chapter_end.gd`;
 subirlo a 5 vuelve a ofrecer el resto).
 
-**Cambio de guion (diciembre, revisión de Opus):** el guion ya no es solo papeles. Hay una voz humana viva (Raúl), dos carabineros con nombre (cabo Fuentes y sargento Rojas), mensajes de Paz que cambian el objetivo, Skull visto desde la pasarela y Jorge golpeando tras una puerta. Texto final en `docs/REVISION_CAP1_2_OPUS.md` §3. Cada capítulo tiene tres tiempos: señal, amenaza, estallido, y después una sala segura. Se quitaron todos los baúles de la versión publicada (el código queda sin usarse).
+**Cambio de guion (diciembre, revisión de Opus):** el guion ya no es solo papeles. Hay una voz humana viva (Raúl), dos milicianos con nombre (cabo Fuentes y sargento Rojas), mensajes de Paz que cambian el objetivo, Skull visto desde la pasarela y Jorge golpeando tras una puerta. Texto final en `docs/REVISION_CAP1_2_OPUS.md` §3. Cada capítulo tiene tres tiempos: señal, amenaza, estallido, y después una sala segura. Se quitaron todos los baúles de la versión publicada (el código queda sin usarse).
 
 ### Capítulo 2 — Las vías (completo)
 Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre la reja del paso bajo nivel). Sin puzles; el fuego es escenografía.
@@ -629,7 +635,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 10. **Puzzles: diseño mínimo (pedido de Chris, 2026-12-08).** «Solo deja una llave que hay que encontrar y unas pistas para sacar la metralleta de un locker y la escopeta en una mesa al lado de un muerto.» El capítulo 1 es la plantilla de todos:
    - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → reja del paso bajo nivel; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
    - **Un solo candado con clave en todo el juego:** el casillero de don Héctor («H. SOTO», pasillo de servicio) con la metralleta. Clave 0712 = la hora en que volvieron los pasajeros (papel de Rosa sobre la caja fuerte + libro de la boletería + reloj detenido de la sala de espera).
-   - **Arma por hallazgo, sin puzle:** la escopeta en la mesa de Raúl junto al carabinero muerto (cap. 1); en los capítulos siguientes, cada arma nueva junto a un muerto (ver §5).
+   - **Arma por hallazgo, sin puzle:** la escopeta en la mesa de Raúl del cabo Fuentes moribundo (cap. 1); en los capítulos siguientes, cada arma nueva junto a un muerto (ver §5).
    - **Fuera:** códigos 2100/0427/1708/16008, la caja fuerte con clave, fusibles (estación y taller), válvulas del fuego, palancas del canal y del vagón, batería de la radio, sellos azul/rojo/verde, suero de Tomás, llaves de oficina/rejilla/armero/frío/celda/archivo y las tres llaves de paso. Sus premios quedaron sueltos en los mismos muebles (ver `docs/ECONOMIA.md`). El resto de las puertas están abiertas (los atajos de un solo lado siguen igual).
    - Tomás ya no pide suero: hablar con él (opcional) marca `unlocked:maestranza_tomas_ayudado`, la ventaja de Paz en el jefe final. El fuego del tren y el agua del canal son escenografía. La radio de Buin solo espera que Isabella hable con Rosa.
    - Rótulos horneados en los fondos que nombran puzles viejos (p. ej. «SELLOS · AZUL · ROJO · VERDE», «AUTORIZACIÓN · A · B · C», «CAJÓN DE CUSTODIA · DÍA Y MES») quedan como ambientación hasta el próximo re-render; los textos en vivo ya no los mencionan.
@@ -638,7 +644,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 11. **Ritmo y combate (pedido de Chris, 2026-12-08: «que el juego avance rápido y matar muchos zombis»).** Objetivo: 15–25 min por capítulo, textos cortos, muchos infectados y munición a la vista.
    - **Hordas:** `tools/plan_hordes.gd` busca huecos caminables (lejos de puertas ≥2,4 m, de interactuables y de otros enemigos) y escribe `tools/level_gen/horde_spots.json`; `tools/level_gen/hordes.py` decide cuántos y de qué tipo por sala y `Scene.save` los agrega (`Horde<n>` en «Enemies», `Supply<n>` en «Interactables»). Todo se dibuja en vivo: no toca los fondos. Tipos según el lugar: policías en la estación, bomberos y obreros en las vías y la maestranza, soldados en Buin y Nos.
    - **Límites Android:** máximo 6 enemigos vivos por sala; grupos de 1 a 4 nuevos por sala. Salas angostas (vagón, pasillo de servicio, tren descarrilado, cuarto de herramientas) llevan pocos o ninguno. `tools/audit_reach.gd` comprueba que ningún enemigo quede atascado fuera del área caminable.
-   - **Armas:** cap. 1 pistola + escopeta (mesa de Raúl) + metralleta (casillero H. SOTO); cap. 2 Mauser (vagón, junto al carabinero); cap. 3 rifle de francotirador (casillero del control de Buin, junto al soldado); cap. 4 lanzagranadas (taller, junto al soldado); cap. 5 bazuca (vagón del andén, junto al escolta).
+   - **Armas:** cap. 1 pistola + escopeta (mesa de Raúl) + metralleta (casillero H. SOTO); cap. 2 Mauser (vagón, del sargento Rojas moribundo); cap. 3 rifle de francotirador (casillero del control de Buin, junto al soldado); cap. 4 lanzagranadas (taller, junto al soldado); cap. 5 bazuca (vagón del andén, junto al escolta).
    - **Cifras (jefes aparte; antes → después):**
 
      | Cap. | Enemigos | 9mm | Cartuchos | Fusil | Granadas | Cohetes | Curas |

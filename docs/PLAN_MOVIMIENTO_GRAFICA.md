@@ -276,3 +276,20 @@ Commits: Z10 `6c2ec8d`, Z11 `f76f4bd`, Z12 `eef0219`, Z13 `88fcafa` (más la not
   En las pruebas hay que usar una arena lejos (`ORIGIN`) porque las pruebas anteriores dejan muros y suelos en `stage` que empujaban a los infectados.
 - **Pendiente (no alcancé):** Z1 (steering y `tools/audit_chase.gd`), Z2 a Z9 (giro constante, andar distinto, clips nuevos de vinish con `bake_infected_animations.gd`, grito, Run, reacción por arma, mordida, muertes). Z7 puede reutilizar RISING y `_lie_hold` tal cual.
 
+
+### S5 (Sonnet, diciembre) — moribundos que hablan, gente que huye, milicia
+- **Hecho** (commits 9bbb1b2, 6dea2aa, 7902a54, fdbc0a7, 3f094a6 y el de docs):
+  - Motor: `start_state="dying"` + `dying_survivor.gd` + `Infected.turn()` + `k.dying(...)`, con 14 comprobaciones en `enemies_test.gd`. Poses nuevas `sit_seat` y `prone`.
+  - Fuentes (bodega, escopeta con `found:shotgun`), Rojas (vagón) y don Lucho (drenaje; no es sala segura). Libreta, diario de Raúl y bitácora pasan a «milicia»; el GDD también.
+  - Gente que huye: `levels/kit/fleeing_survivor.gd`, `k.runner`, `Dialogue.shout` (subtítulo sin pausa). Arturo, Hernán y la muchacha (con infectado rápido detrás). Cadáver de Arturo (`track_north`) y escena de Hernán con teléfono y esposa (`derailed_train`). Prueba «huye:» en `systems_test.gd`.
+  - `audit_progression.py` reconoce `chaser_flag`/`once_flag`: PROBLEMAS: 0. `run_tests.sh`: EXIT 0, 13 suites OK.
+  - Extra: `Sfx.play` acepta `pitch`; `cloth_tint.gd`; modelos `infected_office/laborer/woman`.
+- **No calzó / pendiente:**
+  - Falta el clip Z4 `Zombie_Run`: el corredor usa «Sprint» de UAL retargeteado en ejecución; se mueve por posición, sin colisión.
+  - Los modelos vinish traen sangre y rostro de zombi en la textura; se apagan textura, normal y color de vértice, pero las caras siguen algo rígidas y la ropa de la muchacha viene rota (descalza). Lucho se sigue viendo zombi-ish.
+  - Tras `turn()` los ojos del modelo carabinero (textura única) no quedan lechosos.
+  - Hernán parte del extremo este del pasillo (su puerta con barra). La muchacha no aparece muerta en cap. 1–2 (queda para el cap. 3).
+  - `tools/capture_corpse_closeup.gd` quedó obsoleto (usa CorpseShotgun); `solucion_texto.gd` solo se parchó para Fuentes (Rojas y Lucho sin entrada).
+  - Los dos primeros commits corrieron las pruebas una sola vez para los bloques 1–3; el de 9bbb1b2 tiene el trailer pegado al asunto.
+- **Re-render:** no se tocó geometría estática (solo `Enemies`/`Interactables`), no hace falta.
+- **Capturas** (`/tmp/claude-0/-home-user/701dc0e9-18a3-556a-8004-4ee670e89427/scratchpad/`): `s5_fuentes_antes.png`, `s5_fuentes_muerto.png`, `s5_rojas_antes.png`, `s5_lucho_antes.png`, `s5_arturo_carrera.png`, `s5_arturo_cara.png`, `s5_muchacha_t1.4.png`, `s5_muchacha_t2.0.png`, `s5_muchacha_t2.6.png`, `s5_hernan_carrera.png`, `s5_arturo_cadaver.png`, `s5_hernan_cadaver.png`.
