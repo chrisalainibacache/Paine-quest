@@ -49,6 +49,9 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="47_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="48_infected_pol"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="49_infected"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="50_seat_fabric"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="51_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_platform_0.tres" id="52_supply_platf"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1130,9 +1133,27 @@ rotation = Vector3(0, -0.87, 0)
 data = ExtResource("49_infected")
 requires_flag = "found:pistol"
 
+[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-2.5, 0.15, 1.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.5, 0.3, 0.3)
+surface = ExtResource("50_seat_fabric")
+solid = false
+rotation = Vector3(0, 1.16, 0)
+
+[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-2.5, 0.32, 1.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.25, 0.04, 0.06)
+surface = ExtResource("8_metal")
+solid = false
+rotation = Vector3(0, 1.16, 0)
+
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-2.5, 0, 1.4)
-script = ExtResource("45_pickup")
-item = ExtResource("46_ammo_9mm")
-count = 8
-model_rotation = Vector3(0, 1.16, 0)
+script = ExtResource("51_container")
+puzzle = ExtResource("52_supply_platf")
+content_item_ids = PackedStringArray("ammo_9mm")
+counts = PackedInt32Array(8)
+reach = 1.3
+prompt = "REGISTRAR BOLSO"

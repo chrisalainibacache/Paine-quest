@@ -30,7 +30,7 @@ PLAN = {
     "sala_locomotora": ([(FIRE, "idle"), (WORK, "lying"), (BURNT, "feeding")], [("sushi", 1)]),
     "convoy_side": ([(WORK, "idle"), (FIRE, "idle"), (FAST, "idle"), (PALE, "idle")], [("ammo_shells", 6), ("ammo_9mm", 10)]),
     "galpon_carga": ([(WORK, "idle"), (WORK, "feeding"), (I, "lying"), (I, "lying")], [("handroll", 1)]),
-    "pasarela_convoy": ([(I, "idle"), (PALE, "lying"), (PALE, "lying")], [("ammo_9mm", 8), ("ammo_9mm", 10)]),
+    "pasarela_convoy": ([(I, "idle"), (PALE, "idle"), (PALE, "idle")], [("ammo_9mm", 8), ("ammo_9mm", 10)]),
     "cuarto_drenaje": ([(PALE, "lying"), (I, "idle")], []),
     "underpass": ([(FAST, "idle")], [("ammo_shells", 6)]),
     # Cap. 3 — Buin (rifle de francotirador)
@@ -66,6 +66,15 @@ PLAN = {
 }
 
 
+# Salas con el piso transitable elevado (pasarela): los huecos de plan_hordes.gd son celdas (x, z) y quedan en el suelo,
+# bajo la losa; aquí se suben a la altura del piso real. Los infectados de ahí no podrían subir (LEVEL_TOLERANCE).
+ELEVATION = {"pasarela_convoy": 2.6}
+
+# O9: en los capítulos 1 y 2 las provisiones son un bolso (estación) o una mochila (vías) que se registra, no una caja en el piso.
+BAGS = {"platform": "bolso", "waiting_room": "bolso", "south_platform": "bolso", "sala_maquinas": "bolso", "cabina_senales": "bolso",
+        "track_north": "mochila", "sala_locomotora": "mochila", "convoy_side": "mochila", "galpon_carga": "mochila",
+        "pasarela_convoy": "mochila", "underpass": "mochila"}
+
 # Salas que empiezan tranquilas: la horda llega con la misma bandera que los infectados de la sala.
 GATE = {"platform": "found:pistol"}
 
@@ -89,11 +98,12 @@ def apply(scene, path):
     room_cap = max(0, MAX_ALIVE - _alive(scene))
     foes = [] if getattr(scene, "safe_room", False) else foes[:min(room_cap, len(spots))]
     rnd = random.Random(room)
+    base_y = ELEVATION.get(room, 0.0)
     if foes and not any(h.startswith('[node name="Enemies"') for h, _ in scene.nodes):
         scene.node("Enemies", "Node3D", ".")
     for i, (kind, state) in enumerate(foes):
         x, z = spots[i]
-        props = {"position": v3((x, 0.05, z)), "rotation": v3((0, round(rnd.uniform(-math.pi, math.pi), 2), 0)),
+        props = {"position": v3((x, base_y + 0.05, z)), "rotation": v3((0, round(rnd.uniform(-math.pi, math.pi), 2), 0)),
                  "data": scene.res("res://data/enemies/%s.tres" % kind, "Resource")}
         if state != "idle":
             props["start_state"] = '"%s"' % state
@@ -106,7 +116,12 @@ def apply(scene, path):
         scene.node("Interactables", "Node3D", ".")
     for i, (item, count) in enumerate(supplies[:len(rest)]):
         x, z = rest[i]
-        scene.node("Supply%d" % i, "Node3D", "Interactables", position=v3((x, 0.0, z)),
+        if room in BAGS:
+            import bags
+            bags.add_bag(scene, "Supply%d" % i, (x, base_y, z), "supply_%s_%d" % (room, i), [item], [count], BAGS[room],
+                         yaw=round(rnd.uniform(0, math.pi), 2))
+            continue
+        scene.node("Supply%d" % i, "Node3D", "Interactables", position=v3((x, base_y, z)),
                    script=scene.res("res://levels/kit/interact/pickup.gd", "Script"),
                    item=scene.res("res://data/items/%s.tres" % item, "Resource"), count=str(count),
                    model_rotation=v3((0, round(rnd.uniform(0, math.pi), 2), 0)))
