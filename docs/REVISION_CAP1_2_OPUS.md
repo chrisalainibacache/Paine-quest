@@ -382,4 +382,15 @@ Orden: G4 y G2 primero (los siente quien juega), después G3, G1 al final de tod
 
 ## 5. Notas de ejecución (Sonnet anota aquí lo que no calzó)
 
--
+- S1 (motor + cap. 1): L3 hecho (`infected.gd` apaga procesos antes del `queue_free()`); además `appear_flag` con prueba en `enemies_test.gd`.
+- S1: `story_beat.gd` suena en `SceneLoader._play_intro` solo si `intros_enabled`; `play_now` también respeta `intros_enabled` (en pruebas no suena, pero los infectados aparecen igual porque dependen de la bandera). El beat `play_now` espera a que se cierre el diálogo «Encontré: …» antes de hablar.
+- S1: `appear_flag` con la bandera ya puesta al cargar la sala (volver a la bodega después del estallido): el infectado vivo empieza directo en `chase`.
+- S1: bandera del cajón verificada: `puzzle:station_gate_locker:container_searched` (container.gd la marca antes del mensaje «Encontré»).
+- S1: pista `LeoRaul` (§3.1-B) trae solo 2 líneas en el documento; se copiaron tal cual (la 1.ª no se muestra y la 2.ª sale como línea vaga; no hay línea explícita de AYUDA).
+- S1: la libreta del cabo (§3.1-F) tiene 3 bloques en el documento: quedó como 3 páginas. Posición: suelo en (-2.7, 0.02, -0.05) de la bodega, a 0,8 m de `CorpseShotgun`.
+- S1: Raúl: puerta «BAÑO PERSONAL» en el muro oeste de `oficina_jefe` (z = 2,3), marco y cartel en `Interactables`. Sin re-render.
+- S1: `TrackWindow` (cabina) va en (3.3, 0, -0.6), junto al muro este (hacia la vía): la cabina no tiene ventana dibujada y no se agregó una (habría que re-renderizar).
+- S1: O1: se quitó el `Feeding` de `waiting_room.py` (el `.tscn` ya no lo traía porque `Scene.save` borra infectados en salas seguras). `docs/GDD.md` §8 fila 2 sigue pendiente (no era mío).
+- S1: estallido de la bodega: 4 infectados `Ambush0-3` (infected, worker, police, pale) junto a la puerta del pasillo, en x -3,0 a -2,4. `audit_bounds` sin problemas en storeroom, oficina_jefe, waiting_room, platform.
+- S1: munición del estallido (cap. 1) no revisada con `audit_economy.py`; queda para la verificación final.
+- S1: beats de Paz 2 (`requires_item="gate_key"`): en `service_corridor` y `south_platform`; el de Paz 1 también está en `service_corridor`, así que ahí suena primero Paz 1 y Paz 2 en la entrada siguiente.

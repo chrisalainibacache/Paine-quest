@@ -40,6 +40,7 @@
 [ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="38_window_night"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="39_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="40_crate"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="41_story_beat"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -459,7 +460,7 @@ reach = 1.3
 target_room = "res://levels/station/storeroom.tscn"
 target_spawn = "from_service_corridor"
 lock_id = "station_latch_removed"
-locked_text = "Alguien trancó esta puerta con una barra, desde este lado. Para encerrar a alguien adentro."
+locked_text = "Alguien trancó esta puerta con una barra, desde este lado. Al otro lado, algo arrastra los pies. Despacio. Como si no tuviera apuro."
 requires_flag = true
 
 [node name="door_pasillo_banos" type="Node3D" parent="Interactables"]
@@ -900,6 +901,20 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.34, 0.06, 0.26)
 surface = ExtResource("3_concrete_flo")
 solid = false
+
+[node name="StoryPaz1" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("41_story_beat")
+lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+requires_flag = "found:pistol"
+once_flag = "beat:paz_1"
+
+[node name="StoryPaz2" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("41_story_beat")
+lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega de a pedazos.", "«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»", "«Te quiero, hermanita.»", "Isabella: «Voy igual, Paz. Voy caminando.»")
+requires_item = "gate_key"
+once_flag = "beat:paz_2"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3, 1.35, 0)

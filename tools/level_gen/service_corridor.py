@@ -32,7 +32,7 @@ k.light("BulbEast", "Lights", (3.0, H - 0.3, 0.0), (1.0, 0.78, 0.5), 0.85, 4.8, 
 k.door("DoorToTicketOffice", (-5.6, 0, 0.0), "res://levels/station/platform.tscn", "from_service_corridor", prompt="VOLVER")
 k.door("DoorToStoreroom", (5.6, 0, 0.0), "res://levels/station/storeroom.tscn", "from_service_corridor",
        lock_id="station_latch_removed", requires_flag=True,
-       locked_text="Alguien trancó esta puerta con una barra, desde este lado. Para encerrar a alguien adentro.")
+       locked_text="Alguien trancó esta puerta con una barra, desde este lado. Al otro lado, algo arrastra los pies. Despacio. Como si no tuviera apuro.")
 k.door("door_pasillo_banos", (-4.0, 0, 1.0), "res://levels/station/banos.tscn", "from_service_corridor")
 k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maquinas.tscn", "from_service_corridor",
        lock_id="station_atajo_maquinas", one_way=True, one_way_origin=False,
@@ -94,5 +94,7 @@ own_props = [
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.45, 0.45, 0.45)))
 k.door_frame("FrameMachines", 0.5, -1.0, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
+k.story_beat('StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega de a pedazos.", "«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»", "«Te quiero, hermanita.»", "Isabella: «Voy igual, Paz. Voy caminando.»"], requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/service_corridor.tscn")
 print("corridor ok")

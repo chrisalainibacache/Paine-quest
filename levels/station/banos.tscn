@@ -474,7 +474,7 @@ rotation = Vector3(0, 1.5708, 0)
 position = Vector3(2.8, 0, 3.7)
 script = ExtResource("14_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos.")
+lines = PackedStringArray("El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos.", "En una esquina del espejo, con lápiz labial: «ME FUI A BUIN POR LA VÍA. NO ME ESPEREN. — ROSA»")
 
 [node name="Detail" type="Node3D" parent="."]
 

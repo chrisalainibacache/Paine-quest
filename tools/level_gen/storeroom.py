@@ -61,6 +61,16 @@ k.pickup("Sushi", (0.9, 1.13, -2.5), "sushi", rot=(0, 0.2, 0))
 k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio para la vía.", "Alguien se escondió detrás: hay un abrigo y una botella vacía."], reach=1.0)
 # El guardia (infectado pesado), de cara a la pared.
 k.infected("Guard", (2.4, 0.05, -2.2), yaw=math.pi, heavy=True)
+# Estallido: al sacar la llave del cajón, la barra del pasillo cede y entran cuatro infectados por la puerta.
+_BURST = "puzzle:station_gate_locker:container_searched"
+k.story_beat("StoryEstallido", ["Un crujido. La barra del pasillo cede.", "Leo: ¡Vienen por la puerta, Isabella!"],
+             requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True)
+for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.8, "infected"), (-3.0, 2.4, "infected_worker"),
+                                      (-2.4, 1.2, "infected_police"), (-2.4, 2.0, "infected_pale")]):
+    k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=-math.pi / 2, kind=_kind, appear_flag=_BURST)
+# Libreta del cabo Fuentes, en el suelo junto al carabinero (sin tapar la escopeta).
+with k.untracked():
+    k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.6, reach=1.0)
 # Calcomanías.
 k.decal("GraffitiKm", "graffiti_km42", (-3.48, 1.9, -1.2), (2.8, 1.4), "+x", wear=0.45)
 k.decal("BloodGuard", "blood_splatter_a", (2.7, 1.35, -2.98), 1.4, "+z", rot=0.3)
@@ -75,7 +85,7 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (1.7, 0.05, -0.2), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa de la bodega. Ahí está la llave del candado. Y la escopeta está sobre la mesa.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa: ahí está la llave del candado. La escopeta la tiene el carabinero, en el rincón.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,
              avoid=[(-3.1, 1.6, 0.9), (3.1, 1.0, 0.9), (2.4, -2.2, 1.1),
                     (3.05, 1.85, 1.1), (0.0, 0.7, 1.0), (-1.9, -2.5, 0.8),

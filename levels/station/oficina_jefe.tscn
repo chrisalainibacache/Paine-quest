@@ -28,6 +28,9 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="26_decal"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="27_damp_stain"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="28_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="29_voice_door"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="31_story_beat"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1041,6 +1044,93 @@ size = Vector2(1.4, 1.4)
 opacity = 0.9
 
 [node name="Cameras" type="Node3D" parent="."]
+
+[node name="BanoPersonalPanel" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.96, 1.1, 2.3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 2.2, 1)
+surface = ExtResource("3_planks")
+solid = false
+
+[node name="BanoPersonalFrameL" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.94, 1.2, 1.74)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BanoPersonalFrameR" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.94, 1.2, 2.86)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BanoPersonalLintel" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.94, 2.45, 2.3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 0.1, 1.22)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BanoPersonalInsetTop" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.936, 1.65, 2.3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.72)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BanoPersonalInsetLow" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.936, 0.62, 2.3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.72)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="BanoPersonalHandle" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.904, 1.05, 2.66)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="BanoPersonalSill" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-4.88, 0.03, 2.3)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.24)
+surface = ExtResource("19_concrete_flo")
+solid = false
+
+[node name="BanoPersonalSign" type="Label3D" parent="Interactables"]
+position = Vector3(-4.94, 2.05, 2.3)
+rotation = Vector3(0, 1.5708, 0)
+text = "BAÑO PERSONAL"
+font_size = 14
+pixel_size = 0.004
+modulate = Color(0.86, 0.78, 0.55, 1)
+outline_size = 0
+
+[node name="RaulDoor" type="Node3D" parent="Interactables"]
+position = Vector3(-4.55, 0, 2.3)
+script = ExtResource("29_voice_door")
+reach = 1.4
+prompt = "LLAMAR"
+sets_flag = "talked:raul"
+lines = PackedStringArray("(Alguien respira al otro lado. Una voz de hombre, cansada.)", "Raúl: No abra. Soy Raúl, el jefe de estación. Me mordió uno en el andén. Ya tengo el frío.", "Raúl: No hay tren, mijita. Cerraron la línea en Buin.", "Raúl: La llave del candado está en el cajón de mi mesa, en la bodega. Con don Héctor adentro. Si lo ve, no lo mire a la cara. Dispárele.", "Raúl: A las cuatro pasa un tren militar recogiendo a los mordidos. Yo lo voy a esperar aquí.", "Raúl: Váyase por la vía, mija. Y no se detenga.")
+repeat_lines = PackedStringArray("(Raúl no contesta. Solo se oye su respiración, cada vez más lenta.)")
+
+[node name="LeoRaul" type="Marker3D" parent="."]
+position = Vector3(-4.2, 0, 2)
+script = ExtResource("30_leo_hint")
+lines = PackedStringArray("Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Toca la puerta, Isabella. Despacio.")
+hide_if_flag = "talked:raul"
+
+[node name="StoryPaz1" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("31_story_beat")
+lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+requires_flag = "found:pistol"
+once_flag = "beat:paz_1"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 0)

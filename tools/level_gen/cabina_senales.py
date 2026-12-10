@@ -67,5 +67,8 @@ for camera_name, zone_center, zone_size, camera_pos, camera_target in camera_spe
 k.light("SignalWarm", "Lights", (-3.0, 2.5, 2.5), (1.0, 0.72, 0.42), 0.9, 4.0)
 k.light("SignalCool", "Lights", (3.0, 2.5, -2.5), (0.58, 0.72, 1.0), 0.75, 4.0, flicker=True)
 k.light("SignalEmergency", "Lights", (0.0, 2.2, 0.0), (0.65, 0.08, 0.05), 0.5, 3.0, flicker=True)
+k.story_beat('StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+with k.untracked():
+    k.examine("TrackWindow", (3.3, 0, -0.6), ["Desde aquí se ve la vía sur, hacia el norte.", "Muy lejos, una linterna se mueve entre los durmientes. Alguien camina hacia Buin.", "Isabella: «Rosa…»"], reach=1.3)
 k.save(REPO + "/levels/station/cabina_senales.tscn")
 print("cabina_senales ok")

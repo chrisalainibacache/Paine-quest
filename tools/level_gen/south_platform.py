@@ -82,7 +82,7 @@ k.block("RampBarrierPost", "Interactables", (5.85, 0.5, -0.45), (0.2, 1.0, 0.2),
 for _i in range(4):
     k.block("RampBarrierArm%d" % _i, "Interactables/RampBarrier", (-0.45 - _i * 0.4, 1.0, 0), (0.4, 0.1, 0.1), "paint_red" if _i % 2 == 0 else "safety_yellow", solid=False)
 k.reserve((5.85, 0, -0.45))   # aquí estaba el elevador de la pluma
-k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó levantada.", "Lo que cierra la rampa es la reja con candado."], reach=1.0)
+k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó levantada.", "Lo que cierra la rampa es la reja con candado.", "Abajo, en la vía, hay siluetas quietas. Todas miran hacia la estación."], reach=1.0)
 k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
 k.infected("Feeding", (3.4, 0.05, 1.2), yaw=-2.2, state="feeding", kind="infected_police")
@@ -118,5 +118,6 @@ own_props = [
 ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, rot=(0, math.pi, 0) if prop_name == "TravelPoster" else None, scale=v3((0.45, 0.45, 0.45)))
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega de a pedazos.", "«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»", "«Te quiero, hermanita.»", "Isabella: «Voy igual, Paz. Voy caminando.»"], requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/south_platform.tscn")
 print("south platform ok")

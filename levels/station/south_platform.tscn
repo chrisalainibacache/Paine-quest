@@ -50,8 +50,9 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="48_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="49_crate"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="50_travel_poste"]
-[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="51_ammo_shells"]
-[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="52_ammo_rifle"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="51_story_beat"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="52_ammo_shells"]
+[ext_resource type="Resource" path="res://data/items/ammo_rifle.tres" id="53_ammo_rifle"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -970,7 +971,7 @@ solid = false
 position = Vector3(5.85, 0, 0.15)
 script = ExtResource("31_examine_spot")
 reach = 1
-lines = PackedStringArray("La pluma del paso quedó levantada.", "Lo que cierra la rampa es la reja con candado.")
+lines = PackedStringArray("La pluma del paso quedó levantada.", "Lo que cierra la rampa es la reja con candado.", "Abajo, en la vía, hay siluetas quietas. Todas miran hacia la estación.")
 
 [node name="Cart" type="Node3D" parent="Interactables"]
 position = Vector3(1.6, 0, 2.9)
@@ -1289,6 +1290,13 @@ scale = Vector3(0.45, 0.45, 0.45)
 position = Vector3(4.8, 0, 3.8)
 scale = Vector3(0.45, 0.45, 0.45)
 
+[node name="StoryPaz2" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("51_story_beat")
+lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega de a pedazos.", "«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»", "«Te quiero, hermanita.»", "Isabella: «Voy igual, Paz. Voy caminando.»")
+requires_item = "gate_key"
+once_flag = "beat:paz_2"
+
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.375, 1.35, 1.875)
 script = ExtResource("44_camera_zone")
@@ -1348,13 +1356,13 @@ far = 60.0
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-3.1, 0, -0.4)
 script = ExtResource("23_pickup")
-item = ExtResource("51_ammo_shells")
+item = ExtResource("52_ammo_shells")
 count = 4
 model_rotation = Vector3(0, 2.67, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(1.4, 0, -0.4)
 script = ExtResource("23_pickup")
-item = ExtResource("52_ammo_rifle")
+item = ExtResource("53_ammo_rifle")
 count = 15
 model_rotation = Vector3(0, 2.76, 0)

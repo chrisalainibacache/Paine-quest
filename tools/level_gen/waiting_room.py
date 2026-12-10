@@ -132,8 +132,6 @@ interact("DoorToTicketOffice", "door", (2.9, 0, -D / 2 + 0.35), reach="1.3",
 interact("door_espera_banos", "door", (-W / 2 + 0.35, 0, -0.4), reach="1.3",
          target_room='"res://levels/station/banos.tscn"', target_spawn='"from_waiting_room"')
 interact("Typewriter", "typewriter", (3.75, 0.8, 1.4), reach="1.4")
-# Baúl compartido junto a la máquina de escribir.
-interact("StorageChest", "storage_chest", (-2.5, 0.45, -0.8), reach="1.4")
 interact("Notice", "note", (1.4, 1.45, -D / 2 + 0.03), document=s.res("res://data/documents/station_notice.tres", "Resource"), reach="1.4")
 s.node("Paper", None, "Interactables/Notice", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
        rotation=v3((math.pi / 2, 0, 0.05)), scale=v3((1.6, 1.6, 1.6)))
@@ -148,12 +146,8 @@ s.node("Sushi", "Node3D", "Interactables", position=v3((-1.0, 0.49, -1.0)), scri
 s.node("Ammo", "Node3D", "Interactables", position=v3((-3.55, 0.0, -1.9)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("ammo_9mm"), "Resource"), count="15", model_rotation=v3((0, 0.9, 0)))
 
-# --- Infectado comiendo junto a la máquina de bebidas -------------------
-# Isabella llega sin arma: se puede pasar por el lado este sin despertarlo.
+# Sala segura (máquina de escribir): sin infectados.
 s.node("Enemies", "Node3D", ".")
-s.node("Feeding", None, "Enemies", instance=s.res("res://actors/enemies/infected.tscn", "PackedScene"),
-       position=v3((-2.7, 0.05, -2.75)), rotation=v3((0, -math.pi / 2, 0)), start_state='"feeding"',
-       data=s.res("res://data/enemies/infected_worker.tres", "Resource"))
 
 # --- Cámaras fijas ------------------------------------------------------
 s.node("Cameras", "Node3D", ".")
@@ -170,9 +164,11 @@ s.node("Spawns", "Node3D", ".")
 s.node("from_platform", "Marker3D", "Spawns", position=v3((-2.5, 0.05, D / 2 - 0.9)))
 s.node("from_ticket_office", "Marker3D", "Spawns", position=v3((2.9, 0.05, -D / 2 + 0.9)), rotation=v3((0, math.pi, 0)))
 s.node("from_banos", "Marker3D", "Spawns", position=v3((-W / 2 + 0.9, 0.05, -0.4)), rotation=v3((0, math.pi / 2, 0)))
-from roomkit import add_leo_hint
+from roomkit import add_leo_hint, add_story_beat
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.', 'Leo: Y el que come junto a la máquina... no lo despiertes. Pasa por el otro lado, despacito, como camino yo.', 'Leo: Rodea la máquina por el lado opuesto y entra por la puerta SOLO PERSONAL hacia la boletería.'], hide_if='found:pistol')
+add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.', 'Leo: Aquí no hay nadie, Isabella. Todavía.', 'Leo: Entra por la puerta SOLO PERSONAL hacia la boletería.'], hide_if='found:pistol')
+add_story_beat(s, 'StoryTecho', ["Arriba, en el techo de la estación, algo pesado camina. Se detiene justo encima de mí.", "Leo: No es un pájaro, Isabella."], requires_flag='found:pistol', once_flag='beat:techo')
+add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Acércate a la máquina y elige GUARDAR cuando te pregunte. Así no perderemos lo que avanzamos.'], show_if='found:pistol')
 detail_adapter = SceneKitAdapter(s, block, prop)
 detail.dress(detail_adapter, -4.5, 4.5, -3.5, 3.5, H, theme="corridor", seed=506,
