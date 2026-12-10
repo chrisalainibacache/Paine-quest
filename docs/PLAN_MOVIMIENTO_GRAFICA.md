@@ -75,7 +75,7 @@ Archivos: `actors/player/player_combat.gd` (efectos de disparo), escena nueva `u
 | G5 | **Objetos legibles:** los bolsos de munición (O9, los hace S2) usan el destello que ya existe en los pickups (`Pickup.FLASH_PERIOD`). Revisar las puertas que marca `tools/audit_doors.gd` en los capítulos 1 y 2 y dibujar marco en `Interactables` donde de verdad no se vea. | | Capturas. |
 | G1 | **Al final de todo:** re-render de `banos`, `storeroom`, `track_north` y `wagon_interior`, más todas las salas que S1, S2 o S4 hayan cambiado en geometría prerenderizada, y primer fondo de `galpon_carga`. Con `tools/prerender/run_all.sh`. Ese script hace `git commit` sin filtrar rutas: **antes de lanzarlo, no puede quedar nada staged**. | | `check_bg.py` OK y capturas. |
 
-## 3b. Agente S5 (Sonnet) — Mordidos que hablan («moribundos») y milicia
+## 3b. Agente S5 (Sonnet) — Mordidos que hablan («moribundos»), gente que huye y milicia
 
 Pedido de Chris: 2 o 3 personas mordidas que todavía son gente. Hablan con Isabella como cualquier persona y mueren.
 Un rato después se levantan como infectados. **Va después de S4b**, porque se levantan con la caída torpe de Z10.
@@ -199,8 +199,41 @@ Leo: Isabella… se está moviendo de nuevo.
 ```
 La pista de Leo de §3.2-E («…y a alguien que no alcanzó a salir») se queda: ahora habla de él.
 
+### Gente viva que huye (pedido de Chris)
+Hay personas vivas que cruzan corriendo, le gritan algo a Isabella y se pierden de vista. Más adelante se las encuentra muertas.
+Dan suspenso sin frenar el juego: **nunca bloquean a Isabella**. Los textos salen como subtítulos que no detienen la acción.
+
+**Motor:** `levels/kit/fleeing_survivor.gd`, con su helper `k.runner(name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=[], chaser_flag="")`.
+- **Disparo:** espera `trigger_flag` (zona `flag_zone.gd` o una bandera de progreso) y aparece en `points[0]`.
+- **Recorrido:** corre a 4,5 m/s por los puntos con la animación Run de Z4 (si no está, Walk a 1,8x) y gira rápido. No choca con Isabella: capa 0 y máscara 1.
+- **Gritos:** al aparecer dice `lines` con `Dialogue.say` en modo que no bloquea. Si `Dialogue` no lo tiene, agrega `Dialogue.shout(lines)`, que se muestra abajo 2,2 s por línea y no pausa.
+- **Salida:** al llegar al último punto, que siempre queda fuera de cámara (detrás de una puerta, en la boca de un túnel o en la oscuridad), desaparece. Marca `once_flag`, suena `after_sfx` (grito lejano) 3 s después y, si las hay, dice `after_lines`.
+- **Perseguidor:** si `chaser_flag` no está vacío, al salir marca esa bandera. Así un infectado con `appear_flag` sale detrás por el mismo camino y persigue a Isabella.
+- **Aspecto:** son personas vivas, nada de infectado:
+  - modelo civil de `assets/characters/infected/` con piel normal, sin ojos lechosos, sin heridas ni tinte gris;
+  - un color de ropa propio por persona;
+  - si los modelos de infectado no sirven, usa `assets/characters/animations/ual_humanoid.glb` con material de ropa.
+- **Seguridad:** pueden pasar por salas seguras, porque no son infectados. Que `Scene.save` no los borre ni los guarde vivos.
+- **Prueba** en `systems_test.gd`: corre, desaparece, marca `once_flag`, no vuelve al recargar y no bloquea el control.
+
+**Los que huyen y dónde aparecen muertos (textos finales):**
+
+| Quién | Dónde huye | Qué grita | Dónde se le encuentra después |
+|---|---|---|---|
+| **Don Arturo**, terno gris y maletín | `platform` (andén norte), apenas Isabella baja al andén (zona al lado del inicio, una vez). Sale de la sala de espera y se mete al túnel norte. | `¡Sal de aquí, niña! ¡Vienen por la vía, son un montón!` — `after_sfx` grito lejano, `after_lines`: `Leo: No lo sigas, Isabella. Ese grito ya no era de él.` | Capítulo 2, `track_north`: cadáver boca abajo entre los durmientes, con maletín. Examen: `Un hombre de terno, boca abajo entre los durmientes. Todavía aprieta un maletín.` / `Es el que gritó en el andén. Corrió hacia el lado equivocado.` |
+| **Hernán**, chaqueta de trabajo | `service_corridor`, requiere `found:pistol`. Sale de la puerta del fondo y corre hacia el andén. | `¿Vio a una mujer de abrigo rojo? ¡Es mi esposa! ¡Venía en el tren de las 6:30!` / `¡Tengo que encontrarla!` / `Isabella: ¡Espere! ¡Por ahí no!` | Capítulo 2, `derailed_train`, junto al coche (ver abajo). |
+| **Una muchacha** con uniforme escolar | `convoy_side` (lateral del convoy), zona a la mitad de la sala. Corre hacia Paine, en sentido contrario a Isabella. | `¡No vayas a Buin! ¡Allá los juntan a todos en el andén!` / `¡No dejes que te muerdan! ¡No dejes que te—!` — `after_lines`: `Leo: Venía de Buin. Corría como si algo la siguiera.` — `chaser_flag`: 2 s después pasa **un infectado rápido** (`appear_flag`) por el mismo camino y va por Isabella. | No se ve en los capítulos 1 y 2. Opus la deja para el capítulo 3 (lista del tren sanitario: «Muchacha sin identificar, uniforme del Liceo de Buin»), a escribir cuando se retome el capítulo 3. |
+
+**Escena de Hernán en `derailed_train`** (junto a la puerta del coche):
+- **Cadáver de Hernán** (`state="corpse"`, misma chaqueta y color que cuando huyó). Examen: `El hombre del pasillo de servicio. Tiene una mordida en el cuello y una foto en la mano: él y una mujer de abrigo rojo.` / `Leo: La encontró, Isabella.`
+- **Celular** en el suelo, entre los dos (examen, no se recoge): `Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN.`
+- **La esposa**: infectada con abrigo rojo (tinte rojo en el torso), en `state="lying"`, a 2 m del celular. Se hace la muerta y se levanta cuando Isabella se acerca a leer el celular.
+
+**Ritmo:** con esto, cada capítulo tiene señales vivas además de las notas. Capítulo 1: Arturo como señal y Hernán como amenaza. Capítulo 2: la muchacha más el infectado rápido como amenaza, y la escena de Hernán como golpe de terror. No agregar más: el juego tiene que seguir siendo rápido.
+
 ### Comprobación
 - Las 3 pruebas nuevas, `run_tests.sh` completo y `audit_progression.py` sin problemas: la escopeta sigue saliendo en el capítulo 1.
+- Prueba de la gente que huye. Capturas de Arturo y de la muchacha a mitad de la carrera: deben verse vivos, no infectados.
 - Capturas con `tools/capture_rooms.gd` de los tres antes de hablar. Deben verse como personas: sentados o tendidos, sin ojos lechosos en Fuentes y Rojas (los ojos lechosos solo después de `turn()`).
 - `grep -ri carabiner` sobre los textos visibles (`data/`, `tools/level_gen/`, `ui/`) debe quedar sin resultados en lo que se muestra en pantalla.
 - Anotar en GDD §2 los moribundos y el cambio a milicia.

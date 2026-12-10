@@ -36,5 +36,5 @@ Antes de trabajar, lee `docs/GDD.md` (diseño), `docs/ARCHITECTURE.md` (código)
 - Dirección de Chris: **pocos puzles, harto disparo, juego rápido, suspenso.** Sin baúl. No hay «carabineros»: es la **milicia** (parche MILICIA).
 - Plan maestro: `docs/REVISION_CAP1_2_OPUS.md` (límites, lógica de objetos, guion con textos finales, suspenso y acción, gráfica, quién hace qué). Los textos de ese documento se usan **tal cual**.
 - Reparto: Opus decide y revisa; **agentes Sonnet implementan en serie** (S1 motor + cap. 1, S2 cap. 2 + física, S3 gráfica); un **agente Haiku** verifica cada entrega; ChatGPT solo textos de tienda y revisión del habla (`docs/CHATGPT_P22_PROMPT.md`), nunca código.
-- Movimiento (Isabella e infectados) y gráfica: `docs/PLAN_MOVIMIENTO_GRAFICA.md` (encargos S4a, S4b y S3 con valores y comprobaciones). Orden: S1 → S2 → S4b (infectados, primero Z10–Z13) → S5 (moribundos que hablan + milicia) → S4a → S3 → re-render → APK, con verificación de Haiku entre etapas.
+- Movimiento (Isabella e infectados) y gráfica: `docs/PLAN_MOVIMIENTO_GRAFICA.md` (encargos S4a, S4b y S3 con valores y comprobaciones). Orden: S1 → S2 → S4b (infectados, primero Z10–Z13) → S5 (moribundos que hablan, gente viva que huye + milicia) → S4a → S3 → re-render → APK, con verificación de Haiku entre etapas.
 - Las notas de avance de cada agente van al final de su documento (§5).
