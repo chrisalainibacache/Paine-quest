@@ -6,12 +6,12 @@ extends SceneTree
 ## Uso (tras bake_animations.gd): xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/fix_arm_gait.gd
 
 const LIBRARY := "res://actors/player/cony_animations.res"
-const SAMPLES := 32
+const SAMPLES := 96
 ## Por animación: balanceo del brazo (grados), flexión del codo base y extra con el brazo adelante,
 ## apertura lateral del brazo y del antebrazo.
 const PARAMS := {
-    "Walk": {"swing": 28.0, "flex": 14.0, "flex_extra": 12.0, "abd_up": 7.0, "abd_low": 5.0},
-    "Jog": {"swing": 42.0, "flex": 66.0, "flex_extra": 10.0, "abd_up": 12.0, "abd_low": 8.0},
+    "Walk": {"cycles": 1, "swing": 28.0, "flex": 14.0, "flex_extra": 12.0, "abd_up": 7.0, "abd_low": 5.0},
+    "Jog": {"cycles": 3, "swing": 42.0, "flex": 66.0, "flex_extra": 10.0, "abd_up": 12.0, "abd_low": 8.0},
 }
 
 var _skeleton: Skeleton3D
@@ -46,18 +46,35 @@ func _run() -> void:
 
 func _fix(anim: Animation, anim_name: String, p: Dictionary) -> void:
     var hips := _skeleton.find_bone("Hips")
+    # Sin una animación activa, seek() no mueve el esqueleto (y las dos fases salían iguales).
+    _player.play("cony/" + anim_name)
+    _player.pause()
     # Pasada 1: posición adelante/atrás de cada pie en el ciclo (para saber hacia dónde va cada brazo).
-    var foot_z := {"Left": [], "Right": []}
+    var foot_z := {}
+    foot_z["Left"] = []
+    foot_z["Right"] = []   # dos arrays distintos (un literal repetido compartía la misma instancia)
     for i in SAMPLES:
         _player.seek(anim.length * i / SAMPLES, true)
         _player.advance(0.0)
         var hip_z := _skeleton.get_bone_global_pose(hips).origin.z
         for side: String in foot_z:
             foot_z[side].append(_skeleton.get_bone_global_pose(_skeleton.find_bone(side + "Foot")).origin.z - hip_z)
-    var peak := 0.001
+    # Fase de cada pie dentro del ciclo (Fourier a la frecuencia de la marcha): el brazo de cada lado se mueve como un
+    # coseno opuesto a su pierna. Así el balanceo es siempre completo, aunque los pies queden casi siempre detrás de la
+    # cadera en el trote (con la señal cruda los brazos quedaban adelantados todo el ciclo: parecía esposado).
+    var cycles := float(p["cycles"])
+    var phase := {}
     for side: String in foot_z:
+        var mean := 0.0
         for z: float in foot_z[side]:
-            peak = maxf(peak, absf(z))
+            mean += z / SAMPLES
+        var a := 0.0
+        var b := 0.0
+        for i in SAMPLES:
+            var w := TAU * cycles * i / SAMPLES
+            a += (foot_z[side][i] - mean) * cos(w)
+            b += (foot_z[side][i] - mean) * sin(w)
+        phase[side] = atan2(b, a)
     # Pasada 2: nuevas rotaciones de brazo y antebrazo en cada muestra.
     var keys := {}
     for side: String in ["Left", "Right"]:
@@ -67,7 +84,7 @@ func _fix(anim: Animation, anim_name: String, p: Dictionary) -> void:
         _player.seek(anim.length * i / SAMPLES, true)
         _player.advance(0.0)
         for side: String in ["Left", "Right"]:
-            var sig: float = -foot_z[side][i] / peak
+            var sig: float = -cos(TAU * cycles * i / SAMPLES - phase[side])
             var q := _arm_rotations(side, sig, p)
             keys[side + "UpperArm"].append(q[0])
             keys[side + "LowerArm"].append(q[1])

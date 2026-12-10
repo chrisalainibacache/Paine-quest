@@ -320,15 +320,15 @@ script = ExtResource("2_kit_block")
 size = Vector3(1.2, 2.8, 1.2)
 surface = ExtResource("4_concrete_wal")
 
-[node name="Crate0" parent="Props" instance=ExtResource("10_crate")]
+[node name="CellCrate0" parent="Props" instance=ExtResource("10_crate")]
 position = Vector3(-9, 0, 3.5)
 rotation = Vector3(0, 0, 0)
 
-[node name="Crate1" parent="Props" instance=ExtResource("10_crate")]
+[node name="CellCrate1" parent="Props" instance=ExtResource("10_crate")]
 position = Vector3(9, 0, 3.5)
 rotation = Vector3(0, 0.4, 0)
 
-[node name="Crate2" parent="Props" instance=ExtResource("10_crate")]
+[node name="CellCrate2" parent="Props" instance=ExtResource("10_crate")]
 position = Vector3(-9, 0, -1)
 rotation = Vector3(0, 0.8, 0)
 
@@ -443,8 +443,6 @@ script = ExtResource("16_leo_hint")
 lines = PackedStringArray("Leo se mantiene junto a Isabella; eriza el lomo cuando oye el tarareo.", "Leo: Todavía queda algo de ella ahí.", "Leo: Mantén distancia en la primera fase. Si leíste la lista, puedes cortar el gas. Usa las compuertas del muro este para herirla.")
 
 [node name="Cameras" type="Node3D" parent="."]
-
-[node name="Lights" type="Node3D" parent="."]
 
 [node name="EmergencyLamp" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 6.9, 0)

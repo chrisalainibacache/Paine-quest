@@ -13,6 +13,11 @@ class SceneKitAdapter:
     def _group(self, parent):
         if parent == "." or parent in self._groups:
             return
+        # Si la sala ya creó ese grupo (Props, Lights…), no se duplica: Godot se quedaría con el segundo y perdería
+        # los hijos del primero (así desaparecían la máquina de escribir, la expendedora y las luces).
+        if any(h.startswith('[node name="%s"' % parent) and h.endswith('parent="."]') for h, _ in self.s.nodes):
+            self._groups.add(parent)
+            return
         self.s.node(parent, "Node3D", ".")
         self._groups.add(parent)
 

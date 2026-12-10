@@ -773,8 +773,6 @@ size = Vector3(0.035, 1, 0.035)
 surface = ExtResource("9_metal")
 solid = false
 
-[node name="Lights" type="Node3D" parent="."]
-
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
 position = Vector3(-1.98, 2.7, -1)
 light_color = Color(1, 0.84, 0.6, 1)
@@ -790,8 +788,6 @@ omni_range = 6.5
 [node name="Extinguisher" parent="Detail" instance=ExtResource("43_extinguisher")]
 position = Vector3(-4, 0.35, 3.3)
 rotation = Vector3(0, 3.1416, 0)
-
-[node name="Props" type="Node3D" parent="."]
 
 [node name="ShelfUnit0" parent="Props" instance=ExtResource("44_shelf_unit")]
 position = Vector3(0.305, 0, 2.95)

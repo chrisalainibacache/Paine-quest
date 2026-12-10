@@ -16,13 +16,13 @@ for i in range(5):
 for i, (x, z) in enumerate(((-6.0, 1.5), (6.0, 1.5), (-6.0, -2.0), (6.0, -2.0))):
     k.block("Pillar%d" % i, "Props", (x, 1.4, z), (1.2, 2.8, 1.2), "concrete_wall")
 for i, (x, z) in enumerate(((-9.0, 3.5), (9.0, 3.5), (-9.0, -1.0))):
-    k.prop("Crate%d" % i, "Props", "crate", (x, 0.0, z), rot=(0, 0.4 * i, 0))
+    k.prop("CellCrate%d" % i, "Props", "crate", (x, 0.0, z), rot=(0, 0.4 * i, 0))
 k.label("CellSign", "Details", (0.0, 4.0, -6.8), "AISLAMIENTO", 40, (0.9, 0.5, 0.45))
 # Sala de control integrada: tres palancas de compuerta en el muro este.
 for i, z in enumerate((-3.5, 0.0, 3.5)):
     p = fix(k, "E", z, "Gate%d" % i, "COMPUERTA %d" % (i + 1), w=1.4, h=1.8, mat="metal")
     k.interact("GateLever%d" % i, "boss_hazard", p, damage="18", reach="1.4")
-k.s.node("Lights", "Node3D", ".")
+k.group("Lights")
 k.s.node("PhaseLight", "OmniLight3D", "Lights", position=v3((0.0, 5.0, 0.0)), light_color=col((1.0, 0.1, 0.08)), light_energy="0.0", omni_range="22.0")
 k.s.node("BossEncounter", "Node3D", ".", position=v3((0.0, 0.0, 0.0)), script=k.s.res("res://levels/kit/boss_encounter.gd", "Script"),
          boss_data=k.s.res("res://data/enemies/rosa_skull.tres", "Resource"), spawn_position=v3((0.0, 0.05, -3.0)), trigger_radius="0.01", done_flag='"unlocked:nos_jefe_derrotado"')
