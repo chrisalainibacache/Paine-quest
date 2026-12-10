@@ -17,6 +17,7 @@ const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const FIREFIGHTER_KIT := preload("res://actors/enemies/infected_firefighter_kit.gd")
 const STAIN_SCENE := preload("res://levels/kit/props/stain.tscn")
 const CORPSE_POSE := preload("res://actors/enemies/corpse_pose.gd")
+const RISE := preload("res://actors/enemies/infected_rise.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -122,6 +123,9 @@ var _thrown := false
 var _charger: Node
 var _charge_hit := false
 var _stun_extra := 0.0
+## Levantada torpe (Z10) y tiempo mínimo que queda tirado tras un derribo.
+var _rise: Node
+var _lie_hold := 0.0
 
 
 func _ready() -> void:
@@ -185,6 +189,9 @@ func _ready() -> void:
             model_nodes.append("%s (%s)" % [str(model.get_path_to(child)), child.get_class()])
         push_warning("El modelo %s no contiene Skeleton3D. Jerarquía: %s" % [data.display_name, str(model_nodes)])
         _anim.add_animation_library(&"z", ANIMATIONS)
+    _rise = RISE.new()
+    add_child(_rise)
+    _rise.setup(self, skeleton)
     if data.throw_kind != "" and data.throw_ammo > 0 and skeleton != null:
         _thrower = THROWER.new()
         add_child(_thrower)
@@ -336,7 +343,13 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
         return
     match state:
         State.LYING:
-            _enter(State.RISING)
+            if _state_time >= _lie_hold:
+                _enter(State.RISING)
+        State.RISING:
+            if _rise.can_knock_down():  # todavía no se para: el disparo lo vuelve a botar
+                _rise.cancel()
+                _lie_hold = 1.2
+                _enter(State.LYING)
         State.IDLE, State.FEEDING:
             _enter(State.CHASE)
         State.CHASE, State.ATTACK, State.THROW, State.CHARGE:
@@ -374,10 +387,10 @@ func _physics_process(delta: float) -> void:
             if target_alive and distance < FEEDING_WAKE_RANGE:
                 _enter(State.CHASE)
         State.LYING:
-            if target_alive and distance < LYING_WAKE_RANGE:
+            if target_alive and distance < LYING_WAKE_RANGE and _state_time >= _lie_hold:
                 _enter(State.RISING)
         State.RISING:
-            if _state_time > _anim_length("LayToIdle") * 0.95:
+            if _rise.tick(delta):
                 _enter(State.CHASE)
         State.CHASE:
             if not target_alive:
@@ -480,9 +493,8 @@ func _enter(new_state: State) -> void:
             _anim.seek(0.0, true)
             _anim.pause()
         State.RISING:
-            _anim.speed_scale = 1.0
-            _anim.play("z/LayToIdle", 0.1)
-            _play_rise_sound()
+            _lie_hold = 0.0
+            _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
         State.CHASE:
             _play("Zombie_Walk_Fwd", 0.35, data.walk_speed / WALK_ANIM_SPEED)
             if randf() < 0.5:

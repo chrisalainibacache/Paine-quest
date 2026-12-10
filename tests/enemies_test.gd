@@ -24,6 +24,7 @@ func _run() -> void:
     await _other_floor()
     await _shotgun_spread()
     await _ambush()
+    await _rise_clumsy()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -314,4 +315,71 @@ func _boss_encounter() -> void:
         _check(GameState.has_flag("boss:skull:dead"), "arena: al caer el jefe se anota la bandera")
     GameState.flags.erase("boss:skull:dead")
     room.queue_free()
+    await _frames(2)
+
+
+## Lejos del resto de las pruebas (que dejan muros y suelos en la escena).
+const ORIGIN := Vector3(500, 0, 0)
+
+
+## Z10: levantada torpe. Tirado entre 0,6 y 1,4 s, luego LayToIdle lento; se puede volver a botar en los primeros 2/3.
+func _rise_clumsy() -> void:
+    GameState.new_game()
+    for old: Node in stage.get_children():
+        old.queue_free()   # restos de pruebas anteriores (muros, suelos, jugadores): arena limpia
+    await _frames(2)
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var ground_shape := CollisionShape3D.new()
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(40, 1, 40)
+    ground_shape.shape = ground_box
+    ground_shape.position = Vector3(ORIGIN.x, -0.5, 0)
+    ground.add_child(ground_shape)
+    stage.add_child(ground)
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = ORIGIN + Vector3(12.0, 0.05, 0.0)   # lejos: no lo despierta, solo le da un blanco
+    var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+    zombie.start_state = "lying"
+    stage.add_child(zombie)
+    zombie.global_position = ORIGIN + Vector3(0, 0.05, 0)
+    zombie.health = 99
+    await _frames(3)
+    _check(zombie.state == Infected.State.LYING, "levantada: empieza tirado")
+    zombie.take_hit(1, Vector3(0, 1, 4), Vector3(0, 0.3, 0), 0.0)
+    _check(zombie.state == Infected.State.RISING, "levantada: el disparo lo hace empezar a levantarse")
+    var rise: Node = zombie._rise
+    _check(rise.delay >= 0.6 and rise.delay <= 1.4, "levantada: queda tirado entre 0,6 y 1,4 s (%.2f)" % rise.delay)
+    var total: float = rise.total_time()
+    var expected_slow: float = zombie._anim.get_animation("z/LayToIdle").length / 0.45
+    _check(absf(total - (rise.delay + expected_slow)) < 0.01 and expected_slow > 3.0, "levantada: el clip va a 0,45× (%.2f s)" % expected_slow)
+    var last_time := 0.0
+    for i in 600:
+        await _frames(1)
+        if zombie.state != Infected.State.RISING:
+            break
+        last_time = zombie._state_time
+    _check(zombie.state == Infected.State.CHASE and last_time >= 3.5,
+        "levantada: del disparo a CHASE pasan >= 3,5 s (%.2f)" % last_time)
+    zombie.queue_free()
+    # Un disparo durante los primeros 2/3 lo vuelve a botar; ya parado del todo, no.
+    var second := _spawn("infected")
+    second.health = 99
+    second.global_position = ORIGIN + Vector3(3, 0.05, 0)
+    await _frames(2)
+    second._enter(Infected.State.LYING)
+    second.take_hit(1, Vector3(3, 1, 4), Vector3(3, 0.3, 0), 0.0)
+    var second_rise: Node = second._rise
+    var knock_at: float = second_rise.delay + (second_rise.total_time() - second_rise.delay) * 0.4
+    while second._state_time < knock_at:
+        await _frames(1)
+    _check(second.state == Infected.State.RISING, "levantada: sigue levantándose a los 40 %")
+    second.take_hit(1, Vector3(3, 1, 4), Vector3(3, 1.0, 0), 0.0)
+    _check(second.state == Infected.State.LYING, "levantada: un disparo a los 40 % lo vuelve a botar")
+    await _frames(3)
+    _check(second.state == Infected.State.LYING, "levantada: tras el derribo se queda tirado un rato")
+    second.queue_free()
+    victim.queue_free()
+    ground.queue_free()
     await _frames(2)
