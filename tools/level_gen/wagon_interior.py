@@ -41,7 +41,7 @@ k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR
 k.reserve((-3.3, 0.45, -1.1))   # aquí estaba el candado de código: el relleno no cambia
 k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. El candado está roto.", "En la tapa, con plumón: «llave reja paso bajo nivel»."], reach=1.2)
 k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1), reach=1.3)
-# Arma nueva del capítulo: el Mauser del carabinero, sobre el portaequipaje encima de su asiento (él quedó sentado, muerto).
+# Arma nueva del capítulo: el Mauser del sargento Rojas (milicia), sobre el portaequipaje encima de su asiento (él sigue sentado, moribundo).
 k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
 with k.untracked():
     k.pickup("MauserAmmo", (-4.2, 0.0, 0.55), "ammo_9mm", 20, rot=(0, 0.3, 0))
@@ -50,15 +50,22 @@ k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora vol
 # Infectados.
 k.infected("Lying", (0.2, 0.05, 0.0), yaw=1.57, state="lying", kind="infected_burnt")
 k.infected("Standing", (5.7, 0.05, 0.0), yaw=math.pi / 2, kind="infected_pale")
-k.infected("Seated", (-5.5, 0.05, 0.9), yaw=0.3, state="corpse")
 # Estallido 1: al sacar la llave del estuche suben tres infectados por el extremo este (el coche es angosto: no más).
 _BURST = "puzzle:cap2_tool_case:container_searched"
 k.story_beat("StoryEstallido", ["Golpes en las ventanas. Están subiendo al coche."], requires_flag=_BURST, once_flag="beat:estallido_coche", play_now=True)
 for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infected_worker"), (4.6, 0.0, "infected_pale")]):
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=math.pi / 2, kind=_kind, appear_flag=_BURST)
-# El sargento Rojas (el cadáver sentado): homenaje; Interactables, no toca el fondo.
+# Sargento Rojas (milicia), moribundo, sentado en su asiento (el este del par SeatsS0, de espaldas al respaldo, mirando al oeste).
+# No entrega nada: el Mauser sigue en el portaequipaje. Se levanta junto con los de las ventanas (estallido 1) o 40 s después de hablar.
 with k.untracked():
-    k.examine("RojasLook", (-5.0, 0, 0.5), ["Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.", "Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.", "Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»"], reach=1.2)
+    k.dying("Rojas", (-4.95, 0.05, 1.15), -math.pi / 2, "corpse_carabinero", "sit_seat", "rojas",
+            ["(Un sargento de la milicia, sentado en un asiento del coche. Tiene la mano vendada y negra hasta el codo.)",
+             "Rojas: ¿Usted viene de Paine? ¿Llegó Fuentes?",
+             "Isabella: Llegó, sargento. Llegó.",
+             "Rojas: Bien… Mi Mauser está arriba, en el portaequipaje. Lléveselo. Usa las mismas balas que su pistola.",
+             "Rojas: Lo alto que siguió a Fuentes anda por el patio del desvío. No lo enfrente. Corra."],
+            ["Rojas cierra los ojos. Por un momento parece dormido.", "Leo: Toma el arma, Isabella. Rápido."],
+            rise_after_s=40, rise_flag=_BURST)
 # O9: bolso junto al estallido (en el hueco de los asientos arrancados), con balas para lo que se gastó.
 k.bag("BurstBag", (1.1, 0.0, 1.2), "supply_wagon_burst", ["ammo_9mm"], [15], "bolso", yaw=0.6)
 # Cámaras: tres tramos del pasillo.
@@ -69,7 +76,7 @@ k.spawn("from_derailed", (-6.2, 0.05, 0.0), (1, 0))
 k.spawn("from_convoy", (6.2, 0.05, 0.0), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoKey', (-3.3, 0, -0.3), ['Leo: El estuche del conductor, bajo el asiento.', 'Leo: Ahí está la llave de la reja del paso bajo nivel.'], hide_if='found:engineer_key')
-k.leo_hint('LeoMauser', (-4.2, 0, 0.6), ['Leo: El carabinero dejó su pistola arriba, en el portaequipaje.', 'Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.'], hide_if='found:mauser')
+k.leo_hint('LeoMauser', (-4.2, 0, 0.6), ['Leo: El sargento dejó su arma arriba, en el portaequipaje.', 'Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.'], hide_if='found:mauser')
 k.leo_hint('LeoExit', (6.0, 0, 0.0), ['Leo: Ya la tienes. Salgamos por el otro lado.', 'Leo: Sal por la puerta del extremo este hacia el costado del convoy.'], show_item='engineer_key', hide_if='unlocked:underpass_gate')
 k.save(REPO + "/levels/tracks/wagon_interior.tscn")
 print("wagon interior ok")

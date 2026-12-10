@@ -17,6 +17,16 @@ k.door("ToUnderpass", (3.6, 0, 0.0), T % "underpass", "from_drain", prompt="BAJA
 k.spawn("from_walkway", (-3.2, 0.05, 0.0), (1, 0))
 k.spawn("from_underpass", (3.2, 0.05, 0.0), (-1, 0))
 k.infected("Drowned", (0.6, 0.05, 1.0), yaw=1.0, state="lying", kind="infected_pale")
+# Don Lucho, guardavías (chaleco naranjo), moribundo junto a la escotilla: entrega balas 9 mm y se levanta a los 8 s (pelea antes de bajar).
+# La sala no es segura (sin máquina de escribir): puede haber infectados.
+with k.untracked():
+    k.dying("Lucho", (2.7, 0.05, -1.1), -2.2, "infected_guardavia", "lying", "lucho",
+            ["(Un hombre con chaleco naranjo de la vía, tendido junto a la escotilla. Se aprieta una pierna mordida.)",
+             "Lucho: No baje todavía, niña. Escuche.",
+             "Lucho: Abajo, en el paso, se cortó la luz. Arriba camina algo grande. Usted corra derecho y no pare.",
+             "Lucho: En mi bolso quedan balas. Lléveselas. Yo ya no las voy a ocupar."],
+            ["Don Lucho suelta la pierna. Se queda mirando el techo.", "Leo: Isabella… se está moviendo de nuevo."],
+            gives_item="ammo_9mm", gives_amount=15, rise_after_s=8, wound_bones=("LeftUpperLeg",))
 k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [

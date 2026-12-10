@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## Prueba (headless) del capítulo 2: sin puzles. Una sola llave (la del maquinista, en el estuche del vagón) abre la reja del paso
-## bajo nivel; el arma nueva es el Mauser del carabinero, sobre el portaequipaje. El fuego del tren arde siempre (escenografía).
+## bajo nivel; el arma nueva es el Mauser del sargento Rojas (milicia), sobre el portaequipaje. El fuego del tren arde siempre (escenografía).
 ## Uso: godot --headless --path . -s res://tests/chapter2_test.gd
 
 const DIR := "res://levels/tracks/"
@@ -62,7 +62,10 @@ func _no_puzzles() -> void:
     _check("engineer_key" in tool_case.content_item_ids, "el estuche del conductor guarda la llave del maquinista")
     var mauser: Node3D = wagon.get_node("Interactables/CarabinerosMauser")
     _check(mauser.item.id == "mauser" and mauser.position.y > 1.9, "el Mauser está sobre el portaequipaje, a la vista")
-    _check(wagon.get_node("Enemies/Seated").start_state == "corpse", "el carabinero muerto sigue sentado bajo su Mauser")
+    var rojas: Node3D = wagon.get_node("Enemies/Rojas")
+    _check(rojas.start_state == "dying" and rojas.corpse_pose == "sit_seat" and rojas.get_node("Survivor").gives_item == ""
+        and rojas.get_node("Survivor").rise_flag == "puzzle:cap2_tool_case:container_searched" and rojas.get_node("Survivor").rise_after_s == 40.0,
+        "el sargento Rojas está moribundo, sentado bajo su Mauser (no entrega nada; se levanta con el estallido 1)")
     wagon.free()
 
 

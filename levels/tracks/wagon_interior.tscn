@@ -35,10 +35,12 @@
 [ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="33_story_beat"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="34_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="35_infected_wor"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="36_seat_fabric"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_wagon_burst.tres" id="37_supply_wagon"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="38_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="39_leo_hint"]
+[ext_resource type="Resource" path="res://data/enemies/corpse_carabinero.tres" id="36_corpse_carab"]
+[ext_resource type="Script" path="res://actors/enemies/dying_survivor.gd" id="37_dying_surviv"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="38_seat_fabric"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_wagon_burst.tres" id="39_supply_wagon"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="40_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="41_leo_hint"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -591,11 +593,6 @@ position = Vector3(5.7, 0.05, 0)
 rotation = Vector3(0, 1.5708, 0)
 data = ExtResource("32_infected_pal")
 
-[node name="Seated" parent="Enemies" instance=ExtResource("31_infected")]
-position = Vector3(-5.5, 0.05, 0.9)
-rotation = Vector3(0, 0.3, 0)
-start_state = "corpse"
-
 [node name="StoryEstallido" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("33_story_beat")
@@ -622,17 +619,26 @@ rotation = Vector3(0, 1.5708, 0)
 data = ExtResource("32_infected_pal")
 appear_flag = "puzzle:cap2_tool_case:container_searched"
 
-[node name="RojasLook" type="Node3D" parent="Interactables"]
-position = Vector3(-5, 0, 0.5)
-script = ExtResource("20_examine_spot")
-reach = 1.2
-lines = PackedStringArray("Un sargento de carabineros, sentado como si esperara su estación. En la placa: ROJAS.", "Cuidó a los heridos de este coche hasta el final. Su arma sigue arriba, en el portaequipaje.", "Isabella: «El cabo Fuentes llegó a Paine, sargento. Llegó.»")
+[node name="Rojas" parent="Enemies" instance=ExtResource("31_infected")]
+position = Vector3(-4.95, 0.05, 1.15)
+rotation = Vector3(0, -1.5708, 0)
+data = ExtResource("36_corpse_carab")
+start_state = "dying"
+corpse_pose = "sit_seat"
+
+[node name="Survivor" type="Node3D" parent="Enemies/Rojas"]
+script = ExtResource("37_dying_surviv")
+survivor_id = "rojas"
+lines = PackedStringArray("(Un sargento de la milicia, sentado en un asiento del coche. Tiene la mano vendada y negra hasta el codo.)", "Rojas: ¿Usted viene de Paine? ¿Llegó Fuentes?", "Isabella: Llegó, sargento. Llegó.", "Rojas: Bien… Mi Mauser está arriba, en el portaequipaje. Lléveselo. Usa las mismas balas que su pistola.", "Rojas: Lo alto que siguió a Fuentes anda por el patio del desvío. No lo enfrente. Corra.")
+death_lines = PackedStringArray("Rojas cierra los ojos. Por un momento parece dormido.", "Leo: Toma el arma, Isabella. Rápido.")
+rise_after_s = 40
+rise_flag = "puzzle:cap2_tool_case:container_searched"
 
 [node name="BurstBagBody" type="StaticBody3D" parent="Interactables"]
 position = Vector3(1.1, 0.15, 1.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("36_seat_fabric")
+surface = ExtResource("38_seat_fabric")
 solid = false
 rotation = Vector3(0, 0.6, 0)
 
@@ -647,7 +653,7 @@ rotation = Vector3(0, 0.6, 0)
 [node name="BurstBag" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, 1.2)
 script = ExtResource("23_container")
-puzzle = ExtResource("37_supply_wagon")
+puzzle = ExtResource("39_supply_wagon")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(15)
 reach = 1.3
@@ -667,26 +673,26 @@ rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(-3.3, 0, -0.3)
-script = ExtResource("39_leo_hint")
+script = ExtResource("41_leo_hint")
 lines = PackedStringArray("Leo: El estuche del conductor, bajo el asiento.", "Leo: Ahí está la llave de la reja del paso bajo nivel.")
 hide_if_flag = "found:engineer_key"
 
 [node name="LeoMauser" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 0.6)
-script = ExtResource("39_leo_hint")
-lines = PackedStringArray("Leo: El carabinero dejó su pistola arriba, en el portaequipaje.", "Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.")
+script = ExtResource("41_leo_hint")
+lines = PackedStringArray("Leo: El sargento dejó su arma arriba, en el portaequipaje.", "Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.")
 hide_if_flag = "found:mauser"
 
 [node name="LeoExit" type="Marker3D" parent="."]
 position = Vector3(6, 0, 0)
-script = ExtResource("39_leo_hint")
+script = ExtResource("41_leo_hint")
 lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Sal por la puerta del extremo este hacia el costado del convoy.")
 hide_if_flag = "unlocked:underpass_gate"
 show_if_item = "engineer_key"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.5, 1.5, 0)
-script = ExtResource("38_camera_zone")
+script = ExtResource("40_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_19")
@@ -700,7 +706,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(3.5, 1.5, 0)
-script = ExtResource("38_camera_zone")
+script = ExtResource("40_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_20")
