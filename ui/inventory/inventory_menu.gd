@@ -127,6 +127,7 @@ func restore_session_state(new_player: Player, state: Dictionary) -> void:
     _pending_pickup = null
     $Root/Header/NotesTab.disabled = _chest_open
     $Root/Header/KeysTab.disabled = _chest_open
+    $Root/Header/ChestTab.visible = _chest_open
 
     match str(state.get("tab", "items")):
         "notes":
@@ -162,6 +163,7 @@ func open(new_player: Player) -> void:
     player = new_player
     _chest_open = false
     _chest_mode = false
+    $Root/Header/ChestTab.visible = false  # sin baúl: la pestaña solo aparece frente a uno
     _paused_before = get_tree().paused
     get_tree().paused = true
     visible = true
@@ -674,6 +676,7 @@ func open_chest(new_player: Player) -> void:
     open(new_player)
     _chest_open = true
     _chest_mode = false
+    $Root/Header/ChestTab.visible = true
     _show_tab(false)
     move_button.visible = true
     move_button.text = "GUARDAR"

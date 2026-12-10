@@ -292,7 +292,7 @@ theme_override_constants/separation = 12
 vertical_scroll_mode = 0
 offset_left = 360
 offset_top = 118
-offset_right = 1240
+offset_right = 1580
 offset_bottom = 694
 
 [node name="Content" type="VBoxContainer" parent="Root/Map"]
@@ -301,7 +301,7 @@ theme_override_constants/separation = 12
 
 [node name="MapView" type="Control" parent="Root/Map/Content"]
 script = ExtResource("7_zone_map_vie")
-custom_minimum_size = Vector2(880, 560)
+custom_minimum_size = Vector2(1220, 560)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 1

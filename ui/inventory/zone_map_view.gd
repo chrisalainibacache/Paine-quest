@@ -9,7 +9,7 @@ const MARGIN := 24.0
 const TITLE_HEIGHT := 38.0
 const LEGEND_HEIGHT := 34.0
 const BLINK_HZ := 1.5
-const MIN_SCALE := 6.0        # px por metro: el plano cabe entero; solo un plano enorme baja de aquí y se desplaza con el dedo
+const MIN_SCALE := 13.0       # px por metro: bajo esto las salas no se leen; el plano se desplaza con el dedo y parte centrado en Isabella
 
 var _zone: ZoneMapData
 var _rooms: Array[Dictionary] = []      # una entrada por sala, con datos en metros
@@ -162,6 +162,9 @@ func _fit() -> void:
         custom_minimum_size.x = view_w
     var area := Rect2(Vector2(MARGIN, MARGIN + TITLE_HEIGHT), Vector2(view_w - MARGIN * 2.0, inner.y))
     _origin = area.position + (area.size - _bounds.size * _scale) * 0.5 - _bounds.position * _scale
+    if scroll != null and content_w > avail.x:
+        var focus := _px(_here_pos).x if not _here_room.is_empty() else content_w * 0.5
+        scroll.set_deferred("scroll_horizontal", int(focus - avail.x * 0.5))
     queue_redraw()
     if _marker != null:
         _marker.queue_redraw()
