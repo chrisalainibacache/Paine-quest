@@ -18,6 +18,7 @@ const FIREFIGHTER_KIT := preload("res://actors/enemies/infected_firefighter_kit.
 const STAIN_SCENE := preload("res://levels/kit/props/stain.tscn")
 const CORPSE_POSE := preload("res://actors/enemies/corpse_pose.gd")
 const RISE := preload("res://actors/enemies/infected_rise.gd")
+const HURT := preload("res://actors/enemies/infected_hurt.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -125,6 +126,9 @@ var _charge_hit := false
 var _stun_extra := 0.0
 ## Levantada torpe (Z10) y tiempo mínimo que queda tirado tras un derribo.
 var _rise: Node
+## Estado herido (Z13): cojera, trompicón y tambaleo.
+var _hurt: Node
+var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
 
 
@@ -189,6 +193,8 @@ func _ready() -> void:
             model_nodes.append("%s (%s)" % [str(model.get_path_to(child)), child.get_class()])
         push_warning("El modelo %s no contiene Skeleton3D. Jerarquía: %s" % [data.display_name, str(model_nodes)])
         _anim.add_animation_library(&"z", ANIMATIONS)
+    _hurt = HURT.new()
+    add_child(_hurt)
     _rise = RISE.new()
     add_child(_rise)
     _rise.setup(self, skeleton)
@@ -341,6 +347,9 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
     if health <= 0:
         _die()
         return
+    var zone: int = _hurt.on_hit(self, hit_point)   # Z13: ¿herido? ¿pierna? ¿cabeza?
+    if state == State.CHASE:
+        _apply_clip_speed()   # recién herido: el clip baja a −20 %
     match state:
         State.LYING:
             if _state_time >= _lie_hold:
@@ -353,7 +362,9 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
         State.IDLE, State.FEEDING:
             _enter(State.CHASE)
         State.CHASE, State.ATTACK, State.THROW, State.CHARGE:
-            if randf() < stagger_chance or damage >= 5:
+            if zone == _hurt.Zone.HEAD or randf() < stagger_chance or damage >= 5:
+                if zone == _hurt.Zone.HEAD:
+                    _daze_hold = _hurt.DAZE_TIME
                 _stagger_anim = InfectedGore.reaction(hit_point, global_position.y, damage)  # GORE: reacción según el lugar del impacto
                 var away := global_position - from_position
                 away.y = 0.0
@@ -365,6 +376,7 @@ func _physics_process(delta: float) -> void:
     if target == null:
         target = get_tree().get_first_node_in_group("player") as Node3D
     _state_time += delta
+    _hurt.tick(delta, self)
     _cooldown = maxf(_cooldown - delta, 0.0)
     var to_target := Vector3.ZERO
     var distance := INF
@@ -404,7 +416,7 @@ func _physics_process(delta: float) -> void:
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
                 elif distance > data.attack_range * 0.8 or not same_level:
-                    move = _forward() * _chase_speed(delta)
+                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase())
         State.ATTACK:
             _face(to_target, delta * 0.5)
             var length := _anim_length("Zombie_Scratch")
@@ -435,8 +447,9 @@ func _physics_process(delta: float) -> void:
         State.STAGGER:
             move = _knock
             _knock = _knock.move_toward(Vector3.ZERO, 6.0 * delta)
-            if _state_time > _anim_length(_stagger_anim) * 0.9 + _stun_extra:
+            if _state_time > _anim_length(_stagger_anim) * 0.9 + _stun_extra + _daze_hold:
                 _stun_extra = 0.0
+                _daze_hold = 0.0
                 _enter(State.CHASE)
         State.DEAD:
             pass
@@ -472,10 +485,27 @@ func _chase_speed(delta: float) -> float:
         _sprinting = not _sprinting
         _sprint_timer = data.sprint_time if _sprinting else data.rest_time * randf_range(0.7, 1.3)
         var speed := data.sprint_speed if _sprinting else data.walk_speed
-        _anim.speed_scale = speed / WALK_ANIM_SPEED
+        _anim.speed_scale = _clip_speed(speed)
         if _sprinting:
             _play_chase_sound()
     return data.sprint_speed if _sprinting else data.walk_speed
+
+
+## Velocidad de la animación de caminar para un avance dado (herido: −20 %).
+func _clip_speed(speed: float) -> float:
+    return speed / WALK_ANIM_SPEED * _hurt.clip_factor()
+
+
+func _apply_clip_speed() -> void:
+    _anim.speed_scale = _clip_speed(data.sprint_speed if _sprinting else data.walk_speed)
+
+
+## Fase del paso (dos pasos por ciclo del clip de caminar) para el trompicón al avanzar.
+func _walk_phase() -> float:
+    if _hurt.stumble <= 0.0:
+        return 0.0
+    var length := _anim.current_animation_length
+    return TAU * 2.0 * (_anim.current_animation_position / length) if length > 0.0 else 0.0
 
 
 func _enter(new_state: State) -> void:
@@ -496,7 +526,7 @@ func _enter(new_state: State) -> void:
             _lie_hold = 0.0
             _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
         State.CHASE:
-            _play("Zombie_Walk_Fwd", 0.35, data.walk_speed / WALK_ANIM_SPEED)
+            _play("Zombie_Walk_Fwd", 0.35, _clip_speed(data.walk_speed))
             if randf() < 0.5:
                 Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -4.0, 0.15)
         State.ATTACK:

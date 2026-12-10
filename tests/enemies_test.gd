@@ -27,6 +27,7 @@ func _run() -> void:
     await _rise_clumsy()
     await _wounds_cap()
     await _blood_pool()
+    await _hurt_state()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -445,4 +446,69 @@ func _blood_pool() -> void:
     var first := room.get_child(3) as BloodBurst
     _check(first != null and first.amount == 12 and absf(first.lifetime - 0.35) < 0.001, "chorros: 12 partículas y 0,35 s")
     room.queue_free()
+    await _frames(2)
+
+
+## Z13: el daño se nota. Con la mitad de la vida avanza más lento, un tiro en la pierna activa la cojera y frena,
+## y un tiro en la cabeza que no mata lo tambalea con Hit_Head.
+func _hurt_state() -> void:
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var ground_shape := CollisionShape3D.new()
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(40, 1, 200)
+    ground_shape.shape = ground_box
+    ground_shape.position = ORIGIN + Vector3(0, -0.5, 100)
+    ground.add_child(ground_shape)
+    stage.add_child(ground)
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = ORIGIN + Vector3(0, 0.05, 190)   # lejos: los dos caminan hacia ella sin llegar
+    var healthy := _spawn("infected")
+    var wounded := _spawn("infected")
+    healthy.global_position = ORIGIN + Vector3(-3, 0.05, 60)
+    wounded.global_position = ORIGIN + Vector3(3, 0.05, 60)
+    await _frames(2)
+    healthy._enter(Infected.State.CHASE)
+    wounded._enter(Infected.State.CHASE)
+    for i in 4:   # 7 de vida -> 3: por debajo de la mitad
+        wounded.take_hit(1, wounded.global_position + Vector3(0, 1.2, -4), wounded.global_position + Vector3(0, 1.0, 0.1), 0.0)
+    _check(wounded._hurt.hurt and not healthy._hurt.hurt, "herido: con la mitad de la vida o menos pasa a «herido»")
+    _check(wounded._anim.speed_scale < healthy._anim.speed_scale * 0.85, "herido: el clip de caminar va más lento (%.2f vs %.2f)" % [wounded._anim.speed_scale, healthy._anim.speed_scale])
+    healthy._state_time = 0.0
+    var healthy_start := healthy.global_position
+    var wounded_start := wounded.global_position
+    await _seconds(4.0)
+    var healthy_distance := healthy.global_position.distance_to(healthy_start)
+    var wounded_distance := wounded.global_position.distance_to(wounded_start)
+    _check(wounded_distance < healthy_distance * 0.97 and healthy_distance > 1.5,
+        "herido: a la mitad de la vida avanza más lento (%.2f m vs %.2f m en 4 s)" % [wounded_distance, healthy_distance])
+    healthy.queue_free()
+    wounded.queue_free()
+    # Tiro en la pierna: cojera al tiro y freno de 0,5 s. Con la vida casi intacta.
+    var legged := _spawn("infected")
+    legged.global_position = ORIGIN + Vector3(0, 0.05, 100)
+    legged.health = 99
+    await _frames(2)
+    legged._enter(Infected.State.CHASE)
+    _check(not legged._hurt.limp, "pierna: antes del tiro no cojea")
+    var speed_before: float = legged._anim.speed_scale
+    legged.take_hit(1, legged.global_position + Vector3(0, 1.2, -4), legged.global_position + Vector3(0, 0.4, 0.1), 0.0)
+    _check(legged._hurt.limp and legged._hurt.brake > 0.0, "pierna: un tiro en la pierna activa la cojera y lo frena")
+    _check(legged._hurt.advance_factor(0.0) < 0.5, "pierna: mientras está frenado avanza menos de la mitad (%.2f)" % legged._hurt.advance_factor(0.0))
+    await _seconds(0.7)
+    _check(legged._hurt.brake == 0.0 and legged._hurt.advance_factor(0.0) < 1.0, "pierna: el freno dura 0,5 s y la cojera queda")
+    legged.queue_free()
+    # Tiro en la cabeza sin matar: Hit_Head y tambaleo de 0,8 s extra.
+    var headshot := _spawn("infected")
+    headshot.global_position = ORIGIN + Vector3(5, 0.05, 100)
+    headshot.health = 99
+    await _frames(2)
+    headshot._enter(Infected.State.CHASE)
+    headshot.take_hit(1, headshot.global_position + Vector3(0, 1.2, -4), headshot.global_position + Vector3(0, 1.7, 0.1), 0.0)
+    _check(headshot.state == Infected.State.STAGGER and headshot._stagger_anim == "Hit_Head", "cabeza: un tiro sin matar lo echa atrás con Hit_Head")
+    _check(absf(headshot._daze_hold - 0.8) < 0.001, "cabeza: queda tambaleando 0,8 s")
+    headshot.queue_free()
+    victim.queue_free()
+    ground.queue_free()
     await _frames(2)
