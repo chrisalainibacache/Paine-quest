@@ -43,16 +43,23 @@ k.door("door_bodega_sur", (3.1, 0, 1.0), "res://levels/station/south_platform.ts
        lock_id="station_bodega_sur", metal_door=True, one_way=True, one_way_origin=True)
 # Cajón de la mesa de Raúl: la llave del portón de la rampa (la única llave que hay que encontrar en el capítulo).
 k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.0, focus_penalty=0.6)
-# La escopeta sigue en el cuerpo del carabinero: sentado contra la pared oeste, bajo el grafiti «KM 42», mordido y
-# desangrado. Al registrarlo la cámara se acerca y Isabella la toma despacio (corpse_loot.gd). Los cartuchos quedaron sobre la mesa.
+# Cabo Fuentes (milicia), moribundo: sentado contra la pared oeste, bajo el grafiti «KM 42», mordido en el cuello. Al HABLAR entrega la
+# escopeta (flag found:shotgun, igual que antes) y muere; se levanta 25 s después o con el estallido del cajón (solo si ya habló).
+# Los cartuchos que le quedaban están sobre la mesa de Raúl.
+_BURST = "puzzle:station_gate_locker:container_searched"
 with k.untracked():
-    k.infected("Carabinero", (-3.23, 0.0, -0.9), yaw=math.pi / 2, state="corpse", kind="corpse_carabinero", pose="sit_wall")
-    k.corpse_loot("CorpseShotgun", (-2.9, 0.3, -0.78), "shotgun", rot=(0, 1.57, 0), sets_flag="found:shotgun",
-                  look_text="El carabinero aún aprieta la escopeta contra el pecho.", reach=1.4,
-                  closeup_from=(0.8, 0, 0.55), closeup_distance=2.3, closeup_height=0.55, closeup_look_up=0.15)
+    k.dying("Fuentes", (-3.23, 0.0, -0.9), math.pi / 2, "corpse_carabinero", "sit_wall", "fuentes",
+            ["(Un hombre de uniforme, sentado contra la pared. Respira con un silbido. Tiene el cuello envuelto en un trapo rojo.)",
+             "Fuentes: No se acerque tanto, señorita. Me mordieron subiendo al andén.",
+             "Fuentes: A mí ya no me miran. Saben que soy de ellos.",
+             "Fuentes: El sargento Rojas se quedó en el tren volcado, con los heridos. Si lo ve… dígale que llegué a Paine.",
+             "Fuentes: Tome la escopeta. Quedan cinco cartuchos.",
+             "Fuentes: Y si me levanto, no me hable. A la cabeza."],
+            ["Isabella: ¿Cabo?", "No contesta. El pecho ya no se mueve.", "Leo: Aléjate de él, Isabella. Ahora."],
+            gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", rise_after_s=25, rise_flag=_BURST)
     k.pickup("TableShells", (3.1, 0.78, 2.0), "ammo_shells", 8, rot=(0, 0.9, 0))
-    k.examine("CarabineroLook", (-2.6, 0, -0.6), ["Un carabinero. Le dispararon a quemarropa... o se disparó él.",
-                                                   "Los cartuchos que le quedaban están sobre la mesa de Raúl."], reach=1.0)
+    k.leo_hint("LeoFuentes", (-2.6, 0, -0.9), ["Leo: Huele a sangre fresca. Ese hombre todavía respira.", "Leo: Háblale. Y cuando se calle, aléjate."],
+               hide_if="talked:fuentes")
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
 k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
 k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0))
@@ -62,7 +69,6 @@ k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio para la vía.", "Alguien se 
 # El guardia (infectado pesado), de cara a la pared.
 k.infected("Guard", (2.4, 0.05, -2.2), yaw=math.pi, heavy=True)
 # Estallido: al sacar la llave del cajón, la barra del pasillo cede y entran cuatro infectados por la puerta.
-_BURST = "puzzle:station_gate_locker:container_searched"
 k.story_beat("StoryEstallido", ["Un crujido. La barra del pasillo cede.", "Leo: ¡Vienen por la puerta, Isabella!"],
              requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True)
 for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.8, "infected"), (-3.0, 2.4, "infected_worker"),
@@ -70,7 +76,7 @@ for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.8, "infected"), (-3.0, 2.4, "infe
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=-math.pi / 2, kind=_kind, appear_flag=_BURST)
 # O9: bolso junto al estallido, con balas para lo que se gastó (un bolso de pasajero que quedó en la bodega).
 k.bag("BurstBag", (3.2, 0.0, 0.3), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
-# Libreta del cabo Fuentes, en el suelo junto al carabinero (sin tapar la escopeta).
+# Libreta del cabo Fuentes, en el suelo junto a él.
 with k.untracked():
     k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.6, reach=1.0)
 # Calcomanías.
@@ -87,7 +93,7 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (1.7, 0.05, -0.2), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa: ahí está la llave del candado. La escopeta la tiene el carabinero, en el rincón.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa: ahí está la llave del candado. Y el hombre del rincón todavía respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,
              avoid=[(-3.1, 1.6, 0.9), (3.1, 1.0, 0.9), (2.4, -2.2, 1.1),
                     (3.05, 1.85, 1.1), (0.0, 0.7, 1.0), (-1.9, -2.5, 0.8),

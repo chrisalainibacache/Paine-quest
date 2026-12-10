@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_data")
-display_name = "Carabinero"
+display_name = "Miliciano"
 health = 7
 walk_speed = 0.8
 turn_speed = 3.0
