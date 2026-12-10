@@ -6,7 +6,7 @@ const UNIFORM: Texture2D = preload("res://assets/characters/infected/uniform_car
 
 
 ## Cambia los materiales del modelo (solo el soldado de vinish, que es el que se usa de carabinero).
-static func recolor(model: Node3D) -> void:
+static func recolor(model: Node3D, alive := false) -> void:
     for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
         if mi.mesh == null or mi.skin == null:
             continue
@@ -22,8 +22,10 @@ static func recolor(model: Node3D) -> void:
                 "Vest_Tan":
                     material.albedo_color = Color(0.3, 0.34, 0.27)
                 "Skin_Brown":
-                    material.albedo_color = Color(0.58, 0.66, 0.55)   # palidez verdosa
+                    material.albedo_color = Color(0.74, 0.76, 0.72) if alive else Color(0.58, 0.66, 0.55)   # moribundo: gris; infectado: verdoso
                 "Eye":
+                    if alive:
+                        continue   # moribundo: ojos normales (lechosos solo tras turn())
                     material.albedo_color = Color(0.95, 0.92, 0.72)   # ojo lechoso
                 "Belt":
                     material.albedo_color = Color(0.86, 0.84, 0.76)   # cinturón blanco

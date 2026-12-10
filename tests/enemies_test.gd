@@ -28,6 +28,7 @@ func _run() -> void:
     await _wounds_cap()
     await _blood_pool()
     await _hurt_state()
+    await _dying()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
@@ -509,6 +510,107 @@ func _hurt_state() -> void:
     _check(headshot.state == Infected.State.STAGGER and headshot._stagger_anim == "Hit_Head", "cabeza: un tiro sin matar lo echa atrás con Hit_Head")
     _check(absf(headshot._daze_hold - 0.8) < 0.001, "cabeza: queda tambaleando 0,8 s")
     headshot.queue_free()
+    victim.queue_free()
+    ground.queue_free()
+    await _frames(2)
+
+
+## Moribundo con el componente «Survivor» (dying_survivor.gd) como lo arma roomkit.dying().
+func _spawn_dying(survivor_id: String, at: Vector3, rise_after: float, rise_flag := "", pose := "lying") -> Infected:
+    var infected := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+    infected.start_state = "dying"
+    infected.corpse_pose = pose
+    var survivor := Node3D.new()
+    survivor.set_script(load("res://actors/enemies/dying_survivor.gd"))
+    survivor.name = "Survivor"
+    survivor.set("survivor_id", survivor_id)
+    survivor.set("lines", PackedStringArray(["Isabella: hola"]))
+    survivor.set("death_lines", PackedStringArray(["Isabella: ¿Cabo?"]))
+    survivor.set("gives_item", "ammo_9mm")
+    survivor.set("gives_amount", 15)
+    survivor.set("gives_flag", "test:gave_" + survivor_id)
+    survivor.set("rise_after_s", rise_after)
+    survivor.set("rise_flag", rise_flag)
+    infected.add_child(survivor)
+    stage.add_child(infected)
+    infected.global_position = at
+    return infected
+
+
+## Moribundos (S5): sin daño antes de hablar, entrega el ítem una sola vez, rise_flag solo cuenta si ya habló, se levanta y
+## persigue, y al recargar la sala aparece tirado.
+func _dying() -> void:
+    GameState.new_game()
+    for old: Node in stage.get_children():
+        old.queue_free()
+    await _frames(2)
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var ground_shape := CollisionShape3D.new()
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(60, 1, 60)
+    ground_shape.shape = ground_box
+    ground_shape.position = ORIGIN + Vector3(0, -0.5, 0)
+    ground.add_child(ground_shape)
+    stage.add_child(ground)
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = ORIGIN + Vector3(6.0, 0.05, 0.0)
+    for flag in ["rise_test", "talked:tst", "dying_gave:tst", "talked:tre", "dying_gave:tre"]:
+        GameState.flags.erase(flag)
+    var ammo := load("res://data/items/ammo_9mm.tres") as ItemData
+    var dying := _spawn_dying("tst", ORIGIN + Vector3(0, 0.05, 0), 1.2, "rise_test")
+    await _frames(4)
+    var survivor: Node = dying.get_node("Survivor")
+    _check(dying.state == Infected.State.DYING and not dying.is_in_group("enemies") and dying.collision_layer == 0,
+        "moribundo: empieza en DYING, fuera del grupo de enemigos y sin hurtbox")
+    var health_before := dying.health
+    dying.take_hit(5, ORIGIN + Vector3(0, 1.2, 3), ORIGIN + Vector3(0, 1.2, 0), 1.0)
+    _check(dying.health == health_before and dying.state == Infected.State.DYING, "moribundo: no recibe daño antes de hablar")
+    _check(survivor.can_interact() and survivor.prompt == "HABLAR", "moribundo: se puede HABLAR")
+    # rise_flag sin haber hablado no lo levanta.
+    GameState.set_flag("rise_test")
+    await _seconds(0.7)
+    _check(dying.state == Infected.State.DYING, "moribundo: rise_flag sin haber hablado no lo levanta")
+    var ammo_before := GameState.inventory.count_of(ammo)
+    await survivor.interact(null)
+    _check(GameState.inventory.count_of(ammo) == ammo_before + 15, "moribundo: hablar entrega el ítem (+15)")
+    _check(GameState.has_flag("test:gave_tst") and GameState.has_flag("talked:tst"), "moribundo: marca gives_flag y talked:<id>")
+    await survivor.interact(null)
+    _check(GameState.inventory.count_of(ammo) == ammo_before + 15, "moribundo: el ítem se entrega una sola vez")
+    # Ya habló y el rise_flag existe: se levanta enseguida y persigue.
+    await _seconds(0.5)
+    _check(dying.state == Infected.State.RISING and dying.is_in_group("enemies") and dying.collision_layer == 8,
+        "moribundo: con haber hablado, rise_flag lo levanta (RISING, de nuevo enemigo)")
+    for i in 600:
+        await _frames(1)
+        if dying.state == Infected.State.CHASE:
+            break
+    _check(dying.state == Infected.State.CHASE, "moribundo: tras la levantada persigue")
+    var start_x := dying.global_position.x
+    await _seconds(1.5)
+    _check(dying.global_position.x > start_x + 0.4, "moribundo: camina hacia Isabella")
+    dying.queue_free()
+    # Sin rise_flag: se levanta solo tras rise_after_s.
+    GameState.flags.erase("rise_test")
+    var timed := _spawn_dying("tre", ORIGIN + Vector3(-4, 0.05, 6), 1.0)
+    await _frames(3)
+    await timed.get_node("Survivor").interact(null)
+    _check(timed.state == Infected.State.DYING, "moribundo: tras hablar sigue tirado hasta que pasa el tiempo")
+    await _seconds(1.4)
+    _check(timed.state == Infected.State.RISING or timed.state == Infected.State.CHASE, "moribundo: pasado rise_after_s se levanta")
+    timed.queue_free()
+    # Recarga de la sala: con talked:<id> aparece como infectado tirado (LYING); sin haber hablado sigue moribundo.
+    var reloaded := _spawn_dying("tre", ORIGIN + Vector3(-4, 0.05, -6), 20.0)
+    await _frames(3)
+    _check(reloaded.state == Infected.State.LYING, "moribundo: al recargar la sala, si ya habló aparece tirado (LYING)")
+    reloaded.queue_free()
+    var fresh := _spawn_dying("nuevo", ORIGIN + Vector3(-8, 0.05, -6), 20.0)
+    await _frames(3)
+    _check(fresh.state == Infected.State.DYING, "moribundo: si no habló sigue moribundo al recargar")
+    fresh.queue_free()
+    for flag in ["rise_test", "talked:tst", "dying_gave:tst", "talked:tre", "dying_gave:tre", "test:gave_tst", "test:gave_tre"]:
+        GameState.flags.erase(flag)
     victim.queue_free()
     ground.queue_free()
     await _frames(2)

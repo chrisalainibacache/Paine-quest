@@ -79,10 +79,11 @@ func _ready() -> void:
 
 
 ## Reproduce un sonido. Con posición suena en 3D; sin ella, plano.
-static func play(sound: String, at: Variant = null, volume_db: float = 0.0, pitch_jitter: float = 0.06) -> void:
+## `pitch` multiplica el tono (1,0 = normal): sirve para reutilizar una muestra más aguda o más grave.
+static func play(sound: String, at: Variant = null, volume_db: float = 0.0, pitch_jitter: float = 0.06, pitch: float = 1.0) -> void:
     _play_counts[sound] = int(_play_counts.get(sound, 0)) + 1
     if _instance:
-        _instance._play(sound, at, volume_db, pitch_jitter)
+        _instance._play(sound, at, volume_db, pitch_jitter, pitch)
 
 
 ## Espía determinista para pruebas: cuenta solicitudes aunque falte el reproductor.
@@ -94,11 +95,11 @@ static func reset_play_counts() -> void:
     _play_counts.clear()
 
 
-func _play(sound: String, at: Variant, volume_db: float, pitch_jitter: float) -> void:
+func _play(sound: String, at: Variant, volume_db: float, pitch_jitter: float, pitch_mul: float = 1.0) -> void:
     var stream := _stream_for(sound)
     if stream == null:
         return
-    var pitch := 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+    var pitch := (1.0 + randf_range(-pitch_jitter, pitch_jitter)) * pitch_mul
     var bus := "Ui" if sound in ["menu", "page", "typewriter"] else "Sfx"
     if at is Vector3:
         var p3 := _players_3d[_next_3d]

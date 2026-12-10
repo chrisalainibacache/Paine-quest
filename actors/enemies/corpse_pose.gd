@@ -40,6 +40,33 @@ static func sit_wall(skeleton: Skeleton3D, model: Node3D) -> void:
     _aim(skeleton, to_model, "LeftLowerArm", "LeftHand", Vector3(0.45, -0.85, 0.15))
 
 
+## «sit_seat»: sentado en un asiento de coche (pelvis a la altura de la banca), torso casi erguido con la cabeza caída, muslos
+## hacia adelante, pantorrillas hacia abajo y las manos sobre el regazo. `seat_height` = altura de la banca más media pelvis.
+static func sit_seat(skeleton: Skeleton3D, model: Node3D, seat_height := 0.56) -> void:
+    skeleton.reset_bone_poses()
+    var to_model := model.global_transform.affine_inverse() * skeleton.global_transform
+    var hips := skeleton.find_bone("Hips")
+    if hips < 0:
+        return
+    var hips_model := to_model * skeleton.get_bone_global_pose(hips).origin
+    var target_skel := to_model.affine_inverse() * Vector3(hips_model.x, seat_height, hips_model.z)
+    var parent := skeleton.get_bone_parent(hips)
+    var parent_pose := skeleton.get_bone_global_pose(parent) if parent >= 0 else Transform3D.IDENTITY
+    skeleton.set_bone_pose_position(hips, parent_pose.affine_inverse() * target_skel)
+    _aim(skeleton, to_model, "Spine", "Chest", Vector3(0.04, 1.0, 0.10))
+    _aim(skeleton, to_model, "Neck", "Head", Vector3(0.10, 0.92, 0.38))
+    _aim(skeleton, to_model, "LeftUpperLeg", "LeftLowerLeg", Vector3(0.16, -0.03, 1.0))
+    _aim(skeleton, to_model, "LeftLowerLeg", "LeftFoot", Vector3(0.06, -1.0, 0.12))
+    _aim(skeleton, to_model, "LeftFoot", "LeftToes", Vector3(0.05, -0.15, 1.0))
+    _aim(skeleton, to_model, "RightUpperLeg", "RightLowerLeg", Vector3(-0.16, -0.03, 1.0))
+    _aim(skeleton, to_model, "RightLowerLeg", "RightFoot", Vector3(-0.06, -1.0, 0.12))
+    _aim(skeleton, to_model, "RightFoot", "RightToes", Vector3(-0.05, -0.15, 1.0))
+    _aim(skeleton, to_model, "RightUpperArm", "RightLowerArm", Vector3(-0.15, -0.95, 0.2))
+    _aim(skeleton, to_model, "RightLowerArm", "RightHand", Vector3(-0.35, -0.25, 0.9))
+    _aim(skeleton, to_model, "LeftUpperArm", "LeftLowerArm", Vector3(0.15, -0.95, 0.2))
+    _aim(skeleton, to_model, "LeftLowerArm", "LeftHand", Vector3(0.35, -0.25, 0.9))
+
+
 ## Gira el hueso por el camino más corto hasta que su hijo quede en la dirección `desired` (espacio del modelo).
 static func _aim(skeleton: Skeleton3D, to_model: Transform3D, bone_name: String, child_name: String, desired: Vector3) -> void:
     var bone := skeleton.find_bone(bone_name)
@@ -69,7 +96,8 @@ const SPLAT := [6, 7]
 ## Remata el cadáver sentado: rostro de infectado, mordidas con chorreras, salpicaduras, charco y manchón en la pared.
 ## Las heridas del cuerpo van en un shader de proyección (material_overlay) porque Compatibility no dibuja Decals; el
 ## charco y el manchón son planos pegados al suelo y a la pared. Va diferido: el esqueleto ya está en el árbol y posado.
-static func dress_sitting(zombie: Node3D, skeleton: Skeleton3D) -> void:
+## Con `alive` (moribundo que todavía habla) no se pone el rostro de infectado ni la mordida de la cabeza, ni ojos lechosos.
+static func dress_sitting(zombie: Node3D, skeleton: Skeleton3D, alive := false) -> void:
     if not is_instance_valid(zombie) or not zombie.is_inside_tree():
         return
     var model := zombie.get("model") as Node3D
@@ -86,8 +114,9 @@ static func dress_sitting(zombie: Node3D, skeleton: Skeleton3D) -> void:
         var top := skeleton.find_bone("HeadTop_End")
         if top >= 0:
             centre = head_pose.origin.lerp((skeleton.global_transform * skeleton.get_bone_global_pose(top)).origin, 0.45)
-        stamps.append([centre, face_forward, FACE, 0.27, 0.95])
-        stamps.append([centre + side * 0.06, (side + face_forward * 0.3).normalized(), BITE[1], 0.13, 0.9])
+        if not alive:
+            stamps.append([centre, face_forward, FACE, 0.27, 0.95])
+            stamps.append([centre + side * 0.06, (side + face_forward * 0.3).normalized(), BITE[1], 0.13, 0.9])
     var spots := [
         ["Neck", forward * 0.06 + side * 0.03, (forward + side * 0.5).normalized(), BITE[0], 0.17, 1.0],
         ["Neck", forward * 0.07 + Vector3.DOWN * 0.1, forward, STREAK[0], 0.3, 0.9],
@@ -109,8 +138,12 @@ static func dress_sitting(zombie: Node3D, skeleton: Skeleton3D) -> void:
             var at := (skeleton.global_transform * skeleton.get_bone_global_pose(bone)).origin + (spot[1] as Vector3)
             stamps.append([at, spot[2], spot[3], spot[4], spot[5]])
     _paint_body(model, stamps)
-    GEAR.recolor(model)
+    GEAR.recolor(model, alive)
+    var children_before := zombie.get_child_count()
     GEAR.attach(zombie, skeleton, forward, side)
+    # El equipo cuelga del nodo en posición de mundo: se marca para quitarlo si el moribundo se levanta (turn()).
+    for index in range(children_before, zombie.get_child_count()):
+        zombie.get_child(index).set_meta("sit_gear", true)
     var parent := zombie.get_parent()
     # Charco bajo y delante del cuerpo.
     _flat_stain(parent, zombie.global_position + forward * 0.4 + side * 0.1 + Vector3(0, 0.012, 0), Vector3.UP, 1.5, SPLAT[1], 0.95)

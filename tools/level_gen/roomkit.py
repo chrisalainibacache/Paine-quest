@@ -32,6 +32,33 @@ def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag
     s.node(name, "Node3D", ".", **p)
 
 
+def add_flag_zone(s, name, center, size, flag):
+    """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag`. Sirve con un Scene suelto o con un Kit."""
+    s.node(name, "Area3D", ".", position=v3(center), script=s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag)
+    s.node("Zone", "CollisionShape3D", name, shape=s.subres("BoxShape3D", {"size": v3(size)}))
+
+
+def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", requires_flag="",
+               cloth=None, briefcase=False, speed=4.5, after_pitch=1.0):
+    """Persona viva que cruza corriendo (levels/kit/fleeing_survivor.gd). Va en «Interactables» para dibujarse en vivo aunque la sala tenga
+    fondo prerenderizado. `points`: recorrido en coordenadas de la sala (el último, fuera de cámara). `cloth`: {material: (r, g, b)}."""
+    q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+    arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
+    p = {"position": v3(points[0]), "script": s.res("res://levels/kit/fleeing_survivor.gd", "Script"), "kind": '"%s"' % kind,
+         "points": "PackedVector3Array(%s)" % ", ".join(", ".join(fmt(c) for c in pt) for pt in points),
+         "lines": arr(lines), "trigger_flag": '"%s"' % trigger_flag, "once_flag": '"%s"' % once_flag, "speed": fmt(float(speed))}
+    if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
+    if after_sfx: p["after_sfx"] = '"%s"' % after_sfx
+    if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
+    if after_lines: p["after_lines"] = arr(after_lines)
+    if chaser_flag: p["chaser_flag"] = '"%s"' % chaser_flag
+    if briefcase: p["briefcase"] = "true"
+    if cloth:
+        p["cloth_names"] = arr(list(cloth.keys()))
+        p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(c) for c in rgb) for rgb in cloth.values())
+    s.node(name, "Node3D", "Interactables", **p)
+
+
 class Kit:
     def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
         self.s = Scene()
@@ -305,6 +332,21 @@ class Kit:
         if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
+    def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
+              rise_after_s=20.0, rise_flag="", wound_bones=()):
+        """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
+        «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat. La pista de Leo va aparte (hide_if='talked:<id>')."""
+        self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
+        q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
+        p = {"script": self.s.res("res://actors/enemies/dying_survivor.gd", "Script"), "survivor_id": '"%s"' % survivor_id,
+             "lines": arr(lines), "death_lines": arr(death_lines), "rise_after_s": fmt(float(rise_after_s))}
+        if gives_item: p["gives_item"] = '"%s"' % gives_item; p["gives_amount"] = str(int(gives_amount) or 1)
+        if gives_flag: p["gives_flag"] = '"%s"' % gives_flag
+        if rise_flag: p["rise_flag"] = '"%s"' % rise_flag
+        if wound_bones: p["wound_bones"] = arr(wound_bones)
+        self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
+
     # --- Cámaras y apariciones
     def camera(self, name, zone_center, zone_size, cam_pos, target, fov=60.0, priority=0):
         self.group("Cameras")
@@ -406,8 +448,13 @@ class Kit:
 
     def flag_zone(self, name, center, size, flag):
         """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag` (dispara infectados con appear_flag)."""
-        self.s.node(name, "Area3D", ".", position=v3(center), script=self.s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag)
-        self.s.node("Zone", "CollisionShape3D", name, shape=self.s.subres("BoxShape3D", {"size": v3(size)}))
+        add_flag_zone(self.s, name, center, size, flag)
+
+    def runner(self, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", **extra):
+        """Gente viva que huye (fleeing_survivor.gd): aparece en points[0] al existir `trigger_flag`, cruza corriendo gritando `lines` (subtítulos
+        que no bloquean) y desaparece en el último punto (fuera de cámara). Ver add_runner para requires_flag, cloth, briefcase, speed."""
+        self.group("Interactables")
+        add_runner(self.s, name, kind, points, lines, trigger_flag, once_flag, after_sfx, after_lines, chaser_flag, **extra)
 
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)

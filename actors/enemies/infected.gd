@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 signal died(infected: Infected)
 
-enum State { IDLE, FEEDING, LYING, RISING, CHASE, ATTACK, STAGGER, DEAD, THROW, CHARGE }
+enum State { IDLE, FEEDING, LYING, RISING, CHASE, ATTACK, STAGGER, DEAD, THROW, CHARGE, DYING }
 
 const ANIMATIONS := preload("res://actors/enemies/infected_animations.res")
 const SKULL_KIT := preload("res://actors/enemies/infected_skull_kit.gd")
@@ -86,9 +86,11 @@ const LYING_WAKE_RANGE := 3.2
 const FEEDING_WAKE_RANGE := 4.0
 
 @export var data: EnemyData = preload("res://data/enemies/infected.tres")
-@export_enum("idle", "feeding", "lying", "corpse") var start_state: String = "idle"
+## «dying» = mordido que todavía habla (ver dying_survivor.gd, nodo hijo «Survivor»): sin ataque, sin daño, respira y tose;
+## después de hablar muere y se levanta con turn().
+@export_enum("idle", "feeding", "lying", "corpse", "dying") var start_state: String = "idle"
 ## Pose del cadáver decorativo (start_state «corpse»): tendido (muerte normal) o sentado contra la pared.
-@export_enum("lying", "sit_wall") var corpse_pose: String = "lying"
+@export_enum("lying", "sit_wall", "sit_seat") var corpse_pose: String = "lying"
 ## Solo aparece si esta bandera de GameState ya existe (p. ej. "found:pistol").
 @export var requires_flag: String = ""
 ## Emboscada en vivo: si no está vacía, empieza oculto, sin colisión ni procesos hasta que
@@ -130,6 +132,8 @@ var _rise: Node
 var _hurt: Node
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
+## Componente del moribundo (nodo hijo «Survivor»), si lo hay.
+var _survivor: Node
 
 
 func _ready() -> void:
@@ -205,6 +209,13 @@ func _ready() -> void:
     _groan_timer = randf_range(2.0, 6.0)
     if start_state == "corpse" or GameState.has_flag(_dead_flag()):
         _lie_dead()
+        return
+    _survivor = get_node_or_null("Survivor")
+    if start_state == "dying" and _survivor != null:
+        if _survivor.has_talked():
+            _enter(State.LYING)   # ya habló y pasó el tiempo: se hace el muerto y se levanta al acercarse
+        else:
+            _enter_dying()
         return
     if not appear_flag.is_empty():
         if GameState.has_flag(appear_flag):
@@ -333,7 +344,7 @@ func get_aim_point() -> Vector3:
 
 
 func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_chance: float) -> void:
-    if state == State.DEAD:
+    if state == State.DEAD or state == State.DYING:
         return
     if _stun_extra > 0.0:
         damage *= 2  # aturdido tras chocar: punto débil
@@ -564,6 +575,40 @@ func _resolve_charge_collisions() -> void:
         Sfx.play("creature_door_smash", global_position + Vector3.UP, 2.0, 0.05)
         _enter(State.STAGGER)
         return
+
+
+## Moribundo: sin colisión de disparo ni de cuerpo, fuera del grupo de enemigos (nadie lo apunta) y quieto en su pose.
+func _enter_dying() -> void:
+    state = State.DYING
+    _state_time = 0.0
+    remove_from_group("enemies")
+    collision_layer = 0
+    collision_mask = 1
+    var posed := _skeleton_of_model()
+    _anim.stop()
+    if posed != null and corpse_pose == "sit_wall":
+        CORPSE_POSE.sit_wall(posed, model)
+        CORPSE_POSE.dress_sitting.call_deferred(self, posed, true)
+    elif posed != null and corpse_pose == "sit_seat":
+        CORPSE_POSE.sit_seat(posed, model)
+    else:
+        _anim.play("z/Death01")
+        _anim.seek(_anim_length("Death01"), true)
+        _anim.pause()
+    _survivor.begin(self, posed)
+
+
+## El moribundo muere y se transforma: se levanta con la caída torpe de Z10 (RISING) y persigue a Isabella.
+func turn() -> void:
+    if state != State.DYING:
+        return
+    _survivor.finish()
+    add_to_group("enemies")
+    collision_layer = 8
+    collision_mask = 1 | 2
+    InfectedGore.dress(self)   # quita las manchas de la pose sentada
+    Sfx.play("groan", global_position + Vector3.UP * 1.0, -2.0, 0.1)
+    _enter(State.RISING)
 
 
 func _die() -> void:
