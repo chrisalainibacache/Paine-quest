@@ -55,7 +55,7 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
     if briefcase: p["briefcase"] = "true"
     if cloth:
         p["cloth_names"] = arr(list(cloth.keys()))
-        p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(c) for c in rgb) for rgb in cloth.values())
+        p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
     s.node(name, "Node3D", "Interactables", **p)
 
 
@@ -320,7 +320,7 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
@@ -330,6 +330,9 @@ class Kit:
         if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
         if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
+        if cloth:   # {material: (r, g, b)}: ropa de un color propio (actors/enemies/cloth_tint.gd)
+            p["cloth_names"] = "PackedStringArray(%s)" % ", ".join('"%s"' % n for n in cloth)
+            p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",

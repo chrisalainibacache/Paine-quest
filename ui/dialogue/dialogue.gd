@@ -63,6 +63,12 @@ static func say(lines: Variant) -> void:
         Diag.log("say: NO HAY Dialogue")
 
 
+## Subtítulos que NO pausan el juego ni bloquean a Isabella (gritos de gente que huye): cada línea se ve SHOUT_SECONDS abajo.
+static func shout(lines: Variant) -> void:
+    if _instance:
+        _instance._shout(lines)
+
+
 static func ask(question: String, options: Array) -> int:
     if _instance == null:
         return -1
@@ -96,6 +102,50 @@ func _say(lines: Variant) -> void:
         await _advanced
     box.visible = false
     _end()
+
+
+const SHOUT_SECONDS := 2.2
+var _shout_label: Label
+var _shout_token := 0
+
+
+func _shout(lines: Variant) -> void:
+    if _shout_label == null:
+        _shout_label = Label.new()
+        _shout_label.name = "Shout"
+        _shout_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _shout_label.anchor_left = 0.15
+        _shout_label.anchor_right = 0.85
+        _shout_label.anchor_top = 0.74
+        _shout_label.anchor_bottom = 0.86
+        _shout_label.offset_left = 0.0
+        _shout_label.offset_right = 0.0
+        _shout_label.offset_top = 0.0
+        _shout_label.offset_bottom = 0.0
+        _shout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _shout_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        _shout_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        _shout_label.add_theme_font_size_override("font_size", 30)
+        _shout_label.add_theme_constant_override("outline_size", 8)
+        _shout_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+        _shout_label.visible = false
+        add_child(_shout_label)
+    _shout_token += 1
+    var token := _shout_token
+    for line: String in lines:
+        if token != _shout_token:
+            return   # otro grito lo reemplazó
+        var color := TEXT_COLOR
+        for who: String in SPEAKERS:
+            if line.begins_with(who + ": "):
+                color = SPEAKERS[who]
+                break
+        _shout_label.add_theme_color_override("font_color", color)
+        _shout_label.text = line
+        _shout_label.visible = not box.visible
+        await get_tree().create_timer(SHOUT_SECONDS, true).timeout
+    if token == _shout_token:
+        _shout_label.visible = false
 
 
 func _ask(question: String, options: Array) -> int:
@@ -278,6 +328,8 @@ var _invisible_time := 0.0
 
 
 func _process(delta: float) -> void:
+    if _shout_label != null and box.visible and _shout_label.visible:
+        _shout_label.visible = false   # un diálogo de verdad tapa el subtítulo
     _watch_invisible(delta)
     _grace = maxf(_grace - delta, 0.0)
     if box.visible and _reveal < 1.0:

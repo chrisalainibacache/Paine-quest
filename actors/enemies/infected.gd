@@ -19,6 +19,7 @@ const STAIN_SCENE := preload("res://levels/kit/props/stain.tscn")
 const CORPSE_POSE := preload("res://actors/enemies/corpse_pose.gd")
 const RISE := preload("res://actors/enemies/infected_rise.gd")
 const HURT := preload("res://actors/enemies/infected_hurt.gd")
+const CLOTH := preload("res://actors/enemies/cloth_tint.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -90,12 +91,15 @@ const FEEDING_WAKE_RANGE := 4.0
 ## después de hablar muere y se levanta con turn().
 @export_enum("idle", "feeding", "lying", "corpse", "dying") var start_state: String = "idle"
 ## Pose del cadáver decorativo (start_state «corpse»): tendido (muerte normal) o sentado contra la pared.
-@export_enum("lying", "sit_wall", "sit_seat") var corpse_pose: String = "lying"
+@export_enum("lying", "sit_wall", "sit_seat", "prone") var corpse_pose: String = "lying"
 ## Solo aparece si esta bandera de GameState ya existe (p. ej. "found:pistol").
 @export var requires_flag: String = ""
 ## Emboscada en vivo: si no está vacía, empieza oculto, sin colisión ni procesos hasta que
 ## exista esta bandera; entonces aparece en su sitio, en CHASE, con un gruñido.
 @export var appear_flag: String = ""
+## Ropa de un color propio (material del modelo -> color; listas paralelas): chaqueta de Hernán, abrigo rojo de su esposa.
+@export var cloth_names: PackedStringArray = []
+@export var cloth_colors: PackedColorArray = []
 
 var health := 1
 var state := State.IDLE
@@ -168,6 +172,8 @@ func _ready() -> void:
     if modern:
         _enable_specular()
     _vary_look()
+    if not cloth_names.is_empty():
+        CLOTH.apply(model, cloth_names, cloth_colors)
     InfectedGore.dress(self)  # GORE: manchas de sangre propias de este infectado
     if data.helmet and not "/vinish/" in model.scene_file_path:   # el soldado nuevo ya trae casco
         var gear_skeleton := _find_model_skeleton(model)
@@ -640,6 +646,10 @@ func _lie_dead() -> void:
     _anim.play("z/Death01")
     _anim.seek(_anim_length("Death01"), true)
     _anim.pause()
+    if corpse_pose == "prone":
+        # Death01 termina boca arriba: se gira el modelo 180° sobre el eje cabeza-pies (Z del modelo) para dejarlo boca abajo.
+        model.rotate_object_local(Vector3.BACK, PI)
+        model.position.y += 0.22
     _spawn_stain.call_deferred()
 
 

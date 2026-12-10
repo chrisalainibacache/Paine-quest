@@ -115,6 +115,7 @@ func _run() -> void:
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     await _story_beats()
+    await _fleeing_survivors(player)
     await _pickup_and_note(player)
     await _backpack_menu(player)
     await _doors_and_rooms(player)
@@ -1595,3 +1596,50 @@ func _leo_hint_levels() -> void:
     _check(GameState.progress_revision == revision + 1,
         "P12: leer un documento reinicia el contador de progreso")
     GameState.flags.erase("read:p12_progress_test")
+
+
+## Gente que huye (S5): espera la bandera, corre, desaparece, marca once_flag, no vuelve al recargar y no bloquea el control.
+func _fleeing_survivors(player: Player) -> void:
+    for flag in ["test:run_go", "test:run_done", "test:run_chaser"]:
+        GameState.flags.erase(flag)
+    var make := func() -> Node3D:
+        var runner := Node3D.new()
+        runner.set_script(load("res://levels/kit/fleeing_survivor.gd"))
+        runner.set("kind", "office_worker")
+        runner.set("points", PackedVector3Array([Vector3(6, 0.05, 1), Vector3(2, 0.05, 1), Vector3(-2, 0.05, 1)]))
+        runner.set("lines", PackedStringArray(["¡Sal de aquí, niña!"]))
+        runner.set("trigger_flag", "test:run_go")
+        runner.set("once_flag", "test:run_done")
+        runner.set("chaser_flag", "test:run_chaser")
+        runner.set("after_lines", PackedStringArray(["Leo: No lo sigas, Isabella."]))
+        runner.set("briefcase", true)
+        runner.set("cloth_names", PackedStringArray(["Suit"]))
+        runner.set("cloth_colors", PackedColorArray([Color(0.4, 0.4, 0.43)]))
+        main.room.add_child(runner)
+        return runner
+    var runner: Node3D = make.call()
+    await _frames(5)
+    _check(not runner.visible and not runner.running, "huye: sin la bandera no aparece")
+    _check(runner.find_children("*", "CollisionObject3D", true, false).is_empty(), "huye: sin colisión (no estorba a Isabella)")
+    var locked_before := player.controls_locked
+    GameState.set_flag("test:run_go")
+    await _seconds(0.7)
+    _check(runner.visible and runner.running, "huye: con la bandera aparece y corre")
+    var x_first: float = runner.position.x
+    await _seconds(0.3)
+    _check(runner.position.x < x_first - 0.8, "huye: avanza por el recorrido (%.2f -> %.2f)" % [x_first, runner.position.x])
+    _check(not Dialogue.is_open() and not paused and player.controls_locked == locked_before,
+        "huye: gritar no pausa el juego ni bloquea el control")
+    _check(Dialogue._instance._shout_label != null and Dialogue._instance._shout_label.text.begins_with("¡Sal"), "huye: el grito sale como subtítulo")
+    await _seconds(3.0)
+    _check(runner.finished and not runner.visible, "huye: al llegar al último punto desaparece")
+    _check(GameState.has_flag("test:run_done"), "huye: marca once_flag")
+    await _seconds(1.5)
+    _check(GameState.has_flag("test:run_chaser"), "huye: 2 s después de salir marca chaser_flag")
+    runner.queue_free()
+    var again: Node3D = make.call()
+    await _seconds(0.7)
+    _check(again.finished and not again.visible and not again.running, "huye: no vuelve a correr al recargar la sala")
+    again.queue_free()
+    for flag in ["test:run_go", "test:run_done", "test:run_chaser"]:
+        GameState.flags.erase(flag)

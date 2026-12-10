@@ -59,7 +59,7 @@ for path in sorted(glob.glob(ROOT + "/levels/*/*.tscn")):
             if base in NEEDED_TYPE and NEEDED_TYPE[base] != ptype:
                 wrong_type.append("%s usa %s (tipo %d; %s necesita %d)" % (where, pid, ptype, base, NEEDED_TYPE[base]))
             produce["puzzle:%s:code_solved" % pid if ptype == 0 else "puzzle:%s:container_searched" % pid if ptype == 3 else "puzzle:%s:solved" % pid].append(where)
-        for key in ("sets_flag", "done_flag"):
+        for key in ("sets_flag", "done_flag", "chaser_flag", "once_flag"):
             if key in p:
                 for s_ in strs(p[key]):
                     produce[s_].append(where)
