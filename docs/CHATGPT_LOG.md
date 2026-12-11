@@ -1,3 +1,11 @@
+### 2026-12-11 — Propuesta de comportamiento autónomo de Isabella y revisión de Leo (rama: chatgpt/isabella-autonomia)
+- **Qué hice:** Documenté una capa de animaciones de reposo y miradas contextuales para Isabella, separada del movimiento. Revisé los sistemas actuales y registré que Leo ya tiene reposo, miradas, alertas, pistas escalonadas y pelaje gris plomo atigrado; la propuesta evita duplicarlos.
+- **Archivos tocados:** docs/PROPUESTA_ISABELLA_AUTONOMIA.md, docs/CHATGPT_LOG.md.
+- **Pruebas:** No ejecutadas; entrega de diseño/documentación, sin código ni escenas modificadas.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; no hay cambios jugables.
+- **Dudas / decisiones que necesito:** Ninguna para la auditoría inicial de animaciones y huesos.
+- **Estado:** EN REVISIÓN.
+
 ### 2026-11-26 — P15: remodelación del capítulo 1 (en curso, PR #25)
 
 - **Rama:** `chatgpt/P15-cap1`, creada desde `main`; no se modificó `main`.
