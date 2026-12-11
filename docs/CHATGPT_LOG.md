@@ -1,3 +1,12 @@
+### 2026-12-11 — Sincronización de escena de inventario con su generador (rama: chatgpt/fix-inventory-sync)
+
+- **Diagnóstico:** El workflow de PR #43 fallaba en el paso «Los .tscn coinciden con sus generadores (.py)». El log confirmó que `tools/level_gen/regenerar_todo.sh` solo modificaba `ui/inventory/inventory_menu.tscn`. La diferencia estaba en la pestaña MAPA: faltaban el título y la leyenda definidos por `tools/level_gen/inventory.py`, y la escena tenía dimensiones antiguas.
+- **Cambio:** Sincronicé la escena de UI con la estructura y dimensiones declaradas por el generador. No modifiqué el generador, salas, movimiento, controles ni cámaras.
+- **Archivos tocados:** `ui/inventory/inventory_menu.tscn`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Pendiente CI del PR hijo; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que CI termine.
+- **Estado:** EN VALIDACIÓN — no fusionar hasta que el paso de sincronía, las 3 pruebas automáticas, auditoría y APK de desarrollo terminen correctamente.
+
 ### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
 - **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.
