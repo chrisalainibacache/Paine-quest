@@ -22,7 +22,7 @@ func _run() -> void:
     Input.action_press(&"move_left", 1.0)
     await _seconds(1.0)
     _check(player.global_position.distance_to(start) > 1.5, "Isabella trota con el stick a fondo (avanzó %.2f m)" % player.global_position.distance_to(start))
-    _check(player.get_current_animation() == "Jog", "animación de trote (está: %s)" % player.get_current_animation())
+    _check(player.get_current_animation() == Player.JOG_CLIP, "animación de trote (está: %s)" % player.get_current_animation())
     Input.action_release(&"move_left")
     await _seconds(0.3)
     _check(player.get_current_animation() == "Idle", "vuelve a Idle al soltar")
@@ -53,9 +53,36 @@ func _run() -> void:
     var expected := -Player._flat_basis(player._camera.global_basis).z
     Input.action_press(&"move_forward", 1.0)
     await _seconds(0.1)
+    # M1: Isabella avanza hacia donde mira el cuerpo, así que la dirección nueva se ve en la base de referencia y, cuando el
+    # cuerpo termina de girar, en la velocidad.
+    _check((-player._reference.z).dot(expected) > 0.95, "al corregir el stick, se usa la cámara nueva")
+    await _seconds(0.6)
     var now := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
-    _check(now.dot(expected) > 0.95, "al corregir el stick, se usa la cámara nueva")
+    _check(now.dot(expected) > 0.95, "al corregir el stick, el cuerpo gira y avanza hacia la cámara nueva")
     Input.action_release(&"move_forward")
+    await _seconds(0.3)
+
+    # M1: desde quieta, con el stick a 90° del cuerpo, no se desliza de lado: la velocidad sigue siempre hacia donde mira el cuerpo,
+    # y mientras gira va más lenta.
+    player.global_position = Vector3(1.0, 0.05, 2.2)
+    player.reset_motion()
+    player.model.rotation.y = 0.0
+    player.set_camera(cameras[0].get_camera())
+    await _seconds(0.2)
+    var side_start := player.global_position
+    Input.action_press(&"move_right", 1.0)
+    var worst_side := 0.0
+    var first_speed := 0.0
+    for i in 9:
+        await physics_frame
+        var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
+        if flat.length() > 0.05:
+            worst_side = maxf(worst_side, absf(flat.dot(player.get_forward().cross(Vector3.UP))))
+        if i == 3:
+            first_speed = flat.length()
+    Input.action_release(&"move_right")
+    _check(worst_side < 0.05, "M1: con el stick a 90° la velocidad lateral al cuerpo es 0 (%.3f m/s)" % worst_side)
+    _check(first_speed < Player.JOG_SPEED * 0.6, "M1: mientras gira avanza más lento (%.2f m/s)" % first_speed)
     await _seconds(0.3)
 
     # Corte de cámara al cruzar a la otra mitad del andén.

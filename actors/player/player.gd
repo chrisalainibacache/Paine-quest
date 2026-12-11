@@ -11,10 +11,13 @@ signal damaged(amount: int)
 signal died
 
 const WALK_SPEED := 1.5
-const JOG_SPEED := 2.5
-## Velocidad a la que avanza la animación de trote (Mixamo) a ritmo normal:
-## se usa para que los pies no patinen.
-const JOG_NATURAL_SPEED := 1.45
+const JOG_SPEED := 2.7
+## Clip de carrera (UAL Jog_Fwd) y la velocidad que cubre a ritmo normal (medida con tools/measure_stride.gd: 2,44 m/s).
+## A 2,7 m/s el clip va a 1,1× y los pies no patinan ni pedalean (el Jog de Mixamo iba a 1,7×: «trotaba haciendo ejercicio»).
+const JOG_CLIP := "Jog_Fwd"
+const JOG_NATURAL_SPEED := 2.44
+## Con «Peligro» (cojea) el trote baja de este ritmo de clip: se queda en 0,8× como mínimo.
+const JOG_MIN_SCALE := 0.8
 ## Velocidad a la que está hecha la animación de caminar (medida con los pies apoyados: ~1,0 m/s). Con
 ## anim.speed_scale = velocidad / este valor los pies no patinan sobre el suelo.
 const WALK_NATURAL_SPEED := 1.0
@@ -25,6 +28,8 @@ const DECELERATION := 14.0
 const DANGER_SPEED_FACTOR := 0.7
 ## Bajo este empuje del stick camina; sobre él, trota.
 const JOG_THRESHOLD := 0.75
+## Fracción de la velocidad con la que avanza mientras el cuerpo aún está de espaldas al stick.
+const TURN_SPEED_FLOOR := 0.25
 ## Cuánto hay que girar el stick tras un corte para tomar la cámara nueva.
 const RELOCK_ANGLE := deg_to_rad(30.0)
 const TURN_SPEED := 10.0
@@ -252,9 +257,10 @@ func _physics_process(delta: float) -> void:
         if get_condition() == "Peligro":
             target_speed *= DANGER_SPEED_FACTOR
         face_direction(direction, TURN_SPEED * delta)
-
-    if direction != Vector3.ZERO:
-        _move_direction = direction
+        # M1: avanza hacia donde mira el cuerpo, no hacia donde apunta el stick; mientras gira va más lento (no se desliza de lado).
+        var align := maxf(0.0, get_forward().dot(direction))
+        target_speed *= lerpf(TURN_SPEED_FLOOR, 1.0, align * align)
+        _move_direction = get_forward()
     _speed = move_toward(_speed, target_speed, (ACCELERATION if target_speed > _speed else DECELERATION) * delta)
     velocity.x = _move_direction.x * _speed
     velocity.z = _move_direction.z * _speed
@@ -285,7 +291,7 @@ func _update_animation(speed: float, aiming: bool) -> void:
     elif speed < 0.05:
         _play("Idle")
     elif _wants_jog and speed > WALK_SPEED * 0.9:
-        _play("Jog", speed / JOG_NATURAL_SPEED)
+        _play(JOG_CLIP, maxf(speed / JOG_NATURAL_SPEED, JOG_MIN_SCALE))
     else:
         # La velocidad de la animación sigue a la velocidad real: los pies no patinan.
         _play("Walk", maxf(speed / WALK_NATURAL_SPEED, 0.5))
