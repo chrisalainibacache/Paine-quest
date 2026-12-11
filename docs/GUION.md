@@ -61,9 +61,34 @@ ventana encendida de la sala de espera; fundido a negro. Título: **«PAINE — 
 - «Viernes, 23:40. Estación de Paine.»
 - «Mensaje de Paz, 22:10: «Dicen en la tele que esta noche pasa un tren de evacuación por Paine. Súbete con Leo. Te espero en Alameda.»»
 - «No hay nadie. Ni guardia, ni pasajeros. Ni un solo tren en la vía.»
-- «Leo no se despega de mis pies. Ella también lo siente.»
-- «Leo: Tranquila, Isabella. Si no sabes por dónde seguir, quédate quieta un momento y mírame.»
-- «Leo: Yo te llevo. Siempre te he llevado yo.»
+- «Leo no se despega de mis pies. Está alerta, mirando hacia la vía.»
+- «Leo: El tren ya tendría que haber pasado, Isabella. Algo no está bien.»
+
+**Escena breve al acercarse al túnel ferroviario (con franjas negras):**
+- (Leo se detiene y mira hacia la boca del túnel. Isabella sigue su mirada.)
+- Isabella: «¿Qué es eso?»
+- Leo: «Una telaraña… Es enorme.»
+- Isabella: «Cubre casi toda la entrada.»
+- Leo: «No sé qué pasó aquí. No es seguro quedarnos. Sigamos.»
+La telaraña se ve claramente en el encuadre; no aparece ninguna araña ni se revela qué la produjo.
+
+**Encuentros con supervivientes (escenas nuevas; pendientes de implementación):**
+
+**Arturo — andén norte.** Entra corriendo desde el extremo del andén, se detiene y levanta una mano para pedir ayuda. Mira repetidamente hacia la vía.
+- Arturo: «¿Vio a una niña con una chaqueta amarilla? Es mi hija.»
+- Isabella: «No he visto a nadie.»
+- Arturo: «Me llamó desde el tren de las 6:30. Después escuché gritos y se cortó. No aparece entre los que volvieron.»
+- Isabella: «El tren está volcado más adelante.»
+- Arturo: «Entonces voy a buscarla.»
+Arturo sale hacia las vías. Su cadáver posterior en track_north se conserva.
+
+**Hernán — oficina del jefe.** Aparece agitado, se sujeta el brazo y señala hacia el norte.
+- Hernán: «¿Vio a una mujer de abrigo rojo? Es mi esposa. Viajaba en el 6:30.»
+- Isabella: «No la vi.»
+- Hernán: «En Buin cerraron el control militar. Están reuniendo heridos para un tren sanitario, pero nadie me confirma si ella está ahí.»
+- Isabella: «El tren está volcado antes de Linderos.»
+- Hernán: «Entonces tengo que ir a buscarla.»
+Hernán sale hacia las vías. Se conserva su rastro posterior en derailed_train.
 
 **Recorrido (6 salas):**
 1. **Andén norte.** Nota arrugada en la banca (7:50). Balas junto a los cajones. El portón al andén sur tiene candado. Al volver con la pistola llegan dos infectados desde la vía.
@@ -101,6 +126,19 @@ ventana encendida de la sala de espera; fundido a negro. Título: **«PAINE — 
 4. **Costado del convoy.** Infectados entre los vagones. Reja del paso bajo nivel (se abre con la llave).
 5. **Paso bajo nivel.** **Apagón**: Isabella usa la linterna. «Se cortó la luz en todo el paso. / Escucho algo correr al fondo.» Dos infectados rápidos.
 6. **Casa de cambios (sala segura).** Máquina de escribir y nota del maquinista. «El bastidor de cambios. Todas las palancas apuntan al desvío. / Así fue como el maquinista frenó el tren.» Leo: «Ya casi amanece, Isabella… Guarda en la máquina antes de salir. Lo que viene es largo, y quiero que llegues.»
+
+**Encuentro con la muchacha — casa de cambios (sala segura; escena nueva, pendiente de implementación).**
+La muchacha está refugiada junto a la pared. Se incorpora al oír a Isabella y levanta una mano para pedirle que no se acerque demasiado.
+- Muchacha: «No sigas hacia Buin confiando en el control militar.»
+- Isabella: «¿Qué pasó ahí?»
+- Muchacha: «Me marcaron como expuesta, aunque no estaba mordida. Ayudé a un hombre herido y quisieron llevarme con los infectados.»
+- Isabella: «¿Te escapaste?»
+- Muchacha: «Sí. Vi gente sana retenida junto a los enfermos. Eso no era una evacuación.»
+- Isabella: «¿Adónde vas a ir?»
+- Muchacha: «Lejos de Buin. No voy a volver.»
+La muchacha sale por la puerta de servicio hacia el paso bajo nivel. Si la puerta está en el encuadre, se muestra abrir y cerrar; si no, se oyen ambos sonidos. Su destino queda abierto.
+
+**Actuación de los moribundos:** Fuentes (cabo, escopeta) y Rojas (sargento, Mauser) levantan la cabeza para mirar a Isabella y hacen un gesto corto con la mano durante su diálogo. No deben parecer cadáveres inmóviles.
 
 **Pantalla de fin:** «FIN DEL CAPÍTULO 2 — Las vías. El tren de las 6:30 quedó atrás, volcado en el desvío. Isabella y Leo siguen por la vía hacia el norte. Empieza a amanecer. Más allá del río está Buin.»
 

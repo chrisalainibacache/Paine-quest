@@ -1,3 +1,22 @@
+### 2026-12-11 — Aclaración de pausa segura para conversaciones cinematográficas (rama: chatgpt/encuentros-cap1-2, PR: #44)
+
+- **Qué verifiqué:** Revisé `ui/dialogue/dialogue.gd`, `systems/cinematic_guard.gd`, `levels/kit/cinematic.gd`, `systems/scene_loader.gd` y `actors/player/player.gd`. Dialogue ya pausa el SceneTree mediante `_begin()/_end()`, con contador anidado y restauración del estado previo. La cinemática de Skull utiliza otro mecanismo: `CinematicGuard` bloquea controles, activa inmunidad al daño y deshabilita el procesamiento de los nodos del grupo `enemies`.
+- **Decisión técnica:** Las nuevas conversaciones cinematográficas reutilizarán la pausa existente de Dialogue; no crearán una pausa paralela. Solo el actor visual y el controlador de franjas podrán procesar durante la pausa. IA, infectados, hitboxes y lógica de daño nunca usarán `PROCESS_MODE_ALWAYS`. Se añaden pruebas de regresión para daño fuera de pantalla, salto y restauración del estado previo.
+- **Archivos tocados:** `docs/PLAN_ENCUENTROS_CINEMATICOS.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática de los scripts existentes; no ejecuté Godot ni pruebas automáticas en este entorno.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; es una precisión del plan técnico.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN REVISIÓN — plan corregido antes de comenzar la implementación.
+
+### 2026-12-11 — Guion y plan de encuentros cinematográficos (rama: chatgpt/encuentros-cap1-2, PR: pendiente)
+
+- **Qué hice:** Integré la nueva apertura de Leo y la telaraña del túnel; definí los encuentros de Arturo, Hernán y la muchacha en salas sin infectados; añadí gestos para Fuentes y Rojas y la regla de puertas visibles/sonoras. Separé el diseño narrativo de la implementación técnica.
+- **Archivos tocados:** docs/GDD.md, docs/GUION.md, docs/PLAN_ENCUENTROS_CINEMATICOS.md, docs/CHATGPT_LOG.md.
+- **Pruebas:** Solo documentación; no ejecuté Godot en este entorno. Estado de la base: el workflow «APK Android Desarrollo» generó el artefacto correctamente. «Pruebas en PR» #43 falló antes de las pruebas por una desincronización de ui/inventory/inventory_menu.tscn con su generador; hay que corregir esa base antes de considerar validada la APK.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; estos cambios documentan guion y plan. La implementación se hará en fases pequeñas sobre la rama de desarrollo.
+- **Dudas / decisiones que necesito:** Ninguna por ahora. Se conserva la continuidad: Fuentes = cabo/escopeta; Rojas = sargento/Mauser.
+- **Estado:** EN REVISIÓN — guion y arquitectura definidos; implementación pendiente.
+
 ### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
 - **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.
