@@ -112,6 +112,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(20.6, 1, 10.6)
 surface = ExtResource("3_dirt")
+metadata/surface = "dirt"
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -126,6 +127,7 @@ position = Vector3(0, -0.54, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(68, 1, 58)
 surface = ExtResource("3_dirt")
+metadata/surface = "dirt"
 
 [node name="LimitN" type="StaticBody3D" parent="Boundary"]
 position = Vector3(0, 1.5, -5.15)
@@ -880,6 +882,7 @@ position = Vector3(9.85, 2.6, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(0.3, 5.2, 9.8)
 surface = ExtResource("10_barrel_wood")
+metadata/surface = "wood"
 
 [node name="ShedDoor" type="StaticBody3D" parent="Shed"]
 position = Vector3(9.68, 1.3, 0)
@@ -902,6 +905,7 @@ position = Vector3(-2.6, 0.45, 0.9)
 script = ExtResource("2_kit_block")
 size = Vector3(1.4, 0.5, 0.8)
 surface = ExtResource("10_barrel_wood")
+metadata/surface = "wood"
 
 [node name="Basket0" type="StaticBody3D" parent="Props"]
 position = Vector3(-8.4, 0.2, -0.8)

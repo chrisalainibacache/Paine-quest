@@ -87,6 +87,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(14.6, 1, 8.6)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 5.55, 0)
@@ -153,6 +154,7 @@ position = Vector3(-5.6, 1.5, -2.8)
 script = ExtResource("2_kit_block")
 size = Vector3(2.8, 3, 2.4)
 surface = ExtResource("5_planks")
+metadata/surface = "wood"
 
 [node name="Doors" type="Node3D" parent="."]
 
@@ -378,6 +380,7 @@ position = Vector3(4.7, 2.29, -2.4)
 script = ExtResource("2_kit_block")
 size = Vector3(4.4, 0.22, 3)
 surface = ExtResource("5_planks")
+metadata/surface = "wood"
 
 [node name="DockBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.7, 2.08, -2.4)
@@ -391,24 +394,28 @@ position = Vector3(2.65, 1.09, -3.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="DockColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(6.75, 1.09, -3.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="DockColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(2.65, 1.09, -1.05)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="DockColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(6.75, 1.09, -1.05)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="DockRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.7, 2.9, -0.9)
@@ -733,6 +740,7 @@ position = Vector3(-2.2, 0.45, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(1.6, 0.5, 0.9)
 surface = ExtResource("5_planks")
+metadata/surface = "wood"
 
 [node name="CartWheelA" type="StaticBody3D" parent="Props"]
 position = Vector3(-2.2, 0.25, -1.3)
@@ -765,6 +773,7 @@ position = Vector3(3.2, 0.275, 2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.95, 0.55, 0.55)
 surface = ExtResource("5_planks")
+metadata/surface = "wood"
 
 [node name="HarvestCrateLid" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3.79, 0, 2.6)

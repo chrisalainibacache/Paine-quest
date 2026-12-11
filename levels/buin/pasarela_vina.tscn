@@ -72,6 +72,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(16.6, 1, 4.1)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 5.25, 0)
@@ -138,6 +139,7 @@ position = Vector3(0, 2.29, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(15.2, 0.22, 2.8)
 surface = ExtResource("6_planks")
+metadata/surface = "wood"
 
 [node name="WalkwayBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(0, 2.08, 0)
@@ -151,24 +153,28 @@ position = Vector3(-7.45, 1.09, -1.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="WalkwayColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(7.45, 1.09, -1.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="WalkwayColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-7.45, 1.09, 1.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="WalkwayColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(7.45, 1.09, 1.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="WalkwayRailWallN0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(0, 2.9, -1.4)

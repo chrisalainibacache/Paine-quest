@@ -63,6 +63,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(9.6, 1, 8.6)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 2.85, 0)
@@ -129,12 +130,14 @@ position = Vector3(-2.5, 1.2, -2.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.08, 2.4, 2.1)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleFront0" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-1.75, 1.2, -1.8)
 script = ExtResource("2_kit_block")
 size = Vector3(1.5, 2.4, 0.08)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleDoor0" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-1.75, 1.05, -1.75)
@@ -148,12 +151,14 @@ position = Vector3(-0.8, 1.2, -2.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.08, 2.4, 2.1)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleFront1" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-0.05, 1.2, -1.8)
 script = ExtResource("2_kit_block")
 size = Vector3(1.5, 2.4, 0.08)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleDoor1" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-0.05, 1.05, -1.75)
@@ -167,12 +172,14 @@ position = Vector3(1, 1.2, -2.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.08, 2.4, 2.1)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleFront2" type="StaticBody3D" parent="Architecture"]
 position = Vector3(1.75, 1.2, -1.8)
 script = ExtResource("2_kit_block")
 size = Vector3(1.5, 2.4, 0.08)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CubicleDoor2" type="StaticBody3D" parent="Architecture"]
 position = Vector3(1.75, 1.05, -1.75)
@@ -194,6 +201,7 @@ position = Vector3(-3.2, 0.42, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.72, 0.8, 0.5)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Mirror0" type="MeshInstance3D" parent="Fixtures"]
 position = Vector3(-3.2, 1.85, 3.78)
@@ -218,6 +226,7 @@ position = Vector3(-1.1, 0.42, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.72, 0.8, 0.5)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Mirror1" type="MeshInstance3D" parent="Fixtures"]
 position = Vector3(-1.1, 1.85, 3.78)
@@ -242,6 +251,7 @@ position = Vector3(1.1, 0.42, 3.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.72, 0.8, 0.5)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Mirror2" type="MeshInstance3D" parent="Fixtures"]
 position = Vector3(1.1, 1.85, 3.78)
@@ -287,6 +297,7 @@ position = Vector3(-3.3, 0.9, -0.2)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 0.9, 1)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="CisternLid" type="StaticBody3D" parent="Fixtures"]
 position = Vector3(-3.3, 1.38, -0.2)

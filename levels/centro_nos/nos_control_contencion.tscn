@@ -78,6 +78,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(13.6, 1, 9.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 5.25, 0)
@@ -432,6 +433,7 @@ position = Vector3(5.1, 2.29, -3.55)
 script = ExtResource("2_kit_block")
 size = Vector3(2.6, 0.22, 1.7)
 surface = ExtResource("9_planks")
+metadata/surface = "wood"
 
 [node name="SupervisionBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(5.1, 2.08, -3.55)
@@ -445,24 +447,28 @@ position = Vector3(3.95, 1.09, -4.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="SupervisionColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(6.25, 1.09, -4.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="SupervisionColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.95, 1.09, -2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="SupervisionColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(6.25, 1.09, -2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.18, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="SupervisionRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(5.1, 2.9, -2.7)
@@ -780,6 +786,7 @@ position = Vector3(-5.2, 0.95, 4.195)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1.9, 0.55)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="ModuleCabinetDoor0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-5.47, 0.95, 3.9)
@@ -842,6 +849,7 @@ position = Vector3(0.5, 0.55, 4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(3.2, 1.1, 0.5)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="LeverConsoleLabel" type="Label3D" parent="Details"]
 position = Vector3(0.5, 0.88, 3.92)
@@ -926,6 +934,7 @@ position = Vector3(-5.2, 0.5, -4.2)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1, 0.5)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="RadioShelfLabel" type="Label3D" parent="Details"]
 position = Vector3(-5.2, 0.8, -3.92)

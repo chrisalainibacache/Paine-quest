@@ -104,6 +104,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(22.6, 1, 16.6)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 6.55, 0)
@@ -341,6 +342,7 @@ position = Vector3(-9.7, 0.9, -3)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 1.8, 0.5)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="Details" type="Node3D" parent="."]
 

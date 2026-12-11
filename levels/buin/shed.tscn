@@ -106,6 +106,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(10.6, 1, 8.6)
 surface = ExtResource("3_planks")
+metadata/surface = "wood"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 4.85, 0)
@@ -346,6 +347,7 @@ position = Vector3(0.6, 0.38, 0.3)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 0.76, 0.7)
 surface = ExtResource("5_wood")
+metadata/surface = "wood"
 
 [node name="Radio" parent="Props" instance=ExtResource("13_field_radio")]
 position = Vector3(0.6, 0.76, 0.3)
@@ -421,6 +423,7 @@ position = Vector3(-4.15, 2.09, 2.55)
 script = ExtResource("2_kit_block")
 size = Vector3(1.5, 0.22, 2.7)
 surface = ExtResource("3_planks")
+metadata/surface = "wood"
 
 [node name="AtticBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-4.15, 1.88, 2.55)
@@ -434,24 +437,28 @@ position = Vector3(-4.75, 0.99, 1.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="AtticColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.55, 0.99, 1.35)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="AtticColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-4.75, 0.99, 3.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="AtticColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.55, 0.99, 3.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="AtticRailWallN0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-4.15, 2.7, 1.2)

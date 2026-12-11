@@ -81,6 +81,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(18.6, 1, 9.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 6.25, 0)
@@ -390,6 +391,7 @@ position = Vector3(-2.8, 2.09, -3.65)
 script = ExtResource("2_kit_block")
 size = Vector3(10.4, 0.22, 1.5)
 surface = ExtResource("14_planks")
+metadata/surface = "wood"
 
 [node name="ServiceWalkBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-2.8, 1.88, -3.65)
@@ -403,24 +405,28 @@ position = Vector3(-7.85, 0.99, -4.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ServiceWalkColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(2.25, 0.99, -4.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ServiceWalkColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-7.85, 0.99, -3.05)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ServiceWalkColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(2.25, 0.99, -3.05)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ServiceWalkRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-2.8, 2.7, -2.9)

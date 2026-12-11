@@ -54,6 +54,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(8.6, 1, 6.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 4.05, 0)
@@ -273,6 +274,7 @@ position = Vector3(1.1, 0.5, 2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1, 0.6)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="TransferCabinetDrawer0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(1.1, 0.2967, 2.35)
@@ -342,6 +344,7 @@ position = Vector3(-0.8, 0.5, -2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1, 0.6)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="IntakeCabinetDrawer0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-0.8, 0.2967, -2.35)
@@ -409,6 +412,7 @@ position = Vector3(1.1, 0.55, -2.67)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1.1, 0.6)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="CustodyCabinetDrawer0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(1.1, 0.3133, -2.35)

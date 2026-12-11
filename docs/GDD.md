@@ -75,7 +75,7 @@ Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tr
 ### Moribundos que hablan, gente que huye y la milicia (S5, diciembre)
 - **No hay «carabineros»: es la milicia** (parche MILICIA). Nombres internos (`corpse_carabinero`, `carabinero_notebook`) se mantienen; el texto visible dice milicia / miliciano.
 - **Moribundos que hablan** (`start_state = "dying"`, `actors/enemies/dying_survivor.gd`): un infectado en estado DYING es una persona viva, herida, que respira, tose y no recibe daño. Isabella lo interroga (ENTRAR), él habla, entrega su ítem una sola vez y muere; tras una cuenta regresiva (o la bandera de estallido, solo si ya habló) **se levanta infectado** (`turn()`, estado RISING). Si se recarga la sala tras hablar, queda tendido. Son tres: **cabo Fuentes** (bodega, sentado contra la pared, entrega la escopeta y la bandera `found:shotgun`), **sargento Rojas** (vagón, sentado en el asiento, Mauser) y **don Lucho** (cuarto de drenaje, tendido, 15 balas de 9 mm; no es sala segura).
-- **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y **la muchacha** (`convoy_side`; tras ella sube un infectado rápido). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí. **Entrada y salida creíbles (S7):** el primer punto debe quedar fuera de la cámara activa (la persona espera, revisando cada 0,25 s y hasta 3 s, a que no se vea) o ser una puerta que suena (`entry_sfx`/`exit_sfx`); sus gritos salen al entrar en pantalla o, si nunca se ve, a mitad del recorrido; corre con el clip Sprint a 1,1× y velocidad según el largo de paso del modelo (≈3,1 a 3,8 m/s), girando a lo más 360°/s. Un test barre cada tramo con una cápsula para que no atraviese muros.
+- **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y **la muchacha** (`convoy_side`; tras ella sube un infectado rápido). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí.
 - Regla: nunca infectados en salas seguras; los moribundos y corredores no cuentan como tales.
 
 ### Leo: guía y la última aventura (decisión de Chris)
@@ -88,6 +88,16 @@ escribe con ese cariño.
 - **Habla:** sus líneas empiezan con `Leo: ` y salen en verde con su nombre. Habla bajito,
   tierna y segura: conoce el camino, huele el peligro y ve en la oscuridad.
 - **Avisa:** bufa a los infectados cercanos, aunque se hagan los muertos.
+- **Aspecto y movimiento (S8, pedido de Chris: «que se vea más real»):** modelo en metros reales (antes
+  armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris atigrado procedural con
+  pecho y patas blancos (`shaders/leo_fur*.gdshader`) y 4 capas de pelo corto, ojos con iris verde y pupila
+  vertical que se dilata con poca luz o alerta, 3 bigotes por lado. Animaciones propias horneadas con
+  `tools/bake_leo_animations.gd` (`leo_animations.res`): caminar, trotar, galopar (patas traseras juntas,
+  espalda que se estira), sentarse, echarse (tras 25 s quieta), bufido (lomo arqueado, cola erizada) y
+  acicalarse (sentada, cada 9–16 s). Velocidades de marcha 0,6 / 1,3 / 3,2 m/s = velocidad natural de cada
+  clip (speed_scale ≈ 1, sin patinar). Capa procedural (`leo_body.gd`): cola que se mece (más rápido si
+  está alerta), cabeza que mira al infectado más cercano o a Isabella, sacudida ocasional de cabeza (el
+  modelo no tiene huesos de orejas) y respiración lenta.
 - **Pistas sembradas (no decirlas en voz alta):** nadie ataca a Leo; Leo nunca se cansa;
   sus ojos brillan en la oscuridad; dice "siempre te he llevado yo".
 
@@ -398,8 +408,6 @@ packs: *Heavy Weapons Pack* (Mauser, lanzagranadas, bazuca) y Quaternius CC0
 | Pistola 9 mm | Balas 9 mm | 10 | Arma base: 7 tiros por infectado común, 11 el pesado. |
 | Mauser C96 | Balas 9 mm | 10 | Más lenta, pega el doble. |
 | Escopeta | Cartuchos | 6 | 5 de daño de cerca, cae a 1 a 9 m; siempre hace tambalear. |
-
-**Escopeta, perdigones y derribo (S7, Z7):** cada disparo lanza 8 perdigones; cada infectado cuenta los que le dieron (menos con la distancia y hacia el borde del cono). Cada uno reacciona distinto: empuje desde Isabella con ±25° al azar, giro del cuerpo de hasta ±40° según el hombro golpeado, retraso de 0–0,08 s, clip al azar (Hit_Knockback, Hit_Chest o Hit_Head) a 0,85–1,15×. A menos de 3 m y con 4 perdigones o más cae al suelo y se levanta torpe (`infected_rise.gd`); más lejos solo trastabilla. Las armas de ráfaga (fusil) solo lo hacen trastabillar cada 3 impactos.
 | Fusil de asalto | Balas de fusil | 30 | Ráfaga de 3 por toque. |
 | Rifle de francotirador | Balas de fusil | 5 | 7 de daño, alcance máximo 40 m, recarga lenta. |
 | Lanzagranadas | Granadas 40 mm | 6 | Explota al impactar (radio 2,6 m). Cerca, daña a Isabella. |
@@ -716,3 +724,11 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Regenerar** (cuando cambie la planta de una sala): `godot --headless --path . -s res://tools/build_zone_maps.gd -- [zona ...]` (sin argumentos hace todas). Ver el resultado: `xvfb-run godot --path . --rendering-driver opengl3 --resolution 1600x720 -s res://tools/capture_map.gd -- <carpeta> <zona>`.
 - **Si una sala sale mal ubicada:** ponerle un `map_offset_fix` en su `.tres`. Si una sala no trae `outline`, se dibuja como rectángulo en su `grid_position`.
 - Código: `ui/inventory/zone_map_view.gd` (escala, estado, parpadeo solo con el mapa visible) y `zone_map_draw.gd` (dibujo). Nada se calcula en el teléfono salvo escalar.
+
+## Audio: cinemáticas, pasos por piso e impactos (2026-12-11, queja de Chris tras probar en el teléfono)
+- **Cinemáticas (todas):** `systems/cinematic_guard.gd` (`CinematicGuard.begin/end`, lo llama `SceneLoader` en la apertura y en cada cinemática de sala): Isabella no recibe daño (`Player.cinematic_immune`) ni se controla, y los nodos del grupo `enemies` quedan en `PROCESS_MODE_DISABLED` (no avanzan ni golpean). Al terminar vuelven con su modo anterior. Prueba en `systems_test.gd` (infectado pegado a Isabella, 3 s sin perder vida).
+- **Skull (cinemática de la vía norte):** pasos pesados (`creature_step_far`, 3 variantes, cada uno más fuerte), respiración grave (`creature_breath`, 3), rugido (`creature_roar_far`) y chillido distorsionado (`creature_scream_far`), sincronizados con el tiempo de `levels/kit/cinematic.gd`.
+- **Pasos por piso:** `actors/player/footsteps.gd` (Isabella -9 dB; infectados no pesados -17 dB). Detecta el contacto del pie con los huesos `foot` del esqueleto, lanza un rayo hacia abajo y lee el metadato **`surface`** del StaticBody del piso: `concrete`, `tiles`, `wood`, `gravel`, `metal`, `dirt` (sin metadato = concreto). Suena `step_<piso>_1..4` con tono al azar ±5 %. `tools/level_gen/roomkit.py` escribe `metadata/surface` en cada bloque según su material (concrete_floor/paving_floor/asphalt→concrete, tiles_wall→tiles, planks/wood→wood, gravel→gravel, metal/rust/iron_green→metal, dirt→dirt); salas se regeneran con su `.py`, nunca a mano.
+- **Impactos de bala:** sobre infectados, `hit_1..4` (golpe sordo y húmedo). Si el disparo no tiene blanco, `Footsteps.shot_impact` lanza un rayo al frente y suena `impact_wall_1..3`, `impact_wood_1..3` o `impact_metal_1..3` según `surface`.
+- **Isabella:** `hurt_1..4` más suaves; `isabella_death_1..2` al morir. **Pistola:** `shot_1..4` (crujido seco + cuerpo grave). Fusil y escopeta sin cambios.
+- **Fuentes (todas CC0, OpenGameArt; detalle en CREDITS.md):** `tools/audio/build_foley.py` (mono, 22,05 kHz, Vorbis; ~0,4 MB en total). Hay que aprobarlos por oído en el teléfono.

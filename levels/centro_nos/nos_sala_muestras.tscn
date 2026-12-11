@@ -75,6 +75,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(10.6, 1, 7.6)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 5.05, 0)
@@ -286,6 +287,7 @@ position = Vector3(3.6, 2.19, -2.55)
 script = ExtResource("2_kit_block")
 size = Vector3(2.6, 0.22, 1.7)
 surface = ExtResource("9_planks")
+metadata/surface = "wood"
 
 [node name="WalkBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.6, 1.98, -2.55)
@@ -299,24 +301,28 @@ position = Vector3(2.45, 1.04, -3.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.08, 0.22)
 surface = ExtResource("5_metal")
+metadata/surface = "metal"
 
 [node name="WalkColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.75, 1.04, -3.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.08, 0.22)
 surface = ExtResource("5_metal")
+metadata/surface = "metal"
 
 [node name="WalkColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(2.45, 1.04, -1.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.08, 0.22)
 surface = ExtResource("5_metal")
+metadata/surface = "metal"
 
 [node name="WalkColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.75, 1.04, -1.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.08, 0.22)
 surface = ExtResource("5_metal")
+metadata/surface = "metal"
 
 [node name="WalkRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.6, 2.8, -1.7)
@@ -634,6 +640,7 @@ position = Vector3(-3.7, 0.95, 3.22)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1.9, 0.5)
 surface = ExtResource("12_iron_green")
+metadata/surface = "metal"
 
 [node name="CalibrationCabinetDoor0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.06, 0.95, 2.95)
@@ -724,12 +731,14 @@ position = Vector3(0, 0.5, 0.4)
 script = ExtResource("2_kit_block")
 size = Vector3(2.2, 1, 0.9)
 surface = ExtResource("5_metal")
+metadata/surface = "metal"
 
 [node name="RadioShelfBody" type="StaticBody3D" parent="Props"]
 position = Vector3(-1.8, 0.5, 3.2)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 1, 0.5)
 surface = ExtResource("6_wood")
+metadata/surface = "wood"
 
 [node name="RadioShelfLabel" type="Label3D" parent="Details"]
 position = Vector3(-1.8, 0.8, 2.92)

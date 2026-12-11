@@ -71,6 +71,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(21.6, 1, 5.1)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 4.85, 0)
@@ -282,6 +283,7 @@ position = Vector3(8.9, 2.09, -1.4)
 script = ExtResource("2_kit_block")
 size = Vector3(3, 0.22, 1.5)
 surface = ExtResource("9_planks")
+metadata/surface = "wood"
 
 [node name="TechBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(8.9, 1.88, -1.4)
@@ -295,24 +297,28 @@ position = Vector3(7.55, 0.99, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="TechColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(10.25, 0.99, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="TechColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(7.55, 0.99, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="TechColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(10.25, 0.99, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.98, 0.22)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="TechRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(8.9, 2.7, -0.65)
@@ -555,6 +561,7 @@ position = Vector3(-2, 0.3, 0.9)
 script = ExtResource("2_kit_block")
 size = Vector3(6, 0.6, 0.5)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Enemies" type="Node3D" parent="."]
 

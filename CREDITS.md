@@ -46,6 +46,13 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   https://opengameart.org/content/zombies-sound-pack · /zombie-moans-01-by-emopreben · /zombie-skeleton-monster-voice-effects ·
   /hungry-ghoul · /80-cc0-creature-sfx · /ripping-into-meat · /8-wet-squish-slurp-impacts · /impact · /female-hurt-grunts-groans
 
+- Pasos por piso, impactos de bala, pistola, quejidos de Isabella y Skull (todo **CC0**, OpenGameArt, mezclados con `tools/audio/build_foley.py`):
+  **Different steps on wood, stone, leaves, gravel and mud** ([kdd]), **Metal footsteps on concrete**, **Impact** (qubodup),
+  **8 wet squish, slurp impacts**, **100 CC0 metal and wood SFX**, **Gunshots**, **Female Hurt Grunts & Groans**,
+  **CC0 deep monster roar**, **Big scary troll sounds** —
+  https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud · /metal-footsteps-on-concrete · /impact ·
+  /8-wet-squish-slurp-impacts · /100-cc0-metal-and-wood-sfx · /gunshots · /female-hurt-grunts-groans · /cc0-deep-monster-roar · /big-scary-troll-sounds
+
 - Puertas y objetos (todo **CC0**, OpenGameArt): **Door Open, Door Close Set** (qubodup), **Door open, door close**,
   **Iron Door**, **100 CC0 metal and wood SFX**, **Item Pickup / Key**, **Typewriter sounds**, **Book Flip Sounds**,
   **10 Book Page Flips**, **Chain winch sounds**, **7 Eating Crunches**, **10 Clicks and Switches**, **Static** —

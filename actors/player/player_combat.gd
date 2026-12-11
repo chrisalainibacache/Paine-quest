@@ -10,6 +10,7 @@ signal aiming_changed(aiming: bool)
 signal target_changed(target: Node3D)
 
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
+const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
 
@@ -202,6 +203,8 @@ func _fire_one(used_weapon: WeaponData) -> bool:
                 used_weapon.pellets_at(distance, 0.0), used_weapon.burst > 1)
         if used_weapon.spread_degrees > 0.0:
             _spread_hit(origin, point, used_weapon)
+    else:
+        FOOTSTEPS.shot_impact(player, origin, player.get_forward())  # sin blanco: rebote en el muro
     return true
 
 ## Perdigones: alcanza a los demás infectados dentro del cono, con el daño según su distancia.

@@ -124,6 +124,7 @@ func _run() -> void:
     await _chapter_route(player)
     await _chapter_two()
     await _cinematic()
+    await _footsteps()
     await _ignacia()
     _finish()
 
@@ -1174,6 +1175,30 @@ func _cinematic() -> void:
     _check(get_root().get_tree().get_first_node_in_group("cinematics") == null,
         "T9: la cinemática no se reproduce una segunda vez")
     SceneLoader.cinematics_enabled = false
+
+## Pasos por piso: el metadato `surface` manda y, sin él, es concreto; el paso suena con el nombre del piso.
+func _footsteps() -> void:
+    var fs := load("res://actors/player/footsteps.gd")
+    var floor_body := StaticBody3D.new()
+    floor_body.set_meta("surface", "wood")
+    _check(fs.surface_of(floor_body) == "wood", "pasos: el metadato surface define el piso")
+    floor_body.set_meta("surface", "lava")
+    _check(fs.surface_of(floor_body) == "concrete", "pasos: un piso desconocido cae en concreto")
+    _check(fs.surface_of(StaticBody3D.new()) == "concrete", "pasos: sin metadato es concreto")
+    floor_body.free()
+    var player := (current_scene.get_node("SceneLoader") as SceneLoader).player
+    var steps := player.get_node_or_null("Footsteps")
+    _check(steps != null, "pasos: Isabella tiene su componente Footsteps")
+    if steps:
+        Sfx.reset_play_counts()
+        steps.step()
+        var played := 0
+        for surface: String in fs.SURFACES:
+            played += Sfx.play_count("step_" + surface)
+        _check(played == 1, "pasos: un paso suena una vez con el nombre del piso")
+    for surface: String in fs.SURFACES:
+        for i in range(1, 5):
+            _check(ResourceLoader.exists("res://assets/audio/sfx/step_%s_%d.ogg" % [surface, i]), "pasos: existe step_%s_%d.ogg" % [surface, i])
 
 
 ## Ignacia (jugadora 2): el modelo con esqueleto carga, comparte las animaciones de Isabella y puede llevar arma.

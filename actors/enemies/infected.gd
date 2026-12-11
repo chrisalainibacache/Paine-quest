@@ -11,6 +11,7 @@ enum State { IDLE, FEEDING, LYING, RISING, CHASE, ATTACK, STAGGER, DEAD, THROW, 
 const ANIMATIONS := preload("res://actors/enemies/infected_animations.res")
 const SKULL_KIT := preload("res://actors/enemies/infected_skull_kit.gd")
 const SKULL_CHARGE := preload("res://actors/enemies/skull_charge.gd")
+const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const THROWER := preload("res://actors/enemies/infected_thrower.gd")
 const SOLDIER_KIT := preload("res://actors/enemies/infected_soldier_kit.gd")
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
@@ -161,6 +162,8 @@ func _ready() -> void:
     add_to_group("enemies")
     collision_layer = 8
     collision_mask = 1 | 2
+    if not data.heavy:  # los pesados ya tienen su paso propio
+        add_child(FOOTSTEPS.new().setup(self, -17.0))  # pasos por piso, más suaves que los de Isabella
     health = data.health
     var modern := GraphicsSettings.is_modern() and data.modern_model_scene != null
     var scene: PackedScene = data.model_scene

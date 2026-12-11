@@ -101,6 +101,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(7.6, 1, 6.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 3.25, 0)
@@ -246,30 +247,35 @@ position = Vector3(-1.9, 0.4, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack0_Shelf1" type="StaticBody3D" parent="Racks"]
 position = Vector3(-1.9, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack0_Shelf2" type="StaticBody3D" parent="Racks"]
 position = Vector3(-1.9, 1.8, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack0_Post0" type="StaticBody3D" parent="Racks"]
 position = Vector3(-2.9, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 2.2, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack0_Post1" type="StaticBody3D" parent="Racks"]
 position = Vector3(-0.9, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 2.2, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack0_Box0" type="StaticBody3D" parent="Racks"]
 position = Vector3(-2.5, 1.325, -2.6)
@@ -304,30 +310,35 @@ position = Vector3(1.1, 0.4, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack1_Shelf1" type="StaticBody3D" parent="Racks"]
 position = Vector3(1.1, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack1_Shelf2" type="StaticBody3D" parent="Racks"]
 position = Vector3(1.1, 1.8, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2, 0.05, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack1_Post0" type="StaticBody3D" parent="Racks"]
 position = Vector3(0.1, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 2.2, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack1_Post1" type="StaticBody3D" parent="Racks"]
 position = Vector3(2.1, 1.1, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 2.2, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Rack1_Box0" type="StaticBody3D" parent="Racks"]
 position = Vector3(0.5, 1.325, -2.6)
@@ -368,30 +379,35 @@ position = Vector3(0, 0.08, 0.7)
 script = ExtResource("2_kit_block")
 size = Vector3(1.3, 0.16, 1.1)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="Sacks" type="StaticBody3D" parent="Props"]
 position = Vector3(0, 0.45, 0.7)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.6, 0.9)
 surface = ExtResource("10_gravel")
+metadata/surface = "gravel"
 
 [node name="TableTop" type="StaticBody3D" parent="Props"]
 position = Vector3(3.05, 0.74, 1.85)
 script = ExtResource("2_kit_block")
 size = Vector3(0.7, 0.05, 1.4)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="TableLeg0" type="StaticBody3D" parent="Props"]
 position = Vector3(3.05, 0.36, 1.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.72, 0.06)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="TableLeg1" type="StaticBody3D" parent="Props"]
 position = Vector3(3.05, 0.36, 2.45)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.72, 0.06)
 surface = ExtResource("7_wood")
+metadata/surface = "wood"
 
 [node name="Stain0" parent="Props" instance=ExtResource("11_stain")]
 position = Vector3(1.8, 0.012, -1.6)

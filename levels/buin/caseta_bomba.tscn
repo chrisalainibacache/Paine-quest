@@ -72,6 +72,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(8.6, 1, 6.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 4.55, 0)
@@ -138,6 +139,7 @@ position = Vector3(2.7, 2.25, 1.75)
 script = ExtResource("2_kit_block")
 size = Vector3(2.6, 4.5, 2.5)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="Doors" type="Node3D" parent="."]
 
@@ -294,6 +296,7 @@ position = Vector3(-1.5, 1.89, -2.15)
 script = ExtResource("2_kit_block")
 size = Vector3(4.8, 0.22, 1.5)
 surface = ExtResource("10_planks")
+metadata/surface = "wood"
 
 [node name="ValvesBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-1.5, 1.68, -2.15)
@@ -307,24 +310,28 @@ position = Vector3(-3.75, 0.89, -2.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.78, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ValvesColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(0.75, 0.89, -2.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.78, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ValvesColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.75, 0.89, -1.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.78, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ValvesColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(0.75, 0.89, -1.55)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.78, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ValvesRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-2.1, 2.5, -1.4)
@@ -635,6 +642,7 @@ position = Vector3(0.9, 0.95, 2.695)
 script = ExtResource("2_kit_block")
 size = Vector3(1, 1.9, 0.55)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="BatteryCabinetDoor0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(0.68, 0.95, 2.4)

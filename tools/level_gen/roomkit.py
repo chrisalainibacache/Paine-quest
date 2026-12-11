@@ -2,6 +2,10 @@
 import math
 from tscn import *
 KB = "res://levels/kit/kit_block.gd"
+# Material -> tipo de piso (metadato `surface` del StaticBody; sin metadato = concreto)
+SURFACE_OF = {"concrete_floor": "concrete", "paving_floor": "concrete", "asphalt": "concrete", "tiles_wall": "tiles",
+              "planks": "wood", "wood": "wood", "barrel_wood": "wood", "gravel": "gravel", "metal": "metal", "rust": "metal",
+              "iron_green": "metal", "dirt": "dirt"}
 M = lambda n: "res://levels/kit/materials/%s.tres" % n
 PROP = lambda n: "res://levels/kit/props/%s.tscn" % n
 ITEM = lambda n: "res://data/items/%s.tres" % n
@@ -96,6 +100,9 @@ class Kit:
         if rot: p["rotation"] = v3(rot)
         p.update({"script": self.s.res(KB, "Script"), "size": v3(size), "surface": self.s.res(M(mat), "Material")})
         if not solid: p["solid"] = "false"
+        surface = SURFACE_OF.get(mat)   # tipo de piso para los pasos (actors/player/footsteps.gd)
+        if surface and solid and not any(k in name for k in ("Wall", "Ceiling", "Wainscot")):
+            p["metadata/surface"] = '"%s"' % surface
         self.s.node(name, "StaticBody3D", parent, **p)
 
     def prop(self, name, parent, scene, pos, rot=None, **extra):

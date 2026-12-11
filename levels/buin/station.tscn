@@ -108,6 +108,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(10.6, 1, 7.6)
 surface = ExtResource("3_tiles_wall")
+metadata/surface = "tiles"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 4.25, 0)
@@ -443,6 +444,7 @@ position = Vector3(-3.2, 0.55, -2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(2.6, 1.1, 0.7)
 surface = ExtResource("6_wood")
+metadata/surface = "wood"
 
 [node name="Bench1" parent="Props" instance=ExtResource("10_park_bench")]
 position = Vector3(1.2, 0, 1.2)
@@ -463,6 +465,7 @@ position = Vector3(-3, 0.14, 1.8)
 script = ExtResource("2_kit_block")
 size = Vector3(1.8, 0.28, 0.6)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -564,6 +567,7 @@ position = Vector3(3.2, 1.69, 2.85)
 script = ExtResource("2_kit_block")
 size = Vector3(3.4, 0.22, 1.1)
 surface = ExtResource("7_planks")
+metadata/surface = "wood"
 
 [node name="ArchiveBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.2, 1.48, 2.85)
@@ -577,24 +581,28 @@ position = Vector3(1.65, 0.79, 2.45)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.58, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="ArchiveColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.75, 0.79, 2.45)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.58, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="ArchiveColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(1.65, 0.79, 3.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.58, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="ArchiveColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(4.75, 0.79, 3.25)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 1.58, 0.22)
 surface = ExtResource("8_metal")
+metadata/surface = "metal"
 
 [node name="ArchiveRailWallN0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(3.2, 2.3, 2.3)
@@ -809,6 +817,7 @@ position = Vector3(-4.695, 0.95, -0.3)
 script = ExtResource("2_kit_block")
 size = Vector3(0.55, 1.9, 1)
 surface = ExtResource("6_wood")
+metadata/surface = "wood"
 
 [node name="AttendanceCabinetDoor0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.4, 0.95, -0.52)

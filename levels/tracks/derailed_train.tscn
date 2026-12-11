@@ -94,6 +94,7 @@ position = Vector3(0, -0.5, 0.4)
 script = ExtResource("2_kit_block")
 size = Vector3(26.6, 1, 11.8)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Trackm9_5" type="Node3D" parent="Ground"]
 position = Vector3(-9.5, 0, 1)
@@ -110,6 +111,7 @@ rotation = Vector3(0, 0.04, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(2.4, 0.15, 0.085)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="LooseRailB" type="StaticBody3D" parent="Props"]
 position = Vector3(-3.35, 0.075, 2.3)
@@ -117,6 +119,7 @@ rotation = Vector3(0, -0.05, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1, 0.15, 0.085)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="BentRailA" type="StaticBody3D" parent="Props"]
 position = Vector3(7, 0.075, 2.3)
@@ -124,6 +127,7 @@ rotation = Vector3(0, 0, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1.6, 0.15, 0.085)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="BentRailB" type="StaticBody3D" parent="Props"]
 position = Vector3(8.33, 0.075, 2.16)
@@ -131,6 +135,7 @@ rotation = Vector3(0, 0.25, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1.1, 0.15, 0.085)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="TrackBent" type="Node3D" parent="Ground"]
 position = Vector3(-3.8, 0, 1)
@@ -443,6 +448,7 @@ rotation = Vector3(0, 0.18, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(16, 4.2, 3.3)
 surface = ExtResource("10_rust")
+metadata/surface = "metal"
 
 [node name="Fires" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, 0)
@@ -590,6 +596,7 @@ position = Vector3(5.4, 0.2, 2)
 script = ExtResource("2_kit_block")
 size = Vector3(1, 0.4, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="ToWagon" type="Node3D" parent="Interactables"]
 position = Vector3(-9.6, 0, 1.9)

@@ -53,6 +53,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(14.6, 1, 10.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 3.25, 0)
@@ -91,18 +92,21 @@ position = Vector3(0, 0.34, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(1.8, 0.68, 0.65)
 surface = ExtResource("6_wood")
+metadata/surface = "wood"
 
 [node name="BenchB" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3, 0.34, -1)
 script = ExtResource("2_kit_block")
 size = Vector3(1.2, 0.68, 0.65)
 surface = ExtResource("6_wood")
+metadata/surface = "wood"
 
 [node name="LowCrate" type="StaticBody3D" parent="Furniture"]
 position = Vector3(3.8, 0.25, 2.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.7, 0.5, 0.7)
 surface = ExtResource("7_planks")
+metadata/surface = "wood"
 
 [node name="Details" type="Node3D" parent="."]
 

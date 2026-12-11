@@ -130,6 +130,7 @@ position = Vector3(0, -0.5, -0.85)
 script = ExtResource("2_kit_block")
 size = Vector3(18.6, 1, 9.3)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Track0" type="Node3D" parent="Ground"]
 position = Vector3(0, 0, 0)
@@ -745,6 +746,7 @@ rotation = Vector3(0, 0.5, 0.12)
 script = ExtResource("2_kit_block")
 size = Vector3(1.9, 0.6, 1)
 surface = ExtResource("12_rust")
+metadata/surface = "metal"
 
 [node name="FireEast" parent="Props" instance=ExtResource("11_fire")]
 position = Vector3(6.5975, 0, -1.1137)
@@ -754,6 +756,7 @@ position = Vector3(-3.5, 2, -2.9)
 script = ExtResource("2_kit_block")
 size = Vector3(0.15, 4, 0.15)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="SignalHead" type="StaticBody3D" parent="Props"]
 position = Vector3(-3.5, 3.6, -2.75)

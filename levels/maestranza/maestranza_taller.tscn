@@ -93,6 +93,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(15.6, 1, 10.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 6.45, 0)
@@ -381,6 +382,7 @@ position = Vector3(3.8, 1.7, 4.55)
 script = ExtResource("2_kit_block")
 size = Vector3(1.8, 2.6, 0.22)
 surface = ExtResource("12_iron_green")
+metadata/surface = "metal"
 
 [node name="Details" type="Node3D" parent="."]
 
@@ -437,6 +439,7 @@ position = Vector3(-7.17, 0.65, -0.8)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 1.3, 0.9)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="IncidentDrawerDrawer0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-6.85, 0.3467, -0.8)
@@ -502,6 +505,7 @@ position = Vector3(-6.4, 0.65, 4.67)
 script = ExtResource("2_kit_block")
 size = Vector3(0.9, 1.3, 0.6)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="ComponentDrawerDrawer0" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-6.4, 0.3467, 4.35)
@@ -625,6 +629,7 @@ position = Vector3(-3.5, 2.69, -3.85)
 script = ExtResource("2_kit_block")
 size = Vector3(7, 0.22, 2.1)
 surface = ExtResource("18_planks")
+metadata/surface = "wood"
 
 [node name="MezzanineBeam" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.5, 2.48, -3.85)
@@ -638,24 +643,28 @@ position = Vector3(-6.85, 1.29, -4.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.58, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="MezzanineColumn1" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-0.15, 1.29, -4.75)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.58, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="MezzanineColumn2" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-6.85, 1.29, -2.95)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.58, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="MezzanineColumn3" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-0.15, 1.29, -2.95)
 script = ExtResource("2_kit_block")
 size = Vector3(0.22, 2.58, 0.22)
 surface = ExtResource("7_metal")
+metadata/surface = "metal"
 
 [node name="MezzanineRailWallS0" type="StaticBody3D" parent="Balcony"]
 position = Vector3(-3.5, 3.3, -2.8)

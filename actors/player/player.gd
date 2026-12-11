@@ -10,6 +10,7 @@ signal health_changed(health: int, max_health: int)
 signal damaged(amount: int)
 signal died
 
+const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const WALK_SPEED := 1.5
 const JOG_SPEED := 2.7
 ## Clip de carrera (UAL Jog_Fwd) y la velocidad que cubre a ritmo normal (medida con tools/measure_stride.gd: 2,44 m/s).
@@ -90,6 +91,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
     add_to_group("player")
+    add_child(FOOTSTEPS.new().setup(self, -9.0))  # pasos según el piso
     collision_layer = 2
     collision_mask = 1 | 8
     anim.add_animation_library(&"cony", ANIMATIONS)
@@ -167,6 +169,7 @@ func take_damage(amount: int, from_position: Vector3) -> void:
         _action_anim = ""
         _play("Death01")
         Sfx.play("fall", global_position, -2.0)
+        Sfx.play("isabella_death", null, -4.0)
         died.emit()
     else:
         # Un golpe no interrumpe la recarga ni el apuntado (acorralada, Isabella debe poder
