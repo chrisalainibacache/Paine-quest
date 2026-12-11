@@ -11,6 +11,11 @@ def block(name, parent, pos, size, mat, solid=True, rot=None):
     if rot: props["rotation"] = v3(rot)
     props.update({"script": s.res(KB, "Script"), "size": v3(size), "surface": s.res(M(mat), "Material")})
     if not solid: props["solid"] = "false"
+    # Tipo de piso para los pasos (actors/player/footsteps.gd), igual que en roomkit.
+    from roomkit import SURFACE_OF
+    surface = SURFACE_OF.get(mat)
+    if surface and solid and not any(k in name for k in ("Wall", "Ceiling", "Wainscot")):
+        props["metadata/surface"] = '"%s"' % surface
     s.node(name, "StaticBody3D", parent, **props)
 
 def prop(name, parent, scene, pos, rot=None, **extra):

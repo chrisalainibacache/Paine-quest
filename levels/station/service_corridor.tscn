@@ -102,6 +102,7 @@ position = Vector3(0, -0.5, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(12.6, 1, 2.6)
 surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
 
 [node name="Ceiling" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 2.75, 0)
@@ -347,30 +348,35 @@ position = Vector3(-3.3, 0.95, -0.76)
 script = ExtResource("2_kit_block")
 size = Vector3(0.55, 1.9, 0.44)
 surface = ExtResource("9_metal")
+metadata/surface = "metal"
 
 [node name="Locker1" type="StaticBody3D" parent="Details"]
 position = Vector3(-2.72, 0.95, -0.76)
 script = ExtResource("2_kit_block")
 size = Vector3(0.55, 1.9, 0.44)
 surface = ExtResource("9_metal")
+metadata/surface = "metal"
 
 [node name="Locker2" type="StaticBody3D" parent="Details"]
 position = Vector3(-2.14, 0.95, -0.76)
 script = ExtResource("2_kit_block")
 size = Vector3(0.55, 1.9, 0.44)
 surface = ExtResource("9_metal")
+metadata/surface = "metal"
 
 [node name="Locker3" type="StaticBody3D" parent="Details"]
 position = Vector3(-1.56, 0.95, -0.76)
 script = ExtResource("2_kit_block")
 size = Vector3(0.55, 1.9, 0.44)
 surface = ExtResource("9_metal")
+metadata/surface = "metal"
 
 [node name="Bench" type="StaticBody3D" parent="Details"]
 position = Vector3(-1.9, 0.22, -0.4)
 script = ExtResource("2_kit_block")
 size = Vector3(1.4, 0.44, 0.3)
 surface = ExtResource("8_wood")
+metadata/surface = "wood"
 
 [node name="Pipe0" type="StaticBody3D" parent="Details"]
 position = Vector3(0, 2.45, -0.78)
@@ -396,12 +402,14 @@ position = Vector3(4.1, 0.2, 0.72)
 script = ExtResource("2_kit_block")
 size = Vector3(0.35, 0.4, 0.35)
 surface = ExtResource("10_rust")
+metadata/surface = "metal"
 
 [node name="Debris" type="StaticBody3D" parent="Details"]
 position = Vector3(1.7, 0.12, -0.7)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.24, 0.4)
 surface = ExtResource("7_planks")
+metadata/surface = "wood"
 
 [node name="Stain0" parent="Details" instance=ExtResource("11_stain")]
 position = Vector3(-3.4, 0.012, 0.4)
@@ -526,6 +534,7 @@ position = Vector3(3.9, 0.25, -0.62)
 script = ExtResource("2_kit_block")
 size = Vector3(0.8, 0.5, 0.5)
 surface = ExtResource("7_planks")
+metadata/surface = "wood"
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(3.9, 0.5, -0.62)

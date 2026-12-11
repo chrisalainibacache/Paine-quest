@@ -97,6 +97,7 @@ position = Vector3(0, -0.5, -0.25)
 script = ExtResource("2_kit_block")
 size = Vector3(26.6, 1, 8.1)
 surface = ExtResource("3_gravel")
+metadata/surface = "gravel"
 
 [node name="Track0" type="Node3D" parent="Ground"]
 position = Vector3(0, 0, -2)
@@ -403,18 +404,21 @@ position = Vector3(16.7, 2.2, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(16.5, 4.2, 3.2)
 surface = ExtResource("11_rust")
+metadata/surface = "metal"
 
 [node name="Coupler" type="StaticBody3D" parent="Props"]
 position = Vector3(8.2, 0.8, -2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.6, 0.35, 0.4)
 surface = ExtResource("11_rust")
+metadata/surface = "metal"
 
 [node name="BoardingStep" type="StaticBody3D" parent="Props"]
 position = Vector3(-6, 0.2, -0.15)
 script = ExtResource("2_kit_block")
 size = Vector3(1, 0.4, 0.6)
 surface = ExtResource("6_metal")
+metadata/surface = "metal"
 
 [node name="Fire" parent="Props" instance=ExtResource("12_fire")]
 position = Vector3(3.8, 0, 1)
