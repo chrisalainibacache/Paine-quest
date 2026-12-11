@@ -1,3 +1,9 @@
+### 2026-12-11 — Aclaración: conservar salas renderizadas y reorganizar conexiones (rama: chatgpt/flujo-salas-lineal)
+- **Decisión de Chris:** conservar las habitaciones ya renderizadas, sus cámaras y fondos. La mejora debe centrarse en reordenar el recorrido, cambiar conexiones y retirar solo salas que se demuestren prescindibles.
+- **Qué hice:** actualicé `docs/AUDITORIA_FLUJO_SALAS.md` para reflejar que no se rehacen dimensiones, cámaras ni fondos; primero se audita el grafo y se presenta propuesta antes de tocar conexiones.
+- **Pruebas:** no ejecutadas; solo documentación.
+- **Estado:** EN REVISIÓN; no hay cambios jugables.
+
 ### 2026-12-11 — Propuesta de auditoría de flujo de salas (rama: chatgpt/flujo-salas-lineal)
 - **Qué hice:** Documenté una auditoría de conexiones y orientación para reducir la sensación de laberinto sin eliminar salas por defecto. Se priorizan cambios de grafo y señalización antes de alterar geometría.
 - **Archivos tocados:** docs/AUDITORIA_FLUJO_SALAS.md, docs/CHATGPT_LOG.md.
