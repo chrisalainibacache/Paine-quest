@@ -1,3 +1,11 @@
+### 2026-12-11 — Propuesta de auditoría de flujo de salas (rama: chatgpt/flujo-salas-lineal)
+- **Qué hice:** Documenté una auditoría de conexiones y orientación para reducir la sensación de laberinto sin eliminar salas por defecto. Se priorizan cambios de grafo y señalización antes de alterar geometría.
+- **Archivos tocados:** docs/AUDITORIA_FLUJO_SALAS.md, docs/CHATGPT_LOG.md.
+- **Pruebas:** No ejecutadas; entrega de diseño/documentación, sin código ni escenas modificadas.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; no hay cambios jugables.
+- **Dudas / decisiones que necesito:** Identificar, a partir de feedback o pruebas, qué capítulo genera más desorientación.
+- **Estado:** EN REVISIÓN.
+
 ### 2026-11-26 — P15: remodelación del capítulo 1 (en curso, PR #25)
 
 - **Rama:** `chatgpt/P15-cap1`, creada desde `main`; no se modificó `main`.
