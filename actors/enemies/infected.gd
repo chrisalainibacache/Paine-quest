@@ -123,6 +123,17 @@ var _last_from := Vector3.ZERO
 var _last_damage := 0
 var _stagger_anim := "Hit_Chest"
 var _knock := Vector3.ZERO
+## Descarga de escopeta (Z7, infected_blast.gd): plan de reacción pendiente, giro del cuerpo que falta, si cae al suelo y
+## el último plan aplicado (para las pruebas). `_rapid_hits` cuenta los impactos de armas de ráfaga (micro-stagger cada 3).
+const BLAST := preload("res://actors/enemies/infected_blast.gd")
+const SPIN_RATE := 6.0
+var _blast := {}
+var _blast_delay := 0.0
+var _spin_left := 0.0
+var _fall_after := false
+var _force_rise := false
+var _rapid_hits := 0
+var last_blast := {}
 ## Lanzador de objetos (botellas, ladrillos); null si este tipo no lanza.
 var _thrower: Node
 var _thrown := false
@@ -349,7 +360,9 @@ func get_aim_point() -> Vector3:
     return global_position + Vector3(0, 1.25 if state != State.LYING else 0.3, 0)
 
 
-func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_chance: float) -> void:
+## `pellets` > 1: descarga de escopeta, cuántos perdigones le dieron en este disparo (todos juntos, en el mismo cuadro).
+## `rapid`: arma de ráfaga; solo hace trastabillar cada 3 impactos para que no queden congelados.
+func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_chance: float, pellets := 1, rapid := false) -> void:
     if state == State.DEAD or state == State.DYING:
         return
     if _stun_extra > 0.0:
@@ -379,7 +392,14 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
         State.IDLE, State.FEEDING:
             _enter(State.CHASE)
         State.CHASE, State.ATTACK, State.THROW, State.CHARGE:
-            if zone == _hurt.Zone.HEAD or randf() < stagger_chance or damage >= 5:
+            if pellets > 1:
+                _blast = BLAST.plan(global_position, from_position, hit_point, pellets, _blast_clips())
+                _blast_delay = _blast.delay   # cada uno reacciona con su propio retraso (0–0,08 s)
+                return
+            if rapid:
+                _rapid_hits += 1
+            var rapid_stagger := _rapid_hits % 3 == 0
+            if zone == _hurt.Zone.HEAD or (rapid_stagger if rapid else randf() < stagger_chance) or damage >= 5:
                 if zone == _hurt.Zone.HEAD:
                     _daze_hold = _hurt.DAZE_TIME
                 _stagger_anim = InfectedGore.reaction(hit_point, global_position.y, damage)  # GORE: reacción según el lugar del impacto
@@ -393,6 +413,7 @@ func _physics_process(delta: float) -> void:
     if target == null:
         target = get_tree().get_first_node_in_group("player") as Node3D
     _state_time += delta
+    _tick_blast(delta)
     _hurt.tick(delta, self)
     _cooldown = maxf(_cooldown - delta, 0.0)
     var to_target := Vector3.ZERO
@@ -416,8 +437,11 @@ func _physics_process(delta: float) -> void:
             if target_alive and distance < FEEDING_WAKE_RANGE:
                 _enter(State.CHASE)
         State.LYING:
-            if target_alive and distance < LYING_WAKE_RANGE and _state_time >= _lie_hold:
+            if target_alive and (distance < LYING_WAKE_RANGE or _force_rise) and _state_time >= _lie_hold:
                 _enter(State.RISING)
+            elif _force_rise:
+                move = _knock   # derribado por la escopeta: todavía se desliza un poco
+                _knock = _knock.move_toward(Vector3.ZERO, 6.0 * delta)
         State.RISING:
             if _rise.tick(delta):
                 _enter(State.CHASE)
@@ -464,10 +488,21 @@ func _physics_process(delta: float) -> void:
         State.STAGGER:
             move = _knock
             _knock = _knock.move_toward(Vector3.ZERO, 6.0 * delta)
+            if _spin_left != 0.0:
+                var spin := clampf(_spin_left, -SPIN_RATE * delta, SPIN_RATE * delta)
+                model.rotation.y += spin   # el golpe en un hombro lo gira
+                _spin_left -= spin
             if _state_time > _anim_length(_stagger_anim) * 0.9 + _stun_extra + _daze_hold:
                 _stun_extra = 0.0
                 _daze_hold = 0.0
-                _enter(State.CHASE)
+                _spin_left = 0.0
+                if _fall_after:
+                    _fall_after = false   # cae al suelo y se levanta torpe (infected_rise.gd)
+                    _force_rise = true
+                    _lie_hold = 1.2
+                    _enter(State.LYING)
+                else:
+                    _enter(State.CHASE)
         State.DEAD:
             pass
 
@@ -525,6 +560,37 @@ func _walk_phase() -> float:
     return TAU * 2.0 * (_anim.current_animation_position / length) if length > 0.0 else 0.0
 
 
+## Clips de reacción que existen en la biblioteca de este infectado.
+func _blast_clips() -> Array[String]:
+    var clips: Array[String] = []
+    for clip: String in BLAST.CLIPS:
+        if _anim.has_animation("z/" + clip):
+            clips.append(clip)
+    return clips
+
+
+## Cuenta el retraso de la reacción a la escopeta y la aplica (si sigue en pie y en combate).
+func _tick_blast(delta: float) -> void:
+    if _blast.is_empty():
+        return
+    _blast_delay -= delta
+    if _blast_delay > 0.0:
+        return
+    var plan := _blast
+    _blast = {}
+    if state not in [State.CHASE, State.ATTACK, State.THROW, State.CHARGE]:
+        return
+    last_blast = plan
+    _stagger_anim = plan.clip
+    _knock = plan.direction * plan.speed
+    _spin_left = plan.spin
+    _fall_after = plan.fall
+    _daze_hold = 0.0
+    _stun_extra = 0.0
+    _enter(State.STAGGER)
+    _anim.speed_scale = plan.clip_scale
+
+
 func _enter(new_state: State) -> void:
     state = new_state
     _state_time = 0.0
@@ -541,6 +607,7 @@ func _enter(new_state: State) -> void:
             _anim.pause()
         State.RISING:
             _lie_hold = 0.0
+            _force_rise = false
             _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
         State.CHASE:
             _play("Zombie_Walk_Fwd", 0.35, _clip_speed(data.walk_speed))

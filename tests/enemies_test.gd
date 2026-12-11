@@ -23,6 +23,7 @@ func _run() -> void:
     await _throwing("infected_worker", "brick", 10)
     await _other_floor()
     await _shotgun_spread()
+    await _blast_reaction()
     await _ambush()
     await _rise_clumsy()
     await _wounds_cap()
@@ -198,6 +199,82 @@ func _shotgun_spread() -> void:
     _check(side.health == hp_side, "no alcanza al que está de lado, fuera del cono")
     for e: Node in [main_target, beside, side, player]:
         e.queue_free()
+    await _frames(2)
+
+
+## Z7: tres infectados en abanico reciben la misma descarga y reaccionan distinto (dirección, clip, retraso); el que está a menos de
+## 3 m con 4 perdigones o más cae y se levanta torpe; los de ráfaga solo trastabillan cada 3 impactos.
+func _blast_reaction() -> void:
+    var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(player)
+    player.global_position = Vector3(30, 0.05, 0)
+    var gun := load("res://data/weapons/shotgun.tres") as WeaponData
+    _check(gun.pellets > 1, "la escopeta dispara varios perdigones (%d)" % gun.pellets)
+    _check(gun.pellets_at(2.0, 0.0) >= 4 and gun.pellets_at(2.0, 0.0) > gun.pellets_at(8.0, 15.0), "más perdigones de cerca y al centro del cono")
+    _check(load("res://data/weapons/pistol.tres").pellets_at(2.0, 0.0) == 1, "una bala simple es 1 perdigón")
+    seed(11)
+    var fan: Array[Infected] = []
+    var origin := player.global_position + Vector3.UP * 1.35
+    for spec: Array in [[-14.0, 2.2], [0.0, 3.4], [14.0, 4.6]]:
+        var inf := _spawn("infected_worker")
+        inf.global_position = player.global_position + Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(spec[0])) * float(spec[1])
+        inf.health = 100
+        fan.append(inf)
+    await _frames(3)
+    for inf: Infected in fan:
+        inf.target = player
+        inf._enter(Infected.State.CHASE)
+    player.combat.target = fan[1]
+    var mid_distance := origin.distance_to(fan[1].get_aim_point())
+    fan[1].take_hit(gun.damage_at(mid_distance), origin, fan[1].get_aim_point(), gun.stagger_chance, gun.pellets_at(mid_distance, 0.0))
+    player.combat._spread_hit(origin, fan[1].get_aim_point(), gun)
+    await _seconds(0.2)
+    var directions: Array[Vector3] = []
+    var clips := {}
+    var falls := 0
+    for inf: Infected in fan:
+        _check(not inf.last_blast.is_empty(), "%s: reaccionó a la descarga" % inf.name)
+        if inf.last_blast.is_empty():
+            continue
+        directions.append(inf.last_blast.direction)
+        clips[inf.last_blast.clip] = true
+        falls += 1 if inf.last_blast.fall else 0
+        _check(inf.last_blast.delay <= 0.08 and absf(inf.last_blast.clip_scale - 1.0) <= 0.15, "%s: retraso y velocidad de clip dentro de rango" % inf.name)
+    var widest := 0.0
+    for i in directions.size():
+        for j in range(i + 1, directions.size()):
+            widest = maxf(widest, rad_to_deg(directions[i].angle_to(directions[j])))
+    _check(widest > 5.0, "las direcciones de golpe no son todas iguales (máx. %.1f° entre dos)" % widest)
+    _check(clips.size() >= 2 or falls == 1, "los clips o la caída no son todos iguales (%s, caen %d)" % [clips.keys(), falls])
+    _check(fan[0].last_blast.get("fall", false) and not fan[1].last_blast.get("fall", true) and not fan[2].last_blast.get("fall", true),
+        "solo cae el que está a menos de 3 m con 4 perdigones o más")
+    # El derribado pasa por STAGGER -> LYING -> RISING y vuelve a perseguir; los otros solo trastabillan.
+    var states_seen := {}
+    var waited := 0.0
+    while waited < 9.0 and fan[0].state != Infected.State.CHASE:
+        states_seen[fan[0].state] = true
+        await _seconds(0.1)
+        waited += 0.1
+    states_seen[fan[0].state] = true
+    _check(states_seen.has(Infected.State.LYING) and states_seen.has(Infected.State.RISING) and fan[0].state == Infected.State.CHASE,
+        "el derribado pasa por LYING y RISING y vuelve a CHASE (%.1f s)" % waited)
+    _check(not fan[1].state == Infected.State.LYING and not fan[2].state == Infected.State.LYING, "los lejanos no caen al suelo")
+    # Ráfaga: micro-stagger cada 3 impactos.
+    var rifle := _spawn("infected_worker")
+    rifle.global_position = player.global_position + Vector3(0, 0, 6)
+    rifle.health = 100
+    await _frames(2)
+    rifle.target = player
+    rifle._enter(Infected.State.CHASE)
+    var staggered_at := []
+    for i in range(1, 7):
+        rifle.take_hit(1, origin, rifle.global_position + Vector3(0, 1.0, 0), 0.0, 1, true)
+        if rifle.state == Infected.State.STAGGER:
+            staggered_at.append(i)
+            rifle._enter(Infected.State.CHASE)
+    _check(staggered_at == [3, 6], "ráfaga: trastabilla cada 3 impactos (%s)" % [staggered_at])
+    for node: Node in fan + [rifle, player]:
+        node.queue_free()
     await _frames(2)
 
 

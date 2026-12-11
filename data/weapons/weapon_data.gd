@@ -28,6 +28,9 @@ extends Resource
 ## Dispersión en cono (escopeta): medio ángulo en grados en que el disparo alcanza
 ## a todos los infectados agrupados, no solo al apuntado (0 = bala simple).
 @export_range(0.0, 45.0) var spread_degrees: float = 0.0
+## Perdigones por disparo (escopeta). Con 1 es una bala simple; con más, cada infectado cuenta cuántos le dieron (el daño sigue
+## siendo damage_at), y de eso depende cuánto se empuja y si cae al suelo (infected_blast.gd).
+@export var pellets: int = 1
 
 @export_group("Explosivo")
 ## Radio de la explosión (0 = bala normal). El daño baja hacia el borde.
@@ -53,3 +56,16 @@ func damage_at(distance: float) -> int:
         return damage
     var t := clampf((distance - falloff_start) / (end_distance - falloff_start), 0.0, 1.0)
     return maxi(roundi(lerpf(damage, min_damage, t)), min_damage)
+
+
+## Perdigones que le dan a un infectado a cierta distancia y a cierto ángulo (grados) de la línea de tiro: menos con la distancia
+## (cae un 75 % hasta el final de la caída de daño) y menos hacia el borde del cono. Una bala simple devuelve 1.
+func pellets_at(distance: float, off_angle_degrees: float) -> int:
+    if pellets <= 1:
+        return 1
+    var end_distance: float = falloff_end if falloff_end > falloff_start else max_range
+    var spread := 0.0
+    if falloff_start > 0.0 and end_distance > falloff_start:
+        spread = clampf((distance - falloff_start) / (end_distance - falloff_start), 0.0, 1.0) * 0.75
+    var edge := clampf(off_angle_degrees / maxf(spread_degrees, 1.0), 0.0, 1.0) * 0.6
+    return clampi(roundi(pellets * (1.0 - spread) * (1.0 - edge)), 1, pellets)

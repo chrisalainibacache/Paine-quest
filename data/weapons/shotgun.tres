@@ -15,6 +15,7 @@ fire_interval = 1.0
 reload_time = 1.9
 max_range = 40.0
 stagger_chance = 1.0
+pellets = 8
 falloff_start = 2.5
 falloff_end = 9.0
 min_damage = 1

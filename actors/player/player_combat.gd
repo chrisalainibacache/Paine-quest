@@ -198,7 +198,8 @@ func _fire_one(used_weapon: WeaponData) -> bool:
             and _has_line_of_sight(origin, target.get_aim_point()):
         var point: Vector3 = target.get_aim_point() + Vector3(randf_range(-0.1, 0.1), randf_range(-0.15, 0.1), randf_range(-0.1, 0.1))
         var distance := origin.distance_to(point)
-        target.take_hit(used_weapon.damage_at(distance), origin, point, used_weapon.stagger_chance)
+        target.take_hit(used_weapon.damage_at(distance), origin, point, used_weapon.stagger_chance,
+                used_weapon.pellets_at(distance, 0.0), used_weapon.burst > 1)
         if used_weapon.spread_degrees > 0.0:
             _spread_hit(origin, point, used_weapon)
     return true
@@ -217,11 +218,16 @@ func _spread_hit(origin: Vector3, aim_point: Vector3, used_weapon: WeaponData) -
         var distance := to_enemy.length()
         if distance < 0.01 or distance > used_weapon.max_range:
             continue
-        if rad_to_deg(axis.angle_to(to_enemy)) > used_weapon.spread_degrees:
+        var off_angle := rad_to_deg(axis.angle_to(to_enemy))
+        if off_angle > used_weapon.spread_degrees:
             continue
         if absf(enemy.global_position.y - player.global_position.y) > 1.3 or not _has_line_of_sight(origin, enemy.get_aim_point()):
             continue
-        enemy.take_hit(used_weapon.damage_at(distance), origin, enemy.get_aim_point(), used_weapon.stagger_chance)
+        # Los perdigones del centro del cono le pegan en el hombro que da hacia la línea de tiro: de ahí sale el giro del cuerpo.
+        var toward_axis: Vector3 = -(to_enemy - axis.normalized() * to_enemy.dot(axis.normalized())).normalized()
+        var shoulder: Vector3 = enemy.get_aim_point() + toward_axis * 0.25
+        enemy.take_hit(used_weapon.damage_at(distance), origin, shoulder, used_weapon.stagger_chance,
+                used_weapon.pellets_at(distance, off_angle), used_weapon.burst > 1)
 
 ## Granada o cohete: vuela hasta el blanco (o hasta lo primero que choque) y explota.
 func _launch(origin: Vector3, used_weapon: WeaponData) -> void:
