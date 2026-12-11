@@ -12,8 +12,11 @@ Añadir puesta en escena a las conversaciones sin rehacer el sistema de cámaras
 - Entrada y salida suaves (aprox. 0,25 s); proporción constante en Android horizontal.
 - Exponer una ruta específica de diálogo cinematográfico, por ejemplo Dialogue.say_cinematic(...). Los diálogos normales, notas, inventario, pistas automáticas de Leo y gritos ambientales no activan las franjas.
 - La caja de diálogo debe quedar dentro del área visible entre las franjas y no tapar los rostros.
-- El árbol se pausa mediante el mecanismo actual de Dialogue. Como la pausa detendría las animaciones de los personajes, el AnimationPlayer del actor que habla debe procesar durante la secuencia (PROCESS_MODE_ALWAYS) y volver a su modo anterior al terminar. El controlador de franjas también debe procesar durante la pausa.
-- Al cerrar el diálogo: retirar franjas, restaurar proceso y controles, incluso si el jugador salta la secuencia.
+- **Pausa obligatoria:** reutilizar exactamente el ciclo de pausa de Dialogue: _begin() / _end(), con su contador _depth y restauración de _paused_before. No crear un segundo sistema de pausa ni cambiar get_tree().paused desde el controlador de franjas. Esto detiene IA, física, ataques, proyectiles y temporizadores del mundo durante el diálogo.
+- **Animación durante la pausa:** solo los nodos visuales que deban continuar (actor que habla y controlador letterbox/tween) podrán usar PROCESS_MODE_ALWAYS. Guardar y restaurar el process_mode anterior al finalizar, incluso al saltar el diálogo. Nunca poner el infectado, sus hitboxes, IA o lógica de daño en ALWAYS.
+- La cinemática de Skull no usa Dialogue: SceneLoader la protege con CinematicGuard.begin/end. Ese guard bloquea controles, activa cinematic_immune en Isabella y deshabilita temporalmente el procesamiento de los nodos del grupo enemies, restaurando sus modos originales al terminar. No reemplazar ni duplicar CinematicGuard para las conversaciones.
+- Al cerrar el diálogo: retirar franjas, restaurar los modos de proceso de los actores y liberar la pausa mediante _end(), incluso si el jugador salta la secuencia o se produce un cierre anticipado.
+- Añadir pruebas de regresión: durante Dialogue.say_cinematic, el árbol debe quedar pausado, un enemigo no puede moverse ni ejecutar daño, Isabella no pierde salud, el actor visual autorizado sí anima y todos los modos/pausa vuelven exactamente a su estado previo al cerrar o saltar.
 
 ## 2. Sistema de encuentros de supervivientes
 
@@ -65,7 +68,9 @@ Ubicaciones y continuidad:
 ## 6. Pruebas obligatorias
 
 - Dialogue.say_cinematic: franjas aparecen/desaparecen y se restauran aunque el diálogo se salte.
-- La animación del actor sigue mientras el árbol está pausado; al terminar vuelve al proceso anterior.
+- Confirmar pausa real del SceneTree y que los infectados no procesan ni hacen daño fuera de pantalla durante la escena.
+- La animación visual autorizada sigue mientras el árbol está pausado; al terminar vuelve al process_mode anterior.
+- Probar también cuando el árbol ya estaba pausado antes de abrir el diálogo: _end() debe respetar _paused_before.
 - Los tres encuentros tienen flags de una sola ejecución y sus salas no contienen infectados durante la conversación.
 - Las puertas se animan solo cuando están encuadradas; fuera de cámara solo suenan.
 - Verificar textos en APK exportada con tools/export_probe.gd.
