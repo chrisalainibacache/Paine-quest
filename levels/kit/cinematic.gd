@@ -26,6 +26,7 @@ var _first_impact := false
 var _second_impact := false
 var _breath_played := false
 var _roar_played := false
+var _growl_played := false
 
 
 func _ready() -> void:
@@ -127,8 +128,9 @@ func _update_scene() -> void:
         _camera.position = Vector3(0.0, 3.0, 8.2)
 
     while _step_count < 3 and t >= 1.0 + float(_step_count) * 0.85:
-        var volume := -12.0 + float(_step_count) * 3.0
-        Sfx.play("creature_step_far", Vector3(0.0, 0.1, -7.0), volume, 0.02)
+        # Pasos pesados que se acercan (CC0, ver CREDITS.md): cada uno más fuerte que el anterior; el suelo retumba.
+        var volume := -8.0 + float(_step_count) * 3.5
+        Sfx.play("creature_step_far", Vector3(0.0, 0.1, -7.0 + float(_step_count) * 0.6), volume, 0.03)
         _step_count += 1
 
     if t >= 4.0 and not _first_impact:
@@ -162,10 +164,13 @@ func _update_scene() -> void:
 
     if t >= 5.2 and not _breath_played:
         _breath_played = true
-        Sfx.play("creature_roar_far", Vector3(0.0, 0.0, -7.0), -15.0, 0.01)
+        Sfx.play("creature_breath", Vector3(0.0, 0.0, -6.0), -3.0, 0.02)  # respiración grave junto a la sombra
+    if t >= 6.0 and not _growl_played:
+        _growl_played = true
+        Sfx.play("creature_roar_far", Vector3(0.0, 0.0, -6.0), -5.0, 0.02)  # rugido grave
     if t >= 7.0 and not _roar_played:
         _roar_played = true
-        Sfx.play("creature_roar_far", Vector3(0.0, 0.0, -7.0), -4.0, 0.02)
+        Sfx.play("creature_scream_far", Vector3(0.0, 0.0, -5.0), -1.0, 0.02)  # chillido distorsionado al final
 
 
 func _clear_debris() -> void:

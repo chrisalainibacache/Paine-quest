@@ -46,6 +46,8 @@ const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
 var health := MAX_HEALTH
 ## Bloquea los controles (puertas, menús, mensajes).
 var controls_locked := false
+## Verdadero durante una cinemática (ver CinematicGuard): no recibe daño.
+var cinematic_immune := false
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
 var _reference: Basis = Basis.IDENTITY
@@ -142,7 +144,7 @@ func get_condition() -> String:
 
 
 func take_damage(amount: int, from_position: Vector3) -> void:
-    if not is_alive() or _invulnerable_time > 0.0:
+    if not is_alive() or _invulnerable_time > 0.0 or cinematic_immune:
         return
     health = maxi(health - amount, 0)
     GameState.health = health

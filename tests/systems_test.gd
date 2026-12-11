@@ -1132,9 +1132,21 @@ func _cinematic() -> void:
     _check(packed != null, "T9: la escena de la cinemática carga")
     if packed == null:
         return
+    # Un infectado pegado a Isabella al empezar la cinemática no debe quitarle vida.
+    var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+    loader.room.add_child(zombie)
+    await _frames(3)
+    zombie.global_position = loader.player.global_position + Vector3(0.0, 0.0, 0.5)
+    zombie.state = Infected.State.CHASE
+    var health_before := loader.player.health
     SceneLoader.cinematics_enabled = true
     loader.call_deferred("_play_cinematic")
     await _frames(2)
+    var zombie_pos := zombie.global_position
+    await get_root().get_tree().create_timer(3.0).timeout
+    _check(loader.player.health == health_before, "cinemática: el infectado pegado no le quita vida en 3 s (%d -> %d)" % [health_before, loader.player.health])
+    _check(zombie.global_position.is_equal_approx(zombie_pos), "cinemática: los infectados quedan congelados")
+    _check(zombie.process_mode == Node.PROCESS_MODE_DISABLED, "cinemática: infectado en modo desactivado")
     var active := get_root().get_tree().get_first_node_in_group("cinematics") as Cinematic
     _check(active != null, "T9: SceneLoader inicia la cinemática")
     if active:
@@ -1149,6 +1161,9 @@ func _cinematic() -> void:
         if not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible:
             break
         await _frames(1)
+    _check(zombie.process_mode != Node.PROCESS_MODE_DISABLED and not loader.player.cinematic_immune,
+        "cinemática: al terminar vuelven los infectados y el daño")
+    zombie.queue_free()
     var flag := "cinematic:res://levels/tracks/track_north.tscn"
     _check(GameState.has_flag(flag), "T9: al terminar queda marcada la bandera de esta partida")
     _check(not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible,

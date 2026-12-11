@@ -74,8 +74,9 @@ func _play_opening() -> void:
         return
     GameState.set_flag("cinematic:intro")
     GameState.flags.erase("cinematic:intro_pending")
-    player.controls_locked = true
+    CinematicGuard.begin(get_tree(), player)
     await VideoCinematic.play(self, OPENING_VIDEO, "PAINE", "Viernes · 23:40")
+    CinematicGuard.end(get_tree(), player)
     player.controls_locked = false
 
 
@@ -168,7 +169,7 @@ func _play_cinematic() -> void:
         var light := node as Light3D
         room_lights.append(light)
         light.visible = false
-    player.controls_locked = true
+    CinematicGuard.begin(get_tree(), player)
     player.model.visible = false
     leo.visible = false
     if hud:
@@ -188,6 +189,7 @@ func _play_cinematic() -> void:
     leo.visible = true
     if hud:
         hud.visible = hud_was_visible
+    CinematicGuard.end(get_tree(), player)
     player.controls_locked = player_was_locked
 
 
