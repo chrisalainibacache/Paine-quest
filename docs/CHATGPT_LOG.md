@@ -5,7 +5,7 @@
 - **Archivos tocados:** `ui/inventory/inventory_menu.tscn`, `docs/CHATGPT_LOG.md`.
 - **Pruebas:** Pendiente CI del PR hijo; no ejecuté Godot localmente.
 - **Qué debe probar Chris en el teléfono:** Nada hasta que CI termine.
-- **Estado:** EN VALIDACIÓN — no fusionar hasta que el paso de sincronía, las 3 pruebas automáticas, auditoría y APK de desarrollo terminen correctamente.
+- **Estado:** EN VALIDACIÓN — PR dirigido temporalmente a `main` solo para activar el workflow existente (que filtra PR contra `main`); después de validar, devolver la base a `chatgpt/desarrollo-apk`. No fusionar hasta que sincronía, pruebas, auditoría y APK terminen correctamente.
 
 ### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
