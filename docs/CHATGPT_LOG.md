@@ -1,3 +1,12 @@
+### 2026-12-11 — Inicio de separación APK estable/desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
+
+- **Qué hice:** Creé esta rama desde `main` para preparar una segunda APK instalable en paralelo. No modifiqué `main`, la configuración Android ni la firma.
+- **Archivos tocados:** pendiente; primero se documenta el alcance y se solicita autorización específica.
+- **Pruebas:** no ejecutadas; todavía no hay cambios funcionales ni de configuración.
+- **Qué debe probar Chris en el teléfono:** nada todavía.
+- **Dudas / decisiones que necesito:** **Chris: autorizas modificar `project.godot`, `export_presets.cfg` y `.github/workflows/` para asignar un identificador Android distinto a desarrollo y crear una compilación APK separada?** No modificaré `tools/android/` ni secretos de firma; reutilizaré el mecanismo seguro existente. Antes de tocar firma o secretos pediré autorización aparte si fuera imprescindible.
+- **Estado:** BLOQUEADO — esperando autorización registrada para los archivos protegidos por el brief.
+
 ### 2026-11-26 — P15: remodelación del capítulo 1 (en curso, PR #25)
 
 - **Rama:** `chatgpt/P15-cap1`, creada desde `main`; no se modificó `main`.
