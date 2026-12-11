@@ -19,7 +19,7 @@ const SCAN_INTERVAL := 0.3
 ## Hueso de la cabeza del modelo y dónde van los ojos (espacio del esqueleto,
 ## X hacia adelante, Z hacia arriba, en la pose de reposo).
 const HEAD_BONE := "Bone_003"
-const EYE_POINTS := [Vector3(0.0281, 0.0025, 0.0296), Vector3(0.0281, -0.0025, 0.0296)]
+const EYE_POINTS := [Vector3(0.281, 0.025, 0.296), Vector3(0.281, -0.025, 0.296)]
 const EYE_COLOR := Color(0.55, 0.85, 0.25)
 ## Segundos sin progreso antes de la señal no verbal de Leo.
 const LOOK_HINT_DELAY := 6.0
@@ -81,8 +81,8 @@ func _add_eyes() -> void:
     material.emission = EYE_COLOR
     material.emission_energy_multiplier = 0.6
     var mesh := SphereMesh.new()
-    mesh.radius = 0.0007
-    mesh.height = 0.0011
+    mesh.radius = 0.007
+    mesh.height = 0.011
     mesh.radial_segments = 8
     mesh.rings = 4
     for point: Vector3 in EYE_POINTS:
