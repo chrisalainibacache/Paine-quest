@@ -7,20 +7,24 @@ extends CharacterBody3D
 ## tras 40 s sin progreso; la explicación explícita solo sale con el botón AYUDA.
 
 const FOLLOW_DISTANCE := 1.3
-const WALK_SPEED := 1.4
-const RUN_SPEED := 3.8
+## Velocidades naturales de cada marcha (m/s): salen de medir los pies apoyados en
+## tools/bake_leo_animations.gd, así el speed_scale queda cerca de 1 y los pies no patinan.
+const WALK_SPEED := 0.6
+const TROT_SPEED := 1.3
+const RUN_SPEED := 3.2
 const TURN_SPEED := 8.0
 const GRAVITY := 18.0
-const LOOPING := ["Idle", "Walk", "Run"]
 ## Distancia a la que Leo nota a un infectado.
 const WARN_RANGE := 5.5
 const HISS_INTERVAL := 2.8
 const SCAN_INTERVAL := 0.3
-## Hueso de la cabeza del modelo y dónde van los ojos (espacio del esqueleto,
-## X hacia adelante, Z hacia arriba, en la pose de reposo).
-const HEAD_BONE := "Bone_003"
-const EYE_POINTS := [Vector3(0.281, 0.025, 0.296), Vector3(0.281, -0.025, 0.296)]
-const EYE_COLOR := Color(0.55, 0.85, 0.25)
+## Segundos quieta antes de sentarse y de echarse; cada cuánto se lame una pata sentada.
+const SIT_AFTER := 2.5
+const LIE_AFTER := 25.0
+const GROOM_EVERY := Vector2(9.0, 16.0)
+const ANIMATIONS := preload("res://assets/characters/leo/leo_animations.res")
+const LeoLook := preload("res://actors/companion/leo_look.gd")
+const LeoBody := preload("res://actors/companion/leo_body.gd")
 ## Segundos sin progreso antes de la señal no verbal de Leo.
 const LOOK_HINT_DELAY := 6.0
 ## Segundos sin progreso antes de la pista vaga.
@@ -46,6 +50,12 @@ var _no_progress_time := 0.0
 var _vague_requested := false
 var _vague_speaking := false
 var _explaining := false
+var _body: Node
+var _speed := 0.0
+## Segundos que lleva quieta (decide si se sienta o se echa) y estado de reposo actual.
+var idle_time := 0.0
+var _rest_state := "stand"
+var _groom_timer := 10.0
 
 
 func _ready() -> void:
@@ -54,43 +64,20 @@ func _ready() -> void:
     collision_layer = 4
     collision_mask = 1
     Player._make_textures_crisp(model)
-    _add_eyes()
     _anim = model.find_children("*", "AnimationPlayer", true, false)[0]
-    for anim_name in LOOPING:
-        if _anim.has_animation(anim_name):
-            _anim.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
-    _play("Idle")
-
-
-## Ojos verdes con un leve brillo (en la oscuridad se ven como ojos de gato).
-func _add_eyes() -> void:
+    # Las animaciones propias (galope, trote, sentada...) reemplazan a las del modelo.
+    _anim.remove_animation_library(&"")
+    _anim.add_animation_library(&"", ANIMATIONS)
+    _anim.playback_default_blend_time = 0.2
     var skeletons := model.find_children("*", "Skeleton3D", true, false)
-    if skeletons.is_empty():
-        return
-    var skeleton := skeletons[0] as Skeleton3D
-    var head := skeleton.find_bone(HEAD_BONE)
-    if head < 0:
-        return
-    var attachment := BoneAttachment3D.new()
-    attachment.bone_name = HEAD_BONE
-    skeleton.add_child(attachment)
-    var head_rest := skeleton.get_bone_global_rest(head)
-    var material := StandardMaterial3D.new()
-    material.albedo_color = EYE_COLOR
-    material.emission_enabled = true
-    material.emission = EYE_COLOR
-    material.emission_energy_multiplier = 0.6
-    var mesh := SphereMesh.new()
-    mesh.radius = 0.007
-    mesh.height = 0.011
-    mesh.radial_segments = 8
-    mesh.rings = 4
-    for point: Vector3 in EYE_POINTS:
-        var eye := MeshInstance3D.new()
-        eye.mesh = mesh
-        eye.material_override = material
-        eye.position = head_rest.affine_inverse() * point
-        attachment.add_child(eye)
+    if not skeletons.is_empty():
+        var skeleton := skeletons[0] as Skeleton3D
+        LeoLook.apply_fur(model)
+        _body = LeoBody.new()
+        skeleton.add_child(_body)
+        _body.eye_material = LeoLook.add_eyes(skeleton)
+        LeoLook.add_whiskers(skeleton)
+    _play("Idle")
 
 
 func is_alert() -> bool:
@@ -106,8 +93,15 @@ func _physics_process(delta: float) -> void:
         to_target.y = 0.0
         var distance := to_target.length()
         if distance > FOLLOW_DISTANCE:
-            var speed := RUN_SPEED if distance > FOLLOW_DISTANCE + 1.6 else WALK_SPEED
-            move = to_target / distance * minf(speed, (distance - FOLLOW_DISTANCE) * 4.0)
+            var speed := WALK_SPEED
+            if distance > FOLLOW_DISTANCE + 1.6:
+                speed = RUN_SPEED
+            elif distance > FOLLOW_DISTANCE + 0.5:
+                speed = TROT_SPEED
+            _speed = move_toward(_speed, minf(speed, (distance - FOLLOW_DISTANCE) * 4.0), 7.0 * delta)
+            move = to_target / distance * _speed
+        else:
+            _speed = 0.0
     velocity.x = move.x
     velocity.z = move.z
     velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
@@ -125,14 +119,83 @@ func _physics_process(delta: float) -> void:
     elif target:
         var to_cony := target.global_position - global_position
         model.rotation.y = lerp_angle(model.rotation.y, atan2(to_cony.x, to_cony.z), minf(TURN_SPEED * delta, 1.0))
-    if _hiss_anim_time > 0.0 and horizontal <= 0.15:
-        _play("Idle", 2.6)
-    elif horizontal > WALK_SPEED * 1.4:
-        _play("Run", clampf(horizontal / RUN_SPEED, 0.7, 1.2))
-    elif horizontal > 0.15:
-        _play("Walk", clampf(horizontal / WALK_SPEED, 0.6, 1.3))
+    _update_animation(horizontal, delta)
+    _update_body(horizontal)
+
+
+## Elige la animación: marcha según la velocidad real, o postura de reposo si está quieta.
+func _update_animation(horizontal: float, delta: float) -> void:
+    if horizontal > 0.15:
+        idle_time = 0.0
+        _rest_state = "stand"
+        if horizontal > (TROT_SPEED + RUN_SPEED) * 0.5:
+            _play("Gallop", clampf(horizontal / RUN_SPEED, 0.7, 1.25))
+        elif horizontal > (WALK_SPEED + TROT_SPEED) * 0.5:
+            _play("Trot", clampf(horizontal / TROT_SPEED, 0.7, 1.25))
+        else:
+            _play("Walk", clampf(horizontal / WALK_SPEED, 0.5, 1.6))
+        return
+    if threat:
+        idle_time = 0.0
     else:
+        idle_time += delta
+    var wanted := "stand"
+    if idle_time > LIE_AFTER:
+        wanted = "lie"
+    elif idle_time > SIT_AFTER:
+        wanted = "sit"
+    if wanted != _rest_state:
+        _rest_state = wanted
+        _groom_timer = randf_range(GROOM_EVERY.x, GROOM_EVERY.y)
+        match wanted:
+            "sit":
+                _play_then("SitDown", "SitIdle")
+            "lie":
+                _play_then("LieDown", "LieIdle")
+            _:
+                _play("Idle")
+        return
+    if _hiss_anim_time > 0.0:
+        _play("Hiss")
+    elif _rest_state == "stand":
         _play("Idle")
+    elif _rest_state == "sit":
+        _groom_timer -= delta
+        if _groom_timer <= 0.0:
+            start_groom()
+        else:
+            _play("SitIdle")
+
+
+## Se lame la pata (solo sentada) y vuelve a quedarse quieta.
+func start_groom() -> void:
+    _groom_timer = randf_range(GROOM_EVERY.x, GROOM_EVERY.y)
+    if _rest_state != "sit" or _anim.current_animation == "Groom":
+        return
+    _current = "SitIdle"
+    _anim.speed_scale = 1.0
+    _anim.play("Groom", 0.3)
+    _anim.queue("SitIdle")
+
+
+## Capa procedural: mirada, cola y pupilas según lo que pasa alrededor.
+func _update_body(horizontal: float) -> void:
+    if _body == null:
+        return
+    _body.alert = threat != null
+    _body.motion = clampf(horizontal / RUN_SPEED, 0.0, 1.0)
+    _body.resting = horizontal <= 0.15
+    if threat:
+        _body.look_at_world = threat.global_position + Vector3.UP * 0.5
+        _body.has_look = true
+    elif _point_hint and is_instance_valid(_point_hint):
+        _body.look_at_world = _point_hint.global_position + Vector3.UP * 0.5
+        _body.has_look = true
+    elif target:
+        _body.look_at_world = target.global_position + Vector3.UP * 1.4
+        _body.has_look = true
+    else:
+        _body.has_look = false
 
 
 ## Ayuda escalonada: señal visual/sonora, frase vaga y ayuda explícita manual.
@@ -226,7 +289,7 @@ func _update_threat(delta: float) -> void:
     _hiss_timer -= delta
     if _hiss_timer <= 0.0:
         _hiss_timer = HISS_INTERVAL
-        _hiss_anim_time = 0.9
+        _hiss_anim_time = 1.2
         Sfx.play("hiss", global_position + Vector3.UP * 0.3, -3.0, 0.1)
 
 
@@ -249,3 +312,11 @@ func _play(anim_name: String, speed_scale: float = 1.0) -> void:
         return
     _current = anim_name
     _anim.play(anim_name, 0.2)
+
+
+## Una animación de transición (sentarse, echarse) y luego la quieta, encadenadas.
+func _play_then(first: String, then: String) -> void:
+    _anim.speed_scale = 1.0
+    _current = then
+    _anim.play(first, 0.25)
+    _anim.queue(then)

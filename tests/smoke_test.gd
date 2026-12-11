@@ -31,7 +31,7 @@ func _run() -> void:
     var leo: Node3D = main.leo
     player.global_position = leo.global_position + Vector3(4.0, 0.0, 0.0)
     await _seconds(0.4)
-    _check(leo._current in ["Walk", "Run"], "Leo camina/corre al seguirla (está: %s)" % leo._current)
+    _check(leo._current in ["Walk", "Trot", "Gallop"], "Leo camina/corre al seguirla (está: %s)" % leo._current)
 
     # Corte de cámara con el stick sostenido: la dirección se mantiene...
     var cameras: Array = room.find_children("*", "CameraZone", true, false)

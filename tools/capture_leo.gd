@@ -38,6 +38,11 @@ func _run() -> void:
     floor_mat.albedo_color = Color(0.3, 0.27, 0.24)
     floor_mesh.material_override = floor_mat
     stage.add_child(floor_mesh)
+    var ground := StaticBody3D.new()
+    var ground_shape := CollisionShape3D.new()
+    ground_shape.shape = WorldBoundaryShape3D.new()
+    ground.add_child(ground_shape)
+    stage.add_child(ground)
     cam = Camera3D.new()
     cam.fov = 35.0
     stage.add_child(cam)
@@ -60,11 +65,63 @@ func _wait(seconds: float) -> void:
 func _follow() -> void:
     # Cámara 3/4 lateral, a la altura del lomo.
     var p := leo.global_position
-    cam.global_position = p + Vector3(0.75, 0.38, 0.55)
-    cam.look_at(p + Vector3(0, 0.14, 0))
+    cam.global_position = p + Vector3(0.95, 0.42, 0.7)
+    cam.look_at(p + Vector3(0, 0.2, 0))
+
+
+func _sheet(file: String, anim_name: String, frames: int) -> void:
+    # Hoja de contacto: varios cuadros de un ciclo, con Leo quieto en el origen.
+    leo.set_physics_process(false)
+    var ap := leo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+    var length := ap.get_animation(anim_name).length
+    var sheet := Image.create(960, 540, false, Image.FORMAT_RGBA8)
+    for i in frames:
+        ap.speed_scale = 1.0
+        ap.play(anim_name, 0.0)
+        ap.seek(length * i / frames, true)
+        ap.speed_scale = 0.0
+        _follow()
+        await process_frame
+        await process_frame
+        var img := root.get_texture().get_image()
+        img.resize(480, 270)
+        sheet.blit_rect(img, Rect2i(0, 0, 480, 270), Vector2i((i % 2) * 480, (i / 2) * 270))
+    sheet.save_png(file)
+    print("guardada ", file)
+    leo.set_physics_process(true)
+
+
+func _face(file: String) -> void:
+    # Primer plano de la cabeza con la pupila en distintas luces (args: luz clara y luz oscura).
+    leo.set_physics_process(false)
+    var sk := leo.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+    var body = leo._body
+    var sheet := Image.create(960, 540, false, Image.FORMAT_RGBA8)
+    for i in 2:
+        body._pupil_target = 0.07 if i == 0 else 0.42
+        body._pupil = body._pupil_target
+        body._light_timer = 99.0
+        await process_frame
+        await process_frame
+        var head: Vector3 = sk.global_transform * sk.get_bone_global_pose(3).origin
+        cam.global_position = head + Vector3(0.28, 0.1, 0.34)
+        cam.look_at(head + Vector3(0, 0.05, 0.05))
+        await process_frame
+        var img := root.get_texture().get_image()
+        img.resize(480, 270)
+        sheet.blit_rect(img, Rect2i(0, 0, 480, 270), Vector2i(i * 480, 0))
+    sheet.save_png(file)
+    print("guardada ", file)
+    leo.set_physics_process(true)
 
 
 func _mode(prefix: String, mode: String) -> void:
+    if mode == "face":
+        await _face(prefix + "_face.png")
+        return
+    if mode.begins_with("sheet:"):
+        await _sheet(prefix + "_" + mode.get_slice(":", 1) + ".png", mode.get_slice(":", 1), 4)
+        return
     if enemy:
         enemy.queue_free()
         enemy = null
@@ -72,6 +129,9 @@ func _mode(prefix: String, mode: String) -> void:
     goal.global_position = Vector3(0, 0, 0.3)
     await _wait(0.8)
     match mode:
+        "sheet":
+            # Hoja de contacto: 4 cuadros de un ciclo de una animación (nombre en args[2]).
+            pass
         "pose":
             goal.global_position = Vector3(0, 0, 40)
             await _wait(0.6)
@@ -82,19 +142,19 @@ func _mode(prefix: String, mode: String) -> void:
                 await _wait(0.15)
                 print("t=", snappedf(ap.current_animation_position, 0.01), " ", sk.get_bone_pose_rotation(sk.find_bone("Bone_009")), " ", sk.get_bone_pose_rotation(sk.find_bone("Bone_015")))
         "walk":
-            goal.global_position = Vector3(0, 0, 40)
-            await _shoot_moving(prefix + "_walk.png", 1.5, 0.9)
+            await _shoot_moving(prefix + "_walk.png", 1.75, 2.0)
+        "trot":
+            await _shoot_moving(prefix + "_trot.png", 2.3, 2.0)
         "run":
-            goal.global_position = Vector3(0, 0, 400)
-            await _shoot_moving(prefix + "_run.png", 1.0, 1.1)
-            await _shoot_moving(prefix + "_run2.png", 0.13, 1.1)
+            await _shoot_moving(prefix + "_run.png", 4.0, 2.0)
         "sit":
-            await _wait(7.0)
+            await _wait(4.5)
             _follow()
             await _wait(0.2)
             _save(prefix + "_sit.png")
         "lie":
-            await _wait(14.0)
+            leo.idle_time = 30.0
+            await _wait(3.0)
             _follow()
             await _wait(0.2)
             _save(prefix + "_lie.png")
@@ -107,12 +167,15 @@ func _mode(prefix: String, mode: String) -> void:
             enemy.add_to_group("enemies")
             stage.add_child(enemy)
             enemy.global_position = Vector3(2.0, 0, 1.5)
-            await _wait(1.9)
+            await _wait(0.75)
             _follow()
             await _wait(0.2)
             _save(prefix + "_hiss.png")
         "groom":
-            await _wait(22.0)
+            leo.idle_time = 4.0
+            await _wait(2.5)
+            leo.start_groom()
+            await _wait(0.9)
             _follow()
             await _wait(0.2)
             _save(prefix + "_groom.png")
@@ -134,12 +197,16 @@ func _mode(prefix: String, mode: String) -> void:
             print("BENCH _physics_process us: ", (Time.get_ticks_usec() - t1) / 300.0)
 
 
-func _shoot_moving(file: String, seconds: float, hold: float) -> void:
+func _shoot_moving(file: String, lead: float, seconds: float) -> void:
+    # La meta va siempre «lead» metros delante de Leo (a lo largo de +Z): fuerza una marcha fija.
     var elapsed := 0.0
     while elapsed < seconds:
+        goal.global_position = leo.global_position + Vector3(0, 0, lead)
         await process_frame
         elapsed += 1.0 / 60.0
         _follow()
+    var h := Vector2(leo.velocity.x, leo.velocity.z).length()
+    print("MARCHA ", file.get_file(), ": velocidad ", snappedf(h, 0.01), " m/s, anim ", leo._anim.current_animation, ", speed_scale ", snappedf(leo._anim.speed_scale, 0.01))
     _save(file)
 
 

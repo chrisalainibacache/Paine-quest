@@ -1,5 +1,7 @@
 Leo: gato del "Animal Pack Vol.2" de Quaternius (CC0 1.0),
 https://opengameart.org/content/animated-animales-low-poly
-Convertido por tools/convert_leo.gd: gris con pecho y patas blancas, mirando a +Z.
-Animaciones: Idle, Walk, Run (Run es Walk; leo.gd ajusta la velocidad).
-Los ojos (verdes, con brillo leve) los agrega actors/companion/leo.gd.
+Convertido por tools/convert_leo.gd (gris con pecho y patas blancas, mirando a +Z) y llevado a metros
+por tools/rescale_leo.gd (sin escalas en los nodos; posición de reposo en UV/UV2 para el pelaje).
+Animaciones: Idle (del modelo) y el resto (Walk, Trot, Gallop, SitDown, SitIdle, LieDown, LieIdle, Hiss,
+Groom) horneadas por tools/bake_leo_animations.gd en leo_animations.res (obra propia, CC0).
+Pelaje, ojos y bigotes: actors/companion/leo_look.gd y shaders/leo_*.gdshader.
