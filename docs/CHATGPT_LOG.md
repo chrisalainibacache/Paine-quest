@@ -1,3 +1,9 @@
+### 2026-12-11 — Propuesta de ambientación estática: telaraña, raíces y enredaderas (rama: chatgpt/ambientacion-obstaculos)
+- **Qué hice:** Documenté una propuesta de obstáculos ambientales estáticos y no interactivos, comenzando por una telaraña gigante en el hueco del túnel a la izquierda del inicio y raíces/enredaderas que emergen de grietas.
+- **Restricciones:** sin daño, enemigos, interacción, puzzles ni animación de criatura; conservar cámaras, fondos prerenderizados y geometría de salas; colisión estática solo donde corresponda.
+- **Pruebas:** no ejecutadas; solo documentación.
+- **Estado:** EN REVISIÓN; no hay cambios jugables.
+
 ### 2026-11-26 — P15: remodelación del capítulo 1 (en curso, PR #25)
 
 - **Rama:** `chatgpt/P15-cap1`, creada desde `main`; no se modificó `main`.
