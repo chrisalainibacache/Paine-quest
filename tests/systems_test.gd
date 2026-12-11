@@ -1638,23 +1638,44 @@ func _fleeing_survivors(player: Player) -> void:
     _check(runner.find_children("*", "CollisionObject3D", true, false).is_empty(), "huye: sin colisión (no estorba a Isabella)")
     var locked_before := player.controls_locked
     GameState.set_flag("test:run_go")
-    await _seconds(0.7)
-    _check(runner.visible and runner.running, "huye: con la bandera aparece y corre")
+    # Si el punto de entrada se ve en cámara espera (hasta 3 s) a que salga; luego corre.
+    var waited := 0.0
+    while not runner.running and waited < 4.0:
+        await _seconds(0.25)
+        waited += 0.25
+    _check(runner.visible and runner.running and waited <= 3.6, "huye: con la bandera aparece y corre (esperó %.2f s)" % waited)
     var x_first: float = runner.position.x
     await _seconds(0.3)
     _check(runner.position.x < x_first - 0.8, "huye: avanza por el recorrido (%.2f -> %.2f)" % [x_first, runner.position.x])
+    var run_speed: float = runner._run_speed()
+    _check(run_speed >= 2.5 and run_speed <= 4.5 and absf(runner._anim.speed_scale - 1.0) <= 0.101,
+        "huye: velocidad %.2f m/s con el clip a %.2f× (pies sin patinar)" % [run_speed, runner._anim.speed_scale])
+    await _seconds(1.2)   # a mitad del recorrido ya dijo sus gritos (en pantalla o, si no se ve, a la mitad)
     _check(not Dialogue.is_open() and not paused and player.controls_locked == locked_before,
         "huye: gritar no pausa el juego ni bloquea el control")
     _check(Dialogue._instance._shout_label != null and Dialogue._instance._shout_label.text.begins_with("¡Sal"), "huye: el grito sale como subtítulo")
-    await _seconds(3.0)
+    await _seconds(2.0)
     _check(runner.finished and not runner.visible, "huye: al llegar al último punto desaparece")
     _check(GameState.has_flag("test:run_done"), "huye: marca once_flag")
     await _seconds(1.5)
     _check(GameState.has_flag("test:run_chaser"), "huye: 2 s después de salir marca chaser_flag")
     runner.queue_free()
     var again: Node3D = make.call()
-    await _seconds(0.7)
+    await _seconds(1.0)
     _check(again.finished and not again.visible and not again.running, "huye: no vuelve a correr al recargar la sala")
     again.queue_free()
+    # Si el punto de entrada se ve en la cámara activa, no aparece de golpe: espera hasta 3 s.
+    var camera := root.get_viewport().get_camera_3d()
+    if camera != null:
+        var seen: Vector3 = main.room.to_local(camera.global_position - camera.global_basis.z * 6.0)
+        var shy: Node3D = make.call()
+        shy.set("points", PackedVector3Array([seen, seen + Vector3(4, 0, 0)]))
+        GameState.flags.erase("test:run_done")
+        GameState.set_flag("test:run_go")
+        await _seconds(1.2)
+        _check(not shy.running and not shy.visible, "huye: con el punto de entrada a la vista espera (no aparece de golpe)")
+        await _seconds(2.4)
+        _check(shy.running or shy.finished, "huye: tras 3 s empieza igual")
+        shy.queue_free()
     for flag in ["test:run_go", "test:run_done", "test:run_chaser"]:
         GameState.flags.erase(flag)

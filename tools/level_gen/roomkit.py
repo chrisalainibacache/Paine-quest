@@ -39,14 +39,17 @@ def add_flag_zone(s, name, center, size, flag):
 
 
 def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", requires_flag="",
-               cloth=None, briefcase=False, speed=4.5, after_pitch=1.0):
+               cloth=None, briefcase=False, speed=0.0, after_pitch=1.0, entry_sfx="", exit_sfx=""):
     """Persona viva que cruza corriendo (levels/kit/fleeing_survivor.gd). Va en «Interactables» para dibujarse en vivo aunque la sala tenga
     fondo prerenderizado. `points`: recorrido en coordenadas de la sala (el último, fuera de cámara). `cloth`: {material: (r, g, b)}."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
     arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
     p = {"position": v3(points[0]), "script": s.res("res://levels/kit/fleeing_survivor.gd", "Script"), "kind": '"%s"' % kind,
          "points": "PackedVector3Array(%s)" % ", ".join(", ".join(fmt(c) for c in pt) for pt in points),
-         "lines": arr(lines), "trigger_flag": '"%s"' % trigger_flag, "once_flag": '"%s"' % once_flag, "speed": fmt(float(speed))}
+         "lines": arr(lines), "trigger_flag": '"%s"' % trigger_flag, "once_flag": '"%s"' % once_flag}
+    if speed > 0.0: p["speed"] = fmt(float(speed))   # 0 = la del clip de carrera (fleeing_survivor.gd)
+    if entry_sfx: p["entry_sfx"] = '"%s"' % entry_sfx
+    if exit_sfx: p["exit_sfx"] = '"%s"' % exit_sfx
     if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
     if after_sfx: p["after_sfx"] = '"%s"' % after_sfx
     if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
@@ -455,7 +458,7 @@ class Kit:
 
     def runner(self, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", **extra):
         """Gente viva que huye (fleeing_survivor.gd): aparece en points[0] al existir `trigger_flag`, cruza corriendo gritando `lines` (subtítulos
-        que no bloquean) y desaparece en el último punto (fuera de cámara). Ver add_runner para requires_flag, cloth, briefcase, speed."""
+        que no bloquean) y desaparece en el último punto (fuera de cámara). Ver add_runner para requires_flag, cloth, briefcase, speed, entry_sfx / exit_sfx (sonido de la puerta por donde entra y sale)."""
         self.group("Interactables")
         add_runner(self.s, name, kind, points, lines, trigger_flag, once_flag, after_sfx, after_lines, chaser_flag, **extra)
 

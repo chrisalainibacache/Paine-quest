@@ -118,12 +118,63 @@ func _check_room(path: String) -> void:
                 covered = true
         _check(covered, "%s: alguna cámara cubre «%s»" % [name, spawn.name])
 
+    _check_runners(room, name, zones, space)
+
     # Ninguna cámara ve el vacío.
     for zone: CameraZone in zones:
         var misses := await _count_void_rays(zone.get_camera())
         _check(misses == 0, "%s: la cámara %s no ve huecos (rayos perdidos: %d)" % [name, zone.name, misses])
     room.free()
     await _frames(1)
+
+
+## Gente que huye: cada tramo del recorrido está libre de muros (cápsula de 0,3 m de radio barrida con cast_motion) y la entrada y la
+## salida quedan fuera de las cámaras que cubren la zona que dispara la carrera.
+func _check_runners(room: Room, name: String, zones: Array, space: PhysicsDirectSpaceState3D) -> void:
+    for runner: Node3D in room.find_children("*", "Node3D", true, false):
+        if runner.get_script() == null or not String(runner.get_script().resource_path).ends_with("fleeing_survivor.gd"):
+            continue
+        var points: PackedVector3Array = runner.points
+        var label := "%s: %s" % [name, runner.name]
+        _check(points.size() >= 2, "%s: tiene recorrido" % label)
+        var capsule := CapsuleShape3D.new()
+        capsule.radius = 0.3
+        capsule.height = 1.4
+        var query := PhysicsShapeQueryParameters3D.new()
+        query.shape = capsule
+        query.collision_mask = 1
+        for i in points.size():
+            query.transform = Transform3D(Basis.IDENTITY, runner._to_world(points[i]) + Vector3.UP * 0.95)
+            query.motion = Vector3.ZERO
+            _check(space.intersect_shape(query, 1).is_empty(), "%s: el punto %d no queda dentro de un muro" % [label, i])
+            if i == 0:
+                continue
+            var a: Vector3 = runner._to_world(points[i - 1]) + Vector3.UP * 0.95
+            var b: Vector3 = runner._to_world(points[i]) + Vector3.UP * 0.95
+            query.transform = Transform3D(Basis.IDENTITY, a)
+            query.motion = b - a
+            var result := space.cast_motion(query)
+            _check(result.size() == 2 and result[0] >= 0.999, "%s: el tramo %d-%d está libre de muros (avanza %.0f %%)" % [label, i - 1, i, result[0] * 100.0])
+        # Entrada y salida fuera de la cámara que ve la zona de disparo.
+        var trigger_center := Vector3.ZERO
+        var found := false
+        for flag_zone: Node3D in room.find_children("*", "Area3D", true, false):
+            if flag_zone.get("sets_flag") == runner.trigger_flag:
+                trigger_center = flag_zone.global_position
+                found = true
+        _check(found, "%s: existe la zona que marca %s" % [label, runner.trigger_flag])
+        for zone: CameraZone in zones:
+            var shape := zone.get_node("Zone") as CollisionShape3D
+            var box := shape.shape as BoxShape3D
+            var local := shape.global_transform.affine_inverse() * trigger_center
+            if absf(local.x) > box.size.x / 2 or absf(local.y) > box.size.y / 2 or absf(local.z) > box.size.z / 2:
+                continue
+            zone.get_camera().make_current()
+            for end in [0, points.size() - 1]:
+                # Fuera de cámara, o entra/sale por una puerta (suena: entry_sfx / exit_sfx).
+                var door_sound: String = runner.entry_sfx if end == 0 else runner.exit_sfx
+                _check(not runner._is_on_screen(runner._to_world(points[end])) or not door_sound.is_empty(),
+                    "%s: el punto %d queda fuera de la cámara %s o lleva sonido de puerta" % [label, end, zone.name])
 
 
 ## Recorre el capítulo con sus datos reales: resuelve llaves, candados y códigos

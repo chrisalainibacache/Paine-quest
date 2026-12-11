@@ -582,14 +582,15 @@ sets_flag = "zone:hernan_corridor"
 shape = SubResource("BoxShape3D_6")
 
 [node name="Hernan" type="Node3D" parent="Interactables"]
-position = Vector3(5.2, 0.05, -0.45)
+position = Vector3(5.2, 0.05, 0.1)
 script = ExtResource("26_fleeing_surv")
 kind = "brute"
-points = PackedVector3Array(5.2, 0.05, -0.45, -5.4, 0.05, -0.25, -7.2, 0.05, -0.25)
+points = PackedVector3Array(5.2, 0.05, 0.1, -5.5, 0.05, 0.1)
 lines = PackedStringArray("¿Vio a una mujer de abrigo rojo? ¡Es mi esposa! ¡Venía en el tren de las 6:30!", "¡Tengo que encontrarla!", "Isabella: ¡Espere! ¡Por ahí no!")
 trigger_flag = "zone:hernan_corridor"
 once_flag = "seen:hernan_runs"
-speed = 4.5
+entry_sfx = "door_metal"
+exit_sfx = "door"
 requires_flag = "found:pistol"
 cloth_names = PackedStringArray("Tank_Grey")
 cloth_colors = PackedColorArray(0.28, 0.36, 0.25, 1)
