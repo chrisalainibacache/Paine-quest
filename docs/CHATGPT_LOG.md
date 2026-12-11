@@ -1,3 +1,13 @@
+### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
+
+- **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.
+- **Compilación:** Añadí `.github/workflows/android-dev.yml`, que solo se ejecuta al hacer push a esta rama, corre las tres pruebas automáticas y publica la APK como artefacto temporal de GitHub Actions. Usa una firma debug efímera generada en CI; no lee ni modifica la firma de producción, sus archivos ni sus credenciales.
+- **Archivos tocados:** `export_presets.cfg`, `.github/workflows/android-dev.yml`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** No ejecutadas localmente: este entorno no dispone de Godot 4.7.2. Pendiente CI de la rama: importación, smoke / systems / levels y exportación del preset `Android Desarrollo`. No declaro la APK generada hasta que el workflow termine correctamente.
+- **Qué debe probar Chris en el teléfono:** Cuando el artefacto esté disponible, instalar Paine Desarrollo junto a Paine estable; confirmar que Android las muestra como dos aplicaciones y que abrir/cerrar desarrollo no altera los datos de la estable.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN REVISIÓN — CI y CodeRabbit pendientes.
+
 ### 2026-12-11 — Inicio de separación APK estable/desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
 - **Qué hice:** Creé esta rama desde `main` para preparar una segunda APK instalable en paralelo. No modifiqué `main`, la configuración Android ni la firma.
