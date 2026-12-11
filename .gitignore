@@ -18,3 +18,7 @@ render_src/
 # Scripts temporales de prueba
 tools/_*.gd
 tools/_*.gd.uid
+
+# Gemini CLI
+.gemini/
+gha-creds-*.json
