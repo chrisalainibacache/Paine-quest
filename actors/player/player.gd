@@ -12,11 +12,12 @@ signal died
 
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const WALK_SPEED := 1.5
-const JOG_SPEED := 2.7
-## Clip de carrera (UAL Jog_Fwd) y la velocidad que cubre a ritmo normal (medida con tools/measure_stride.gd: 2,44 m/s).
-## A 2,7 m/s el clip va a 1,1× y los pies no patinan ni pedalean (el Jog de Mixamo iba a 1,7×: «trotaba haciendo ejercicio»).
-const JOG_CLIP := "Jog_Fwd"
-const JOG_NATURAL_SPEED := 2.44
+const JOG_SPEED := 3.8
+## Clip de carrera (UAL Sprint, cadencia ~170 pasos/min). Su velocidad natural se mide con el PIE APOYADO
+## (no promediando todo el ciclo): 4,2 m/s. A 3,8 m/s el clip va a 0,9× y el pie de apoyo no patina.
+## (Jog_Fwd a 2,7 m/s se veía «esquiando»: su pie apoyado retrocede a ~5,4 m/s.)
+const JOG_CLIP := "Sprint"
+const JOG_NATURAL_SPEED := 4.2
 ## Con «Peligro» (cojea) el trote baja de este ritmo de clip: se queda en 0,8× como mínimo.
 const JOG_MIN_SCALE := 0.8
 ## Velocidad a la que está hecha la animación de caminar (medida con los pies apoyados: ~1,0 m/s). Con
@@ -251,7 +252,8 @@ func _physics_process(delta: float) -> void:
     _wants_jog = false
     var aiming := combat.aiming or combat.reloading
     if aiming:
-        # Apuntando no camina: el stick sólo la gira (si no hay blanco).
+        # Apuntando no camina: se planta al tiro (aun corriendo) y el stick sólo la gira (si no hay blanco).
+        _speed = 0.0
         if direction != Vector3.ZERO and combat.target == null:
             face_direction(direction, AIM_STICK_TURN_SPEED * delta)
     elif strength >= 0.15:

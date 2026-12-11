@@ -9,8 +9,9 @@ const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const RUN_CLIP := "Sprint"
 ## Metros por segundo que cubre el clip Sprint a velocidad 1 en cada modelo (medido con tools/measure_stride.gd -- ual:<modelo> Sprint):
 ## el paso cambia con el largo de las piernas. Con speed = natural * RUN_SCALE los pies no patinan.
-const RUN_NATURAL_SPEED := {"woman": 2.79, "nurse": 2.82, "office_worker": 2.88, "prisoner": 2.93, "soldier": 2.98, "brute": 3.42}
-const RUN_SCALE := 1.1
+## Medido con el pie apoyado (la medición promediada daba un 25 % menos y los pies patinaban).
+const RUN_NATURAL_SPEED := {"woman": 3.71, "nurse": 3.75, "office_worker": 3.83, "prisoner": 3.9, "soldier": 3.96, "brute": 4.55}
+const RUN_SCALE := 1.0
 ## Giro máximo al cambiar de dirección (rad/s): 360°/s, nunca de golpe.
 const MAX_TURN := TAU
 ## Espera máxima (s) a que el punto de entrada salga de cámara antes de empezar igual.

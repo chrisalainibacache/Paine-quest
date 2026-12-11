@@ -1,6 +1,8 @@
 extends SceneTree
 ## Mide la «velocidad natural» de un clip de marcha o carrera: cuánto retrocede el pie de apoyo por segundo
 ## en el espacio del modelo (el pie más bajo es el que pisa). Con velocidad de juego = velocidad natural los pies no patinan.
+## OJO (Opus): en carreras este promedio subestima ~25 %: el pie «más bajo» incluye fases en el aire. Para correr, medir solo
+## el pie apoyado (altura < mínimo + 5 cm): Jog_Fwd 5,4 m/s y Sprint 4,2 m/s en Isabella.
 ## Uso: godot --headless --path . -s res://tools/measure_stride.gd -- cony Walk Jog Jog_Fwd Sprint
 ##      godot --headless --path . -s res://tools/measure_stride.gd -- res://assets/characters/infected/vinish/zombie_woman.glb Run Walk
 ## Con `cony` usa el modelo y la biblioteca de Isabella; con un .glb usa las animaciones propias del archivo
