@@ -79,6 +79,7 @@ script = ExtResource("1_kit_block")
 size = Vector3(0.44, 0.03, 0.04)
 surface = ExtResource("2_wood")
 solid = false
+
 [node name="Col" type="StaticBody3D" parent="."]
 position = Vector3(0, 1, -0.2)
 rotation = Vector3(0.2, 0, 0)
