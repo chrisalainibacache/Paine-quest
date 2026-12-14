@@ -2,9 +2,9 @@
 
 - **Diagnóstico:** La utilería `ladder` de `tools/level_gen/props3.py` dibujaba largueros y peldaños como elementos no sólidos (`solid=False`) y no tenía un cuerpo físico propio. Isabella podía atravesar la escalera colocada en la sala de máquinas.
 - **Cambio:** Añadí un `StaticBody3D` con una `BoxShape3D` ajustada al volumen de la escalera y con la misma inclinación. Los elementos visuales y el diseño de la sala no se modifican.
-- **Archivos tocados:** `tools/level_gen/props3.py`.
-- **Pruebas:** No ejecutadas localmente; este entorno no dispone de Godot. La sincronía del generador y la prueba de colisiones quedan pendientes de CI.
-- **Estado:** CORRECCIÓN IMPLEMENTADA — pendiente regeneración, CI y revisión de CodeRabbit.
+- **Archivos tocados:** `tools/level_gen/props3.py`, `levels/kit/props/ladder.tscn`, `tests/collisions_test.gd`.
+- **Pruebas:** No ejecutadas localmente; este entorno no dispone de Godot. El primer CI detectó que la escena generada no estaba sincronizada; se ajustó el archivo y se lanzó una segunda ejecución de CI, todavía en curso.
+- **Estado:** CORRECCIÓN IMPLEMENTADA — pendiente CI verde y revisión de CodeRabbit.
 
 ### 2026-12-11 — Sincronización de escena de inventario con su generador (rama: chatgpt/fix-inventory-sync)
 
