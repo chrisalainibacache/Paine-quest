@@ -1,3 +1,12 @@
+### 2026-12-14 — Corrección del estado real de PhoneLook (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Volví a contrastar el interactuable del celular de Hernán en el generador y en la escena versionada. Ambos mantienen `reach = 1.0`; por tanto, no está corregido. Rectifiqué una frase contradictoria del informe que lo daba por resuelto.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática del generador y la escena; no ejecuté Godot ni regeneración.
+- **Qué debe probar Chris en el teléfono:** Nada; no hay cambio funcional.
+- **Dudas / decisiones que necesito:** La corrección requiere aumentar el alcance a 1.3 m en el generador, regenerar `derailed_train.tscn` y verificar sincronía y accesibilidad.
+- **Estado:** PENDIENTE DE REGENERACIÓN Y VALIDACIÓN.
+
 ### 2026-12-14 — Auditoría estática de modelos de infectados (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
 
 - **Qué hice:** Contrasté `infected_police.tres`, `infected_guardavia.tres`, `infected_soldier.tres` e `infected_firefighter.tres` con los recursos GLB asignados en Retro y Moderno.
