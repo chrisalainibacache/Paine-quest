@@ -3,6 +3,13 @@ extends "res://tests/test_case.gd"
 
 const WAITING_ROOM := "res://levels/station/waiting_room.tscn"
 
+func _has_active_collision(node: Node) -> bool:
+    for candidate: Node in node.find_children("*", "CollisionShape3D", true, false):
+        var shape_node := candidate as CollisionShape3D
+        if shape_node.shape != null and not shape_node.disabled:
+            return true
+    return false
+
 
 func _run() -> void:
     await _start_game("user://test_collisions.json")
@@ -86,5 +93,19 @@ func _run() -> void:
         _check(not ladder_hits.is_empty(), "colisiones: la escalera bloquea físicamente su volumen")
     ladder.queue_free()
     await _frames(2)
+
+
+    # Props sólidos usados en ambos capítulos: ningún mueble debe quedar solo visual.
+    for prop_name in ["crate", "vending_machine", "park_bench", "shelf_unit", "filing_cabinet", "locker_row", "oil_barrel", "workbench", "cot", "train_wagon_half_wrecked"]:
+        var prop_path := "res://levels/kit/props/%s.tscn" % prop_name
+        var packed_prop := load(prop_path) as PackedScene
+        _check(packed_prop != null, "colisiones: %s se puede cargar" % prop_name)
+        if packed_prop != null:
+            var prop_instance := packed_prop.instantiate()
+            root.add_child(prop_instance)
+            await _frames(2)
+            _check(_has_active_collision(prop_instance), "colisiones: %s tiene al menos un collider activo" % prop_name)
+            prop_instance.queue_free()
+            await _frames(1)
 
     _finish()
