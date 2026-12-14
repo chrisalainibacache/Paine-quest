@@ -31,11 +31,165 @@ func _run() -> void:
     await _hurt_state()
     await _no_clip()
     await _clips_and_scream()
+    await _gait()
     await _dying()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
     _finish()
+
+
+## Andar de zombi (E2, infected_gait.gd): perfiles, variación por individuo, giro con velocidad constante,
+## brazos caídos con arms_down, y que no anime en cinemática ni muerto.
+func _gait() -> void:
+    var profiles := load("res://actors/enemies/infected_gait_profiles.gd")
+    _check(profiles.TABLE.size() == 4, "andar: hay 4 perfiles (%d)" % profiles.TABLE.size())
+    var rng := RandomNumberGenerator.new()
+    var seen := {}
+    var heavy_seen := {}
+    var heavy_weights := (load("res://data/enemies/infected_heavy.tres") as EnemyData).gait_weights
+    for i in 300:
+        rng.seed = i * 7919
+        seen[profiles.roll(rng, PackedFloat32Array([1, 1, 1, 1]))] = true
+        heavy_seen[profiles.roll(rng, heavy_weights)] = true
+    _check(seen.size() == 4, "andar: el sorteo con pesos iguales produce los 4 perfiles (%s)" % [seen.keys()])
+    _check(not heavy_seen.has(2) and heavy_seen.has(0), "andar: el pesado nunca sale sonámbulo (gait_weights)")
+    # Variación por individuo: semilla = ruta del nodo.
+    var walkers: Array[Infected] = []
+    for i in 8:
+        var one := _spawn_named("infected_pale", "Andar%d" % i)   # la semilla sale de la ruta: el nombre debe estar puesto antes de entrar al árbol
+        one.set_physics_process(false)
+        walkers.append(one)
+    await _frames(2)
+    var scales := {}
+    var phases := {}
+    var kinds := {}
+    var inside := true
+    for one in walkers:
+        scales[snappedf(one._gait.clip_scale, 0.0001)] = true
+        phases[snappedf(one._gait.phase, 0.0001)] = true
+        kinds[one._gait.profile] = true
+        inside = inside and absf(one._gait.clip_scale - 1.0) <= 0.12 + 0.0001
+    _check(scales.size() == 8 and phases.size() == 8, "andar: 8 infectados del mismo tipo tienen velocidad de clip y fase distintas (%d, %d)" % [scales.size(), phases.size()])
+    _check(kinds.size() >= 2 and inside, "andar: perfiles distintos (%d) y clip dentro de ±12 %%" % kinds.size())
+    var old_profile: int = walkers[7]._gait.profile
+    var old_phase: float = walkers[7]._gait.phase
+    walkers[7].free()
+    walkers[7] = _spawn_named("infected_pale", "Andar7")   # misma ruta: mismo andar
+    walkers[7].set_physics_process(false)
+    _check(walkers[7]._gait.profile == old_profile and is_equal_approx(walkers[7]._gait.phase, old_phase),
+        "andar: la semilla es estable (mismo nombre, mismo andar)")
+    # Giro con velocidad angular constante (Z2) y pausa.
+    var turner := walkers[0]
+    var rate := deg_to_rad(turner.data.turn_deg_per_s)
+    var yaw := 0.0
+    var time := 0.0
+    var step_max := 0.0
+    while absf(angle_difference(yaw, PI)) > 0.02 and time < 5.0:
+        var before := yaw
+        yaw = turner._gait.turn(yaw, PI, 1.0 / 60.0, rate, turner.data.turn_speed)
+        step_max = maxf(step_max, absf(angle_difference(before, yaw)))
+        time += 1.0 / 60.0
+    _check(step_max <= rate / 60.0 + 0.0001, "andar: el giro no pasa del máximo por cuadro (%.2f°)" % rad_to_deg(step_max))
+    _check(time >= 1.1 and time < 2.5, "andar: 180° a %.0f°/s tardan %.2f s (≥ 1,1 s)" % [turner.data.turn_deg_per_s, time])
+    turner._gait.on_state(Infected.State.CHASE)
+    yaw = 0.0
+    time = 0.0
+    var waited := 0.0
+    var stood := false
+    while absf(angle_difference(yaw, PI)) > 0.02 and time < 5.0:
+        var before := yaw
+        yaw = turner._gait.turn(yaw, PI, 1.0 / 60.0, rate, turner.data.turn_speed, true)
+        if yaw == before and absf(angle_difference(yaw, PI)) > 0.5:
+            waited += 1.0 / 60.0
+            stood = stood or turner._gait.standing_turn()
+        time += 1.0 / 60.0
+    _check(waited >= 0.19 and waited <= 0.52, "andar: pausa de %.2f s antes de un giro grande (0,2–0,5 s)" % waited)
+    _check(stood and not turner._gait.standing_turn(), "andar: durante la pausa y el giro grande no avanza; al terminar sí")
+    var small: float = turner._gait.turn(0.0, deg_to_rad(40.0), 1.0 / 60.0, rate, turner.data.turn_speed, true)
+    _check(small > 0.0, "andar: un giro de 40° no hace pausa")
+    var rates := {}
+    for type_name in ["infected", "infected_fast", "infected_heavy", "skull"]:
+        rates[type_name] = (load("res://data/enemies/%s.tres" % type_name) as EnemyData).turn_deg_per_s
+    _check(rates == {"infected": 150.0, "infected_fast": 300.0, "infected_heavy": 90.0, "skull": 120.0}, "andar: velocidades angulares por tipo (%s)" % [rates])
+    # El giro del infectado (_face) respeta el máximo por cuadro.
+    var facer := walkers[1]
+    facer.model.rotation.y = 0.0
+    var worst := 0.0
+    for i in 20:
+        var before := facer.model.rotation.y
+        facer._face(Vector3(0, 0, -1), 1.0 / 60.0)
+        worst = maxf(worst, absf(angle_difference(before, facer.model.rotation.y)))
+    _check(worst <= deg_to_rad(facer.data.turn_deg_per_s) / 60.0 + 0.0001 and worst > 0.0, "andar: _face gira %.2f°/cuadro como máximo" % rad_to_deg(worst))
+    # Brazos caídos: con arms_down la mano baja (perfil sonámbulo = brazos al frente).
+    var arm := walkers[2]
+    arm.model.rotation.y = 0.0
+    arm._gait.force_profile(2)
+    arm._enter(Infected.State.CHASE)
+    arm._anim.pause()
+    arm._anim.seek(0.3, true)
+    var skeleton := arm._find_model_skeleton(arm.model)
+    arm._steer.arms_down = 0.0
+    var hand_forward := _hand_height(arm, skeleton)
+    var plain_head := skeleton.get_bone_pose_rotation(skeleton.find_bone("Head"))
+    arm._steer.arms_down = 1.0
+    var hand_down := _hand_height(arm, skeleton)
+    _check(hand_down < hand_forward - 0.25, "andar: con arms_down la mano baja de %.2f a %.2f m" % [hand_forward, hand_down])
+    _check(skeleton.get_bone_pose_rotation(skeleton.find_bone("Head")) != Quaternion.IDENTITY and plain_head != Quaternion.IDENTITY,
+        "andar: el perfil mueve la cabeza")
+    arm._steer.arms_down = 0.0
+    # Segundo clip de caminar (vinish): el 40 % aprox. lo usa y existe en la biblioteca.
+    arm._gait.shamble = true
+    arm._play_gait(0.0)
+    _check(arm._anim.current_animation == "z/Zombie_Walk_Shamble", "andar: con shamble usa el Walk de vinish (%s)" % arm._anim.current_animation)
+    arm._gait.shamble = false
+    arm._play_gait(0.0)
+    _check(arm._anim.current_animation == "z/Zombie_Walk_Fwd", "andar: sin shamble usa Zombie_Walk_Fwd")
+    # No anima congelado en una cinemática, ni muerto, ni tirado.
+    var frozen := walkers[4]
+    frozen._enter(Infected.State.CHASE)
+    var frozen_skeleton := frozen._find_model_skeleton(frozen.model)
+    var head := frozen_skeleton.find_bone("Head")
+    var rest_head := frozen_skeleton.get_bone_pose_rotation(head)
+    var w_before: float = frozen._gait._w[0]
+    frozen.process_mode = Node.PROCESS_MODE_DISABLED
+    frozen._gait._process_modification_with_delta(1.0)
+    _check(frozen._gait._w[0] == w_before and frozen_skeleton.get_bone_pose_rotation(head) == rest_head, "andar: congelado en una cinemática no se anima")
+    frozen.process_mode = Node.PROCESS_MODE_INHERIT
+    frozen._gait._process_modification_with_delta(1.0)
+    _check(frozen._gait._w[0] > 0.9 and frozen_skeleton.get_bone_pose_rotation(head) != rest_head, "andar: en CHASE sí se anima")
+    frozen._enter(Infected.State.DEAD)
+    _check(not frozen._gait.active and frozen._gait._w[0] == 0.0, "andar: muerto no usa el modificador")
+    _check(frozen_skeleton.get_bone_pose_rotation(head) == rest_head, "andar: al morir la cabeza vuelve a la pose del clip")
+    var lying := walkers[5]
+    lying._enter(Infected.State.CHASE)
+    lying._gait._process_modification_with_delta(1.0)
+    lying._enter(Infected.State.LYING)
+    _check(not lying._gait.active, "andar: tirado no usa el modificador")
+    # Costo: 6 infectados animados (µs por infectado y por cuadro).
+    for one in walkers:
+        one._enter(Infected.State.CHASE)
+        one._gait.set_active(true)
+    var start := Time.get_ticks_usec()
+    for i in 200:
+        for one in walkers.slice(0, 6):
+            if one._gait.active:
+                one._gait._process_modification_with_delta(1.0 / 60.0)
+    var micros := float(Time.get_ticks_usec() - start) / (200.0 * 6.0)
+    print("  costo del modificador de andar: %.1f µs por infectado y cuadro (cuenta como info)" % micros)
+    _check(micros < 100.0, "andar: costo < 0,1 ms por infectado (%.1f µs)" % micros)
+    for one in walkers:
+        one.queue_free()
+    await _frames(1)
+
+
+## Altura (m, sobre los pies) de la mano izquierda tras aplicar el modificador de andar al máximo.
+func _hand_height(body: Infected, skeleton: Skeleton3D) -> float:
+    body._gait._w.fill(0.0)
+    body._gait._process_modification_with_delta(1.0)
+    skeleton.force_update_all_bone_transforms()
+    var hand := skeleton.get_bone_global_pose(skeleton.find_bone("LeftHand")).origin
+    return (body.model.global_transform * (skeleton.transform * hand)).y - body.global_position.y
 
 
 ## Clips propios de zombi (Z4): respaldo cuando falta el clip, clips presentes en todos los modelos y grito de una sola vez.
@@ -122,6 +276,14 @@ func _clips_and_scream() -> void:
     zombie.queue_free()
     victim.queue_free()
     ground.queue_free()
+
+
+func _spawn_named(type_name: String, node_name: String) -> Infected:
+    var infected := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+    infected.name = node_name
+    infected.data = load("res://data/enemies/%s.tres" % type_name)
+    stage.add_child(infected)
+    return infected
 
 
 func _spawn(type_name: String) -> Infected:
@@ -339,6 +501,7 @@ func _blast_reaction() -> void:
     # El derribado pasa por STAGGER -> LYING -> RISING y vuelve a perseguir; los otros solo trastabillan.
     var states_seen := {}
     var waited := 0.0
+    var stood := false
     while waited < 9.0 and fan[0].state != Infected.State.CHASE:
         states_seen[fan[0].state] = true
         await _seconds(0.1)
@@ -640,7 +803,9 @@ func _hurt_state() -> void:
     for i in 4:   # 7 de vida -> 3: por debajo de la mitad
         wounded.take_hit(1, wounded.global_position + Vector3(0, 1.2, -4), wounded.global_position + Vector3(0, 1.0, 0.1), 0.0)
     _check(wounded._hurt.hurt and not healthy._hurt.hurt, "herido: con la mitad de la vida o menos pasa a «herido»")
-    _check(wounded._anim.speed_scale < healthy._anim.speed_scale * 0.85, "herido: el clip de caminar va más lento (%.2f vs %.2f)" % [wounded._anim.speed_scale, healthy._anim.speed_scale])
+    var wounded_speed: float = wounded._anim.speed_scale / wounded._gait.gait_scale(false)   # sin la variación individual del andar (E2)
+    var healthy_speed: float = healthy._anim.speed_scale / healthy._gait.gait_scale(false)
+    _check(wounded_speed < healthy_speed * 0.85, "herido: el clip de caminar va más lento (%.2f vs %.2f)" % [wounded_speed, healthy_speed])
     healthy._state_time = 0.0
     var healthy_start := healthy.global_position
     var wounded_start := wounded.global_position

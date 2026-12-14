@@ -20,6 +20,7 @@ const STUCK_RATIO := 0.25
 const STUCK_TIME := 0.6
 const DETOUR_TIME := 0.8
 const DETOUR_ANGLE := 1.2
+const RECENT_TIME := 1.5
 ## Separación entre infectados.
 const SEP_RADIUS := 0.7
 const SEP_FULL := 0.45
@@ -65,6 +66,7 @@ var _target_dist := INF
 var _groan_t := 0.0
 var _tilted := false
 var _appear_since := -1
+var _recent := 0.0
 
 
 func setup(body: Infected) -> Node:
@@ -79,6 +81,14 @@ func _exit_tree() -> void:
     _all.erase(self)
 
 
+## ¿Está esquivando algo (o lo hizo hace menos de 1,5 s)? Entonces el giro es de steering: infected.gd no hace pausa ni usa el
+## tope angular constante (con él el rodeo de un estante ancho pasa de 8 s en audit_chase).
+func detouring() -> bool:
+    if absf(_angle) >= 0.02 or absf(_want) >= 0.02 or _hold > 0.0 or _detour > 0.0:
+        _recent = RECENT_TIME
+    return _recent > 0.0
+
+
 ## Cambio de estado: olvida el rodeo y vuelve a poner al infectado derecho.
 func reset() -> void:
     _want = 0.0
@@ -87,6 +97,7 @@ func reset() -> void:
     _side = 0.0
     _stuck = 0.0
     _detour = 0.0
+    _recent = 0.0
     _groan_t = 0.0
     arms_down = 0.0
     push = Vector3.ZERO
@@ -111,6 +122,7 @@ func adjust(move: Vector3, delta: float, same_level: bool, distance: float) -> V
         return _stay_under(delta)
     if _tilted:
         _relax_tilt(delta)
+    _recent = maxf(_recent - delta, 0.0)
     _clock += delta
     if _clock >= TICK:
         _clock -= TICK

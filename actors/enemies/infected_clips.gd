@@ -7,6 +7,7 @@ const WANTED := {
     "run": "Zombie_Run",
     "scream": "Zombie_Scream",
     "bite": "Zombie_Bite",
+    "walk_alt": "Zombie_Walk_Shamble",
     "death_a": "Death01",
     "death_b": "Death02",
 }
@@ -15,6 +16,7 @@ const FALLBACK := {
     "run": "Zombie_Walk_Fwd",
     "scream": "Zombie_Idle",
     "bite": "Zombie_Scratch",
+    "walk_alt": "Zombie_Walk_Fwd",
     "death_a": "Death01",
     "death_b": "Death01",
 }

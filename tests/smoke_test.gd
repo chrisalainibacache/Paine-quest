@@ -279,7 +279,7 @@ func _combat_tests(player: Player, room: Room) -> void:
     await _frames(2)
     turned._enter(Infected.State.CHASE)
     var gap_before := turned.global_position.distance_to(player.global_position)
-    await _seconds(1.2)
+    await _seconds(2.6)   # E2: se queda 0,2–0,5 s y gira a 150°/s antes de caminar
     var to_player := player.global_position - turned.global_position
     to_player.y = 0.0
     _check(turned.global_position.distance_to(player.global_position) < gap_before - 0.3,

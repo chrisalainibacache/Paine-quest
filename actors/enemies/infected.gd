@@ -23,6 +23,7 @@ const HURT := preload("res://actors/enemies/infected_hurt.gd")
 const CLIPS := preload("res://actors/enemies/infected_clips.gd")
 const CLOTH := preload("res://actors/enemies/cloth_tint.gd")
 const STEERING := preload("res://actors/enemies/infected_steering.gd")
+const GAIT := preload("res://actors/enemies/infected_gait.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -151,6 +152,8 @@ var _hurt: Node
 var _clips: RefCounted   # clips propios de zombi con respaldo (infected_clips.gd)
 ## Esquivar muebles, separarse de otros infectados y frenar ante muros (E1, infected_steering.gd).
 var _steer: Node
+## Andar propio de cada infectado (E2, infected_gait.gd): perfil, giro con pausa y clip de caminar; es hijo del esqueleto.
+var _gait: SkeletonModifier3D
 var _attack_length := 1.0
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
@@ -235,6 +238,11 @@ func _ready() -> void:
         _thrower = THROWER.new()
         add_child(_thrower)
         _thrower.setup(self, data, skeleton)
+    # Andar (E2): cuelga del esqueleto. El jefe y los cadáveres lo llevan sin perfil (solo gira): `_face` nunca ve null.
+    var profiled := skeleton != null and data.kit != "skull" and start_state != "corpse"
+    _gait = GAIT.new()
+    (skeleton if profiled else self).add_child(_gait)
+    _gait.setup(self, skeleton, profiled)
     _groan_timer = randf_range(2.0, 6.0)
     if start_state == "corpse" or GameState.has_flag(_dead_flag()):
         _lie_dead()
@@ -469,7 +477,7 @@ func _physics_process(delta: float) -> void:
             if not target_alive:
                 _enter(State.IDLE)
             else:
-                _face(_steer.heading(to_target), delta)
+                _face(_steer.heading(to_target), delta, not _steer.detouring())
                 if same_level and distance <= data.attack_range and _cooldown <= 0.0:
                     _enter(State.ATTACK)
                 elif same_level and _charger != null and _charger.wants_charge(distance) and _can_see_target():
@@ -477,7 +485,7 @@ func _physics_process(delta: float) -> void:
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
                 elif distance > data.attack_range * 0.8 or not same_level:
-                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase())
+                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * (0.0 if _gait.standing_turn() else 1.0)
                     move = _steer.adjust(move, delta, same_level, distance)
         State.ATTACK:
             _face(to_target, delta * 0.5)
@@ -565,7 +573,7 @@ func _chase_speed(delta: float) -> float:
 
 ## Velocidad de la animación de caminar para un avance dado (herido: −20 %).
 func _clip_speed(speed: float) -> float:
-    return speed / WALK_ANIM_SPEED * _hurt.clip_factor()
+    return speed / WALK_ANIM_SPEED * _hurt.clip_factor() * _gait.gait_scale(false)
 
 
 func _apply_clip_speed() -> void:
@@ -580,13 +588,15 @@ func _running() -> bool:
 func _gait_scale() -> float:
     var speed := data.sprint_speed if _sprinting else data.walk_speed
     if _running():
-        return _clips.run_scale(speed) * _hurt.clip_factor()
+        return minf(_clips.run_scale(speed) * _hurt.clip_factor() * _gait.gait_scale(true), _clips.RUN_SCALE_MAX)
     return _clip_speed(speed)
 
 
 ## Reproduce el clip de avance (carrera o caminar) a la velocidad que corresponde.
-func _play_gait(blend: float) -> void:
-    _play(_clips.clip_for("run") if _running() else "Zombie_Walk_Fwd", blend, _gait_scale())
+func _play_gait(blend: float, new_stride := false) -> void:
+    _play(_clips.clip_for("run") if _running() else _gait.walk_clip(_clips), blend, _gait_scale())
+    if new_stride:
+        _gait.start_phase(_anim)   # cada uno arranca en otro punto del paso (Z3)
 
 
 ## Primer aviso (IDLE/FEEDING): grita una sola vez y luego persigue; sin clip de grito, persigue directo.
@@ -636,6 +646,8 @@ func _tick_blast(delta: float) -> void:
 func _enter(new_state: State) -> void:
     if _steer != null:
         _steer.reset()
+    if _gait != null:
+        _gait.on_state(new_state)
     state = new_state
     _state_time = 0.0
     match new_state:
@@ -654,7 +666,7 @@ func _enter(new_state: State) -> void:
             _force_rise = false
             _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
         State.CHASE:
-            _play_gait(0.35)
+            _play_gait(0.35, true)
             if randf() < 0.5:
                 Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -4.0, 0.15)
         State.ATTACK:
@@ -820,11 +832,12 @@ func _can_see_target() -> bool:
     return space.intersect_ray(query).is_empty()
 
 
-func _face(direction: Vector3, delta: float) -> void:
+## Gira hacia `direction` sin pasar de `turn_deg_per_s` (Z2); `pausable`: espera un instante antes de un giro grande.
+func _face(direction: Vector3, delta: float, pausable := false) -> void:
     if direction.length() < 0.01:
         return
     var goal := atan2(direction.x, direction.z)
-    model.rotation.y = lerp_angle(model.rotation.y, goal, minf(data.turn_speed * delta, 1.0))
+    model.rotation.y = _gait.turn(model.rotation.y, goal, delta, deg_to_rad(data.turn_deg_per_s), data.turn_speed, pausable)
 
 
 func _forward() -> Vector3:
