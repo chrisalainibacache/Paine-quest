@@ -1,3 +1,12 @@
+### 2026-12-14 — Regresión de colisiones para mobiliario y props sólidos (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Amplié `tests/collisions_test.gd` para cargar y comprobar colliders activos en crate, vending_machine, park_bench, shelf_unit, filing_cabinet, locker_row, oil_barrel, workbench, cot y train_wagon_half_wrecked. La prueba espera la inicialización de cada escena y busca al menos una CollisionShape3D activa. No agregué colisiones a elementos decorativos de pared/suelo.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`, `docs/REVISION_COHERENCIA.md`.
+- **Pruebas:** Pendiente CI de PR #47; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que CI confirme las regresiones.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR #47 hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
 ### 2026-12-14 — Regresión de colisión del escritorio de guardado (rama: chatgpt/colisiones-cap1-2-limpio, PR: pendiente)
 
 - **Qué hice:** Añadí a la prueba de colisiones una comprobación del collider de la cubierta del escritorio con máquina de escribir de la sala de espera. Comprueba que el cuerpo físico está activo y que una consulta real de física intersecta su volumen. No cambié el guardado ni el interactuable.
