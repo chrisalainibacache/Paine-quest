@@ -66,6 +66,20 @@
 - El workflow adicional `Validación de pistola` se activó porque se modificó un archivo de pruebas. Sus pruebas de juego no son el fallo reportado: falló `tools/audit_detail.py --check`, que exige detalle en salas de capítulos 1–5. No se modificaron los mínimos ni se excluyeron salas para ocultar ese resultado.
 - No hubo ejecución local de Godot ni prueba física en Redmi 13C.
 
+## Desfase entre generadores y escenas detectado después de la auditoría
+
+Al contrastar directamente las fuentes con las escenas versionadas, confirmé que las estadísticas automáticas anteriores no deben tomarse como resultado definitivo hasta regenerar:
+
+| Sala | Nombres/cámaras del generador | Escena actual |
+|---|---|---|
+| Baños | Entry, Cubicles, Cistern, Service | Cam1, Cam2 |
+| Sala de máquinas | Board, West, South, Entry | Cam1, Cam2 |
+| Cuarto de drenaje | West, East | Cam1, Cam2 |
+
+No solo cambian los nombres: también difieren los centros de zonas, posiciones/rotaciones de cámara y FOV. Por tanto, los porcentajes de cámara citados arriba describen las escenas antiguas auditadas, no necesariamente el diseño declarado por los generadores actuales. **Opus debe regenerar estas salas desde sus fuentes y volver a ejecutar la auditoría antes de ajustar cámaras o mover geometría.**
+
+El workflow de sincronización `regenerar_todo.sh` es la validación definitiva. No edité manualmente estas escenas ni inventé una equivalencia entre cámaras.
+
 ## Instrucción para Opus
 
 Revisar este informe junto con los generadores y los fondos de las salas marcadas **ALTA**. Confirmar visualmente cada hallazgo antes de proponer cambios de cámara o geometría. Mantener el alcance en capítulos 1 y 2 y no modificar guardado, inventario, puzzles, llaves ni cinemáticas finales.
