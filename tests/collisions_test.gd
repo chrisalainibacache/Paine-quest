@@ -50,4 +50,25 @@ func _run() -> void:
     waiting.queue_free()
     await _frames(2)
 
+    # La escalera decorativa de la sala de máquinas también debe bloquear el paso.
+    var ladder_scene := load("res://levels/kit/props/ladder.tscn") as PackedScene
+    var ladder := ladder_scene.instantiate() as Node3D
+    root.add_child(ladder)
+    await _frames(2)
+    var ladder_body := ladder.get_node_or_null("Col") as StaticBody3D
+    var ladder_shape := ladder.get_node_or_null("Col/Shape") as CollisionShape3D
+    _check(ladder_body != null and ladder_shape != null and ladder_shape.shape != null and not ladder_shape.disabled,
+        "colisiones: la escalera tiene un collider físico activo")
+    if ladder_body != null:
+        var ladder_probe := PhysicsShapeQueryParameters3D.new()
+        var ladder_box := BoxShape3D.new()
+        ladder_box.size = Vector3(0.2, 0.4, 0.1)
+        ladder_probe.shape = ladder_box
+        ladder_probe.transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 1.0, -0.2))
+        ladder_probe.collision_mask = 1
+        var ladder_hits := ladder.get_world_3d().direct_space_state.intersect_shape(ladder_probe, 4)
+        _check(not ladder_hits.is_empty(), "colisiones: la escalera bloquea físicamente su volumen")
+    ladder.queue_free()
+    await _frames(2)
+
     _finish()
