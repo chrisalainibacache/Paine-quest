@@ -580,19 +580,19 @@ scale = Vector3(1.6, 1.6, 1.6)
 position = Vector3(0.6, 0, 3.3)
 script = ExtResource("32_examine_spot")
 reach = 1.6
-lines = PackedStringArray("Un reloj de pared. Se detuvo: la aguja corta en el 7 y la larga en el 12.", "Siete y doce. Una bala le rompió el vidrio justo a esa hora.", "Isabella: «7:12... eso debe estar anotado en otra parte.»")
+lines = PackedStringArray("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. Me lo voy a tener que acordar.»")
 
 [node name="VendingLook" type="Node3D" parent="Interactables"]
 position = Vector3(-3.6, 0, -2.6)
 script = ExtResource("32_examine_spot")
 reach = 1.3
-lines = PackedStringArray("La máquina de bebidas zumba sola.", "Hay sangre en el vidrio, a la altura de la boca.")
+lines = PackedStringArray("La máquina de bebidas zumba sola.", "Sangre en el vidrio, a la altura de una boca. Por dentro.")
 
 [node name="Ticket" type="Node3D" parent="Interactables"]
 position = Vector3(-1.2, 0, -3.05)
 script = ExtResource("32_examine_spot")
 reach = 1.5
-lines = PackedStringArray("Las ventanillas tienen rejas.", "Adentro hay una lámpara encendida. Se entra por la puerta de SOLO PERSONAL.")
+lines = PackedStringArray("Las ventanillas tienen reja. Adentro hay una lámpara prendida.", "Isabella: «SOLO PERSONAL. Voy a entrar igual.»")
 
 [node name="Sushi" type="Node3D" parent="Interactables"]
 position = Vector3(-1, 0.49, -1)
@@ -633,21 +633,21 @@ hide_if_flag = "found:pistol"
 [node name="StoryTecho" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("38_story_beat")
-lines = PackedStringArray("Arriba, en el techo de la estación, algo pesado camina. Se detiene justo encima de mí.", "Leo: No es un pájaro, Isabella.")
+lines = PackedStringArray("Arriba, en el techo, algo pesado camina.", "Se detiene. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»")
 requires_flag = "found:pistol"
 once_flag = "beat:techo"
 
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("38_story_beat")
-lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 
 [node name="LeoTypewriter" type="Marker3D" parent="."]
 position = Vector3(3.2, 0, 1.4)
 script = ExtResource("37_leo_hint")
-lines = PackedStringArray("Leo: Esa máquina de escribir guarda lo que llevamos hecho.", "Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.", "Leo: Acércate a la máquina y elige GUARDAR cuando te pregunte. Así no perderemos lo que avanzamos.")
+lines = PackedStringArray("Leo: Esa máquina de escribir guarda lo que llevamos hecho.", "Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.", "Leo: Toca la máquina y elige GUARDAR. Así no perdemos nada.")
 show_if_flag = "found:pistol"
 
 [node name="Detail" type="Node3D" parent="."]

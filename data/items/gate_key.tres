@@ -7,8 +7,8 @@
 lock_ids = PackedStringArray("gate_south")
 script = ExtResource("1_data")
 id = "gate_key"
-display_name = "Llave del portón"
-description = "Llave de candado con una etiqueta escrita a mano: «PORTÓN ANDÉN SUR»."
+display_name = "Llave de la reja"
+description = "Llave de candado. Etiqueta a mano: «REJA RAMPA – ANDÉN SUR»."
 kind = 3
 max_stack = 1
 heal_amount = 0

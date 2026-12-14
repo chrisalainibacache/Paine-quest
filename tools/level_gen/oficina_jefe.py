@@ -96,8 +96,8 @@ k.camera("Desk", (-2.5, 1.5, 0.8), (6.0, 3.0, 5.5), (0.5, 3.0, 4.8), (-2.2, 0.5,
 k.camera("Archive", (1.8, 1.5, -2.4), (6.0, 3.0, 5.5), (-1.0, 3.0, 1.5), (3.2, 0.5, -3.1), fov=62)
 k.camera("Wing", (3.6, 1.5, 1.5), (5.0, 3.0, 5.5), (1.0, 3.0, 3.8), (4.2, 0.5, -0.2), fov=62)
 k.camera("Entry", (-4.0, 1.5, 1.0), (5.5, 3.0, 5.5), (0.8, 3.0, 4.0), (-4.0, 0.5, 0.5), fov=62)
-RAUL_LINES = ['(Alguien respira al otro lado. Una voz de hombre, cansada.)', 'Raúl: No abra. Soy Raúl, el jefe de estación. Me mordió uno en el andén. Ya tengo el frío.', 'Raúl: No hay tren, mijita. Cerraron la línea en Buin.', 'Raúl: La llave del candado está en el cajón de mi mesa, en la bodega. Con don Héctor adentro. Si lo ve, no lo mire a la cara. Dispárele.', 'Raúl: A las cuatro pasa un tren militar recogiendo a los mordidos. Yo lo voy a esperar aquí.', 'Raúl: Váyase por la vía, mija. Y no se detenga.']
-RAUL_REPEAT = ['(Raúl no contesta. Solo se oye su respiración, cada vez más lenta.)']
+RAUL_LINES = ['(Una respiración al otro lado. Una frente se apoya en la puerta.)', 'Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.', 'Raúl: No viene ningún tren. Cerraron la línea en Buin.', 'Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.', 'Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.', 'Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.', 'Raúl: Usted váyase por la vía. Y no se dé vuelta.', 'Isabella: «Gracias, don Raúl.»']
+RAUL_REPEAT = ['(Nadie contesta. La respiración ya no lleva el ritmo.)']
 # Raúl, mordido, habla a través de la puerta del baño personal (marco dibujado en vivo: no cambia el fondo).
 with k.untracked():
     k.door_frame("BanoPersonal", -5.0, 2.3, "z", width=1.0, wall_side=1, panel="planks", group="Interactables")
@@ -105,7 +105,7 @@ with k.untracked():
     k.interact("RaulDoor", "voice_door", (-4.55, 0, 2.3), reach="1.4", prompt='"LLAMAR"', sets_flag='"talked:raul"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")")
-k.leo_hint("LeoRaul", (-4.2, 0, 2.0), ["Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Toca la puerta, Isabella. Despacio."], hide_if="talked:raul")
-k.story_beat('StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+k.leo_hint("LeoRaul", (-4.2, 0, 2.0), ["Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Ahí adentro hay alguien vivo. Toca despacio."], hide_if="talked:raul")
+k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 k.save(REPO + "/levels/station/oficina_jefe.tscn")
 print("oficina_jefe ok")

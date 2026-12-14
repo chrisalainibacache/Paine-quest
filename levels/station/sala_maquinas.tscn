@@ -629,13 +629,13 @@ rotation = Vector3(0, -1.5708, 0)
 position = Vector3(0, 0, -3.25)
 script = ExtResource("13_examine_spot")
 reach = 1.5
-lines = PackedStringArray("El tablero de señales. Los portafusibles están negros, derretidos.", "Esto no vuelve a funcionar. Mejor así: nadie va a mandar trenes.")
+lines = PackedStringArray("El tablero de señales. Fusibles negros, derretidos.", "Isabella: «Ya nadie va a mandar trenes. Ni a recogernos.»")
 
 [node name="Transformer" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, -2.4)
 script = ExtResource("13_examine_spot")
 reach = 1.4
-lines = PackedStringArray("Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto.")
+lines = PackedStringArray("Un transformador. La carcasa está tibia.", "Alguien se apoyó aquí hace poco. Hay una mano de sangre.")
 
 [node name="Furniture" type="Node3D" parent="."]
 

@@ -38,8 +38,8 @@ k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_south_platform", (3.95, 0.05, 1.0), (-1, 0))
 k.spawn("from_service_corridor", (-3.95, 0.05, -0.1), (1, 0))
 # El tablero de señales está quemado: solo se examina (sin puzle).
-k.examine("FuseBoard", (0.0, 0, -3.25), ["El tablero de señales. Los portafusibles están negros, derretidos.", "Esto no vuelve a funcionar. Mejor así: nadie va a mandar trenes."], reach=1.5)
-k.examine("Transformer", (-2.0, 0, -2.4), ["Un transformador de señales.", "La carcasa está caliente, pero el circuito está muerto."])
+k.examine("FuseBoard", (0.0, 0, -3.25), ["El tablero de señales. Fusibles negros, derretidos.", "Isabella: «Ya nadie va a mandar trenes. Ni a recogernos.»"], reach=1.5)
+k.examine("Transformer", (-2.0, 0, -2.4), ["Un transformador. La carcasa está tibia.", "Alguien se apoyó aquí hace poco. Hay una mano de sangre."])
 k.container("MachineCache", (-2.8, 0, -1.6), "station_machine_cache", kind="toolbox", face="+z",
             item_ids=("ammo_9mm", "ammo_rifle"), counts=(10, 15), reach=1.3)
 # Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.

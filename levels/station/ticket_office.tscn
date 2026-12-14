@@ -669,14 +669,14 @@ rotation = Vector3(0, 0.3, 0)
 [node name="LeoSafe" type="Marker3D" parent="."]
 position = Vector3(2.2, 0, -1.6)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.", "Leo: Habla del casillero de Héctor, en el pasillo de servicio. La clave es una hora.", "Leo: La hora en que volvieron los pasajeros: está en el libro y en el reloj de la sala de espera.")
+lines = PackedStringArray("Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.", "Leo: Rosa le dejó la clave a Héctor. Es una hora.", "Leo: La hora del reloj de la sala de espera. Está en el libro.")
 hide_if_flag = "puzzle:station_locker_code:code_solved"
 
 [node name="Windows" type="Node3D" parent="Interactables"]
 position = Vector3(-0.8, 0, 2.2)
 script = ExtResource("25_examine_spot")
 reach = 1
-lines = PackedStringArray("Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo.")
+lines = PackedStringArray("Por la ventanilla se ve la sala de espera.", "Rosa vendía boletos aquí. Veía llegar a todo el pueblo.")
 
 [node name="Decals" type="Node3D" parent="."]
 
@@ -721,7 +721,7 @@ hide_if_flag = "found:pistol"
 [node name="LeoCorridor" type="Marker3D" parent="."]
 position = Vector3(1.6, 0, -0.6)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Esta puerta dice JEFATURA.", "Leo: El jefe de estación dejó cosas escondidas por todo el lugar.", "Leo: Por JEFATURA llegas a la oficina. La bodega está al fondo del pasillo de servicio, desde el andén norte.")
+lines = PackedStringArray("Leo: Esta puerta dice JEFATURA.", "Leo: Detrás de JEFATURA respira alguien. Despacio.", "Leo: JEFATURA da a la oficina. La bodega está al fondo del pasillo.")
 show_if_flag = "found:pistol"
 hide_if_item = "gate_key"
 

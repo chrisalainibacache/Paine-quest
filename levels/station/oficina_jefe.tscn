@@ -1127,19 +1127,19 @@ script = ExtResource("29_voice_door")
 reach = 1.4
 prompt = "LLAMAR"
 sets_flag = "talked:raul"
-lines = PackedStringArray("(Alguien respira al otro lado. Una voz de hombre, cansada.)", "Raúl: No abra. Soy Raúl, el jefe de estación. Me mordió uno en el andén. Ya tengo el frío.", "Raúl: No hay tren, mijita. Cerraron la línea en Buin.", "Raúl: La llave del candado está en el cajón de mi mesa, en la bodega. Con don Héctor adentro. Si lo ve, no lo mire a la cara. Dispárele.", "Raúl: A las cuatro pasa un tren militar recogiendo a los mordidos. Yo lo voy a esperar aquí.", "Raúl: Váyase por la vía, mija. Y no se detenga.")
-repeat_lines = PackedStringArray("(Raúl no contesta. Solo se oye su respiración, cada vez más lenta.)")
+lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.", "Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.", "Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
+repeat_lines = PackedStringArray("(Nadie contesta. La respiración ya no lleva el ritmo.)")
 
 [node name="LeoRaul" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 2)
 script = ExtResource("30_leo_hint")
-lines = PackedStringArray("Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Toca la puerta, Isabella. Despacio.")
+lines = PackedStringArray("Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Ahí adentro hay alguien vivo. Toca despacio.")
 hide_if_flag = "talked:raul"
 
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("31_story_beat")
-lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 

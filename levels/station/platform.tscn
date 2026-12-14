@@ -103,7 +103,7 @@ size = Vector3(5.8333, 3, 4.375)
 script = ExtResource("1_room")
 room_name = "Andén norte"
 ambience = &"station_night"
-intro_lines = PackedStringArray("Viernes, 23:40. Estación de Paine.", "Mensaje de Paz, 22:10: «Dicen en la tele que esta noche pasa un tren de evacuación por Paine. Súbete con Leo. Te espero en Alameda.»", "No hay nadie. Ni guardia, ni pasajeros. Ni un solo tren en la vía.", "Leo no se despega de mis pies. Ella también lo siente.", "Leo: Tranquila, Isabella. Si no sabes por dónde seguir, quédate quieta un momento y mírame.", "Leo: Yo te llevo. Siempre te he llevado yo.")
+intro_lines = PackedStringArray("Viernes, 23:40. Estación de Paine.", "Paz, 22:10: «Pasa un tren de evacuación por Paine. Súbete con Leo.»", "Paz: «Te espero en Alameda. No te quedes dormida.»", "Ni guardia, ni pasajeros, ni tren. Solo zumban las luces.", "Isabella: «Un tren de evacuación. A la hora. En Chile.»", "Leo: El tren ya tendría que haber pasado. Algo no está bien.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -983,7 +983,7 @@ target_spawn = "from_north_platform"
 lock_id = "station_shortcut_1"
 one_way = true
 one_way_origin = false
-locked_text = "El portón al andén sur. Está trancado con una barra por el otro lado."
+locked_text = "El portón al andén sur. Trancado por el otro lado.\nAlguien no quería que nada entrara desde allá."
 metal_door = true
 
 [node name="ZoneArturo" type="Area3D" parent="."]
@@ -999,14 +999,14 @@ position = Vector3(3, 0.05, 4.9)
 script = ExtResource("48_fleeing_surv")
 kind = "office_worker"
 points = PackedVector3Array(3, 0.05, 4.9, 2.6, 0.05, 2.6, 1, 0.05, 1, -6.3, 0.05, 1, -6.5, 0.05, 0.5)
-lines = PackedStringArray("¡Sal de aquí, niña! ¡Vienen por la vía, son un montón!")
+lines = PackedStringArray("¡Váyase de aquí, señorita! ¡Vienen por la vía!")
 trigger_flag = "zone:arturo_platform"
 once_flag = "seen:arturo_runs"
 entry_sfx = "door"
 exit_sfx = "door_metal"
 after_sfx = "hurt"
 after_pitch = 1.8
-after_lines = PackedStringArray("Leo: No lo sigas, Isabella. Ese grito ya no era de él.")
+after_lines = PackedStringArray("Leo: No lo sigas. Ese grito ya no era de él.")
 briefcase = true
 cloth_names = PackedStringArray("Suit")
 cloth_colors = PackedColorArray(0.4, 0.4, 0.43, 1)
@@ -1031,13 +1031,13 @@ rotation = Vector3(0, 0, 0)
 [node name="LeoWaitingRoom" type="Marker3D" parent="."]
 position = Vector3(3, 0, 4.2)
 script = ExtResource("49_leo_hint")
-lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora... Alguien disparó en la estación. Busquemos de dónde salieron esas balas.", "Leo: Entra a la sala de espera; allí empezamos a buscar de dónde salieron las balas.")
+lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora. Aquí disparó alguien, y no hace tanto.", "Leo: Entra a la sala de espera. Ahí hay luz.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoGateKey" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 2.6)
 script = ExtResource("49_leo_hint")
-lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se traba del otro lado.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas. Este portón se abre desde allá.")
+lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se abre desde el andén sur. No desde aquí.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas.")
 show_if_flag = "found:pistol"
 hide_if_flag = "one_way_open:station_shortcut_1"
 

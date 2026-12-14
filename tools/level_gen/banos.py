@@ -39,7 +39,8 @@ k.door("door_banos_pasillo", (4.1, 0, -0.1), "res://levels/station/service_corri
 k.spawn("from_waiting_room", (-3.75, 0.05, 1.0), (1, 0))
 k.spawn("from_service_corridor", (3.75, 0.05, -0.1), (-1, 0))
 # Sala de paso y de susto: sin puzles.
-k.examine("BrokenMirror", (2.8, 0, 3.7), ["El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos.", "En una esquina del espejo, con lápiz labial: «ME FUI A BUIN POR LA VÍA. NO ME ESPEREN. — ROSA»"])
+k.examine("ClosedStall", (1.75, 0, -1.0), ["Un cubículo cerrado por dentro. Abajo se ven dos zapatos.", "No se mueven.", "Leo: Ese no. Sigue."], reach=1.2)   # F5
+k.examine("BrokenMirror", (2.8, 0, 3.7), ["El espejo está roto desde adentro. Marcas de dedos húmedos.", "Con lápiz labial: «ME FUI A BUIN POR LA VÍA. — ROSA»", "Y abajo, más chico: «NO ME ESPEREN.»"])
 # Propiedades de baño + utilería de estación, organizada en recodos.
 # Pasada oficial de detalle (mobiliario de mantenimiento + suciedad) y props propios.
 detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="bathroom", seed=501, windows=False,

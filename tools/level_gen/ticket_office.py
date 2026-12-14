@@ -54,10 +54,10 @@ k.container("SafeContents", (2.55, 0, -2.5), "station_safe",
 k.note("SignalDiagram", (2.8, 0.93, -2.65), "station_safe_note", paper_rot=(0, 0.3, 0), reach=1.2, focus_penalty=0.6)
 k.leo_hint("LeoSafe", (2.2, 0, -1.6), [
     "Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.",
-    "Leo: Habla del casillero de Héctor, en el pasillo de servicio. La clave es una hora.",
-    "Leo: La hora en que volvieron los pasajeros: está en el libro y en el reloj de la sala de espera."
+    "Leo: Rosa le dejó la clave a Héctor. Es una hora.",
+    "Leo: La hora del reloj de la sala de espera. Está en el libro."
 ], hide_if="puzzle:station_locker_code:code_solved")
-k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Desde aquí todo parece más tranquilo."], reach=1.0)
+k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Rosa vendía boletos aquí. Veía llegar a todo el pueblo."], reach=1.0)
 # Calcomanías.
 k.decal("SmearDesk", "blood_smear", (-3.88, 1.5, 0.95), (1.0, 0.5), "+x", rot=-0.2)
 k.decal("Footprints", "blood_footprints", (2.2, 0.018, 1.0), (1.6, 0.8), "up", rot=1.57)
@@ -70,7 +70,7 @@ k.spawn("from_office", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_signal_cabin", (-2.9, 0.05, -2.2), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio del guardia. Rosa dejó aquí sus balas.', 'Leo: Rosa la dejó para alguien. Para ti.', 'Leo: Recoge la pistola y las balas del escritorio del guardia.'], hide_if='found:pistol')
-k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: El jefe de estación dejó cosas escondidas por todo el lugar.', 'Leo: Por JEFATURA llegas a la oficina. La bodega está al fondo del pasillo de servicio, desde el andén norte.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: Detrás de JEFATURA respira alguien. Despacio.', 'Leo: JEFATURA da a la oficina. La bodega está al fondo del pasillo.'], show_if='found:pistol', hide_item='gate_key')
 detail.dress(k, -3.7, 3.7, -3.2, 3.2, H, theme="office", seed=507,
              avoid=[(-0.8, 2.7, 1.3), (-3.25, -0.3, 1.2), (2.8, -2.5, 1.1),
                     (1.7, 3.1, 0.9), (3.6, -0.6, 0.9), (-3.6, -1.2, 0.9)])

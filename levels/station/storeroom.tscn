@@ -544,8 +544,8 @@ corpse_pose = "sit_wall"
 [node name="Survivor" type="Node3D" parent="Enemies/Fuentes"]
 script = ExtResource("18_dying_surviv")
 survivor_id = "fuentes"
-lines = PackedStringArray("(Un hombre de uniforme, sentado contra la pared. Respira con un silbido. Tiene el cuello envuelto en un trapo rojo.)", "Fuentes: No se acerque tanto, señorita. Me mordieron subiendo al andén.", "Fuentes: A mí ya no me miran. Saben que soy de ellos.", "Fuentes: El sargento Rojas se quedó en el tren volcado, con los heridos. Si lo ve… dígale que llegué a Paine.", "Fuentes: Tome la escopeta. Quedan cinco cartuchos.", "Fuentes: Y si me levanto, no me hable. A la cabeza.")
-death_lines = PackedStringArray("Isabella: ¿Cabo?", "No contesta. El pecho ya no se mueve.", "Leo: Aléjate de él, Isabella. Ahora.")
+lines = PackedStringArray("(Un miliciano joven, sentado contra la pared. Trapo rojo al cuello.)", "Fuentes: No se acerque tanto, señorita. Me mordieron en el andén.", "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.", "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.", "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.", "Isabella: «Se lo digo, cabo.»", "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
+death_lines = PackedStringArray("Isabella: «¿Cabo? ¿Fuentes?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora.")
 rise_after_s = 25
 gives_item = "shotgun"
 gives_amount = 1
@@ -607,7 +607,7 @@ model_rotation = Vector3(0, 0.2, 0)
 position = Vector3(0, 0, 1.45)
 script = ExtResource("28_examine_spot")
 reach = 1
-lines = PackedStringArray("Sacos de ripio para la vía.", "Alguien se escondió detrás: hay un abrigo y una botella vacía.")
+lines = PackedStringArray("Sacos de ripio. Detrás, un abrigo y una botella de pisco vacía.", "Isabella: «Alguien se escondió aquí. No le sirvió.»")
 
 [node name="Guard" parent="Enemies" instance=ExtResource("17_infected")]
 position = Vector3(2.4, 0.05, -2.2)
@@ -617,7 +617,7 @@ data = ExtResource("29_infected_hea")
 [node name="StoryEstallido" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("30_story_beat")
-lines = PackedStringArray("Un golpe contra la puerta del pasillo. Se abre de un empujón.", "Leo: ¡Vienen por la puerta, Isabella!")
+lines = PackedStringArray("Un golpe. La puerta del pasillo se abre de un empujón.", "Leo: ¡Por la puerta, Isabella! ¡Muchos!", "Isabella: «¡Chucha! ¡Atrás!»")
 requires_flag = "puzzle:station_gate_locker:container_searched"
 once_flag = "beat:estallido_bodega"
 play_now = true
@@ -739,7 +739,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(2.4, 0, 1.55)
 script = ExtResource("21_leo_hint")
-lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: Raúl escribió dónde dejó la llave.", "Leo: Registra el cajón de la mesa: ahí está la llave del candado. Y el hombre del rincón todavía respira.")
+lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: La llave está en la mesa de Raúl. Huele a su tabaco.", "Leo: El cajón de la mesa. Y habla con el del rincón: respira.")
 hide_if_flag = "unlocked:gate_south"
 hide_if_item = "gate_key"
 

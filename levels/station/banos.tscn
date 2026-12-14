@@ -481,11 +481,17 @@ rotation = Vector3(0, -1.5708, 0)
 position = Vector3(3.75, 0.05, -0.1)
 rotation = Vector3(0, 1.5708, 0)
 
+[node name="ClosedStall" type="Node3D" parent="Interactables"]
+position = Vector3(1.75, 0, -1)
+script = ExtResource("14_examine_spot")
+reach = 1.2
+lines = PackedStringArray("Un cubículo cerrado por dentro. Abajo se ven dos zapatos.", "No se mueven.", "Leo: Ese no. Sigue.")
+
 [node name="BrokenMirror" type="Node3D" parent="Interactables"]
 position = Vector3(2.8, 0, 3.7)
 script = ExtResource("14_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El espejo está roto desde dentro.", "Entre las grietas hay marcas de dedos húmedos.", "En una esquina del espejo, con lápiz labial: «ME FUI A BUIN POR LA VÍA. NO ME ESPEREN. — ROSA»")
+lines = PackedStringArray("El espejo está roto desde adentro. Marcas de dedos húmedos.", "Con lápiz labial: «ME FUI A BUIN POR LA VÍA. — ROSA»", "Y abajo, más chico: «NO ME ESPEREN.»")
 
 [node name="Detail" type="Node3D" parent="."]
 

@@ -41,7 +41,8 @@ k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
 # Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado).
 k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
             item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
-k.examine("Levers", (-1.1, 0, -2.9), ["Las palancas están soldadas. Nadie mueve esto desde los 70.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
+k.examine("ShiftLog", (-1.2, 0, -1.2), ["Libro de turnos. Lo último, 6:32: «Pasó el 6:30. Sin novedad.»"], reach=1.1)   # F4
+k.examine("Levers", (-1.1, 0, -2.9), ["Palancas soldadas. Nadie mueve esto desde los setenta.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
 # Pasada oficial de detalle de oficina, evitando panel, puertas y caja de herramientas.
 detail.dress(k, -3.7, 3.7, -3.7, 3.7, H, theme="office", seed=503,
              avoid=[(-1.1, -3.65, 1.5), (0.0, -3.2, 1.4), (2.4, 2.3, 1.0),
@@ -67,8 +68,8 @@ for camera_name, zone_center, zone_size, camera_pos, camera_target in camera_spe
 k.light("SignalWarm", "Lights", (-3.0, 2.5, 2.5), (1.0, 0.72, 0.42), 0.9, 4.0)
 k.light("SignalCool", "Lights", (3.0, 2.5, -2.5), (0.58, 0.72, 1.0), 0.75, 4.0, flicker=True)
 k.light("SignalEmergency", "Lights", (0.0, 2.2, 0.0), (0.65, 0.08, 0.05), 0.5, 3.0, flicker=True)
-k.story_beat('StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 with k.untracked():
-    k.examine("TrackWindow", (3.3, 0, -0.6), ["Desde aquí se ve la vía sur, hacia el norte.", "Muy lejos, una linterna se mueve entre los durmientes. Alguien camina hacia Buin.", "Isabella: «Rosa…»"], reach=1.3)
+    k.examine("TrackWindow", (3.3, 0, -0.6), ["Desde aquí se ve la vía, hacia el norte.", "Muy lejos, una linterna entre los durmientes. Va hacia Buin.", "La luz se detiene. Como si alguien se diera vuelta a mirar.", "Isabella: «¿Rosa?»"], reach=1.3)
 k.save(REPO + "/levels/station/cabina_senales.tscn")
 print("cabina_senales ok")

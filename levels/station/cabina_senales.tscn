@@ -534,11 +534,17 @@ content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(6)
 reach = 1.3
 
+[node name="ShiftLog" type="Node3D" parent="Interactables"]
+position = Vector3(-1.2, 0, -1.2)
+script = ExtResource("15_examine_spot")
+reach = 1.1
+lines = PackedStringArray("Libro de turnos. Lo último, 6:32: «Pasó el 6:30. Sin novedad.»")
+
 [node name="Levers" type="Node3D" parent="Interactables"]
 position = Vector3(-1.1, 0, -2.9)
 script = ExtResource("15_examine_spot")
 reach = 1.3
-lines = PackedStringArray("Las palancas están soldadas. Nadie mueve esto desde los 70.", "El panel lleva años muerto: el cable se pierde en la pared.")
+lines = PackedStringArray("Palancas soldadas. Nadie mueve esto desde los setenta.", "El panel lleva años muerto: el cable se pierde en la pared.")
 
 [node name="Detail" type="Node3D" parent="."]
 
@@ -784,7 +790,7 @@ script = ExtResource("26_flicker_ligh")
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("27_story_beat")
-lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 
@@ -792,7 +798,7 @@ once_flag = "beat:paz_1"
 position = Vector3(3.3, 0, -0.6)
 script = ExtResource("15_examine_spot")
 reach = 1.3
-lines = PackedStringArray("Desde aquí se ve la vía sur, hacia el norte.", "Muy lejos, una linterna se mueve entre los durmientes. Alguien camina hacia Buin.", "Isabella: «Rosa…»")
+lines = PackedStringArray("Desde aquí se ve la vía, hacia el norte.", "Muy lejos, una linterna entre los durmientes. Va hacia Buin.", "La luz se detiene. Como si alguien se diera vuelta a mirar.", "Isabella: «¿Rosa?»")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)

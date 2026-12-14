@@ -473,7 +473,8 @@ reach = 1.3
 target_room = "res://levels/station/storeroom.tscn"
 target_spawn = "from_service_corridor"
 lock_id = "station_latch_removed"
-locked_text = "Alguien trancó esta puerta con una barra, desde este lado. Al otro lado, algo arrastra los pies. Despacio. Como si no tuviera apuro."
+locked_text = "Trancada con una barra. Desde este lado.
+Al otro lado, algo arrastra los pies. Sin apuro."
 requires_flag = true
 
 [node name="door_pasillo_banos" type="Node3D" parent="Interactables"]
@@ -492,7 +493,7 @@ target_spawn = "from_service_corridor"
 lock_id = "station_atajo_maquinas"
 one_way = true
 one_way_origin = false
-one_way_locked_text = "La compuerta está trabada desde el otro lado, en la sala de máquinas."
+one_way_locked_text = "Trabada desde la sala de máquinas."
 
 [node name="BarricadeToggle" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, 0)
@@ -547,14 +548,14 @@ model_rotation = Vector3(0, 2, 0)
 position = Vector3(2, 0, 0.55)
 script = ExtResource("19_examine_spot")
 reach = 1.1
-lines = PackedStringArray("Una caja de empalmes. Los cables están arrancados a tirones.")
+lines = PackedStringArray("Una caja de empalmes. Los cables, arrancados a tirones.", "Hay pelos enredados en el cobre.")
 
 [node name="LockerCode" type="Node3D" parent="Interactables"]
 position = Vector3(-2.4, 0, -0.3)
 script = ExtResource("21_code_lock")
 puzzle = ExtResource("20_station_lock")
 reach = 1
-solved_text = "Clic. El candado del casillero de don Héctor se abre."
+solved_text = "Clic. El casillero de don Héctor se abre."
 failed_text = "El candado no cede. Son cuatro números: una hora."
 
 [node name="HectorLocker" type="Node3D" parent="Interactables"]
@@ -565,7 +566,7 @@ content_item_ids = PackedStringArray("ammo_rifle", "ammo_9mm")
 counts = PackedInt32Array(45, 20)
 reach = 1.1
 required_flag = "puzzle:station_locker_code:code_solved"
-locked_text = "El casillero de don Héctor tiene un candado de cuatro números."
+locked_text = "Casillero «H. SOTO». Candado de cuatro números."
 
 [node name="HectorTag" type="Label3D" parent="Interactables"]
 position = Vector3(-2.72, 1.62, -0.52)
@@ -578,7 +579,7 @@ outline_size = 0
 [node name="LeoLocker" type="Marker3D" parent="."]
 position = Vector3(-2, 0, 0.3)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Era de don Héctor, el guardia.", "Leo: Rosa le dejó un papel sobre la caja fuerte de la boletería. Ahí dice cuál es la clave.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
+lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Era de don Héctor, el guardia.", "Leo: Rosa dejó la clave en un papel, en la boletería.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
 show_if_flag = "found:pistol"
 hide_if_flag = "puzzle:station_locker:container_searched"
 
@@ -595,7 +596,7 @@ position = Vector3(-4, 0.05, 0.6)
 script = ExtResource("26_fleeing_surv")
 kind = "brute"
 points = PackedVector3Array(-4, 0.05, 0.6, -5.5, 0.05, 0.1)
-lines = PackedStringArray("¿Vio a una mujer de abrigo rojo? ¡Es mi esposa! ¡Venía en el tren de las 6:30!", "¡Tengo que encontrarla!", "Isabella: ¡Espere! ¡Por ahí no!")
+lines = PackedStringArray("¿Vio a una mujer de abrigo rojo? ¡Es mi señora!", "¡Venía en el de las 6:30!", "Isabella: ¡Espere! ¡Por ahí no!")
 trigger_flag = "zone:hernan_corridor"
 once_flag = "seen:hernan_runs"
 entry_sfx = "door"
@@ -691,13 +692,13 @@ rotation = Vector3(0, 3.1416, 0)
 [node name="LeoStoreroom" type="Marker3D" parent="."]
 position = Vector3(4.8, 0, 0)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Cuidado. No todos los que están en el suelo están muertos.", "Leo: Yo los huelo. Si les bufo, es que se van a levantar.", "Leo: Aparta la barra caída y avanza hacia la BODEGA; si bufo, alguno se levantará.")
+lines = PackedStringArray("Leo: Cuidado. No todos los que están en el suelo están muertos.", "Leo: No todos los del suelo están muertos. Yo los huelo.", "Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.")
 hide_if_item = "gate_key"
 
 [node name="LeoBack" type="Marker3D" parent="."]
 position = Vector3(4.8, 0, -0.3)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Ya tienes la llave. Volvamos a la bodega.", "Leo: El candado no está aquí. Está donde termina el andén.", "Leo: Desde la bodega sal al andén sur y usa la llave en la reja de la rampa.")
+lines = PackedStringArray("Leo: Ya tienes la llave. Volvamos a la bodega.", "Leo: El candado no está aquí. Está donde termina el andén.", "Leo: Sal por el andén sur y usa la llave en la reja de la rampa.")
 hide_if_flag = "unlocked:gate_south"
 show_if_item = "gate_key"
 
@@ -941,14 +942,14 @@ solid = false
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("43_story_beat")
-lines = PackedStringArray("El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino.")
+lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 
 [node name="StoryPaz2" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("43_story_beat")
-lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega de a pedazos.", "«Nos van a sacar de Alameda en buses. No sé adónde. No vengas a la estación.»", "«Te quiero, hermanita.»", "Isabella: «Voy igual, Paz. Voy caminando.»")
+lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»")
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
 

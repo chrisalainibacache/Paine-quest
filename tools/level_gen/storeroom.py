@@ -49,13 +49,14 @@ k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gat
 _BURST = "puzzle:station_gate_locker:container_searched"
 with k.untracked():
     k.dying("Fuentes", (-3.23, 0.0, -0.9), math.pi / 2, "corpse_carabinero", "sit_wall", "fuentes",
-            ["(Un hombre de uniforme, sentado contra la pared. Respira con un silbido. Tiene el cuello envuelto en un trapo rojo.)",
-             "Fuentes: No se acerque tanto, señorita. Me mordieron subiendo al andén.",
-             "Fuentes: A mí ya no me miran. Saben que soy de ellos.",
-             "Fuentes: El sargento Rojas se quedó en el tren volcado, con los heridos. Si lo ve… dígale que llegué a Paine.",
-             "Fuentes: Tome la escopeta. Quedan cinco cartuchos.",
-             "Fuentes: Y si me levanto, no me hable. A la cabeza."],
-            ["Isabella: ¿Cabo?", "No contesta. El pecho ya no se mueve.", "Leo: Aléjate de él, Isabella. Ahora."],
+            ["(Un miliciano joven, sentado contra la pared. Trapo rojo al cuello.)",
+             "Fuentes: No se acerque tanto, señorita. Me mordieron en el andén.",
+             "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.",
+             "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.",
+             "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.",
+             "Isabella: «Se lo digo, cabo.»",
+             "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro."],
+            ["Isabella: «¿Cabo? ¿Fuentes?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora."],
             gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", gives_clip=5, rise_after_s=25, rise_flag=_BURST)
     k.pickup("TableShells", (3.1, 0.78, 2.0), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.leo_hint("LeoFuentes", (-2.6, 0, -0.9), ["Leo: Huele a sangre fresca. Ese hombre todavía respira.", "Leo: Háblale. Y cuando se calle, aléjate."],
@@ -65,11 +66,11 @@ k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18)
 k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0))
 k.pickup("Ammo", (-1.9, 0.43, -2.5), "ammo_9mm", 15, rot=(0, 0.3, 0))
 k.pickup("Sushi", (0.9, 1.13, -2.5), "sushi", rot=(0, 0.2, 0))
-k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio para la vía.", "Alguien se escondió detrás: hay un abrigo y una botella vacía."], reach=1.0)
+k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio. Detrás, un abrigo y una botella de pisco vacía.", "Isabella: «Alguien se escondió aquí. No le sirvió.»"], reach=1.0)
 # El guardia (infectado pesado), de cara a la pared.
 k.infected("Guard", (2.4, 0.05, -2.2), yaw=math.pi, heavy=True)
 # Estallido: al sacar la llave del cajón, la puerta del pasillo (la barra ya la quitó Isabella) se abre de un empujón y entran cuatro infectados.
-k.story_beat("StoryEstallido", ["Un golpe contra la puerta del pasillo. Se abre de un empujón.", "Leo: ¡Vienen por la puerta, Isabella!"],
+k.story_beat("StoryEstallido", ["Un golpe. La puerta del pasillo se abre de un empujón.", "Leo: ¡Por la puerta, Isabella! ¡Muchos!", "Isabella: «¡Chucha! ¡Atrás!»"],
              requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True)
 # A 1,5 m o más del punto de llegada desde el pasillo (-2.7; 1.6): si Isabella vuelve con ellos vivos (empiezan en CHASE) no aparece encima de ninguno.
 for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.1, "infected"), (-2.3, 0.1, "infected_worker"),
@@ -94,7 +95,7 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (2.2, 0.05, 0.6), (-1, 0))   # a ~1 m del pestillo (antes 1,8 m); libre del cajón, la mesa y el cajón de cajas
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa: ahí está la llave del candado. Y el hombre del rincón todavía respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: La llave está en la mesa de Raúl. Huele a su tabaco.', 'Leo: El cajón de la mesa. Y habla con el del rincón: respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,
              avoid=[(-3.1, 1.6, 0.9), (3.1, 1.0, 0.9), (2.4, -2.2, 1.1),
                     (3.05, 1.85, 1.1), (0.0, 0.7, 1.0), (-1.9, -2.5, 0.8),
