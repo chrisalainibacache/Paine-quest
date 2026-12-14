@@ -78,7 +78,7 @@ with k.untracked():
     k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre del pasillo de servicio. Tiene una mordida en el cuello y una foto en la mano: él y una mujer de abrigo rojo.",
                                               "Leo: La encontró, Isabella."], reach=1.3)
     k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
-    k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.0)
+    k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.3)
     k.infected("Esposa", (-8.1, 0.05, 3.9), yaw=-1.2, state="lying", kind="infected_woman", cloth={"Blouse": (0.75, 0.06, 0.06)})
 # Cámaras (tres franjas; el plan definitivo lo calcula tools/plan_cameras.gd).
 k.camera("West", (-8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (-12.0, 4.8, 3.6), (-6.0, 0.4, 0.8), fov=58)
