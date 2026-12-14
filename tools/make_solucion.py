@@ -69,6 +69,13 @@ for zone, _ in CHAPTERS:
         room = os.path.basename(path)[:-5]
         lines, exits = [], []
         for block in re.split(r"\n(?=\[node )", text):
+            # Moribundos que entregan un ítem al hablar (dying_survivor.gd, hijo «Survivor» de un infectado).
+            dm = re.match(r'\[node name="Survivor"[^\]]*parent="Enemies/([^"]+)"\]', block)
+            if dm:
+                dprops = dict(l.split(" = ", 1) for l in block.splitlines()[1:] if " = " in l)
+                if dprops.get("gives_item"):
+                    lines.append("• [b]%s[/b]: HABLAR con el moribundo → %s (después muere y se levanta)" % (dm.group(1), item_name(unq(dprops["gives_item"]))))
+                continue
             nm = re.match(r'\[node name="([^"]+)"[^\]]*parent="Interactables"\]', block)
             if not nm:
                 continue

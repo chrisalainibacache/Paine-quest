@@ -85,8 +85,7 @@ k.reserve((5.85, 0, -0.45))   # aquí estaba el elevador de la pluma
 k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó levantada.", "Lo que cierra la rampa es la reja con candado.", "Abajo, en la vía, hay siluetas quietas. Todas miran hacia la estación."], reach=1.0)
 k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
-k.infected("Feeding", (3.4, 0.05, 1.2), yaw=-2.2, state="feeding", kind="infected_police")
-k.infected("Lying", (-0.8, 0.05, 1.0), yaw=0.8, state="lying")
+# Sala segura: sin infectados vivos (Scene.save los borraba). Solo el cuerpo de decorado.
 k.infected("Body", (4.3, 0.05, 1.7), yaw=1.9, state="corpse", kind="infected_worker")
 # Calcomanías.
 k.decal("MuralTracks", "mural_station_b", (0, 1.4, -5.29), (12.2, 3.05), "+z")
