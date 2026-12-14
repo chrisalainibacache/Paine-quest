@@ -112,6 +112,7 @@ func _run() -> void:
     _graphics_modes()
     _leo_guides(player)
     _documents_fit()
+    _script_text_rules()
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     await _story_beats()
@@ -127,6 +128,73 @@ func _run() -> void:
     await _footsteps()
     await _ignacia()
     _finish()
+
+
+## Guion de los capítulos 1 y 2: ninguna línea de diálogo pasa de 70 caracteres ni dice «carabinero» (es la milicia),
+## cada hablante sale con su nombre y color, y el fin del capítulo 1 es el mismo en el generador y en el script.
+const SCRIPT_TEXT_KEYS := "intro_lines|lines|death_lines|after_lines|repeat_lines|locked_text|one_way_locked_text|question|failed_text|solved_text"
+const SCRIPT_MAX_CHARS := 70
+
+
+func _script_text_rules() -> void:
+    var props := RegEx.new()
+    props.compile("(?m)^(%s) = (.*)$" % SCRIPT_TEXT_KEYS)
+    var literals := RegEx.new()
+    literals.compile("\"((?:[^\"\\\\]|\\\\.)*)\"")
+    var total := 0
+    var too_long: Array[String] = []
+    var carabinero: Array[String] = []
+    for dir in ["res://levels/station/", "res://levels/tracks/"]:
+        for file in DirAccess.get_files_at(dir):
+            if not file.ends_with(".tscn"):
+                continue
+            var source := FileAccess.get_file_as_string(dir + file)
+            for prop in props.search_all(source):
+                for literal in literals.search_all(prop.get_string(2)):
+                    var raw := literal.get_string(1).replace("\\\"", "\"")
+                    for segment in raw.split("\\n"):
+                        total += 1
+                        if segment.length() > SCRIPT_MAX_CHARS:
+                            too_long.append("%s (%d): %s" % [file, segment.length(), segment])
+                        if segment.to_lower().contains("carabinero"):
+                            carabinero.append("%s: %s" % [file, segment])
+    _check(too_long.is_empty(), "guion: líneas de más de %d caracteres: %s" % [SCRIPT_MAX_CHARS, too_long])
+    _check(carabinero.is_empty(), "guion: dice «carabinero» (es la milicia): %s" % [carabinero])
+    _check(total > 150, "guion: se revisaron los textos de las salas de los caps. 1 y 2 (%d)" % total)
+    # Notas: tampoco dicen «carabinero».
+    var notes_with_carabinero: Array[String] = []
+    for file in DirAccess.get_files_at("res://data/documents"):
+        if file.ends_with(".tres"):
+            var document := load("res://data/documents/" + file) as DocumentData
+            for page in document.pages:
+                if page.to_lower().contains("carabinero"):
+                    notes_with_carabinero.append(document.title)
+    _check(notes_with_carabinero.is_empty(), "guion: notas que dicen «carabinero»: %s" % [notes_with_carabinero])
+    # Cada hablante del guion tiene nombre y color propios.
+    for who in ["Isabella", "Leo", "Paz", "Rosa", "Raúl", "Fuentes", "Rojas", "Jorge", "Lucho", "Arturo", "Hernán", "Muchacha"]:
+        _check(Dialogue.SPEAKERS.has(who), "guion: %s tiene color de nombre en la caja" % who)
+        _check(Dialogue.speaker_of(who + ": hola") == who, "guion: «%s: » se reconoce como hablante" % who)
+    _check(Dialogue.speaker_of("Sin hablante declarado") == "", "guion: una línea sin hablante no tiene nombre")
+    _check(Dialogue.SPEAKERS["Isabella"] != Dialogue.SPEAKERS["Leo"] and Dialogue.SPEAKERS["Raúl"] != Dialogue.SPEAKERS["Lucho"],
+        "guion: los hablantes se distinguen por color")
+    var dialogue: Dialogue = main.get_node("Dialogue")
+    dialogue._show_text("Isabella: «Ya, Leo.»")
+    _check(dialogue.speaker.visible and dialogue.speaker.text == "ISABELLA" and dialogue.text.text == "«Ya, Leo.»",
+        "guion: la caja muestra el nombre de Isabella y quita el prefijo")
+    _check(dialogue.speaker.get_theme_color("font_color") == Dialogue.SPEAKERS["Isabella"]
+        and dialogue.text.get_theme_color("font_color") == Dialogue.TEXT_COLOR,
+        "guion: Isabella colorea solo el nombre")
+    dialogue._show_text("Leo: Escucha.")
+    _check(dialogue.text.get_theme_color("font_color") == Dialogue.SPEAKERS["Leo"], "guion: Leo sigue con el texto teñido")
+    dialogue._show_text("Una línea sin hablante.")
+    _check(not dialogue.speaker.visible, "guion: sin hablante no hay nombre")
+    # Fin del capítulo 1: el generador (.tscn) y el script dicen lo mismo.
+    var chapter_end: Node = (load("res://ui/chapter_end/chapter_end.tscn") as PackedScene).instantiate()
+    var texts: Dictionary = (load("res://ui/chapter_end/chapter_end.gd") as GDScript).get_script_constant_map()["TEXTS"]
+    _check(chapter_end.get_node("Story").text == texts[1][2], "guion: el fin del capítulo 1 coincide en chapter_end.py y chapter_end.gd")
+    _check(not str(texts[2][2]).to_lower().contains("carabinero") and str(texts[2][2]).contains("Ya los vimos"),
+        "guion: la radio del fin del capítulo 2 suma «Ya los vimos»")
+    chapter_end.free()
 
 
 ## StoryBeat: suena una sola vez y no se repite; con play_now suena en cuanto se cumple la bandera.

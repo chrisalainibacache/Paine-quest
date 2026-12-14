@@ -135,12 +135,8 @@ func _shout(lines: Variant) -> void:
     for line: String in lines:
         if token != _shout_token:
             return   # otro grito lo reemplazó
-        var color := TEXT_COLOR
-        for who: String in SPEAKERS:
-            if line.begins_with(who + ": "):
-                color = SPEAKERS[who]
-                break
-        _shout_label.add_theme_color_override("font_color", color)
+        var shout_who := speaker_of(line)
+        _shout_label.add_theme_color_override("font_color", SPEAKERS[shout_who] if not shout_who.is_empty() else TEXT_COLOR)
         _shout_label.text = line
         _shout_label.visible = not box.visible
         await get_tree().create_timer(SHOUT_SECONDS, true).timeout
@@ -293,27 +289,47 @@ func _hide_blocker() -> void:
 
 
 ## Una línea que empieza con "Nombre: " la dice ese personaje: sale con su nombre
-## arriba y en su color (Leo en verde).
+## arriba y en su color (colores apagados, a tono con la gráfica oscura).
 const SPEAKERS := {
     "Leo": Color(0.72, 0.93, 0.6),
     "Rosa": Color(0.95, 0.78, 0.6),
     "Paz": Color(0.65, 0.8, 1.0),
+    "Isabella": Color(0.86, 0.74, 0.54),   # arena cálido
+    "Raúl": Color(0.8, 0.62, 0.3),   # ocre
+    "Fuentes": Color(0.52, 0.6, 0.42),   # verde militar apagado
+    "Rojas": Color(0.52, 0.6, 0.42),
+    "Jorge": Color(0.6, 0.76, 0.86),   # celeste frío
+    "Lucho": Color(0.75, 0.71, 0.65),   # gris cálido
+    "Arturo": Color(0.93, 0.89, 0.74),   # crema
+    "Hernán": Color(0.93, 0.89, 0.74),
+    "Muchacha": Color(0.93, 0.89, 0.74),
 }
+## Hablantes que, además del nombre, tiñen el texto de la caja (como siempre hizo Leo).
+const TINTED_TEXT := ["Leo", "Rosa", "Paz"]
 const TEXT_COLOR := Color(0.92, 0.9, 0.84)
 
 
-func _show_text(line: String) -> void:
-    var color := TEXT_COLOR
-    speaker.visible = false
+## Nombre del hablante de una línea ("Leo: ..." -> "Leo"), o "" si no declara hablante.
+static func speaker_of(line: String) -> String:
     for who: String in SPEAKERS:
         if line.begins_with(who + ": "):
-            color = SPEAKERS[who]
-            speaker.text = who.to_upper()
-            speaker.add_theme_color_override("font_color", color)
-            speaker.visible = true
-            line = line.substr(who.length() + 2)
-            break
-    text.add_theme_color_override("font_color", color)
+            return who
+    return ""
+
+
+func _show_text(line: String) -> void:
+    var text_color := TEXT_COLOR
+    speaker.visible = false
+    var who := speaker_of(line)
+    if not who.is_empty():
+        var color: Color = SPEAKERS[who]
+        speaker.text = who.to_upper()
+        speaker.add_theme_color_override("font_color", color)
+        speaker.visible = true
+        line = line.substr(who.length() + 2)
+        if who in TINTED_TEXT:
+            text_color = color
+    text.add_theme_color_override("font_color", text_color)
     text.text = line
     text.visible_ratio = 0.0
     _reveal = 0.0
