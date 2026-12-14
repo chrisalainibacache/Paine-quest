@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://levels/kit/kit_block.gd" id="1_kit_block"]
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="2_wood"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.52, 2.1, 0.12)
+
 [node name="Ladder" type="Node3D"]
 
 [node name="Rail0" type="StaticBody3D" parent="."]
@@ -76,3 +79,9 @@ script = ExtResource("1_kit_block")
 size = Vector3(0.44, 0.03, 0.04)
 surface = ExtResource("2_wood")
 solid = false
+[node name="Col" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -0.2)
+rotation = Vector3(0.2, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Col"]
+shape = SubResource("BoxShape3D_1")
