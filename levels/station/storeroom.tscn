@@ -550,6 +550,7 @@ rise_after_s = 25
 gives_item = "shotgun"
 gives_amount = 1
 gives_flag = "found:shotgun"
+gives_clip = 5
 rise_flag = "puzzle:station_gate_locker:container_searched"
 
 [node name="TableShells" type="Node3D" parent="Interactables"]
@@ -616,31 +617,31 @@ data = ExtResource("29_infected_hea")
 [node name="StoryEstallido" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("30_story_beat")
-lines = PackedStringArray("Un crujido. La barra del pasillo cede.", "Leo: ¡Vienen por la puerta, Isabella!")
+lines = PackedStringArray("Un golpe contra la puerta del pasillo. Se abre de un empujón.", "Leo: ¡Vienen por la puerta, Isabella!")
 requires_flag = "puzzle:station_gate_locker:container_searched"
 once_flag = "beat:estallido_bodega"
 play_now = true
 
 [node name="Ambush0" parent="Enemies" instance=ExtResource("17_infected")]
-position = Vector3(-3, 0.05, 0.8)
+position = Vector3(-3, 0.05, 0.1)
 rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("31_infected")
 appear_flag = "puzzle:station_gate_locker:container_searched"
 
 [node name="Ambush1" parent="Enemies" instance=ExtResource("17_infected")]
-position = Vector3(-3, 0.05, 2.4)
+position = Vector3(-2.3, 0.05, 0.1)
 rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("32_infected_wor")
 appear_flag = "puzzle:station_gate_locker:container_searched"
 
 [node name="Ambush2" parent="Enemies" instance=ExtResource("17_infected")]
-position = Vector3(-2.4, 0.05, 1.2)
+position = Vector3(-1.6, 0.05, 0.1)
 rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("33_infected_pol")
 appear_flag = "puzzle:station_gate_locker:container_searched"
 
 [node name="Ambush3" parent="Enemies" instance=ExtResource("17_infected")]
-position = Vector3(-2.4, 0.05, 2)
+position = Vector3(-2.5, 0.05, -0.5)
 rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("34_infected_pal")
 appear_flag = "puzzle:station_gate_locker:container_searched"
@@ -732,7 +733,7 @@ position = Vector3(-2.7, 0.05, 1.6)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="from_south_platform" type="Marker3D" parent="Spawns"]
-position = Vector3(1.7, 0.05, -0.2)
+position = Vector3(2.2, 0.05, 0.6)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoKey" type="Marker3D" parent="."]

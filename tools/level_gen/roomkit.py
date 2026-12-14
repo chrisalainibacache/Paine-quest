@@ -346,7 +346,7 @@ class Kit:
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=()):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
         «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
@@ -356,6 +356,7 @@ class Kit:
              "lines": arr(lines), "death_lines": arr(death_lines), "rise_after_s": fmt(float(rise_after_s))}
         if gives_item: p["gives_item"] = '"%s"' % gives_item; p["gives_amount"] = str(int(gives_amount) or 1)
         if gives_flag: p["gives_flag"] = '"%s"' % gives_flag
+        if gives_clip >= 0: p["gives_clip"] = str(int(gives_clip))
         if rise_flag: p["rise_flag"] = '"%s"' % rise_flag
         if wound_bones: p["wound_bones"] = arr(wound_bones)
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)

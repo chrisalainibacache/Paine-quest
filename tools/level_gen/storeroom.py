@@ -56,7 +56,7 @@ with k.untracked():
              "Fuentes: Tome la escopeta. Quedan cinco cartuchos.",
              "Fuentes: Y si me levanto, no me hable. A la cabeza."],
             ["Isabella: ¿Cabo?", "No contesta. El pecho ya no se mueve.", "Leo: Aléjate de él, Isabella. Ahora."],
-            gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", rise_after_s=25, rise_flag=_BURST)
+            gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", gives_clip=5, rise_after_s=25, rise_flag=_BURST)
     k.pickup("TableShells", (3.1, 0.78, 2.0), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.leo_hint("LeoFuentes", (-2.6, 0, -0.9), ["Leo: Huele a sangre fresca. Ese hombre todavía respira.", "Leo: Háblale. Y cuando se calle, aléjate."],
                hide_if="talked:fuentes")
@@ -68,11 +68,12 @@ k.pickup("Sushi", (0.9, 1.13, -2.5), "sushi", rot=(0, 0.2, 0))
 k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio para la vía.", "Alguien se escondió detrás: hay un abrigo y una botella vacía."], reach=1.0)
 # El guardia (infectado pesado), de cara a la pared.
 k.infected("Guard", (2.4, 0.05, -2.2), yaw=math.pi, heavy=True)
-# Estallido: al sacar la llave del cajón, la barra del pasillo cede y entran cuatro infectados por la puerta.
-k.story_beat("StoryEstallido", ["Un crujido. La barra del pasillo cede.", "Leo: ¡Vienen por la puerta, Isabella!"],
+# Estallido: al sacar la llave del cajón, la puerta del pasillo (la barra ya la quitó Isabella) se abre de un empujón y entran cuatro infectados.
+k.story_beat("StoryEstallido", ["Un golpe contra la puerta del pasillo. Se abre de un empujón.", "Leo: ¡Vienen por la puerta, Isabella!"],
              requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True)
-for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.8, "infected"), (-3.0, 2.4, "infected_worker"),
-                                      (-2.4, 1.2, "infected_police"), (-2.4, 2.0, "infected_pale")]):
+# A 1,5 m o más del punto de llegada desde el pasillo (-2.7; 1.6): si Isabella vuelve con ellos vivos (empiezan en CHASE) no aparece encima de ninguno.
+for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.1, "infected"), (-2.3, 0.1, "infected_worker"),
+                                      (-1.6, 0.1, "infected_police"), (-2.5, -0.5, "infected_pale")]):
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=-math.pi / 2, kind=_kind, appear_flag=_BURST)
 # O9: bolso junto al estallido, con balas para lo que se gastó (un bolso de pasajero que quedó en la bodega).
 k.bag("BurstBag", (3.2, 0.0, 0.3), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
@@ -91,7 +92,7 @@ k.camera("West", (-1.6, 1.5, 0.0), (3.8, 3.0, 6.0), (3.2, 2.9, 2.7), (-2.5, 0.5,
 k.camera("East", (1.9, 1.5, 0.0), (3.2, 3.0, 6.0), (-0.5, 2.9, 2.75), (2.8, 0.3, -0.2), fov=62)
 k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
-k.spawn("from_south_platform", (1.7, 0.05, -0.2), (-1, 0))
+k.spawn("from_south_platform", (2.2, 0.05, 0.6), (-1, 0))   # a ~1 m del pestillo (antes 1,8 m); libre del cajón, la mesa y el cajón de cajas
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: Raúl escribió dónde dejó la llave.', 'Leo: Registra el cajón de la mesa: ahí está la llave del candado. Y el hombre del rincón todavía respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,

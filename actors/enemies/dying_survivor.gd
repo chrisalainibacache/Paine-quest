@@ -11,6 +11,8 @@ extends Interactable
 @export var gives_item := ""
 @export var gives_amount := 1
 @export var gives_flag := ""
+## Balas en el cargador del arma que entrega (-1 = lleno). Fuentes dice «quedan cinco cartuchos».
+@export var gives_clip := -1
 @export var rise_after_s := 20.0
 @export var rise_flag := ""
 ## Huesos donde se ve la mordida (heridas de Z11 que siguen al hueso y se conservan al levantarse).
@@ -93,11 +95,14 @@ func interact(player: Player) -> void:
     if item != null:
         GameState.set_flag(_given_flag())
         var taken := GameState.inventory.add(item, gives_amount)
+        if gives_clip >= 0 and item.kind == ItemData.Kind.WEAPON and item.weapon != null:
+            # Cargador con menos balas que el máximo: queda guardado por arma (GameState.equip lo lee al equiparla).
+            GameState.clips[item.id] = mini(gives_clip, item.weapon.clip_size)
         Sfx.play("pickup", null, -4.0)
         var said := ["Recogí: %s." % (item.display_name + (" (%d)" % taken if item.is_stackable() else ""))]
         if item.kind == ItemData.Kind.WEAPON and GameState.equipped == null:
             GameState.equipped = item
-            GameState.clip = item.weapon.clip_size
+            GameState.clip = int(GameState.clips.get(item.id, item.weapon.clip_size))
             if player != null:
                 player.combat.sync_from_state()
             said.append("Está cargada. La llevo lista: mantén APUNTAR y toca DISPARAR.")
