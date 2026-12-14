@@ -43,12 +43,13 @@ k.door("ToUnderpass", (X1 - 0.6, 0, 1.6), T % "underpass", "from_convoy", key="e
 k.door("ToShed", (3.0, 0, 3.1), T % "galpon_carga", "from_convoy", prompt="ENTRAR", reach=1.3, marker="GALPÓN DE CARGA")
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
-# La muchacha del uniforme escolar (gente viva que huye): a la mitad de la sala sale corriendo desde el este hacia Paine, en sentido contrario a
-# Isabella, y se mete al coche por la puerta del estribo (suena la puerta). 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella.
-k.flag_zone("ZoneMuchacha", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
-k.runner("Muchacha", "woman", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
-         ["¡No vayas a Buin! ¡Allá los juntan a todos en el andén!", "¡No dejes que te muerdan! ¡No dejes que te—!"],
-         "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Venía de Buin. Corría como si algo la siguiera."],
+# Un ferroviario anónimo (gente viva que huye; antes «la muchacha»: ahora ella queda para la escena de la casa de cambios, que aún no existe): a la mitad
+# de la sala sale corriendo desde el este hacia Paine, en sentido contrario a Isabella, y se mete al coche por la puerta del estribo (suena la puerta).
+# Avisa del rápido: 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella. Banderas y ruta sin cambios.
+k.flag_zone("ZoneFerroviario", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
+k.runner("Ferroviario", "woman", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
+         ["¡Corra, señorita! ¡Ese no camina, ese corre!"],
+         "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Detrás viene uno rápido. Prepárate."],
          chaser_flag="chase:muchacha", entry_sfx="door_metal", exit_sfx="door", cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)})
 k.infected("Chaser", (12.2, 0.05, 1.8), yaw=-math.pi / 2, kind="infected_fast", appear_flag="chase:muchacha")
 # Infectados.
@@ -63,7 +64,7 @@ k.spawn("from_wagon", (-6.0, 0.05, 1.2), (0, 1))
 k.spawn("from_underpass", (X1 - 1.4, 0.05, 1.6), (-1, 0))
 k.spawn("from_shed", (3.0, 0.05, 2.3), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoGate', (X1 - 1.6, 0, 1.6), ['Leo: La reja del paso bajo nivel. La llave del maquinista la abre.', 'Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.', 'Leo: Acércate a la reja del paso bajo nivel y usa la llave del maquinista.'], hide_if='unlocked:underpass_gate')
+k.leo_hint('LeoGate', (X1 - 1.6, 0, 1.6), ['Leo: La reja del paso bajo nivel. La llave del maquinista la abre.', 'Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.', 'Leo: Usa la llave del maquinista en la reja del paso bajo nivel.'], hide_if='unlocked:underpass_gate')
 k.door_frame("FrameShed", 3.0, 3.38, "x", width=1.4, wall_side=-1, panel="metal", group="Interactables")
 k.save(REPO + "/levels/tracks/convoy_side.tscn")
 print("convoy ok")

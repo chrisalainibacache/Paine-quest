@@ -8,7 +8,7 @@
 script = ExtResource("1_data")
 id = "mauser"
 display_name = "Mauser C96"
-description = "Pistola Mauser de culata de madera, calibre 9 mm. Más lenta que la pistola, pero pega el doble."
+description = "El Mauser del sargento Rojas. Usa 9 mm. Lento, pero pega el doble."
 kind = 0
 max_stack = 1
 heal_amount = 0

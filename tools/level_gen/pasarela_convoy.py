@@ -5,7 +5,7 @@ import detail
 import vertical
 T = "res://levels/tracks/%s.tscn"
 # Pasarela elevada sobre el convoy (cap. 2): une el galpón de carga con el cuarto de drenaje y abre un retorno al patio.
-INTRO = ['Desde la pasarela se ve todo el patio del desvío.', 'Allá, al fondo, entre los durmientes, hay alguien parado. Muy alto. Demasiado alto.', 'Parpadeo, y ya no está.', 'Leo: No lo mires, Isabella. Él espera que lo mires.']
+INTRO = ['Desde la pasarela se ve todo el patio del desvío.', 'Al fondo, entre los durmientes, alguien parado. Muy alto.', 'Demasiado alto.', 'Parpadeo. Ya no está.', 'Leo: No lo mires, Isabella. Está esperando que lo mires.', 'Isabella: «No miro. No miro.»']
 k = Kit("ConvoyWalkway", "Pasarela del convoy", intro=INTRO, ambience="tracks_night")
 k.env((0.04, 0.045, 0.06), (0.38, 0.42, 0.5), 0.7, (0.07, 0.08, 0.1), 0.02)
 H = 5.6
@@ -26,7 +26,7 @@ k.camera("East", (5.0, 2.8, 0.0), (10.0, 5.6, 3.8), (1.5, 4.9, -1.7), (5.5, 2.4,
 k.leo_hint("LeoWalkway", (-6.0, 2.6, 0.0), [
     "Leo: Desde aquí arriba se ve el patio entero.",
     "Leo: Hay otra manera de volver abajo, si sabes dónde mirar.",
-    "Leo: Sigue la pasarela hasta el cuarto de drenaje; la puerta del medio te devuelve al patio."])
+    "Leo: La puerta del medio baja al patio. El drenaje está al fondo."])
 detail.dress(k, -9.7, 9.7, -1.8, 1.8, H, theme="corridor", seed=603, extra=0, base_y=2.6, avoid=[(0.0, 1.3, 1.7)])
 k.door_frame("FrameShed", -9.55, 0.0, "z", width=1.2, wall_side=1, panel="metal", group="Interactables", base_y=2.6)
 k.door_frame("FrameDrain", 9.55, 0.0, "z", width=1.2, wall_side=-1, panel="metal", group="Interactables", base_y=2.6)

@@ -511,7 +511,7 @@ prompt = "SALIR"
 position = Vector3(-3.3, 0, -0.5)
 script = ExtResource("20_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. El candado está roto.", "En la tapa, con plumón: «llave reja paso bajo nivel».")
+lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave reja paso bajo nivel».")
 
 [node name="Furniture" type="Node3D" parent="."]
 
@@ -575,11 +575,17 @@ reach = 1.3
 rotation = Vector3(0, 1.2, 0)
 scale = Vector3(0.6, 0.6, 0.6)
 
+[node name="Seat15" type="Node3D" parent="Interactables"]
+position = Vector3(3.3, 0, -0.55)
+script = ExtResource("20_examine_spot")
+reach = 1
+lines = PackedStringArray("Asiento 15. En el suelo, una venda tiesa de sangre seca.")
+
 [node name="Window" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, 0.5)
 script = ExtResource("20_examine_spot")
 reach = 1
-lines = PackedStringArray("Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones.")
+lines = PackedStringArray("Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones. Se agacha cuando miro.")
 
 [node name="Enemies" type="Node3D" parent="."]
 
@@ -597,7 +603,7 @@ data = ExtResource("32_infected_pal")
 [node name="StoryEstallido" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("33_story_beat")
-lines = PackedStringArray("Golpes en las ventanas. Están subiendo al coche.")
+lines = PackedStringArray("Golpes en todas las ventanas. Muchas manos.", "Isabella: «No, no, no… ¡mierda!»")
 requires_flag = "puzzle:cap2_tool_case:container_searched"
 once_flag = "beat:estallido_coche"
 play_now = true
@@ -630,8 +636,8 @@ corpse_pose = "sit_seat"
 [node name="Survivor" type="Node3D" parent="Enemies/Rojas"]
 script = ExtResource("37_dying_surviv")
 survivor_id = "rojas"
-lines = PackedStringArray("(Un sargento de la milicia, sentado en un asiento del coche. Tiene la mano vendada y negra hasta el codo.)", "Rojas: ¿Usted viene de Paine? ¿Llegó Fuentes?", "Isabella: Llegó, sargento. Llegó.", "Rojas: Bien… Mi Mauser está arriba, en el portaequipaje. Lléveselo. Usa las mismas balas que su pistola.", "Rojas: Lo alto que siguió a Fuentes anda por el patio del desvío. No lo enfrente. Corra.")
-death_lines = PackedStringArray("Rojas cierra los ojos. Por un momento parece dormido.", "Leo: Toma el arma, Isabella. Rápido.")
+lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra hasta el codo.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Llegó, sargento. Llegó.»", "Rojas: Bien. Era bueno el cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
+death_lines = PackedStringArray("Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido.")
 rise_after_s = 40
 rise_flag = "puzzle:cap2_tool_case:container_searched"
 
@@ -681,13 +687,13 @@ hide_if_flag = "found:engineer_key"
 [node name="LeoMauser" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 0.6)
 script = ExtResource("41_leo_hint")
-lines = PackedStringArray("Leo: El sargento dejó su arma arriba, en el portaequipaje.", "Leo: Es un Mauser. Pega fuerte y usa las mismas balas que tu pistola.")
+lines = PackedStringArray("Leo: El sargento dejó su arma arriba, en el portaequipaje.", "Leo: El sargento dejó su arma arriba. Pega fuerte.")
 hide_if_flag = "found:mauser"
 
 [node name="LeoExit" type="Marker3D" parent="."]
 position = Vector3(6, 0, 0)
 script = ExtResource("41_leo_hint")
-lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Sal por la puerta del extremo este hacia el costado del convoy.")
+lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Ya la tienes. Salgamos por el otro extremo.")
 hide_if_flag = "unlocked:underpass_gate"
 show_if_item = "engineer_key"
 

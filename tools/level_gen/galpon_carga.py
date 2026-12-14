@@ -25,7 +25,7 @@ k.camera("West", (-4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (-1.0, 5.2, 2.7), (-5.0, 0.5
 k.camera("East", (4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (1.0, 5.2, 2.7), (5.0, 0.8, -0.6), fov=62)
 k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
     "Leo: Lo pesado se guarda alto.",
-    "Leo: Sube por la escalera y registra la estiba: puede haber munición."])
+    "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben."])
 detail.dress(k, -8.7, 8.7, -2.7, 2.7, H, theme="storage", seed=602, avoid_rects=[(-6.9, 8.3, -3.2, -0.5)], extra=10)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

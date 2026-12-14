@@ -18,7 +18,7 @@ vertical.stairs(k, "CatwalkStairs", -3.1, -2.6, "+x", width=1.3, rise=2.1)
 # Sin puzle: la cañería quedó cortada con el choque y el petróleo derramado sigue ardiendo afuera. Sala de recursos.
 for _pos in ((3.0, 0, 0.0), (3.6, 0, -0.9), (3.6, 0, 0.0), (3.6, 0, 0.9), (3.75, 1.35, -1.5)):
     k.reserve(_pos)   # aquí estaban las válvulas y la placa: el relleno automático no cambia
-k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque ya están cerradas.", "El petróleo que se derramó con el choque va a arder hasta acabarse."], reach=1.6)
+k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque, cerradas. Alguien alcanzó a hacerlo.", "Lo que se derramó va a arder hasta acabarse."], reach=1.6)
 k.interact("Typewriter", "typewriter", (-2.5, 0.8, -3.0), reach="1.4", with_table="true")
 k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4)   # papel visible sobre la pasarela
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
@@ -28,7 +28,7 @@ k.camera("West", (-1.8, 1.5, 0.0), (4.6, 3.0, 6.8), (1.6, 3.0, 3.2), (-2.6, 0.5,
 k.camera("East", (2.2, 1.5, 0.0), (4.6, 3.0, 6.8), (-1.8, 3.0, -3.0), (2.6, 0.5, 0.6), fov=64)
 k.leo_hint("LeoCatwalk", (-2.6, 0, -1.2), [
     "Leo: Arriba, en la pasarela, hay un compartimento de herramientas.",
-    "Leo: Sube la escalera y registra el compartimento: hay balas."], hide_if="puzzle:cap2_loco_cache:container_searched")
+    "Leo: Arriba hay un compartimento. Huele a grasa y a pólvora."], hide_if="puzzle:cap2_loco_cache:container_searched")
 detail.dress(k, -4.2, 4.2, -3.2, 3.2, H, theme="storage", seed=601, avoid_rects=[(-3.8, 4.7, -3.6, -1.6), (2.6, 4.4, -1.7, 1.7)], extra=8)
 k.save(REPO + "/levels/tracks/sala_locomotora.tscn")
 print("sala_locomotora ok")

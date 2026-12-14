@@ -767,7 +767,7 @@ model_rotation = Vector3(0, 0, 0)
 [node name="LeoCargo" type="Marker3D" parent="."]
 position = Vector3(-6, 0, 1.2)
 script = ExtResource("20_leo_hint")
-lines = PackedStringArray("Leo: Lo pesado se guarda alto.", "Leo: Sube por la escalera y registra la estiba: puede haber munición.")
+lines = PackedStringArray("Leo: Lo pesado se guarda alto.", "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben.")
 
 [node name="Detail" type="Node3D" parent="."]
 

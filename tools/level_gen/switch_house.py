@@ -31,12 +31,13 @@ k.interact("Typewriter", "typewriter", (2.15, 0.8, -1.4), reach="1.4")
 k.note("EngineerNote", (-1.6, 0.47, 1.6), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4)
 k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
 k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
-k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse."], reach=1.4)
+k.examine("CotLook", (-2.0, 0, 0.95), ["Una cama de campaña. En la almohada, la forma de una cabeza.", "Todavía tibia."], reach=1.0)   # F10
+k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de cambios, trabado en «vía libre al norte».", "Alguien dejó abierto el camino. Para quien viniera."], reach=1.4)
 k.interact("TrackExit", "chapter_exit", (2.6, 0, 0.6), reach="1.3", chapter="2",
-           question='"Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\\n¿Seguir caminando con Leo?"')
+           question='"Afuera aclara. La vía sigue al norte.\\n¿Seguir caminando con Leo?"')
 # Jorge, el maquinista, está encerrado en el cuarto de relés y golpea (ya no hay cadáver a la vista). Marco en vivo: no toca el fondo.
-JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es él, Isabella. El que detuvo el tren para que no llegara a la ciudad.', 'Leo: Déjalo descansar.']
-JORGE_REPEAT = ['(Silencio. Después, un solo golpe.)']
+JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es el maquinista. El que no dejó llegar al tren.', 'Isabella: «Gracias, Jorge.»', 'Leo: Déjalo descansar.']
+JORGE_REPEAT = ['(Silencio. Después, un solo golpe. Como si contestara.)']
 with k.untracked():
     k.door_frame("RelayDoor", 0.6, 2.5, "x", width=1.0, wall_side=-1, panel="metal", group="Interactables")
     k.label("RelaySign", "Interactables", (0.6, 2.05, 2.44), "CUARTO DE RELÉS", 14, (0.86, 0.78, 0.55), rot=(0, math.pi, 0))

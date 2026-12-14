@@ -113,7 +113,7 @@ script = ExtResource("1_room")
 room_name = "Vía norte"
 ambience = &"tracks_night"
 cinematic = "res://levels/cinematics/creature_door.tscn"
-intro_lines = PackedStringArray("Pasada la medianoche. La vía hacia el norte.", "Allá adelante se ve un resplandor rojo y humo. Tiene que ser el tren de las 6:30, el que nunca llegó a Santiago.", "El teléfono ya no tiene señal. El último mensaje de Paz dice: «No vengas a la estación.»", "Paz, aguanta. Vamos caminando.", "Leo: Yo voy adelante, como siempre.")
+intro_lines = PackedStringArray("Pasada la medianoche. La vía, hacia el norte.", "Adelante, humo y un resplandor rojo. El tren de las 6:30.", "Sin señal. Lo último de Paz: «No vengas a la estación.»", "Isabella: «Aguanta, Paz. Ya vamos.»", "Leo: Yo voy adelante. Siempre te he llevado yo.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -866,19 +866,19 @@ prompt = "SEGUIR"
 position = Vector3(-8.3, 0, 0)
 script = ExtResource("24_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El túnel de vuelta a la estación.", "Detrás quedó Paine. No hay vuelta atrás.")
+lines = PackedStringArray("El túnel de vuelta a Paine. Escombros hasta el techo.", "Mejor así. Allá no queda nadie que me espere.")
 
 [node name="EastTunnel" type="Node3D" parent="Interactables"]
 position = Vector3(7.9, 0, 0)
 script = ExtResource("24_examine_spot")
 reach = 1.4
-lines = PackedStringArray("La vía principal sigue por ese túnel. Adentro hay fuego: viene del petróleo del estanque del desvío.", "Mientras arda, por ahí no se puede.")
+lines = PackedStringArray("La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana.")
 
 [node name="Signal" type="Node3D" parent="Interactables"]
 position = Vector3(-3.5, 0, -2.3)
 script = ExtResource("24_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Una señal en rojo. Nadie la cambió desde la mañana.")
+lines = PackedStringArray("Una señal en rojo. Lleva así todo el día.", "Isabella: «Pare. Sí, ya entendí.»")
 
 [node name="Ticket" type="Node3D" parent="Interactables"]
 position = Vector3(-1.2, 0.03, 2.5)
@@ -955,7 +955,7 @@ solid = false
 position = Vector3(-2.3, 0, -0.1)
 script = ExtResource("24_examine_spot")
 reach = 1.3
-lines = PackedStringArray("Un hombre de terno, boca abajo entre los durmientes. Todavía aprieta un maletín.", "Es el que gritó en el andén. Corrió hacia el lado equivocado.")
+lines = PackedStringArray("El caballero del andén. Boca abajo entre los durmientes.", "Todavía aprieta el maletín. Se fue caminando, como a la oficina.", "Leo: No lo mires mucho, Isabella. Ya no está aquí.")
 
 [node name="Cameras" type="Node3D" parent="."]
 
@@ -972,7 +972,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoFire" type="Marker3D" parent="."]
 position = Vector3(6.3, 0, 2.7)
 script = ExtResource("38_leo_hint")
-lines = PackedStringArray("Leo: Ese humo es del tren de las 6:30. Huele a fierro quemado... y a ellos.", "Leo: Por ahí se sigue. Pégate a mí.", "Leo: Sigue por la puerta de servicio del muro sur hacia TREN DESCARRILADO.")
+lines = PackedStringArray("Leo: Ese humo es del tren de las 6:30. Huele a fierro y a ellos.", "Leo: Huele a fierro quemado. Y a ellos. Pégate a mí.", "Leo: La puerta de servicio lleva al tren descarrilado.")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-6.625, 1.5, -0.875)

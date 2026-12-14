@@ -6,4 +6,4 @@
 script = ExtResource("1_data")
 id = "walkway_note"
 title = "Nota en la pasarela"
-pages = PackedStringArray("Desde esta altura se ve el patio entero.\n\nJorge dijo que si alguien encontraba el tren, no intentara arreglarlo: solo había que dejar la vía norte libre.")
+pages = PackedStringArray("Desde aquí arriba se ve el patio entero. Jorge pasó corriendo y me gritó que dejara la vía norte libre, y así la dejé. Hace un rato algo muy alto se quedó parado en el patio, mirando para acá. Me voy a esconder al drenaje.\n\n— L.")

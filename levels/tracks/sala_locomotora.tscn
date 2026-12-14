@@ -518,7 +518,7 @@ solid = false
 position = Vector3(3.2, 0, 0)
 script = ExtResource("11_examine_spot")
 reach = 1.6
-lines = PackedStringArray("Las válvulas del estanque ya están cerradas.", "El petróleo que se derramó con el choque va a arder hasta acabarse.")
+lines = PackedStringArray("Las válvulas del estanque, cerradas. Alguien alcanzó a hacerlo.", "Lo que se derramó va a arder hasta acabarse.")
 
 [node name="Typewriter" type="Node3D" parent="Interactables"]
 position = Vector3(-2.5, 0.8, -3)
@@ -622,7 +622,7 @@ reach = 1.3
 [node name="LeoCatwalk" type="Marker3D" parent="."]
 position = Vector3(-2.6, 0, -1.2)
 script = ExtResource("22_leo_hint")
-lines = PackedStringArray("Leo: Arriba, en la pasarela, hay un compartimento de herramientas.", "Leo: Sube la escalera y registra el compartimento: hay balas.")
+lines = PackedStringArray("Leo: Arriba, en la pasarela, hay un compartimento de herramientas.", "Leo: Arriba hay un compartimento. Huele a grasa y a pólvora.")
 hide_if_flag = "puzzle:cap2_loco_cache:container_searched"
 
 [node name="Detail" type="Node3D" parent="."]

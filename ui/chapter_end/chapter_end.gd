@@ -21,10 +21,10 @@ const CHAPTER_STARTS := {
 
 const TEXTS := {
     1: ["FIN DEL CAPÍTULO 1", "La estación",
-        "No va a pasar ningún tren. Isabella y Leo bajan a la vía y caminan hacia el norte, hacia Santiago, hacia Paz.\nDetrás queda la estación de Paine, en silencio.",
+        "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\nArriba, las siluetas del andén se dan vuelta. Ya no miran la estación.",
         "Continuará en el Capítulo 2: Las vías"],
     2: ["FIN DEL CAPÍTULO 2", "Las vías",
-        "Amanece sobre el río. Al otro lado, la estación de Buin está en silencio.\nLa radio de Jorge se enciende sola. Entre la estática, una voz que no es la de Paz:\n«No bajen en Buin.»",
+        "Amanece. Al otro lado del río, el letrero dice BUIN. Nada se mueve.\nLa radio de Jorge se enciende sola. Una voz de hombre, muy cerca:\n«No bajen en Buin.»\n(Estática.) «…Ya los vimos.»",
         "CONTINUARÁ…"],
     3: ["FIN DEL CAPÍTULO 3", "Buin",
         "Rosa se quedó en la oficina del galpón, del otro lado de la puerta. Isabella ya no está segura de lo que había detrás.\nPor la radio, la voz de Paz: está en la Maestranza de San Bernardo. Isabella y Leo vuelven a la vía.",

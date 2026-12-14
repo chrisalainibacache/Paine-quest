@@ -590,25 +590,25 @@ item = ExtResource("25_sushi")
 count = 1
 model_rotation = Vector3(0, 2, 0)
 
-[node name="ZoneMuchacha" type="Area3D" parent="."]
+[node name="ZoneFerroviario" type="Area3D" parent="."]
 position = Vector3(0, 1, 1.4)
 script = ExtResource("26_flag_zone")
 sets_flag = "zone:muchacha_convoy"
 
-[node name="Zone" type="CollisionShape3D" parent="ZoneMuchacha"]
+[node name="Zone" type="CollisionShape3D" parent="ZoneFerroviario"]
 shape = SubResource("BoxShape3D_2")
 
-[node name="Muchacha" type="Node3D" parent="Interactables"]
+[node name="Ferroviario" type="Node3D" parent="Interactables"]
 position = Vector3(12.2, 0.05, 2)
 script = ExtResource("27_fleeing_surv")
 kind = "woman"
 points = PackedVector3Array(12.2, 0.05, 2, 9, 0.05, 2, 6.5, 0.05, 0.5, -5.5, 0.05, 0.5, -5.9, 0.05, 0.5)
-lines = PackedStringArray("¡No vayas a Buin! ¡Allá los juntan a todos en el andén!", "¡No dejes que te muerdan! ¡No dejes que te—!")
+lines = PackedStringArray("¡Corra, señorita! ¡Ese no camina, ese corre!")
 trigger_flag = "zone:muchacha_convoy"
 once_flag = "seen:muchacha_runs"
 entry_sfx = "door_metal"
 exit_sfx = "door"
-after_lines = PackedStringArray("Leo: Venía de Buin. Corría como si algo la siguiera.")
+after_lines = PackedStringArray("Leo: Detrás viene uno rápido. Prepárate.")
 chaser_flag = "chase:muchacha"
 cloth_names = PackedStringArray("Blouse", "Skirt")
 cloth_colors = PackedColorArray(0.88, 0.88, 0.9, 1, 0.1, 0.12, 0.3, 1)
@@ -656,7 +656,7 @@ rotation = Vector3(0, 0, 0)
 [node name="LeoGate" type="Marker3D" parent="."]
 position = Vector3(11.4, 0, 1.6)
 script = ExtResource("32_leo_hint")
-lines = PackedStringArray("Leo: La reja del paso bajo nivel. La llave del maquinista la abre.", "Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.", "Leo: Acércate a la reja del paso bajo nivel y usa la llave del maquinista.")
+lines = PackedStringArray("Leo: La reja del paso bajo nivel. La llave del maquinista la abre.", "Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.", "Leo: Usa la llave del maquinista en la reja del paso bajo nivel.")
 hide_if_flag = "unlocked:underpass_gate"
 
 [node name="FrameShedPanel" type="StaticBody3D" parent="Interactables"]

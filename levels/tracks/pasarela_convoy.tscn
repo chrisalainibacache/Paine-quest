@@ -71,7 +71,7 @@ size = Vector3(6.25, 3.15, 4.5)
 script = ExtResource("1_room")
 room_name = "Pasarela del convoy"
 ambience = &"tracks_night"
-intro_lines = PackedStringArray("Desde la pasarela se ve todo el patio del desvío.", "Allá, al fondo, entre los durmientes, hay alguien parado. Muy alto. Demasiado alto.", "Parpadeo, y ya no está.", "Leo: No lo mires, Isabella. Él espera que lo mires.")
+intro_lines = PackedStringArray("Desde la pasarela se ve todo el patio del desvío.", "Al fondo, entre los durmientes, alguien parado. Muy alto.", "Demasiado alto.", "Parpadeo. Ya no está.", "Leo: No lo mires, Isabella. Está esperando que lo mires.", "Isabella: «No miro. No miro.»")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -533,7 +533,7 @@ model_rotation = Vector3(0, 0, 0)
 [node name="LeoWalkway" type="Marker3D" parent="."]
 position = Vector3(-6, 2.6, 0)
 script = ExtResource("16_leo_hint")
-lines = PackedStringArray("Leo: Desde aquí arriba se ve el patio entero.", "Leo: Hay otra manera de volver abajo, si sabes dónde mirar.", "Leo: Sigue la pasarela hasta el cuarto de drenaje; la puerta del medio te devuelve al patio.")
+lines = PackedStringArray("Leo: Desde aquí arriba se ve el patio entero.", "Leo: Hay otra manera de volver abajo, si sabes dónde mirar.", "Leo: La puerta del medio baja al patio. El drenaje está al fondo.")
 
 [node name="Detail" type="Node3D" parent="."]
 

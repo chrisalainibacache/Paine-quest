@@ -54,8 +54,8 @@ k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxSha
 k.door("ToTrackNorth", (-12.5, 0, SDZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
 k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
-k.examine("Cab", (6.6, 0, 0.3), ["La cabina de la locomotora está aplastada contra el suelo.", "El asiento del maquinista está vacío. Hay sangre en la palanca de freno.", "En el costado de la locomotora, pintado en blanco: D-16008."], reach=1.4)
-k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga se metió a la fuerza en el túnel. Por aquí no se puede pasar.", "Tendré que cruzar por dentro del coche de pasajeros: su puerta está en el otro extremo, junto al túnel oeste."], reach=1.3)
+k.examine("Cab", (6.6, 0, 0.3), ["La cabina, aplastada contra el suelo. D-16008.", "El asiento del maquinista, vacío. Sangre en el freno.", "Alguien tiró ese freno con todas sus fuerzas."], reach=1.4)
+k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga quedó clavado en el túnel. No se pasa.", "Tendré que cruzar por dentro del coche. La puerta está al oeste."], reach=1.3)
 k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))
 # Ala A: la locomotora (cabina de inspección). Ala B/C: se llega por el coche de pasajeros y el costado del convoy.
 k.door("ToLocomotive", (-3.2, 0, -0.3), T % "sala_locomotora", "from_hub", prompt="ENTRAR", reach=1.3, marker="COMBUSTIBLE")
@@ -75,7 +75,8 @@ k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_wor
 # trizada entre los dos y, a 2 m, su esposa de abrigo rojo, infectada, fingiéndose muerta: se levanta cuando Isabella se acerca a leer el celular.
 with k.untracked():
     k.infected("Hernan", (-10.9, 0.05, 3.5), yaw=0.6, state="corpse", kind="infected_laborer", cloth={"Tank_Grey": (0.28, 0.36, 0.25)})
-    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre del pasillo de servicio. Tiene una mordida en el cuello y una foto en la mano: él y una mujer de abrigo rojo.",
+    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre del pasillo de servicio. Mordido en el cuello.",
+                                              "En la mano, la foto: él y una mujer de abrigo rojo.",
                                               "Leo: La encontró, Isabella."], reach=1.3)
     k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
     k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.0)
@@ -89,7 +90,7 @@ k.spawn("from_wagon", (-9.6, 0.05, 1.4), (0, -1))
 k.spawn("from_locomotive", (-3.2, 0.05, 0.3), (0, 1))
 k.spawn("from_walkway", (-7.6, 0.05, 0.6), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoWagon', (-8.4, 0, 1.3), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.', 'Leo: La puerta del coche de pasajeros está aquí, en el extremo oeste. Hay que entrar y cruzarlo por dentro.'])
+k.leo_hint('LeoWagon', (-8.4, 0, 1.3), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.', 'Leo: Se cruza por dentro del coche. La puerta está aquí.'])
 # La locomotora está volcada: en su costado (el vientre) no cabe una puerta de casa. Se entra por una escotilla de mantención
 # y se sube por una escalera fija al convoy (antes eran marcos de puerta sueltos delante del casco).
 HZ = -0.46
