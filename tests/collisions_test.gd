@@ -14,6 +14,12 @@ func _has_active_collision(node: Node) -> bool:
 func _run() -> void:
     await _start_game("user://test_collisions.json")
 
+    var player := get_first_node_in_group("player") as Player
+    _check(player != null, "colisiones: Isabella está registrada como jugador")
+    if player != null:
+        _check((player.collision_mask & 1) != 0,
+            "colisiones: Isabella detecta la capa física del escenario")
+
     var platform: Room = main.room
     _check(platform.scene_file_path == GameState.START_ROOM, "colisiones: se cargó Andén norte")
     for bench_name in ["BenchA", "BenchB"]:
