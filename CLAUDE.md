@@ -27,8 +27,7 @@ Antes de trabajar, lee `docs/GDD.md` (diseño), `docs/ARCHITECTURE.md` (código)
 - Revisar el arte con `tools/capture_rooms.gd` (necesita xvfb).
 
 ## Verificación antes de cada commit
-- Ejecutar las 3 pruebas headless con `GODOT=... ./tools/run_tests.sh` (falla también ante "SCRIPT ERROR"; las pruebas sueltas pueden decir OK con un script roto): `tests/smoke_test.gd`, `tests/systems_test.gd`,
-  `tests/levels_test.gd` (las mismas que corre GitHub antes de publicar el APK).
+- Ejecutar `GODOT=<ruta> ./tools/run_tests.sh` (13 suites, ~6 min). Debe terminar en EXIT 0 y sin «SCRIPT ERROR»: las pruebas sueltas pueden decir OK con un script roto.
 - No subir archivos de `.godot/` ni builds.
 
 ## Plan vigente (memoria del equipo, diciembre)

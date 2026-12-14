@@ -6,6 +6,9 @@ extends RefCounted
 ## y se aplica ese mismo giro sobre el reposo del modelo destino.
 
 const SOURCE_SCENE := "res://assets/characters/animations/ual2_zombie.glb"
+## Clips de los modelos vinish (Z4): su esqueleto de origen es el de los vinish, no el de UAL.
+const VINISH_SCENE := "res://assets/characters/infected/vinish/zombie_woman.glb"
+const VINISH_CLIPS: Array[String] = ["Zombie_Run", "Zombie_Scream", "Zombie_Bite", "Death02"]
 const FPS := 30.0
 ## Animaciones en las que los brazos del clip original cuelgan hacia ATRÁS (se ven "con las manos cruzadas atrás").
 ## Se les adelanta el brazo: dirección del brazo (x se invierte en el lado derecho) y cuánto del vaivén original se conserva.
@@ -27,28 +30,32 @@ const THROW_KEYS := [
     [1.00, Vector3(-0.25, -0.55, 0.80), Vector3(-0.05, -0.30, 0.95)],
 ]
 
-## Reposo del esqueleto fuente: nombre -> {parent, local, global (Quaternion), frame (Basis)}.
-static var _source: Dictionary = {}
-static var _source_order: Array[String] = []
-static var _source_frame := Basis.IDENTITY
+## Reposo de cada esqueleto fuente (por escena): {bones: nombre -> {parent, local, global}, order, frame, hips_y}.
+static var _sources: Dictionary = {}
 
 
-static func _load_source() -> void:
-    if not _source.is_empty():
-        return
-    var scene := (load(SOURCE_SCENE) as PackedScene).instantiate() as Node3D
+static func _load_source(path: String) -> Dictionary:
+    if _sources.has(path):
+        return _sources[path]
+    var scene := (load(path) as PackedScene).instantiate() as Node3D
     var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
-    _source_frame = _frame_of(skeleton, scene)
+    var bones: Dictionary = {}
+    var order: Array[String] = []
+    var hips := skeleton.find_bone("Hips")
+    var info := {"bones": bones, "order": order, "frame": _frame_of(skeleton, scene),
+        "hips_y": skeleton.get_bone_rest(hips).origin.y if hips >= 0 else 0.0}
     for i in skeleton.get_bone_count():
         var bone_name := skeleton.get_bone_name(i)
         var parent := skeleton.get_bone_parent(i)
-        _source[bone_name] = {
+        bones[bone_name] = {
             "parent": skeleton.get_bone_name(parent) if parent >= 0 else "",
             "local": skeleton.get_bone_rest(i).basis.orthonormalized().get_rotation_quaternion(),
             "global": skeleton.get_bone_global_rest(i).basis.orthonormalized().get_rotation_quaternion(),
         }
-        _source_order.append(bone_name)
+        order.append(bone_name)
     scene.free()
+    _sources[path] = info
+    return info
 
 
 ## Giro del nodo esqueleto respecto a la raíz del modelo (los FBX traen armaduras giradas).
@@ -63,11 +70,7 @@ static func _frame_of(skeleton: Node3D, root: Node3D) -> Basis:
 
 ## Convierte la biblioteca (pistas ya con nombres humanoides) al esqueleto destino.
 static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D, skeleton_path: String) -> void:
-    _load_source()
     var target_frame := _frame_of(skeleton, model)
-    # Giro que lleva del espacio del esqueleto fuente al del destino.
-    var to_target := (target_frame.inverse() * _source_frame)
-    var to_target_q := to_target.get_rotation_quaternion()
     var target_rest: Dictionary = {}
     for i in skeleton.get_bone_count():
         target_rest[skeleton.get_bone_name(i)] = i
@@ -77,11 +80,32 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
         throw.loop_mode = Animation.LOOP_NONE
         throw.length = THROW_LENGTH
         library.add_animation("Zombie_Throw", throw)
+    var hips := skeleton.find_bone("Hips")
     for anim_name: StringName in library.get_animation_list():
-        _convert(anim_name, library.get_animation(anim_name), skeleton, target_rest, to_target_q, skeleton_path)
+        var vinish := String(anim_name) in VINISH_CLIPS
+        var source := _load_source(VINISH_SCENE if vinish else SOURCE_SCENE)
+        # Giro que lleva del espacio del esqueleto fuente al del destino.
+        var to_target_q := (target_frame.inverse() * (source["frame"] as Basis)).get_rotation_quaternion()
+        var animation := library.get_animation(anim_name)
+        _convert(anim_name, animation, skeleton, target_rest, to_target_q, skeleton_path, source)
+        if vinish and hips >= 0:
+            _shift_hips(animation, skeleton.get_bone_rest(hips).origin.y - float(source["hips_y"]))
 
 
-static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String) -> void:
+## Los clips vinish traen la cadera a otra altura que este modelo: se corrige la pista de posición.
+static func _shift_hips(animation: Animation, dy: float) -> void:
+    for t in animation.get_track_count():
+        if animation.track_get_type(t) != Animation.TYPE_POSITION_3D or animation.track_get_path(t).get_subname_count() == 0:
+            continue
+        if String(animation.track_get_path(t).get_subname(0)) != "Hips":
+            continue
+        for k in animation.track_get_key_count(t):
+            animation.track_set_key_value(t, k, (animation.track_get_key_value(t, k) as Vector3) + Vector3(0.0, dy, 0.0))
+
+
+static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, src: Dictionary) -> void:
+    var source: Dictionary = src["bones"]
+    var order: Array = src["order"]
     # Pista de rotación de cada hueso fuente.
     var tracks: Dictionary = {}
     for t in animation.get_track_count():
@@ -105,8 +129,8 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
     for time in times:
         # Rotación global (espacio del esqueleto fuente) animada de cada hueso fuente.
         var source_global: Dictionary = {}
-        for bone_name in _source_order:
-            var info: Dictionary = _source[bone_name]
+        for bone_name in order:
+            var info: Dictionary = source[bone_name]
             var local: Quaternion = info["local"]
             if tracks.has(bone_name):
                 local = animation.rotation_track_interpolate(int(tracks[bone_name]), time)
@@ -114,8 +138,8 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             source_global[bone_name] = (source_global[parent] * local) if parent != "" else local
         # Giro de cada hueso respecto a su reposo, en el espacio del modelo destino.
         var delta: Dictionary = {}
-        for bone_name in _source_order:
-            var info: Dictionary = _source[bone_name]
+        for bone_name in order:
+            var info: Dictionary = source[bone_name]
             var rest_global: Quaternion = info["global"]
             var sk_delta: Quaternion = (source_global[bone_name] as Quaternion) * rest_global.inverse()
             delta[bone_name] = to_target * sk_delta * to_target.inverse()
@@ -159,7 +183,7 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             animation.remove_track(t)
     for i in skeleton.get_bone_count():
         var bone_name := skeleton.get_bone_name(i)
-        if not tracks.has(bone_name) and not _source.has(bone_name):
+        if not tracks.has(bone_name) and not source.has(bone_name):
             continue
         var track := animation.add_track(Animation.TYPE_ROTATION_3D)
         animation.track_set_path(track, NodePath("%s:%s" % [skeleton_path, bone_name]))

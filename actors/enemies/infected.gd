@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 signal died(infected: Infected)
 
-enum State { IDLE, FEEDING, LYING, RISING, CHASE, ATTACK, STAGGER, DEAD, THROW, CHARGE, DYING }
+enum State { IDLE, FEEDING, LYING, RISING, CHASE, ATTACK, STAGGER, DEAD, THROW, CHARGE, DYING, SCREAM }
 
 const ANIMATIONS := preload("res://actors/enemies/infected_animations.res")
 const SKULL_KIT := preload("res://actors/enemies/infected_skull_kit.gd")
@@ -20,6 +20,7 @@ const STAIN_SCENE := preload("res://levels/kit/props/stain.tscn")
 const CORPSE_POSE := preload("res://actors/enemies/corpse_pose.gd")
 const RISE := preload("res://actors/enemies/infected_rise.gd")
 const HURT := preload("res://actors/enemies/infected_hurt.gd")
+const CLIPS := preload("res://actors/enemies/infected_clips.gd")
 const CLOTH := preload("res://actors/enemies/cloth_tint.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
@@ -146,6 +147,8 @@ var _stun_extra := 0.0
 var _rise: Node
 ## Estado herido (Z13): cojera, trompicón y tambaleo.
 var _hurt: Node
+var _clips: RefCounted   # clips propios de zombi con respaldo (infected_clips.gd)
+var _attack_length := 1.0
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
 ## Componente del moribundo (nodo hijo «Survivor»), si lo hay.
@@ -217,6 +220,7 @@ func _ready() -> void:
             model_nodes.append("%s (%s)" % [str(model.get_path_to(child)), child.get_class()])
         push_warning("El modelo %s no contiene Skeleton3D. Jerarquía: %s" % [data.display_name, str(model_nodes)])
         _anim.add_animation_library(&"z", ANIMATIONS)
+    _clips = CLIPS.new().setup(_anim)
     _hurt = HURT.new()
     add_child(_hurt)
     _rise = RISE.new()
@@ -393,8 +397,8 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
                 _lie_hold = 1.2
                 _enter(State.LYING)
         State.IDLE, State.FEEDING:
-            _enter(State.CHASE)
-        State.CHASE, State.ATTACK, State.THROW, State.CHARGE:
+            _alert()
+        State.CHASE, State.ATTACK, State.THROW, State.CHARGE, State.SCREAM:
             if pellets > 1:
                 _blast = BLAST.plan(global_position, from_position, hit_point, pellets, _blast_clips())
                 _blast_delay = _blast.delay   # cada uno reacciona con su propio retraso (0–0,08 s)
@@ -435,10 +439,10 @@ func _physics_process(delta: float) -> void:
     match state:
         State.IDLE:
             if target_alive and distance < data.notice_range and _can_see_target():
-                _enter(State.CHASE)
+                _alert()
         State.FEEDING:
             if target_alive and distance < FEEDING_WAKE_RANGE:
-                _enter(State.CHASE)
+                _alert()
         State.LYING:
             if target_alive and (distance < LYING_WAKE_RANGE or _force_rise) and _state_time >= _lie_hold:
                 _enter(State.RISING)
@@ -448,6 +452,14 @@ func _physics_process(delta: float) -> void:
         State.RISING:
             if _rise.tick(delta):
                 _enter(State.CHASE)
+        State.SCREAM:
+            # Grita de frente a Isabella: no avanza ni muerde hasta terminar.
+            if not target_alive:
+                _enter(State.IDLE)
+            else:
+                _face(to_target, delta)
+                if _state_time >= _clips.SCREAM_TIME:
+                    _enter(State.CHASE)
         State.CHASE:
             if not target_alive:
                 _enter(State.IDLE)
@@ -463,7 +475,7 @@ func _physics_process(delta: float) -> void:
                     move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase())
         State.ATTACK:
             _face(to_target, delta * 0.5)
-            var length := _anim_length("Zombie_Scratch")
+            var length := _attack_length
             if not _attack_landed and _state_time > length * 0.45:
                 _attack_landed = true
                 if target_alive and same_level and distance < data.attack_range + 0.35 and target.has_method("take_damage"):
@@ -539,8 +551,7 @@ func _chase_speed(delta: float) -> float:
     if _sprint_timer <= 0.0:
         _sprinting = not _sprinting
         _sprint_timer = data.sprint_time if _sprinting else data.rest_time * randf_range(0.7, 1.3)
-        var speed := data.sprint_speed if _sprinting else data.walk_speed
-        _anim.speed_scale = _clip_speed(speed)
+        _play_gait(0.2)   # Zombie_Run en la ráfaga, caminar en la pausa
         if _sprinting:
             _play_chase_sound()
     return data.sprint_speed if _sprinting else data.walk_speed
@@ -552,7 +563,29 @@ func _clip_speed(speed: float) -> float:
 
 
 func _apply_clip_speed() -> void:
-    _anim.speed_scale = _clip_speed(data.sprint_speed if _sprinting else data.walk_speed)
+    _anim.speed_scale = _gait_scale()
+
+
+## ¿El paso actual es carrera (ráfaga de un rápido con clip de carrera)?
+func _running() -> bool:
+    return _sprinting and data.sprint_speed > 0.0 and _clips.has_wanted("run")
+
+
+func _gait_scale() -> float:
+    var speed := data.sprint_speed if _sprinting else data.walk_speed
+    if _running():
+        return _clips.run_scale(speed) * _hurt.clip_factor()
+    return _clip_speed(speed)
+
+
+## Reproduce el clip de avance (carrera o caminar) a la velocidad que corresponde.
+func _play_gait(blend: float) -> void:
+    _play(_clips.clip_for("run") if _running() else "Zombie_Walk_Fwd", blend, _gait_scale())
+
+
+## Primer aviso (IDLE/FEEDING): grita una sola vez y luego persigue; sin clip de grito, persigue directo.
+func _alert() -> void:
+    _enter(State.SCREAM if _clips.can_scream() and data.kit != "skull" else State.CHASE)
 
 
 ## Fase del paso (dos pasos por ciclo del clip de caminar) para el trompicón al avanzar.
@@ -581,7 +614,7 @@ func _tick_blast(delta: float) -> void:
         return
     var plan := _blast
     _blast = {}
-    if state not in [State.CHASE, State.ATTACK, State.THROW, State.CHARGE]:
+    if state not in [State.CHASE, State.ATTACK, State.THROW, State.CHARGE, State.SCREAM]:
         return
     last_blast = plan
     _stagger_anim = plan.clip
@@ -613,12 +646,15 @@ func _enter(new_state: State) -> void:
             _force_rise = false
             _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
         State.CHASE:
-            _play("Zombie_Walk_Fwd", 0.35, _clip_speed(data.walk_speed))
+            _play_gait(0.35)
             if randf() < 0.5:
                 Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -4.0, 0.15)
         State.ATTACK:
             _attack_landed = false
-            _play("Zombie_Scratch", 0.15)
+            # Mordida con la misma duración que el rasguño: el daño y el enfriamiento no cambian.
+            var bite: String = _clips.clip_for("bite")
+            _attack_length = _anim.get_animation("z/Zombie_Scratch").length
+            _play(bite, 0.15, _clips.speed_to_last(bite, _attack_length))
         State.THROW:
             _thrown = false
             _play("Zombie_Throw", 0.15)
@@ -629,8 +665,11 @@ func _enter(new_state: State) -> void:
             Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 4.0, 0.0)
         State.STAGGER:
             _play(_stagger_anim, 0.1)
+        State.SCREAM:
+            _play(_clips.clip_for("scream"), 0.15, _clips.begin_scream())
+            Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 0.0, 0.1)
         State.DEAD:
-            _play("Death01", 0.15)
+            _play(_clips.death_clip(randf()), 0.15)
 
 
 ## Embestida de Skull: pega a Isabella si la alcanza; si choca con el entorno queda aturdido (doble daño).

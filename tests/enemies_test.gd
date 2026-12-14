@@ -29,11 +29,98 @@ func _run() -> void:
     await _wounds_cap()
     await _blood_pool()
     await _hurt_state()
+    await _clips_and_scream()
     await _dying()
     _safe_rooms()
     await _skull_boss()
     await _boss_encounter()
     _finish()
+
+
+## Clips propios de zombi (Z4): respaldo cuando falta el clip, clips presentes en todos los modelos y grito de una sola vez.
+func _clips_and_scream() -> void:
+    var clips_script := load("res://actors/enemies/infected_clips.gd")
+    # Respaldo: una biblioteca sin los clips nuevos devuelve los de antes.
+    var bare := AnimationPlayer.new()
+    var library := AnimationLibrary.new()
+    for clip in ["Zombie_Walk_Fwd", "Zombie_Idle", "Zombie_Scratch", "Death01"]:
+        library.add_animation(clip, Animation.new())
+    bare.add_animation_library(&"z", library)
+    var clips = clips_script.new().setup(bare)
+    _check(clips.clip_for("run") == "Zombie_Walk_Fwd" and clips.clip_for("scream") == "Zombie_Idle"
+        and clips.clip_for("bite") == "Zombie_Scratch" and clips.clip_for("death_b") == "Death01",
+        "clips: sin los clips nuevos, clip_for devuelve el respaldo")
+    _check(not clips.can_scream(), "clips: sin clip de grito no hay grito")
+    library.add_animation("Zombie_Run", Animation.new())
+    library.add_animation("Death02", Animation.new())
+    _check(clips.clip_for("run") == "Zombie_Run" and clips.clip_for("death_b") == "Death02",
+        "clips: con el clip presente, clip_for devuelve el pedido")
+    _check(clips.death_clip(0.1) == "Death02" and clips.death_clip(0.9) == "Death01", "clips: la muerte se sortea entre dos variantes")
+    bare.free()
+    # Todos los modelos traen los cuatro clips y las poses de la cadera quedan a su altura.
+    var previous := GraphicsSettings.is_modern()
+    for modern in [true, false]:
+        GraphicsSettings.set_modern(modern)
+        for type_name: String in TYPES:
+            var sample := _spawn(type_name)
+            await _frames(1)
+            var all_present := true
+            for action in ["run", "scream", "bite", "death_b"]:
+                all_present = all_present and sample._clips.has_wanted(action)
+            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite y Death02" % [type_name, "moderno" if modern else "retro"])
+            sample.queue_free()
+    GraphicsSettings.set_modern(previous)
+    # El rápido corre con Zombie_Run en su ráfaga.
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var ground_shape := CollisionShape3D.new()
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(40, 1, 60)
+    ground_shape.shape = ground_box
+    ground_shape.position = ORIGIN + Vector3(0, -0.5, 400)
+    ground.add_child(ground_shape)
+    stage.add_child(ground)
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = ORIGIN + Vector3(0, 0.05, 405)
+    var fast := _spawn("infected_fast")
+    fast.global_position = ORIGIN + Vector3(0, 0.05, 396)
+    await _frames(2)
+    fast._enter(Infected.State.CHASE)
+    fast._sprinting = true
+    fast._play_gait(0.0)
+    _check(fast._anim.current_animation == "z/Zombie_Run", "rápido: en la ráfaga usa Zombie_Run (clip %s)" % fast._anim.current_animation)
+    _check(fast._anim.speed_scale > 1.0 and fast._anim.speed_scale <= 2.4 + 0.01, "rápido: velocidad del clip de carrera acotada (%.2f)" % fast._anim.speed_scale)
+    fast._sprinting = false
+    fast._play_gait(0.0)
+    _check(fast._anim.current_animation == "z/Zombie_Walk_Fwd", "rápido: en la pausa vuelve a caminar")
+    fast.queue_free()
+    # Grito: una sola vez, sin moverse ni dañar, y no durante una cinemática.
+    var zombie := _spawn("infected")
+    zombie.global_position = ORIGIN + Vector3(0, 0.05, 398)
+    zombie.process_mode = Node.PROCESS_MODE_DISABLED   # congelado como en CinematicGuard
+    await _frames(2)
+    var health_before := victim.health
+    await _seconds(0.4)
+    _check(zombie.state == Infected.State.IDLE and not zombie._clips.screamed, "grito: congelado en una cinemática no grita")
+    zombie.process_mode = Node.PROCESS_MODE_INHERIT
+    await _seconds(0.3)
+    _check(zombie.state == Infected.State.SCREAM and zombie._clips.screamed, "grito: al descubrir a Isabella pasa por SCREAM (estado %d)" % zombie.state)
+    var start := zombie.global_position
+    await _seconds(0.5)
+    _check(zombie.global_position.distance_to(start) < 0.05 and victim.health == health_before,
+        "grito: gritando no se mueve ni hace daño")
+    await _seconds(0.9)
+    _check(zombie.state in [Infected.State.CHASE, Infected.State.ATTACK], "grito: al terminar persigue (estado %d)" % zombie.state)
+    zombie._enter(Infected.State.IDLE)
+    var screamed_again := false
+    for i in 12:
+        await _frames(5)
+        screamed_again = screamed_again or zombie.state == Infected.State.SCREAM
+    _check(not screamed_again, "grito: una sola vez por infectado")
+    zombie.queue_free()
+    victim.queue_free()
+    ground.queue_free()
 
 
 func _spawn(type_name: String) -> Infected:
