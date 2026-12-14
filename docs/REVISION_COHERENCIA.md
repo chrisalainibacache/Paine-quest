@@ -41,9 +41,9 @@
 | Paso bajo nivel | 0 % (0/689) | Sin hallazgos automáticos | Revisada por auditoría. |
 | Interior del vagón | 2,0 % (5/252) | 5 fuera | BAJA. |
 
-### Corrección aplicada
+### Hallazgo pendiente de corrección
 
-- **Tren descarrilado — PhoneLook:** el celular de Hernán estaba a 1,2 m del punto caminable más cercano, pero el alcance del interactuable era 1,0 m. Se amplió a 1,3 m y se agregó una prueba al test del capítulo 2.
+- **Tren descarrilado — PhoneLook:** el celular de Hernán está a 1,2 m del punto caminable más cercano, pero el alcance del interactuable es 1,0 m. Diagnóstico confirmado por la auditoría. No se modificó el generador porque este entorno no puede ejecutar el generador ni regenerar/verificar el `.tscn`; Opus debe aumentar el alcance a 1,3 m, regenerar la escena y agregar una prueba de regresión.
 
 ### Colisiones confirmadas
 
