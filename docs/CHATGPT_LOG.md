@@ -1,3 +1,13 @@
+### 2026-12-14 — Detectado desfase generador/escena en cámaras (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Comparé las cámaras declaradas por los generadores de baños, sala de máquinas y cuarto de drenaje con sus escenas .tscn. Los generadores declaran 4, 4 y 2 cámaras respectivamente; las escenas versionadas muestran Cam1/Cam2 en las tres salas. Las zonas, transformaciones y FOV no coinciden.
+- **Impacto:** Las estadísticas de auditoría anteriores se basan en las escenas existentes y no se deben usar para ajustar cámara hasta regenerar desde los generadores y repetir la auditoría.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática de fuentes y escenas; no ejecuté regenerador ni Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta sincronizar y auditar.
+- **Dudas / decisiones que necesito:** Opus debe decidir y validar la regeneración de esas salas, sin editar fondos a ciegas.
+- **Estado:** PENDIENTE DE REGENERACIÓN Y REAUDITORÍA — PR #47.
+
 ### 2026-12-14 — Verificación de máscara física del jugador (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
 
 - **Qué hice:** Añadí una comprobación explícita de que Isabella se registra en el grupo `player` y que su `collision_mask` incluye la capa 1 del escenario. El script del jugador configura `collision_mask = 1 | 8`; la prueba protege esa relación para que paredes y muebles no dejen de bloquear por una máscara incorrecta.
