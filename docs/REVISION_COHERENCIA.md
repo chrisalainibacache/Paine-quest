@@ -80,6 +80,19 @@ No solo cambian los nombres: también difieren los centros de zonas, posiciones/
 
 El workflow de sincronización `regenerar_todo.sh` es la validación definitiva. No edité manualmente estas escenas ni inventé una equivalencia entre cámaras.
 
+## Auditoría estática de identidad visual de infectados
+
+La configuración de recursos confirma diferencias entre el rol narrativo y el modelo asignado. No cambié modelos sin inspección visual de los GLB:
+
+| Tipo | Modelo Retro | Modelo Moderno / variantes | Hallazgo |
+|---|---|---|---|
+| Policía infectado | `infected_worker.glb` | `infected_shirt.glb`, variante `zombie_soldier.glb` | En Retro no tiene modelo policial dedicado; se ve como obrero genérico. |
+| Guardavía (Lucho al levantarse) | `zombie_prisoner.glb` | El mismo modelo | Contradice la descripción de guardavía con chaleco naranjo; revisar continuidad entre el moribundo y su versión infectada. |
+| Soldado infectado | `infected_burnt.glb` + `helmet=true` | `infected_city.glb`, variante `zombie_soldier.glb` | Confirmar visualmente que el casco y la silueta no parezcan una unidad militar caricaturesca. |
+| Bombero infectado | `infected_worker.glb` + `kit=firefighter` | `infected_shirt.glb`, variante `zombie_prisoner.glb` | Revisar que el equipo de bombero se aplique y no termine pareciendo un preso. |
+
+**Recomendación para Opus:** comprobar los modelos en modo Retro (configuración base) y Moderno antes de sustituir recursos. Priorizar un policía claramente identificable y un guardavía con ropa ferroviaria; evitar reutilizar el modelo de preso para roles civiles si la silueta/ropa no coincide.
+
 ## Instrucción para Opus
 
 Revisar este informe junto con los generadores y los fondos de las salas marcadas **ALTA**. Confirmar visualmente cada hallazgo antes de proponer cambios de cámara o geometría. Mantener el alcance en capítulos 1 y 2 y no modificar guardado, inventario, puzzles, llaves ni cinemáticas finales.
