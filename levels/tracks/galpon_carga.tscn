@@ -53,24 +53,36 @@ size = Vector3(0.06, 1, 0.5)
 size = Vector3(5.2479, 0.25, 1.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6"]
-size = Vector3(5.75, 3.3, 7)
+size = Vector3(0.9, 0.55, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(5.25, 3.3, 7)
+size = Vector3(0.9, 1.09, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(5.25, 3.3, 7)
+size = Vector3(0.9, 1.63, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_9"]
-size = Vector3(5.75, 3.3, 7)
+size = Vector3(0.9, 2.17, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(6.3333, 3.25, 3.25)
+size = Vector3(5.75, 3.3, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
-size = Vector3(5.8333, 3.25, 3.25)
+size = Vector3(5.25, 3.3, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(5.25, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(5.75, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(6.3333, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(5.8333, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
 size = Vector3(6.3333, 3.25, 3.25)
 
 [node name="CargoShed" type="Node3D"]
@@ -521,6 +533,30 @@ rotation = Vector3(0, 0, 0.5404)
 [node name="Shape" type="CollisionShape3D" parent="Stairs/LoftStairsRamp"]
 shape = SubResource("BoxShape3D_5")
 
+[node name="LoftStairsFill1" type="StaticBody3D" parent="Stairs"]
+position = Vector3(-5.15, 0.275, -1.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Stairs/LoftStairsFill1"]
+shape = SubResource("BoxShape3D_6")
+
+[node name="LoftStairsFill2" type="StaticBody3D" parent="Stairs"]
+position = Vector3(-4.25, 0.545, -1.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Stairs/LoftStairsFill2"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="LoftStairsFill3" type="StaticBody3D" parent="Stairs"]
+position = Vector3(-3.35, 0.815, -1.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Stairs/LoftStairsFill3"]
+shape = SubResource("BoxShape3D_8")
+
+[node name="LoftStairsFill4" type="StaticBody3D" parent="Stairs"]
+position = Vector3(-2.45, 1.085, -1.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Stairs/LoftStairsFill4"]
+shape = SubResource("BoxShape3D_9")
+
 [node name="LoftStairsPost0_0" type="StaticBody3D" parent="Stairs"]
 position = Vector3(-6.35, 0.63, -2.59)
 script = ExtResource("2_kit_block")
@@ -818,7 +854,7 @@ position = Vector3(-6.625, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_6")
+shape = SubResource("BoxShape3D_10")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(4.925, 3.55, -1.7)
@@ -832,7 +868,7 @@ position = Vector3(-2.125, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_7")
+shape = SubResource("BoxShape3D_11")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(6.425, 1.85, 1.3)
@@ -846,7 +882,7 @@ position = Vector3(2.125, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
-shape = SubResource("BoxShape3D_8")
+shape = SubResource("BoxShape3D_12")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
 position = Vector3(5.175, 2.95, 2.3)
@@ -860,7 +896,7 @@ position = Vector3(6.625, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
-shape = SubResource("BoxShape3D_9")
+shape = SubResource("BoxShape3D_13")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
 position = Vector3(-5.325, 3.55, 2.3)
@@ -875,7 +911,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_14")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
 position = Vector3(4.6333, 2.225, 0.175)
@@ -890,7 +926,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_15")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
 position = Vector3(5.55, 2.225, 1.175)
@@ -905,7 +941,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
-shape = SubResource("BoxShape3D_12")
+shape = SubResource("BoxShape3D_16")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
 position = Vector3(-6.5333, 2.225, 1.175)
@@ -915,30 +951,30 @@ near = 0.1
 far = 60.0
 
 [node name="Horde0" parent="Enemies" instance=ExtResource("16_infected")]
-position = Vector3(-2.2, 0.05, -1.9)
+position = Vector3(8.3, 0.05, 2.3)
 rotation = Vector3(0, -2.83, 0)
 data = ExtResource("25_infected_wor")
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("16_infected")]
-position = Vector3(8.3, 0.05, 2.3)
+position = Vector3(-2.5, 0.05, 2.3)
 rotation = Vector3(0, -2.07, 0)
 data = ExtResource("25_infected_wor")
 start_state = "feeding"
 
 [node name="Horde2" parent="Enemies" instance=ExtResource("16_infected")]
-position = Vector3(-2.5, 0.05, 2.3)
+position = Vector3(1.7, 0.05, -2.2)
 rotation = Vector3(0, -0.31, 0)
 data = ExtResource("26_infected")
 start_state = "lying"
 
 [node name="Horde3" parent="Enemies" instance=ExtResource("16_infected")]
-position = Vector3(1.7, 0.05, -2.2)
+position = Vector3(-4.9, 0.05, 0.2)
 rotation = Vector3(0, 1.59, 0)
 data = ExtResource("26_infected")
 start_state = "lying"
 
 [node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-4.9, 0.21, 0.2)
+position = Vector3(-0.1, 0.21, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.4, 0.42, 0.28)
 surface = ExtResource("27_canvas")
@@ -946,7 +982,7 @@ solid = false
 rotation = Vector3(0, 2.22, 0)
 
 [node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-4.9, 0.44, 0.2)
+position = Vector3(-0.1, 0.44, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.2, 0.04, 0.06)
 surface = ExtResource("28_olive")
@@ -954,7 +990,7 @@ solid = false
 rotation = Vector3(0, 2.22, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
-position = Vector3(-4.9, 0, 0.2)
+position = Vector3(-0.1, 0, 0.5)
 script = ExtResource("12_container")
 puzzle = ExtResource("29_supply_galpo")
 content_item_ids = PackedStringArray("handroll")

@@ -6,6 +6,7 @@ TODAS las medidas son REALES (metros), aunque la sala use el espacio normalizado
     vertical.balcony(k, "Mezzanine", -3.0, 5.0, -4.0, -1.5, y=2.7, rail_sides="SE", gap=("W", 0.0, 1.3))
     vertical.partition(k, "Wall", x0, z0, x1, z1, gap=(2.0, 3.2))                          # tabique con hueco de puerta
 
+`fill=True` agrega colisión maciza invisible bajo la escalera (salas donde se podía pasar por debajo del tramo alto).
 Isabella camina las escaleras por una rampa de colisión invisible (los escalones son solo visuales); el balcón es una losa
 sólida con baranda que también tiene colisión (no se cae). Las cámaras de la sala deben cubrir también el nivel alto."""
 import math
@@ -30,7 +31,7 @@ def _collider(k, name, group, pos, size, rot=None):
     k.s.node("Shape", "CollisionShape3D", "%s/%s" % (group, name), shape=k.s.subres("BoxShape3D", {"size": v3(size)}))
 
 
-def stairs(k, name, x, z, direction, width, rise, tread=0.3, mat=STEP_MAT, rails=True):
+def stairs(k, name, x, z, direction, width, rise, tread=0.3, mat=STEP_MAT, rails=True, fill=False):
     """Escalera recta que sube en `direction` ('+x','-x','+z','-z') desde el punto (x, z) del piso hasta la altura `rise`.
     (x, z) es el centro del primer escalón por su borde inferior. Largo = escalones * huella."""
     block = _raw(k, "block")
@@ -52,6 +53,19 @@ def stairs(k, name, x, z, direction, width, rise, tread=0.3, mat=STEP_MAT, rails
     rot = {"+x": (0, 0, theta), "-x": (0, 0, -theta), "+z": (-theta, 0, 0), "-z": (theta, 0, 0)}[direction]
     size = (length, RAMP_THICKNESS, width) if along_x else (width, RAMP_THICKNESS, length)
     _collider(k, "%sRamp" % name, "Stairs", (cx, cy, cz), size, rot)
+    if fill:
+        # Relleno macizo invisible bajo la rampa (los peldaños se ven llenos hasta el piso): nadie camina ni aparece debajo del tramo alto.
+        # Un bloque por cada 3 peldaños, siempre por debajo de la rampa (la rampa sigue siendo lo único que se pisa al subir).
+        for g in range(0, n, 3):
+            top = (g + 0.75) * rh - RAMP_THICKNESS * 0.5
+            if top < 0.15:
+                continue
+            g1 = min(n, g + 3)
+            c0, c1 = g * tread, g1 * tread
+            mid = (c0 + c1) / 2
+            bx, bz = x + dx * mid, z + dz * mid
+            bsize = (c1 - c0, top, width - 0.1) if along_x else (width - 0.1, top, c1 - c0)
+            _collider(k, "%sFill%d" % (name, g // 3), "Stairs", (bx, top / 2, bz), bsize)
     if rails:
         for side in (-1, 1):
             off = side * (width / 2 + 0.04)
