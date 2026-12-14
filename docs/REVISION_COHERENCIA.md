@@ -62,7 +62,7 @@
 - La sincronía entre generadores y escenas pasó en CI.
 - La importación del proyecto pasó.
 - Las pruebas automáticas del workflow principal pasaron.
-- La auditoría de cámaras falló por el punto PhoneLook (corregido en el siguiente commit) y por los porcentajes de cámara indicados arriba.
+- La auditoría de cámaras detectó el punto PhoneLook. **Sigue pendiente**: el generador y la escena versionada conservan `reach = 1.0`; el alcance recomendado es 1.3 m, pero no se modificó porque falta regenerar y validar la escena. Los porcentajes de cámara indicados arriba también requieren reevaluación tras sincronizar las tres salas.
 - El workflow adicional `Validación de pistola` se activó porque se modificó un archivo de pruebas. Sus pruebas de juego no son el fallo reportado: falló `tools/audit_detail.py --check`, que exige detalle en salas de capítulos 1–5. No se modificaron los mínimos ni se excluyeron salas para ocultar ese resultado.
 - No hubo ejecución local de Godot ni prueba física en Redmi 13C.
 
