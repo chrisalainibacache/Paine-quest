@@ -573,3 +573,15 @@ Prioridad de implementación: F1, F2, F7, F4, F5, F13, F23, F3 (si se aprueba), 
 - T50s y T79 (estallidos) piden `StoryBeat.shout_only` (pieza menor de `PROPUESTA_SUSPENSO.md` §B). Con `say`, el texto sirve igual.
 - No se encontró en el repo un texto de «telaraña» ni la escena del túnel de `PLAN_ENCUENTROS` §4. Si se hace, la línea de Leo es:
   «Leo: Eso no lo tejió una araña normal. Sigamos.»
+
+---
+
+## DECISIONES DE CHRIS (diciembre) — mandan sobre todo lo anterior
+1. **La muchacha es la hija de Arturo: SÍ.** (Sale de la lista del tren sanitario del cap. 3.)
+2. **Groserías: SÍ, moderadas.** Español de Chile natural («weón», «mierda», «chucha», «puta», «conchetumadre» solo en un pico de terror). **Nunca** insultos a grupos (raza, género, orientación, discapacidad), sexuales ni en Leo. Con el juego clasificado para mayores (violencia/terror) no choca con las reglas de Google Play, pero se declara en el cuestionario de clasificación.
+3. **Humor negro: NO.** Quitar todas las líneas marcadas como humor negro; el tono es tenso, triste y cansado. Un chiste nervioso corto de Isabella como mucho, sin burlarse de muertos.
+4. **Isabella habla más (≈25 líneas): SÍ.**
+5. **Paz con estilo chat: SÍ, solo en su último mensaje.**
+6. **Final del cap. 2: SÍ, se suma «…Ya los vimos.» a la radio** (canon nuevo aprobado).
+7. **Corredor del costado del convoy → ferroviario anónimo que avisa del rápido: SÍ.**
+8. **Nombre y color en la caja de diálogo: SÍ, lo elige el equipo:** colores apagados que no desentonen con la gráfica oscura (Isabella cálido arena, Leo el actual, Paz y Rosa los actuales, Raúl ocre, Fuentes y Rojas verde militar apagado, Jorge celeste frío, Lucho gris cálido, Arturo/Hernán/muchacha crema). Mismo tamaño y tipografía; solo cambia el color del nombre.
