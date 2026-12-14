@@ -1,3 +1,12 @@
+### 2026-12-14 — Regresión de colisión del escritorio de guardado (rama: chatgpt/colisiones-cap2, PR: #46)
+
+- **Qué hice:** Añadí a la prueba de colisiones una comprobación del collider de la cubierta del escritorio con máquina de escribir de la sala de espera. Comprueba que el cuerpo físico está activo y que una consulta real de física intersecta su volumen. No cambié el guardado ni el interactuable.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Pendiente CI para esta nueva regresión; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que el CI confirme la prueba.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR #46 hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
 ### 2026-12-14 — Accesibilidad y auditoría de los capítulos 1 y 2 (rama: chatgpt/colisiones-cap2, PR: #46)
 
 - **Qué hice:** Cerré la corrección de la escalera: el generador y la escena coinciden, y la prueba automática de colisiones pasó. La auditoría de cámaras detectó que PhoneLook, el celular de Hernán, queda a 1,2 m del piso caminable con alcance 1,0 m. Diagnostiqué la causa, pero no cambié el generador porque el entorno no puede regenerar y verificar su .tscn; queda pendiente para Opus.
