@@ -29,6 +29,7 @@ func _run() -> void:
     await _wounds_cap()
     await _blood_pool()
     await _hurt_state()
+    await _no_clip()
     await _clips_and_scream()
     await _dying()
     _safe_rooms()
@@ -778,3 +779,178 @@ func _dying() -> void:
     victim.queue_free()
     ground.queue_free()
     await _frames(2)
+
+
+## Suelo plano grande para las pruebas de E1 (lejos del resto de la escena).
+func _flat_ground() -> StaticBody3D:
+    var ground := StaticBody3D.new()
+    ground.collision_layer = 1
+    var shape := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(60, 1, 120)
+    shape.shape = box
+    shape.position = ORIGIN + Vector3(0, -0.5, 40)
+    ground.add_child(shape)
+    stage.add_child(ground)
+    return ground
+
+
+## Posiciones globales de las manos (huesos «hand», sin dedos) del modelo.
+func _hand_positions(infected: Infected) -> Array[Vector3]:
+    var hands: Array[Vector3] = []
+    var skeleton := infected._skeleton_of_model()
+    if skeleton == null:
+        return hands
+    for i in skeleton.get_bone_count():
+        var bone_name := skeleton.get_bone_name(i).to_lower()
+        if bone_name.ends_with("hand") or bone_name.begins_with("hand_"):
+            hands.append(skeleton.global_transform * skeleton.get_bone_global_pose(i).origin)
+    return hands
+
+
+## E1 «No atravesar»: separación entre infectados, guarda de brazos contra un muro, otro piso y aparición fuera de cámara.
+func _no_clip() -> void:
+    GameState.new_game()
+    var ground := _flat_ground()
+    var victim := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
+    stage.add_child(victim)
+    victim.global_position = ORIGIN + Vector3(0, 0.05, 90)   # lejos: los tres caminan hacia ella sin llegar
+    # 1) Tres juntos (a 0,3 m unos de otros) persiguiendo: a los 3 s ya no se encimaban.
+    var trio: Array[Infected] = []
+    for offset: Vector3 in [Vector3(-0.3, 0, 0), Vector3(0.3, 0, 0), Vector3(0, 0, -0.3)]:
+        var one := _spawn("infected")
+        one.global_position = ORIGIN + Vector3(0, 0.05, 10) + offset
+        trio.append(one)
+    await _frames(2)
+    for one: Infected in trio:
+        one._enter(Infected.State.CHASE)
+    await _seconds(3.0)
+    var closest := INF
+    for a in 3:
+        for b in range(a + 1, 3):
+            var gap := trio[a].global_position - trio[b].global_position
+            gap.y = 0.0
+            closest = minf(closest, gap.length())
+    _check(closest > 0.45, "separación: 3 infectados juntos a los 3 s a más de 0,45 m (mínima %.2f m)" % closest)
+    var advanced := trio[0].global_position.z - (ORIGIN.z + 10.0)
+    _check(advanced > 0.8, "separación: siguen avanzando hacia Isabella (%.2f m)" % advanced)
+    for one: Infected in trio:
+        one.queue_free()
+    # Un muerto no empuja ni se esquiva: el vivo no se aparta de un cadáver.
+    var corpse := _spawn("infected")
+    corpse.global_position = ORIGIN + Vector3(30, 0.05, 10)
+    var walker := _spawn("infected")
+    walker.global_position = ORIGIN + Vector3(30, 0.05, 10.2)
+    await _frames(2)
+    corpse.health = 1
+    corpse.take_hit(5, corpse.global_position + Vector3(0, 1.2, -3), corpse.global_position + Vector3(0, 1.0, 0.1), 0.0)
+    walker._enter(Infected.State.CHASE)
+    walker._steer._separate()
+    _check(corpse.state == Infected.State.DEAD and walker._steer.push == Vector3.ZERO, "separación: un muerto no empuja a los vivos")
+    corpse.queue_free()
+    walker.queue_free()
+    # 2) Contra un muro: la mano nunca queda a menos de 0,1 m del plano (cara del muro en z = 16).
+    var wall := StaticBody3D.new()
+    wall.collision_layer = 1
+    var wall_shape := CollisionShape3D.new()
+    var wall_box := BoxShape3D.new()
+    wall_box.size = Vector3(20, 4, 1)
+    wall_shape.shape = wall_box
+    wall.add_child(wall_shape)
+    wall.position = ORIGIN + Vector3(-20, 2, 16.5)
+    stage.add_child(wall)
+    var wall_face := ORIGIN.z + 16.0
+    victim.global_position = ORIGIN + Vector3(-20, 0.05, 20)   # del otro lado del muro
+    var pusher := _spawn("infected")
+    pusher.global_position = ORIGIN + Vector3(-20, 0.05, 12)
+    await _frames(2)
+    pusher._enter(Infected.State.CHASE)
+    var min_gap := INF
+    var hands_seen := 0
+    for i in 360:   # 6 s
+        await _frames(1)
+        for hand: Vector3 in _hand_positions(pusher):
+            hands_seen += 1
+            min_gap = minf(min_gap, wall_face - hand.z)
+    _check(hands_seen > 0, "muro: se pudieron medir las manos")
+    _check(min_gap > 0.1, "muro: la mano nunca queda a menos de 0,1 m del plano (mínima %.2f m)" % min_gap)
+    var wall_gap := wall_face - pusher.global_position.z
+    _check(wall_gap > 0.3 and wall_gap < 1.5, "muro: queda frenado frente al muro, no atravesado (cuerpo a %.2f m)" % wall_gap)
+    pusher.queue_free()
+    wall.queue_free()
+    # 3) Otro piso: queda debajo de Isabella, quieto, sin empujar, mirando hacia arriba y gruñendo.
+    var deck := StaticBody3D.new()
+    deck.collision_layer = 1
+    var deck_shape := CollisionShape3D.new()
+    var deck_box := BoxShape3D.new()
+    deck_box.size = Vector3(3, 0.2, 3)
+    deck_shape.shape = deck_box
+    deck_shape.position = ORIGIN + Vector3(10, 2.0, 30)
+    deck.add_child(deck_shape)
+    stage.add_child(deck)
+    victim.global_position = ORIGIN + Vector3(10, 2.2, 30)
+    var below := _spawn("infected")
+    below.global_position = ORIGIN + Vector3(10, 0.05, 32.5)
+    await _frames(2)
+    below._enter(Infected.State.CHASE)
+    await _seconds(5.0)
+    var flat := victim.global_position - below.global_position
+    flat.y = 0.0
+    _check(flat.length() < 1.0, "otro piso: queda debajo de Isabella (a %.2f m)" % flat.length())
+    _check(below.velocity.length() < 0.05 and below._steer.push == Vector3.ZERO, "otro piso: quieto y sin empujar (v %.2f)" % below.velocity.length())
+    _check(below.model.rotation.x < -0.1, "otro piso: mira hacia arriba (%.2f rad)" % below.model.rotation.x)
+    _check(below._steer.groans >= 1, "otro piso: gruñe (%d veces)" % below._steer.groans)
+    below._enter(Infected.State.IDLE)
+    _check(is_zero_approx(below.model.rotation.x), "otro piso: al cambiar de estado vuelve a mirar al frente")
+    below.queue_free()
+    deck.queue_free()
+    victim.global_position = ORIGIN + Vector3(0, 0.05, 90)
+    await _ambush_off_camera(victim)
+    victim.queue_free()
+    ground.queue_free()
+    await _frames(2)
+
+
+## Emboscada: si el punto de aparición se ve en cámara, espera (hasta 1 s); fuera de cámara o pegado a Isabella aparece en seguida.
+func _ambush_off_camera(victim: Player) -> void:
+    var camera := Camera3D.new()
+    stage.add_child(camera)
+    camera.global_position = ORIGIN + Vector3(0, 1.5, 70)
+    camera.look_at(ORIGIN + Vector3(0, 1.0, 80))   # mira hacia +Z
+    camera.current = true
+    var scene := load("res://actors/enemies/infected.tscn") as PackedScene
+    GameState.flags.erase("test:ambush_cam")
+    var seen := scene.instantiate() as Infected
+    seen.appear_flag = "test:ambush_cam"
+    stage.add_child(seen)
+    seen.global_position = ORIGIN + Vector3(0, 0.05, 76)   # a la vista
+    await _frames(3)
+    GameState.set_flag("test:ambush_cam")
+    await _seconds(0.6)
+    _check(not seen.visible, "aparición: a la vista de la cámara espera antes de aparecer")
+    await _seconds(0.9)
+    _check(seen.visible and seen.state == Infected.State.CHASE, "aparición: tras 1 s aparece igual")
+    seen.queue_free()
+    GameState.flags.erase("test:ambush_cam")
+    var hidden := scene.instantiate() as Infected
+    hidden.appear_flag = "test:ambush_cam"
+    stage.add_child(hidden)
+    hidden.global_position = ORIGIN + Vector3(0, 0.05, 60)   # detrás de la cámara
+    await _frames(3)
+    GameState.set_flag("test:ambush_cam")
+    await _seconds(0.5)
+    _check(hidden.visible, "aparición: fuera de cámara aparece en seguida")
+    hidden.queue_free()
+    GameState.flags.erase("test:ambush_cam")
+    var near := scene.instantiate() as Infected
+    near.appear_flag = "test:ambush_cam"
+    stage.add_child(near)
+    near.global_position = ORIGIN + Vector3(0, 0.05, 76)
+    victim.global_position = ORIGIN + Vector3(0, 0.05, 76.6)   # a menos de 1 m del punto, a la vista
+    await _frames(3)
+    GameState.set_flag("test:ambush_cam")
+    await _seconds(0.5)
+    _check(near.visible, "aparición: a menos de 1 m de Isabella aparece en seguida aunque se vea")
+    near.queue_free()
+    GameState.flags.erase("test:ambush_cam")
+    camera.queue_free()

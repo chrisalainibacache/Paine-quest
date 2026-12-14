@@ -22,6 +22,7 @@ const RISE := preload("res://actors/enemies/infected_rise.gd")
 const HURT := preload("res://actors/enemies/infected_hurt.gd")
 const CLIPS := preload("res://actors/enemies/infected_clips.gd")
 const CLOTH := preload("res://actors/enemies/cloth_tint.gd")
+const STEERING := preload("res://actors/enemies/infected_steering.gd")
 const GRAVITY := 18.0
 ## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
 static var _library_cache: Dictionary = {}
@@ -148,6 +149,8 @@ var _rise: Node
 ## Estado herido (Z13): cojera, trompicón y tambaleo.
 var _hurt: Node
 var _clips: RefCounted   # clips propios de zombi con respaldo (infected_clips.gd)
+## Esquivar muebles, separarse de otros infectados y frenar ante muros (E1, infected_steering.gd).
+var _steer: Node
 var _attack_length := 1.0
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
@@ -223,6 +226,8 @@ func _ready() -> void:
     _clips = CLIPS.new().setup(_anim)
     _hurt = HURT.new()
     add_child(_hurt)
+    _steer = STEERING.new().setup(self)
+    add_child(_steer)
     _rise = RISE.new()
     add_child(_rise)
     _rise.setup(self, skeleton)
@@ -270,7 +275,7 @@ func _wait_to_appear() -> void:
 
 
 func _check_appear() -> void:
-    if not GameState.has_flag(appear_flag):
+    if not GameState.has_flag(appear_flag) or not _steer.appear_ready():
         return
     var timer := get_node_or_null("AppearTimer")
     if timer:
@@ -464,7 +469,7 @@ func _physics_process(delta: float) -> void:
             if not target_alive:
                 _enter(State.IDLE)
             else:
-                _face(to_target, delta)
+                _face(_steer.heading(to_target), delta)
                 if same_level and distance <= data.attack_range and _cooldown <= 0.0:
                     _enter(State.ATTACK)
                 elif same_level and _charger != null and _charger.wants_charge(distance) and _can_see_target():
@@ -473,6 +478,7 @@ func _physics_process(delta: float) -> void:
                     _enter(State.THROW)
                 elif distance > data.attack_range * 0.8 or not same_level:
                     move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase())
+                    move = _steer.adjust(move, delta, same_level, distance)
         State.ATTACK:
             _face(to_target, delta * 0.5)
             var length := _attack_length
@@ -628,6 +634,8 @@ func _tick_blast(delta: float) -> void:
 
 
 func _enter(new_state: State) -> void:
+    if _steer != null:
+        _steer.reset()
     state = new_state
     _state_time = 0.0
     match new_state:
