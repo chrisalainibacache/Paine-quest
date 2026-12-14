@@ -47,7 +47,9 @@ func _run() -> void:
         "guardado: sigue presente el escritorio de la máquina")
     if desk != null:
         var desk_top := desk.get_node_or_null("Top") as StaticBody3D
-        var desk_shape := desk_top.get_node_or_null("Shape") as CollisionShape3D if desk_top != null else null
+        var desk_shape: CollisionShape3D
+        if desk_top != null:
+            desk_shape = desk_top.get_node_or_null("Shape") as CollisionShape3D
         _check(desk_shape != null and desk_shape.shape != null and not desk_shape.disabled,
             "colisiones: la cubierta del escritorio tiene collider activo")
         if desk_top != null:
