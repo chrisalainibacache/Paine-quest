@@ -1,0 +1,102 @@
+# Compila la APK de desarrollo sin publicar ni tocar la versión estable.
+name: APK Android Desarrollo
+
+on:
+  push:
+    branches:
+      - chatgpt/desarrollo-apk
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  build-dev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Caché de Godot y plantillas
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable
+
+      - name: Descargar Godot ${{ env.GODOT_VERSION }}
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mv /tmp/tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: Configurar editor (SDK de Android y Java)
+        run: |
+          echo "GODOT=$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\\n\\n[resource]\\nexport/android/android_sdk_path = "%s"\\nexport/android/java_sdk_path = "%s"\\n' \
+            "$ANDROID_SDK_ROOT" "$JAVA_HOME" > ~/.config/godot/editor_settings-4.7.tres
+
+      - name: Crear firma temporal exclusiva para desarrollo
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/paine-dev-debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/paine-dev-debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+
+      - name: Importar el proyecto
+        run: |
+          "$GODOT" --headless --import || true
+          "$GODOT" --headless --import
+
+      - name: Pruebas automáticas
+        run: GODOT="$GODOT" ./tools/run_tests.sh
+
+      - name: Preparar número de versión de desarrollo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          path = Path("export_presets.cfg")
+          data = path.read_text()
+          run = int(os.environ["GITHUB_RUN_NUMBER"])
+          data = data.replace("version/code=2000", f"version/code={2000 + run}", 1)
+          data = data.replace('version/name="0.8.4-dev"', f'version/name="0.8.4-dev.{run}"', 1)
+          path.write_text(data)
+          PY
+
+      - name: Exportar APK de desarrollo
+        run: |
+          set -e
+          mkdir -p build
+          "$GODOT" --headless --export-debug "Android Desarrollo" build/paine-dev.apk
+          test -s build/paine-dev.apk
+          ls -lh build/paine-dev.apk
+
+      - name: Publicar APK como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Paine-Quest-Desarrollo
+          path: build/paine-dev.apk
+          if-no-files-found: error
+          retention-days: 14

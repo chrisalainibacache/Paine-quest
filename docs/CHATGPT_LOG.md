@@ -1,3 +1,22 @@
+### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
+
+- **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.
+- **Compilación:** Añadí `.github/workflows/android-dev.yml`, que solo se ejecuta al hacer push a esta rama, corre las tres pruebas automáticas y publica la APK como artefacto temporal de GitHub Actions. Usa una firma debug efímera generada en CI; no lee ni modifica la firma de producción, sus archivos ni sus credenciales.
+- **Archivos tocados:** `export_presets.cfg`, `.github/workflows/android-dev.yml`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** No ejecutadas localmente: este entorno no dispone de Godot 4.7.2. Pendiente CI de la rama: importación, smoke / systems / levels y exportación del preset `Android Desarrollo`. No declaro la APK generada hasta que el workflow termine correctamente.
+- **Qué debe probar Chris en el teléfono:** Cuando el artefacto esté disponible, instalar Paine Desarrollo junto a Paine estable; confirmar que Android las muestra como dos aplicaciones y que abrir/cerrar desarrollo no altera los datos de la estable.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN REVISIÓN — CI y CodeRabbit pendientes.
+
+### 2026-12-11 — Inicio de separación APK estable/desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
+
+- **Qué hice:** Creé esta rama desde `main` para preparar una segunda APK instalable en paralelo. No modifiqué `main`, la configuración Android ni la firma.
+- **Archivos tocados:** pendiente; primero se documenta el alcance y se solicita autorización específica.
+- **Pruebas:** no ejecutadas; todavía no hay cambios funcionales ni de configuración.
+- **Qué debe probar Chris en el teléfono:** nada todavía.
+- **Dudas / decisiones que necesito:** **Chris: autorizas modificar `project.godot`, `export_presets.cfg` y `.github/workflows/` para asignar un identificador Android distinto a desarrollo y crear una compilación APK separada?** No modificaré `tools/android/` ni secretos de firma; reutilizaré el mecanismo seguro existente. Antes de tocar firma o secretos pediré autorización aparte si fuera imprescindible.
+- **Estado:** BLOQUEADO — esperando autorización registrada para los archivos protegidos por el brief.
+
 ### 2026-11-26 — P15: remodelación del capítulo 1 (en curso, PR #25)
 
 - **Rama:** `chatgpt/P15-cap1`, creada desde `main`; no se modificó `main`.
