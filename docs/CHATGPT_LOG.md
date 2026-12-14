@@ -1,3 +1,68 @@
+### 2026-12-14 — Corrección del estado real de PhoneLook (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Volví a contrastar el interactuable del celular de Hernán en el generador y en la escena versionada. Ambos mantienen `reach = 1.0`; por tanto, no está corregido. Rectifiqué una frase contradictoria del informe que lo daba por resuelto.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática del generador y la escena; no ejecuté Godot ni regeneración.
+- **Qué debe probar Chris en el teléfono:** Nada; no hay cambio funcional.
+- **Dudas / decisiones que necesito:** La corrección requiere aumentar el alcance a 1.3 m en el generador, regenerar `derailed_train.tscn` y verificar sincronía y accesibilidad.
+- **Estado:** PENDIENTE DE REGENERACIÓN Y VALIDACIÓN.
+
+### 2026-12-14 — Auditoría estática de modelos de infectados (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Contrasté `infected_police.tres`, `infected_guardavia.tres`, `infected_soldier.tres` e `infected_firefighter.tres` con los recursos GLB asignados en Retro y Moderno.
+- **Hallazgos:** Policía Retro usa el modelo genérico de obrero; Guardavía usa un modelo de preso en ambos modos; soldado Retro usa el modelo quemado con casco; bombero Moderno tiene variante de preso. Los datos coinciden con los problemas de identidad visual que Chris ya había señalado.
+- **Decisión:** No cambié los modelos sin ver los GLB renderizados: una sustitución a ciegas podría empeorar la silueta o romper retargeting/vestuario. Dejé los recursos y recomendaciones en el informe para Opus.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática de recursos; no se ejecutó importación de modelos ni prueba visual.
+- **Estado:** PENDIENTE DE REVISIÓN VISUAL — PR #47.
+
+### 2026-12-14 — Detectado desfase generador/escena en cámaras (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Comparé las cámaras declaradas por los generadores de baños, sala de máquinas y cuarto de drenaje con sus escenas .tscn. Los generadores declaran 4, 4 y 2 cámaras respectivamente; las escenas versionadas muestran Cam1/Cam2 en las tres salas. Las zonas, transformaciones y FOV no coinciden.
+- **Impacto:** Las estadísticas de auditoría anteriores se basan en las escenas existentes y no se deben usar para ajustar cámara hasta regenerar desde los generadores y repetir la auditoría.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática de fuentes y escenas; no ejecuté regenerador ni Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta sincronizar y auditar.
+- **Dudas / decisiones que necesito:** Opus debe decidir y validar la regeneración de esas salas, sin editar fondos a ciegas.
+- **Estado:** PENDIENTE DE REGENERACIÓN Y REAUDITORÍA — PR #47.
+
+### 2026-12-14 — Verificación de máscara física del jugador (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Añadí una comprobación explícita de que Isabella se registra en el grupo `player` y que su `collision_mask` incluye la capa 1 del escenario. El script del jugador configura `collision_mask = 1 | 8`; la prueba protege esa relación para que paredes y muebles no dejen de bloquear por una máscara incorrecta.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Pendiente CI; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que Opus o CI validen las pruebas.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR #47 hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
+### 2026-12-14 — Regresión de colisiones para mobiliario y props sólidos (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Amplié `tests/collisions_test.gd` para cargar y comprobar colliders activos en crate, vending_machine, park_bench, shelf_unit, filing_cabinet, locker_row, oil_barrel, workbench, cot y train_wagon_half_wrecked. La prueba espera la inicialización de cada escena y busca al menos una CollisionShape3D activa. No agregué colisiones a elementos decorativos de pared/suelo.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`, `docs/REVISION_COHERENCIA.md`.
+- **Pruebas:** Pendiente CI de PR #47; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que CI confirme las regresiones.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR #47 hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
+### 2026-12-14 — Regresión de colisión del escritorio de guardado (rama: chatgpt/colisiones-cap1-2-limpio, PR: pendiente)
+
+- **Qué hice:** Añadí a la prueba de colisiones una comprobación del collider de la cubierta del escritorio con máquina de escribir de la sala de espera. Comprueba que el cuerpo físico está activo y que una consulta real de física intersecta su volumen. No cambié el guardado ni el interactuable.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Pendiente CI para esta nueva regresión; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que el CI confirme la prueba.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR pendiente hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
+### 2026-12-14 — Accesibilidad y auditoría de los capítulos 1 y 2 (rama: chatgpt/colisiones-cap1-2-limpio, PR: pendiente)
+
+- **Qué hice:** Cerré la corrección de la escalera: el generador y la escena coinciden, y la prueba automática de colisiones pasó. La auditoría de cámaras detectó que PhoneLook, el celular de Hernán, queda a 1,2 m del piso caminable con alcance 1,0 m. Diagnostiqué la causa, pero no cambié el generador porque el entorno no puede regenerar y verificar su .tscn; queda pendiente para Opus.
+- **Hallazgos para Opus:** En capítulo 1, baños = 9,4 % de puntos de cámara malos (54 tapados, 6 pequeños) y sala de máquinas = 8,7 % (61 tapados, 2 fuera de cuadro). En capítulo 2, cuarto de drenaje = 4,4 % (11 tapados, 11 fuera de cuadro). Requieren inspección visual de fondos y revisión de cámaras; no cambié cámaras ni fondos sin evidencia visual.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`, además de la corrección previa de `tools/level_gen/props3.py`, `levels/kit/props/ladder.tscn` y `tests/collisions_test.gd`.
+- **Pruebas:** En CI anterior, sincronización de generadores/escenas = OK; importación = OK; pruebas automáticas = OK. Auditoría de cámaras = FALLA por PhoneLook (pendiente de corregir con regeneración) y porcentajes de cámaras indicados. El workflow adicional falla en `audit_detail.py --check` por salas marcadas obligatorias de capítulos 3–5 y algunas del 1–2; no se rebajaron mínimos ni se ocultaron fallos. No ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; esperar a que CI valide el nuevo alcance del celular y las colisiones.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — pendiente nuevo CI y revisión independiente de Opus. PR pendiente dirigida a `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
 ### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
 - **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.

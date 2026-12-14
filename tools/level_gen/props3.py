@@ -164,6 +164,9 @@ for x in (-0.22, 0.22):
     blk(s, "Rail%d" % (x > 0), ".", (x, 1.0, -0.2), (0.05, 2.1, 0.04), "wood", solid=False, rot=(0.2, 0, 0))
 for i in range(7):
     blk(s, "Rung%d" % i, ".", (0, 0.25 + i * 0.28, -0.2 + (0.25 + i * 0.28) * 0.0 - 0.0), (0.44, 0.03, 0.04), "wood", solid=False, rot=(0.2, 0, 0))
+# La escalera es un obstáculo físico aunque sus peldaños y largueros sean solo visuales.
+s.node("Col", "StaticBody3D", ".", position=v3((0, 1.0, -0.2)), rotation=v3((0.2, 0, 0)))
+s.node("Shape", "CollisionShape3D", "Col", shape=s.subres("BoxShape3D", {"size": v3((0.52, 2.1, 0.12))}))
 s.save(OUT + "ladder.tscn")
 
 # --- Lámpara colgante industrial (cono + bombilla que alumbra)
