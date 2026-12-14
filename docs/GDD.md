@@ -78,6 +78,15 @@ Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tr
 - **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y **la muchacha** (`convoy_side`; tras ella sube un infectado rápido). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí.
 - Regla: nunca infectados en salas seguras; los moribundos y corredores no cuentan como tales.
 
+### Voz y tono de los capítulos 1 y 2 (decisiones de Chris, diciembre)
+- Guion de referencia: `docs/GUION_MEJORADO.md` (biblia de voz, reemplazos y su sección «DECISIONES DE CHRIS», que manda). Tono: tenso, triste y cansado.
+- **Sin humor negro.** Isabella puede soltar un chiste nervioso corto, nunca burlándose de muertos. Groserías moderadas en español de Chile («mierda», «chucha», «puta»; «conchetumadre» solo en un pico de terror): jamás insultos a grupos, sexuales ni en Leo. Se declaran en el cuestionario de clasificación de Play.
+- **Isabella habla más** (unas 25 líneas en dos capítulos, cortas). **Paz** usa estilo chat solo en su último mensaje («te quiero hermanita»).
+- **La muchacha es la hija de Arturo** (sale de la lista del tren sanitario del cap. 3). Mientras no exista la escena de la casa de cambios, el corredor del costado del convoy es un **ferroviario anónimo** que avisa del rápido.
+- Final del cap. 2: la radio de Jorge suma «…Ya los vimos.» tras «No bajen en Buin.».
+- **Caja de diálogo:** cada hablante sale con su nombre y su color (`Dialogue.SPEAKERS`): Isabella arena cálido, Raúl ocre, Fuentes y Rojas verde militar apagado, Jorge celeste frío, Lucho gris cálido, Arturo/Hernán/muchacha crema; Leo, Paz y Rosa como antes. Solo cambia el color del nombre (Leo, Paz y Rosa siguen tiñendo también el texto).
+- Límites: cada línea de diálogo ≤ 70 caracteres (con prefijo) y cada nota ≤ 4 frases; `tests/systems_test.gd` revisa el largo y que no aparezca «carabinero».
+
 ### Leo: guía y la última aventura (decisión de Chris)
 Leo es la gata de Isabella. **Este juego es su última aventura**: todo lo que hace Leo se
 escribe con ese cariño.

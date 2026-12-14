@@ -585,3 +585,34 @@ Prioridad de implementación: F1, F2, F7, F4, F5, F13, F23, F3 (si se aprueba), 
 6. **Final del cap. 2: SÍ, se suma «…Ya los vimos.» a la radio** (canon nuevo aprobado).
 7. **Corredor del costado del convoy → ferroviario anónimo que avisa del rápido: SÍ.**
 8. **Nombre y color en la caja de diálogo: SÍ, lo elige el equipo:** colores apagados que no desentonen con la gráfica oscura (Isabella cálido arena, Leo el actual, Paz y Rosa los actuales, Raúl ocre, Fuentes y Rojas verde militar apagado, Jorge celeste frío, Lucho gris cálido, Arturo/Hernán/muchacha crema). Mismo tamaño y tipografía; solo cambia el color del nombre.
+
+---
+
+## Aplicado (agente Sonnet) — 14-12-2026
+
+Se aplicaron los textos de la sección D, F y la caja de diálogo (decisión 8), respetando las **DECISIONES DE CHRIS**. Solo texto: ninguna llave, puzle, bandera, ruta, modelo, cámara ni geometría cambió (las salas se regeneraron con sus `.py`; el único `.tscn` fuera de las salas con cambio es `chapter_end.tscn`, regenerado).
+
+**Reemplazos aplicados (cuenta):**
+- **88 de las 112 filas T** (T01–T10, T13, T14, T16–T19, T22–T30, T32–T34, T37–T39, T41–T47, T49–T52, T54–T56, T58, T60–T72, T74–T76, T78–T81, T83, T84, T86, T88–T90, T92–T97, T99–T102, T105–T110). T14 y T37 se pegaron en todas sus copias (4 y 2 archivos). T105 va con la **versión B** («…Ya los vimos.»).
+- **11 de 12 documentos** (el boleto del asiento 15 queda sin cambios, como pedía el doc): aviso, libro de la boletería, papelito de Rosa, diario (Raúl vivo: «me voy a la of»), libreta de Fuentes, planilla, nota del maquinista, nota de la pasarela (firmada «L.»), parte del maquinista, manifiesto de carga, nota arrugada. **6 ítems** (pistola, escopeta, llave —ahora «Llave de la reja»—, Mauser, radio; la bala 9 mm sin cambios).
+- **Fin del cap. 1** igual en `chapter_end.py` y `chapter_end.gd` (lo comprueba la prueba nueva); **fin del cap. 2** con la radio de dos tiempos.
+- **Textos de ambiente F: 4 de 24** (F2 asiento 15, F4 libro de turnos, F5 cubículo, F10 cama de campaña): son los que tienen objeto real en la sala.
+- **Caja de diálogo:** `Dialogue.SPEAKERS` con 12 hablantes (+`speaker_of`); solo cambia el color del nombre (Leo, Paz y Rosa siguen tiñendo también el texto). Los gritos (`shout`) usan el mismo color.
+- **Isabella:** 6 → 24 líneas con prefijo (16 del doc + 7 nuevas mías, abajo).
+- Para respetar el límite de 70 caracteres (con prefijo «Leo: »), se acortaron 5 textos que el doc dejaba «sin cambios» o con otra versión: pistas de `service_corridor` (T36), `underpass` (T98 y L1), `track_north` (L1) y el estuche (T77).
+
+**No aplicado, y por qué:**
+- **T40** (Raúl «ya no es Raúl» al volver): requiere `turned_lines` en `voice_door`, que no existe.
+- **E1, E2, E3** (escenas de encuentro): no existe el sistema. Se usaron los respaldos: Arturo («¡Váyase de aquí, señorita!…»), Hernán («¡Es mi señora!») y el corredor del convoy como **ferroviario anónimo** (nodo renombrado `Ferroviario`; banderas, ruta y modelo intactos). *Consecuencia:* hasta que exista E3 la muchacha no aparece en el cap. 2, así que la 2.ª advertencia sobre Buin («Los cuentan») no se oye; queda la radio. Además el modelo del corredor sigue siendo la muchacha de uniforme: por eso la línea de Leo dice «Detrás viene uno rápido» (sin «él»).
+- **T67** se aplicó en variante: sin «iba a buscar a su hija» (sin E1 Isabella no lo sabe). Dice «Se fue caminando, como a la oficina».
+- **T50s y T79 como `shout`**: no existe `StoryBeat.shout_only`; suenan con `say` (texto aplicado).
+- **Humor negro (decisión 3):** T44 sin la línea de Isabella; T10, T13, T49 y T93 suavizados (T93: «Cuarenta años en la vía. Y me tocó a mí, oiga.»); F12, F14, F16 y F3 omitidos; «Pendiente desde marzo» del manifiesto omitido. Se dejó un solo chiste nervioso de Isabella (T66, al semáforo, sin burlarse de nadie).
+- **F1, F3, F6, F7, F8, F9, F11, F13, F15, F17–F24 (excepto F2, F4, F5, F10):** no hay el objeto en la sala (fono, calendario, reloj control, zapato, binoculares, termo, ramo, frazada…), o piden un sistema nuevo (megáfono en bucle, radio con `SoundCue`). F9 y F20 nombran un grafiti que no se puede verificar con la imagen del decal.
+- `ui/options/solucion_texto.gd`: se actualizó a mano el nombre «Llave de la reja» (ese archivo se genera con `tools/make_solucion.py`).
+
+**Textos por aprobar (míos, no vienen del doc):**
+- Isabella, 7 nuevas: «Gracias, don Raúl.» · «¡Chucha! ¡Atrás!» (bodega) · «Se lo digo, cabo.» · «Descanse, sargento.» · «Perdón, don Lucho.» · «No miro. No miro.» (pasarela) · «Ya, Leo. Ya.» (paso bajo nivel).
+- Groserías: «mierda» (estallido del coche) y «chucha» (estallido de la bodega).
+- Reescritos por la decisión 3: T10 «SOLO PERSONAL. Voy a entrar igual.» · T13 «Ya sé, Leo. Ya sé.» · T49 «Alguien se escondió aquí. No le sirvió.».
+- Libreta de Fuentes, p3: «…gato durmiendo al lado de uno de ellos, y no lo tocaba.» (el doc decía «el otro no lo tocaba», ambiguo).
+- Nota del maquinista p1 recortada a 4 frases; diario p3 funde «Se está levantando; me voy a la of».
