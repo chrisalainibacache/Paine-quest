@@ -1,3 +1,12 @@
+### 2026-12-14 — Auditoría estática de modelos de infectados (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
+
+- **Qué hice:** Contrasté `infected_police.tres`, `infected_guardavia.tres`, `infected_soldier.tres` e `infected_firefighter.tres` con los recursos GLB asignados en Retro y Moderno.
+- **Hallazgos:** Policía Retro usa el modelo genérico de obrero; Guardavía usa un modelo de preso en ambos modos; soldado Retro usa el modelo quemado con casco; bombero Moderno tiene variante de preso. Los datos coinciden con los problemas de identidad visual que Chris ya había señalado.
+- **Decisión:** No cambié los modelos sin ver los GLB renderizados: una sustitución a ciegas podría empeorar la silueta o romper retargeting/vestuario. Dejé los recursos y recomendaciones en el informe para Opus.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Inspección estática de recursos; no se ejecutó importación de modelos ni prueba visual.
+- **Estado:** PENDIENTE DE REVISIÓN VISUAL — PR #47.
+
 ### 2026-12-14 — Detectado desfase generador/escena en cámaras (rama: chatgpt/colisiones-cap1-2-limpio, PR: #47)
 
 - **Qué hice:** Comparé las cámaras declaradas por los generadores de baños, sala de máquinas y cuarto de drenaje con sus escenas .tscn. Los generadores declaran 4, 4 y 2 cámaras respectivamente; las escenas versionadas muestran Cam1/Cam2 en las tres salas. Las zonas, transformaciones y FOV no coinciden.
