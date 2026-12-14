@@ -45,6 +45,20 @@ func _run() -> void:
     var desk := waiting.find_child("Desk", true, false)
     _check(desk != null,
         "guardado: sigue presente el escritorio de la máquina")
+    if desk != null:
+        var desk_top := desk.get_node_or_null("Top") as StaticBody3D
+        var desk_shape := desk_top.get_node_or_null("Shape") as CollisionShape3D if desk_top != null else null
+        _check(desk_shape != null and desk_shape.shape != null and not desk_shape.disabled,
+            "colisiones: la cubierta del escritorio tiene collider activo")
+        if desk_top != null:
+            var desk_probe := PhysicsShapeQueryParameters3D.new()
+            var desk_box := BoxShape3D.new()
+            desk_box.size = Vector3(0.2, 0.1, 0.2)
+            desk_probe.shape = desk_box
+            desk_probe.transform = Transform3D(Basis.IDENTITY, desk_top.global_position)
+            desk_probe.collision_mask = 1
+            var desk_hits := waiting.get_world_3d().direct_space_state.intersect_shape(desk_probe, 4)
+            _check(not desk_hits.is_empty(), "colisiones: el escritorio bloquea físicamente su cubierta")
     _check(waiting.get_node_or_null("Interactables/Typewriter") != null,
         "guardado: sigue presente el interactuable de guardado")
     waiting.queue_free()
