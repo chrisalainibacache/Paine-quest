@@ -364,3 +364,27 @@ ningún `.png` de `assets/backgrounds/` (`git diff --stat -- assets/backgrounds`
 - `scripts/map_links.py`: pares de puertas unidos en el plano.
 - `scripts/door_frames.py`: puertas sin marco en vivo.
 - `wt_opus/`: worktree de `origin/main` usado para leer (se puede borrar con `git worktree remove`).
+
+---
+
+## Notas de avance
+
+### E0 (agente Sonnet) — bugs rápidos, hecho en `desarrollo` (commits locales, sin push)
+
+**Hecho (todo por generador, sin tocar fondos ni `player.gd`):**
+- **P1/D1** `platform.py`: `from_south_platform` ahora en (6,0; 0,05; 2,6) mirando al oeste, a 0,55 m del portón `Gate`.
+- **C8/C9/N5/D8/D9** `service_corridor.py`: Hernán entra por la puerta de los baños (x=-4,0), con sonido `door`, y corre al andén por el extremo oeste. Ya no sale de la bodega trancada ni cruza a Isabella ni al `Lying` (x=1,2).
+- **C6/D5** `storeroom.py`: `Ambush0-3` a (-3,0; 0,1), (-2,3; 0,1), (-1,6; 0,1), (-2,5; -0,5): todos a ≥1,5 m del punto de llegada desde el pasillo. En vez del «spawn alternativo si `_BURST`» (el motor no tiene spawn condicional) se separó a los emboscadores. Además `from_south_platform` de la bodega pasó de (1,7; -0,2) a (2,2; 0,6): estaba a 1,8 m del pestillo (el documento decía que ninguna llegada pasaba de 1,3 m; esta sí).
+- **C5/D7** `vertical.stairs(..., fill=True)` (opcional, por defecto apagado: ninguna otra sala cambia) agrega colisión maciza invisible bajo la rampa. Solo `galpon_carga` lo usa. Se sacó (-2,2; -1,9) de `horde_spots.json`.
+- **N2/D10** `storeroom.py`: «Un golpe contra la puerta del pasillo. Se abre de un empujón.» (la barra ya la quitó Isabella).
+- **N3/D11** `dying_survivor.gd` nuevo `gives_clip` (-1 = lleno), `roomkit.dying(gives_clip=)`; Fuentes entrega la escopeta con 5 cartuchos en el cargador (también si ya hay otra arma equipada, vía `GameState.clips`).
+- **N9/D23** `south_platform.py`: quitados `Feeding` y `Lying` (código muerto; el `.tscn` solo cambió la numeración de recursos).
+- **M7/D24** `tools/make_solucion.py` ahora lista los moribundos que entregan ítem (Fuentes, Lucho); `solucion_texto.gd` regenerado (ya no pone el fusil en el casillero ni «recoge» en los bolsos).
+- Prueba nueva `_check_e0` en `tests/levels_test.gd` (todas las salas): llegadas `from_*` a ≤1,6 m de una puerta, infectados vivos fuera de sólidos, emboscadas a ≥1,5 m de las llegadas, salas seguras sin infectados vivos, `gives_clip`, portón y Hernán.
+
+**Omitido / falso:**
+- N1 (Héctor bajo la frazada), N4, N6, N7: necesitan escena o texto nuevo (E5/E8). N8: solo GDD.
+- `sala_locomotora` usa `vertical.stairs` sin `fill`: no se tocó (no hay horda ni emboscada bajo su escalera, a revisar con captura).
+- Sin re-render pendiente en E0.
+
+**Texto por aprobar (Opus):** N2 usa la propuesta del documento tal cual (se aplicó para que la frase sea verdadera). Alternativa mínima si no gusta: «Un crujido. La puerta del pasillo se abre de golpe.»

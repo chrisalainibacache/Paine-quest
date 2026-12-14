@@ -119,6 +119,7 @@ func _check_room(path: String) -> void:
         _check(covered, "%s: alguna cámara cubre «%s»" % [name, spawn.name])
 
     _check_runners(room, name, zones, space)
+    _check_e0(room, name, space)
 
     # Ninguna cámara ve el vacío.
     for zone: CameraZone in zones:
@@ -126,6 +127,54 @@ func _check_room(path: String) -> void:
         _check(misses == 0, "%s: la cámara %s no ve huecos (rayos perdidos: %d)" % [name, zone.name, misses])
     room.free()
     await _frames(1)
+
+
+## E0 (bugs rápidos): llegadas junto a su puerta, infectados vivos fuera de sólidos y de las llegadas, y salas seguras sin infectados.
+func _check_e0(room: Room, name: String, space: PhysicsDirectSpaceState3D) -> void:
+    var doors := room.find_children("*", "Door", true, false)
+    var spawns: Array[Node3D] = []
+    for spawn: Node3D in room.get_node("Spawns").get_children():
+        if String(spawn.name).begins_with("from_"):
+            spawns.append(spawn)
+            var nearest := INF
+            for door: Node3D in doors:
+                nearest = minf(nearest, Vector2(door.global_position.x - spawn.global_position.x, door.global_position.z - spawn.global_position.z).length())
+            # Sin puertas en la sala (llegada por cinemática) no hay nada que medir.
+            if not doors.is_empty():
+                _check(nearest <= 1.6, "%s: «%s» aparece junto a una puerta (a %.1f m)" % [name, spawn.name, nearest])
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.28
+    capsule.height = 1.4
+    var query := PhysicsShapeQueryParameters3D.new()
+    query.shape = capsule
+    query.collision_mask = 1
+    for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+        if not room.is_ancestor_of(enemy) or String(enemy.get("start_state")) in ["corpse", "lying", "dying"]:
+            continue
+        query.transform = Transform3D(Basis.IDENTITY, enemy.global_position + Vector3.UP * 0.8)
+        _check(space.intersect_shape(query, 1).is_empty(), "%s: el infectado %s no nace dentro de un sólido (escalera, mueble, muro)" % [name, enemy.name])
+        if String(enemy.get("appear_flag")) != "":
+            # Una emboscada que sale con la sala ya cargada no debe aparecer encima del punto de llegada.
+            for spawn in spawns:
+                var d := Vector2(enemy.global_position.x - spawn.global_position.x, enemy.global_position.z - spawn.global_position.z).length()
+                _check(d >= 1.5, "%s: la emboscada %s está a %.1f m de «%s» (mínimo 1,5)" % [name, enemy.name, d, spawn.name])
+    if name in ["waiting_room", "switch_house", "south_platform", "sala_locomotora"]:
+        for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+            if room.is_ancestor_of(enemy):
+                _check(String(enemy.get("start_state")) == "corpse", "%s: sala segura sin infectados vivos (%s)" % [name, enemy.name])
+    if name == "storeroom":
+        var fuentes := room.get_node("Enemies/Fuentes/Survivor")
+        _check(fuentes.gives_clip == 5, "bodega: Fuentes entrega la escopeta con 5 cartuchos («quedan cinco»)")
+    if name == "platform":
+        var gate := room.get_node("Interactables/Gate") as Node3D
+        var back := room.get_node("Spawns/from_south_platform") as Node3D
+        _check(gate.global_position.distance_to(back.global_position) < 1.5, "andén: llegar desde el andén sur deja a Isabella junto al portón")
+    if name == "service_corridor":
+        var hernan: Node3D = room.get_node("Interactables/Hernan")
+        var bath: Node3D = room.get_node("Interactables/door_pasillo_banos")
+        var first: Vector3 = hernan.points[0]
+        _check(Vector2(first.x - bath.global_position.x, first.z - bath.global_position.z).length() < 1.2,
+            "pasillo: Hernán sale por la puerta de los baños, no por la de la bodega trancada")
 
 
 ## Gente que huye: cada tramo del recorrido está libre de muros (cápsula de 0,3 m de radio barrida con cast_motion) y la entrada y la
