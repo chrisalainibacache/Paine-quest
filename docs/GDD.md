@@ -89,7 +89,7 @@ escribe con ese cariño.
   tierna y segura: conoce el camino, huele el peligro y ve en la oscuridad.
 - **Avisa:** bufa a los infectados cercanos, aunque se hagan los muertos.
 - **Aspecto y movimiento (S8, pedido de Chris: «que se vea más real»):** modelo en metros reales (antes
-  armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris atigrado procedural con
+  armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris plomo liso (sin rayas, decisión de Chris) procedural con
   pecho y patas blancos (`shaders/leo_fur*.gdshader`) y 4 capas de pelo corto, ojos con iris verde y pupila
   vertical que se dilata con poca luz o alerta, 3 bigotes por lado. Animaciones propias horneadas con
   `tools/bake_leo_animations.gd` (`leo_animations.res`): caminar, trotar, galopar (patas traseras juntas,

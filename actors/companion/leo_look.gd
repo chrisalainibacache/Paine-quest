@@ -1,5 +1,5 @@
 extends RefCounted
-## Aspecto de Leo: pelaje (shader atigrado + capas de pelo corto), ojos con pupila vertical y
+## Aspecto de Leo: pelaje gris plomo (shader + capas de pelo corto), ojos con pupila vertical y
 ## bigotes. Se arma una sola vez desde leo.gd; nada de esto asigna memoria por cuadro.
 
 const FUR_SHADER := preload("res://shaders/leo_fur.gdshader")
@@ -38,10 +38,12 @@ static func apply_fur(model: Node3D, shells: int = SHELLS) -> void:
 
 
 static func _fur_material(tabby: bool, shells: int) -> ShaderMaterial:
-    var base := Color(0.52, 0.50, 0.48) if tabby else Color(0.90, 0.89, 0.85)
-    var stripe := Color(0.24, 0.23, 0.23) if tabby else base
-    var belly := Color(0.66, 0.64, 0.61) if tabby else base
-    var amount := 1.0 if tabby else 0.0
+    # Leo es gris plomo liso, sin rayas (decisión de Chris). «tabby» distingue solo
+    # las dos superficies del modelo: el lomo («Fur») y el pecho/patas («WhiteFur»).
+    var base := Color(0.40, 0.42, 0.45) if tabby else Color(0.50, 0.52, 0.55)
+    var stripe := base
+    var belly := Color(0.50, 0.52, 0.55)
+    var amount := 0.0
     var next: Material = null
     # Se arma de la capa más alta a la más baja para encadenar con next_pass.
     for n in range(shells, 0, -1):
@@ -60,8 +62,7 @@ static func _fur_material(tabby: bool, shells: int) -> ShaderMaterial:
     mat.set_shader_parameter("stripe_color", stripe)
     mat.set_shader_parameter("belly_color", belly)
     mat.set_shader_parameter("stripe_amount", amount)
-    if not tabby:
-        mat.set_shader_parameter("rim_strength", 0.1)
+    mat.set_shader_parameter("rim_strength", 0.1)
     mat.next_pass = next
     return mat
 
