@@ -45,6 +45,11 @@ func _no_puzzles() -> void:
     var luggage: Interactable = hub.get_node("Interactables/LostLuggage")
     _check("map_tracks" in luggage.content_item_ids and hub.get_node_or_null("Interactables/LostLuggageCase") != null, "el mapa está en una maleta visible")
     hub.free()
+    var derailed := _room("derailed_train")
+    var phone_look := derailed.get_node("Interactables/PhoneLook") as Interactable
+    _check(phone_look.reach >= 1.3,
+        "tren descarrilado: el celular de Hernán se puede examinar desde el piso caminable")
+    derailed.free()
     var north := _room("track_north")
     _check(north.get_node_or_null("Interactables/TunnelFire") != null and north.get_node("Interactables/TunnelFire").get_script() == null,
         "el fuego del túnel norte arde siempre")
