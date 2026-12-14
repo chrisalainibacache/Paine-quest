@@ -85,4 +85,3 @@ rotation = Vector3(0.2, 0, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Col"]
 shape = SubResource("BoxShape3D_1")
-
