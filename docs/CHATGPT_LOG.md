@@ -1,3 +1,22 @@
+### 2026-12-14 — Regresión de colisión del escritorio de guardado (rama: chatgpt/colisiones-cap1-2-limpio, PR: pendiente)
+
+- **Qué hice:** Añadí a la prueba de colisiones una comprobación del collider de la cubierta del escritorio con máquina de escribir de la sala de espera. Comprueba que el cuerpo físico está activo y que una consulta real de física intersecta su volumen. No cambié el guardado ni el interactuable.
+- **Archivos tocados:** `tests/collisions_test.gd`, `docs/CHATGPT_LOG.md`.
+- **Pruebas:** Pendiente CI para esta nueva regresión; no ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada hasta que el CI confirme la prueba.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — PR pendiente hacia `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
+### 2026-12-14 — Accesibilidad y auditoría de los capítulos 1 y 2 (rama: chatgpt/colisiones-cap1-2-limpio, PR: pendiente)
+
+- **Qué hice:** Cerré la corrección de la escalera: el generador y la escena coinciden, y la prueba automática de colisiones pasó. La auditoría de cámaras detectó que PhoneLook, el celular de Hernán, queda a 1,2 m del piso caminable con alcance 1,0 m. Diagnostiqué la causa, pero no cambié el generador porque el entorno no puede regenerar y verificar su .tscn; queda pendiente para Opus.
+- **Hallazgos para Opus:** En capítulo 1, baños = 9,4 % de puntos de cámara malos (54 tapados, 6 pequeños) y sala de máquinas = 8,7 % (61 tapados, 2 fuera de cuadro). En capítulo 2, cuarto de drenaje = 4,4 % (11 tapados, 11 fuera de cuadro). Requieren inspección visual de fondos y revisión de cámaras; no cambié cámaras ni fondos sin evidencia visual.
+- **Archivos tocados:** `docs/REVISION_COHERENCIA.md`, `docs/CHATGPT_LOG.md`, además de la corrección previa de `tools/level_gen/props3.py`, `levels/kit/props/ladder.tscn` y `tests/collisions_test.gd`.
+- **Pruebas:** En CI anterior, sincronización de generadores/escenas = OK; importación = OK; pruebas automáticas = OK. Auditoría de cámaras = FALLA por PhoneLook (pendiente de corregir con regeneración) y porcentajes de cámaras indicados. El workflow adicional falla en `audit_detail.py --check` por salas marcadas obligatorias de capítulos 3–5 y algunas del 1–2; no se rebajaron mínimos ni se ocultaron fallos. No ejecuté Godot localmente.
+- **Qué debe probar Chris en el teléfono:** Nada todavía; esperar a que CI valide el nuevo alcance del celular y las colisiones.
+- **Dudas / decisiones que necesito:** Ninguna.
+- **Estado:** EN VALIDACIÓN — pendiente nuevo CI y revisión independiente de Opus. PR pendiente dirigida a `chatgpt/desarrollo-apk`; no fusionar a `main`.
+
 ### 2026-12-11 — Separación de APK estable y desarrollo (rama: chatgpt/desarrollo-apk, PR: pendiente)
 
 - **Qué hice:** Añadí un segundo preset Android llamado `Android Desarrollo`, con identificador independiente `cl.chrisalain.paine.dev`, nombre visible «Paine Desarrollo» y salida `build/paine-dev.apk`. La APK estable conserva el preset original, el identificador `cl.chrisalain.paine` y su ruta.
