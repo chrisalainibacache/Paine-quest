@@ -1,3 +1,11 @@
+### 2026-12-14 — Colisión física de la escalera de mantenimiento (rama: chatgpt/colisiones-cap2)
+
+- **Diagnóstico:** La utilería `ladder` de `tools/level_gen/props3.py` dibujaba largueros y peldaños como elementos no sólidos (`solid=False`) y no tenía un cuerpo físico propio. Isabella podía atravesar la escalera colocada en la sala de máquinas.
+- **Cambio:** Añadí un `StaticBody3D` con una `BoxShape3D` ajustada al volumen de la escalera y con la misma inclinación. Los elementos visuales y el diseño de la sala no se modifican.
+- **Archivos tocados:** `tools/level_gen/props3.py`.
+- **Pruebas:** No ejecutadas localmente; este entorno no dispone de Godot. La sincronía del generador y la prueba de colisiones quedan pendientes de CI.
+- **Estado:** CORRECCIÓN IMPLEMENTADA — pendiente regeneración, CI y revisión de CodeRabbit.
+
 ### 2026-12-11 — Sincronización de escena de inventario con su generador (rama: chatgpt/fix-inventory-sync)
 
 - **Diagnóstico:** El workflow de PR #43 fallaba en el paso «Los .tscn coinciden con sus generadores (.py)». El log confirmó que `tools/level_gen/regenerar_todo.sh` solo modificaba `ui/inventory/inventory_menu.tscn`. La diferencia estaba en la pestaña MAPA: faltaban el título y la leyenda definidos por `tools/level_gen/inventory.py`, y la escena tenía dimensiones antiguas.
