@@ -19,3 +19,5 @@ burst = 3
 muzzle_offset = Vector3(0, 0.143, 0.624)
 flash_scale = 1.2
 sound = "assault"
+recoil = 0.55
+recoil_time = 0.15

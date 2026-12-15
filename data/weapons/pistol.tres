@@ -17,3 +17,5 @@ reload_time = 1.1
 max_range = 40.0
 aim_cone_degrees = 60.0
 stagger_chance = 0.35
+recoil = 0.8
+recoil_time = 0.18

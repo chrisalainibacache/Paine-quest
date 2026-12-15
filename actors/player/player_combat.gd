@@ -11,6 +11,7 @@ signal target_changed(target: Node3D)
 
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
+const RECOIL_KICK := preload("res://actors/player/recoil_kick.gd")
 const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
 
@@ -31,6 +32,8 @@ var reloading := false
 ## Arma visible en la mano derecha (cambia al equipar otra).
 var held: Node3D
 var _hand: BoneAttachment3D
+## Culatazo visible en el cuerpo (recoil_kick.gd, hijo del esqueleto).
+var _recoil: SkeletonModifier3D
 var _held_weapon: WeaponData
 var _fire_timer := 0.0
 var _reload_timer := 0.0
@@ -86,6 +89,8 @@ func _attach_hand() -> void:
     if skeleton == null:
         push_warning("No se encontró GeneralSkeleton para montar el arma.")
         return
+    _recoil = RECOIL_KICK.new().setup(player, skeleton)
+    skeleton.add_child(_recoil)
     const RIGHT_HAND_BONE := "RightHand"
     if skeleton.find_bone(RIGHT_HAND_BONE) < 0:
         push_warning("El esqueleto no tiene el hueso %s." % RIGHT_HAND_BONE)
@@ -189,6 +194,8 @@ func _fire_one(used_weapon: WeaponData) -> bool:
     _emit_ammo()
     Sfx.play(used_weapon.sound, player.global_position + Vector3.UP * 1.3, 2.0)
     player.play_action("Pistol_Shoot", 0.35)
+    if _recoil:
+        _recoil.kick(used_weapon.recoil, used_weapon.recoil_time, used_weapon.recoil_step)
     if held and held.has_method("flash"):
         held.flash()
     var origin := player.global_position + Vector3.UP * 1.35
