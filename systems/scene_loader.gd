@@ -21,6 +21,11 @@ var player: Player
 var leo: Node3D
 var fade: ColorRect
 var busy := false
+## Al terminar de llegar a una sala, las puertas no se pueden usar durante ARRIVAL_GUARD_MS (dev-7: el toque que quedaba
+## guardado del cambio de sala, o uno doble, usaba al tiro la puerta de vuelta, a 0,4 m de la llegada, y Isabella rebotaba:
+## «no se puede entrar a la bodega»).
+const ARRIVAL_GUARD_MS := 800
+static var arrival_ms := -100000
 
 
 func _ready() -> void:
@@ -49,6 +54,11 @@ static func end_chapter(chapter: int) -> void:
 
 static func is_busy() -> bool:
     return _instance != null and _instance.busy
+
+
+## ¿Acaba de llegar a la sala (las puertas aún no responden)?
+static func just_arrived() -> bool:
+    return Time.get_ticks_msec() - arrival_ms < ARRIVAL_GUARD_MS
 
 
 static func current_room_path() -> String:
@@ -92,6 +102,7 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     player.controls_locked = false
     await _fade_to(0.0)
     busy = false
+    arrival_ms = Time.get_ticks_msec()
     await _play_intro()
 
 

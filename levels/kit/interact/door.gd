@@ -63,6 +63,11 @@ func _ready() -> void:
     _build_marker()
 
 
+## Recién llegada a la sala: ninguna puerta responde (un toque de más no la devuelve por donde entró).
+func can_interact() -> bool:
+    return super.can_interact() and not SceneLoader.just_arrived()
+
+
 ## Nombre de la sala a la que lleva una ruta (vacío si no está en la lista).
 static func label_for(room_path: String) -> String:
     return LABELS.get(room_path.get_file().get_basename(), "")
