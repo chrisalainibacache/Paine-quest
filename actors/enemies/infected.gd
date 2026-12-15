@@ -454,7 +454,7 @@ func _physics_process(delta: float) -> void:
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
                 elif distance > data.attack_range * 0.8 or not same_level:
-                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * (0.0 if _gait.standing_turn() else 1.0)
+                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * _gait.advance_factor()
                     move = _steer.adjust(move, delta, same_level, distance)
         State.ATTACK:
             _face(to_target, delta * 0.5)

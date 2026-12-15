@@ -279,9 +279,22 @@ func walk_clip(clips: RefCounted) -> String:
     return clips.clip_for("walk_alt") if shamble else "Zombie_Walk_Fwd"
 
 
-## ¿Está parado girando? Durante la pausa y mientras le falten más de 60° no avanza (no camina de espaldas a Isabella).
+## ¿Está parado girando? Solo durante la pausa (0,2–0,5 s). Antes también se quedaba quieto mientras le faltaran más de 60°:
+## con Isabella moviéndose, un giro de 180° lo dejaba parado ~1,3 s («se paran de la nada», dev-7).
 func standing_turn() -> bool:
-    return pause_left > 0.0 or (_turning and absf(_lead) > TURN_PAUSE_ANGLE)
+    return pause_left > 0.0
+
+
+## Cuánto del avance aplica: 0 en la pausa, TURN_ADVANCE mientras le faltan más de 60° (avanza hacia donde mira, en arco,
+## nunca de espaldas a Isabella) y 1 el resto del tiempo.
+const TURN_ADVANCE := 0.4
+
+func advance_factor() -> float:
+    if pause_left > 0.0:
+        return 0.0
+    if _turning and absf(_lead) > TURN_PAUSE_ANGLE:
+        return TURN_ADVANCE
+    return 1.0
 
 
 ## Giro limitado por velocidad angular (Z2): avanza `diff * smooth` rad/s (el suavizado de siempre, `turn_speed`) pero nunca más de `rate`,

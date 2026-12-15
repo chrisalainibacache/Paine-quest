@@ -11,13 +11,17 @@ extends Node
 
 const RAY_LEN := 1.2
 const RAY_ANGLE := 0.61   # ±35°
-const RAY_HEIGHT := 0.5
+## Los «rayos» de esquive son barridos de una cápsula delgada (radio 0,22, de 0,3 a 1,2 m de alto): un rayo a 0,5 m pasaba por
+## debajo del canto de una mesa o consola (0,8–0,9 m) y el infectado quedaba pegado a ella para siempre (cabina de señales, dev-7).
+const SWEEP_RADIUS := 0.22
+const SWEEP_HEIGHT := 0.9
+const SWEEP_CENTER := 0.75
 const TICK := 0.1
 ## Giro máximo hacia el lado libre (rad) y cuánto se mantiene tras la última obstrucción (s).
 const TURN_MAX := 1.5
 const TURN_HOLD := 0.6
 const STUCK_RATIO := 0.25
-const STUCK_TIME := 0.6
+const STUCK_TIME := 0.45   # antes 0,6: con un rodeo fallido quedaba >1 s quieto en una esquina (dev-7)
 const DETOUR_TIME := 0.8
 const DETOUR_ANGLE := 1.2
 const RECENT_TIME := 1.5
@@ -48,6 +52,7 @@ var push := Vector3.ZERO
 var groans := 0
 var _body: Infected
 var _query := PhysicsRayQueryParameters3D.new()
+var _sweep := PhysicsShapeQueryParameters3D.new()
 var _clock := 0.0
 var _dc := 1.0
 var _dl := 1.0
@@ -67,11 +72,21 @@ var _groan_t := 0.0
 var _tilted := false
 var _appear_since := -1
 var _recent := 0.0
+## Avance durante el último rodeo y hace cuánto terminó: si no sirvió, el siguiente va hacia el otro lado.
+var _detour_from := Vector3.ZERO
+## Camino de emergencia cuando el esquive local no saca al infectado de una «U» (cabina de señales, dev-7).
+var _path: RefCounted = preload("res://actors/enemies/infected_path.gd").new()
+var _since_detour := INF
 
 
 func setup(body: Infected) -> Node:
     _body = body
     _query.collision_mask = 1
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = SWEEP_RADIUS
+    capsule.height = SWEEP_HEIGHT
+    _sweep.shape = capsule
+    _sweep.collision_mask = 1
     _all.append(self)
     _clock = randf() * TICK   # los infectados no tiran los rayos todos en el mismo cuadro
     return self
@@ -91,6 +106,7 @@ func detouring() -> bool:
 
 ## Cambio de estado: olvida el rodeo y vuelve a poner al infectado derecho.
 func reset() -> void:
+    _path.clear()
     _want = 0.0
     _angle = 0.0
     _hold = 0.0
@@ -108,6 +124,9 @@ func reset() -> void:
 
 ## Hacia dónde debe mirar al perseguir: el rumbo a Isabella girado para esquivar lo que tiene delante.
 func heading(to_target: Vector3) -> Vector3:
+    var waypoint: Vector3 = _path.direction(_body.global_position)
+    if waypoint != Vector3.ZERO:
+        return Vector3(waypoint.x, to_target.y, waypoint.z)   # el camino ya rodea lo que hay: sin el giro de los rayos
     var yaw: float = _body.model.rotation.y
     _goal_side = 1.0 if cos(yaw) * to_target.x - sin(yaw) * to_target.z >= 0.0 else -1.0
     if absf(_angle) < 0.02:
@@ -169,7 +188,7 @@ func _relax_tilt(delta: float) -> void:
 ## Tres rayos (centro, +35°, −35°) contra el mundo (capa 1) y decisión del giro. Cada 0,1 s.
 func _cast_rays() -> void:
     var yaw: float = _body.model.rotation.y
-    var origin: Vector3 = _body.global_position + Vector3.UP * RAY_HEIGHT
+    var origin: Vector3 = _body.global_position + Vector3.UP * SWEEP_CENTER
     _dc = _ray_fraction(origin, yaw)
     _dl = _ray_fraction(origin, yaw + RAY_ANGLE)
     _dr = _ray_fraction(origin, yaw - RAY_ANGLE)
@@ -192,17 +211,19 @@ func _cast_rays() -> void:
         _side = 0.0
     if _detour > 0.0:
         _want = _detour_side * DETOUR_ANGLE
+    if _path.active():
+        _want = 0.0
 
 
-## Distancia libre normalizada (1 = nada hasta RAY_LEN). Un golpe más allá de Isabella no cuenta.
+## Distancia libre normalizada (1 = nada hasta RAY_LEN), barriendo la cápsula delgada. Un choque más allá de Isabella no cuenta.
 func _ray_fraction(origin: Vector3, yaw: float) -> float:
     var dir := Vector3(sin(yaw), 0.0, cos(yaw))
-    _query.from = origin
-    _query.to = origin + dir * RAY_LEN
-    var hit := _body.get_world_3d().direct_space_state.intersect_ray(_query)
-    if hit.is_empty():
+    _sweep.transform = Transform3D(Basis.IDENTITY, origin)
+    _sweep.motion = dir * RAY_LEN
+    var safe: float = _body.get_world_3d().direct_space_state.cast_motion(_sweep)[0]
+    if safe >= 1.0:
         return 1.0
-    var d := origin.distance_to(hit.position as Vector3)
+    var d := safe * RAY_LEN
     if d > _target_dist:
         return 1.0
     return clampf(d / RAY_LEN, 0.05, 1.0)
@@ -238,21 +259,43 @@ func _arm_factor(delta: float) -> float:
 
 ## Si casi no avanza respecto a lo pedido durante 0,6 s, hace un rodeo de 0,8 s hacia el lado más libre.
 func _track_stuck(requested: float, delta: float) -> void:
+    _since_detour += delta
+    if _path.tick(delta, _target_dist, requested) and _try_path():
+        _detour = 0.0
+        return
     if _detour > 0.0:
         _detour -= delta
         if _detour <= 0.0:
             _want = 0.0
             _hold = 0.0
+            # Rodeo inútil (avanzó menos de 0,3 m): el próximo, al otro lado.
+            _since_detour = 0.0 if _body.global_position.distance_to(_detour_from) < 0.3 else INF
         return
     if requested > 0.05 and _body.get_real_velocity().length() < requested * STUCK_RATIO:
         _stuck += delta
         if _stuck >= STUCK_TIME:
             _stuck = 0.0
+            if _try_path():
+                return
             _detour = DETOUR_TIME
-            _detour_side = _side if _side != 0.0 else (1.0 if _dl >= _dr else -1.0)
+            if _since_detour < 1.0:
+                _detour_side = -_detour_side
+            else:
+                _detour_side = _side if _side != 0.0 else (1.0 if _dl >= _dr else -1.0)
+            _detour_from = _body.global_position
             _want = _detour_side * DETOUR_ANGLE
     else:
         _stuck = maxf(_stuck - delta, 0.0)
+
+
+## Atascado: busca un camino corto hasta Isabella (una vez por segundo como mucho). true si lo encontró.
+func _try_path() -> bool:
+    var target: Node3D = _body.target
+    if target == null or not _path.start(_body.get_world_3d().direct_space_state, _body.global_position, target.global_position):
+        return false
+    _want = 0.0
+    _hold = 0.0
+    return true
 
 
 ## Empuje suave que aleja de los infectados que estén a menos de 0,7 m (cada 0,1 s). Los muertos, caídos,
