@@ -474,3 +474,20 @@ Velocidad natural de clip medida (`measure_stride.gd`): Walk mujer 0,73, enferme
 **Riesgos / revisar en el teléfono**: (1) al pasar junto a la cámara Hernán se ve grande unos instantes en el borde. (2) Las caras se leen pequeñas a ~5 m (decisión F5 pendiente). (3) Los fondos prerenderizados de `oficina_jefe` no coinciden del todo con el mobiliario actual del `.py` (no se tocó `assets/backgrounds`). (4) Si Isabella llega por la cabina y se queda en la mitad este, la escena espera hasta que pise la oeste.
 
 **Falta**: EN5 (muchacha + ferroviario), EN6–EN7.
+
+
+## Nota EN5: la muchacha en la casa de cambios + ferroviario naranja (agente Sonnet)
+
+**Hecho**
+- **Escena E3 real** en `levels/tracks/switch_house.tscn` (generada por `switch_house.py`, `k.encounter` + zona `zone:muchacha_house`). Hoy la muchacha **no era corredor en esa sala**: el único resto era el ferroviario de `convoy_side` (grep antes de tocar: `seen:muchacha_runs`, `zone:muchacha_convoy` y `chase:muchacha` los usa solo el convoy y se conservan). Textos tal cual de `GUION_MEJORADO.md` §E3 (5 líneas, la más larga 59 caracteres; la 4 es «Isabella: «…»»), tiempos del plan 1,3 / 1,7 / 1,7 / 0,6 / 1,6 s. Una sola vez (`met:muchacha`, se marca al empezar la salida y viaja en el guardado); no se salta; sin plano extra; sin infectados (sala segura).
+- **Geometría** (cámaras reales de `cameras.json`, no las `West/East` del `.py`): la puerta de la vía (3,0; 0,6) queda DETRÁS de Cam1 y Cam3, así que entra y sale por ahí, fuera de cámara, solo suena (`door_metal`). Zona de disparo, marca de Isabella `(-1,5; 0,05)` y parada de ella `(0,3; 0,2)` (a 1,8 m) caen en la franja donde se solapan Cam1 y Cam3 (|z| < 0,5): no hay corte. Empieza al llegar del paso bajo nivel (Isabella aparece dentro de la zona) + 1,0 s. La escena dura ~13 s (la sala es chica: ella camina 2,4 m a 0,95 m/s, no 4,2 m como en el plan).
+- **Mochila** (`CivilianLook.attach_backpack`, `backpack` en director/actor/`roomkit.add_encounter`): caja azul en el pecho por detrás.
+- **Ferroviario del convoy**: modelo `prisoner` con `cloth={"Orange": ...}`, sin blusa ni falda; rutas, banderas, sonidos y el rápido (`chase:muchacha`) intactos. Texto sin cambios.
+- **Pruebas**: `levels_test._check_encounters` valida la sala sin cambios de código (tramos, marcas, cámaras, zona de disparo). `encounters_test.gd` (+24 comprobaciones): textos y tope de 70, mochila, entrada/salida por la vía, sin corte ni pausa, las 5 líneas en la franja, `met:muchacha` al salir y guardado, banderas del convoy intactas, controles/HUD devueltos, salida de capítulo presente, una sola vez, aborto a mitad de la charla, y el ferroviario (modelo, naranja, banderas).
+- **Capturas xvfb** (entrada, charla, salida y ferroviario) revisadas: sin corte de cámara, subtítulos en la franja, mochila bien puesta, overol naranja visible en el convoy.
+
+**Desvíos**: no se hizo `leo_body.scene_look` (opcional: Leo no baja la cabeza; Isabella solo mira abajo); sin remate «No le dijiste» (opcional del guion); en línea 4 Isabella mira al suelo, no a Leo.
+
+**Riesgos / revisar en el teléfono**: (1) el modelo `woman` se ve **descalzo** y con el borde de la falda roto/pálido en plano medio, sobre todo al salir (pasa cerca de la cámara por abajo a la derecha): anotar para S3 (ropa/zapatos). (2) Al salir se ve grande unos instantes en el borde inferior. (3) Si el jugador sale de la franja central en el segundo previo al inicio, la cámara puede cambiar a una que vea la puerta (mismo riesgo que Hernán). (4) Caras pequeñas a ~5 m (decisión F5 pendiente). (5) `convoy_side` sigue con la misma iluminación roja: el overol naranja se ve, pero apagado.
+
+**Falta**: EN6–EN7.

@@ -103,6 +103,25 @@ static func attach_photo(skeleton: Skeleton3D) -> void:
     holder.add_child(card)
 
 
+## Mochila escolar en la espalda (la muchacha): caja baja y ancha pegada al pecho, por detrás.
+static func attach_backpack(skeleton: Skeleton3D) -> void:
+    if skeleton.find_bone("Chest") < 0:
+        return
+    var holder := BoneAttachment3D.new()
+    holder.bone_name = "Chest"
+    skeleton.add_child(holder)
+    var pack := MeshInstance3D.new()
+    var mesh := BoxMesh.new()
+    mesh.size = Vector3(0.28, 0.34, 0.14)
+    pack.mesh = mesh
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.2, 0.26, 0.4)
+    material.roughness = 0.8
+    pack.material_override = material
+    pack.position = Vector3(0, 0.02, -0.16)
+    holder.add_child(pack)
+
+
 static func find_skeleton(node: Node) -> Skeleton3D:
     if node is Skeleton3D:
         return node as Skeleton3D

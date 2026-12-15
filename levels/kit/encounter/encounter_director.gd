@@ -69,7 +69,7 @@ func _build_actor() -> void:
     actor = ACTOR.new()
     actor.name = "Actor"
     add_child(actor)
-    actor.build(kind, cloth_names, cloth_colors, briefcase, photo)
+    actor.build(kind, cloth_names, cloth_colors, briefcase, photo, backpack)
 
 
 func _exit_tree() -> void:

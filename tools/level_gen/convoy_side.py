@@ -43,14 +43,14 @@ k.door("ToUnderpass", (X1 - 0.6, 0, 1.6), T % "underpass", "from_convoy", key="e
 k.door("ToShed", (3.0, 0, 3.1), T % "galpon_carga", "from_convoy", prompt="ENTRAR", reach=1.3, marker="GALPÓN DE CARGA")
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
-# Un ferroviario anónimo (gente viva que huye; antes «la muchacha»: ahora ella queda para la escena de la casa de cambios, que aún no existe): a la mitad
+# Un ferroviario anónimo en overol naranja (gente viva que huye; antes «la muchacha»: ella ahora tiene su escena en la casa de cambios, con otro modelo): a la mitad
 # de la sala sale corriendo desde el este hacia Paine, en sentido contrario a Isabella, y se mete al coche por la puerta del estribo (suena la puerta).
 # Avisa del rápido: 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella. Banderas y ruta sin cambios.
 k.flag_zone("ZoneFerroviario", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
-k.runner("Ferroviario", "woman", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
+k.runner("Ferroviario", "prisoner", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
          ["¡Corra, señorita! ¡Ese no camina, ese corre!"],
          "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Detrás viene uno rápido. Prepárate."],
-         chaser_flag="chase:muchacha", entry_sfx="door_metal", exit_sfx="door", cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)})
+         chaser_flag="chase:muchacha", entry_sfx="door_metal", exit_sfx="door", cloth={"Orange": (0.9, 0.38, 0.08)})
 k.infected("Chaser", (12.2, 0.05, 1.8), yaw=-math.pi / 2, kind="infected_fast", appear_flag="chase:muchacha")
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")

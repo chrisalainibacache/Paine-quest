@@ -46,6 +46,24 @@ with k.untracked():
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")
     # Su radio portátil sobre la cama, junto a la nota (objeto de historia, no abre nada).
     k.pickup("JorgeRadio", (-2.3, 0.45, 1.85), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
+# La muchacha (hija de Arturo): escena de encuentro E3 (docs/PLAN_ENCUENTROS.md, GUION_MEJORADO §E3). Isabella llega del paso bajo nivel; la muchacha entra por la
+# puerta de la vía (x=3, detrás de las cámaras Cam1/Cam3: solo se oye), se detiene a 1,8 m, habla y vuelve por donde vino. Disparo, marca de Isabella y parada caen en la
+# franja donde se solapan Cam1 y Cam3 (|z| < 0,5, x < 0,5): no hay corte de cámara. Una sola vez (met:muchacha). Sin infectados en la sala (sala segura).
+k.flag_zone("ZoneMuchacha", (-1.9, 1.0, 0.0), (2.0, 2.0, 0.9), "zone:muchacha_house")
+k.encounter(
+    "Muchacha", "muchacha", "woman",
+    entry_path=[(2.62, 0.05, 0.6), (1.5, 0.05, 0.5), (0.3, 0.05, 0.2)],
+    isabella_mark=(-1.5, 0.05, 0.05),
+    door_pos=(3.0, 1.0, 0.6),
+    lines=["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
+           "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."],
+    seconds=[1.3, 1.7, 1.7, 0.6, 1.6],
+    actor_cues=["step_back;hands_front;look=player", "count@1:3;look=player", "hands_front;look=player", "look=player", "adjust_strap@1;head_tilt;look=player"],
+    isabella_cues=["look=actor", "look=actor", "look_down", "look_down", "self_hold;look=actor"],
+    arrive_cue="look_back@1", leave_cue="nod",
+    walk_speed=0.95, door_sfx="door_metal", close_sfx="door_metal", backpack=True,
+    cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)},
+    trigger_flag="zone:muchacha_house", once_flag="met:muchacha", delay=1.0)
 # Cámaras.
 k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4, -0.6), fov=64)
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)

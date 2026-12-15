@@ -7,6 +7,7 @@ extends Node3D
 @export var cloth_colors: PackedColorArray = []
 @export var briefcase := false
 @export var photo := false
+@export var backpack := false
 ## Recorrido de entrada: el primer punto (fuera de cámara, junto a la puerta) es donde aparece; el último, donde se detiene.
 @export var entry_path: PackedVector3Array = []
 ## Recorrido de salida; vacío = el de entrada al revés. El último punto queda fuera de cámara.

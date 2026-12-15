@@ -15,6 +15,8 @@ const PLATFORM := "res://levels/station/platform.tscn"
 const PLATFORM_INTRO := "intro:res://levels/station/platform.tscn"
 const INFECTED := "res://actors/enemies/infected.tscn"
 const OFFICE := "res://levels/station/oficina_jefe.tscn"
+const SWITCH_HOUSE := "res://levels/tracks/switch_house.tscn"
+const CONVOY := "res://levels/tracks/convoy_side.tscn"
 const LONG_LINE := "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta, ni uno solo de los que pasaron."
 
 
@@ -37,6 +39,9 @@ func _run() -> void:
     await _hernan()
     await _hernan_paz()
     await _hernan_abort()
+    await _muchacha()
+    await _muchacha_abort()
+    _convoy_worker()
     _finish()
 
 
@@ -988,3 +993,128 @@ func _boot_main() -> void:
     main = (load("res://main.tscn") as PackedScene).instantiate()
     root.add_child(main)
     await _seconds(0.4)
+
+
+const MUCHACHA_LINES := ["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
+    "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."]
+
+
+func _muchacha_node() -> Node:
+    return main.room.get_node("Interactables/Muchacha")
+
+
+## Partida nueva y llegada a la casa de cambios desde el paso bajo nivel (Isabella aparece dentro de la zona de disparo).
+func _house_new() -> Node:
+    DIRECTOR.enabled = true
+    SceneLoader.intros_enabled = false
+    GameState.new_game()
+    GameState.inventory.clear()
+    GameState.equipped = null
+    GameState.clip = 0
+    main.player.health = 100
+    SceneLoader.go_to(SWITCH_HOUSE, "from_underpass")
+    await _seconds(1.0)
+    return _muchacha_node()
+
+
+## E3 La muchacha (casa de cambios, EN5): empieza sola al llegar, entra por la puerta de la vía fuera de cámara, sin corte ni pausa, sale por donde vino, una sola vez.
+func _muchacha() -> void:
+    var player: Player = main.player
+    var d := await _house_new()
+    _check(Array(d.lines) == MUCHACHA_LINES, "Muchacha: los textos son los del guion")
+    var longest := 0
+    for line: String in d.lines:
+        longest = maxi(longest, line.length())
+    _check(longest <= 70, "Muchacha: ninguna línea pasa de 70 caracteres (%d)" % longest)
+    _check(d.backpack and d.kind == "woman" and d.once_flag == "met:muchacha", "Muchacha: lleva mochila, es la mujer del Liceo y se marca una sola vez")
+    _check(not d.actor.find_children("*", "BoneAttachment3D", true, false).is_empty(), "Muchacha: la mochila está en su espalda")
+    _check(d.exit_path.is_empty() and d.to_global(d.entry_path[0]).x > 2.5, "Muchacha: entra y sale por la puerta de la vía (no por el paso bajo nivel)")
+    var camera := root.get_viewport().get_camera_3d()
+    var camera_same := true
+    var no_pause := true
+    var seen_lines: Array[String] = []
+    var flag_early := false
+    var actor_seen := false
+    var visible_at_arming := false
+    var door_x_max := -99.0
+    var started_at := -1.0
+    var t := 0.0
+    var at_mark_checked := false
+    Engine.time_scale = 4.0
+    while d.state != DIRECTOR.State.DONE and t < 60.0:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+        if started_at < 0.0 and d.state != DIRECTOR.State.WAITING:
+            started_at = t
+            camera = root.get_viewport().get_camera_3d()
+        camera_same = camera_same and root.get_viewport().get_camera_3d() == camera
+        no_pause = no_pause and not paused
+        if d.state == DIRECTOR.State.ARMING and d.actor != null and d.actor.visible:
+            visible_at_arming = true
+        if d.state == DIRECTOR.State.ARRIVING or d.state == DIRECTOR.State.STOPPING:
+            actor_seen = actor_seen or d.actor.is_on_screen()
+        if d.state == DIRECTOR.State.TALKING or d.state == DIRECTOR.State.LEAVING:
+            var box := get_first_node_in_group("letterbox")
+            if box != null and box._text.visible:
+                var shown: String = (box._name.text.capitalize() + ": " if box._name.visible else "") + box._text.text
+                if seen_lines.is_empty() or seen_lines[seen_lines.size() - 1] != shown:
+                    seen_lines.append(shown)
+        if d.state < DIRECTOR.State.LEAVING and GameState.has_flag("met:muchacha"):
+            flag_early = true
+        if d.state == DIRECTOR.State.TALKING and not at_mark_checked:
+            at_mark_checked = true
+            var mark_gap := Vector2(player.global_position.x - d.to_global(d.isabella_mark).x, player.global_position.z - d.to_global(d.isabella_mark).z).length()
+            _check(mark_gap < 0.3, "Muchacha: Isabella llega a su marca (a %.2f m)" % mark_gap)
+        if d.state == DIRECTOR.State.LEAVING and d.actor != null:
+            door_x_max = maxf(door_x_max, d.actor.global_position.x)
+    Engine.time_scale = 1.0
+    _check(started_at >= 0.0 and d.history.has(DIRECTOR.State.ARMING), "Muchacha: empieza sola al llegar, sin tocar nada")
+    _check(d.state == DIRECTOR.State.DONE and d.history.has(DIRECTOR.State.LEAVING), "Muchacha: la escena llega al final por todos sus estados")
+    _check(camera_same and no_pause, "Muchacha: sin corte de cámara ni pausa del árbol")
+    _check(actor_seen and not visible_at_arming, "Muchacha: se ve entrar caminando y no aparece parada a la vista")
+    _check(door_x_max > 1.5, "Muchacha: se va hacia la puerta de la vía (x %.2f)" % door_x_max)
+    _check(seen_lines.size() == MUCHACHA_LINES.size(), "Muchacha: se muestran las %d líneas en la franja (%d)" % [MUCHACHA_LINES.size(), seen_lines.size()])
+    _check(not flag_early and GameState.has_flag("met:muchacha") and "met:muchacha" in str(GameState.to_data()), "Muchacha: «met:muchacha» se marca al salir y se guarda")
+    _check(d.actor == null and not GameState.has_flag("seen:muchacha_runs"), "Muchacha: la persona se borra y no toca las banderas del convoy")
+    await _seconds(0.6)
+    _check(not player.controls_locked and not player.cinematic_immune and _hud().visible and Dialogue.holds() == 0 and not Dialogue.is_open(),
+        "Muchacha: al terminar vuelven controles, HUD y diálogo")
+    # La salida de capítulo sigue a mano después de la escena.
+    _check(main.room.get_node_or_null("Interactables/TrackExit") != null, "Muchacha: la salida de capítulo sigue en la sala")
+    # Una sola vez: al volver a la casa de cambios no se arma.
+    SceneLoader.go_to("res://levels/tracks/underpass.tscn", "from_switch")
+    await _seconds(1.0)
+    SceneLoader.go_to(SWITCH_HOUSE, "from_underpass")
+    await _seconds(2.5)
+    d = _muchacha_node()
+    _check(d.state != DIRECTOR.State.ARMING and d.state != DIRECTOR.State.ARRIVING, "Muchacha: al volver no se repite")
+    DIRECTOR.enabled = false
+
+
+## Aborto a mitad de la charla: restaura todo, no marca la escena y el reintento la repite completa.
+func _muchacha_abort() -> void:
+    var d := await _house_new()
+    var t := 0.0
+    while d.state != DIRECTOR.State.TALKING and t < 30.0:
+        await physics_frame
+        t += 1.0 / 60.0
+    _check(d.state == DIRECTOR.State.TALKING and main.player.controls_locked, "Muchacha abort: llega a la charla con los controles bloqueados")
+    d.abort()
+    await _seconds(0.5)
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null and not main.player.controls_locked and Dialogue.holds() == 0 and _hud().visible,
+        "Muchacha abort: aborta limpio y devuelve los controles")
+    _check(not GameState.has_flag("met:muchacha"), "Muchacha abort: no queda marcada como vista")
+    DIRECTOR.enabled = false
+
+
+## El ferroviario del convoy ya no usa el modelo de la muchacha: es otra persona, en overol naranja, y conserva las banderas del convoy.
+func _convoy_worker() -> void:
+    var scene := (load(CONVOY) as PackedScene).instantiate()
+    var worker := scene.get_node("Interactables/Ferroviario")
+    _check(worker.kind == "prisoner" and worker.kind != "woman", "Ferroviario: ya no lleva el modelo de la muchacha (%s)" % worker.kind)
+    var at: int = worker.cloth_names.find("Orange")
+    _check(at >= 0 and worker.cloth_colors[at].r > 0.8 and worker.cloth_colors[at].b < 0.2, "Ferroviario: overol naranja")
+    _check(not "Blouse" in worker.cloth_names and not "Skirt" in worker.cloth_names, "Ferroviario: sin la blusa ni la falda de la muchacha")
+    _check(worker.trigger_flag == "zone:muchacha_convoy" and worker.once_flag == "seen:muchacha_runs" and worker.chaser_flag == "chase:muchacha",
+        "Ferroviario: conserva las banderas del convoy (el rápido sigue saliendo)")
+    scene.free()
