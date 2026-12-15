@@ -6,6 +6,7 @@ extends Node3D
 
 const UAL_ANIMATIONS := "res://assets/characters/animations/ual_humanoid.glb"
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
+const RUNNER_DOOR := preload("res://levels/kit/runner_door.gd")
 const RUN_CLIP := "Sprint"
 ## Metros por segundo que cubre el clip Sprint a velocidad 1 en cada modelo (medido con tools/measure_stride.gd -- ual:<modelo> Sprint):
 ## el paso cambia con el largo de las piernas. Con speed = natural * RUN_SCALE los pies no patinan.
@@ -49,6 +50,9 @@ const PLAIN_CLOTH := {
 @export var entry_sfx := ""
 ## Efecto al llegar al último punto cuando sale por una puerta que sí se ve en cámara.
 @export var exit_sfx := ""
+## Hoja de la puerta por la que sale (pieza viva, p. ej. ServicePanel del andén): se abre un instante al llegar, para que no
+## la atraviese cerrada a la vista.
+@export var exit_door: NodePath
 ## Colores de ropa propios: material -> color (listas paralelas).
 @export var cloth_names: PackedStringArray = []
 @export var cloth_colors: PackedColorArray = []
@@ -70,6 +74,11 @@ var _spoken := false
 var _check_view := 0.0
 var _total_length := 0.0
 var _travelled := 0.0
+## ¿Isabella lo vio en pantalla? Sin eso, las `after_lines` («No lo sigas») no tienen a quién referirse.
+var _seen := false
+var _door: RefCounted
+## Hasta cuándo (ms) se ve su comentario de después: si Isabella sale de la sala antes, se corta (no sigue en la sala nueva).
+var _after_until := 0
 
 
 func _ready() -> void:
@@ -123,6 +132,8 @@ func _start() -> void:
         _anim.play("z/" + RUN_CLIP)
     if not entry_sfx.is_empty():
         Sfx.play(entry_sfx, global_position, -2.0)
+    if not exit_door.is_empty() and has_node(exit_door):
+        _door = RUNNER_DOOR.new(get_node(exit_door), _to_world(points[points.size() - 2]))
 
 
 ## Velocidad real de la carrera.
@@ -159,10 +170,15 @@ func _run(delta: float) -> void:
     var step := _run_speed() * delta
     # Los gritos salen cuando entra en la pantalla (se mira 4 veces por segundo) o, si nunca se ve, a mitad del recorrido.
     _check_view -= delta
-    if not _spoken and _check_view <= 0.0:
+    if _check_view <= 0.0:
         _check_view = 0.25
-        if _is_on_screen(global_position) or _travelled >= _total_length * 0.5:
+        var on_screen := _is_on_screen(global_position)
+        _seen = _seen or on_screen
+        if not _spoken and (on_screen or _travelled >= _total_length * 0.5):
             _speak()
+    # Llegando a la puerta de salida: la hoja se abre antes de que la cruce.
+    if _door != null and _next == points.size() - 1 and to_goal.length() <= _run_speed() * 0.3:
+        _door.swing()
     if to_goal.length() <= step:
         _travelled += to_goal.length()
         position = goal
@@ -201,14 +217,26 @@ func _exit() -> void:
     if not chaser_flag.is_empty():
         get_tree().create_timer(2.0).timeout.connect(func() -> void: GameState.set_flag(chaser_flag))
     if not after_sfx.is_empty() or not after_lines.is_empty():
-        get_tree().create_timer(3.0).timeout.connect(_after)
+        get_tree().create_timer(3.0, false).timeout.connect(_after)   # en pausa (leyendo) no corre
 
 
+## Grito lejano y comentario. El comentario solo si Isabella lo vio correr, sigue en esta sala y no hay un diálogo abierto
+## (dev-7: «No lo sigas» salía al entrar a la sala de espera, sin que se hubiera visto a nadie).
 func _after() -> void:
     if not after_sfx.is_empty():
         Sfx.play(after_sfx, global_position, -2.0, 0.05, after_pitch)
-    if not after_lines.is_empty():
-        Dialogue.shout(after_lines)
+    if after_lines.is_empty() or not _seen or not is_inside_tree():
+        return
+    var loader: SceneLoader = SceneLoader._instance
+    if Dialogue.is_open() or (loader != null and loader.busy):
+        return
+    Dialogue.shout(after_lines)
+    _after_until = Time.get_ticks_msec() + int(Dialogue.SHOUT_SECONDS * 1000.0 * after_lines.size())
+
+
+func _exit_tree() -> void:
+    if Time.get_ticks_msec() < _after_until:
+        Dialogue.stop_shout()
 
 
 # --- Aspecto -------------------------------------------------------------------------------------------------------

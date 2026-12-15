@@ -69,6 +69,13 @@ static func shout(lines: Variant) -> void:
         _instance._shout(lines)
 
 
+## Corta los subtítulos de grito en curso (quien gritó ya no está en la sala).
+static func stop_shout() -> void:
+    if _instance != null and _instance._shout_label != null:
+        _instance._shout_token += 1
+        _instance._shout_label.visible = false
+
+
 static func ask(question: String, options: Array) -> int:
     if _instance == null:
         return -1

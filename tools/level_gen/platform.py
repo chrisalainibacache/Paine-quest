@@ -181,10 +181,11 @@ s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.
 # cruza el andén, baja a la vía y se mete al túnel este. Dice su grito sin bloquear (Dialogue.shout); el cadáver aparece en track_north.
 from roomkit import add_flag_zone, add_runner
 add_flag_zone(s, "ZoneArturo", (-3.0, 1.0, 3.0), (1.6, 2.0, 3.4), "zone:arturo_platform")
-add_runner(s, "Arturo", "office_worker", [(3.0, 0.05, 4.9), (2.6, 0.05, 2.6), (1.0, 0.05, 1.0), (-6.3, 0.05, 1.0), (-6.5, 0.05, 0.5)],
+add_runner(s, "Arturo", "office_worker", [(3.0, 0.05, 4.9), (2.6, 0.05, 2.6), (1.0, 0.05, 1.0), (-6.3, 0.05, 1.0), (-6.55, 0.05, 0.5)],
            ["¡Váyase de aquí, señorita! ¡Vienen por la vía!"], "zone:arturo_platform", "seen:arturo_runs",
            after_sfx="hurt", after_pitch=1.8, after_lines=["Leo: No lo sigas. Ese grito ya no era de él."],
-           cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True, entry_sfx="door", exit_sfx="door_metal")
+           cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True, entry_sfx="door", exit_sfx="door_metal",
+           exit_door="ServicePanel")   # dev-7: la puerta de servicio se ve en cámara; se abre un instante al salir
 
 # --- Puntos de aparición -------------------------------------------------
 s.node("Spawns", "Node3D", ".")

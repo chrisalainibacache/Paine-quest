@@ -43,7 +43,7 @@ def add_flag_zone(s, name, center, size, flag):
 
 
 def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", requires_flag="",
-               cloth=None, briefcase=False, speed=0.0, after_pitch=1.0, entry_sfx="", exit_sfx=""):
+               cloth=None, briefcase=False, speed=0.0, after_pitch=1.0, entry_sfx="", exit_sfx="", exit_door=""):
     """Persona viva que cruza corriendo (levels/kit/fleeing_survivor.gd). Va en «Interactables» para dibujarse en vivo aunque la sala tenga
     fondo prerenderizado. `points`: recorrido en coordenadas de la sala (el último, fuera de cámara). `cloth`: {material: (r, g, b)}."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
@@ -54,6 +54,7 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
     if speed > 0.0: p["speed"] = fmt(float(speed))   # 0 = la del clip de carrera (fleeing_survivor.gd)
     if entry_sfx: p["entry_sfx"] = '"%s"' % entry_sfx
     if exit_sfx: p["exit_sfx"] = '"%s"' % exit_sfx
+    if exit_door: p["exit_door"] = 'NodePath("../%s")' % exit_door   # hoja (pieza viva en Interactables) que se abre al salir
     if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
     if after_sfx: p["after_sfx"] = '"%s"' % after_sfx
     if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
