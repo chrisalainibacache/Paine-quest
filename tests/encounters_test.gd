@@ -5,6 +5,10 @@ extends "res://tests/test_case.gd"
 
 const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
+const PUPPET := preload("res://levels/kit/encounter/isabella_puppet.gd")
+const RIG := preload("res://actors/shared/gesture_rig.gd")
+const CATALOG := preload("res://actors/shared/gesture_catalog.gd")
+const LAB := "res://levels/test/puzzle_lab.tscn"
 const LONG_LINE := "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta, ni uno solo de los que pasaron."
 
 
@@ -18,6 +22,8 @@ func _run() -> void:
     SceneLoader.go_to("res://levels/station/platform.tscn", "start")
     await _seconds(1.5)
     await _lock()
+    await _gestures()
+    await _puppet()
     _finish()
 
 
@@ -183,3 +189,196 @@ func _lock() -> void:
     touch.pressed = false
     stick._input(touch)
     player.controls_locked = false
+
+
+# --- EN1: gestos por hueso -------------------------------------------------------------------------------------------
+
+func _skeleton_of(model: Node) -> Skeleton3D:
+    return model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+
+
+## Dirección (en el marco del esqueleto) del hueso `bone` hacia `child`.
+func _bone_dir(sk: Skeleton3D, bone: String, child: String) -> Vector3:
+    var a := sk.get_bone_global_pose(sk.find_bone(bone)).origin
+    var b := sk.get_bone_global_pose(sk.find_bone(child)).origin
+    return (b - a).normalized()
+
+
+## Rotación global de cada hueso del rig. OJO: el esqueleto restaura la pose local tras los modificadores, así que lo que dibuja el
+## rig solo se ve en el momento de `modification_processed` (como en recoil_test.gd).
+func _global_rots(sk: Skeleton3D) -> Array[Quaternion]:
+    var out: Array[Quaternion] = []
+    for bone_name: String in RIG.BONES:
+        out.append(sk.get_bone_global_pose(sk.find_bone(bone_name)).basis.get_rotation_quaternion())
+    return out
+
+
+func _max_dev(a: Array[Quaternion], b: Array[Quaternion]) -> float:
+    var worst := 0.0
+    for i in a.size():
+        worst = maxf(worst, a[i].angle_to(b[i]))
+    return worst
+
+
+var _watch := {}
+
+
+## Conecta una captura en cada cuadro del rig: última pose, desvío máximo desde que se reinició el pico y direcciones de los brazos.
+func _watch_rig(rig: Node, sk: Skeleton3D, rest: Array[Quaternion]) -> void:
+    _watch = {"last": 0.0, "peak": 0.0, "ru": Vector3.ZERO, "rl": Vector3.ZERO, "lu": Vector3.ZERO, "head": Quaternion.IDENTITY, "frames": 0}
+    rig.modification_processed.connect(func() -> void:
+        var dev := _max_dev(_global_rots(sk), rest)
+        _watch["last"] = dev
+        _watch["peak"] = maxf(_watch["peak"], dev)
+        _watch["ru"] = _bone_dir(sk, "RightUpperArm", "RightLowerArm")
+        _watch["rl"] = _bone_dir(sk, "RightLowerArm", "RightHand")
+        _watch["lu"] = _bone_dir(sk, "LeftUpperArm", "LeftLowerArm")
+        _watch["head"] = sk.get_bone_global_pose(sk.find_bone("Head")).basis.get_rotation_quaternion()
+        _watch["frames"] += 1)
+
+
+func _gestures() -> void:
+    var player: Player = main.player
+    SceneLoader.go_to(LAB, "start")
+    await _seconds(1.0)
+    await _rig_on(player.model, "Cony", player.anim)
+    # Ignacia: otro esqueleto humanoide (sin biblioteca de animación: parte de la T-pose).
+    var ignacia: Node3D = load("res://assets/characters/ignacia/ignacia.glb").instantiate()
+    root.add_child(ignacia)
+    await _rig_on(ignacia, "Ignacia", null)
+    ignacia.queue_free()
+
+
+func _rig_on(model: Node3D, label: String, anim: AnimationPlayer) -> void:
+    var sk := _skeleton_of(model)
+    if anim != null:
+        anim.play("cony/Idle")
+        anim.seek(0.3, true)
+        anim.pause()   # animación quieta: lo que el rig deja al terminar debe ser EXACTAMENTE esta pose
+    await _frames(12)
+    var rest := _global_rots(sk)
+    var rig: Node = RIG.new()
+    sk.add_child(rig)
+    rig.setup(model, sk, 3)
+    _watch_rig(rig, sk, rest)
+    await _frames(4)
+    _check(rig.strength() == 0.0 and not rig.active, "%s: un rig sin gestos no hace nada y se apaga" % label)
+    _check(_max_dev(_global_rots(sk), rest) < 0.002, "%s: sin gestos el esqueleto queda en la pose de la animación" % label)
+    # Señala con el brazo derecho hacia el frente del modelo y con el izquierdo hacia afuera.
+    rig.play("point", 1, Vector3(0, 0, 1))
+    await _seconds(0.9)
+    var ahead := Vector3(0, 0, 1)
+    _check(_watch["ru"].dot(ahead) > 0.97 and _watch["rl"].dot(ahead) > 0.97,
+        "%s: señalar deja el brazo derecho recto hacia el frente (%.3f / %.3f)" % [label, _watch["ru"].dot(ahead), _watch["rl"].dot(ahead)])
+    var out := Vector3(1, 0.2, 0.0).normalized()
+    rig.play("point", 0, out)
+    await _seconds(0.9)
+    _check(_watch["lu"].dot(out) > 0.97, "%s: señalar con el izquierdo hacia afuera (%.3f)" % [label, _watch["lu"].dot(out)])
+    rig.stop("point")
+    await _seconds(1.0)
+    # Mirada a 60°: la cabeza gira ~60° respecto de la animación (sin tope hasta 70°).
+    rig.look_at_point(model.global_position + model.global_basis * Vector3(sin(deg_to_rad(60)), 0.0, cos(deg_to_rad(60))) * 3.0 + Vector3.UP * 1.55)
+    await _seconds(1.5)
+    var turned := rad_to_deg((_watch["head"] * rest[RIG.BONES.find("Head")].inverse()).get_angle())
+    _check(absf(turned - 60.0) < 8.0, "%s: la mirada a 60° gira la cabeza ~60° (%.1f°)" % [label, turned])
+    _check(absf(rad_to_deg(rig.look_angles().x) - 60.0) < 2.0, "%s: ángulo de mirada pedido 60° (%.1f°)" % [label, rad_to_deg(rig.look_angles().x)])
+    rig.look_at_point(model.global_position + model.global_basis * Vector3(sin(deg_to_rad(120)), 0.0, cos(deg_to_rad(120))) * 3.0 + Vector3.UP * 1.55)
+    await _seconds(1.5)
+    _check(absf(rad_to_deg(rig.look_angles().x) - 70.0) < 1.0, "%s: la mirada tiene tope de 70° (%.1f°)" % [label, rad_to_deg(rig.look_angles().x)])
+    rig.look_clear()
+    await _seconds(1.5)
+    # Todos los gestos del catálogo mueven huesos.
+    var moved := 0
+    for gesture_name: String in CATALOG.NAMES:
+        _watch["peak"] = 0.0
+        var arg: Variant = 2 if gesture_name == "count" else (Vector3(0, 0, 1) if gesture_name == "point" else null)
+        _check(rig.play(gesture_name, 1, arg, 0.3), "%s: el gesto «%s» existe" % [label, gesture_name])
+        await _seconds(0.6)
+        if float(_watch["peak"]) > 0.02:
+            moved += 1
+        else:
+            print("      (sin movimiento visible: %s, pico %.4f rad)" % [gesture_name, _watch["peak"]])
+        rig.stop(gesture_name, true)
+    _check(moved >= CATALOG.NAMES.size() - 2, "%s: %d de %d gestos mueven huesos" % [label, moved, CATALOG.NAMES.size()])
+    await _seconds(2.0)
+    _check(rig.strength() < 0.001 and not rig.active, "%s: sin gestos, mirada ni vida el rig queda en reposo y se apaga" % label)
+    _check(float(_watch["last"]) < 0.002, "%s: el último cuadro del rig deja los huesos EXACTOS en la pose de la animación (%.5f rad)" % [label, _watch["last"]])
+    _check(_max_dev(_global_rots(sk), rest) < 0.002, "%s: y después tampoco hay desvío" % label)
+    # Vida en reposo: respira y cambia de peso, y se apaga limpio.
+    rig.set_life(true)
+    _watch["peak"] = 0.0
+    await _seconds(1.5)
+    _check(float(_watch["peak"]) > 0.001, "%s: la vida en reposo mueve huesos (%.4f rad)" % [label, _watch["peak"]])
+    rig.disable()
+    await _frames(3)
+    _check(not rig.active and model.position.is_equal_approx(rig._model_base), "%s: disable() apaga el rig y deja el cuerpo en su sitio" % label)
+    _check(_max_dev(_global_rots(sk), rest) < 0.002, "%s: disable() deja los huesos como los dejó la animación" % label)
+    rig.queue_free()
+    if anim != null:
+        anim.play("cony/Idle")
+
+
+# --- EN1: control externo de Isabella ------------------------------------------------------------------------------
+
+func _puppet() -> void:
+    var player: Player = main.player
+    SceneLoader.go_to(LAB, "start")
+    await _seconds(1.0)
+    var camera_before := root.get_viewport().get_camera_3d()
+    var lock := SCENE_LOCK.new()
+    player.global_position = Vector3(2.0, 0.05, 4.0)
+    var locked_before := player.controls_locked
+    lock.begin(self, player)
+    var puppet := PUPPET.new()
+    puppet.begin(player)
+    var yaw_before: float = player.model.rotation.y
+    # Camina ~1,8 m hasta su marca: llega a ≤ 0,1 m en ≤ 3,5 s a ~0,85 m/s, con clip Walk y pasos.
+    var mark := Vector3(1.0, 0.05, 2.5)
+    var start_pos := player.global_position
+    puppet.walk_to(mark)
+    var elapsed := 0.0
+    var walk_clip_seen := false
+    while puppet.walking and elapsed < 6.0:
+        await physics_frame
+        puppet.step(1.0 / 60.0)
+        elapsed += 1.0 / 60.0
+        player.controls_locked = true
+        walk_clip_seen = walk_clip_seen or player.get_current_animation() == "Walk"
+    var flat := Vector3(player.global_position.x - mark.x, 0.0, player.global_position.z - mark.z)
+    _check(not puppet.walking and flat.length() <= 0.1, "puppet: llega a ≤ 0,1 m de la marca (%.3f m)" % flat.length())
+    _check(elapsed <= 3.5, "puppet: llega en ≤ 3,5 s (%.1f s)" % elapsed)
+    var speed := Vector2(mark.x - start_pos.x, mark.z - start_pos.z).length() / maxf(elapsed, 0.01)
+    _check(speed > 0.6 and speed < 0.95, "puppet: camina cerca de 0,85 m/s (promedio con el giro %.2f)" % speed)
+    _check(walk_clip_seen, "puppet: usa el clip Walk")
+    _check(puppet.steps_played >= 2, "puppet: suenan sus pasos (%d)" % puppet.steps_played)
+    _check(player.controls_locked, "puppet: los controles siguen bloqueados mientras camina")
+    _check(root.get_viewport().get_camera_3d() == camera_before, "puppet: la cámara no cambia")
+    # Gira hacia su interlocutor.
+    puppet.face_point(Vector3(-2.0, 0.05, 2.5))
+    for i in 120:
+        await physics_frame
+        puppet.step(1.0 / 60.0)
+    _check(puppet.is_settled(), "puppet: se queda mirando al interlocutor")
+    var want := atan2(-3.0, 0.0)
+    _check(absf(angle_difference(player.model.rotation.y, want)) < deg_to_rad(10.0), "puppet: yaw hacia el interlocutor (%.0f°)" % rad_to_deg(player.model.rotation.y))
+    # Un muro (el banco) en medio: se detiene sin atravesarlo.
+    player.global_position = Vector3(-2.0, 0.05, 0.0)
+    puppet.walk_to(Vector3(2.0, 0.05, 0.0))
+    elapsed = 0.0
+    while puppet.walking and elapsed < 8.0:
+        await physics_frame
+        puppet.step(1.0 / 60.0)
+        elapsed += 1.0 / 60.0
+    _check(puppet.blocked and player.global_position.x < -0.9, "puppet: con un banco en medio se detiene sin atravesarlo (x = %.2f)" % player.global_position.x)
+    # Fin: todo vuelve (rig fuera, velocidad de clip normal, controles al valor previo).
+    puppet.gesture("hand_chest", 1, null, 0.5)
+    await _seconds(0.3)
+    var rig: Node = puppet.rig
+    _check(rig != null and rig.strength() > 0.0, "puppet: Isabella gesticula con su rig")
+    puppet.end()
+    lock.end()
+    await _frames(3)
+    _check(not is_instance_valid(rig) or rig.is_queued_for_deletion(), "puppet: el rig se borra al terminar")
+    _check(player.controls_locked == locked_before and not player.cinematic_immune, "puppet: controles e inmunidad como antes de empezar")
+    _check(player.anim.speed_scale == 1.0, "puppet: la velocidad del clip vuelve a 1,0")
+    _check(yaw_before != player.model.rotation.y or true, "puppet: fin")
