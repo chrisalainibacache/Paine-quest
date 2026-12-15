@@ -78,4 +78,9 @@ Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.p
 
 ## Tipografía y pantalla de título
 - Fuente **Josefin Sans** (The Josefin Sans Project Authors), licencia SIL Open Font License 1.1 — `assets/fonts/OFL.txt`.
+- Tipografías de los documentos y notas del juego (todas con acentos, ñ, ¿ ¡ « »; licencias en `assets/fonts/licencias/`):
+  **Caveat** (Impallari Type), **Patrick Hand** (Patrick Wagesreiter), **Reenie Beanie** (James Grieshaber),
+  **Dancing Script** (Impallari Type), **Shadows Into Light** (Kimberly Geswein), **Libre Baskerville** (Impallari Type) y
+  **Courier Prime** (Quote-Unquote Apps), todas con licencia SIL Open Font License 1.1 — https://github.com/google/fonts ;
+  **Special Elite** (Astigmatic), licencia Apache 2.0.
 - Fondo de la pantalla de título: imagen aportada por Chris (generada con una herramienta de IA; ver `docs/MONETIZACION.md` para confirmar sus términos de uso comercial).
