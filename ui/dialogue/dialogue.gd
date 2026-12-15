@@ -33,6 +33,8 @@ static var _instance: Dialogue
 @onready var reader_close: Button = $Reader/Close
 
 var _depth := 0
+## Escenas sin pausa (encuentros con franjas): cuentan como «diálogo abierto» para Leo, StoryBeat y el guardado de Android.
+var _holds := 0
 var _paused_before := false
 var _grace := 0.0
 var _asking := false
@@ -60,7 +62,29 @@ func _ready() -> void:
 
 
 static func is_open() -> bool:
+    return _instance != null and (_instance._depth > 0 or _instance._holds > 0)
+
+
+## Diálogo realmente abierto (el árbol está en pausa), sin contar las escenas que solo hacen `hold()`.
+static func is_speaking() -> bool:
     return _instance != null and _instance._depth > 0
+
+
+## Marca «hay una escena en curso» SIN pausar el juego: Leo no habla, los StoryBeat esperan y Android no guarda sesión.
+## Cada `hold()` se cancela con un `release()`; sobrar un release no baja de 0.
+static func hold() -> void:
+    if _instance:
+        _instance._holds += 1
+
+
+static func release() -> void:
+    if _instance and _instance._holds > 0:
+        _instance._holds -= 1
+
+
+## Cuántas escenas sin pausa mantienen abierto el diálogo (pruebas).
+static func holds() -> int:
+    return _instance._holds if _instance else 0
 
 
 static func say(lines: Variant) -> void:

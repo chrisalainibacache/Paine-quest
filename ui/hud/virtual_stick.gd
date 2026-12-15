@@ -9,6 +9,8 @@ const RING_COLOR := Color(0.85, 0.82, 0.75, 0.35)
 const KNOB_COLOR := Color(0.9, 0.86, 0.78, 0.55)
 
 var _touch_index := -1
+## Apagado durante las escenas con franjas: no lee toques y suelta lo que tuviera pulsado.
+var enabled := true
 var _center := Vector2.ZERO
 var _knob := Vector2.ZERO
 var _vector := Vector2.ZERO
@@ -30,7 +32,15 @@ func _exit_tree() -> void:
     _release()
 
 
+func set_enabled(on: bool) -> void:
+    enabled = on
+    if not on:
+        _release()
+
+
 func _input(event: InputEvent) -> void:
+    if not enabled:
+        return
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
         if touch.pressed and _touch_index == -1 and not get_tree().paused and touch.position.x < get_viewport_rect().size.x * 0.5:
