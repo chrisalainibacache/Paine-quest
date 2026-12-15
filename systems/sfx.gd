@@ -23,6 +23,8 @@ const SYNTHETIC_ALIASES := {
     "gate_chain": "locked",
     "heal": "pickup",
     "radio_static": "typewriter",
+    "hit_pistol": "hit", "hit_light": "hit", "hit_heavy": "hit",
+    "head_pistol": "hit", "head_light": "hit", "head_heavy": "hit",
 }
 
 static var _instance: Sfx
@@ -34,6 +36,8 @@ var _players_3d: Array[AudioStreamPlayer3D] = []
 var _players_2d: Array[AudioStreamPlayer] = []
 var _next_3d := 0
 var _next_2d := 0
+## Última variante usada por sonido: nunca suena la misma muestra dos veces seguidas.
+var _last_variant: Dictionary = {}
 
 
 func _ready() -> void:
@@ -84,6 +88,11 @@ static func play(sound: String, at: Variant = null, volume_db: float = 0.0, pitc
     _play_counts[sound] = int(_play_counts.get(sound, 0)) + 1
     if _instance:
         _instance._play(sound, at, volume_db, pitch_jitter, pitch)
+
+
+## Como play(), con variación de tono y de volumen (impactos en carne: tono ±8 %, volumen ±1,5 dB).
+static func play_varied(sound: String, at: Variant = null, volume_db: float = 0.0, pitch_spread := 0.08, volume_spread_db := 1.5) -> void:
+    play(sound, at, volume_db + randf_range(-volume_spread_db, volume_spread_db), pitch_spread)
 
 
 ## Espía determinista para pruebas: cuenta solicitudes aunque falte el reproductor.
@@ -140,7 +149,11 @@ func _stream_for(sound: String) -> AudioStream:
 ## Separa la selección de muestras del fallback para poder probarlo sin borrar assets.
 func _choose_stream(sound: String, variants: Array) -> AudioStream:
     if not variants.is_empty():
-        return variants[randi_range(0, variants.size() - 1)] as AudioStream
+        var pick := randi_range(0, variants.size() - 1)
+        if variants.size() > 1 and pick == int(_last_variant.get(sound, -1)):
+            pick = (pick + randi_range(1, variants.size() - 1)) % variants.size()
+        _last_variant[sound] = pick
+        return variants[pick] as AudioStream
     return _fallback_stream(sound)
 
 

@@ -18,5 +18,6 @@ stagger_chance = 0.45
 muzzle_offset = Vector3(0, 0.106, 0.278)
 flash_scale = 1.0
 sound = "mauser"
+impact = "pistol"
 recoil = 1.1
 recoil_time = 0.22

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pasos por piso, impactos de bala, pistola, quejidos de Isabella y sonidos de Skull (S9).
+"""Pasos por piso, impactos de bala (carne: build_impacts.py), pistola, quejidos de Isabella y sonidos de Skull (S9).
 Todo CC0 de OpenGameArt (ver CREDITS.md). Uso: AUDIO_RAW=/ruta/raw python3 tools/audio/build_foley.py
 Mono, 22,05 kHz, Vorbis. Los .ogg van a assets/audio/sfx/ con el contrato <nombre>_N.ogg.
 Fuentes en AUDIO_RAW (una carpeta por descarga): steps/x, metal/x, mw/x, impact/x, squish/x, gunshots,
@@ -79,12 +79,10 @@ for i, s in enumerate([mud, leaves, lp(resample(mud, 0.85), 2500), lp(leaves, 35
     put("step_dirt_%d" % i, s)
 
 # --- Impactos de bala ---
-meat = [trim(load("impact", "x", "qubodupImpact", "qubodupImpactMeat0%d.ogg" % k)) for k in (1, 2)]
-splat = [trim(load("squish", "x", "impsplat", "impactsplat0%d.mp3.flac" % k)) for k in range(1, 9)]
-# Carne: golpe sordo y húmedo (sin agudos) + chapoteo corto. Reemplaza hit_1..4 (mismo nombre que ya usa el juego).
-for i, (m, f, sp) in enumerate([(0, 0.85, 2), (1, 0.8, 3), (0, 0.72, 4), (1, 0.9, 5)], 1):
-    body = lp(resample(meat[m], f), 1600)
-    put("hit_%d" % i, mix([(body, 0.0, 1.0), (clip(lp(splat[sp], 3000), 0.28), 0.012, 0.7)]), -5.0, 0.06)
+meat = [trim(load("impact", "x", "qubodupImpact", "qubodupImpactMeat0%d.ogg" % k)) for k in (1, 2)]  # solo el golpe de Skull
+# Carne (hit_<clase>_N y head_<clase>_N): síntesis por capas, sin bancos de terceros -> build_impacts.py
+import build_impacts  # noqa: E402
+build_impacts.build()
 stone_i = trim(load("impact", "x", "qubodupImpact", "qubodupImpactStone.ogg"))
 metal_i = trim(load("impact", "x", "qubodupImpact", "qubodupImpactMetal.ogg"))
 mw = lambda n: trim(load("mw", "x", n))

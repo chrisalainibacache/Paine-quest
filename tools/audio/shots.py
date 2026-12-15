@@ -6,6 +6,7 @@ Parte un archivo largo de disparos en disparos sueltos, recorta, normaliza y exp
 Uso (ver tools/audio/README.md): python3 tools/audio/shots.py <comando> ...
 """
 import os
+import shutil
 import subprocess
 import sys
 
@@ -71,8 +72,12 @@ def save_ogg(x: np.ndarray, path: str, quality: float = 3.0) -> int:
     Requiere `oggenc` (paquete vorbis-tools); el codificador interno de ffmpeg solo hace estéreo."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
-    subprocess.run(["oggenc", "-Q", "-q", str(quality), "--raw", "--raw-bits=16", "--raw-chan=1",
-                    "--raw-rate=%d" % RATE, "-o", path, "-"], input=pcm, check=True)
+    if shutil.which("oggenc"):
+        subprocess.run(["oggenc", "-Q", "-q", str(quality), "--raw", "--raw-bits=16", "--raw-chan=1",
+                        "--raw-rate=%d" % RATE, "-o", path, "-"], input=pcm, check=True)
+    else:  # sin vorbis-tools: libvorbis de ffmpeg (también hace mono)
+        subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+                        "-c:a", "libvorbis", "-q:a", str(quality), path], input=pcm, check=True)
     return os.path.getsize(path)
 
 

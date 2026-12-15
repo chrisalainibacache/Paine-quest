@@ -351,7 +351,8 @@ func get_aim_point() -> Vector3:
 
 ## `pellets` > 1: descarga de escopeta, cuántos perdigones le dieron en este disparo (todos juntos, en el mismo cuadro).
 ## `rapid`: arma de ráfaga; solo hace trastabillar cada 3 impactos para que no queden congelados.
-func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_chance: float, pellets := 1, rapid := false) -> void:
+## `impact`: clase del sonido en carne según el arma (WeaponData.impact): pistol, light o heavy.
+func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_chance: float, pellets := 1, rapid := false, impact := "pistol") -> void:
     if state == State.DEAD or state == State.DYING:
         return
     if _stun_extra > 0.0:
@@ -362,7 +363,8 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
     _last_damage = damage
     BloodBurst.spurt(get_parent(), hit_point, hit_point - from_position, hit_point.y - global_position.y > 1.45)  # chorro del pool de la sala (Z12)
     InfectedGore.wound(self, hit_point, from_position)  # GORE: herida en el cuerpo donde pegó el tiro
-    Sfx.play("hit", hit_point, -2.0)
+    var head_shot := hit_point.y - global_position.y > 1.45 and state not in [State.LYING, State.RISING]
+    Sfx.play_varied(("head_" if head_shot else "hit_") + impact, hit_point, -2.0)   # capas de carne; la cabeza suma el chasquido de hueso
     if health <= 0:
         _die()
         return

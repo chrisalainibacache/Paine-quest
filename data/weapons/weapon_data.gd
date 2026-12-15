@@ -47,6 +47,10 @@ extends Resource
 @export var flash_scale: float = 1.0
 ## Sonido del disparo (ver systems/sfx.gd).
 @export var sound: String = "shot"
+## Clase del impacto en carne: "pistol" (seco y corto), "light" (subfusil/fusil, rápido) o "heavy" (escopeta, grave).
+## Suenan hit_<clase>_N (cuerpo) y head_<clase>_N (cabeza); ver tools/audio/build_impacts.py.
+@export_enum("pistol", "light", "heavy") var impact: String = "pistol"
+
 @export_group("Culatazo")
 ## Fuerza del retroceso visible en Isabella (1 = pistola media; ver actors/player/recoil_kick.gd).
 @export_range(0.0, 4.0) var recoil: float = 1.0
