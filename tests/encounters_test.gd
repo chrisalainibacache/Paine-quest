@@ -8,7 +8,10 @@ const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
 const PUPPET := preload("res://levels/kit/encounter/isabella_puppet.gd")
 const RIG := preload("res://actors/shared/gesture_rig.gd")
 const CATALOG := preload("res://actors/shared/gesture_catalog.gd")
+const DIRECTOR := preload("res://levels/kit/encounter/encounter_director.gd")
 const LAB := "res://levels/test/puzzle_lab.tscn"
+const ENC_LAB := "res://levels/test/encounter_lab.tscn"
+const INFECTED := "res://actors/enemies/infected.tscn"
 const LONG_LINE := "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta, ni uno solo de los que pasaron."
 
 
@@ -24,6 +27,7 @@ func _run() -> void:
     await _lock()
     await _gestures()
     await _puppet()
+    await _encounter()
     _finish()
 
 
@@ -382,3 +386,206 @@ func _puppet() -> void:
     _check(player.controls_locked == locked_before and not player.cinematic_immune, "puppet: controles e inmunidad como antes de empezar")
     _check(player.anim.speed_scale == 1.0, "puppet: la velocidad del clip vuelve a 1,0")
     _check(yaw_before != player.model.rotation.y or true, "puppet: fin")
+
+
+# --- EN2: personaje + director -------------------------------------------------------------------------------------------
+
+func _director() -> Node:
+    return main.room.get_node("Interactables/Arturo")
+
+
+## Carga la sala de encuentros con el director activo y devuelve el director.
+func _load_lab() -> Node:
+    DIRECTOR.enabled = true
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.6)
+    return _director()
+
+
+func _lab_state_ok(label: String) -> void:
+    var player: Player = main.player
+    var hud := _hud()
+    var stick: Control = hud.get_node_or_null("VirtualStick") if hud != null else null
+    _check(not player.controls_locked and not player.cinematic_immune, label + ": controles e inmunidad restaurados")
+    _check(hud != null and hud.visible, label + ": HUD visible")
+    _check(stick == null or stick.get("enabled") == true, label + ": stick vuelve a leer toques")
+    _check(Dialogue.holds() == 0 and not Dialogue.is_open(), label + ": sin diálogo abierto")
+    _check(get_first_node_in_group("letterbox") == null or (get_first_node_in_group("letterbox") as Node).is_queued_for_deletion() or (get_first_node_in_group("letterbox") as Node).is_closed(), label + ": franjas fuera")
+    _check(not paused, label + ": juego sin pausa")
+
+
+## Distancia horizontal más corta de un punto a un recorrido (para comprobar marcas).
+func _blocked(from: Vector3, to: Vector3, space: PhysicsDirectSpaceState3D) -> bool:
+    var shape := CapsuleShape3D.new()
+    shape.radius = 0.3
+    shape.height = 1.7
+    var params := PhysicsShapeQueryParameters3D.new()
+    params.shape = shape
+    params.collision_mask = 1
+    var steps := int(from.distance_to(to) / 0.1) + 1
+    for i in steps + 1:
+        params.transform = Transform3D(Basis.IDENTITY, from.lerp(to, float(i) / steps) + Vector3.UP * 0.95)
+        if not space.intersect_shape(params, 1).is_empty():
+            return true
+    return false
+
+
+## Punto en coordenadas de pantalla normalizadas (−1..1) para una relación de aspecto dada (fov vertical fijo).
+func _ndc(cam: Camera3D, point: Vector3, aspect: float) -> Vector2:
+    var local := cam.global_transform.affine_inverse() * point
+    var h := tan(deg_to_rad(cam.fov) * 0.5)
+    return Vector2(local.x / (-local.z * h * aspect), local.y / (-local.z * h))
+
+
+func _encounter() -> void:
+    var player: Player = main.player
+    var d := await _load_lab()
+    _check(d != null and d.state == DIRECTOR.State.WAITING, "encuentro: el director espera al cargar la sala")
+    # Geometría: ningún recorrido cruza una pared ni mueble; entrada/salida fuera de cuadro; marcas dentro.
+    var space: PhysicsDirectSpaceState3D = main.room.get_world_3d().direct_space_state
+    var stage: Camera3D = root.get_viewport().get_camera_3d()
+    var path: PackedVector3Array = d.entry_path
+    var walls := 0
+    for i in range(1, path.size()):
+        if _blocked(d.to_global(path[i - 1]), d.to_global(path[i]), space):
+            walls += 1
+    _check(walls == 0, "encuentro: el recorrido de la persona no cruza ningún sólido")
+    var mark: Vector3 = d.isabella_mark
+    _check(not _blocked(d.to_global(mark), d.to_global(mark) + Vector3.UP * 0.01, space), "encuentro: la marca de Isabella no está dentro de un sólido")
+    _check(not _blocked(player.global_position, d.to_global(mark), space), "encuentro: Isabella llega a su marca sin cruzar sólidos")
+    var gap: float = Vector2(mark.x - path[path.size() - 1].x, mark.z - path[path.size() - 1].z).length()
+    _check(gap > 1.4 and gap < 2.4, "encuentro: marcas a distancia de conversación (%.2f m)" % gap)
+    _check(absf(_ndc(stage, d.to_global(path[0] + Vector3.UP * 0.9), 20.0 / 9.0).x) > 1.0, "encuentro: la persona aparece fuera de cámara (también en 20:9)")
+    var last: Vector3 = d.exit_path[d.exit_path.size() - 1] if not d.exit_path.is_empty() else path[0]
+    _check(absf(_ndc(stage, d.to_global(last + Vector3.UP * 0.9), 20.0 / 9.0).x) > 1.0, "encuentro: la salida termina fuera de cámara")
+    for p: Vector3 in [d.to_global(mark), d.to_global(path[path.size() - 1])]:
+        var head := _ndc(stage, p + Vector3.UP * 1.75, 16.0 / 9.0)
+        var feet := _ndc(stage, p, 16.0 / 9.0)
+        _check(maxf(maxf(absf(head.x), absf(head.y)), maxf(absf(feet.x), absf(feet.y))) < 0.95, "encuentro: cabeza y pies de la marca dentro de cuadro")
+    # Escena completa acelerada.
+    var camera := root.get_viewport().get_camera_3d()
+    var bars_max := 0.0
+    var locked_seen := true
+    var hud_hidden := true
+    var no_pause := true
+    var flag_early := false
+    var camera_same := true
+    var inside_solid := 0
+    Engine.time_scale = 4.0
+    var t := 0.0
+    while d.state != DIRECTOR.State.DONE and t < 60.0:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+        if d.state >= DIRECTOR.State.ARMING and d.state <= DIRECTOR.State.LEAVING:
+            var lb := get_first_node_in_group("letterbox")
+            if lb != null:
+                bars_max = maxf(bars_max, lb.amount())
+            locked_seen = locked_seen and player.controls_locked and Dialogue.holds() > 0
+            hud_hidden = hud_hidden and not _hud().visible
+            no_pause = no_pause and not paused
+            camera_same = camera_same and root.get_viewport().get_camera_3d() == camera
+            if d.state < DIRECTOR.State.LEAVING and GameState.has_flag("met:arturo_lab"):
+                flag_early = true
+            if d.actor != null and d.actor.visible and _blocked(d.actor.global_position, d.actor.global_position + Vector3.UP * 0.01, space):
+                inside_solid += 1
+    Engine.time_scale = 1.0
+    var order: Array = d.history
+    var expect: Array[int] = [DIRECTOR.State.WAITING, DIRECTOR.State.ARMING, DIRECTOR.State.ARRIVING, DIRECTOR.State.STOPPING,
+        DIRECTOR.State.TALKING, DIRECTOR.State.LEAVING, DIRECTOR.State.CLEANUP, DIRECTOR.State.DONE]
+    _check(order == expect, "escena: estados en orden %s" % str(order))
+    _check(bars_max > 0.99, "escena: las franjas llegan al 100 %% (%.2f)" % bars_max)
+    _check(locked_seen and hud_hidden, "escena: controles bloqueados, HUD oculto y diálogo abierto mientras dura")
+    _check(no_pause, "escena: el árbol nunca se pausa")
+    _check(camera_same, "escena: la cámara no cambia")
+    _check(not flag_early, "escena: la marca de «una sola vez» no existe antes de la salida")
+    _check(inside_solid == 0, "escena: la persona nunca está dentro de un sólido")
+    _check(GameState.has_flag("met:arturo_lab") and "met:arturo_lab" in str(GameState.to_data()), "escena: marca puesta y guardada")
+    _check(d.actor == null, "escena: la persona se borra al terminar")
+    await _seconds(0.6)
+    _lab_state_ok("escena")
+    _check(get_first_node_in_group("letterbox") == null, "escena: las franjas se borran")
+    # Recarga de la sala: la escena no se repite.
+    DIRECTOR.enabled = true
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.8)
+    d = _director()
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "una sola vez: al volver a la sala no se arma ni hay modelo")
+    # Con un infectado vivo no empieza; al morir sí.
+    GameState.flags.erase("met:arturo_lab")
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.5)
+    d = _director()
+    var enemy: Node3D = (load(INFECTED) as PackedScene).instantiate()
+    main.room.add_child(enemy)
+    enemy.global_position = Vector3(-5.0, 0.05, -3.0)
+    await _seconds(2.5)
+    _check(d.state == DIRECTOR.State.WAITING, "guardas: con un infectado vivo la escena no empieza")
+    enemy.queue_free()
+    await _seconds(2.2)
+    _check(d.state != DIRECTOR.State.WAITING, "guardas: sin infectados la escena empieza")
+    d.abort()
+    await _seconds(0.6)
+    _check(d.state == DIRECTOR.State.DONE and not GameState.has_flag("met:arturo_lab"), "abortar antes de la salida no marca la escena como vista")
+    _lab_state_ok("aborto")
+    # interaction.busy impide empezar.
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.5)
+    d = _director()
+    player.interaction.busy = true
+    await _seconds(2.0)
+    _check(d.state == DIRECTOR.State.WAITING, "guardas: con una interacción en curso no empieza")
+    player.interaction.busy = false
+    # Toque durante la escena: no salta nada. Carga de otra sala a mitad: restaura todo.
+    await _seconds(2.0)
+    Engine.time_scale = 3.0
+    var guard := 0.0
+    while d.state != DIRECTOR.State.TALKING and guard < 40.0:
+        await physics_frame
+        guard += 1.0 / 60.0
+    Engine.time_scale = 1.0
+    _check(d.state == DIRECTOR.State.TALKING, "aborto: llega a TALKING")
+    var line_before: int = d._line
+    for action in [&"interact", &"fire", &"ui_accept"]:
+        Input.action_press(action)
+        await _frames(2)
+        Input.action_release(action)
+    var tap := InputEventScreenTouch.new()
+    tap.pressed = true
+    tap.position = Vector2(600, 300)
+    Input.parse_input_event(tap)
+    await _frames(3)
+    _check(d._line >= line_before and d.state == DIRECTOR.State.TALKING, "escena: tocar o pulsar no la salta")
+    Dialogue.say(["Leo: Miau."])
+    await _seconds(0.3)
+    _check(d.state == DIRECTOR.State.TALKING, "escena: un diálogo con pausa en medio la deja esperando")
+    Dialogue.advance()
+    await _close_dialogues()
+    var ended := [false]
+    d.finished.connect(func(_completed: bool) -> void: ended[0] = true)
+    SceneLoader.go_to("res://levels/station/waiting_room.tscn", "from_platform")
+    await _seconds(1.0)
+    _check(ended[0] and not GameState.has_flag("met:arturo_lab"), "aborto: cambiar de sala a mitad deja la escena sin marcar")
+    _lab_state_ok("cambio de sala")
+    # Muerte del jugador a mitad.
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.5)
+    d = _director()
+    Engine.time_scale = 3.0
+    guard = 0.0
+    while d.state < DIRECTOR.State.ARRIVING and guard < 30.0:
+        await physics_frame
+        guard += 1.0 / 60.0
+    Engine.time_scale = 1.0
+    d.abort()
+    await _seconds(0.6)
+    _lab_state_ok("abortar en llegada")
+    _check(d.actor == null and d.state == DIRECTOR.State.DONE, "aborto: sin persona y en DONE")
+    # forbid_flag: no ocurre y se anota.
+    GameState.set_flag("forbid_test")
+    SceneLoader.go_to(ENC_LAB, "start")
+    await _seconds(0.4)
+    d = _director()
+    d.forbid_flag = "forbid_test"
+    await _seconds(1.0)
+    _check(d.state == DIRECTOR.State.DONE and GameState.has_flag("encounter_skipped:arturo_lab") and GameState.has_flag("met:arturo_lab"), "forbid_flag: la escena se omite y queda anotado")
+    DIRECTOR.enabled = false

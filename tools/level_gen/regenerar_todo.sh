@@ -10,7 +10,7 @@ for s in train_props station_props props props2 props3 items food ammo_items bui
          data_maestranza maestranza_acceso maestranza_guardia patio_herramientas maestranza_oficina maestranza_enfermeria maestranza_vestuario maestranza_pasillo_cuarentena maestranza_cuarentena_tomas \
          maestranza_taller maestranza_cuarto_herramientas maestranza_fosa maestranza_puesto_sanitario patio_maniobras zone_maestranza \
          data_nos nos_atrio nos_laboratorio_humedo nos_archivo nos_sala_muestras nos_enfermeria nos_quirofano nos_mortuorio nos_camara_fria nos_celdas nos_control_contencion nos_transferencia nos_anden_vagon nos_pasillo_tecnico nos_preaislamiento nos_sala_aislamiento zone_nos \
-         title chapter_end inventory creature_door puzzle_lab skull_arena; do
+         title chapter_end inventory creature_door puzzle_lab encounter_lab skull_arena; do
     python3 "tools/level_gen/$s.py" > /dev/null
 done
 echo "regenerado"

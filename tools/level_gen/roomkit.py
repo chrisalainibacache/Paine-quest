@@ -70,6 +70,37 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
     s.node(name, "Node3D", "Interactables", **p)
 
 
+def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, actor_cues=(), isabella_cues=(), exit_path=(),
+                  arrive_cue="", leave_cue="", cloth=None, briefcase=False, trigger_flag="", requires_flag="", forbid_flag="", skip_if_flag="",
+                  once_flag="", delay=1.0, walk_speed=1.0, exit_speed=1.0, exit_clip="Walk", door_sfx="door", close_sfx="door_close"):
+    """Escena de encuentro con una persona viva (levels/kit/encounter/encounter_director.gd, ver docs/PLAN_ENCUENTROS.md). Coordenadas de la sala.
+    `entry_path`: primer punto = donde aparece (fuera de cámara, junto a la puerta), último = donde se detiene. `exit_path`: vacío = el de entrada al revés.
+    `lines` ("Nombre: texto") con su duración en `seconds`; `actor_cues` / `isabella_cues`: un gesto por línea ("nombre@lado:arg;look=player;point=x,y,z@lado")."""
+    q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+    arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
+    pts = lambda ps: "PackedVector3Array(%s)" % ", ".join(", ".join(fmt(float(c)) for c in pt) for pt in ps)
+    p = {"script": s.res("res://levels/kit/encounter/encounter_director.gd", "Script"), "id": '"%s"' % enc_id, "kind": '"%s"' % kind,
+         "entry_path": pts(entry_path), "isabella_mark": v3(isabella_mark), "lines": arr(lines),
+         "seconds": "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in seconds), "door_pos": v3(door_pos)}
+    if exit_path: p["exit_path"] = pts(exit_path)
+    if actor_cues: p["actor_cues"] = arr(actor_cues)
+    if isabella_cues: p["isabella_cues"] = arr(isabella_cues)
+    for key, value in (("arrive_cue", arrive_cue), ("leave_cue", leave_cue), ("trigger_flag", trigger_flag), ("requires_flag", requires_flag),
+                       ("forbid_flag", forbid_flag), ("skip_if_flag", skip_if_flag), ("once_flag", once_flag)):
+        if value: p[key] = '"%s"' % value
+    if exit_clip != "Walk": p["exit_clip"] = '"%s"' % exit_clip
+    if door_sfx != "door": p["door_sfx"] = '"%s"' % door_sfx
+    if close_sfx != "door_close": p["close_sfx"] = '"%s"' % close_sfx
+    if briefcase: p["briefcase"] = "true"
+    if delay != 1.0: p["delay"] = fmt(float(delay))
+    if walk_speed != 1.0: p["walk_speed"] = fmt(float(walk_speed))
+    if exit_speed != 1.0: p["exit_speed"] = fmt(float(exit_speed))
+    if cloth:
+        p["cloth_names"] = arr(list(cloth.keys()))
+        p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
+    s.node(name, "Node3D", "Interactables", **p)
+
+
 class Kit:
     def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
         self.s = Scene()
@@ -475,6 +506,11 @@ class Kit:
         que no bloquean) y desaparece en el último punto (fuera de cámara). Ver add_runner para requires_flag, cloth, briefcase, speed, entry_sfx / exit_sfx (sonido de la puerta por donde entra y sale)."""
         self.group("Interactables")
         add_runner(self.s, name, kind, points, lines, trigger_flag, once_flag, after_sfx, after_lines, chaser_flag, **extra)
+
+    def encounter(self, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra):
+        """Escena de encuentro con una persona viva y franjas de cine (add_encounter). Va en Interactables (se dibuja en vivo)."""
+        self.group("Interactables")
+        add_encounter(self.s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra)
 
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)

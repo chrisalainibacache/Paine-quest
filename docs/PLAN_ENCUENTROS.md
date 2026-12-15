@@ -422,3 +422,21 @@ volver: la escena sigue. 4) Guardar en la casa de cambios después de E3, cargar
 6. **E1 al terminar la intro del andén (no al cruzar una zona).** Recomiendo **sí**: asegura que nadie se la pierda y que no haya
    infectados (todavía no hay pistola). Y el ferroviario del convoy cambia a otro modelo (overol naranjo) para que no tenga la cara
    de la muchacha.
+
+---
+
+## Notas de avance: EN0–EN2 (agente Sonnet)
+
+**Hecho**
+- **EN0** (`575f194`): `ui/cinematic/letterbox.gd` (franjas 12 %, 0,25 s, subtítulo en la franja, zona segura), `Dialogue.hold/release` (abierto sin pausa; `is_speaking()` solo para diálogo real), `VirtualStick.set_enabled`, `levels/kit/encounter/scene_lock.gd` (bloquea controles/HUD/stick, congela enemigos con `CinematicGuard`, restaura todo; idempotente).
+- **EN1** (`089b183`): `actors/shared/gesture_rig.gd` + `gesture_catalog.gd` (23 gestos, mirada repartida 20/30/50 % pecho/cuello/cabeza, vida en reposo) e `isabella_puppet.gd` (camina a 0,85 m/s con Walk/Idle, pasos, giro, sin tocar `player.gd`). `tools/capture_gestures.gd` genera la hoja de contacto.
+- **EN2**: `encounter_actor.gd`, `encounter_director.gd`, `civilian_look.gd` (extraído de `fleeing_survivor.gd` sin cambiar su comportamiento), `roomkit.Kit.encounter(...)`, sala `levels/test/encounter_lab.tscn` (generada por `encounter_lab.py`), `tools/capture_encounter.gd`. Tests en `tests/encounters_test.gd` (184 comprobaciones, 0 fallas).
+
+**Valores**: franjas 0,12 / 0,25 s; Isabella 0,85 m/s; persona 1,0 m/s; tope de llegada 15 s, de detención 1,5 s; margen final de línea 0,5 s.
+Velocidad natural de clip medida (`measure_stride.gd`): Walk mujer 0,73, enfermera 0,74, oficinista 0,77, preso 0,78, soldado 0,79, bruto 0,90, Cony 0,85 m/s; Jog_Fwd 2,16–2,65 m/s.
+
+**Desvíos del plan**: estado `STOPPING` en vez de SETTLING; no hay estado AFTER; la sala de prueba es nueva (`encounter_lab`), no `puzzle_lab`; pasos manuales (cada medio ciclo de Walk); los tests del rig leen la pose en `modification_processed` porque Godot restaura la pose local tras los modificadores; el director se apaga en las pruebas (`DIRECTOR.enabled = false` en `test_case.gd`) salvo en `encounters_test`.
+
+**Falta**: EN3 (Arturo real en el andén), EN4 (muchacha), EN5 (convoy ferroviario con overol naranjo), EN6–EN7 (pulido, captura final en las salas reales, APK).
+
+**Revisar en el teléfono** (sala de prueba o escenas reales cuando existan): que las franjas no tapen la zona táctil ni la muesca; que Isabella caminando sola no se vea rara; que el subtítulo se lea; que los toques durante la escena no hagan nada; que al terminar vuelvan stick, HUD y controles; que el consumo no baje de 30 fps.

@@ -755,3 +755,9 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
   turnos y manual en la cabina de señales...), con su texto de botón (LEER LIBRO, LEER AGENDA...).
 - Rendimiento: la letra se precarga una vez; abrir un documento solo asigna recursos que ya existen. Texto largo con scroll táctil.
 - Se regenera con `tools/level_gen/data_documents.py` (caps. 1 a 3; presentación en `doc_presentation.py`), `data_maestranza.py` y `data_nos.py`; los objetos 3D con `doc_props.py`.
+
+## Escenas de encuentro con franjas (2026-12-15, EN0–EN2)
+- Las conversaciones con gente viva (Arturo, la muchacha) son **escenas con franjas negras** (12 % arriba y abajo, 0,25 s): el subtítulo va dentro de la franja inferior, sin tapar caras. El juego **no se pausa**; controles, HUD y stick quedan bloqueados y todo se restaura al terminar o abortar.
+- **No se pueden saltar** (decisión de Chris): el texto avanza por tiempo. Solo se aborta por seguridad (cambio de sala, muerte, carga).
+- Isabella camina sola a su marca (0,85 m/s) y la persona entra (~1 m/s) y sale por una puerta **fuera de cámara**: solo se oye abrir y cerrar. La cámara fija de la sala no cambia.
+- No empieza con un infectado vivo en la sala. La marca de «ya visto» se pone al **empezar la salida** y se guarda en la partida.

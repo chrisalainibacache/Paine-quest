@@ -74,6 +74,11 @@ func look_at_point(point: Vector3) -> void:
         rig.look_at_point(point)
 
 
+func look_clear() -> void:
+    if rig != null:
+        rig.look_clear()
+
+
 func gesture(gesture_name: String, side: int = 1, arg: Variant = null, hold: float = NAN) -> void:
     if rig != null:
         rig.play(gesture_name, side, arg, hold)
