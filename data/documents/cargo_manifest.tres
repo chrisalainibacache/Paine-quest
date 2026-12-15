@@ -6,4 +6,8 @@
 script = ExtResource("1_data")
 id = "cargo_manifest"
 title = "Manifiesto de carga"
-pages = PackedStringArray("D-16008 / CARGA DE SERVICIO. Munición de servicio para el destacamento de Buin y cartuchos de caza decomisados.", "Revisión pendiente: la carga va en la estiba alta del galpón, junto a la pasarela. Retirar antes del próximo servicio.")
+pages = PackedStringArray("D-16008 / CARGA DE SERVICIO. Munición de servicio para el destacamento de Buin y cartuchos de caza decomisados.", "Revisión pendiente: la carga va en la estiba alta del galpón, junto a la pasarela. Retirar antes del [s]último[/s] próximo servicio.")
+style = "form"
+header = "EFE · Manifiesto de carga\nGalpón de Paine"
+footer = "PENDIENTE"
+dated = false

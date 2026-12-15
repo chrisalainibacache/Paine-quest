@@ -6,4 +6,7 @@
 script = ExtResource("1_data")
 id = "platform_note"
 title = "Nota arrugada"
-pages = PackedStringArray("Viernes, 7:50. El de las 6:30 nunca llegó a Alameda; mi hermano lo espera allá y nadie le contesta. Dicen que hubo un accidente antes de Linderos. El jefe dice que esperemos adentro.", "Hay un hombre tirado en el andén. Dicen que está curado. No se mueve, pero cuando pasé me siguió con los ojos. No se le acerquen.")
+pages = PackedStringArray("El de las 6:30 nunca llegó a Alameda. Mi hermano lo espera allá y [s]no contesta[/s] nadie le contesta. Dicen que hubo un accidente antes de Linderos. [font_size=30]El jefe dice que esperemos adentro.[/font_size]", "Hay un hombre tirado en el andén. Dicen que está [s]dormido[/s] curado. No se mueve, pero cuando pasé me siguió con los ojos. [i]No se le acerquen.[/i]")
+style = "crumpled"
+hand = "apurada"
+dated = false

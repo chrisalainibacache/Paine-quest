@@ -6,4 +6,6 @@
 script = ExtResource("1_data")
 id = "station_safe_note"
 title = "Papelito de Rosa"
-pages = PackedStringArray("Raúl: la pistola y el arma larga de don Héctor quedaron en el escritorio. Las balas que sobraron, en su casillero del pasillo, el H. SOTO. El candado tiene la hora que usted dijo, la de los pasajeros del 6:30: está en el libro, y el reloj de la sala se paró ahí mismo. No se le olvide, que lo conozco.\n\n— Rosa")
+pages = PackedStringArray("Raúl: [s]las balas[/s] la pistola y el arma larga de don Héctor quedaron en el escritorio. Las balas que sobraron, en su casillero del pasillo, el H. SOTO. El candado tiene la hora que usted dijo, la de los pasajeros del 6:30: está en el libro, y el reloj de la sala se paró ahí mismo. No se le olvide, que lo conozco.\n\n— Rosa")
+style = "sticky"
+dated = false

@@ -18,6 +18,13 @@ for f in platform waiting_room ticket_office service_corridor storeroom south_pl
   huecos, capítulo completable) y revisar con `tools/capture_rooms.gd`.
 
 
+## Documentos y notas
+
+- `data_documents.py` (caps. 1 a 3), `data_maestranza.py` y `data_nos.py` escriben `data/documents/*.tres`; el tipo de papel, la letra y el encabezado de cada uno
+  están en `doc_presentation.py` (catálogo de estilos en `ui/reader/document_styles.gd`).
+- `doc_props.py` genera los objetos 3D (`levels/kit/items/doc_*.tscn`); en una sala, `k.note(..., kind="ledger")` elige el objeto y el texto del botón.
+- `document_view.py` genera `ui/reader/document_view.tscn` (el papel del lector). Capturas: `tools/capture_document_styles.gd` (con xvfb).
+
 ## Sala segura de puzzles P12
 
 La sala no forma parte de ningún capítulo. Se puede abrir con el lanzador de prueba

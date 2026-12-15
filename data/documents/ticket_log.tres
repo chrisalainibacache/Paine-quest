@@ -6,4 +6,7 @@
 script = ExtResource("1_data")
 id = "ticket_log"
 title = "Libro de la boletería"
-pages = PackedStringArray("6:55 — Se cortó la luz dos minutos; volvió sola.\n\n7:05 — Llamaron de Buin: el 6:30 no ha pasado.\n\n7:12 — Volvieron pasajeros del 6:30 por la vía; uno mordió a otro en el andén. Don Héctor le disparó seis veces y seguía caminando.", "7:20 — Don Héctor tiene el brazo herido. Lo llevamos a la bodega; dice que tiene frío, le hice un té.\n\n7:40 — Ya no contesta por la puerta. Dejé su pistola, su arma larga y las balas aquí, en el escritorio: yo no sé disparar.\n\n— Rosa, boletería")
+pages = PackedStringArray("6:55 — Se cortó la luz 2 min. Volvió sola.\n\n7:05 — Llamaron de Buin: el 6:30 no ha pasado.\n\n7:12 — Volvieron pasajeros del 6:30 por la vía. Uno mordió a otro en el andén. Don Héctor le disparó seis veces y seguía caminando.", "7:20 — Don Héctor con el brazo [s]roto[/s] herido. Lo llevamos a la bodega. Dice que tiene frío; le hice un té.\n\n7:40 — Ya no contesta por la puerta. Dejé su pistola, su arma larga y las balas aquí, en el escritorio. Yo no sé disparar.\n\n— Rosa, boletería")
+style = "ledger"
+hand = "molde"
+header = "HORA|ANOTACIÓN"

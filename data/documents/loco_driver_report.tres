@@ -6,4 +6,7 @@
 script = ExtResource("1_data")
 id = "loco_driver_report"
 title = "Parte del maquinista"
-pages = PackedStringArray("Parte, 6:52: la cañería del estanque se cortó con el choque y el petróleo prendió la locomotora. Cerré las válvulas antes de bajar. Llamé por radio tres veces. Nadie respondió.\n\n— J. M.")
+pages = PackedStringArray("La cañería del estanque se cortó con el choque, 6:52, y el petróleo prendió la locomotora. Cerré las válvulas antes de bajar. Llamé por radio tres veces. Nadie respondió.\n\n— J. M.")
+style = "form_hand"
+header = "EFE · Parte de novedades\nLocomotora D-16008"
+dated = false
