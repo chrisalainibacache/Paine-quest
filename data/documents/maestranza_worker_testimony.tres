@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "maestranza_worker_testimony"
 title = "Testimonio de un operario"
 pages = PackedStringArray("Testimonio de un operario (anotado por Paz, sábado 15:40). «La vi al fondo, detrás del vidrio. Pelo gris recogido, chaqueta verde oliva. No parecía perdida: miraba como si esperara a alguien. Cuando el infectado salió, se apartó para dejarla pasar. Me escondí antes de verle la cara.»")
+style = "spiral"
+hand = "molde"

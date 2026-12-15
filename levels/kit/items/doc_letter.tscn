@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.85, 0.8, 0.68, 1)
+roughness = 0.85
+metallic = 0
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.22, 0.006, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.94, 0.92, 0.85, 1)
+roughness = 0.85
+metallic = 0
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.18, 0.003, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.2, 0.25, 0.45, 1)
+roughness = 0.85
+metallic = 0
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.14, 0.0034, 0.02)
+
+[node name="Paper" type="Node3D"]
+
+[node name="Envelope" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.003, 0.05)
+mesh = SubResource("BoxMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+rotation = Vector3(0, -0.15, 0)
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+position = Vector3(-0.01, 0.0085, -0.02)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_3")
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Letterhead" type="MeshInstance3D" parent="."]
+position = Vector3(-0.01, 0.0095, -0.115)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_5")
+rotation = Vector3(0, 0.1, 0)

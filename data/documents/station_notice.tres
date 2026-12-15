@@ -6,4 +6,8 @@
 script = ExtResource("1_data")
 id = "station_notice"
 title = "Aviso de la estación"
-pages = PackedStringArray("AVISO A LOS PASAJEROS\n\nPor emergencia sanitaria se suspenden los servicios a Santiago. Se ruega no abandonar la estación. Esta noche pasará un tren de evacuación.\n\n— Jefatura de Estación Paine", "(A mano, abajo:)\n\nSon las once. No viene ningún tren: cerraron la línea en Buin, lo dijo la radio. La pistola del guardia quedó en la boletería, y la llave de la reja de la rampa, en la bodega, al fondo del pasillo de servicio. Cuídense.\n\n— Rosa")
+pages = PackedStringArray("AVISO A LOS PASAJEROS\n\nPor emergencia sanitaria se suspenden los servicios a Santiago. Se ruega no abandonar la estación. Esta noche pasará un tren de evacuación.\n\n— Jefatura de Estación Paine", "Son las once, [s]el tren va atrasado[/s] y no viene ningún tren: cerraron la línea en Buin, lo dijo la radio. La pistola del guardia quedó en la boletería y la llave de la reja de la rampa, en la bodega, al fondo del pasillo de servicio. Cuídense.\n\n— Rosa")
+style = "form"
+page_styles = PackedStringArray("form", "form_hand")
+header = "EFE · Estación Paine\nJefatura de Estación"
+dated = false

@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/typewriter.gd" id="12_typewriter"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="13_note"]
 [ext_resource type="Resource" path="res://data/documents/loco_driver_report.tres" id="14_loco_driver_"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="15_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_form.tscn" id="15_doc_form"]
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="16_soot"]
 [ext_resource type="Resource" path="res://data/puzzles/cap2_loco_cache.tres" id="17_cap2_loco_ca"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="18_container"]
@@ -531,9 +531,11 @@ position = Vector3(2.9, 2.1, -2.6)
 script = ExtResource("13_note")
 document = ExtResource("14_loco_driver_")
 reach = 1.4
+prompt = "LEER PARTE"
 
-[node name="Paper" parent="Interactables/MaintenanceNote" instance=ExtResource("15_paper")]
+[node name="Paper" parent="Interactables/MaintenanceNote" instance=ExtResource("15_doc_form")]
 rotation = Vector3(0, 0.3, 0)
+scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="Furniture" type="Node3D" parent="."]
 

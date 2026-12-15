@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "nos_registro_rosa"
 title = "Registro de personal (audio)"
 pages = PackedStringArray("Registro de personal: Rosa C. — Boletería de Paine. Último turno confirmado: viernes, 23:00. El archivo la clasifica como «sujeto con vínculo directo». La infección no avanzó. Esperó.")
+style = "form"
+header = "Centro de Nos"

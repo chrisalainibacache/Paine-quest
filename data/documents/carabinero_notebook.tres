@@ -6,4 +6,7 @@
 script = ExtResource("1_data")
 id = "carabinero_notebook"
 title = "Libreta del cabo Fuentes"
-pages = PackedStringArray("Viernes, 6:50. Llamado del tren 6:30: incidente en el coche 3. Salimos de Buin a pie por la vía, mi sargento Rojas y yo. Tren volcado en el desvío, antes de Linderos; nos quedamos con los heridos y no llegó nadie.", "22:30. Mi sargento me manda a Paine a pedir ayuda. Algo me sigue por la vía: alto, mucho más alto que un hombre. No corre. Cada vez que me doy vuelta está un poco más cerca.", "En la vía vi un gato durmiendo al lado de uno de ellos, y no lo tocaba. Me mordieron subiendo al andén. Llegué a la bodega: hay un guardia tapado con una frazada. Me quedan cinco cartuchos.\n\n— Cabo Fuentes, Milicia de Buin")
+pages = PackedStringArray("Llamado a las 6:50 por el tren de las 6:30: incidente en el coche 3. Salimos de Buin a pie por la vía, mi sargento Rojas y yo. Tren volcado en el desvío, antes de Linderos. Nos quedamos con los heridos y no llegó nadie.", "A las 22:30 mi sargento me manda a Paine a pedir ayuda. Algo me sigue [s]por el andén[/s] por la vía: alto, mucho más alto que un hombre. No corre. Cada vez que me doy vuelta está un poco más cerca.", "En la vía vi un gato durmiendo al lado de uno de ellos, y no lo tocaba. Me mordieron subiendo al andén. [font_size=26]Llegué a la bodega: hay un guardia tapado con una frazada. Me quedan cinco cartuchos.[/font_size]\n\n— Cabo Fuentes, Milicia de Buin. [i]Cumplí.[/i]")
+style = "spiral"
+hand = "molde"
+dated = false

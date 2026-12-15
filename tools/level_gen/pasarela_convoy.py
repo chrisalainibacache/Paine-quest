@@ -19,7 +19,7 @@ k.door("ToHub", (0.0, 2.6, 1.3), T % "derailed_train", "from_walkway", prompt="B
 k.spawn("from_shed", (-8.6, 2.65, 0.0), (1, 0))
 k.spawn("from_drain", (8.6, 2.65, 0.0), (-1, 0))
 k.spawn("from_hub", (0.0, 2.65, 0.0), (0, -1))
-k.note("WalkwayNote", (-3.0, 2.95, -1.2), "walkway_note", paper_scale=0.7)
+k.note("WalkwayNote", (-3.0, 2.95, -1.2), "walkway_note", paper_scale=0.9, kind="crumpled")
 k.pickup("WalkwayAmmo", (4.0, 2.6, -1.1), "ammo_9mm", 10)
 k.camera("West", (-5.0, 2.8, 0.0), (10.0, 5.6, 3.8), (-1.5, 4.9, 1.7), (-5.5, 2.4, -0.3), fov=62)
 k.camera("East", (5.0, 2.8, 0.0), (10.0, 5.6, 3.8), (1.5, 4.9, -1.7), (5.5, 2.4, 0.3), fov=62)

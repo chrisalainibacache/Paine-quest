@@ -571,6 +571,7 @@ position = Vector3(1.4, 1.45, -3.47)
 script = ExtResource("30_note")
 document = ExtResource("29_station_noti")
 reach = 1.4
+prompt = "LEER AVISO"
 
 [node name="Paper" parent="Interactables/Notice" instance=ExtResource("31_paper")]
 rotation = Vector3(1.5708, 0, 0.05)

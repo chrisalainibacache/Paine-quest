@@ -7,3 +7,6 @@ script = ExtResource("1_data")
 id = "maestranza_yard_plan"
 title = "Plano del patio de la Maestranza"
 pages = PackedStringArray("PLANO GENERAL — PATIO DE LA MAESTRANZA\n\n• Acceso norte: entrada desde la vía principal y caseta de guardia.\n• Sector administrativo: oficina y dependencias de registro.\n• Sector sanitario: enfermería, vestuario y pasillo de cuarentena.\n• Sector de mantenimiento: taller, cuarto de herramientas y fosa.\n• Sector ferroviario: patio de maniobras, vías de servicio y zona de vagones.\n• Puesto sanitario: dependencia habilitada para atención y descanso.")
+style = "book"
+header = "Plano general · Patio de la Maestranza"
+footer = "— 1 —"

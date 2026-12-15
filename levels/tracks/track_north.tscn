@@ -26,7 +26,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="24_examine_spot"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="25_note"]
 [ext_resource type="Resource" path="res://data/documents/passenger_ticket.tres" id="26_passenger_ti"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="27_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_ticket.tscn" id="27_doc_ticket"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="28_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="29_ammo_shells"]
 [ext_resource type="Resource" path="res://data/items/sushi.tres" id="30_sushi"]
@@ -885,10 +885,11 @@ position = Vector3(-1.2, 0.03, 2.5)
 script = ExtResource("25_note")
 document = ExtResource("26_passenger_ti")
 reach = 1.4
+prompt = "LEER BOLETO"
 
-[node name="Paper" parent="Interactables/Ticket" instance=ExtResource("27_paper")]
+[node name="Paper" parent="Interactables/Ticket" instance=ExtResource("27_doc_ticket")]
 rotation = Vector3(0, 0.7, 0)
-scale = Vector3(0.6, 0.6, 0.6)
+scale = Vector3(1.6, 1.6, 1.6)
 
 [node name="Shells" type="Node3D" parent="Interactables"]
 position = Vector3(-4.2, 0, 3)

@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "maestranza_gate_order"
 title = "Orden de bloqueo — Portón de maniobras"
 pages = PackedStringArray("ORDEN DE BLOQUEO — PORTÓN DEL PATIO DE MANIOBRAS\nSábado, 16:35.\n\nEl portón del patio de maniobras queda con candado. Algo grande anda entre los vagones y ya cayeron dos guardias.\n\nLa llave queda colgada en el tablero de llaves de la garita de guardia. Nadie la saca sin orden del capitán.\n\n— Capitán R. Soto")
+style = "form"
+header = "Maestranza de San Bernardo"

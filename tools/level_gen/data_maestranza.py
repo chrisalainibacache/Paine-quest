@@ -1,5 +1,7 @@
 """Datos del capítulo 4 (La Maestranza): ítems, documentos y puzzles (.tres). Se regeneran con este script (regenerar_todo.sh)."""
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from doc_presentation import tres_lines
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 
@@ -50,7 +52,7 @@ DOCS = [  # id, título, páginas
 ]
 for did, title, pages in DOCS:
     w("data/documents/%s.tres" % did,
-      '[gd_resource type="Resource" script_class="DocumentData" format=3]\n\n[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]\n\n[resource]\nscript = ExtResource("1_data")\nid = "%s"\ntitle = %s\npages = PackedStringArray(%s)\n' % (did, q(title), ", ".join(q(p) for p in pages)))
+      '[gd_resource type="Resource" script_class="DocumentData" format=3]\n\n[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]\n\n[resource]\nscript = ExtResource("1_data")\nid = "%s"\ntitle = %s\npages = PackedStringArray(%s)\n%s' % (did, q(title), ", ".join(q(p) for p in pages), tres_lines(did)))
 
 # ---------------- Puzzles ----------------
 def puzzle(pid, ptype, **kw):

@@ -87,7 +87,7 @@ k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north
 k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel de vuelta a Paine. Escombros hasta el techo.", "Mejor así. Allá no queda nadie que me espere."], reach=1.4)
 k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana."], reach=1.4)
 k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Lleva así todo el día.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
-k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=0.6)
+k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=1.6, kind="ticket")
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))
 k.pickup("Sushi", (-6.3, 0.0, -3.0), "sushi", rot=(0, 1.2, 0))
 with k.untracked():

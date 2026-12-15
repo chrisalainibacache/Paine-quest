@@ -742,3 +742,16 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Culatazo (2026-12-15, pedido de Chris: «el culatazo no se refleja en el personaje»):** `actors/player/recoil_kick.gd` (SkeletonModifier3D hijo del esqueleto de Isabella) empuja hacia atrás y arriba cadera, columna, pecho, cuello, cabeza, hombros y brazos en cada bala, con resorte amortiguado (pico rápido y retorno suave). Valores por arma en `data/weapons/*.tres` (`recoil`, `recoil_time`, `recoil_step`): pistola 0,8 / 0,18 s; Mauser 1,1 / 0,22 s; fusil 0,55 / 0,15 s (las ráfagas suman con tope 1,6×); escopeta 2,2 / 0,34 s con paso de 5 cm; francotirador 1,7 / 0,28 s; lanzagranadas 1,5 / 0,28 s; bazuca 2,4 / 0,34 s. Sin efecto en cinemáticas ni al morir. No añade sacudida de cámara, luz ni pausa de impacto (eso es G4).
 - **Isabella:** `hurt_1..4` más suaves; `isabella_death_1..2` al morir. **Pistola:** `shot_1..4` (crujido seco + cuerpo grave). Fusil y escopeta sin cambios.
 - **Fuentes (todas CC0, OpenGameArt; detalle en CREDITS.md):** `tools/audio/build_foley.py` (mono, 22,05 kHz, Vorbis; ~0,4 MB en total). Hay que aprobarlos por oído en el teléfono.
+
+## Notas y documentos con papel propio (2026-12-15, queja de Chris: «las notas tienen el mismo diseño»)
+- Cada documento (`data/documents/*.tres`) declara su **tipo de papel** (`style`): hoja lisa, libreta de espiral, agenda, cuaderno cuadriculado,
+  libro o manual, carta con membrete, formulario a máquina (y escrito a mano), papel arrugado, boleto (frente y reverso), nota adhesiva,
+  mensaje de celular y libro de registro con columnas. Cada uno trae su fondo dibujado por código, su color de papel, bordes, sombra, ángulo leve y su letra
+  (manuscrita según quien escribe, de imprenta en libros, de máquina en boletos y formularios). Catálogo: `ui/reader/document_styles.gd`.
+- **Regla de escritura:** la fecha y la hora NO encabezan una nota por obligación; solo llevan hora el boleto, la agenda, los libros de registro y
+  lo que sea un parte oficial. Un apunte apurado no lleva fecha. Los textos suenan a persona: tachones `[s]..[/s]`, abreviaturas, frases cortadas, letra que se
+  achica al apurarse, garabatos entre corchetes y alguna postdata. Nunca cambian los hechos, las llaves ni las pistas.
+- Cada documento relevante es **un objeto distinto en la sala** (agenda en el estante del jefe, libreta del cabo, boleto en la vía, nota adhesiva de Rosa, libro de
+  turnos y manual en la cabina de señales...), con su texto de botón (LEER LIBRO, LEER AGENDA...).
+- Rendimiento: la letra se precarga una vez; abrir un documento solo asigna recursos que ya existen. Texto largo con scroll táctil.
+- Se regenera con `tools/level_gen/data_documents.py` (caps. 1 a 3; presentación en `doc_presentation.py`), `data_maestranza.py` y `data_nos.py`; los objetos 3D con `doc_props.py`.

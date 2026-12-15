@@ -20,7 +20,7 @@ for _pos in ((3.0, 0, 0.0), (3.6, 0, -0.9), (3.6, 0, 0.0), (3.6, 0, 0.9), (3.75,
     k.reserve(_pos)   # aquí estaban las válvulas y la placa: el relleno automático no cambia
 k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque, cerradas. Alguien alcanzó a hacerlo.", "Lo que se derramó va a arder hasta acabarse."], reach=1.6)
 k.interact("Typewriter", "typewriter", (-2.5, 0.8, -3.0), reach="1.4", with_table="true")
-k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4)   # papel visible sobre la pasarela
+k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4, kind="form", paper_scale=0.8)   # papel visible sobre la pasarela
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
             reach=1.3)
 k.infected("Stoker", (2.4, 0.05, 1.0), yaw=-2.0, kind="infected_worker")

@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "maestranza_maintenance_report"
 title = "Parte de mantenimiento — Galpón de Buin"
 pages = PackedStringArray("SÁBADO — 14:40 (hora de recepción del informe)\n\nSe recibió aviso de que el portón del galpón quedó fuera de las bisagras.\nLas astillas están orientadas hacia el patio; el marco cedió hacia afuera.\nEl patrón de rotura apunta desde el interior hacia el patio.\nNo hay marcas de herramienta en el lado exterior.\nNo se pudo determinar quién salió ni cuándo.")
+style = "form"
+header = "Maestranza de San Bernardo"

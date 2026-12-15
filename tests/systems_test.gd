@@ -592,8 +592,10 @@ func _documents_fit() -> void:
             continue
         var document := load("res://data/documents/" + file) as DocumentData
         var ok := true
-        for page in dialogue.fit_pages(document.pages):
-            ok = ok and dialogue._fits_on_paper(page)
+        var fitted: PackedStringArray = dialogue.fit_pages(document.pages, document)
+        for i in fitted.size():
+            dialogue.reader_view.apply_style(document, dialogue._reader_page_styles[i], dialogue._reader_page_sources[i])
+            ok = ok and dialogue._fits_on_paper(fitted[i])
         _check(ok, "nota legible sin cortes: %s" % document.title)
 
 
