@@ -23,3 +23,7 @@ spread_degrees = 20.0
 muzzle_offset = Vector3(0, 0.0825, 0.72)
 flash_scale = 1.6
 sound = "shotgun"
+impact = "heavy"
+recoil = 2.2
+recoil_time = 0.34
+recoil_step = 0.05

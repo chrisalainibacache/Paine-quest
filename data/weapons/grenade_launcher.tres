@@ -20,3 +20,7 @@ projectile_speed = 20.0
 muzzle_offset = Vector3(0, 0.089, 0.585)
 flash_scale = 1.4
 sound = "launcher"
+impact = "heavy"
+recoil = 1.5
+recoil_time = 0.28
+recoil_step = 0.03

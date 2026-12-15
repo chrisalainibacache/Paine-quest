@@ -7,6 +7,7 @@ de armas necesita `pip install py7zr`). **No se usan en el teléfono.** Resultad
 - `shots.py` — cortar disparos de un archivo largo (`explore`), recortar, normalizar y exportar `.ogg`.
 - `build_weapons.py` — arma los sonidos de armas (disparos, explosiones, recargas, mecánica) desde los
   bancos CC0 de OpenGameArt. `AUDIO_RAW=/ruta/raw python3 tools/audio/build_weapons.py`.
+- `build_impacts.py` — impactos en carne (`hit_<clase>_N`, `head_<clase>_N`): **sintetizados** con numpy por capas (thump, cuerpo, chapoteo, chasquido de hueso), sin bancos. `python3 tools/audio/build_impacts.py [--report]`; `build_foley.py` lo llama.
 - `build_infected.py` — infectados (gruñidos, gritos, estertores, mordidas, golpes, caídas, pasos) e Isabella (quejidos, respiración).
 - `build_objects.py` — puertas, llaves, cadena, objetos, páginas, máquina de escribir, menú, comer, radio.
 - `build_creature.py` — Skull y el aplauso (`creature_step_far`, `creature_door_smash`, `creature_roar_far`, `applause_slow_1`, `hum_far_1`): **sintetizados** con numpy, sin bancos de terceros. `python3 tools/audio/build_creature.py`.

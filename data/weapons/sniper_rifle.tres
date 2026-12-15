@@ -19,3 +19,7 @@ stagger_chance = 1.0
 muzzle_offset = Vector3(0, 0.094, 0.805)
 flash_scale = 1.3
 sound = "rifle"
+impact = "heavy"
+recoil = 1.7
+recoil_time = 0.28
+recoil_step = 0.02

@@ -20,3 +20,7 @@ projectile_speed = 26.0
 muzzle_offset = Vector3(0, 0.06, 0.66)
 flash_scale = 2.0
 sound = "bazooka"
+impact = "heavy"
+recoil = 2.4
+recoil_time = 0.34
+recoil_step = 0.06

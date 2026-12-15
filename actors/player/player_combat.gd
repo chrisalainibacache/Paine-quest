@@ -11,6 +11,7 @@ signal target_changed(target: Node3D)
 
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
+const RECOIL_KICK := preload("res://actors/player/recoil_kick.gd")
 const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
 
@@ -31,6 +32,8 @@ var reloading := false
 ## Arma visible en la mano derecha (cambia al equipar otra).
 var held: Node3D
 var _hand: BoneAttachment3D
+## Culatazo visible en el cuerpo (recoil_kick.gd, hijo del esqueleto).
+var _recoil: SkeletonModifier3D
 var _held_weapon: WeaponData
 var _fire_timer := 0.0
 var _reload_timer := 0.0
@@ -86,6 +89,8 @@ func _attach_hand() -> void:
     if skeleton == null:
         push_warning("No se encontró GeneralSkeleton para montar el arma.")
         return
+    _recoil = RECOIL_KICK.new().setup(player, skeleton)
+    skeleton.add_child(_recoil)
     const RIGHT_HAND_BONE := "RightHand"
     if skeleton.find_bone(RIGHT_HAND_BONE) < 0:
         push_warning("El esqueleto no tiene el hueso %s." % RIGHT_HAND_BONE)
@@ -189,6 +194,8 @@ func _fire_one(used_weapon: WeaponData) -> bool:
     _emit_ammo()
     Sfx.play(used_weapon.sound, player.global_position + Vector3.UP * 1.3, 2.0)
     player.play_action("Pistol_Shoot", 0.35)
+    if _recoil:
+        _recoil.kick(used_weapon.recoil, used_weapon.recoil_time, used_weapon.recoil_step)
     if held and held.has_method("flash"):
         held.flash()
     var origin := player.global_position + Vector3.UP * 1.35
@@ -200,7 +207,7 @@ func _fire_one(used_weapon: WeaponData) -> bool:
         var point: Vector3 = target.get_aim_point() + Vector3(randf_range(-0.1, 0.1), randf_range(-0.15, 0.1), randf_range(-0.1, 0.1))
         var distance := origin.distance_to(point)
         target.take_hit(used_weapon.damage_at(distance), origin, point, used_weapon.stagger_chance,
-                used_weapon.pellets_at(distance, 0.0), used_weapon.burst > 1)
+                used_weapon.pellets_at(distance, 0.0), used_weapon.burst > 1, used_weapon.impact)
         if used_weapon.spread_degrees > 0.0:
             _spread_hit(origin, point, used_weapon)
     else:
@@ -230,7 +237,7 @@ func _spread_hit(origin: Vector3, aim_point: Vector3, used_weapon: WeaponData) -
         var toward_axis: Vector3 = -(to_enemy - axis.normalized() * to_enemy.dot(axis.normalized())).normalized()
         var shoulder: Vector3 = enemy.get_aim_point() + toward_axis * 0.25
         enemy.take_hit(used_weapon.damage_at(distance), origin, shoulder, used_weapon.stagger_chance,
-                used_weapon.pellets_at(distance, off_angle), used_weapon.burst > 1)
+                used_weapon.pellets_at(distance, off_angle), used_weapon.burst > 1, used_weapon.impact)
 
 ## Granada o cohete: vuela hasta el blanco (o hasta lo primero que choque) y explota.
 func _launch(origin: Vector3, used_weapon: WeaponData) -> void:
@@ -254,7 +261,7 @@ func _explode(at: Vector3, used: WeaponData) -> void:
         if distance > used.explosive_radius:
             continue
         var falloff: float = 1.0 - distance / used.explosive_radius * 0.6
-        enemy.take_hit(maxi(roundi(used.damage * falloff), 1), at, enemy.get_aim_point(), 1.0)
+        enemy.take_hit(maxi(roundi(used.damage * falloff), 1), at, enemy.get_aim_point(), 1.0, 1, false, "heavy")
     # Muy cerca, la explosión también alcanza a Isabella.
     if player.global_position.distance_to(at) < used.explosive_radius * 0.5:
         player.take_damage(25, at)

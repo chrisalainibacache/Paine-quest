@@ -46,7 +46,9 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   https://opengameart.org/content/zombies-sound-pack · /zombie-moans-01-by-emopreben · /zombie-skeleton-monster-voice-effects ·
   /hungry-ghoul · /80-cc0-creature-sfx · /ripping-into-meat · /8-wet-squish-slurp-impacts · /impact · /female-hurt-grunts-groans
 
-- Pasos por piso, impactos de bala, pistola, quejidos de Isabella y Skull (todo **CC0**, OpenGameArt, mezclados con `tools/audio/build_foley.py`):
+- Impactos de bala en carne (`hit_pistol/light/heavy_N`, `head_pistol/light/heavy_N`): **sintetizados** con numpy en `tools/audio/build_impacts.py`; no usan bancos de terceros ni requieren licencia.
+
+- Pasos por piso, impactos de bala en pared/metal/madera, pistola, quejidos de Isabella y Skull (todo **CC0**, OpenGameArt, mezclados con `tools/audio/build_foley.py`):
   **Different steps on wood, stone, leaves, gravel and mud** ([kdd]), **Metal footsteps on concrete**, **Impact** (qubodup),
   **8 wet squish, slurp impacts**, **100 CC0 metal and wood SFX**, **Gunshots**, **Female Hurt Grunts & Groans**,
   **CC0 deep monster roar**, **Big scary troll sounds** —
