@@ -10,6 +10,9 @@ M = lambda n: "res://levels/kit/materials/%s.tres" % n
 PROP = lambda n: "res://levels/kit/props/%s.tscn" % n
 ITEM = lambda n: "res://data/items/%s.tres" % n
 DOC = lambda n: "res://data/documents/%s.tres" % n
+# Texto del botón ACCIÓN según el objeto que se lee (cada documento es un objeto distinto).
+NOTE_PROMPTS = {"notebook": "LEER LIBRETA", "agenda": "LEER AGENDA", "ledger": "LEER LIBRO", "book": "LEER MANUAL", "ticket": "LEER BOLETO",
+                "sticky": "LEER NOTA", "crumpled": "LEER PAPEL", "form": "LEER PARTE", "letter": "LEER CARTA", "phone": "LEER MENSAJE"}
 IA = lambda n: "res://levels/kit/interact/%s.gd" % n
 INF = "res://actors/enemies/infected.tscn"
 
@@ -183,17 +186,19 @@ class Kit:
         if closeup_look_up: p["closeup_look_up"] = fmt(closeup_look_up)
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0)):
+    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0), kind=""):
+        """Documento legible. `kind` elige el objeto (levels/kit/items/doc_<kind>.tscn, ver doc_props.py) y el texto del botón."""
         self.group("Interactables")
         props = {"position": v3(pos), "script": self.s.res(IA("note"), "Script"),
                  "document": self.s.res(DOC(doc), "Resource"), "reach": fmt(reach)}
+        if kind: props["prompt"] = '"%s"' % NOTE_PROMPTS[kind]
         if required_flag: props["required_flag"] = '"%s"' % required_flag
         if locked_text: props["locked_text"] = '"%s"' % locked_text
         if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
         self.s.node(name, "Node3D", "Interactables", **props)
         extra = {"scale": v3((paper_scale,) * 3)} if paper_scale != 1.0 else {}
         if paper_offset != (0, 0, 0): extra["position"] = v3(paper_offset)   # papel visual separado del punto de interacción
-        self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
+        self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/%s.tscn" % ("doc_" + kind if kind else "paper"), "PackedScene"),
                     rotation=v3(paper_rot), **extra)
 
     def examine(self, name, pos, lines, reach=1.4):

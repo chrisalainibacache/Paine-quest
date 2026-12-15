@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="12_container"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="13_note"]
 [ext_resource type="Resource" path="res://data/documents/cargo_manifest.tres" id="14_cargo_manife"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="15_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_form.tscn" id="15_doc_form"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="16_infected"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="17_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="18_ammo_shells"]
@@ -744,10 +744,11 @@ position = Vector3(-3.6, 0.9, 2.4)
 script = ExtResource("13_note")
 document = ExtResource("14_cargo_manife")
 reach = 1.4
+prompt = "LEER PARTE"
 
-[node name="Paper" parent="Interactables/Manifest" instance=ExtResource("15_paper")]
+[node name="Paper" parent="Interactables/Manifest" instance=ExtResource("15_doc_form")]
 rotation = Vector3(0, 0, 0)
-scale = Vector3(0.7, 0.7, 0.7)
+scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="Enemies" type="Node3D" parent="."]
 

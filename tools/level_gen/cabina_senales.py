@@ -41,7 +41,9 @@ k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
 # Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado).
 k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
             item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
-k.examine("ShiftLog", (-1.2, 0, -1.2), ["Libro de turnos. Lo último, 6:32: «Pasó el 6:30. Sin novedad.»"], reach=1.1)   # F4
+# F4: el libro de turnos (mismo punto de antes) y un manual, sobre la consola.
+k.note("ShiftLog", (-1.2, 0, -1.2), "signal_shift_book", paper_rot=(0, 0.4, 0), paper_offset=(0, 0.9, -0.6), reach=1.1, kind="ledger", paper_scale=1.2)
+k.note("SignalManual", (-2.2, 0, -1.2), "signal_manual", paper_rot=(0, -0.3, 0), paper_offset=(0, 0.9, -0.6), reach=1.0, kind="book", paper_scale=1.2)
 k.examine("Levers", (-1.1, 0, -2.9), ["Palancas soldadas. Nadie mueve esto desde los setenta.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
 # Pasada oficial de detalle de oficina, evitando panel, puertas y caja de herramientas.
 detail.dress(k, -3.7, 3.7, -3.7, 3.7, H, theme="office", seed=503,

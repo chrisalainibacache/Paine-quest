@@ -14,24 +14,29 @@
 [ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="12_paint_red"]
 [ext_resource type="Resource" path="res://data/puzzles/station_signal_toolbox.tres" id="13_station_sign"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="15_examine_spot"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="16_window_night"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="17_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="18_office_desk"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/notice_board.tscn" id="19_notice_board"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="20_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="21_field_radio"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="22_hanging_lamp"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/wall_lantern.tscn" id="23_wall_lantern"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/pipe_rack.tscn" id="24_pipe_rack"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="25_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="26_flicker_ligh"]
-[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="27_story_beat"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="28_infected"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="29_infected"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="30_seat_fabric"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_cabina_senales_0.tres" id="31_supply_cabin"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_cabina_senales_1.tres" id="32_supply_cabin"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="15_note"]
+[ext_resource type="Resource" path="res://data/documents/signal_shift_book.tres" id="16_signal_shift"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_ledger.tscn" id="17_doc_ledger"]
+[ext_resource type="Resource" path="res://data/documents/signal_manual.tres" id="18_signal_manua"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_book.tscn" id="19_doc_book"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="20_examine_spot"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="21_window_night"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="22_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/office_desk.tscn" id="23_office_desk"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/notice_board.tscn" id="24_notice_board"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="25_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/field_radio.tscn" id="26_field_radio"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/hanging_lamp.tscn" id="27_hanging_lamp"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/wall_lantern.tscn" id="28_wall_lantern"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/pipe_rack.tscn" id="29_pipe_rack"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="30_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="31_flicker_ligh"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="32_story_beat"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="33_infected"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="34_infected"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="35_seat_fabric"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_cabina_senales_0.tres" id="36_supply_cabin"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_cabina_senales_1.tres" id="37_supply_cabin"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -536,13 +541,31 @@ reach = 1.3
 
 [node name="ShiftLog" type="Node3D" parent="Interactables"]
 position = Vector3(-1.2, 0, -1.2)
-script = ExtResource("15_examine_spot")
+script = ExtResource("15_note")
+document = ExtResource("16_signal_shift")
 reach = 1.1
-lines = PackedStringArray("Libro de turnos. Lo último, 6:32: «Pasó el 6:30. Sin novedad.»")
+prompt = "LEER LIBRO"
+
+[node name="Paper" parent="Interactables/ShiftLog" instance=ExtResource("17_doc_ledger")]
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+position = Vector3(0, 0.9, -0.6)
+
+[node name="SignalManual" type="Node3D" parent="Interactables"]
+position = Vector3(-2.2, 0, -1.2)
+script = ExtResource("15_note")
+document = ExtResource("18_signal_manua")
+reach = 1
+prompt = "LEER MANUAL"
+
+[node name="Paper" parent="Interactables/SignalManual" instance=ExtResource("19_doc_book")]
+rotation = Vector3(0, -0.3, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+position = Vector3(0, 0.9, -0.6)
 
 [node name="Levers" type="Node3D" parent="Interactables"]
 position = Vector3(-1.1, 0, -2.9)
-script = ExtResource("15_examine_spot")
+script = ExtResource("20_examine_spot")
 reach = 1.3
 lines = PackedStringArray("Palancas soldadas. Nadie mueve esto desde los setenta.", "El panel lleva años muerto: el cable se pierde en la pared.")
 
@@ -614,7 +637,7 @@ solid = false
 [node name="Window0" type="MeshInstance3D" parent="Detail"]
 position = Vector3(-2.22, 2.2, -3.6)
 mesh = SubResource("BoxMesh_2")
-material_override = ExtResource("16_window_night")
+material_override = ExtResource("21_window_night")
 
 [node name="Sill0" type="StaticBody3D" parent="Detail"]
 position = Vector3(-2.22, 1.65, -3.58)
@@ -661,7 +684,7 @@ solid = false
 [node name="Window2" type="MeshInstance3D" parent="Detail"]
 position = Vector3(2.59, 2.2, -3.6)
 mesh = SubResource("BoxMesh_3")
-material_override = ExtResource("16_window_night")
+material_override = ExtResource("21_window_night")
 
 [node name="Sill2" type="StaticBody3D" parent="Detail"]
 position = Vector3(2.59, 1.65, -3.58)
@@ -719,49 +742,49 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("17_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("22_extinguisher")]
 position = Vector3(-3.2, 0.35, 3.5)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="OfficeDesk0" parent="Props" instance=ExtResource("18_office_desk")]
+[node name="OfficeDesk0" parent="Props" instance=ExtResource("23_office_desk")]
 position = Vector3(-2.1378, 0, 3.15)
 rotation = Vector3(0, 3.1176, 0)
 
-[node name="ControlDesk" parent="Props" instance=ExtResource("18_office_desk")]
+[node name="ControlDesk" parent="Props" instance=ExtResource("23_office_desk")]
 position = Vector3(-1.2, 0, -1.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Board" parent="Props" instance=ExtResource("19_notice_board")]
+[node name="Board" parent="Props" instance=ExtResource("24_notice_board")]
 position = Vector3(2.8, 0, 2.6)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Shelf" parent="Props" instance=ExtResource("20_shelf_unit")]
+[node name="Shelf" parent="Props" instance=ExtResource("25_shelf_unit")]
 position = Vector3(-3, 0, 2.6)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Radio" parent="Props" instance=ExtResource("21_field_radio")]
+[node name="Radio" parent="Props" instance=ExtResource("26_field_radio")]
 position = Vector3(1.8, 0.9, -1.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="LampA" parent="Props" instance=ExtResource("22_hanging_lamp")]
+[node name="LampA" parent="Props" instance=ExtResource("27_hanging_lamp")]
 position = Vector3(-1.8, 2.5, 0)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="LampB" parent="Props" instance=ExtResource("22_hanging_lamp")]
+[node name="LampB" parent="Props" instance=ExtResource("27_hanging_lamp")]
 position = Vector3(1.8, 2.5, 0)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Lantern" parent="Props" instance=ExtResource("23_wall_lantern")]
+[node name="Lantern" parent="Props" instance=ExtResource("28_wall_lantern")]
 position = Vector3(-3.8, 2.2, 1.8)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="PipeRack" parent="Props" instance=ExtResource("24_pipe_rack")]
+[node name="PipeRack" parent="Props" instance=ExtResource("29_pipe_rack")]
 position = Vector3(-3.8, 0, -2.6)
 scale = Vector3(0.48, 0.48, 0.48)
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("17_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("22_extinguisher")]
 position = Vector3(3.5, 0, -2.6)
 scale = Vector3(0.48, 0.48, 0.48)
 
@@ -778,31 +801,31 @@ position = Vector3(3, 2.5, -2.5)
 light_color = Color(0.58, 0.72, 1, 1)
 light_energy = 0.75
 omni_range = 4
-script = ExtResource("26_flicker_ligh")
+script = ExtResource("31_flicker_ligh")
 
 [node name="SignalEmergency" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 2.2, 0)
 light_color = Color(0.65, 0.08, 0.05, 1)
 light_energy = 0.5
 omni_range = 3
-script = ExtResource("26_flicker_ligh")
+script = ExtResource("31_flicker_ligh")
 
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
-script = ExtResource("27_story_beat")
+script = ExtResource("32_story_beat")
 lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 
 [node name="TrackWindow" type="Node3D" parent="Interactables"]
 position = Vector3(3.3, 0, -0.6)
-script = ExtResource("15_examine_spot")
+script = ExtResource("20_examine_spot")
 reach = 1.3
 lines = PackedStringArray("Desde aquí se ve la vía, hacia el norte.", "Muy lejos, una linterna entre los durmientes. Va hacia Buin.", "La luz se detiene. Como si alguien se diera vuelta a mirar.", "Isabella: «¿Rosa?»")
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)
-script = ExtResource("25_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_4")
@@ -816,7 +839,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2, 1.35, 0)
-script = ExtResource("25_camera_zone")
+script = ExtResource("30_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_5")
@@ -830,16 +853,16 @@ far = 60.0
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("29_infected")]
+[node name="Horde0" parent="Enemies" instance=ExtResource("34_infected")]
 position = Vector3(1.4, 0.05, -3.1)
 rotation = Vector3(0, -2.22, 0)
-data = ExtResource("28_infected")
+data = ExtResource("33_infected")
 
 [node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
 position = Vector3(0.2, 0.15, -0.1)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("30_seat_fabric")
+surface = ExtResource("35_seat_fabric")
 solid = false
 rotation = Vector3(0, 2, 0)
 
@@ -854,7 +877,7 @@ rotation = Vector3(0, 2, 0)
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(0.2, 0, -0.1)
 script = ExtResource("14_container")
-puzzle = ExtResource("31_supply_cabin")
+puzzle = ExtResource("36_supply_cabin")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(4)
 reach = 1.3
@@ -864,7 +887,7 @@ prompt = "REGISTRAR BOLSO"
 position = Vector3(3.2, 0.15, -1.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("30_seat_fabric")
+surface = ExtResource("35_seat_fabric")
 solid = false
 rotation = Vector3(0, 2.12, 0)
 
@@ -879,7 +902,7 @@ rotation = Vector3(0, 2.12, 0)
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(3.2, 0, -1.6)
 script = ExtResource("14_container")
-puzzle = ExtResource("32_supply_cabin")
+puzzle = ExtResource("37_supply_cabin")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(8)
 reach = 1.3

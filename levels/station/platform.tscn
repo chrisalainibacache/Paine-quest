@@ -43,7 +43,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="41_door"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="42_note"]
 [ext_resource type="Resource" path="res://data/documents/platform_note.tres" id="43_platform_not"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="44_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="44_doc_crumpled"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="45_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="46_ammo_9mm"]
 [ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="47_flag_zone"]
@@ -963,9 +963,11 @@ position = Vector3(-2.8, 0.49, 4.62)
 script = ExtResource("42_note")
 document = ExtResource("43_platform_not")
 reach = 1.4
+prompt = "LEER PAPEL"
 
-[node name="Paper" parent="Interactables/Note" instance=ExtResource("44_paper")]
+[node name="Paper" parent="Interactables/Note" instance=ExtResource("44_doc_crumpled")]
 rotation = Vector3(0, 0.5, 0)
+scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(-6.2, 0.9, 3)

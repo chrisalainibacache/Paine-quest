@@ -11,7 +11,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="9_door"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="10_note"]
 [ext_resource type="Resource" path="res://data/documents/walkway_note.tres" id="11_walkway_note"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="12_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="12_doc_crumpled"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="13_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="14_ammo_9mm"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="15_camera_zone"]
@@ -516,10 +516,11 @@ position = Vector3(-3, 2.95, -1.2)
 script = ExtResource("10_note")
 document = ExtResource("11_walkway_note")
 reach = 1.4
+prompt = "LEER PAPEL"
 
-[node name="Paper" parent="Interactables/WalkwayNote" instance=ExtResource("12_paper")]
+[node name="Paper" parent="Interactables/WalkwayNote" instance=ExtResource("12_doc_crumpled")]
 rotation = Vector3(0, 0, 0)
-scale = Vector3(0.7, 0.7, 0.7)
+scale = Vector3(0.9, 0.9, 0.9)
 
 [node name="WalkwayAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(4, 2.6, -1.1)

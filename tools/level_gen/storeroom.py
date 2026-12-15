@@ -63,7 +63,7 @@ with k.untracked():
                hide_if="talked:fuentes")
 k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
 k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
-k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0))
+k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0), kind="agenda", paper_scale=1.2)
 k.pickup("Ammo", (-1.9, 0.43, -2.5), "ammo_9mm", 15, rot=(0, 0.3, 0))
 k.pickup("Sushi", (0.9, 1.13, -2.5), "sushi", rot=(0, 0.2, 0))
 k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio. Detrás, un abrigo y una botella de pisco vacía.", "Isabella: «Alguien se escondió aquí. No le sirvió.»"], reach=1.0)
@@ -80,7 +80,7 @@ for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.1, "infected"), (-2.3, 0.1, "infe
 k.bag("BurstBag", (3.2, 0.0, 0.3), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
 # Libreta del cabo Fuentes, en el suelo junto a él.
 with k.untracked():
-    k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.6, reach=1.0)
+    k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.8, reach=1.0, kind="notebook")
 # Calcomanías.
 k.decal("GraffitiKm", "graffiti_km42", (-3.48, 1.9, -1.2), (2.8, 1.4), "+x", wear=0.45)
 k.decal("BloodGuard", "blood_splatter_a", (2.7, 1.35, -2.98), 1.4, "+z", rot=0.3)

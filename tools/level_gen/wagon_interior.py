@@ -45,7 +45,7 @@ k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", it
 k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
 with k.untracked():
     k.pickup("MauserAmmo", (-4.2, 0.0, 0.55), "ammo_9mm", 20, rot=(0, 0.3, 0))
-k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.6, reach=1.3)
+k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.7, reach=1.3, kind="form")
 k.examine("Seat15", (3.3, 0, -0.55), ["Asiento 15. En el suelo, una venda tiesa de sangre seca."], reach=1.0)   # F2
 k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones. Se agacha cuando miro."], reach=1.0)
 # Infectados.

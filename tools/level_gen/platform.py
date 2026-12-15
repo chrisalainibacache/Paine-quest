@@ -168,8 +168,8 @@ s.node("DoorToWaitingRoom", "Node3D", "Interactables", position=v3((3.0, 0, 4.95
 s.node("door_anden_pasillo", "Node3D", "Interactables", position=v3((-6.4, 0, 0.5)), script=s.res(IA("door"), "Script"),
        target_room='"res://levels/station/service_corridor.tscn"', target_spawn='"from_platform"', reach="1.3")
 s.node("Note", "Node3D", "Interactables", position=v3((-2.8, 0.49, 4.62)), script=s.res(IA("note"), "Script"),
-       document=s.res("res://data/documents/platform_note.tres", "Resource"), reach="1.4")
-s.node("Paper", None, "Interactables/Note", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"), rotation=v3((0, 0.5, 0)))
+       document=s.res("res://data/documents/platform_note.tres", "Resource"), reach="1.4", prompt='"LEER PAPEL"')
+s.node("Paper", None, "Interactables/Note", instance=s.res("res://levels/kit/items/doc_crumpled.tscn", "PackedScene"), rotation=v3((0, 0.5, 0)), scale=v3((1.2, 1.2, 1.2)))
 s.node("Ammo", "Node3D", "Interactables", position=v3((-6.2, 0.9, 3.0)), script=s.res(IA("pickup"), "Script"),
        item=s.res("res://data/items/ammo_9mm.tres", "Resource"), count="10", model_rotation=v3((0, 2.2, 0)))
 s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.res(IA("door"), "Script"), reach="1.4",

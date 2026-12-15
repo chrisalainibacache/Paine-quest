@@ -18,7 +18,7 @@ vertical.balcony(k, "Loft", -2.0, 8.0, -2.9, -0.9, y=2.7, rail_sides="SE", gap=(
 vertical.stairs(k, "LoftStairs", -6.5, -1.9, "+x", width=1.3, rise=2.7, fill=True)   # fill: nadie pasa por debajo del tramo alto (E0 / C5)
 k.door("ToWalkway", (7.4, 2.7, -1.9), T % "pasarela_convoy", "from_shed", prompt="SUBIR", reach=1.3, marker="PASARELA")
 k.container("CargoStock", (5.4, 2.7, -2.5), "cap2_cargo_stock", kind="chest", w=1.1, h=0.8, item_ids=("ammo_shells", "ammo_9mm"), counts=(6, 10), reach=1.3)
-k.note("Manifest", (-3.6, 0.9, 2.4), "cargo_manifest", paper_scale=0.7, reach=1.4)
+k.note("Manifest", (-3.6, 0.9, 2.4), "cargo_manifest", paper_scale=0.8, reach=1.4, kind="form")
 k.infected("Stowaway", (3.0, 0.05, 1.5), yaw=2.6)
 k.pickup("ShedShells", (6.5, 0.0, 2.2), "ammo_shells", 4)
 k.camera("West", (-4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (-1.0, 5.2, 2.7), (-5.0, 0.5, -0.4), fov=62)
