@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "maestranza_guard_part"
 title = "Parte de guardia — Patio norte"
 pages = PackedStringArray("SÁBADO — 13:55\n\nLa figura apareció entre las vías del patio norte.\nNo corrió. Se quedó quieto, mirando hacia la caseta.\nLe disparé tres veces con el fusil; no cayó, solo giró la cabeza.\nCuando retrocedí, ya no estaba donde lo había visto.")
+style = "form"
+header = "Parte de guardia"

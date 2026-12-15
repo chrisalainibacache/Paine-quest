@@ -5,6 +5,8 @@ extends CanvasLayer
 ## Uso desde cualquier script: await Dialogue.say([...]),
 ## var opcion := await Dialogue.ask("¿...?", ["SÍ", "NO"]), await Dialogue.read(doc).
 
+const DocStyles := preload("res://ui/reader/document_styles.gd")
+
 signal _advanced
 signal _chosen(index: int)
 signal _reader_closed
@@ -22,12 +24,13 @@ static var _instance: Dialogue
 @onready var speaker: Label = $Box/Speaker
 @onready var choices: VBoxContainer = $Choices
 @onready var reader: Control = $Reader
-@onready var reader_title: Label = $Reader/Paper/Title
-@onready var reader_body: Label = $Reader/Paper/Body
-@onready var reader_page: Label = $Reader/Paper/Page
-@onready var reader_previous: Button = $Reader/Paper/Previous
-@onready var reader_next: Button = $Reader/Paper/Next
-@onready var reader_close: Button = $Reader/Paper/Close
+@onready var reader_title: Label = $Reader/Caption
+@onready var reader_view: Control = $Reader/View
+@onready var reader_body: RichTextLabel = $Reader/View/Scroll/Content/Body
+@onready var reader_page: Label = $Reader/Page
+@onready var reader_previous: Button = $Reader/Previous
+@onready var reader_next: Button = $Reader/Next
+@onready var reader_close: Button = $Reader/Close
 
 var _depth := 0
 var _paused_before := false
@@ -37,6 +40,10 @@ var _reveal := 0.0
 var _reader_document: DocumentData
 ## Páginas ya ajustadas al papel (una página larga se parte en varias).
 var _reader_pages := PackedStringArray()
+## Estilo de papel de cada página ya ajustada (el boleto tiene un frente y un reverso).
+var _reader_page_styles := PackedStringArray()
+## Página original de la que sale cada página ajustada (para su encabezado y pie).
+var _reader_page_sources := PackedInt32Array()
 var _reader_page_index := 0
 
 
@@ -183,7 +190,7 @@ func _read(document: DocumentData) -> void:
         return
     _begin()
     _reader_document = document
-    _reader_pages = fit_pages(document.pages)
+    _reader_pages = fit_pages(document.pages, document)
     _reader_page_index = 0
     _grace = INPUT_GRACE
     _refresh_reader_page()
@@ -200,7 +207,8 @@ func _refresh_reader_page() -> void:
         return
     var total := _reader_pages.size()
     reader_title.text = _reader_document.title
-    reader_body.text = _reader_pages[_reader_page_index]
+    reader_view.apply_style(_reader_document, _reader_page_styles[_reader_page_index], _reader_page_sources[_reader_page_index])
+    reader_view.set_page_text(_reader_pages[_reader_page_index])
     reader_page.text = "%d / %d" % [_reader_page_index + 1, total] if total > 1 else ""
     reader_previous.disabled = _reader_page_index == 0
     # En la última página queda solo CERRAR (antes salían dos).
@@ -208,30 +216,33 @@ func _refresh_reader_page() -> void:
 
 
 ## Reparte el texto en páginas que caben en el papel, cortando entre párrafos.
-func fit_pages(pages: PackedStringArray) -> PackedStringArray:
+## Con `document`, mide con el papel y la letra de cada página; sin él, con el estilo que haya puesto.
+func fit_pages(pages: PackedStringArray, document: DocumentData = null) -> PackedStringArray:
     var fitted := PackedStringArray()
-    for page in pages:
+    _reader_page_styles = PackedStringArray()
+    _reader_page_sources = PackedInt32Array()
+    for index in pages.size():
+        var style_id: String = DocStyles.style_id_for_page(document, index) if document != null else reader_view.style_id
+        if document != null:
+            reader_view.apply_style(document, style_id, index)
         var current := ""
-        for paragraph in page.split("\n\n"):
+        for paragraph in pages[index].split("\n\n"):
             var candidate := paragraph if current.is_empty() else current + "\n\n" + paragraph
             if current.is_empty() or _fits_on_paper(candidate):
                 current = candidate
             else:
                 fitted.append(current)
+                _reader_page_styles.append(style_id)
+                _reader_page_sources.append(index)
                 current = paragraph
         fitted.append(current)
+        _reader_page_styles.append(style_id)
+        _reader_page_sources.append(index)
     return fitted
 
 
 func _fits_on_paper(body: String) -> bool:
-    var font := reader_body.get_theme_font("font")
-    var font_size := reader_body.get_theme_font_size("font_size")
-    var line_height := font.get_height(font_size) + reader_body.get_theme_constant("line_spacing")
-    var lines := 0
-    for line in body.split("\n"):
-        var width := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-        lines += maxi(1, ceili(width / (reader_body.size.x * 0.9)))
-    return lines * line_height <= reader_body.size.y
+    return reader_view.fits(body)
 
 
 func _previous_reader_page() -> void:

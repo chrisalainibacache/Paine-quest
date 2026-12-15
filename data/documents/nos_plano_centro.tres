@@ -7,3 +7,6 @@ script = ExtResource("1_data")
 id = "nos_plano_centro"
 title = "Plano del Centro de Nos"
 pages = PackedStringArray("CENTRO DE NOS — PLANO DE EVACUACIÓN\n\nA — Investigación: Laboratorio húmedo / Archivo clínico / Sala de muestras.\nB — Atención: Enfermería / Quirófano / Mortuorio / Cámara frigorífica.\nC — Contención: Celdas / Control / Transferencia / Andén.\nServicios: Pasillo técnico.\nAcceso restringido: Preaislamiento.\nLas rutas de servicio pueden permanecer cerradas por presión diferencial.")
+style = "book"
+header = "Centro de Nos · Plano de evacuación"
+footer = "— 2 —"
