@@ -84,6 +84,25 @@ static func attach_briefcase(skeleton: Skeleton3D) -> void:
     holder.add_child(box)
 
 
+## Una foto en la mano derecha (Hernán): papel chico y claro, plano, hacia adelante.
+static func attach_photo(skeleton: Skeleton3D) -> void:
+    if skeleton.find_bone("RightHand") < 0:
+        return
+    var holder := BoneAttachment3D.new()
+    holder.bone_name = "RightHand"
+    skeleton.add_child(holder)
+    var card := MeshInstance3D.new()
+    var mesh := BoxMesh.new()
+    mesh.size = Vector3(0.02, 0.16, 0.12)
+    card.mesh = mesh
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.82, 0.78, 0.68)
+    material.roughness = 0.9
+    card.material_override = material
+    card.position = Vector3(0, -0.1, 0.02)
+    holder.add_child(card)
+
+
 static func find_skeleton(node: Node) -> Skeleton3D:
     if node is Skeleton3D:
         return node as Skeleton3D

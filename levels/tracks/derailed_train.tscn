@@ -702,7 +702,7 @@ cloth_colors = PackedColorArray(0.28, 0.36, 0.25, 1)
 position = Vector3(-10.5, 0, 3)
 script = ExtResource("21_examine_spot")
 reach = 1.3
-lines = PackedStringArray("El hombre del pasillo de servicio. Mordido en el cuello.", "En la mano, la foto: él y una mujer de abrigo rojo.", "Leo: La encontró, Isabella.")
+lines = PackedStringArray("El hombre de la oficina de Raúl. Mordido en el cuello.", "En la mano, la foto: él y una mujer de abrigo rojo.", "Leo: La encontró, Isabella.")
 
 [node name="Phone" type="MeshInstance3D" parent="Interactables"]
 position = Vector3(-10, 0.02, 3.2)

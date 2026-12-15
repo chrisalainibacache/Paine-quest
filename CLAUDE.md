@@ -27,7 +27,7 @@ Antes de trabajar, lee `docs/GDD.md` (diseño), `docs/ARCHITECTURE.md` (código)
 - Revisar el arte con `tools/capture_rooms.gd` (necesita xvfb).
 
 ## Verificación antes de cada commit
-- Ejecutar `GODOT=<ruta> ./tools/run_tests.sh` (13 suites, ~6 min). Debe terminar en EXIT 0 y sin «SCRIPT ERROR»: las pruebas sueltas pueden decir OK con un script roto.
+- Ejecutar `GODOT=<ruta> ./tools/run_tests.sh` (20 suites, ~6 min). Debe terminar en EXIT 0 y sin «SCRIPT ERROR»: las pruebas sueltas pueden decir OK con un script roto.
 - No subir archivos de `.godot/` ni builds.
 
 ## Plan vigente (memoria del equipo, diciembre)

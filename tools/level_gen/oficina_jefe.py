@@ -107,5 +107,27 @@ with k.untracked():
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")")
 k.leo_hint("LeoRaul", (-4.2, 0, 2.0), ["Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Ahí adentro hay alguien vivo. Toca despacio."], hide_if="talked:raul")
 k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+# Hernán (chaqueta de trabajo gris-verde, foto en la mano): escena de encuentro E2 (docs/PLAN_ENCUENTROS.md). Con la pistola ya encontrada, al
+# pisar la franja sur de la mitad oeste (frente al escritorio) entra por la puerta de la cabina: queda DETRÁS de la cámara Cam1 (cameras.json), así que solo se oye. Pide
+# «¡No dispare!», cuenta lo de su señora y sale al trote por donde vino; luego Raúl tose tras la puerta del baño (en cuadro, a la izquierda).
+# Zona de disparo y marca de Isabella caen solo en Cam1 (no hay corte de cámara). Si StoryPaz1 suena al entrar, la escena espera a que termine.
+# Una sola vez (met:hernan). Su cadáver aparece en derailed_train (T72). La sala no tiene infectados.
+k.flag_zone("ZoneHernan", (-2.35, 1.0, 2.5), (2.3, 2.0, 1.8), "zone:hernan_office")
+k.encounter(
+    "Hernan", "hernan", "brute",
+    entry_path=[(4.5, 0.05, -0.4), (3.2, 0.05, 0.8), (0.6, 0.05, 2.1), (-1.4, 0.05, 1.95)],
+    isabella_mark=(-2.9, 0.05, 3.0),
+    door_pos=(4.85, 1.0, 0.0),
+    lines=["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
+           "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Hernán: Así que está en la vía.", "Hernán: Viva."],
+    seconds=[1.1, 1.9, 2.0, 1.0, 0.6],
+    actor_cues=["hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "hand_chest@1;look=player",
+                "look_back@1"],
+    isabella_cues=["shrink;look=actor", "look=actor", "look=actor", "", "step_forward"],
+    arrive_cue="hand_chest@1;look_down",
+    walk_speed=1.4, exit_clip="Jog_Fwd", exit_speed=2.4,
+    cloth={"Tank_Grey": (0.28, 0.36, 0.25)}, photo=True,
+    after_sfx="hurt", after_pos=(-5.0, 1.2, 2.3), after_delay=1.2, after_pitch=1.55, after_db=-9.0,
+    requires_flag="found:pistol", trigger_flag="zone:hernan_office", skip_if_flag="seen:hernan_runs", once_flag="met:hernan", delay=1.0)
 k.save(REPO + "/levels/station/oficina_jefe.tscn")
 print("oficina_jefe ok")

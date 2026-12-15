@@ -31,6 +31,8 @@
 [ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="29_voice_door"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="30_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="31_story_beat"]
+[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="32_flag_zone"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="33_encounter_di"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -48,10 +50,13 @@ size = Vector3(1.3, 1, 0.03)
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
 size = Vector3(1.3, 1, 0.03)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
-size = Vector3(6, 3.3, 9)
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(2.3, 2, 1.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(6, 3.3, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
 size = Vector3(6, 3.3, 9)
 
 [node name="OfficeChief" type="Node3D"]
@@ -1143,12 +1148,46 @@ lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
 
+[node name="ZoneHernan" type="Area3D" parent="."]
+position = Vector3(-2.35, 1, 2.5)
+script = ExtResource("32_flag_zone")
+sets_flag = "zone:hernan_office"
+
+[node name="Zone" type="CollisionShape3D" parent="ZoneHernan"]
+shape = SubResource("BoxShape3D_8")
+
+[node name="Hernan" type="Node3D" parent="Interactables"]
+script = ExtResource("33_encounter_di")
+id = "hernan"
+kind = "brute"
+entry_path = PackedVector3Array(4.5, 0.05, -0.4, 3.2, 0.05, 0.8, 0.6, 0.05, 2.1, -1.4, 0.05, 1.95)
+isabella_mark = Vector3(-2.9, 0.05, 3)
+lines = PackedStringArray("Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.", "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Hernán: Así que está en la vía.", "Hernán: Viva.")
+seconds = PackedFloat32Array(1.1, 1.9, 2, 1, 0.6)
+door_pos = Vector3(4.85, 1, 0)
+actor_cues = PackedStringArray("hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "hand_chest@1;look=player", "look_back@1")
+isabella_cues = PackedStringArray("shrink;look=actor", "look=actor", "look=actor", "", "step_forward")
+arrive_cue = "hand_chest@1;look_down"
+trigger_flag = "zone:hernan_office"
+requires_flag = "found:pistol"
+skip_if_flag = "seen:hernan_runs"
+once_flag = "met:hernan"
+exit_clip = "Jog_Fwd"
+photo = true
+after_sfx = "hurt"
+after_pos = Vector3(-5, 1.2, 2.3)
+after_pitch = 1.55
+walk_speed = 1.4
+exit_speed = 2.4
+cloth_names = PackedStringArray("Tank_Grey")
+cloth_colors = PackedColorArray(0.28, 0.36, 0.25, 1)
+
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.5, 1.35, 0)
 script = ExtResource("28_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_4")
+shape = SubResource("BoxShape3D_5")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(6.8, 1.05, 1.3)
@@ -1162,7 +1201,7 @@ position = Vector3(2.5, 1.35, 0)
 script = ExtResource("28_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_5")
+shape = SubResource("BoxShape3D_6")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(-6.2, 0.75, 2.3)

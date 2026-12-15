@@ -3,6 +3,7 @@ extends SceneTree
 ## a cada segundo pedido (contado desde que bajan las franjas). Sirve para revisar caras, brazos, franjas y subtítulos.
 ## Uso (PAINE_SCALE = escala de tiempo, 0,25 por defecto): xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s res://tools/capture_encounter.gd -- <prefijo> <sala> <spawn> <t1,t2,...> [nodo]
 ##   p. ej.: ... -- /tmp/enc levels/test/encounter_lab.tscn start 2,5,8,11,13 Arturo
+##   Hernán (con la pistola): PAINE_PISTOL=1 ... -- /tmp/hernan levels/station/oficina_jefe.tscn from_ticket_office 1,3,5,7,9,11,13,15,16.5 Hernan
 ##   el andén: ... -- /tmp/arturo levels/station/platform.tscn start 2,5,8,11,13,15,16,17,17.5 Arturo
 const DIRECTOR := preload("res://levels/kit/encounter/encounter_director.gd")
 
@@ -26,6 +27,9 @@ func _run() -> void:
     SaveSystem.save_path = "user://captura_encuentro.json"
     GameState.new_game()
     GameState.set_flag("intro:" + room_path)   # salas cuya escena empieza al terminar la intro (andén)
+    if OS.get_environment("PAINE_PISTOL") != "":
+        GameState.give_pistol()   # escenas que piden la pistola (Hernán en la oficina del jefe)
+        GameState.set_flag("beat:paz_1")   # sin el mensaje de Paz, que abriría un diálogo al entrar
     change_scene_to_file("res://main.tscn")
     await _wait(1.2)
     DIRECTOR.enabled = true

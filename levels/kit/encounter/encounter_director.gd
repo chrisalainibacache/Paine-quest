@@ -1,11 +1,11 @@
-extends Node3D
+extends "res://levels/kit/encounter/encounter_config.gd"
 ## Director de una escena de encuentro con una persona viva (franjas de cine, sin pausa del árbol, cámara fija de la sala).
 ## WAITING -> ARMING -> ARRIVING -> STOPPING -> TALKING -> LEAVING -> CLEANUP -> DONE (ver docs/PLAN_ENCUENTROS.md §B2).
 ##  - Entra por una puerta FUERA de cuadro (solo se oye abrir/cerrar), camina lento (~1 m/s), se detiene frente a Isabella, conversa y sale.
 ##  - Isabella camina sola a su marca (isabella_puppet.gd). La escena NO se salta; los subtítulos avanzan por tiempo.
 ##  - `once_flag` se marca al EMPEZAR la salida (la conversación ya se vio). Cualquier fallo (muerte, cambio de sala, carga) aborta con
 ##    restauración completa: CLEANUP es idempotente y también corre desde _exit_tree.
-## Se arma con roomkit `k.encounter(...)`. Todas las coordenadas son de la sala (el director cuelga de Interactables, sin giro).
+## Se arma con roomkit `k.encounter(...)`; los datos de la escena viven en encounter_config.gd. Todas las coordenadas son de la sala (el director cuelga de Interactables, sin giro).
 
 signal state_changed(state: int)
 signal finished(completed: bool)
@@ -26,39 +26,10 @@ const ISABELLA_WAIT := 3.0
 const BARS_TIME := 0.25
 const CLOSE_DELAY := 0.8
 const EXIT_HURRY := 1.8
+const AFTER_HOLD := 0.7   # tras el sonido de remate, Isabella sigue mirando antes de recuperar los controles
 
 ## Las pruebas y capturas lo apagan (como SceneLoader.intros_enabled).
 static var enabled := true
-
-@export var id := ""
-@export var kind := "office_worker"
-@export var cloth_names: PackedStringArray = []
-@export var cloth_colors: PackedColorArray = []
-@export var briefcase := false
-## Recorrido de entrada: el primer punto (fuera de cámara, junto a la puerta) es donde aparece; el último, donde se detiene.
-@export var entry_path: PackedVector3Array = []
-## Recorrido de salida; vacío = el de entrada al revés. El último punto queda fuera de cámara.
-@export var exit_path: PackedVector3Array = []
-@export var isabella_mark := Vector3.ZERO
-@export var lines: PackedStringArray = []
-@export var seconds: PackedFloat32Array = []
-## Gestos por línea («nombre@lado:arg» separados por «;», «look=player|actor|none», «point=x,y,z@lado»), de la persona y de Isabella.
-@export var actor_cues: PackedStringArray = []
-@export var isabella_cues: PackedStringArray = []
-@export var arrive_cue := ""
-@export var leave_cue := ""
-@export var door_pos := Vector3.ZERO
-@export var door_sfx := "door"
-@export var close_sfx := "door_close"
-@export var trigger_flag := ""
-@export var requires_flag := ""
-@export var forbid_flag := ""
-@export var skip_if_flag := ""
-@export var once_flag := ""
-@export var delay := 1.0
-@export var walk_speed := 1.0
-@export var exit_speed := 1.0
-@export var exit_clip := "Walk"
 
 var state := State.WAITING
 var history: Array[int] = [State.WAITING]
@@ -77,6 +48,8 @@ var _isabella_going := false
 var _actor_stopped := false
 var _bars_closing := false
 var _cleaned := false
+var _after_t := -1.0   # cuenta del remate sonoro (-1 = no empezó)
+var _after_played := false
 
 
 func _ready() -> void:
@@ -96,7 +69,7 @@ func _build_actor() -> void:
     actor = ACTOR.new()
     actor.name = "Actor"
     add_child(actor)
-    actor.build(kind, cloth_names, cloth_colors, briefcase)
+    actor.build(kind, cloth_names, cloth_colors, briefcase, photo)
 
 
 func _exit_tree() -> void:
@@ -143,7 +116,7 @@ func _physics_process(delta: float) -> void:
         State.TALKING:
             _talking(delta)
         State.LEAVING:
-            _leaving()
+            _leaving(delta)
 
 
 # --- WAITING ---------------------------------------------------------------------------------------------------------------
@@ -266,7 +239,10 @@ func _leave() -> void:
     actor.walk_path(points, exit_speed, exit_clip)
 
 
-func _leaving() -> void:
+func _leaving(delta: float) -> void:
+    if _after_t >= 0.0:
+        _after(delta)
+        return
     if not _bars_closing and not actor.is_on_screen():
         _bars_closing = true
         _letterbox.close(BARS_TIME)
@@ -275,6 +251,19 @@ func _leaving() -> void:
         actor.visible = false
         _door_sound(door_sfx)
         get_tree().create_timer(CLOSE_DELAY).timeout.connect(Sfx.play.bind(close_sfx, to_global(door_pos), -2.0))
+        if after_sfx.is_empty():
+            _cleanup()
+        else:
+            _after_t = 0.0   # sigue el remate sonoro con los controles aún bloqueados
+
+
+func _after(delta: float) -> void:
+    _after_t += delta
+    if not _after_played and _after_t >= after_delay:
+        _after_played = true
+        Sfx.play(after_sfx, to_global(after_pos), after_db, 0.08, after_pitch)
+        _puppet.look_at_point(to_global(after_pos))
+    if _after_played and _after_t >= after_delay + AFTER_HOLD:
         _cleanup()
 
 

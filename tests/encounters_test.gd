@@ -14,6 +14,7 @@ const ENC_LAB := "res://levels/test/encounter_lab.tscn"
 const PLATFORM := "res://levels/station/platform.tscn"
 const PLATFORM_INTRO := "intro:res://levels/station/platform.tscn"
 const INFECTED := "res://actors/enemies/infected.tscn"
+const OFFICE := "res://levels/station/oficina_jefe.tscn"
 const LONG_LINE := "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta, ni uno solo de los que pasaron."
 
 
@@ -33,6 +34,9 @@ func _run() -> void:
     await _arturo()
     await _arturo_death()
     await _arturo_load()
+    await _hernan()
+    await _hernan_paz()
+    await _hernan_abort()
     _finish()
 
 
@@ -787,6 +791,195 @@ func _arturo_load() -> void:
     _check(Dialogue.holds() == 0 and not main.player.controls_locked and _hud().visible, "carga: al terminar todo queda libre")
     DIRECTOR.enabled = false
     SceneLoader.intros_enabled = false
+
+
+const HERNAN_LINES := ["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
+    "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Hernán: Así que está en la vía.", "Hernán: Viva."]
+
+
+func _hernan_node() -> Node:
+    return main.room.get_node("Interactables/Hernan")
+
+
+## Partida nueva en la oficina del jefe, llegando desde la boletería (Isabella aparece dentro de la zona de disparo). El director queda encendido.
+func _office_new(armed: bool, from: String = "from_ticket_office") -> Node:
+    DIRECTOR.enabled = true
+    SceneLoader.intros_enabled = false
+    GameState.new_game()
+    GameState.inventory.clear()
+    GameState.equipped = null
+    GameState.clip = 0
+    if armed:
+        GameState.give_pistol()
+    main.player.health = 100
+    SceneLoader.go_to(OFFICE, from)
+    await _seconds(1.0)
+    return _hernan_node()
+
+
+## E2 Hernán (oficina del jefe, EN4): empieza solo con la pistola, entra por detrás de la cámara, sin corte, sale al trote y Raúl tose.
+func _hernan() -> void:
+    var player: Player = main.player
+    # 1. Sin pistola no ocurre (aunque pise la zona); al encontrarla, empieza sola.
+    var d := await _office_new(false)
+    await _seconds(3.0)
+    _check(d.state == DIRECTOR.State.WAITING and not d.actor.visible and not GameState.has_flag("met:hernan"), "Hernán: sin la pistola no empieza")
+    _check(GameState.has_flag("zone:hernan_office"), "Hernán: (la zona se pisó, y aun así espera la pistola)")
+    GameState.give_pistol()
+    var t := 0.0
+    while d.state == DIRECTOR.State.WAITING and t < 5.0:
+        await physics_frame
+        t += 1.0 / 60.0
+    _check(d.state == DIRECTOR.State.ARMING and t > 0.5, "Hernán: con la pistola empieza sola (%.1f s)" % t)
+    _check(Array(d.lines) == HERNAN_LINES, "Hernán: los textos son los del guion")
+    var longest := 0
+    for line: String in d.lines:
+        longest = maxi(longest, line.length())
+    _check(longest <= 70, "Hernán: ninguna línea pasa de 70 caracteres (%d)" % longest)
+    _check(d.exit_clip == "Jog_Fwd" and d.photo and d.after_sfx == "hurt", "Hernán: sale al trote, lleva la foto y Raúl tose al final")
+    _check(not d.actor.find_children("*", "BoneAttachment3D", true, false).is_empty(), "Hernán: la foto está en su mano")
+    var camera := root.get_viewport().get_camera_3d()
+    var camera_same := true
+    var no_pause := true
+    var seen_lines: Array[String] = []
+    var x_max := -99.0
+    var flag_early := false
+    var actor_seen := false
+    var visible_at_arming := false
+    var cough_before_door := false
+    var start_pos := player.global_position
+    var coughed_at := -1.0
+    var at_mark_checked := false
+    var left_at := -1.0
+    var frames := 0
+    Engine.time_scale = 4.0
+    t = 0.0
+    while d.state != DIRECTOR.State.DONE and t < 60.0:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+        frames += 1
+        camera_same = camera_same and root.get_viewport().get_camera_3d() == camera
+        no_pause = no_pause and not paused
+        x_max = maxf(x_max, player.global_position.x)
+        if d.state == DIRECTOR.State.ARMING and d.actor != null and d.actor.visible:
+            visible_at_arming = true
+        if d.state == DIRECTOR.State.ARRIVING or d.state == DIRECTOR.State.STOPPING:
+            actor_seen = actor_seen or d.actor.is_on_screen()
+        if d.state == DIRECTOR.State.TALKING or d.state == DIRECTOR.State.LEAVING:
+            var box := get_first_node_in_group("letterbox")
+            if box != null and box._text.visible:
+                var shown: String = (box._name.text.capitalize() + ": " if box._name.visible else "") + box._text.text
+                if seen_lines.is_empty() or seen_lines[seen_lines.size() - 1] != shown:
+                    seen_lines.append(shown)
+        if d.state < DIRECTOR.State.LEAVING and GameState.has_flag("met:hernan"):
+            flag_early = true
+        if d.state == DIRECTOR.State.TALKING and not at_mark_checked:
+            at_mark_checked = true
+            var mark_gap := Vector2(player.global_position.x - d.to_global(d.isabella_mark).x, player.global_position.z - d.to_global(d.isabella_mark).z).length()
+            _check(mark_gap < 0.3, "Hernán: Isabella llega a su marca (a %.2f m)" % mark_gap)
+        if d.state == DIRECTOR.State.LEAVING and d._after_t >= 0.0 and left_at < 0.0:
+            left_at = t
+        if d._after_played and coughed_at < 0.0:
+            coughed_at = t
+            cough_before_door = left_at < 0.0
+    Engine.time_scale = 1.0
+    _check(d.state == DIRECTOR.State.DONE and d.history.has(DIRECTOR.State.LEAVING), "Hernán: la escena llega al final por todos sus estados")
+    _check(camera_same and no_pause, "Hernán: sin corte de cámara ni pausa del árbol")
+    _check(x_max < -0.9, "Hernán: Isabella se queda en la zona de la cámara oeste (x máxima %.2f)" % x_max)
+    _check(actor_seen and not visible_at_arming, "Hernán: se ve entrar caminando y no aparece parado a la vista")
+    _check(player.global_position.distance_to(start_pos) > 0.3, "Hernán: Isabella camina sola a su marca (%.2f m)" % player.global_position.distance_to(start_pos))
+    _check(seen_lines.size() == HERNAN_LINES.size(), "Hernán: se muestran las %d líneas en la franja (%d)" % [HERNAN_LINES.size(), seen_lines.size()])
+    _check(not flag_early and GameState.has_flag("met:hernan") and "met:hernan" in str(GameState.to_data()), "Hernán: «met:hernan» se marca al salir y se guarda")
+    _check(left_at > 0.0 and coughed_at > left_at and not cough_before_door, "Hernán: la tos de Raúl suena después de salir (%.1f s tras la puerta)" % (coughed_at - left_at))
+    _check(d.actor == null and not GameState.has_flag("talked:raul"), "Hernán: la persona se borra y Raúl no se da por hablado")
+    await _seconds(0.6)
+    _check(not player.controls_locked and not player.cinematic_immune and _hud().visible and Dialogue.holds() == 0 and not Dialogue.is_open(),
+        "Hernán: al terminar vuelven controles, HUD y diálogo")
+    # Una sola vez: al volver a la oficina no se arma.
+    SceneLoader.go_to("res://levels/station/ticket_office.tscn", "from_office")
+    await _seconds(1.0)
+    SceneLoader.go_to(OFFICE, "from_ticket_office")
+    await _seconds(2.0)
+    d = _hernan_node()
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "Hernán: al volver a la oficina no se repite")
+    # 2. Partida antigua que ya vio al corredor: no ocurre ni se arma el modelo.
+    DIRECTOR.enabled = true
+    GameState.new_game()
+    GameState.give_pistol()
+    GameState.set_flag("seen:hernan_runs")
+    SceneLoader.go_to(OFFICE, "from_ticket_office")
+    await _seconds(1.2)
+    d = _hernan_node()
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "Hernán: con seen:hernan_runs no ocurre")
+    # 3. Llegando desde las máquinas (la otra puerta): cruza la zona de disparo y empieza sin cambiar de cámara.
+    d = await _office_new(true, "from_machine_room")
+    main.player.global_position = Vector3(-2.4, 0.05, 2.1)   # pisa la zona de disparo (frente al escritorio)
+    await _seconds(0.2)
+    var cam_start := root.get_viewport().get_camera_3d()
+    await _seconds(2.0)
+    _check(d.state != DIRECTOR.State.WAITING, "Hernán: llegando por las máquinas también empieza")
+    _check(root.get_viewport().get_camera_3d() == cam_start, "Hernán: desde las máquinas la cámara no cambia")
+    d.abort()
+    await _seconds(0.5)
+    DIRECTOR.enabled = false
+
+
+## Con StoryPaz1 pendiente (Paz suena al entrar con la pistola) primero habla Paz y recién después empieza Hernán; nunca se solapan.
+func _hernan_paz() -> void:
+    DIRECTOR.enabled = true
+    SceneLoader.intros_enabled = true   # los StoryBeat de entrada (Paz) suenan solo con las intros encendidas
+    GameState.new_game()
+    GameState.give_pistol()
+    SceneLoader.go_to("res://levels/station/ticket_office.tscn", "from_corridor")
+    await _seconds(1.0)
+    SceneLoader.go_to(OFFICE, "from_ticket_office")
+    for i in 600:
+        await physics_frame
+        if is_instance_valid(main.room) and main.room.get_node_or_null("Interactables/Hernan") != null:
+            break
+    var d := _hernan_node()
+    var paz_first := false
+    var overlap := false
+    var armed_t := -1.0
+    var paz_end_t := -1.0
+    var t := 0.0
+    while d.state != DIRECTOR.State.DONE and t < 40.0:
+        await physics_frame
+        t += 1.0 / 60.0
+        if Dialogue.is_speaking():
+            paz_first = paz_first or d.state == DIRECTOR.State.WAITING
+            paz_end_t = t
+            if d.state != DIRECTOR.State.WAITING:
+                overlap = true
+        if armed_t < 0.0 and d.state == DIRECTOR.State.ARMING:
+            armed_t = t
+        if t > 0.5 and Dialogue.is_speaking():
+            Dialogue.advance()
+    _check(paz_first and not overlap, "Hernán+Paz: la escena espera mientras suena Paz y no se solapan")
+    _check(GameState.has_flag("beat:paz_1") and armed_t > paz_end_t, "Hernán+Paz: primero Paz (%.1f s), luego Hernán (empieza a los %.1f s)" % [paz_end_t, armed_t])
+    _check(GameState.has_flag("met:hernan"), "Hernán+Paz: Hernán termina su escena")
+    await _seconds(0.5)
+    _check(Dialogue.holds() == 0 and not main.player.controls_locked, "Hernán+Paz: al terminar todo queda libre")
+    SceneLoader.intros_enabled = false
+    DIRECTOR.enabled = false
+
+
+## Aborto durante la tos de Raúl (ya salió y ya se marcó la escena): restaura todo y no se repite.
+func _hernan_abort() -> void:
+    var d := await _office_new(true)
+    var t := 0.0
+    Engine.time_scale = 4.0
+    while d.state != DIRECTOR.State.DONE and d._after_t < 0.0 and t < 60.0:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+    Engine.time_scale = 1.0
+    _check(d.state == DIRECTOR.State.LEAVING and d._after_t >= 0.0, "Hernán abort: llega a la espera de la tos")
+    _check(main.player.controls_locked and GameState.has_flag("met:hernan"), "Hernán abort: aún bloqueada y la escena ya está marcada")
+    d.abort()
+    await _seconds(0.5)
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null and not main.player.controls_locked and Dialogue.holds() == 0 and _hud().visible,
+        "Hernán abort: aborta limpio y devuelve los controles")
+    DIRECTOR.enabled = false
 
 
 ## Levanta un juego nuevo (main.tscn) con el estado actual de GameState, como tras reintentar o cargar.

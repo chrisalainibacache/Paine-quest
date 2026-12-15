@@ -35,7 +35,7 @@ var _facing := false
 
 
 ## Arma el modelo (oculto). Devuelve false si el modelo no existe.
-func build(model_kind: String, cloth_names: PackedStringArray, cloth_colors: PackedColorArray, briefcase: bool) -> bool:
+func build(model_kind: String, cloth_names: PackedStringArray, cloth_colors: PackedColorArray, briefcase: bool, photo: bool = false) -> bool:
     kind = model_kind
     visible = false
     set_physics_process(false)
@@ -47,6 +47,8 @@ func build(model_kind: String, cloth_names: PackedStringArray, cloth_colors: Pac
         return false
     if briefcase:
         LOOK.attach_briefcase(skeleton)
+    if photo:
+        LOOK.attach_photo(skeleton)
     anim = AnimationPlayer.new()
     anim.name = "AnimationPlayer"
     add_child(anim)

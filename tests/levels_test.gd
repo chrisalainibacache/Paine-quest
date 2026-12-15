@@ -174,12 +174,6 @@ func _check_e0(room: Room, name: String, space: PhysicsDirectSpaceState3D) -> vo
         var gate := room.get_node("Interactables/Gate") as Node3D
         var back := room.get_node("Spawns/from_south_platform") as Node3D
         _check(gate.global_position.distance_to(back.global_position) < 1.5, "andén: llegar desde el andén sur deja a Isabella junto al portón")
-    if name == "service_corridor":
-        var hernan: Node3D = room.get_node("Interactables/Hernan")
-        var bath: Node3D = room.get_node("Interactables/door_pasillo_banos")
-        var first: Vector3 = hernan.points[0]
-        _check(Vector2(first.x - bath.global_position.x, first.z - bath.global_position.z).length() < 1.2,
-            "pasillo: Hernán sale por la puerta de los baños, no por la de la bodega trancada")
 
 
 ## Gente que huye: cada tramo del recorrido está libre de muros (cápsula de 0,3 m de radio barrida con cast_motion) y la entrada y la
@@ -298,6 +292,38 @@ func _check_encounters(room: Room, name: String, zones: Array, space: PhysicsDir
                 _check(String(enemy.get("requires_flag")) != "" and String(enemy.get("requires_flag")) == String(director.forbid_flag),
                     "%s: el infectado %s solo aparece con %s (forbid_flag de la escena)" % [label, enemy.name, director.forbid_flag])
         _check(not String(director.once_flag).is_empty(), "%s: tiene bandera de una sola vez" % label)
+        _check_encounter_trigger(room, label, director, zones, mark)
+
+
+## Escena disparada por una zona (Area3D que marca `trigger_flag`): desde cualquier punto de esa zona hasta la marca de Isabella no se entra ni
+## se sale de ninguna zona de cámara (si no, la cámara cortaría a mitad de la escena). Con la sala que, además, trae a Isabella con su remate.
+func _check_encounter_trigger(room: Room, label: String, director: Node3D, zones: Array, mark: Vector3) -> void:
+    var trigger: Area3D = null
+    for area: Area3D in room.find_children("*", "Area3D", true, false):
+        if str(area.get("sets_flag")) == String(director.trigger_flag) and not String(director.trigger_flag).is_empty():
+            trigger = area
+    if trigger == null:
+        return   # la escena empieza por otra bandera (p. ej. el fin de la intro): sin zona que medir
+    var box := (trigger.get_node("Zone") as CollisionShape3D).shape as BoxShape3D
+    var at_mark := _zones_with(zones, mark + Vector3.UP * 0.9)
+    _check(not at_mark.is_empty(), "%s: la marca de Isabella está en alguna zona de cámara" % label)
+    for sx in [-1.0, 1.0]:
+        for sz in [-1.0, 1.0]:
+            var corner := trigger.global_position + Vector3(sx * box.size.x * 0.5, 0.0, sz * box.size.z * 0.5)
+            corner.y = mark.y + 0.9
+            _check(_zones_with(zones, corner) == at_mark, "%s: la esquina %s de la zona de disparo ve las mismas cámaras que la marca (sin corte)" % [label, corner])
+    var after := String(director.after_sfx)
+    if not after.is_empty():
+        _check(not director.after_pos.is_zero_approx(), "%s: el remate sonoro tiene lugar" % label)
+
+
+func _zones_with(zones: Array, point: Vector3) -> Array[String]:
+    var names: Array[String] = []
+    for zone: CameraZone in zones:
+        if _zone_has(zone, point):
+            names.append(String(zone.name))
+    names.sort()
+    return names
 
 
 func _zone_has(zone: CameraZone, point: Vector3) -> bool:

@@ -75,7 +75,7 @@ k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_wor
 # trizada entre los dos y, a 2 m, su esposa de abrigo rojo, infectada, fingiéndose muerta: se levanta cuando Isabella se acerca a leer el celular.
 with k.untracked():
     k.infected("Hernan", (-10.9, 0.05, 3.5), yaw=0.6, state="corpse", kind="infected_laborer", cloth={"Tank_Grey": (0.28, 0.36, 0.25)})
-    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre del pasillo de servicio. Mordido en el cuello.",
+    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre de la oficina de Raúl. Mordido en el cuello.",
                                               "En la mano, la foto: él y una mujer de abrigo rojo.",
                                               "Leo: La encontró, Isabella."], reach=1.3)
     k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
