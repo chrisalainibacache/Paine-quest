@@ -24,9 +24,8 @@ const CLIPS := preload("res://actors/enemies/infected_clips.gd")
 const CLOTH := preload("res://actors/enemies/cloth_tint.gd")
 const STEERING := preload("res://actors/enemies/infected_steering.gd")
 const GAIT := preload("res://actors/enemies/infected_gait.gd")
+const LIBRARY := preload("res://actors/enemies/infected_library.gd")
 const GRAVITY := 18.0
-## Bibliotecas ya reorientadas, por escena de modelo (se calculan una sola vez).
-static var _library_cache: Dictionary = {}
 ## Velocidad a la que avanza la animación de caminar a ritmo normal.
 const WALK_ANIM_SPEED := 0.9
 ## Correspondencia entre los nombres UAL de las animaciones y el perfil humanoide
@@ -315,40 +314,10 @@ func _find_model_skeleton(root_node: Node) -> Skeleton3D:
     return null
 
 
-## Reasigna las pistas de huesos a la ruta real del esqueleto del modelo.
-## Los clips UAL llegan desde otra escena: no se asume que su ruta Armature
-## coincida con el nodo Skeleton3D del modelo Mixamo instanciado.
+## Biblioteca de animaciones reasignada a este modelo: compartida por modelo y armada de antemano en un hilo
+## (infected_library.gd), para no trabar el cuadro al cargar la sala.
 func _retarget_animation_library(skeleton: Skeleton3D) -> AnimationLibrary:
-    var key := model.scene_file_path
-    if _library_cache.has(key):
-        return _library_cache[key] as AnimationLibrary
-    var library := ANIMATIONS.duplicate(true) as AnimationLibrary
-    var skeleton_path := str(model.get_path_to(skeleton))
-    var mapped_tracks := 0
-    for anim_name: StringName in library.get_animation_list():
-        var animation := library.get_animation(anim_name)
-        for track in animation.get_track_count():
-            var source_path := animation.track_get_path(track)
-            if source_path.get_subname_count() == 0:
-                continue
-            var source_bone := String(source_path.get_subname(0))
-            # El root de movimiento no existe en los esqueletos Mixamo: la
-            # traslación del enemigo la resuelve CharacterBody3D.
-            if source_bone.to_lower() == "root":
-                continue
-            var target_bone: String = UAL_TO_HUMANOID_BONES.get(source_bone, source_bone)
-            if skeleton.find_bone(target_bone) < 0:
-                # Algunos modelos no incluyen falanges opcionales; se omiten.
-                continue
-            var target_path := NodePath("%s:%s" % [skeleton_path, target_bone])
-            animation.track_set_path(track, target_path)
-            mapped_tracks += 1
-    if mapped_tracks == 0:
-        push_warning("No se encontraron pistas de huesos para las animaciones de %s." % data.display_name)
-    # Compensa la pose de reposo de este modelo (si no, los brazos quedan detrás del cuerpo).
-    RETARGET.apply(library, skeleton, model, skeleton_path)
-    _library_cache[key] = library
-    return library
+    return LIBRARY.get_for(model, skeleton)
 
 
 ## El modelo moderno tiene relieve y rugosidad: necesita brillos.
