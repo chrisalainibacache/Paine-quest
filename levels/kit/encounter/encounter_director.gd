@@ -15,6 +15,7 @@ enum State { WAITING, ARMING, ARRIVING, STOPPING, TALKING, LEAVING, CLEANUP, DON
 const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
 const ACTOR := preload("res://levels/kit/encounter/encounter_actor.gd")
+const CUES := preload("res://levels/kit/encounter/encounter_cues.gd")
 const PUPPET := preload("res://levels/kit/encounter/isabella_puppet.gd")
 const POLL := 0.25
 const ARMING_TIME := 0.3
@@ -24,6 +25,7 @@ const LINE_PAD := 0.5
 const ISABELLA_WAIT := 3.0
 const BARS_TIME := 0.25
 const CLOSE_DELAY := 0.8
+const EXIT_HURRY := 1.8
 
 ## Las pruebas y capturas lo apagan (como SceneLoader.intros_enabled).
 static var enabled := true
@@ -81,6 +83,9 @@ func _ready() -> void:
     process_physics_priority = 10   # después de Isabella: el títere camina sobre lo que ella ya calculó
     if (not once_flag.is_empty() and GameState.has_flag(once_flag)) or (not skip_if_flag.is_empty() and GameState.has_flag(skip_if_flag)):
         _go(State.DONE)   # ya se vio (también al cargar una partida): no se arma ni el modelo
+        return
+    if not forbid_flag.is_empty() and GameState.has_flag(forbid_flag):
+        _wait(0.0)   # bloqueo permanente desde el inicio: se anota y no se carga el modelo
         return
     _build_actor()
 
@@ -150,6 +155,9 @@ func _wait(step: float) -> void:
         if not once_flag.is_empty():
             GameState.set_flag(once_flag)
         GameState.set_flag("encounter_skipped:" + id)
+        if is_instance_valid(actor):
+            actor.queue_free()   # ya armada al cargar la sala: no se queda un modelo oculto sin uso
+        actor = null
         _go(State.DONE)
         return
     _build_actor()
@@ -186,8 +194,6 @@ func _arm() -> void:
     _letterbox = LETTERBOX.new()
     add_child(_letterbox)
     _letterbox.open(BARS_TIME)
-    var spawn := to_global(entry_path[0])
-    actor.place(spawn, atan2(entry_path[1].x - entry_path[0].x, entry_path[1].z - entry_path[0].z))
     _door_sound(door_sfx)
     get_tree().create_timer(CLOSE_DELAY).timeout.connect(Sfx.play.bind(close_sfx, to_global(door_pos), -2.0))
     _puppet.look_at_point(to_global(door_pos) + Vector3.UP * 1.4)
@@ -195,6 +201,8 @@ func _arm() -> void:
 
 func _arrive() -> void:
     _go(State.ARRIVING)
+    # Aparece al empezar a caminar (la puerta ya sonó en ARMING): así no queda parado a la vista en el borde de pantallas muy anchas.
+    actor.place(to_global(entry_path[0]), atan2(entry_path[1].x - entry_path[0].x, entry_path[1].z - entry_path[0].z))
     _cue(arrive_cue, actor)
     var points := PackedVector3Array()
     for i in range(1, entry_path.size()):
@@ -262,6 +270,7 @@ func _leaving() -> void:
     if not _bars_closing and not actor.is_on_screen():
         _bars_closing = true
         _letterbox.close(BARS_TIME)
+        actor.hurry(EXIT_HURRY)   # fuera de pantalla: llega más rápido a la puerta
     if actor.path_done:
         actor.visible = false
         _door_sound(door_sfx)
@@ -278,33 +287,9 @@ func _reversed(points: PackedVector3Array) -> PackedVector3Array:
 
 # --- Gestos ------------------------------------------------------------------------------------------------------------------
 
-## «nombre@lado:arg;look=player;point=x,y,z@lado» sobre `who` (la persona o el títere de Isabella).
+## «nombre@lado:arg;look=player;point=x,y,z@lado» sobre `who` (la persona o el títere de Isabella): ver encounter_cues.gd.
 func _cue(spec: String, who: Object) -> void:
-    for token in spec.split(";", false):
-        var head := token.strip_edges().get_slice(":", 0)
-        var arg := token.strip_edges().get_slice(":", 1) if ":" in token else ""
-        var side := int(head.get_slice("@", 1)) if "@" in head else 1
-        var name := head.get_slice("@", 0)
-        if name.begins_with("look="):
-            var target := name.substr(5)
-            match target:
-                "player":
-                    who.look_at_node(_player)
-                "actor":
-                    who.look_at_node(actor)
-                "none":
-                    who.look_clear()
-                _:
-                    who.look_at_point(to_global(_vec(target)))
-        elif name.begins_with("point="):
-            who.rig.point_at(to_global(_vec(name.substr(6))), side)
-        else:
-            who.gesture(name, side, int(arg) if not arg.is_empty() else null)
-
-
-static func _vec(text: String) -> Vector3:
-    var p := text.split(",")
-    return Vector3(float(p[0]), float(p[1]), float(p[2])) if p.size() == 3 else Vector3.ZERO
+    CUES.apply(self, spec, who, _player, actor)
 
 
 func _door_sound(sound: String) -> void:

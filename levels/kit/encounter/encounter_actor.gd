@@ -88,6 +88,14 @@ func walk_path(points: PackedVector3Array, speed: float, clip: String = "Walk") 
     set_physics_process(true)
 
 
+## Acelera el resto del recorrido (ya fuera de pantalla): Isabella no espera quieta a que llegue a la puerta. Pasos y clip siguen su ritmo.
+func hurry(factor: float) -> void:
+    _speed *= factor
+    _step_every /= factor
+    _step_left = minf(_step_left, _step_every)
+    anim.speed_scale *= factor
+
+
 ## Se detiene en seco y queda en Idle (si no, solo gira hacia `face_toward`).
 func stop() -> void:
     moving = false

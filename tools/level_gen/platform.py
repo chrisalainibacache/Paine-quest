@@ -177,15 +177,27 @@ s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.
        lock_id='"station_shortcut_1"', one_way="true", one_way_origin="false",
        locked_text='"El portón al andén sur. Trancado por el otro lado.\\nAlguien no quería que nada entrara desde allá."', metal_door="true")
 
-# --- Don Arturo (terno gris y maletín), gente viva que huye: apenas Isabella se mueve cerca del inicio sale de la sala de espera,
-# cruza el andén, baja a la vía y se mete al túnel este. Dice su grito sin bloquear (Dialogue.shout); el cadáver aparece en track_north.
-from roomkit import add_flag_zone, add_runner
-add_flag_zone(s, "ZoneArturo", (-3.0, 1.0, 3.0), (1.6, 2.0, 3.4), "zone:arturo_platform")
-add_runner(s, "Arturo", "office_worker", [(3.0, 0.05, 4.9), (2.6, 0.05, 2.6), (1.0, 0.05, 1.0), (-6.3, 0.05, 1.0), (-6.55, 0.05, 0.5)],
-           ["¡Váyase de aquí, señorita! ¡Vienen por la vía!"], "zone:arturo_platform", "seen:arturo_runs",
-           after_sfx="hurt", after_pitch=1.8, after_lines=["Leo: No lo sigas. Ese grito ya no era de él."],
-           cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True, entry_sfx="door", exit_sfx="door_metal",
-           exit_door="ServicePanel")   # dev-7: la puerta de servicio se ve en cámara; se abre un instante al salir
+# --- Don Arturo (escena de encuentro E1, docs/PLAN_ENCUENTROS.md): al terminar la intro del andén sale de la sala de espera (puerta detrás
+# de la cámara West: solo se oye), camina hasta Isabella, conversa con franjas de cine y se va por donde vino. Una sola vez (met:arturo);
+# La conversación se ve con la cámara del inicio (Cam4): la marca de Isabella (z > 2,95) no cruza a Cam1, así que no hay corte de cámara.
+# No empieza con infectados vivos (con la pistola el andén los trae: forbid_flag) ni en partidas que ya vieron al corredor antiguo.
+# Su cadáver aparece en track_north (T67). Todas las coordenadas son de la sala.
+from roomkit import add_encounter
+add_encounter(
+    s, "Arturo", "arturo", "office_worker",
+    entry_path=[(3.2, 0.05, 4.9), (3.0, 0.05, 4.2), (2.2, 0.05, 3.4), (0.5, 0.05, 3.2), (-2.3, 0.05, 3.1)],
+    isabella_mark=(-4.2, 0.05, 3.1),
+    door_pos=(3.0, 1.0, 5.2),
+    lines=["Arturo: ¿Hija?", "Arturo: No… Perdone. Con esta luz, se parecen.", "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.",
+           "Arturo: Voy a pie. Usted también busca a alguien, ¿no?", "Isabella: «…A mi hermana.»"],
+    seconds=[0.8, 1.6, 1.8, 1.8, 0.9],
+    actor_cues=["step_forward;raise_hand_open@0;look=player", "head_shake;look_down", "height_mark@0;look=player",
+                "point=-7,1.2,-3.3@1;look=player", "nod;adjust_tie"],
+    isabella_cues=["step_back", "", "", "look=actor", "look_down"],
+    arrive_cue="look_down",
+    cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True,
+    trigger_flag="intro:res://levels/station/platform.tscn", forbid_flag="found:pistol", skip_if_flag="seen:arturo_runs",
+    once_flag="met:arturo", delay=1.2)
 
 # --- Puntos de aparición -------------------------------------------------
 s.node("Spawns", "Node3D", ".")

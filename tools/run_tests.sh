@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Corre las pruebas (+ culatazo, encuentros) (más las de regresión dev-7: puertas, persecución, gente que huye, líneas) y FALLA también si Godot imprime "SCRIPT ERROR".
+# Corre las pruebas (+ culatazo, encuentros) (más las de regresión dev-7: puertas, persecución, líneas) y FALLA también si Godot imprime "SCRIPT ERROR".
 # Uso: GODOT=/ruta/godot ./tools/run_tests.sh
 GODOT="${GODOT:-godot}"
 status=0
-for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase runners lines recoil impact_sound documents encounters; do
+for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters; do
     out=$("$GODOT" --headless --path . -s "res://tests/${t}_test.gd" 2>&1)
     code=$?
     echo "== $t: $(echo "$out" | grep 'RESULTADO' | tail -1)"

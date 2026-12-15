@@ -3,6 +3,7 @@ extends SceneTree
 ## a cada segundo pedido (contado desde que bajan las franjas). Sirve para revisar caras, brazos, franjas y subtítulos.
 ## Uso (PAINE_SCALE = escala de tiempo, 0,25 por defecto): xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s res://tools/capture_encounter.gd -- <prefijo> <sala> <spawn> <t1,t2,...> [nodo]
 ##   p. ej.: ... -- /tmp/enc levels/test/encounter_lab.tscn start 2,5,8,11,13 Arturo
+##   el andén: ... -- /tmp/arturo levels/station/platform.tscn start 2,5,8,11,13,15,16,17,17.5 Arturo
 const DIRECTOR := preload("res://levels/kit/encounter/encounter_director.gd")
 
 
@@ -24,6 +25,7 @@ func _run() -> void:
     load("res://actors/companion/leo.gd").guide_enabled = false
     SaveSystem.save_path = "user://captura_encuentro.json"
     GameState.new_game()
+    GameState.set_flag("intro:" + room_path)   # salas cuya escena empieza al terminar la intro (andén)
     change_scene_to_file("res://main.tscn")
     await _wait(1.2)
     DIRECTOR.enabled = true
@@ -45,7 +47,7 @@ func _run() -> void:
         await process_frame
         var now := (Engine.get_physics_frames() - started) / float(Engine.physics_ticks_per_second) * Engine.time_scale   # tiempo de simulación (el delta de cada cuadro de física va escalado)
         if now >= times[next]:
-            var file := "%s_%02d.png" % [prefix, int(times[next])]
+            var file := "%s_%04.1f.png" % [prefix, times[next]]
             root.get_viewport().get_texture().get_image().save_png(file)
             var actor: Node3D = director.actor
             print("t=%.1f estado=%s actor=%s isabella=%s franjas=%.2f -> %s" % [now, DIRECTOR.State.keys()[director.state],

@@ -11,6 +11,8 @@ const CATALOG := preload("res://actors/shared/gesture_catalog.gd")
 const DIRECTOR := preload("res://levels/kit/encounter/encounter_director.gd")
 const LAB := "res://levels/test/puzzle_lab.tscn"
 const ENC_LAB := "res://levels/test/encounter_lab.tscn"
+const PLATFORM := "res://levels/station/platform.tscn"
+const PLATFORM_INTRO := "intro:res://levels/station/platform.tscn"
 const INFECTED := "res://actors/enemies/infected.tscn"
 const LONG_LINE := "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta, ni uno solo de los que pasaron."
 
@@ -28,6 +30,9 @@ func _run() -> void:
     await _gestures()
     await _puppet()
     await _encounter()
+    await _arturo()
+    await _arturo_death()
+    await _arturo_load()
     _finish()
 
 
@@ -589,3 +594,204 @@ func _encounter() -> void:
     await _seconds(1.0)
     _check(d.state == DIRECTOR.State.DONE and GameState.has_flag("encounter_skipped:arturo_lab") and GameState.has_flag("met:arturo_lab"), "forbid_flag: la escena se omite y queda anotado")
     DIRECTOR.enabled = false
+
+
+# --- EN3: Arturo en el andén (escena real) -----------------------------------------------------------------------------
+
+const ARTURO_LINES := ["Arturo: ¿Hija?", "Arturo: No… Perdone. Con esta luz, se parecen.", "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.",
+    "Arturo: Voy a pie. Usted también busca a alguien, ¿no?", "Isabella: «…A mi hermana.»"]
+
+
+func _arturo_node() -> Node:
+    return main.room.get_node("Interactables/Arturo")
+
+
+## Partida nueva sin pistola en el andén (con la intro real si `intro`). El director queda encendido.
+func _platform_new(intro: bool, armed: bool = false) -> Node:
+    DIRECTOR.enabled = true
+    SceneLoader.intros_enabled = intro
+    GameState.new_game()
+    GameState.inventory.clear()
+    GameState.equipped = null
+    GameState.clip = 0
+    if armed:
+        GameState.give_pistol()
+    main.player.health = 100
+    SceneLoader.go_to(PLATFORM, "start")
+    await _seconds(1.2)
+    return _arturo_node()
+
+
+## Corre la escena (tiempo acelerado) hasta `state` o hasta el tope.
+func _run_until(d: Node, state: int, cap: float = 60.0) -> void:
+    Engine.time_scale = 4.0
+    var t := 0.0
+    while d.state != DIRECTOR.State.DONE and d.state != state and t < cap:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+    Engine.time_scale = 1.0
+
+
+func _arturo() -> void:
+    var player: Player = main.player
+    # 1. Partida nueva con la intro del andén: espera a que termine, y recién entonces empieza sola.
+    var d := await _platform_new(true)
+    _check(Dialogue.is_speaking() and GameState.has_flag(PLATFORM_INTRO), "Arturo: la intro del andén está hablando")
+    _check(d.state == DIRECTOR.State.WAITING and d.actor != null, "Arturo: el director espera con la persona armada y oculta")
+    _check(not d.actor.visible, "Arturo: la persona espera oculta")
+    await _seconds(3.0)
+    _check(d.state == DIRECTOR.State.WAITING, "Arturo: no empieza mientras suena la intro")
+    await _close_dialogues()
+    var t := 0.0
+    while d.state == DIRECTOR.State.WAITING and t < 6.0:
+        await physics_frame
+        t += 1.0 / 60.0
+    _check(d.state == DIRECTOR.State.ARMING and t > 0.8, "Arturo: empieza solo (%.1f s) tras terminar la intro" % t)
+    # Textos tal cual del guion y que cada uno cabe en una línea (<= 70 caracteres).
+    _check(Array(d.lines) == ARTURO_LINES, "Arturo: los textos son los del guion")
+    var longest := 0
+    for line: String in d.lines:
+        longest = maxi(longest, line.length())
+    _check(longest <= 70, "Arturo: ninguna línea pasa de 70 caracteres (%d)" % longest)
+    # Escena completa: misma cámara, sin pausa, Isabella no sale de su zona, sale por la sala de espera y se oye la puerta.
+    var camera := root.get_viewport().get_camera_3d()
+    var camera_same := true
+    var no_pause := true
+    var seen_lines: Array[String] = []
+    var z_min := 99.0
+    var door_sounds := [0]
+    var actor_seen := false
+    var flag_early := false
+    var start_pos := player.global_position
+    var visible_at_arming := false
+    Engine.time_scale = 4.0
+    t = 0.0
+    while d.state != DIRECTOR.State.DONE and t < 60.0:
+        await physics_frame
+        t += 1.0 / 60.0 / 4.0
+        camera_same = camera_same and root.get_viewport().get_camera_3d() == camera
+        no_pause = no_pause and not paused
+        z_min = minf(z_min, player.global_position.z)
+        if d.state == DIRECTOR.State.ARMING and d.actor != null and d.actor.visible:
+            visible_at_arming = true
+        if d.state == DIRECTOR.State.ARRIVING or d.state == DIRECTOR.State.STOPPING:
+            actor_seen = actor_seen or d.actor.is_on_screen()
+        if d.state == DIRECTOR.State.TALKING or d.state == DIRECTOR.State.LEAVING:
+            var box := get_first_node_in_group("letterbox")
+            if box != null and box._text.visible:
+                var shown: String = (box._name.text.capitalize() + ": " if box._name.visible else "") + box._text.text
+                if seen_lines.is_empty() or seen_lines[seen_lines.size() - 1] != shown:
+                    seen_lines.append(shown)
+        if d.state < DIRECTOR.State.LEAVING and GameState.has_flag("met:arturo"):
+            flag_early = true
+    Engine.time_scale = 1.0
+    _check(d.state == DIRECTOR.State.DONE and d.history.has(DIRECTOR.State.LEAVING), "Arturo: la escena llega al final por todos sus estados")
+    _check(camera_same and no_pause, "Arturo: sin corte de cámara ni pausa del árbol")
+    _check(z_min > 2.95, "Arturo: Isabella no cruza a otra zona de cámara (z mínima %.2f)" % z_min)
+    _check(actor_seen and not visible_at_arming, "Arturo: se ve entrar caminando y no aparece parado en el borde")
+    _check(player.global_position.distance_to(start_pos) > 0.3, "Arturo: Isabella camina sola a su marca (%.2f m)" % player.global_position.distance_to(start_pos))
+    _check(seen_lines.size() == ARTURO_LINES.size(), "Arturo: se muestran las %d líneas en la franja (%d)" % [ARTURO_LINES.size(), seen_lines.size()])
+    _check(not flag_early and GameState.has_flag("met:arturo") and "met:arturo" in str(GameState.to_data()), "Arturo: «met:arturo» se marca al salir y se guarda")
+    _check(d.actor == null, "Arturo: la persona se borra al terminar")
+    await _seconds(0.6)
+    _check(not player.controls_locked and not player.cinematic_immune and _hud().visible and Dialogue.holds() == 0 and not Dialogue.is_open(),
+        "Arturo: al terminar vuelven controles, HUD y diálogo")
+    # Una sola vez: al volver a la sala no se arma.
+    SceneLoader.go_to("res://levels/station/waiting_room.tscn", "from_platform")
+    await _seconds(1.0)
+    SceneLoader.go_to(PLATFORM, "from_waiting_room")
+    await _seconds(1.5)
+    d = _arturo_node()
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "Arturo: al volver al andén no se repite")
+    # 2. Con la pistola el andén trae infectados: la escena no ocurre y queda anotada.
+    d = await _platform_new(false, true)
+    GameState.set_flag(PLATFORM_INTRO)
+    await _seconds(1.5)
+    _check(d.state == DIRECTOR.State.DONE and GameState.has_flag("encounter_skipped:arturo") and d.actor == null, "Arturo: con found:pistol no ocurre")
+    # 3. Partida antigua que ya vio al corredor: no ocurre ni se arma el modelo.
+    DIRECTOR.enabled = true
+    GameState.new_game()
+    GameState.set_flag("seen:arturo_runs")
+    SceneLoader.go_to(PLATFORM, "start")
+    await _seconds(1.2)
+    d = _arturo_node()
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "Arturo: con seen:arturo_runs no ocurre")
+    # 4. Con un infectado vivo en el andén no empieza (el director espera).
+    d = await _platform_new(false)
+    GameState.set_flag(PLATFORM_INTRO)
+    var enemy: Node3D = (load(INFECTED) as PackedScene).instantiate()
+    main.room.add_child(enemy)
+    enemy.global_position = Vector3(5.0, 0.05, 2.0)
+    await _seconds(3.0)
+    _check(d.state == DIRECTOR.State.WAITING, "Arturo: con un infectado vivo en el andén no empieza")
+    enemy.queue_free()
+    await _seconds(2.2)
+    _check(d.state != DIRECTOR.State.WAITING, "Arturo: al morir el infectado, empieza")
+    d.abort()
+    await _seconds(0.5)
+    SceneLoader.intros_enabled = false
+    DIRECTOR.enabled = false
+
+
+## Muerte del jugador a mitad de la escena: aborta limpio, no marca la escena como vista y la escena se repite al reintentar.
+func _arturo_death() -> void:
+    var d := await _platform_new(false)
+    var player: Player = main.player
+    GameState.set_flag(PLATFORM_INTRO)
+    GameState.mark_checkpoint()   # como el inicio de la partida o una máquina de escribir
+    await _run_until(d, DIRECTOR.State.TALKING)
+    _check(d.state == DIRECTOR.State.TALKING, "muerte: llega a TALKING")
+    player.health = 0   # el jugador muere a mitad de la conversación
+    await _seconds(0.6)
+    _check(d.state == DIRECTOR.State.DONE and d.actor == null, "muerte: la escena se aborta y la persona se borra")
+    _check(not GameState.has_flag("met:arturo"), "muerte: no queda marcada como vista (se verá al reintentar)")
+    _check(Dialogue.holds() == 0 and not paused and _hud().visible, "muerte: sin diálogo abierto, sin pausa y con HUD")
+    _check(not player.cinematic_immune and not player.controls_locked, "muerte: Isabella ya no está inmune ni bloqueada por la escena")
+    var boxes := get_nodes_in_group("letterbox")
+    _check(boxes.is_empty() or (boxes[0] as Node).is_queued_for_deletion() or boxes[0].is_closed(), "muerte: las franjas se retiran")
+    # Reintentar (main.retry): vuelve al punto de control con la intro ya vista; la escena corre completa en la partida nueva.
+    main.queue_free()
+    await _frames(3)
+    _check(GameState.restore_checkpoint() and GameState.has_flag(PLATFORM_INTRO) and not GameState.has_flag("met:arturo"),
+        "muerte: el reintento conserva la intro vista y deja la escena pendiente")
+    await _boot_main()
+    d = _arturo_node()
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.LEAVING) and GameState.has_flag("met:arturo"), "muerte: tras reintentar la escena corre completa")
+    await _seconds(0.5)
+    _check(Dialogue.holds() == 0 and not main.player.controls_locked, "muerte: tras reintentar todo queda libre")
+    DIRECTOR.enabled = false
+
+
+## Carga de partida a mitad de la escena (se destruye el juego y se levanta otro desde el guardado): nada queda bloqueado ni a medias.
+func _arturo_load() -> void:
+    var d := await _platform_new(false)
+    GameState.set_flag(PLATFORM_INTRO)
+    GameState.flags.erase("encounter_skipped:arturo")
+    _check(SaveSystem.save_game(), "carga: se guardó la partida antes de la escena")
+    await _run_until(d, DIRECTOR.State.TALKING)
+    _check(d.state == DIRECTOR.State.TALKING and Dialogue.holds() == 1, "carga: la escena está a mitad de la conversación")
+    Engine.time_scale = 1.0
+    main.queue_free()   # como cargar otra partida desde el título: el árbol de juego se destruye
+    await _frames(4)
+    _check(SaveSystem.load_game() and not GameState.has_flag("met:arturo") and GameState.has_flag(PLATFORM_INTRO), "carga: la partida cargada no trae la escena vista")
+    await _boot_main()
+    d = _arturo_node()
+    _check(Dialogue.holds() == 0 and not paused and not Dialogue.is_open() and not main.player.controls_locked and not main.player.cinematic_immune,
+        "carga: la partida nueva arranca sin el bloqueo de la escena vieja")
+    _check(get_nodes_in_group("letterbox").is_empty() and _hud().visible, "carga: sin franjas viejas y con HUD")
+    _check(d.state == DIRECTOR.State.WAITING and d.actor != null, "carga: la escena nueva espera su turno")
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.LEAVING) and GameState.has_flag("met:arturo"), "carga: la escena se repite completa tras cargar")
+    await _seconds(0.5)
+    _check(Dialogue.holds() == 0 and not main.player.controls_locked and _hud().visible, "carga: al terminar todo queda libre")
+    DIRECTOR.enabled = false
+    SceneLoader.intros_enabled = false
+
+
+## Levanta un juego nuevo (main.tscn) con el estado actual de GameState, como tras reintentar o cargar.
+func _boot_main() -> void:
+    DIRECTOR.enabled = true
+    main = (load("res://main.tscn") as PackedScene).instantiate()
+    root.add_child(main)
+    await _seconds(0.4)

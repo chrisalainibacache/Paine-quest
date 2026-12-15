@@ -102,7 +102,7 @@ with k.untracked():
     k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)})
     k.block("ArturoCase", "Interactables", (-1.75, 0.09, -0.45), (0.42, 0.13, 0.3), "wood", solid=False, rot=(0, 0.5, 0))
     k.examine("ArturoLook", (-2.3, 0, -0.1), ["El caballero del andén. Boca abajo entre los durmientes.",
-                                              "Todavía aprieta el maletín. Se fue caminando, como a la oficina.",
+                                              "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.",
                                               "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3)
 # Cámaras.
 k.camera("West", (-4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (1.6, 3.2, 3.1), (-6.5, 0.3, -1.0), fov=58)

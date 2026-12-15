@@ -7,6 +7,8 @@ extends "res://tests/test_case.gd"
 
 ## Cada capítulo: carpeta de salas, sala inicial y llave necesaria para avanzar.
 const TEST_ROOMS := ["res://levels/test/puzzle_lab.tscn"]
+## Salas con escena de encuentro que no son de ningún capítulo (se les pasa `_check_room`, sin la prueba de puzles).
+const ENCOUNTER_ROOMS := ["res://levels/test/encounter_lab.tscn"]
 
 const ROUTE_PUZZLES := preload("res://tests/route_puzzle_solver.gd")
 const CHAPTERS := [
@@ -32,6 +34,8 @@ func _run() -> void:
     for test_path: String in TEST_ROOMS:
         await _check_room(test_path)
         await _check_puzzle_room(test_path)
+    for test_path: String in ENCOUNTER_ROOMS:
+        await _check_room(test_path)
     _check((load(CHAPTERS[1][1]) as PackedScene).instantiate().get_node_or_null("Spawns/start") != null,
         "el capítulo 2 tiene su punto de inicio")
     _finish()
@@ -119,6 +123,7 @@ func _check_room(path: String) -> void:
         _check(covered, "%s: alguna cámara cubre «%s»" % [name, spawn.name])
 
     _check_runners(room, name, zones, space)
+    _check_encounters(room, name, zones, space)
     _check_e0(room, name, space)
 
     # Ninguna cámara ve el vacío.
@@ -224,6 +229,98 @@ func _check_runners(room: Room, name: String, zones: Array, space: PhysicsDirect
                 var door_sound: String = runner.entry_sfx if end == 0 else runner.exit_sfx
                 _check(not runner._is_on_screen(runner._to_world(points[end])) or not door_sound.is_empty(),
                     "%s: el punto %d queda fuera de la cámara %s o lleva sonido de puerta" % [label, end, zone.name])
+
+
+## Escenas de encuentro (docs/PLAN_ENCUENTROS.md, EN3): recorridos de entrada y salida libres de sólidos, marcas fuera de sólidos y a
+## distancia de conversación, entrada y salida FUERA de la cámara que ve la conversación (la de mayor prioridad entre las zonas que
+## contienen la marca de Isabella; sin excepción por sonido de puerta), cabeza y pies de ambas marcas dentro de cuadro, y ningún infectado
+## vivo en la sala salvo los que solo existen con la bandera que bloquea la escena.
+func _check_encounters(room: Room, name: String, zones: Array, space: PhysicsDirectSpaceState3D) -> void:
+    for director: Node3D in room.find_children("*", "Node3D", true, false):
+        if director.get_script() == null or not String(director.get_script().resource_path).ends_with("encounter_director.gd"):
+            continue
+        var label := "%s: %s" % [name, director.name]
+        var entry: PackedVector3Array = director.entry_path
+        var exit_points: PackedVector3Array = director.exit_path if not director.exit_path.is_empty() else _reversed_path(entry)
+        var mark: Vector3 = director.to_global(director.isabella_mark)
+        var stop: Vector3 = director.to_global(entry[entry.size() - 1])
+        var capsule := CapsuleShape3D.new()
+        capsule.radius = 0.3
+        capsule.height = 1.4
+        var query := PhysicsShapeQueryParameters3D.new()
+        query.shape = capsule
+        query.collision_mask = 1
+        for route: Array in [[entry, "entrada"], [exit_points, "salida"]]:
+            var points: PackedVector3Array = route[0]
+            _check(points.size() >= 2, "%s: recorrido de %s con al menos 2 puntos" % [label, route[1]])
+            for i in range(1, points.size()):
+                var a: Vector3 = director.to_global(points[i - 1]) + Vector3.UP * 0.95
+                var b: Vector3 = director.to_global(points[i]) + Vector3.UP * 0.95
+                query.transform = Transform3D(Basis.IDENTITY, a)
+                query.motion = b - a
+                var result := space.cast_motion(query)
+                _check(result.size() == 2 and result[0] >= 0.999, "%s: tramo %d-%d de %s libre de sólidos (avanza %.0f %%)" % [label, i - 1, i, route[1], result[0] * 100.0])
+        query.motion = Vector3.ZERO
+        for p: Vector3 in [mark, stop]:
+            query.transform = Transform3D(Basis.IDENTITY, p + Vector3.UP * 0.95)
+            _check(space.intersect_shape(query, 1).is_empty(), "%s: la marca %s no está dentro de un sólido" % [label, p])
+        var gap := Vector2(mark.x - stop.x, mark.z - stop.z).length()
+        _check(gap >= 1.6 and gap <= 2.2, "%s: marcas a %.2f m (1,6 a 2,2)" % [label, gap])
+        # Cámaras que ven la conversación: de las zonas que contienen la marca, las de mayor prioridad.
+        var seeing: Array[CameraZone] = []
+        var best_priority := -INF
+        for zone: CameraZone in zones:
+            if _zone_has(zone, mark + Vector3.UP * 0.9):
+                best_priority = maxf(best_priority, float(zone.camera_priority))
+        for zone: CameraZone in zones:
+            if _zone_has(zone, mark + Vector3.UP * 0.9) and float(zone.camera_priority) == best_priority:
+                seeing.append(zone)
+        _check(not seeing.is_empty(), "%s: alguna cámara cubre la marca de Isabella" % label)
+        for zone: CameraZone in seeing:
+            var cam := zone.get_camera()
+            for end: Vector3 in [director.to_global(entry[0]), director.to_global(exit_points[exit_points.size() - 1])]:
+                var hidden := true
+                for height in [0.05, 1.0, 1.75]:
+                    var ndc := _ndc_in(cam, end + Vector3.UP * height, 2.28)   # 1640x720 (Redmi 13C): la pantalla más ancha
+                    if absf(ndc.x) < 1.0 and absf(ndc.y) < 1.0:
+                        hidden = false
+                _check(hidden, "%s: entrada/salida %s fuera de la cámara %s" % [label, end, zone.name])
+            for p: Vector3 in [mark, stop]:
+                var inside := true
+                for height in [0.0, 1.75]:
+                    var ndc := _ndc_in(cam, p + Vector3.UP * height, 16.0 / 9.0)
+                    if absf(ndc.x) >= 0.95 or absf(ndc.y) >= 0.95:
+                        inside = false
+                _check(inside, "%s: cabeza y pies de %s dentro de la cámara %s" % [label, p, zone.name])
+        # Sin infectados vivos: lo que no sea cadáver solo existe con la bandera que bloquea la escena.
+        for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+            if room.is_ancestor_of(enemy) and String(enemy.get("start_state")) != "corpse":
+                _check(String(enemy.get("requires_flag")) != "" and String(enemy.get("requires_flag")) == String(director.forbid_flag),
+                    "%s: el infectado %s solo aparece con %s (forbid_flag de la escena)" % [label, enemy.name, director.forbid_flag])
+        _check(not String(director.once_flag).is_empty(), "%s: tiene bandera de una sola vez" % label)
+
+
+func _zone_has(zone: CameraZone, point: Vector3) -> bool:
+    var shape := zone.get_node("Zone") as CollisionShape3D
+    var box := shape.shape as BoxShape3D
+    var local := shape.global_transform.affine_inverse() * point
+    return absf(local.x) <= box.size.x / 2 and absf(local.y) <= box.size.y / 2 and absf(local.z) <= box.size.z / 2
+
+
+## Punto en coordenadas de pantalla (−1..1) de una cámara; fuera de cuadro (INF) si queda detrás o casi pegado a ella.
+func _ndc_in(cam: Camera3D, point: Vector3, aspect: float) -> Vector2:
+    var local := cam.global_transform.affine_inverse() * point
+    if local.z > -0.1:
+        return Vector2(INF, INF)
+    var h := tan(deg_to_rad(cam.fov) * 0.5)
+    return Vector2(local.x / (-local.z * h * aspect), local.y / (-local.z * h))
+
+
+func _reversed_path(points: PackedVector3Array) -> PackedVector3Array:
+    var out := PackedVector3Array()
+    for i in range(points.size() - 1, -1, -1):
+        out.append(points[i])
+    return out
 
 
 ## Recorre el capítulo con sus datos reales: resuelve llaves, candados y códigos
