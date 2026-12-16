@@ -35,6 +35,10 @@ Estado general (palabras de Chris): «el juego está bastante bueno».
 11. **El personaje principal aparece raro**: el juego se detiene mucho rato
     para que aparezca.
 
+12. **Los 3 personajes vivos (Arturo, Hernán, la muchacha) se ven muy
+    raros**, no solo uno. Palabras de Chris: «Pero muy raros. Esa es la
+    verdad.» Incluye el punto 7 (el «pulpo»).
+
 ## Pedidos de Chris
 - Necesita ayuda con la parte técnica de movimiento («no sé cómo llegar a
   ese nivel de programación»).
