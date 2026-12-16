@@ -33,10 +33,11 @@ func _run() -> void:
     change_scene_to_file("res://main.tscn")
     await _wait(1.2)
     DIRECTOR.enabled = true
+    DIRECTOR.video_enabled = OS.get_environment("PAINE_VIDEO") != ""   # PAINE_VIDEO=1: el FMV de la sala (muchacha); sin ella, la escena viva
     SceneLoader.go_to(room_path, spawn)
     await _wait(1.3)
     var director: Node = current_scene.room.get_node("Interactables/" + node_name)
-    while director.state != DIRECTOR.State.ARRIVING:
+    while director.state != DIRECTOR.State.ARRIVING and director.state != DIRECTOR.State.VIDEO:
         await process_frame
         if director.state == DIRECTOR.State.DONE:
             print("la escena terminó sin empezar")

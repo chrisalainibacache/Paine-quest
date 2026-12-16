@@ -73,7 +73,8 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
 def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, actor_cues=(), isabella_cues=(), exit_path=(),
                   arrive_cue="", leave_cue="", cloth=None, briefcase=False, trigger_flag="", requires_flag="", forbid_flag="", skip_if_flag="",
                   once_flag="", delay=1.0, walk_speed=1.0, exit_speed=1.0, exit_clip="Walk", door_sfx="door", close_sfx="door_close",
-                  photo=False, backpack=False, after_sfx="", after_pos=(0, 0, 0), after_delay=1.2, after_pitch=1.0, after_db=-9.0):
+                  photo=False, backpack=False, after_sfx="", after_pos=(0, 0, 0), after_delay=1.2, after_pitch=1.0, after_db=-9.0,
+                  video_path="", video_starts=(), video_ends=(), video_cues=(), video_flag_at=0.0, video_seconds=10.0):
     """Escena de encuentro con una persona viva (levels/kit/encounter/encounter_director.gd, ver docs/PLAN_ENCUENTROS.md). Coordenadas de la sala.
     `entry_path`: primer punto = donde aparece (fuera de cámara, junto a la puerta), último = donde se detiene. `exit_path`: vacío = el de entrada al revés.
     `lines` ("Nombre: texto") con su duración en `seconds`; `actor_cues` / `isabella_cues`: un gesto por línea ("nombre@lado:arg;look=player;point=x,y,z@lado")."""
@@ -101,6 +102,13 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
         if after_delay != 1.2: p["after_delay"] = fmt(float(after_delay))
         if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
         if after_db != -9.0: p["after_db"] = fmt(float(after_db))
+    if video_path:   # FMV que reemplaza a la escena viva (que queda de respaldo): encounter_fmv.gd. Tiempos en segundos del video.
+        p["video_path"] = '"%s"' % video_path
+        p["video_starts"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in video_starts)
+        p["video_ends"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in video_ends)
+        if video_cues: p["video_cues"] = arr(video_cues)
+        if video_flag_at: p["video_flag_at"] = fmt(float(video_flag_at))
+        if video_seconds != 10.0: p["video_seconds"] = fmt(float(video_seconds))
     if delay != 1.0: p["delay"] = fmt(float(delay))
     if walk_speed != 1.0: p["walk_speed"] = fmt(float(walk_speed))
     if exit_speed != 1.0: p["exit_speed"] = fmt(float(exit_speed))

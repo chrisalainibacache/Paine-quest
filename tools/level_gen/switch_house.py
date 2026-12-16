@@ -63,7 +63,13 @@ k.encounter(
     arrive_cue="look_back@1", leave_cue="nod",
     walk_speed=0.95, door_sfx="door_metal", close_sfx="door_metal", backpack=True,
     cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)},
-    trigger_flag="zone:muchacha_house", once_flag="met:muchacha", delay=1.0)
+    trigger_flag="zone:muchacha_house", once_flag="met:muchacha", delay=1.0,
+    # Versión FMV (video de Nano Banana, 10 s, 960x540): REEMPLAZA a la escena viva de arriba, que queda de respaldo (si el .ogv falta o no arranca).
+    # Para volver a la viva: video_enabled = false en encounter_director.gd, o quitar este bloque y regenerar. Cortes del video: 1,67 2,96 4,46 5,67 7,42 8,96 s.
+    # Subtítulos = las mismas 5 líneas; tiempos del video (la 4 es el silencio de Isabella, plano 5). Audio del video en silencio: suenan el ambiente y estos sonidos.
+    video_path="res://assets/video/muchacha_descubrimiento.ogv", video_seconds=10.0, video_flag_at=8.96,
+    video_starts=[1.2, 3.0, 4.75, 6.85, 7.45], video_ends=[2.9, 4.7, 6.75, 7.4, 9.35],
+    video_cues=["0.35:door_metal:-8", "0.95:step_wood:-15", "1.4:step_wood:-15", "2.2:step_wood:-17", "9.05:door_metal:-6", "9.85:door_close:-8"])
 # Cámaras.
 k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4, -0.6), fov=64)
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)

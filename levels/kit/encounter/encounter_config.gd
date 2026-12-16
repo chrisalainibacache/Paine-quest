@@ -38,3 +38,13 @@ extends Node3D
 @export var after_delay := 1.2
 @export var after_pitch := 1.0
 @export var after_db := -9.0
+## Versión en video (FMV) de la escena. Con `video_path` y el interruptor `encounter_director.video_enabled` activo, el video REEMPLAZA a la escena viva
+## (que queda como respaldo: si el archivo falta o no arranca, corre la viva). Textos = `lines`; tiempos del video en segundos de reproducción.
+@export var video_path := ""
+@export var video_starts: PackedFloat32Array = []   # inicio de cada línea de `lines`
+@export var video_ends: PackedFloat32Array = []   # fin de cada línea
+## Sonidos del juego sincronizados con el video (el audio del video va en silencio): «segundo:sonido:dB».
+@export var video_cues: PackedStringArray = []
+## Segundo del video en que se marca `once_flag` (la persona ya se fue); 0 = al terminar.
+@export var video_flag_at := 0.0
+@export var video_seconds := 10.0   # duración esperada (seguro: si no termina a tiempo, se corta)
