@@ -1,14 +1,18 @@
-# P24 para ChatGPT: escenas de encuentro «tipo película» (cortes de cámara, primeros planos, presencia)
+# P24 para ChatGPT: escenas de encuentro «tipo película» — solo T2 (subtítulos legibles) y T3 (cortes entre cámaras ya pintadas)
 
-> **Para Chris:** copia este documento completo y pégaselo a ChatGPT. Es largo a propósito, porque ChatGPT no ve el juego y necesita
-> todo por escrito. Antes de pegarlo, contesta las decisiones del §2 (basta con «sí» o «no» a cada una). Si no contestas, ChatGPT usa
-> los valores por defecto que dice cada una.
+> **Para Chris:** copia este documento completo y pégaselo a ChatGPT. Es largo a propósito: ChatGPT no ve el juego y necesita todo
+> por escrito. **Ya no hay decisiones abiertas** (las contestaste el 16-12-2026; están fijadas en el §2). Cuando ChatGPT entregue,
+> un agente Haiku lo verifica y Claude lo revisa antes de fusionar.
 >
 > **Para ChatGPT:** este es tu encargo completo. Léelo entero antes de tocar nada. Si algo de aquí no calza con el código real,
 > **manda el código**: no inventes, anótalo en tu entrega (§12) y sigue con lo demás.
 
-Documento escrito por Claude (Opus) el 16-12-2026, después de leer el código de la rama `desarrollo` (commit 4583939).
+Documento escrito por Claude (Opus/Sonnet) el 16-12-2026, después de leer el código de la rama `desarrollo` (commit 17f98ac).
 Análisis de fondo: `docs/ANALISIS_ESCENAS_CINE.md` (léelo primero, sobre todo §2 y §3).
+
+**Qué cambió respecto de la primera versión de este documento:** se **quitaron T1** (hojas de personaje y storyboard: ChatGPT no tiene
+créditos de imagen; las imágenes las genera Chris en Nano Banana, ver `docs/NANOBANANA_PERSONAJES_PROMPTS.md`) y **T4** (primeros planos
+en vivo: los hace Claude, junto con los modelos 3D nuevos). Quedan **T2 y T3**.
 
 ---
 
@@ -16,18 +20,18 @@ Análisis de fondo: `docs/ANALISIS_ESCENAS_CINE.md` (léelo primero, sobre todo 
 
 0. Qué es Paine y qué pasó
 1. Reglas duras (si rompes una, la entrega se rechaza entera)
-2. Decisiones de Chris y su valor por defecto
-3. Quién hace qué: lo que tú ejecutas, lo que requiere a Chris y lo que hace Claude
-4. Archivos que DEBES leer antes de escribir una línea
-5. Cómo funciona hoy el sistema (resumen del código real, para que no inventes APIs)
-6. Tareas: T1 (imágenes 2D), T2 (subtítulos legibles), T3 (cortes entre cámaras pintadas), T4 (primeros planos en vivo)
-7. Formato de datos nuevo (lista de planos)
-8. Especificación plano a plano de las 3 escenas
+2. Decisiones fijadas (ya no hay valores «por defecto»)
+3. Quién hace qué
+4. Archivos que DEBES leer antes de escribir una línea (con líneas reales)
+5. Cómo funciona hoy el sistema, y las trampas que ya conocemos
+6. Tareas T2 y T3, con criterios de aceptación medibles
+7. Formato de datos nuevo
+8. Especificación de las 3 escenas (lista de planos)
 9. Qué se restaura al terminar y al abortar
 10. Pruebas exigidas
 11. Cosas que ya fallaron con ChatGPT antes (evítalas)
 12. Formato de entrega
-13. Glosario: planos, lentes y FOV en Godot
+13. Glosario
 
 ---
 
@@ -47,14 +51,14 @@ Análisis de fondo: `docs/ANALISIS_ESCENAS_CINE.md` (léelo primero, sobre todo 
   Hoy: franjas negras, la cámara fija de la sala sin cortes, la persona entra por una puerta que no se ve, camina hasta Isabella, habla 5
   líneas y se va.
 - **Chris probó la versión dev-16 y dijo que «no es funcional»** y que los tres «se ven muy raros». Quiere algo como la escena de
-  **Dario Rosso** en Resident Evil 3 (1999): una escena propia, tipo película, con **cortes de cámara**, **primeros planos** y un personaje
-  con presencia (cara, gestos, entrada y salida con intención).
-- **Lo confirmado de esa escena de RE3** (detalle y fuentes en `docs/ANALISIS_ESCENAS_CINE.md` §1): Dario **ya está** en el almacén cuando
-  llega Jill; es un sobreviviente asustado y terco que perdió a su hija; se niega a ir con ella y se encierra en un contenedor; más tarde
-  muere fuera de cámara. **No está confirmado** cuántos planos tiene ni cuáles. No describas planos de RE3 como si los supieras.
-- **Por qué falla hoy** (medido en el código, ver el análisis §2): los subtítulos corren a 22–29 caracteres por segundo (no se alcanzan
-  a leer), las caras miden 22–37 píxeles de alto, la persona aparece detrás de la cámara, y los modelos son **zombis con la piel pintada
-  de liso** (`levels/kit/civilian_look.gd:23,49-52`).
+  **Dario Rosso** en Resident Evil 3 (1999). **Lo confirmado** de esa escena (detalle en `docs/ANALISIS_ESCENAS_CINE.md` §1): Dario
+  **ya está** en el almacén cuando llega Jill; es un sobreviviente asustado y terco que perdió a su hija; se niega a ir con ella y se
+  encierra en un contenedor; más tarde muere fuera de cámara. **No está confirmado** cuántos planos tiene ni cuáles: **no describas
+  planos de RE3 como si los supieras.**
+- **Por qué falla hoy** (medido en el código, análisis §2): los subtítulos corren a 22–29 caracteres por segundo (no se alcanzan a leer),
+  la persona aparece detrás de la cámara, no hay cortes, y los modelos son zombis con la piel pintada de liso
+  (`levels/kit/civilian_look.gd:23,49-52`). **Este encargo arregla los dos primeros puntos y la puesta en escena. Los modelos nuevos y los
+  primeros planos los hace Claude después, no tú.**
 
 ---
 
@@ -63,75 +67,85 @@ Análisis de fondo: `docs/ANALISIS_ESCENAS_CINE.md` (léelo primero, sobre todo 
 1. **Rama propia: `chatgpt/escenas-cine`**, creada desde `origin/desarrollo`. **Nada en `main`**: ni commits, ni merges, ni Pull Requests
    hacia `main`. Si abres un PR, que sea **hacia `desarrollo`**.
 2. **NO toques estos archivos ni carpetas:**
-   - `actors/player/player.gd` (a Isabella se la controla **desde fuera**, como ya hace `levels/kit/encounter/isabella_puppet.gd`).
-   - `assets/backgrounds/` (los fondos pintados).
-   - `tools/prerender/` (el sistema que pinta los fondos).
+   - `actors/player/player.gd` y `actors/player/player_combat.gd` (a Isabella se la controla **desde fuera**, como ya hace
+     `levels/kit/encounter/isabella_puppet.gd`).
+   - `assets/backgrounds/` (los fondos pintados) y `tools/prerender/` (el sistema que los pinta).
+   - `systems/prerendered_background.gd` (en este encargo **no hace falta**: solo cambias entre cámaras que ya tienen imagen).
+   - Los modelos y texturas (`assets/characters/`, `levels/kit/civilian_look.gd`): de eso se encarga Claude.
    - Nada dentro de `.godot/`, ni builds, ni APK.
-3. **Las salas se cambian solo con `tools/level_gen/`**: editas el `.py` de la sala y regeneras el `.tscn` con ese script
-   (`python3 tools/level_gen/<sala>.py`). **Nunca edites un `.tscn` de sala a mano.** Lee `tools/level_gen/README.md` antes de empezar.
-4. **No inventes APIs.** Antes de llamar una función de Godot o del proyecto, **búscala en el código** (y cita archivo:línea en tu
-   entrega). Si una función de Godot que quieres usar no aparece en el proyecto, comprueba que exista en Godot 4.7 y en el renderer
-   Compatibility. Si no puedes confirmarlo, no la uses y anótalo.
+3. **Las salas se cambian solo con `tools/level_gen/`**: editas el `.py` de la sala y regeneras el `.tscn`
+   (`python3 tools/level_gen/<sala>.py`; o dejas que lo haga el workflow **«Regenerar escenas»**, que corre solo en ramas `chatgpt/**`
+   cuando cambias algo de `tools/level_gen/`: `.github/workflows/regenerar-escenas.yml`). **Nunca edites un `.tscn` de sala a mano.**
+   Lee `tools/level_gen/README.md` antes de empezar.
+4. **No inventes APIs.** Antes de llamar una función de Godot o del proyecto, **búscala en el código** y cita archivo:línea en tu
+   entrega. Si una función de Godot no aparece en el proyecto, comprueba que exista en Godot 4.7 y en Compatibility; si no puedes
+   confirmarlo, no la uses y anótalo.
 5. **Los textos de las escenas van tal cual.** Las 15 líneas de diálogo están en los `.py` de las salas (§8) y salen de
-   `docs/GUION_MEJORADO.md` §E. **No cambies ni una coma.** Puedes cambiar los **tiempos**, no los textos.
+   `docs/GUION_MEJORADO.md` §E. **No cambies ni una coma.** Cambias **tiempos**, no textos.
 6. **Pruebas:** antes de entregar corre `GODOT=<ruta-a-godot-4.7.2> ./tools/run_tests.sh`. Debe terminar en **EXIT 0** y la salida
    **no debe contener «SCRIPT ERROR»** (una prueba suelta puede decir OK con un script roto: por eso se busca el texto). Pega en tu
-   entrega las líneas `== <suite>: RESULTADO...` de las 20 suites y el código de salida.
+   entrega las líneas `== <suite>: RESULTADO...` de **todas** las suites y el código de salida (`echo "EXIT $?"` justo después).
    - **Si tu entorno no tiene Godot 4.7.2 o no puede clonar el repo:** dilo **en la primera línea** de tu entrega. Entonces lanza a mano el
      workflow **«Pruebas en PR»** (`.github/workflows/pruebas-pr.yml`, tiene `workflow_dispatch`) **sobre tu rama** y pega el enlace del
      run, su resultado y el resultado de buscar «SCRIPT ERROR» en el log completo. Si tampoco puedes, escribe
      **«PRUEBAS NO EJECUTADAS»** y no digas nunca que algo funciona.
 7. **Reglas de código del proyecto:** GDScript **tipado**, **4 espacios**, comentarios **breves en español**. Nombres por función, nunca por
-   versión (`cine_camera.gd`, no `encounter_v2.gd`). **Ningún script de más de ~300 líneas:** `encounter_director.gd` ya tiene 308, así
-   que **no puede crecer**: lo nuevo va en archivos aparte. `class_name` solo en clases base reutilizables (aquí **no** hace falta ninguno).
-   Una escena por cosa.
-8. **Rendimiento en Android es requisito.** Nada que se cree o se cargue por cuadro; nada de `load()` en mitad de una escena; una sola
-   cámara de cine por escena (se reutiliza en cada corte); como mucho **una** luz extra y sin sombra.
+   versión (`encounter_shots.gd`, no `encounter_v2.gd`). **Ningún script nuevo de más de ~300 líneas.** `encounter_director.gd` ya tiene
+   **308 líneas**: **no puede crecer**; al final debe quedar en **≤ 300** (ver T3.8). `class_name` solo en clases base reutilizables
+   (aquí **no** hace falta ninguno). Una escena por cosa.
+8. **Rendimiento en Android es requisito.** Nada que se cree o se cargue por cuadro; nada de `load()` en mitad de una escena
+   (usa `preload` o carga al construir). **No se crea ninguna `Camera3D`, ninguna luz ni ningún nodo de imagen nuevo** en este encargo.
 9. **Commits con rutas explícitas** (`git add ruta1 ruta2`), **nunca** `git add -A` ni `git add .`.
 10. **Cualquier cosa que dependa de ver el juego** (si un encuadre se ve bien, si una cara se lee, si un brazo se tuerce) **no la afirmes**:
-    escribe «a verificar con captura» y Claude la revisa con capturas.
+    escribe «a verificar con captura» y Claude la revisa con capturas (`tools/capture_encounter.gd`).
+11. **Entrega verificable:** un agente Haiku comprobará tu entrega mecánicamente (§12.1). Cada afirmación suya debe poder repetirse
+    con un comando que tú dejes escrito.
 
 ---
 
-## 2. Decisiones de Chris y su valor por defecto
+## 2. Decisiones fijadas (Chris, 16-12-2026)
 
-Cada decisión se programa como **un dato** (un `@export` o un parámetro de `roomkit`), para que cambiarla después sea cambiar un valor.
-Si Chris no contestó, usa el **valor por defecto** de la tabla.
+Todo esto ya está decidido. Se programa como **dato** (un `@export` y un parámetro de `roomkit`) para que cambiarlo después sea cambiar un
+valor, pero **el valor de las 3 escenas es el de esta tabla**.
 
-| # | Pregunta | Dato | Por defecto |
+| # | Decisión de Chris | Dato | Valor en las 3 escenas |
 |---|---|---|---|
-| D1 | ¿Se permiten cortes de cámara en estas escenas (reabre «sin plano extra»)? | `shots` no vacío | **sí** |
-| D2 | ¿La persona ya está en la sala cuando llega Isabella (la «descubre», como Dario) o entra por una puerta? | `start_mode = "discovered"` o `"door"` | **"discovered"** |
-| D3 | ¿Tocar la pantalla pasa a la línea siguiente (sin saltar la escena)? | `tap_advance` | **false** (hoy Chris decidió que no se salta) |
-| D4 | ¿Primeros planos en vivo (cámara nueva cerca de la cara)? | `closeups` | **false** hasta que haya modelos nuevos aprobados (§3) |
-| D5 | ¿Arturo sigue apareciendo apenas termina la intro del juego, o cuando Isabella se acerca? | `trigger_flag` de Arturo | **no cambiar** (sigue tras la intro) |
-| D6 | ¿ChatGPT programa? (`CLAUDE.md` dice que ChatGPT nunca hace código) | — | Si Chris dice **no**, haz **solo T1** y detente. |
+| D1 | Se reabre «sin plano extra de cámara»: **cortes entre las cámaras ya pintadas** (primeros planos en vivo: Claude, después) | `shots` | no vacío en las 3 |
+| D2 | **La persona ya está en la sala** cuando llega Isabella (como Dario Rosso) | `start_mode` | `"discovered"` en las 3 |
+| D3 | **Tocar la pantalla pasa a la línea siguiente** sin saltar la escena | `tap_advance` | `true` en las 3 |
+| D4 | Modelos nuevos sobre base Quaternius CC0 (hecho por Claude; **tú no haces nada** de esto) | — | — |
+| D5 | **Mover a Arturo** para que no aparezca apenas empieza el juego | `delay` y `start_cams` de Arturo | `delay=6.0`, `start_cams=["Cam4"]` |
+| D6 | ChatGPT programa **solo T2 y T3**, en la rama `chatgpt/escenas-cine`, y luego verifica Haiku | — | — |
+
+**Cómo se cumple D5 sin tocar el disparador del andén:** hoy Arturo empieza a los 1,2 s de terminar la intro (`platform.py:199-200`,
+`trigger_flag="intro:…"`, `delay=1.2`), y el jugador pierde unos 20 s de control justo al empezar. Con D2 Arturo **ya está de pie en el
+andén**, visible, mirando hacia la vía. La escena empieza cuando se cumplen a la vez: la intro terminó, Isabella lleva **6,0 s** con los
+controles libres (el contador `_ready_for` del director, `encounter_director.gd:138-139`, solo avanza mientras las guardas se cumplen) y
+**la cámara activa es Cam4** (guarda nueva `start_cams`, ver T3.9). Así el jugador tiene unos segundos de juego antes de la escena y la escena
+nunca empieza con una cámara distinta de aquella para la que se diseñaron los planos.
 
 ---
 
 ## 3. Quién hace qué
 
-### 3.1 Lo que TÚ puedes ejecutar en este encargo
-- **T1:** imágenes 2D (storyboard, hojas de personaje, foto de la señora de Hernán). Sí puedes generar imágenes.
-- **T2:** subtítulos legibles (tiempos, pausa sin texto, opción de tocar para avanzar).
-- **T3:** cortes entre las cámaras que **ya tienen** imagen pintada + puesta en escena de «descubrimiento».
-- **T4:** código de primeros planos en vivo **detrás de un interruptor apagado** (`closeups = false`), con sus pruebas.
-- Pruebas automáticas nuevas y la nota de avance.
+### 3.1 Lo que TÚ haces en este encargo
+- **T2:** subtítulos legibles (tiempos por regla, pausa sin texto, tocar para pasar a la línea siguiente).
+- **T3:** cortes entre las cámaras que **ya tienen** imagen pintada + puesta en escena de «descubrimiento» + guarda `start_cams` + movimiento
+  de Arturo (D5).
+- Las pruebas automáticas nuevas y la nota de avance.
 
-### 3.2 Lo que NO puedes hacer (no lo intentes, no lo prometas)
-- **Modelos 3D:** no puedes generar, riggear, pesar ni convertir modelos. Los nuevos modelos de Arturo, Hernán y la muchacha los arma
-  **Claude** (etapa M1 del análisis) a partir de una base CC0 («Universal Base Characters» de Quaternius, la misma de Ignacia).
-- **Ver el juego:** no puedes juzgar si un encuadre, una cara o un gesto se ven bien.
-- **Texturas que calcen con un modelo:** una cara o una ropa pintada por ti **no** se puede poner en un modelo sin su plantilla UV.
-  No las hagas. La **única** textura tuya que va al juego es la foto de la señora de Hernán (un rectángulo plano: no necesita UV).
+### 3.2 Lo que NO haces (no lo intentes, no lo prometas)
+- **Modelos 3D y texturas**: los hace Claude (etapa M1 del análisis).
+- **Primeros planos en vivo** (cámara nueva cerca de la cara, placa desenfocada, luz de relleno, salida con corte, arma de Isabella en la
+  escena de Hernán): los hace **Claude** (etapa C2). **No crees ninguna `Camera3D`.**
+- **Imágenes, storyboard, hojas de personaje, la foto de la señora de Hernán**: las genera Chris en Nano Banana.
+- **Ver el juego.** No puedes juzgar encuadres ni caras: «a verificar con captura».
 - **Re-renderizar fondos** o tocar `tools/prerender/`.
 
-### 3.3 Lo que requiere a Chris
-- Contestar §2. Aprobar el aspecto de los tres personajes (con tus hojas de personaje de T1). Probar en el teléfono.
-
-### 3.4 Lo que hace Claude después de tu entrega
-- Revisa tu código, corre otra vez las 20 suites, saca **capturas con xvfb** (`tools/capture_encounter.gd`) y decide si se fusiona en `desarrollo`.
-- Arma los modelos humanos (M1) y, cuando Chris los apruebe, prende `closeups`.
+### 3.3 Lo que hace Claude / Haiku después de tu entrega
+- **Haiku** verifica mecánicamente (rama, archivos tocados, `wc -l`, corre las pruebas, busca «SCRIPT ERROR», revisa que los textos no cambiaron).
+- **Claude** revisa tu código, corre otra vez todas las suites, saca capturas con xvfb de cada plano, y decide si se fusiona en `desarrollo`.
+- **Chris** prueba en su teléfono.
 
 ---
 
@@ -141,443 +155,437 @@ Léelos **completos**. En tu entrega, di cuáles leíste.
 
 **Proyecto y diseño**
 - `CLAUDE.md` (reglas del equipo).
-- `docs/ANALISIS_ESCENAS_CINE.md` (el porqué de este encargo).
+- `docs/ANALISIS_ESCENAS_CINE.md` (el porqué de este encargo; §2.1 trae la tabla de tiempos, §3.2-A la de encuadres).
 - `docs/PLAN_ENCUENTROS.md` (todo, incluidas las notas EN0–EN5 al final: dicen qué se desvió del plan y por qué).
 - `docs/GUION_MEJORADO.md` §E (las 3 escenas) y «DECISIONES DE CHRIS».
-- `docs/GDD.md` §«Escenas de encuentro con franjas».
+- `docs/GDD.md` §«Escenas de encuentro con franjas» (línea ~759).
 - `docs/PENDIENTES_PRUEBA_CHRIS.md`.
-- `tools/level_gen/README.md` (cómo se generan las salas).
+- `tools/level_gen/README.md`.
 
-**Sistema de encuentros (lo que vas a extender)**
-- `levels/kit/encounter/encounter_director.gd` (máquina de estados, 308 líneas).
-- `levels/kit/encounter/encounter_config.gd` (los `@export`).
-- `levels/kit/encounter/encounter_actor.gd` (la persona: modelo, clips, recorrido, gestos).
-- `levels/kit/encounter/encounter_cues.gd` (texto de gestos «nombre@lado:arg;look=…;point=…»).
-- `levels/kit/encounter/isabella_puppet.gd` (mueve a Isabella desde fuera, sin tocar `player.gd`).
-- `levels/kit/encounter/scene_lock.gd` (bloquea y restaura controles, HUD, stick, enemigos, «diálogo abierto»).
-- `levels/kit/civilian_look.gd` (aspecto de la persona, utilería, biblioteca de clips).
-- `actors/shared/gesture_rig.gd` y `actors/shared/gesture_catalog.gd` (gestos por hueso; lista de 23 nombres en `gesture_catalog.gd:23-25`).
-- `ui/cinematic/letterbox.gd` (franjas y subtítulo).
+**Sistema de encuentros (lo que vas a extender)** — líneas reales de la rama
+- `levels/kit/encounter/encounter_director.gd` (308 líneas): estados `:13`; constantes `:20-29`; `_ready` `:55-63`; `_build_actor` `:66-72`;
+  `_physics_process` `:94-119`; `_wait` `:124-140`; `_guards_ok` `:143-150`; `_room` `:153-157`; `_arm` `:162-172`; `_arrive` `:175-183`;
+  `_arriving` `:186-198`; `_stop_and_face` `:201-206`; `_talking` `:211-224` (**aquí van los tiempos**: `:224`); `_leave` `:227-239`;
+  `_leaving` `:242-257`; `_after` `:260-267`; `_cue` `:280-281`; `_cleanup` `:292-308`.
+- `levels/kit/encounter/encounter_config.gd` (40 líneas, solo `@export`).
+- `levels/kit/encounter/encounter_actor.gd` (186 líneas): `CLIPS` `:10`; `build` `:38-66`; `place` `:70`; `walk_path` `:80`; `hurry` `:96`;
+  `stop` `:104`; `face_toward` `:111`; `facing_error` `:118`; `gesture` `:122`; `look_at_node` `:127`; `look_clear` `:137`; `is_on_screen` `:143`.
+- `levels/kit/encounter/encounter_cues.gd` (32 líneas; gestos «nombre@lado:arg;look=…;point=…»).
+- `levels/kit/encounter/isabella_puppet.gd` (162 líneas): `begin` `:34`; `walk_to` `:50`; `is_settled` `:88`; `step` `:97`; `end` `:152`.
+- `levels/kit/encounter/scene_lock.gd` (71 líneas): bloquea y restaura controles, HUD, stick, enemigos, «diálogo abierto».
+- `actors/shared/gesture_rig.gd` y `actors/shared/gesture_catalog.gd` (los 23 nombres de gestos, `gesture_catalog.gd:23-25`).
+- `ui/cinematic/letterbox.gd` (167 líneas): constantes `:9-16`; `_ready` y el `Control` que se traga los toques `:31-49` (`_catcher` `:35-39`);
+  `show_line` `:106-117`; `clear_line` `:120`.
 
 **Cámaras y fondos (lo que manda en los cortes)**
-- `levels/kit/room.gd` (zonas de cámara; `get_active_camera()` `:184`; «la más reciente gana» `:201-218`; señal `camera_changed` `:6`).
-- `levels/kit/camera_zone.gd`.
-- `systems/prerendered_background.gd` (**clave**: cómo elige la imagen según la cámara activa, `:80-92`, y qué pasa con una cámara sin imagen, `:86-89`, `:95-150`).
-- `tools/level_gen/cameras.json` (posición, objetivo y FOV **reales** de cada cámara. Las cámaras de los `.py` NO son las que se usan: las reales salen de aquí).
-- `levels/kit/interact/corpse_loot.gd` (`:42-160`) y `corpse_closeup_fx.gd`: el único acercamiento de cámara que ya existe en el juego.
+- `levels/kit/room.gd`: señal `camera_changed` `:6`; `get_active_camera()` `:184`; `_on_zone_entered/exited` `:188-198`; `_refresh` `:201-218`
+  (**lee la trampa 1 del §5.2**).
+- `levels/kit/camera_zone.gd` (33 líneas): `get_camera()` `:29` devuelve el primer hijo `Camera3D`. En las salas: `Cameras/CamN` es la zona
+  (`Area3D`) y `Cameras/CamN/Camera` es la cámara.
+- `systems/prerendered_background.gd` (**solo leer**): `_check_camera` `:81-93` busca la imagen por **el nombre del nodo padre de la cámara
+  activa**; una cámara **sin** imagen manda `_set_projecting(false)` (`:89`) y la sala vuelve al render en vivo: **por eso en este encargo solo se
+  corta a cámaras de zona, que sí tienen imagen**.
+- `tools/level_gen/cameras.json`: posición, objetivo y FOV **reales** de cada cámara (las cámaras de los `.py` NO son las que se usan).
 
 **Salas y generador**
-- `tools/level_gen/roomkit.py` (`add_encounter` `:73`, `Kit.encounter` `:519`).
-- `tools/level_gen/platform.py` (`:180-200`, Arturo), `tools/level_gen/oficina_jefe.py` (`:110-131`, Hernán),
-  `tools/level_gen/switch_house.py` (`:48-66`, la muchacha).
+- `tools/level_gen/roomkit.py`: `add_encounter` `:73-110` (parámetros y cómo se escriben); `Kit.encounter` `:519`.
+- `tools/level_gen/platform.py` `:180-200` (Arturo; **esta sala usa `tscn.py` directo y `roomkit.add_encounter`**, no `Kit`),
+  `tools/level_gen/oficina_jefe.py` `:110-131` (Hernán), `tools/level_gen/switch_house.py` `:48-66` (la muchacha).
 
 **Isabella, Leo, sonido (solo leer)**
 - `actors/player/player.gd` (**solo leer**): `play_action` `:212`, `face_direction` `:220`, `model`, `anim`, `controls_locked`, `cinematic_immune`.
-- `actors/player/player_combat.gd` (cómo se muestra el arma: `_refresh_held` `:105-121`, `held.visible`).
 - `actors/companion/leo.gd` (grupo `"leo"`, `:62`).
-- `systems/sfx.gd` (nombres de sonidos que existen: `door`, `door_close`, `door_metal`, `step_<piso>`, `hurt`… **verifica** cada nombre).
-- `systems/cinematic_guard.gd`.
+- `systems/sfx.gd` (nombres de sonidos: `door`, `door_close`, `door_metal`… **verifica** cada nombre antes de usarlo).
+- `ui/dialogue/dialogue.gd:418-424` (cómo el proyecto detecta un toque con `InputEventScreenTouch` y lo consume) y `levels/kit/cinematic.gd:88-96`.
+- `project.godot:44` (`pointing/emulate_touch_from_mouse=true`: en escritorio un clic llega como toque).
 
 **Pruebas**
-- `tools/run_tests.sh` (las 20 suites).
-- `tests/test_case.gd` (`_start_game`, `_seconds`, `_check`; ahí se apaga el director en las demás suites).
-- `tests/encounters_test.gd` (las pruebas actuales de las 3 escenas: **todas deben seguir verdes** salvo las que cambies a propósito y expliques).
-- `tests/levels_test.gd` (`_check_encounters`: recorridos, marcas, cámaras, zona de disparo).
-- `tools/capture_encounter.gd` (capturas; tú no puedes verlas, pero no lo rompas).
+- `tools/run_tests.sh` (la lista de suites está en la línea 6; **hoy son 20**).
+- `tests/test_case.gd` (`_start_game`, `_seconds` `:110`, `_frames` `:105`, `_check` `:99`; en `_init` apaga el director de encuentros: tus pruebas
+  lo prenden con `DIRECTOR.enabled = true`).
+- `tests/encounters_test.gd` (1120 líneas: las pruebas actuales de las 3 escenas; **todas deben seguir verdes** salvo las que cambies a
+  propósito y expliques). Mira sobre todo: `_ndc` `:448` (proyección con aspecto), `_platform_new` `:619`, `_run_until` `:635`, `_arturo` `:644`,
+  `_office_new` `:810`, `_hernan` `:826`, `_house_new` `:1007`, `_muchacha` `:1021`, y el toque `:566`.
+- `tests/levels_test.gd:232-262` (`_check_encounters`: recorridos libres de sólidos, marcas fuera de sólidos y **distancia marca–parada entre
+  1,6 y 2,2 m**; por eso `entry_path` se conserva aunque la persona ya esté en su sitio).
+- `tools/capture_encounter.gd` (capturas; tú no puedes verlas, pero **no lo rompas**: espera que el director pase por `State.ARRIVING`, ver T3.5).
 
 ---
 
-## 5. Cómo funciona hoy el sistema (resumen del código real)
+## 5. Cómo funciona hoy el sistema, y las trampas que ya conocemos
 
-Esto es un resumen para orientarte. **Si el código dice otra cosa, manda el código.**
+### 5.1 Resumen del código real (si el código dice otra cosa, manda el código)
 
-- **Director** (`encounter_director.gd`): estados `WAITING → ARMING → ARRIVING → STOPPING → TALKING → LEAVING → CLEANUP → DONE` (`:13`).
-  - WAITING sondea cada 0,25 s las guardas (`_guards_ok` `:143-150`: Isabella viva y libre, sin diálogo abierto, sin coop, `trigger_flag` y
-    `requires_flag`, **cero infectados vivos en la sala**).
-  - ARMING (`_arm` `:162-172`): guarda `camera_at_start`, `SceneLock.begin`, títere de Isabella, franjas, sonido de puerta.
+- **Director** (`encounter_director.gd`): `WAITING → ARMING → ARRIVING → STOPPING → TALKING → LEAVING → CLEANUP → DONE` (`:13`).
+  - WAITING sondea cada 0,25 s (`POLL`, `:20`, `:96-101`) las guardas (`_guards_ok` `:143-150`: Isabella viva, libre, sin herida, sin diálogo abierto,
+    sin coop, sin `interaction.busy`, `trigger_flag` y `requires_flag`, **cero infectados vivos en la sala**) y acumula `_ready_for` hasta `delay`.
+  - ARMING (`_arm` `:162-172`): guarda `camera_at_start` (`:164`), `SceneLock.begin`, títere de Isabella, franjas, sonido de puerta.
   - ARRIVING (`:175-198`): la persona aparece en `entry_path[0]` y camina; Isabella camina a su marca cuando la persona se ve en pantalla.
-  - TALKING (`_talking` `:211-224`): una línea cada `seconds[i]`; muestra el texto en la franja y aplica los gestos `actor_cues[i]` e
-    `isabella_cues[i]`. Si alguien abre un `Dialogue.say` (que pausa el árbol), espera.
+  - TALKING (`_talking` `:211-224`): una línea cada `seconds[i]` (`:224`; la última suma `LINE_PAD = 0.5`); muestra el texto en la franja y aplica
+    `actor_cues[i]` e `isabella_cues[i]`. Si alguien abre un `Dialogue.say` (que pausa el árbol), espera (`:212-213`).
   - LEAVING (`_leave` `:227-239`, `_leaving` `:242-257`): **marca `once_flag` al empezar a salir**; la persona camina `exit_path` (o la entrada al
-    revés); al salir de pantalla bajan las franjas y se apura ×1,8; al final suena la puerta y, si hay, el remate (`after_sfx`, la tos de Raúl).
+    revés); al salir de pantalla bajan las franjas y se apura ×1,8; al final suena la puerta y, si hay, el remate (`after_sfx`).
   - CLEANUP (`_cleanup` `:292-308`): idempotente; también corre desde `_exit_tree` (`:75-77`) y desde `abort()` (`:89-91`). Aborta si
     Isabella muere o `SceneLoader.is_busy()` (`:102-104`).
-- **Persona** (`encounter_actor.gd`): `build(...)` arma el modelo oculto al cargar la sala (`:38-66`), clips `Idle`, `Walk`, `Jog_Fwd` (`:10`),
-  `place()`, `walk_path()`, `hurry()`, `stop()`, `face_toward()`, `gesture()`, `look_at_node()`, `look_at_point()`, `is_on_screen()` (`:143-148`).
-- **Isabella** (`isabella_puppet.gd`): `begin()`, `walk_to()`, `face_point()`, `look_at_*`, `gesture()`, `is_settled()`, `step()`, `end()`.
-  Camina a 0,85 m/s con `play_action("Walk", …)` y `move_and_collide`. **No toca `player.gd`.**
-- **Gestos:** «nombre@lado:arg» separados por `;` (`encounter_cues.gd:6-25`). `look=player|actor|none|x,y,z`, `point=x,y,z@lado`.
-  Nombres válidos: los 23 de `gesture_catalog.gd:23-25`. Lado 0 = izquierdo, 1 = derecho.
-- **Franjas** (`letterbox.gd`): 12 % arriba y abajo, 0,25 s; `open()`, `close()`, `show_line()`, `clear_line()`.
-- **Fondos** (`prerendered_background.gd`): busca la imagen por **el nombre del nodo padre de la cámara activa**. Si la cámara activa no tiene
-  imagen, **la sala entera vuelve al render en vivo** (devuelve materiales, prende sombras). Si tiene imagen, solo cambia la textura.
-- **Sala** (`room.gd`): cambia de cámara cuando Isabella entra o sale de una zona (`_on_zone_entered`/`_exited` `:188-198`). Si nadie entra ni
-  sale de una zona, no toca la cámara activa.
-- **Velocidades medidas** (no las cambies sin medir): Walk natural de los modelos 0,73–0,90 m/s, Jog_Fwd 2,16–2,65 m/s
+- **Fondos** (`prerendered_background.gd:81-93`): cada cuadro mira la cámara activa del viewport; si el nombre de su nodo padre tiene imagen,
+  **solo cambia la textura** (barato). Si no tiene, la sala entera vuelve al render en vivo (caro y feo). **Cortar entre cámaras de zona es gratis.**
+- **Sala** (`room.gd`): cambia de cámara cuando Isabella entra o sale de una zona.
+- **Velocidades medidas** (no las cambies sin medir): Walk de los modelos 0,73–0,90 m/s, Jog_Fwd 2,16–2,65 m/s
   (`encounter_actor.gd:13-14`), Isabella Walk 0,85 m/s.
+
+### 5.2 Trampas conocidas (léelas dos veces)
+
+1. **`Room._refresh` te devuelve la cámara sin avisar** (`room.gd:201-218`). Si ocurre **cualquier** evento de zona (Isabella entra o sale de
+   cualquier `CameraZone`), `_refresh` hace `camera.make_current()` sobre la cámara de la zona activa de la sala (`:212-215`: si `best == _active`
+   y la cámara no es la actual, la vuelve a poner). Si ese evento llega en mitad de un corte a otra cámara, **el corte se deshace solo**. Por eso:
+   Isabella solo camina (títere) durante planos con la **cámara de inicio**, y las marcas ya validadas no cruzan zonas. **Prueba P-T3-6.**
+2. **Hay que restaurar la cámara de la sala**, no la del último plano: `Room.get_active_camera()` (`room.gd:184`; devuelve `null` si nunca entró a una
+   zona: usa entonces `camera_at_start`). Restauración con `make_current()` y **sin** emitir `camera_changed` (no la emitas tú: `Room` es quien la emite).
+3. **`camera_at_start` es `get_viewport().get_camera_3d()`** (`encounter_director.gd:164`) y hoy solo se guarda (para las pruebas). En T3 pasa a ser
+   necesario: si es `null`, la escena **no empieza** (guarda en `_guards_ok`, ver T3.9).
+4. **Una cámara sin imagen = render en vivo.** Cortar solo a `Cameras/<CamN>/Camera` con `<CamN>.png` en `assets/backgrounds/<sala>/`. Hay PNG de
+   Cam1–Cam6 en `platform`, Cam1–Cam2 en `oficina_jefe`, Cam1–Cam4 en `switch_house`. **En modo «Retro»** no hay fondos pintados
+   (`PrerenderedBackground` no existe): los cortes igual funcionan, porque la cámara es 3D y la sala está en vivo.
+5. **`tools/capture_encounter.gd:32-35`** espera hasta que `director.state == State.ARRIVING` y falla si llega a DONE sin pasar por ahí. Con
+   `start_mode="discovered"` **no hay ARRIVING** (T3.5). **Ajusta ese script** para esperar `ARRIVING` **o** `TALKING` (lo que ocurra primero);
+   `tools/` no está en la lista prohibida de `tools/prerender/`. Anótalo en tu entrega.
+6. **`FlagZone` marca la bandera una sola vez** (`levels/kit/flag_zone.gd:15-18`) y no se desmarca: no sirve como guarda continua. Por eso la guarda
+   de cámara (`start_cams`) es un dato nuevo y no una zona.
+7. **Aspect `expand`**: el alto lógico es fijo y el ancho crece en pantallas anchas (`project.godot`, `window/stretch/aspect`). Un punto cercano al
+   borde derecho a 16:9 queda **más adentro** a 20:9. El caso estricto es 16:9 (`tests/encounters_test.gd:448-451`, `_ndc`).
+8. **Entre salas:** una escena en curso se **aborta** si `SceneLoader.is_busy()` (`:102`) y en `_exit_tree` (`:75-77`): tus cambios de cámara deben
+   restaurarse **también** ahí (T3.3).
 
 ---
 
 ## 6. Tareas
 
-Hazlas **en este orden**. Un commit por tarea. Si una tarea queda a medias, entrega lo que sí funciona y dilo.
+Hazlas **en este orden**. **Un commit por tarea** (T2, T3). Si una tarea queda a medias, entrega lo que sí funciona y dilo.
 
-### T1 — Imágenes 2D (no tocan el repo salvo la foto)
+### T2 — Subtítulos legibles + tocar para pasar a la línea siguiente (etapa C0)
 
-Genera y entrega a Chris (adjuntas en el chat; las que vayan al repo, en la rama):
+**T2.1 Tiempos por regla.** En los 3 `.py` (`platform.py:193`, `oficina_jefe.py:123`, `switch_house.py:60`) cambia `seconds` por la regla
+**`max(1,4; caracteres_del_texto_sin_el_nombre / 14 + 0,6)`**, redondeado a una décima. «Caracteres» = largo del texto después de «Nombre: »,
+contando espacios y signos (incluidas las comillas « » y las «…»). Valores **ya calculados y comprobados por Claude** (si tu cuenta da otra
+cosa, usa estos y muestra tu cuenta):
 
-1. **Hoja de personaje de Arturo**: hombre chileno de ~55 años, contextura algo gruesa, pelo canoso corto, **terno gris** gastado,
-   camisa blanca, **corbata** granate, zapatos negros, **maletín** café. Expresión cansada, ojos de no haber dormido. Tres vistas (frente,
-   perfil, tres cuartos), cuerpo entero, de pie, brazos a los lados, fondo gris neutro liso, luz pareja, estilo realista sobrio de videojuego
-   de terror, sin texto ni logos.
-2. **Hoja de personaje de Hernán**: hombre de ~45 años, delgado y fibroso, barba de tres días, **chaqueta de trabajo gris verdosa** cerrada,
-   pantalón de trabajo, botines. En la mano derecha, una foto pequeña. Mismas tres vistas y reglas.
-3. **Hoja de personaje de la muchacha**: estudiante de ~17 años, pelo oscuro amarrado, **uniforme escolar chileno** (blusa blanca, falda
-   azul marino a la rodilla, calcetas azules, zapatos negros escolares), **mochila azul** a la espalda, polerón amarrado a la cintura
-   opcional. Asustada pero entera. Mismas tres vistas y reglas. **No** sexualizada, ropa completa.
-4. **Storyboard** de cada escena: **un cuadro por plano** del §8 (10–11 cuadros por escena), en formato apaisado muy ancho (como se ve
-   con las franjas en un teléfono 20:9), con el número de plano y la línea de diálogo debajo. Bocetos simples en gris; es para que Chris
-   entienda el ritmo, no para el juego.
-5. **La foto de la señora de Hernán** (esta sí va al juego): foto de papel antigua, 10×13 cm, colores desvaídos, una **mujer de ~40 años con
-   abrigo rojo** en un andén de día, sonriendo. Borde blanco. Que **no** se parezca a una persona real conocida. Entrégala como
-   `assets/props/hernan_photo.png`, **256×320 px**, sin transparencia. Escribe su origen en `CREDITS.md` («generada con ChatGPT para el
-   proyecto») y en un `assets/props/hernan_photo.LICENSE.txt`.
+| Escena | Caracteres por línea | `seconds` |
+|---|---|---|
+| Arturo | 6, 38, 48, 46, 16 | `[1.4, 3.3, 4.0, 3.9, 1.7]` |
+| Hernán | 24, 49, 54, 23, 5 | `[2.3, 4.1, 4.5, 2.2, 1.4]` |
+| Muchacha | 33, 42, 49, 3, 45 | `[3.0, 3.6, 4.1, 1.4, 3.8]` |
 
-Las hojas de personaje **no** van al juego: son para que Chris apruebe el aspecto y para que Claude arme los modelos.
-Puedes guardarlas en `docs/arte/escenas_cine/` (crea la carpeta) si tu entorno lo permite.
+La línea sin texto real de la muchacha (`Isabella: «…»`, 3 caracteres) queda en 1,4 s: es una pausa.
 
-### T2 — Subtítulos legibles (etapa C0)
+**T2.2 Tocar = línea siguiente.** Agrega el dato `tap_advance` (`encounter_config.gd`, `roomkit.add_encounter`; valor en las 3 escenas: `True`;
+**valor por defecto del dato: `false`** para que otras salas y pruebas no cambien).
+- **Dónde se lee el toque.** En `letterbox.gd` agrega una señal `tapped` y emítela cuando llegue un `InputEventScreenTouch` con `pressed = true`.
+  Copia el patrón de `ui/dialogue/dialogue.gd:418-424` (un `_input` que mira `InputEventScreenTouch`). **No** cuentes también `InputEventMouseButton`:
+  con `emulate_touch_from_mouse = true` un clic ya llega como toque y contarías dos veces. El `Control` de pantalla completa (`_catcher`,
+  `letterbox.gd:35-39`) debe **seguir** tragándose los toques para que no lleguen a ninguna otra interfaz (comprobación actual:
+  `tests/encounters_test.gd:566-572`).
+- **Regla de avance.** En TALKING, si `tap_advance` y llegó un toque **y la línea actual lleva al menos 1,0 s en pantalla** (`MIN_TAP_SECONDS = 1.0`),
+  pasa a la línea siguiente: es decir, pon `_line_t = 0.0`. **Nunca** salta la escena entera: el toque de la **última** línea pasa a LEAVING igual que
+  hoy (no es «saltar», es adelantar la espera; la salida y todo lo demás ocurre igual). Durante ARMING/ARRIVING/STOPPING y **LEAVING** un toque
+  **no hace nada**. Un toque a menos de 1,0 s **no hace nada** (y no «se guarda»).
+- **Una pista para el jugador (opcional, solo si cabe sin más código):** nada. No agregues iconos ni textos nuevos.
+- **Dónde va el código.** El director **no puede crecer**: conecta la señal en `_arm` (una línea) y deja el resto del manejo en una función
+  corta; si no cabe, mueve código a `encounter_shots.gd` (T3.8). Desconecta la señal en `_cleanup`.
 
-1. En los 3 `.py` (`platform.py:193`, `oficina_jefe.py:123`, `switch_house.py:60`) cambia `seconds` por la regla
-   **`max(1,4; caracteres_del_texto_sin_el_nombre / 14 + 0,6)`**, redondeado a una décima. Valores esperados (compruébalos tú):
-   - Arturo: `[1.4, 3.3, 4.0, 3.9, 1.7]`
-   - Hernán: `[2.3, 4.1, 4.5, 2.2, 1.4]`
-   - Muchacha: `[3.0, 3.6, 4.1, 1.4, 3.8]`
-   («Caracteres» = largo del texto después de «Nombre: », contando espacios y signos. Si tu cálculo da otra cosa, usa el tuyo y muestra la cuenta.)
-2. Agrega el dato `tap_advance` (`encounter_config.gd`, `roomkit.add_encounter`, por defecto **false**). Con `true`: un toque en la pantalla
-   **durante TALKING** pasa a la línea siguiente, pero **solo si la línea actual lleva al menos 1,0 s** en pantalla. **Nunca** salta la escena
-   entera ni la salida. El toque lo recibe el `Control` de pantalla completa del letterbox (lee `letterbox.gd` antes; no agregues otro).
-3. Regenera las 3 salas con sus `.py`.
-4. Prueba de datos nueva (ver §10, P-T2).
+**T2.3** Regenera las 3 salas con sus `.py`. **T2.4** Escribe las pruebas **P-T2-1…P-T2-3** del §10.
+
+**Criterios de aceptación de T2 (todos medibles)**
+1. `seconds[i] ≥ max(1,4; caracteres/14 + 0,6) − 0,05` en **todos** los `EncounterDirector` de **todas** las salas (P-T2-1), con los valores de la tabla.
+2. Con `tap_advance=false`, un toque no cambia la línea (P-T2-2a); con `true`, un toque a los 0,5 s no la cambia y uno a los 1,1 s sí (P-T2-2b).
+3. Un toque durante la salida no hace nada y la escena termina con las **mismas banderas** y la **misma restauración** (P-T2-3).
+4. Las pruebas que ya existían siguen verdes, salvo las que dependían de los tiempos viejos (las que midan `seconds` o la duración total): lista de
+   cuáles cambiaste y por qué en tu entrega.
+5. `wc -l` de `encounter_director.gd` **no aumenta** respecto de 308.
 
 ### T3 — Cortes entre cámaras ya pintadas + descubrimiento (etapa C1)
 
-1. **Lista de planos** (`shots`, formato en §7). Si `shots` está vacío, **todo funciona exactamente como hoy** (las pruebas actuales lo
-   prueban). Con `shots`, TALKING recorre **planos** en vez de líneas: cada plano puede o no mostrar una línea.
-2. **Corte** = `make_current()` sobre la `Camera3D` de la `CameraZone` que nombra el plano (`cam=Cam1`). **Corte seco**, sin fundido ni
-   movimiento. Busca la zona por nombre bajo la sala (`Room`). No crees cámaras en T3.
-3. Al terminar el último plano, la cámara activa vuelve a la de la sala (`Room.get_active_camera()`; si es `null`, `camera_at_start`).
-4. **Isabella solo camina** (títere) durante planos que usan **la cámara de la sala con la que empezó la escena**, para que no cruce zonas
-   (si cruzara, `room.gd` cambiaría la cámara solo). Prueba P-T3-6.
-5. **Descubrimiento** (`start_mode = "discovered"`): la persona se construye **visible** al cargar la sala en `discovered_pos`, mirando a
-   `discovered_yaw` (radianes, mismo criterio que `atan2(dx, dz)` del director, `:178`), con el clip `discovered_clip` (`Idle` o `Crouch_Idle`;
-   `Crouch_Idle` existe en `ual_humanoid.glb`: agrégalo a la lista de clips del actor, `encounter_actor.gd:10`) y su gesto `discovered_cue`.
-   - Si la escena **no puede ocurrir** (falta `requires_flag`, hay `forbid_flag`, ya se vio), la persona **no se muestra**.
-   - No hay estado ARRIVING: de ARMING pasa directo al primer plano. El primer plano hace que se dé vuelta (`face_toward` hacia Isabella) y
-     que Isabella camine a su marca.
-   - Con `start_mode = "door"` todo queda como hoy.
-6. **Salida en T3:** como hoy (`exit_path`, validado por `levels_test._check_encounters`). El corte de salida es de T4.
-7. **No** cambies las marcas de Isabella ni las zonas de disparo (están validadas: no hay corte de cámara por zonas). Las posiciones de
-   descubrimiento propuestas en §8 son **candidatas**: si una prueba de `levels_test` falla con ellas, ajústalas lo mínimo y anótalo.
-8. **El director no puede crecer.** Mete la lógica de planos en `levels/kit/encounter/encounter_shots.gd` (nuevo, `RefCounted`: lee el texto
-   del plano, lo valida, dice qué cámara, qué línea, cuánto dura y qué gestos) y, si hace falta, saca algo del director a otro archivo.
-   Meta: director ≤ 300 líneas al final.
+**T3.1 Lista de planos (`shots`, formato en §7).** Si `shots` está vacío, **todo funciona exactamente como hoy** (la prueba P-T3-2 lo exige con el lab
+`levels/test/encounter_lab.tscn`). Con `shots`, TALKING recorre **planos** en vez de líneas: cada plano puede o no mostrar una línea.
 
-### T4 — Primeros planos en vivo (etapa C2), detrás de `closeups = false`
+**T3.2 Corte.** Un corte es `make_current()` sobre la `Camera3D` de la `CameraZone` que nombra el plano (`cam=Cam1`). Corte **seco**: sin fundido ni
+movimiento. Busca la cámara por nombre de zona bajo la sala: `room.find_child(<CamN>, true, false)` y luego su `Camera3D` con `get_camera()`
+(`camera_zone.gd:29`). **No crees cámaras.** `cam=start` significa «la cámara que estaba activa al empezar la escena» (`camera_at_start`).
 
-**Todo esto queda apagado por defecto.** Con `closeups = false`, cada plano `cam=cine` usa su cámara `fallback=` (§7) y el resultado es
-idéntico a T3. Se prende cuando Claude tenga modelos nuevos y Chris los apruebe.
+**T3.3 Restauración de la cámara.** Al terminar el último plano **y al abortar** (en `_cleanup`, incluido el que corre por `_exit_tree`): la cámara
+activa vuelve a `Room.get_active_camera()`; si es `null`, a `camera_at_start`; **solo si la cámara a restaurar sigue dentro del árbol**
+(`is_inside_tree()`; al borrar la sala puede no estarlo). Sin emitir `camera_changed`.
 
-1. **Una cámara de cine** por escena: `levels/kit/encounter/cine_camera.gd` (nuevo). Se crea en ARMING (no antes), en el grupo
-   `cine_camera`, y en cada plano solo se mueve (posición, mira, FOV). Se borra en CLEANUP.
-2. **Encuadre calculado, no a mano** (§8.0 trae las fórmulas): plano medio corto (`mcu`), primer plano (`cu`), detalle (`insert`), a partir
-   de la posición de la cabeza del sujeto y del otro personaje. **Regla de los 180°:** todas las cámaras de cine quedan del mismo lado de la
-   línea que une a la persona con Isabella, **el lado donde está `camera_at_start`**. Así nadie «salta» de lado de la pantalla.
-3. **Capa visual de cine:** al empezar la escena, a cada `GeometryInstance3D` de la persona, de Isabella (`player.model`) y de Leo (grupo
-   `"leo"`) se le **suma** la capa visual 20 (`layers |= 1 << 19`), guardando el valor anterior de cada uno. La cámara de cine usa
-   `cull_mask = 1 << 19`: dibuja solo a los personajes. Al terminar o abortar, cada `layers` vuelve a su valor guardado. Hoy el proyecto no
-   usa capas visuales (compruébalo con una búsqueda de `layers` y `cull_mask`).
-4. **Placa de fondo** (`levels/kit/encounter/cine_plate.gd`, nuevo): un `CanvasLayer` con un `TextureRect` a pantalla completa detrás del 3D.
-   La imagen se prepara **una vez por plano en ARMING** (nunca por cuadro):
-   - Elige, entre las cámaras de la sala que tienen PNG, la que mire más parecido a la cámara de cine (mayor producto punto de sus «hacia
-     adelante»). Si ninguna pasa de 0,3, usa una placa oscura de degradé (noche).
-   - Proyecta con esa cámara un punto 3 m detrás del sujeto en la dirección de la cámara de cine; recorta alrededor de ese punto un
-     rectángulo de alto `alto_png × tan(fov_cine/2) / tan(fov_sala/2)` (mínimo 64 px) con la proporción de la pantalla.
-   - Desenfoque barato en CPU: `Image.resize` a 1/12 y de vuelta al tamaño del recorte (interpolación bilineal). Oscurece a ×0,65.
-   - Los PNG de fondo se importan **sin** compresión de VRAM (`assets/backgrounds/platform/Cam4.png.import`: `compress/mode=1`,
-     `vram_texture=false`): `Texture2D.get_image()` debería devolver una imagen usable. **Compruébalo** en la prueba; si devuelve `null`
-     o una imagen comprimida, usa la placa oscura y anótalo.
-   - Mide cuánto tarda preparar todas las placas de una escena (`Time.get_ticks_usec()`) y escríbelo en la salida de la prueba.
-5. **Gancho mínimo en `systems/prerendered_background.gd`** (ese archivo **sí** se puede tocar, con cuidado): si la cámara activa está en el
-   grupo `cine_camera`, **no** se llama `_set_projecting(false)`: se deja la proyección como estaba y se oculta solo su `_canvas` (para que se
-   vea la placa); al volver a una cámara de sala, se vuelve a mostrar `_canvas` y sigue como siempre. Unas 8–12 líneas. Sin gancho, cada
-   corte recorre toda la geometría y prende sombras: **prohibido**.
-   En el modo **Retro** (sin fondos pintados) no hay `PrerenderedBackground`: la cámara de cine usa `cull_mask` completo y no hay placa.
-6. **Luz de relleno:** una `OmniLight3D` sin sombra, del lado de la cámara, a 1,2 m del sujeto y 0,3 m sobre sus ojos, energía 0,6, rango 3 m,
-   color cálido suave. Solo en planos `cine`; se apaga en planos de sala; se borra en CLEANUP. **Una sola.**
-7. **Salida con corte** (`exit_mode = "cut"`, solo con `closeups = true`): en el plano de salida (§8) la persona se da vuelta; a los
-   `hide_at` segundos del plano se oculta (`visible = false`) y se libera al terminar el plano; durante el plano suenan pasos que se alejan
-   (`Sfx.play("step_<piso>", punto, …)` en 3 puntos del `exit_path`, cada 0,45 s) y luego la puerta (`door_sfx` en `door_pos`) y su cierre
-   0,8 s después. Con `exit_mode = "walk"` (o `closeups = false`), la salida es la de hoy.
-8. **La foto (T1)** en el plano de detalle de Hernán: `civilian_look.attach_photo` (`civilian_look.gd:88-103`) hoy es una caja beige. Si
-   existe `assets/props/hernan_photo.png`, ponle esa textura **solo a la cara que mira al frente** (un `QuadMesh` encima de la caja sirve).
-   Cárgala con `preload` o al construir el actor, nunca en mitad de la escena.
-9. **El arma de Isabella en la escena de Hernán** («¡No dispare!»): hoy el arma se oculta al bloquear los controles (`player_combat.gd`, el
-   `held.visible` de `_refresh_held` `:121` y lo que lo reescribe en `_physics_process`). **Sin tocar `player.gd` ni `player_combat.gd`**,
-   investiga si se puede mostrar desde fuera (por ejemplo, poniendo `held.visible = true` después de combate cada cuadro, con
-   `process_physics_priority` mayor, y `player.play_action("Pistol_Aim_Down", …)`, que existe en la biblioteca: compruébalo). Si se puede y
-   es limpio, hazlo detrás del dato `isabella_armed` (por defecto `false`) y restáuralo. Si no, **no lo hagas** y anótalo.
+**T3.4 Isabella solo camina en planos con la cámara de inicio.** El títere (`isabella_puppet.gd`) camina a su marca durante el plano que lleva
+`do=isabella_walk`; ese plano usa `cam=start` (§8). Si cruzara una zona, `room.gd` cambiaría la cámara solo (trampa 1 del §5.2). **P-T3-6.**
+
+**T3.5 Descubrimiento (`start_mode = "discovered"`).** La persona se construye **visible** al cargar la sala en `discovered_pos`, mirando a
+`discovered_yaw` (radianes; mismo criterio que `atan2(dx, dz)` de `encounter_director.gd:178`), con el clip `discovered_clip` (`Idle` o `Crouch_Idle`)
+y el gesto `discovered_cue`.
+- `Crouch_Idle` existe en `assets/characters/animations/ual_humanoid.glb`: **agrégalo** a `CLIPS` (`encounter_actor.gd:10`). **Verifica** que exista con
+  una prueba (P-T3-7c); si no existe en el GLB, no inventes: usa `Idle`, anótalo y avisa.
+- **Si la escena no puede ocurrir** (falta `requires_flag`, hay `forbid_flag`, `once_flag` o `skip_if_flag` ya puestos), la persona **no se muestra**:
+  el director ya libera al actor en esos casos (`:57-62`, `:127-135`); **no lo rompas**.
+- **No hay estado ARRIVING.** De ARMING pasa directo al primer plano (se arma como hoy: franjas, bloqueo, títere). El estado `STOPPING` se conserva
+  como espera corta hasta que Isabella llegue a su marca **solo** si el primer plano no la mueve (en las 3 escenas el plano 1 la mueve: `do=isabella_walk`).
+  Para que `capture_encounter.gd` y la historia de estados no se rompan: ARMING → TALKING (la lista `history` seguirá teniendo `ARMING, TALKING`).
+- **Colisión de la persona mientras espera de pie:** hoy el actor **no tiene colisión** (`encounter_actor.gd:3`); con D2 está a la vista durante el juego
+  libre y Isabella podría atravesarlo. Agrega un `StaticBody3D` con una cápsula (radio 0,3, alto 1,6) **solo en modo discovered**, en la misma capa de
+  colisión que los sólidos de la sala (**búscala** en `levels/kit/room.gd`, `_solidify_props`, y en `levels_test.gd`, `query.collision_mask = 1`), y bórralo
+  al empezar ARMING (para no estorbar al títere). Si no consigues una capa segura, **no lo hagas** y anótalo.
+- Con `start_mode = "door"` todo queda como hoy.
+
+**T3.6 Salida.** Como hoy: la persona camina `exit_path` (o la entrada al revés) y las franjas bajan cuando sale de pantalla. En el plano con
+`do=exit` el director pasa a LEAVING (código de hoy, `_leave` `:227-239`, **sin cambios**: marca `once_flag`, mira, camina). Ese plano **dura hasta
+que LEAVING termina** (incluido el remate `after_sfx`). La cámara de ese plano es la que muestra a la persona saliendo (§8). **El corte de salida
+con primeros planos es de Claude, no tuyo.**
+
+**T3.7 Marcas y zonas.** **No** cambies las marcas de Isabella, `door_pos`, `entry_path`, `exit_path` ni las zonas de disparo: están validadas
+(`levels_test._check_encounters`, `:232-262`). Las posiciones de descubrimiento del §8 **coinciden con la última parada de `entry_path`**, que ya
+pasa esas pruebas (marca–parada 1,6–2,2 m, libre de sólidos). Si aun así una prueba falla, ajusta lo mínimo y anótalo.
+
+**T3.8 El director no puede crecer.** Mete la lógica de planos en **`levels/kit/encounter/encounter_shots.gd`** (nuevo, `RefCounted`, ≤ 300 líneas):
+lee el texto del plano, lo valida, dice qué cámara, qué línea, cuánto dura, qué gestos y qué acciones. Saca del director lo que haga falta
+(por ejemplo `_guards_ok` y `_room` a **`levels/kit/encounter/encounter_guards.gd`**, nuevo, `RefCounted`) para que `encounter_director.gd` quede en
+**≤ 300 líneas** (hoy 308). Verifica con `wc -l`.
+
+**T3.9 Guarda `start_cams` y movimiento de Arturo (D5).** Dato nuevo `start_cams: PackedStringArray` (defecto `[]` = cualquiera). En `_guards_ok`, si no
+está vacío: la cámara activa de la sala (`Room.get_active_camera()`) debe existir y el **nombre de su nodo padre** (`camera.get_parent().name`, la zona)
+debe estar en la lista. Valores: Arturo `["Cam4"]`, Hernán `["Cam1"]`, muchacha `["Cam1", "Cam3"]`. Arturo además `delay=6.0` (hoy 1,2).
+Además, si `camera_at_start` es `null` al armar (trampa 3 del §5.2) la guarda no se cumple y la escena espera. Si en la prueba (P-T3-10) Arturo no empieza dentro de los 12 s después de la intro con Isabella quieta en el `spawn start`, explica por qué.
+
+**Criterios de aceptación de T3 (todos medibles)**
+1. **Datos válidos:** cada plano de las 3 escenas usa una cámara que **existe** en la sala **y** tiene PNG en `assets/backgrounds/<sala>/` (P-T3-1b).
+2. **Plano mal escrito** (cámara inexistente, línea fuera de rango, clave desconocida, `dur` ≤ 0): `push_warning` y la escena corre como hoy, con `shots`
+   ignorado (P-T3-1a).
+3. **Sin `shots`**, E1–E3 pasan **todas** las pruebas actuales sin tocarlas (P-T3-2).
+4. **Cortes esperados:** el número de cambios de cámara y la cámara activa en cada plano coinciden con la lista del §8 (P-T3-3). Expectativas: Arturo 6 cortes,
+   Hernán 6, muchacha 7 si empieza en Cam1 y 6 si empieza en Cam3.
+5. **Encuadre del que habla:** en cada plano con línea, la cabeza del que habla (persona o Isabella; cabeza = posición del modelo + 1,6 m, muchacha 1,45 m)
+   proyecta con la cámara de ese plano dentro de **|x| < 0,90 y |y| < 0,70 a 16:9** y de **|x| < 0,80 y |y| < 0,70 a 20:9** (P-T3-4). Los cálculos de Claude dan
+   0,83 para Arturo en Cam1 a 16:9: por eso 0,90. **Si algún plano falla, no muevas cámaras ni personas: dilo en la entrega** (es un dato para Claude).
+6. **Ninguna `Camera3D` nueva** durante la escena (P-T3-5).
+7. **`Room.camera_changed` no se emite** durante toda la escena (P-T3-6).
+8. **Descubrimiento:** persona visible al cargar la sala, en `discovered_pos` (±0,05 m); sin `requires_flag` (Hernán sin pistola) **no** visible; con `once_flag`
+   puesta no existe (P-T3-7).
+9. **Al terminar:** cámara activa = la de la sala (`Room.get_active_camera()`), y el estado de proyección de `PrerenderedBackground` (si existe) igual al de antes
+   (P-T3-8).
+10. **Abortos** en el plano 1, en un plano del medio y en el plano de salida dejan todo lo del §9 (P-T3-9).
+11. **Guarda y D5:** Arturo no empieza con otra cámara activa; empieza ≥ 6,0 s después de que los controles queden libres (P-T3-10).
+12. **Tamaños:** `encounter_director.gd` ≤ 300 líneas; ningún archivo nuevo o tocado pasa de ~300 (salvo `tests/encounters_test.gd`, que ya tenía 1120; tus pruebas
+    nuevas van en archivo aparte, ver §10).
 
 ---
 
 ## 7. Formato de datos nuevo
 
-Todos van en `encounter_config.gd` como `@export` y en `roomkit.add_encounter(...)` como parámetros con valor por defecto (para que las
-salas que no los usen no cambien).
+Todos van en `encounter_config.gd` como `@export` y en `roomkit.add_encounter(...)` como parámetros con valor por defecto (para que las salas que no los usen
+no cambien: **`encounter_lab.tscn` y las demás deben quedar idénticas**).
 
 | Dato | Tipo | Defecto | Qué es |
 |---|---|---|---|
 | `shots` | `PackedStringArray` | `[]` | Un texto por plano (abajo). Vacío = comportamiento de hoy. |
 | `start_mode` | `String` | `"door"` | `"door"` (hoy) o `"discovered"`. |
-| `discovered_pos` | `Vector3` | `ZERO` | Posición de la persona al cargar la sala (coordenadas de la sala). |
+| `discovered_pos` | `Vector3` | `ZERO` | Posición de la persona al cargar la sala (coordenadas de la sala). Debe ser igual a `entry_path[-1]`. |
 | `discovered_yaw` | `float` | `0.0` | Hacia dónde mira (rad, `atan2(dx, dz)`). |
 | `discovered_clip` | `String` | `"Idle"` | `Idle` o `Crouch_Idle`. |
 | `discovered_cue` | `String` | `""` | Gesto mientras espera (sintaxis de `encounter_cues.gd`). |
-| `tap_advance` | `bool` | `false` | T2. |
-| `closeups` | `bool` | `false` | T4. |
-| `exit_mode` | `String` | `"walk"` | `"walk"` (hoy) o `"cut"` (T4, solo con `closeups`). |
-| `isabella_armed` | `bool` | `false` | T4.9. |
+| `tap_advance` | `bool` | `false` | T2.2. |
+| `start_cams` | `PackedStringArray` | `[]` | T3.9: nombres de zona de cámara con las que puede empezar la escena. |
 
-**Texto de un plano:** claves separadas por ` | ` (espacio, barra, espacio). Las claves y sus valores:
+**Texto de un plano:** claves separadas por ` | ` (espacio, barra, espacio). Las claves:
 
 | Clave | Valores | Obligatoria | Ejemplo |
 |---|---|---|---|
-| `cam` | nombre de una `CameraZone` de la sala (`Cam1`…), o `cine` | sí | `cam=Cam4` |
-| `frame` | `mcu`, `cu`, `insert` (solo con `cam=cine`) | con `cine` | `frame=cu` |
-| `on` | `actor`, `isabella`, `leo`, `photo` (sujeto del plano de cine) | con `cine` | `on=actor` |
-| `fallback` | nombre de `CameraZone`, o `skip` (el plano no se muestra) | con `cine` | `fallback=Cam1` |
-| `line` | índice en `lines`, o `-` (plano sin texto) | sí | `line=2` |
-| `dur` | `auto` (= `seconds[line]`) o segundos | sí | `dur=auto`, `dur=1.0` |
+| `cam` | nombre de una `CameraZone` de la sala (`Cam1`…) o `start` (la cámara con que empezó la escena) | sí | `cam=Cam4` |
+| `line` | índice (desde 0) en `lines`, o `-` (plano sin texto) | sí | `line=2` |
+| `dur` | `auto` (= `seconds[line]`; con `line=-` no vale), un número de segundos > 0, o `exit` (solo con `do=exit`: dura hasta que LEAVING termina) | sí | `dur=auto`, `dur=1.0` |
 | `a` | gestos de la persona al empezar el plano (sintaxis de `encounter_cues.gd`, separados por `;`) | no | `a=head_shake;look_down` |
 | `i` | gestos de Isabella al empezar el plano | no | `i=look=actor` |
-| `do` | acción especial: `isabella_walk` (camina a su marca), `actor_turn` (se da vuelta hacia Isabella), `actor_stand` (de `Crouch_Idle` a `Idle` en 0,25 s), `exit` (empieza la salida), `after` (remate sonoro existente) | no | `do=actor_turn` |
-| `hide_at` | segundos dentro del plano en que se oculta la persona (solo `exit_mode=cut`) | no | `hide_at=0.4` |
+| `do` | acciones separadas por coma: `isabella_walk` (el títere camina a su marca), `actor_turn` (la persona se da vuelta hacia Isabella: `face_toward`), `actor_stand` (de `Crouch_Idle` a `Idle`), `exit` (empieza la salida) | no | `do=actor_turn,isabella_walk` |
 
-- `encounter_cues.gd` debe aceptar además `look=leo` (busca el grupo `"leo"`). Es el único cambio de sintaxis de gestos.
-- **Validación:** `encounter_shots.gd` revisa cada plano al cargar la sala y, si algo está mal (cámara que no existe, línea fuera de rango,
-  clave desconocida), avisa con `push_warning` y la escena usa el comportamiento de hoy. Prueba P-T3-1.
+- **Orden de efectos al empezar un plano:** corte de cámara → gestos de la línea (`actor_cues[line]`, `isabella_cues[line]`, como hoy) → `a` e `i` del plano →
+  `do` → texto de la línea (o se borra el texto si `line=-`).
+- `encounter_cues.gd` debe aceptar además `look=leo` (busca el grupo `"leo"`). Es el único cambio de sintaxis de gestos. Si no hay Leo en la sala, no hace nada.
+- **Validación:** `encounter_shots.gd` revisa cada plano al cargar la sala y, si algo está mal, `push_warning` con el número de plano y la escena usa el comportamiento
+  de hoy (P-T3-1a). La escena **tampoco** puede quedar a medias: valida **todos** los planos antes de usar ninguno.
 - `once_flag` se marca **al empezar el plano con `do=exit`** (igual que hoy al empezar LEAVING).
+- **Se exige**: el último plano es el único con `do=exit`; `dur=exit` solo en ese plano; `do=isabella_walk` aparece **una vez** y en un plano con `cam=start`.
 
 ---
 
-## 8. Especificación plano a plano
+## 8. Especificación de las 3 escenas
 
-### 8.0 Fórmulas de encuadre (planos `cine`)
-
-Coordenadas del mundo. `S` = cabeza del sujeto (posición del personaje + 1,55 m; muchacha 1,45 m; Leo 0,25 m). `O` = cabeza del otro
-personaje de la conversación. `L` = vector horizontal de `S` a `O`, normalizado. `side` = +1 o −1, el lado de la línea persona–Isabella donde
-está `camera_at_start` (signo de la componente vertical de `cross(L, camara_sala − S)`), **el mismo en toda la escena**.
-
-| `frame` | Distancia al sujeto | Giro desde `L` hacia `side` | Altura de cámara | Mira a | FOV vertical (≈ lente 35 mm) |
-|---|---|---|---|---|---|
-| `mcu` (plano medio corto: de pecho a cabeza) | 2,0 m | 25° | `S.y − 0,05` | `S − (0, 0,08, 0)` | **30°** (≈ 45 mm) |
-| `cu` (primer plano: cara) | 1,6 m | 20° | `S.y − 0,02` | `S − (0, 0,03, 0)` | **18°** (≈ 75 mm) |
-| `insert` foto | 0,7 m de la foto, desde el lado de Isabella | 15° | altura de la foto + 0,1 | centro de la foto | **14°** (≈ 100 mm) |
-| `insert` Leo | 1,2 m | 30° | 0,40 m | cabeza de Leo | **30°** |
-
-- Con estas medidas, el otro personaje queda **fuera de cuadro** (cálculo: a ~60–80° del eje de la cámara). Si el otro aparece en cuadro, la
-  prueba P-T4-3 debe fallar.
-- La cámara nunca queda a menos de 0,4 m de ningún personaje (prueba).
-- Con franjas del 12 %, la franja visible es el 76 % del alto. La cabeza del sujeto debe caer en el **tercio superior de la franja visible**
-  (y entre +0,05 y +0,45 en NDC). Si no cae, ajusta la altura de mira, no el FOV.
-- Todo **a verificar con captura** por Claude.
+Los textos de las líneas **no se tocan**. Los índices de línea son los de `lines` en cada `.py` (empiezan en 0). `Isabella:` y `Arturo:` etc. ya están en el texto.
+Las duraciones `auto` salen de T2.1. Los encuadres de este §8 son **cálculos de Claude, a verificar con captura**, no mediciones.
 
 ### 8.1 E1 — Arturo, andén norte (`platform`)
 
-**Contexto (no se cambia):** sin infectados (antes de la pistola). Disparo: al terminar la intro del andén + 1,2 s
-(`platform.py:199`). Marca de Isabella `(-4.2, 0.05, 3.1)`: está validada y no cruza a otra zona de cámara.
-Cámara de la sala al empezar: **Cam4** (FOV 56). Otra cámara pintada útil: **Cam1** (FOV 68, más cerca de Isabella).
+**Contexto (no se cambia):** sin infectados (antes de la pistola: `forbid_flag="found:pistol"`), `trigger_flag="intro:res://levels/station/platform.tscn"`,
+`skip_if_flag="seen:arturo_runs"`, `once_flag="met:arturo"`. Marca de Isabella `(-4.2, 0.05, 3.1)`; `spawn start` de Isabella ≈ `(-5.0, 0, 3.0)`.
+Cámara de la sala al empezar: **Cam4** (FOV 56). Otra cámara pintada útil: **Cam1** (FOV 68, plano más cerrado: la persona queda cerca del borde derecho).
 
-**Descubrimiento (candidato):** `discovered_pos = (-2.3, 0.05, 3.1)` (la parada de hoy, validada), `discovered_yaw` hacia el túnel norte
-(el punto que ya usa su gesto de señalar, `(-7, 1.2, -3.3)`: `atan2(-7 − (−2,3), −3,3 − 3,1) ≈ −2,51 rad`), `discovered_clip = "Idle"`,
-`discovered_cue = "look_down"` (mira la vía, cabizbajo, maletín en la derecha). Durante la intro del juego ya se le ve de espaldas,
-quieto, mirando hacia la vía: un hombre de terno esperando un tren que no va a llegar.
+**Datos:** `start_mode="discovered"`, `discovered_pos=(-2.3, 0.05, 3.1)` (igual a `entry_path[-1]`), `discovered_yaw=-2.51` (hacia el túnel norte:
+`atan2(-7 − (−2.3), −3.3 − 3.1) ≈ −2.51`; compruébalo), `discovered_clip="Idle"`, `discovered_cue="look_down"`, `tap_advance=True`, `delay=6.0`,
+`start_cams=["Cam4"]`. `door_pos`, `door_sfx`, `entry_path` y `exit_path` **sin cambio** (la salida es la de hoy, camina por `exit_path` hacia la sala de espera).
 
-**Planos** (duraciones de T2; total ≈ 22 s):
+**Planos** (los `a`/`i` de cada línea ya están en `actor_cues`/`isabella_cues` del `.py`; aquí solo lo que se suma):
 
-| # | `cam` (fallback) | Encuadre / ángulo | Dur. | Línea | Persona (`a`, `do`) | Isabella (`i`, `do`) | Sonido / notas |
-|---|---|---|---|---|---|---|---|
-| 1 | Cam4 | General de la sala. Arturo de espaldas mirando la vía; Isabella entra a su marca. | 2,0 | — | a los 0,0 s `look_back@1`; `do=actor_turn` (se da vuelta a 180°/s) | `do=isabella_walk`; `i=look=actor` | pasos de Isabella (el títere ya los hace) |
-| 2 | cine `mcu` on=actor (Cam1) | Plano medio corto de Arturo, desde el lado de Isabella, a la altura de los ojos. | auto (1,4) | 0 «¿Hija?» | `step_forward;raise_hand_open@0;look=player` | — | silencio de ambiente |
-| 3 | cine `cu` on=isabella (Cam4) | Primer plano de Isabella: reacción. | 1,0 | — | — | `step_back;look=actor` | — |
-| 4 | Cam1 | Plano más cerrado de la sala: Isabella en primer término, Arturo al fondo. | auto (3,3) | 1 «No… Perdone…» | `head_shake;look_down` | `look=actor` | — |
-| 5 | cine `mcu` on=actor (Cam1) | Arturo, plano medio corto. | auto (4,0) | 2 «Estudia en Buin…» | `height_mark@0;look=player` | — | — |
-| 6 | Cam4 | General: se ve hacia dónde señala (el túnel). | auto (3,9) | 3 «Voy a pie…» | `point=-7,1.2,-3.3@1;look=player` | `look=-7,1.2,-3.3` | — |
-| 7 | cine `cu` on=isabella (Cam4) | Primer plano de Isabella. | auto (1,7) | 4 «…A mi hermana.» | — | `look_down` | — |
-| 8 | cine `mcu` on=actor (Cam1) | Arturo asiente y se arregla la corbata. | 1,6 | — | `nod;adjust_tie;look=player` | — | — |
-| 9 | cine `cu` on=isabella (Cam4) | Isabella lo sigue con la mirada. **Plano de salida.** | 2,6 | — | `do=exit`; `hide_at=0.4` (solo `exit_mode=cut`) | `look=3.0,1.4,5.2` (hacia la sala de espera) | pasos que se alejan; `door` a 1,6 s en `(3.0, 1.0, 5.2)`; `door_close` 0,8 s después |
-| 10 | Cam4 | General: ya no está. | 0,8 | — | — | — | franjas bajan (0,25 s); vuelven los controles |
-
-Con `closeups = false`: los planos 2, 5 y 8 van en **Cam1**; 3, 7 y 9 en **Cam4**; y la salida es la de hoy (camina por `exit_path`).
+```
+shots = [
+ "cam=start | line=- | dur=2.0 | a=look_back@1 | i=look=actor | do=actor_turn,isabella_walk",
+ "cam=Cam1 | line=0 | dur=auto",
+ "cam=Cam4 | line=- | dur=1.0 | i=look=actor",
+ "cam=Cam1 | line=1 | dur=auto",
+ "cam=Cam1 | line=2 | dur=auto",
+ "cam=Cam4 | line=3 | dur=auto",
+ "cam=Cam4 | line=4 | dur=auto",
+ "cam=Cam1 | line=- | dur=1.6 | a=nod;adjust_tie;look=player",
+ "cam=Cam4 | line=- | dur=exit | do=exit",
+]
+```
+Duración de TALKING ≈ 2,0 + 1,4 + 1,0 + 3,3 + 4,0 + 3,9 + 1,7 + 1,6 = **18,9 s** (+ 0,5 de la última línea) y luego la salida. Cortes: Cam4→Cam1→Cam4→Cam1→(sin corte)→Cam4→(sin corte)→Cam1→Cam4: **6 cortes**.
+(El primer plano es `cam=start` = Cam4, así que no hay corte al empezar.)
 
 ### 8.2 E2 — Hernán, oficina del jefe (`oficina_jefe`)
 
-**Contexto (no se cambia):** requiere `found:pistol` (por eso «¡No dispare!»). Disparo: zona `zone:hernan_office` (`oficina_jefe.py:115`).
-Marca de Isabella `(-2.9, 0.05, 3.0)`. Cámara de la sala al empezar: **Cam1** (FOV 56, mira hacia el oeste desde el este).
-Otra cámara pintada útil: **Cam2** (FOV 56, desde el oeste): ahí Hernán queda a ~2,4 m, centrado, en plano medio, e Isabella fuera de cuadro.
-**Contraplano gratis** (cálculo; a verificar con captura).
+**Contexto (no se cambia):** `requires_flag="found:pistol"` (por eso «¡No dispare!»), `trigger_flag="zone:hernan_office"` (`ZoneHernan`, `oficina_jefe.py:115`),
+`skip_if_flag="seen:hernan_runs"`, `once_flag="met:hernan"`, salida al trote (`exit_clip="Jog_Fwd"`, `exit_speed=2.4`), remate `after_sfx="hurt"` (la tos de Raúl).
+Marca de Isabella `(-2.9, 0.05, 3.0)`. Cámara de la sala al empezar: **Cam1** (FOV 56). **Cam2** (FOV 56, desde el oeste): Hernán queda ~2,4 m, centrado, en plano medio;
+Isabella queda **fuera de cuadro**: es el contraplano gratis.
 
-**Descubrimiento (candidato):** `discovered_pos = (-1.4, 0.05, 1.95)` (la parada de hoy, al sur del escritorio, que va de z 0,25 a 1,35:
-`oficina_jefe.py:14`), `discovered_yaw` mirando al escritorio (norte, `≈ π`; compruébalo), `discovered_clip = "Idle"`,
-`discovered_cue = "hand_chest@1;look_down"` (mira la foto en la mano). **Sin pistola no se muestra** (`requires_flag`).
+**Datos:** `start_mode="discovered"`, `discovered_pos=(-1.4, 0.05, 1.95)` (la parada de hoy, al sur del escritorio), `discovered_yaw` hacia el escritorio (norte;
+calcula `atan2(dx, dz)` hacia `(-1.4, 1.0)` y compruébalo), `discovered_clip="Idle"`, `discovered_cue="hand_chest@1;look_down"`, `tap_advance=True`,
+`start_cams=["Cam1"]`, `delay` sin cambio (1,0).
 
-**Planos** (total ≈ 24 s):
-
-| # | `cam` (fallback) | Encuadre / ángulo | Dur. | Línea | Persona | Isabella | Sonido / notas |
-|---|---|---|---|---|---|---|---|
-| 1 | Cam1 | General. Hernán de espaldas, inclinado sobre la foto. Isabella entra a su marca. | 1,8 | — | a los 0 s `look_back@1`; `do=actor_turn` | `do=isabella_walk`; `i=look=actor` | — |
-| 2 | Cam2 | **Contraplano**: Hernán de frente, plano medio. | auto (2,3) | 0 «¡No dispare! Estoy vivo.» | `hands_up;look=player` | — | — |
-| 3 | cine `mcu` on=isabella (Cam1) | Isabella, plano medio corto. (Con `isabella_armed`, apunta abajo.) | 1,0 | — | — | `look=actor` | — |
-| 4 | Cam2 | Hernán muestra la foto hacia Isabella (hacia cámara). | auto (4,1) | 1 «Busco a mi señora…» | `show_object@1;look=player` | — | — |
-| 5 | cine `insert` on=photo (**skip**) | Detalle de la foto en su mano: la mujer de abrigo rojo. | 1,4 | — | — | — | Sin textura de T1 o con `closeups=false`: el plano se salta. |
-| 6 | cine `mcu` on=actor (Cam2) | Hernán, plano medio corto. | auto (4,5) | 2 «En Buin juntan…» | `head_shake;fist@0;look_down` | — | — |
-| 7 | cine `cu` on=isabella (Cam1) | Isabella, primer plano: reacción. | 1,0 | — | — | `look=actor` | — |
-| 8 | Cam1 | General. Se guarda la foto y se da una palmada. | auto (2,2) | 3 «Así que está en la vía.» | `hand_chest@1;look=player` | — | — |
-| 9 | cine `cu` on=actor (Cam2) | Hernán, primer plano. Ya se está dando vuelta. | auto (1,4) | 4 «Viva.» | `look_back@1` | — | — |
-| 10 | cine `cu` on=isabella (Cam1) | **Plano de salida.** Isabella lo ve irse. | 2,2 | — | `do=exit` (trote: `exit_clip`/`exit_speed` de hoy); `hide_at=0.3` | `look=4.85,1.4,0.0` | pasos de trote que se alejan; `door` a 1,0 s en `(4.85, 1.0, 0.0)`; `door_close` 0,5 s después (a 0 dB: «se cierra fuerte»; hoy `door_close` y `door_metal` son el mismo sonido, ver nota EN4) |
-| 11 | Cam1 | General vacío. | 2,0 | — | `do=after` (la tos de Raúl de hoy: 1,2 s, puerta del baño `(-5, 1.2, 2.3)`) | (el remate de hoy ya gira su cabeza) | franjas bajan al final |
-
-Con `closeups = false`: 3, 7 y 10 en **Cam1**; 6 y 9 en **Cam2**; 5 se salta; la salida es la de hoy.
+```
+shots = [
+ "cam=start | line=- | dur=1.8 | a=look_back@1 | i=look=actor | do=actor_turn,isabella_walk",
+ "cam=Cam2 | line=0 | dur=auto",
+ "cam=Cam1 | line=- | dur=1.0 | i=look=actor",
+ "cam=Cam2 | line=1 | dur=auto",
+ "cam=Cam2 | line=2 | dur=auto",
+ "cam=Cam1 | line=- | dur=1.0 | i=look=actor",
+ "cam=Cam1 | line=3 | dur=auto",
+ "cam=Cam2 | line=4 | dur=auto",
+ "cam=Cam1 | line=- | dur=exit | do=exit",
+]
+```
+Cortes: Cam1→Cam2→Cam1→Cam2→(sin corte)→Cam1→(sin corte)→Cam2→Cam1: **6 cortes**. TALKING ≈ 1,8 + 2,3 + 1,0 + 4,1 + 4,5 + 1,0 + 2,2 + 1,4 = **18,3 s**.
+**Sin pistola no se muestra** (`requires_flag`). Los planos sin línea no borran nada que no deban (el texto se borra al empezar un plano `line=-`).
 
 ### 8.3 E3 — La muchacha, casa de cambios (`switch_house`)
 
-**Contexto (no se cambia):** sala segura, sin infectados. Disparo: zona `zone:muchacha_house` (`switch_house.py:52`) + 1,0 s. Marca de
-Isabella `(-1.5, 0.05, 0.05)` (en la franja donde se solapan Cam1 y Cam3: sin corte por zonas). Cámara al empezar: **Cam1** o **Cam3**
-(según por dónde quede Isabella: usa la que esté activa). Cámaras pintadas útiles: **Cam1** (ella al centro a ~2,7 m), **Cam3** (ella a
-~2,2 m, plano medio), **Cam4** (desde el oeste: **contraplano** de ella, Isabella fuera de cuadro).
+**Contexto (no se cambia):** sala segura, sin infectados. `trigger_flag="zone:muchacha_house"` (`switch_house.py:52`), `once_flag="met:muchacha"`, `delay=1.0`,
+marca de Isabella `(-1.5, 0.05, 0.05)` (franja donde se solapan Cam1 y Cam3: sin corte por zonas). Cámara al empezar: **Cam1 o Cam3** (la que esté activa: `cam=start`).
+Cámaras pintadas útiles: **Cam1** (ella al centro a ~2,7 m), **Cam3** (ella a ~2,2 m, plano medio), **Cam4** (desde el oeste: **contraplano**, Isabella fuera de cuadro).
 
-**Descubrimiento (candidato):** `discovered_pos = (0.3, 0.05, 0.2)` (la parada de hoy, validada y bien encuadrada en Cam1, Cam3 y Cam4),
-`discovered_yaw` hacia la puerta de la vía `(3.0, 0.6)` (agachada mirando la puerta por donde llegó, como escondida de lo que la sigue),
-`discovered_clip = "Crouch_Idle"`, `discovered_cue = "look_back@1"`. **Si en la captura no se lee como «escondida»**, Claude propondrá
-moverla junto al bastidor `(0.0, -1.6)`; tú no la muevas sin una prueba que lo respalde.
+**Datos:** `start_mode="discovered"`, `discovered_pos=(0.3, 0.05, 0.2)` (la parada de hoy), `discovered_yaw` hacia la puerta de la vía `(3.0, 0.6)`
+(`atan2(3.0 − 0.3, 0.6 − 0.2)`; compruébalo), `discovered_clip="Crouch_Idle"`, `discovered_cue="look_back@1"`, `tap_advance=True`, `start_cams=["Cam1", "Cam3"]`.
+**Si en la captura de Claude no se lee como «escondida»**, Claude propondrá moverla junto al bastidor `(0.0, -1.6)`; tú no la muevas.
 
-**Planos** (total ≈ 25 s):
+```
+shots = [
+ "cam=start | line=- | dur=1.6 | a=look=player | i=look=actor | do=isabella_walk",
+ "cam=Cam3 | line=0 | dur=auto | do=actor_stand",
+ "cam=Cam1 | line=- | dur=1.0 | i=look=actor",
+ "cam=Cam3 | line=1 | dur=auto",
+ "cam=Cam4 | line=2 | dur=auto",
+ "cam=Cam1 | line=3 | dur=auto",
+ "cam=Cam3 | line=4 | dur=auto",
+ "cam=Cam1 | line=- | dur=exit | do=exit",
+]
+```
+Cortes si empieza en Cam1: Cam1→Cam3→Cam1→Cam3→Cam4→Cam1→Cam3→Cam1 = **7 cortes**; si empieza en Cam3: **6** (el primero no corta). El plano 1 **no** hace `actor_turn`: ella
+se pone de pie con `actor_stand` en el plano 2 y retrocede con el gesto de la línea 0 (ya está en `actor_cues[0]`). TALKING ≈ 1,6 + 3,0 + 1,0 + 3,6 + 4,1 + 1,4 + 3,8 = **18,5 s**.
 
-| # | `cam` (fallback) | Encuadre / ángulo | Dur. | Línea | Persona | Isabella | Sonido / notas |
-|---|---|---|---|---|---|---|---|
-| 1 | (la activa: Cam1/Cam3) | General. Isabella entra; una figura agachada al centro. | 1,6 | — | a los 0 s `look=player` | `do=isabella_walk`; `i=look=actor` | — |
-| 2 | Cam3 | Plano medio: se para de golpe y retrocede. | auto (3,0) | 0 «¡Ay! ¿Estái mordida? ¿Estái viva?» | `do=actor_stand`; `step_back;hands_front;look=player` | — | — |
-| 3 | cine `mcu` on=isabella (Cam1) | Isabella, quieta. | 1,0 | — | — | `look=actor` | — |
-| 4 | cine `mcu` on=actor (Cam3) | Ella, plano medio corto: cuenta con el índice. | auto (3,6) | 1 «Vengo de Buin…» | `count@1:3;look=player` | — | — |
-| 5 | Cam4 | **Contraplano** de ella. | auto (4,1) | 2 «¿Viste a un caballero…?» | `hands_front;look=player` | `look=actor` | — |
-| 6 | cine `cu` on=isabella (Cam1) | Primer plano de Isabella. No contesta. Baja la vista y mira a Leo. | auto (1,4) | 3 «…» | — | `look_down` (y a los 0,7 s `look=leo`: si no hay forma de diferir un gesto dentro del plano, divide el plano en dos de 0,7 s) | — |
-| 7 | cine `insert` on=leo (**skip**) | Leo, a ras de suelo. | 1,2 | — | — | — | Leo no tiene «bajar la cabeza» (`leo_body.gd` no lo trae): queda quieto. |
-| 8 | cine `mcu` on=actor (Cam3) | Ella, sonrisa nerviosa, se acomoda la mochila. | auto (3,8) | 4 «Es mi papá…» | `adjust_strap@1;head_tilt;look=player` | `self_hold;look=actor` | — |
-| 9 | Cam1 | General: asiente y se da vuelta hacia la puerta de la vía. | 1,2 | — | `nod` | — | — |
-| 10 | cine `cu` on=isabella (Cam1) | **Plano de salida.** Isabella sola. | 3,0 | — | `do=exit`; `hide_at=0.4` | `look=3.0,1.4,0.6` | pasos que se alejan; `door_metal` a 1,4 s en `(3.0, 1.0, 0.6)`; cierre 0,8 s después; luego silencio |
-| 11 | Cam1 | General, Isabella sola. | 1,5 | — | — | — | silencio; franjas bajan al final |
-
-Con `closeups = false`: 3, 6 y 10 en **Cam1**; 4 y 8 en **Cam3**; 7 se salta; salida de hoy.
-
-### 8.4 Reglas comunes de dirección (para las tres)
-- **Cortes secos.** Nada de fundidos, barridos ni movimientos de cámara (si quieres, un acercamiento de 3 % en los `cu`, apagado por defecto).
-- Ningún plano de cine dura más de 4,5 s ni menos de 1,0 s. Ningún plano de cine muestra los pies.
+### 8.4 Reglas comunes de dirección
+- **Cortes secos.** Nada de fundidos, barridos ni movimientos de cámara.
 - La línea se muestra **al empezar** el plano que la tiene; el texto se borra al empezar un plano sin línea.
-- Las franjas suben en ARMING y bajan al final del último plano (o al salir la persona, como hoy, si `exit_mode = "walk"`).
-- Sin música nueva. No cambies el `AudioDirector`.
+- Las franjas suben en ARMING y bajan cuando la persona sale de pantalla (como hoy).
+- Sin música nueva. No cambies el `AudioDirector`. Sin sonidos nuevos (la puerta y el remate son los de hoy).
+- Con `tap_advance`, el texto de cada línea nunca está menos de 1,0 s.
 
 ---
 
 ## 9. Qué se restaura al terminar y al abortar
 
-Al **terminar** (último plano cumplido) y al **abortar** (muerte de Isabella, `SceneLoader.is_busy()`, la sala se borra, carga de partida),
-en **cualquier** estado y plano, `_cleanup` deja:
+Al **terminar** (último plano cumplido) y al **abortar** (muerte de Isabella, `SceneLoader.is_busy()`, la sala se borra, carga de partida), en **cualquier** estado y plano,
+`_cleanup` deja:
 
 1. Controles, inmunidad, enemigos, HUD, stick y «diálogo abierto» como antes (`scene_lock.end()`, ya existe).
 2. Títere y rig de Isabella quitados (`isabella_puppet.end()`, ya existe). Isabella **no** se teletransporta: queda donde está.
-3. Franjas cerradas y borradas.
-4. **Cámara activa = la de la sala** (`Room.get_active_camera()`; si es `null`, `camera_at_start`).
-5. **Cámara de cine, placa y luz de relleno borradas** (no queda ningún nodo `CineCamera`, `CinePlate` ni `CineFill`).
-6. **`layers` de cada malla** de la persona, Isabella y Leo **igual al valor guardado**.
-7. **Gancho de `prerendered_background.gd` suelto** y `_canvas` visible si la sala proyecta.
-8. Persona oculta y liberada (`queue_free`).
-9. **Banderas:** `once_flag` solo si se alcanzó el plano con `do=exit`. Si se abortó antes, **no** se marca y la próxima vez la escena se repite
-   completa (igual que hoy). Con `start_mode="discovered"`, al volver a la sala la persona vuelve a estar en su sitio.
-10. `isabella_armed`: el arma vuelve a su visibilidad normal.
-11. Doble llamada a `_cleanup` no rompe nada (idempotente).
+3. Franjas cerradas y borradas; **señal `tapped` desconectada**.
+4. **Cámara activa = la de la sala** (`Room.get_active_camera()`; si es `null`, `camera_at_start`; solo si sigue en el árbol).
+5. Persona oculta y liberada (`queue_free`); **el `StaticBody3D` de espera**, si lo agregaste, liberado.
+6. **Banderas:** `once_flag` solo si se alcanzó el plano con `do=exit`. Si se abortó antes, **no** se marca y la próxima vez la escena se repite completa (igual que hoy).
+   Con `start_mode="discovered"`, al volver a la sala la persona vuelve a estar en su sitio.
+7. Doble llamada a `_cleanup` no rompe nada (idempotente).
 
 ---
 
 ## 10. Pruebas exigidas
 
-Agrégalas a `tests/encounters_test.gd` (o, si pasa de ~300 líneas por función de prueba, a un archivo nuevo `tests/encounters_cine_test.gd`
-**agregado a `tools/run_tests.sh`**: entonces serán 21 suites y debes decirlo). Usa `tests/test_case.gd` (`_check`, `_seconds`, `_frames`).
-Las pruebas que ya existen deben seguir verdes. Si una cambia a propósito (por ejemplo, los tiempos), explica cuál y por qué.
+Tus pruebas nuevas van en un **archivo nuevo `tests/encounters_cine_test.gd`** (el de `encounters_test.gd` ya tiene 1120 líneas y no debe crecer), que **agregas a la
+lista de la línea 6 de `tools/run_tests.sh`** (`... documents encounters encounters_cine`): serán **21 suites** y debes decirlo. Usa `tests/test_case.gd`
+(`_check`, `_seconds`, `_frames`) y copia los ayudantes que necesites de `tests/encounters_test.gd` (`_ndc` `:448`, `_platform_new` `:619`, `_office_new` `:810`,
+`_house_new` `:1007`, `_run_until` `:635`). **Actualiza también `CLAUDE.md`** («20 suites» → «21 suites») y `.github/workflows/*.yml` si listan las suites
+(búscalas con `grep -rn "encounters" .github tools`). Las pruebas que ya existen deben seguir verdes; si una cambia a propósito (por ejemplo, los tiempos), explica cuál y por qué.
 
 **T2**
-- **P-T2-1:** en **todas** las salas (`.tscn` de `levels/`), cada nodo con el script del director cumple
-  `seconds[i] ≥ max(1,4; car/14 + 0,6) − 0,05`.
-- **P-T2-2:** con `tap_advance = false`, un toque no cambia la línea. Con `true`: un toque a los 0,5 s no cambia la línea, un toque a los 1,1 s
-  sí; un toque durante la salida no hace nada; la escena termina igual (mismas banderas, misma restauración).
+- **P-T2-1:** en **todas** las salas (`.tscn` de `levels/`), cada nodo con el script del director cumple `seconds[i] ≥ max(1,4; caracteres/14 + 0,6) − 0,05`
+  (caracteres del texto sin el nombre) y `seconds.size() == lines.size()`. Imprime la tabla `sala/nodo/línea/caracteres/seconds`.
+- **P-T2-2a:** con `tap_advance = false`, un toque (`InputEventScreenTouch` por `Input.parse_input_event`, como `encounters_test.gd:566`) no cambia la línea.
+- **P-T2-2b:** con `true`: un toque a los 0,5 s de empezar una línea no la cambia; uno a los 1,1 s sí (la línea sube en 1 y su texto cambia).
+- **P-T2-3:** un toque durante LEAVING no hace nada; la escena termina con las mismas banderas (`met:*` puesta, `encounter_skipped:*` no) y la misma restauración que sin toques.
+- **P-T2-4:** el toque de la **última** línea lleva a LEAVING (no a DONE directo): `history` contiene `LEAVING` antes de `DONE`.
+- **P-T2-5:** un toque **no** llega a la interfaz de abajo (el `Catcher` lo sigue consumiendo; igual que `encounters_test.gd:566-572`).
 
 **T3**
-- **P-T3-1:** un plano mal escrito (cámara inexistente, línea 99, clave desconocida) produce `push_warning` y la escena corre como hoy.
-- **P-T3-2:** con `shots` vacío, las escenas E1–E3 pasan **todas** las pruebas actuales sin cambios.
-- **P-T3-3:** en E1–E3 con `shots`, la cámara activa en cada plano es la que pide la lista (o su `fallback` con `closeups=false`), y el número
-  de cambios de cámara es el esperado.
-- **P-T3-4:** en cada plano con línea, la cabeza del que habla (persona o Isabella) proyecta con la cámara de ese plano dentro de
-  |x| < 0,8 y |y| < 0,7, a relación 16:9 **y** 20:9 (usa `Camera3D.unproject_position` como `encounter_actor.is_on_screen`).
-- **P-T3-5:** en T3 no se crea ninguna `Camera3D` nueva (cuenta las cámaras antes y durante).
+- **P-T3-1a:** un plano mal escrito (cámara inexistente, línea 99, clave desconocida, `dur=0`) produce `push_warning` y la escena corre como hoy (`shots` ignorado).
+  (Cómo detectar un `push_warning` en una prueba: si no hay forma limpia, agrega un contador `warnings` en `encounter_shots.gd` y léelo.)
+- **P-T3-1b:** en las 3 escenas reales, cada `cam=` (salvo `start`) nombra una zona que existe y cuyo `assets/backgrounds/<sala>/<CamN>.png` existe.
+- **P-T3-2:** con `shots` vacío, el lab de encuentros y E1–E3 (cargadas **sin** `shots`) pasan **todas** las pruebas actuales sin cambios.
+- **P-T3-3:** en E1–E3 con `shots`, la cámara activa en cada plano es la que pide la lista, y el número de cambios de cámara es el del §6 (T3, criterio 4).
+- **P-T3-4:** en cada plano con línea, la cabeza del que habla proyecta dentro de |x| < 0,90 y |y| < 0,70 a 16:9 **y** |x| < 0,80 y |y| < 0,70 a 20:9
+  (usa `_ndc`). **Imprime** el valor de cada plano (así Claude ve cuánto margen hay).
+- **P-T3-5:** no se crea ninguna `Camera3D` nueva (cuenta `find_children("*", "Camera3D", true, false)` antes y durante la escena).
 - **P-T3-6:** `Room.camera_changed` **no** se emite durante toda la escena (conecta la señal y cuenta).
-- **P-T3-7:** con `start_mode="discovered"`: la persona está visible al cargar la sala, en `discovered_pos` (±0,05 m); sin `requires_flag` (Hernán
-  sin pistola) **no** está visible; con `once_flag` ya puesta no existe.
+- **P-T3-7a:** con `start_mode="discovered"`: la persona está visible al cargar la sala, en `discovered_pos` (±0,05 m). **7b:** sin `requires_flag` (Hernán sin pistola)
+  **no** está visible. **7c:** con `once_flag` ya puesta no existe; la escena de la muchacha tiene `Crouch_Idle` entre los clips del actor.
 - **P-T3-8:** al terminar, cámara activa = la de la sala; estado de proyección de `PrerenderedBackground` (si existe) igual al de antes.
-- **P-T3-9:** abortar en el plano 1, en un plano del medio y en el plano de salida (forzando `SceneLoader` ocupado o borrando al jugador del
-  grupo, como hacen las pruebas actuales) deja todo lo del §9.
-
-**T4** (con `closeups = true` forzado en la prueba)
-- **P-T4-1:** con `closeups = false` el resultado es idéntico a T3 (mismas cámaras, sin `CineCamera`).
-- **P-T4-2:** con `closeups = true`: existe **una sola** cámara de cine durante la escena y está en el grupo `cine_camera`.
-- **P-T4-3:** en cada plano `cine`, el sujeto proyecta dentro de |x| < 0,6 y su cabeza entre +0,05 y +0,45 (NDC); **el otro personaje proyecta
-  fuera de cuadro** (|x| > 1 o detrás de la cámara); la cámara está a ≥ 0,4 m de todo personaje; todas las cámaras de cine quedan del mismo
-  lado de la línea persona–Isabella que `camera_at_start`.
-- **P-T4-4:** durante toda la escena, el estado de proyección de `PrerenderedBackground` no cambia (si la sala tiene fondos) y no se prende
-  ninguna sombra de luz.
-- **P-T4-5:** las placas se preparan solo en ARMING (cuenta llamadas o marca de tiempo) y la prueba imprime el tiempo total de preparación.
-- **P-T4-6:** al terminar y al abortar en cada plano: sin `CineCamera`, `CinePlate` ni `CineFill`; `layers` de todas las mallas iguales a las
-  guardadas; gancho suelto.
-- **P-T4-7:** 20 escenas seguidas (cargar, forzar, terminar) sin que crezca el número de nodos del árbol.
-- **P-T4-8:** con `exit_mode="cut"`, la persona queda oculta a los `hide_at` s del plano de salida y ya no existe al terminar ese plano;
-  `once_flag` se marca al empezar ese plano.
+- **P-T3-9:** abortar en el plano 1, en un plano del medio y en el plano de salida (forzando `SceneLoader` ocupado o sacando al jugador del grupo, como hacen las
+  pruebas actuales) deja todo lo del §9.
+- **P-T3-10:** Arturo con Isabella quieta en `start`: no empieza antes de 6,0 s tras quedar libre; empieza con Cam4; si la cámara activa es otra, no empieza.
+- **P-T3-11:** el orden de efectos de un plano (corte → gestos de la línea → `a`/`i` → `do` → texto) con un doble de prueba que registre las llamadas.
 
 **Siempre**
 - `GODOT=<ruta> ./tools/run_tests.sh` con **EXIT 0** y **sin «SCRIPT ERROR»** (pega la salida, §1 regla 6).
 - `wc -l` de cada archivo que tocaste o creaste: ninguno > ~300 líneas; `encounter_director.gd` ≤ 300.
-- `git diff --stat origin/desarrollo` **no** muestra `actors/player/player.gd`, `assets/backgrounds/`, `tools/prerender/` ni `.godot/`.
+- `git diff --stat origin/desarrollo` **no** muestra `actors/player/`, `assets/backgrounds/`, `tools/prerender/`, `systems/prerendered_background.gd` ni `.godot/`.
+- `bash tools/level_gen/regenerar_todo.sh` no deja diferencias inesperadas: `git diff --stat` solo muestra
+  los 3 `.tscn` de las escenas y los archivos que tocaste a propósito.
 
 ---
 
 ## 11. Cosas que ya fallaron con ChatGPT antes (evítalas)
 
-1. **Afirmar qué clip usa alguien sin leer el valor.** Hubo afirmaciones falsas sobre `Jog_Fwd` y `Sprint`. La verdad, en el código:
-   Isabella corre con **`Sprint`** (`actors/player/player.gd:19`: `const JOG_CLIP := "Sprint"`). **El nombre de la constante dice «JOG» pero
-   el valor es `Sprint`**: `Jog_Fwd` se descartó porque «se veía esquiando» (`player.gd:18`; `docs/PLAN_MOVIMIENTO_GRAFICA.md` §B). En cambio,
-   la salida al trote de Hernán **sí** usa `Jog_Fwd` a 2,4 m/s (`oficina_jefe.py`, `exit_clip="Jog_Fwd"`). **Lección:** lee el valor, no el
-   nombre, y cita archivo:línea en cada afirmación técnica.
-2. **Tocar `actors/player/player.gd`.** Ya pasó en una entrega anterior (`docs/CHATGPT_LOG.md:651`, lista de archivos tocados). Aquí está
-   prohibido. Todo lo de Isabella va por `isabella_puppet.gd` y la API pública (`play_action`, `face_direction`, `model`, `anim`).
-3. **Entregar documentos o código sin ejecutar las pruebas.** Varias entregas quedaron con «no ejecutadas localmente; pendiente el CI»
-   (`docs/CHATGPT_LOG.md:530-559`, `:699-752`) y le tocó a Claude descubrir los errores. Otro riesgo: tomar como válido un CI verde de un
-   commit **anterior** (en `:734` ChatGPT lo advirtió bien: haz lo mismo). Regla: o pegas la salida real del commit que entregas, o escribes
-   «PRUEBAS NO EJECUTADAS».
-4. **Editar `.tscn` a mano «en paralelo» con los generadores** (`docs/CHATGPT_LOG.md:743`: 17 `.tscn` editados a mano). Prohibido: se cambia
-   el `.py` y se regenera.
+1. **Afirmar qué clip usa alguien sin leer el valor.** Hubo afirmaciones falsas sobre `Jog_Fwd` y `Sprint`. La verdad, en el código: Isabella corre con **`Sprint`**
+   (`actors/player/player.gd:19`: `const JOG_CLIP := "Sprint"`). **El nombre de la constante dice «JOG» pero el valor es `Sprint`**. En cambio, la salida al trote de Hernán
+   **sí** usa `Jog_Fwd` a 2,4 m/s (`oficina_jefe.py`, `exit_clip="Jog_Fwd"`). **Lección:** lee el valor, no el nombre, y cita archivo:línea en cada afirmación técnica.
+2. **Tocar `actors/player/player.gd`.** Ya pasó (`docs/CHATGPT_LOG.md:651`). Aquí está prohibido. Todo lo de Isabella va por `isabella_puppet.gd` y la API pública.
+3. **Entregar código sin ejecutar las pruebas.** Varias entregas quedaron con «no ejecutadas localmente; pendiente el CI» (`docs/CHATGPT_LOG.md:530-559`, `:699-752`) y le tocó a
+   Claude descubrir los errores. Otro riesgo: tomar como válido un CI verde de un commit **anterior** (en `:734` ChatGPT lo advirtió bien: haz lo mismo). Regla: o pegas la salida real
+   del commit que entregas, o escribes «PRUEBAS NO EJECUTADAS».
+4. **Editar `.tscn` a mano «en paralelo» con los generadores** (`docs/CHATGPT_LOG.md:743`: 17 `.tscn` editados a mano). Prohibido: se cambia el `.py` y se regenera.
 5. **Decir en el chat una cosa y tener otra en la rama** (`docs/CHATGPT_LOG.md:432`). Tu entrega lista **cada commit** con su hash y su mensaje.
 6. **Heurísticas por nombre** (`contains("pesado")`, `contains("gate")`): se rompen al renombrar (`docs/CHATGPT_LOG.md:431`). Usa datos explícitos.
-7. **Los primeros CI fallaron por errores de tipado en las pruebas** (`docs/CHATGPT_LOG.md:652`). GDScript tipado: declara tipos y revisa que
-   no haya `Variant` implícitos donde el proyecto usa `:=`.
+7. **Los primeros CI fallaron por errores de tipado en las pruebas** (`docs/CHATGPT_LOG.md:652`). GDScript tipado: declara tipos y revisa que no haya `Variant` implícitos donde el
+   proyecto usa `:=`.
 8. **Inventar sobre RE3.** Si describes la escena de Dario, di solo lo confirmado (§0). No inventes planos.
 9. **PR hacia `main`.** `Pruebas en PR` se dispara con PR a `main`; **no** lo uses así. Usa `workflow_dispatch` sobre tu rama.
+10. **Pruebas que «pasan» sin probar nada.** Una prueba suelta puede decir OK con un script roto. Cada prueba tuya debe fallar si se rompe lo que prueba: antes de entregar, rompe a
+    propósito una cosa (por ejemplo, pon `seconds[0] = 0.5`) y comprueba que la prueba **falla**; cuéntalo en la entrega.
+11. **Crear lo que está prohibido «por si acaso»** (una cámara, una luz, una placa). T4 no es tuya: si ves algo que parece faltar para los primeros planos, anótalo y no lo hagas.
 
 ---
 
@@ -586,33 +594,33 @@ Las pruebas que ya existen deben seguir verdes. Si una cambia a propósito (por 
 Responde en español de Chile, frases cortas. En este orden:
 
 1. **Primera línea:** «PRUEBAS EJECUTADAS: sí / no» y, si es no, por qué (sin Godot, sin clon, etc.).
-2. **Rama y commits:** `chatgpt/escenas-cine`, lista de commits (hash corto + mensaje). Un commit por tarea (T1 foto, T2, T3, T4).
-3. **Archivos leídos** (de §4) y **archivos tocados** (con `wc -l` de cada uno).
+2. **Rama y commits:** `chatgpt/escenas-cine`, lista de commits (hash corto + mensaje). **Un commit por tarea** (T2, T3).
+3. **Archivos leídos** (de §4) y **archivos tocados** (con `wc -l` de cada uno, antes y después si ya existían).
 4. **Por tarea:** qué hiciste, qué **no** hiciste y por qué, y cada afirmación técnica con archivo:línea.
-5. **Pruebas:** la salida de `run_tests.sh` (las líneas `== suite: RESULTADO…`), el código de salida y el resultado de buscar «SCRIPT ERROR»;
-   o el enlace del run de CI con lo mismo. Las pruebas nuevas, por nombre (P-T2-1…).
-6. **Mediciones:** tiempo de preparación de placas (P-T4-5), y cualquier valor que hayas medido.
-7. **A verificar con captura** (lista para Claude): cada encuadre de §8, la placa, la cara de Isabella de cerca, el arma.
+5. **Pruebas:** la salida de `run_tests.sh` (las líneas `== suite: RESULTADO…`), el código de salida y el resultado de buscar «SCRIPT ERROR»; o el enlace del run de CI con lo mismo.
+   Las pruebas nuevas, por nombre (P-T2-1…). **La salida literal de P-T3-4** (valores de proyección por plano).
+6. **Mediciones:** cuántos segundos duran de verdad las 3 escenas en la prueba (de ARMING a DONE, con y sin toques).
+7. **A verificar con captura** (lista para Claude): cada plano de §8 (cámara, encuadre de cada cara), que Arturo se vea «esperando» al empezar el juego, que la muchacha se lea
+   «escondida», que el modelo de Hernán se vea (hoy parece sin cabeza en la captura de Claude: ver `docs/capturas_escenas/`).
 8. **Desvíos** del encargo y por qué.
 9. **Decisiones que necesitas de Chris** (si aparecieron nuevas).
-10. **Imágenes de T1** adjuntas, con su nombre de archivo.
 
-Además, agrega **al final de `docs/ANALISIS_ESCENAS_CINE.md`, sección §8 «Notas de avance»**, una nota corta con lo mismo (sin las imágenes),
-y una entrada en `docs/CHATGPT_LOG.md` con el formato de las anteriores.
+Además, agrega **al final de `docs/ANALISIS_ESCENAS_CINE.md`, sección §8 «Notas de avance»**, una nota corta con lo mismo, y una entrada en `docs/CHATGPT_LOG.md` con el formato de las anteriores.
+
+### 12.1 Qué comprobará Haiku (para que lo dejes escrito y fácil)
+Haiku repetirá, en este orden, y cada uno debe pasar: (1) rama = `chatgpt/escenas-cine` y `git log origin/desarrollo..` solo trae tus commits; (2) `git diff --stat origin/desarrollo`
+sin archivos prohibidos; (3) los 15 textos de líneas idénticos a `origin/desarrollo` (`git diff origin/desarrollo -- tools/level_gen | grep '^[-+].*lines='` vacío); (4) `wc -l` (director ≤ 300,
+nuevos ≤ 300); (5) `GODOT=… ./tools/run_tests.sh` → EXIT 0, 21 suites, sin «SCRIPT ERROR»; (6) la prueba P-T2-1 falla si se pone un `seconds` a 0,5 (ensayo de mutación);
+(7) `grep -rn "Camera3D.new\|OmniLight3D.new" levels/kit/encounter` no trae nada nuevo; (8) tu nota en `docs/ANALISIS_ESCENAS_CINE.md` §8.
 
 ---
 
-## 13. Glosario: planos, lentes y FOV en Godot
+## 13. Glosario
 
 - **Plano general:** se ven los cuerpos enteros y la sala. En Paine, son las cámaras de la sala (`Cam1`…).
-- **Plano medio (MS):** de la cintura a la cabeza. **Plano medio corto (MCU):** del pecho a la cabeza. **Primer plano (CU):** la cara.
-  **Detalle (insert):** un objeto (la foto) o un detalle (Leo).
-- **Contraplano:** la cámara mira desde el lado opuesto, hacia el que habla. En Paine solo se permite **del mismo lado de la línea** de la
-  conversación (regla de los 180°), salvo los contraplanos pintados de la sala (Cam2 de la oficina, Cam4 de la casa de cambios), que ya
-  existen y Claude verificará con captura.
+- **Plano medio:** de la cintura a la cabeza. **Primer plano:** la cara. (Los primeros planos en vivo no son parte de este encargo.)
+- **Contraplano:** la cámara mira desde el lado opuesto, hacia el que habla. En este encargo solo se usan los contraplanos **ya pintados** de la sala (Cam2 de la oficina, Cam4 de la casa de cambios).
 - **Reacción:** plano de quien escucha. Es lo que da presencia: el jugador ve cómo le llega lo que oye.
 - **Corte seco:** cambio instantáneo de cámara (`make_current()`), sin transición.
-- **FOV en Godot:** `Camera3D.fov` es el ángulo **vertical** (el proyecto usa `window/stretch/aspect="expand"`: en horizontal el alto lógico queda fijo y el ancho crece en
-  pantallas anchas). Equivalencias aproximadas con una lente de cine de 35 mm (alto de imagen 24 mm): FOV 56° ≈ 23 mm, 68° ≈ 18 mm (las de la sala),
-  30° ≈ 45 mm, 24° ≈ 56 mm, 18° ≈ 75 mm, 14° ≈ 100 mm. Lente más larga = fondo más grande y más desenfocado, cara más plana y cercana.
-- **NDC:** coordenadas de pantalla de −1 a 1 (centro = 0). Las franjas tapan |y| > 0,76.
+- **FOV en Godot:** `Camera3D.fov` es el ángulo **vertical** (el proyecto usa `window/stretch/aspect="expand"`: el alto lógico queda fijo y el ancho crece en pantallas anchas).
+- **NDC:** coordenadas de pantalla de −1 a 1 (centro = 0). Las franjas del 12 % tapan |y| > 0,76.
