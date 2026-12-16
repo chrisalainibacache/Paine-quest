@@ -1,4 +1,4 @@
-# Nano Banana: hojas de personaje (Arturo, Hernán, la muchacha) y 1 video de 10 s
+# Nano Banana: hojas de personaje (Isabella, Arturo, Hernán, la muchacha) y 1 video de 10 s
 
 Preparado por Claude el 16-12-2026. Para **Chris**: aquí están los prompts listos para pegar en Nano Banana (imágenes) y en tu generador de video
 (1 video de 10 s por día como máximo). Los prompts van **en inglés** (funcionan mejor); la guía va en español.
@@ -77,6 +77,68 @@ AVOID: text of any kind, logos or brand names, watermark, signature, caption, nu
 props that are not listed, hard shadows, motion blur, extreme close-up distortion, fisheye, fashion-photo posing, glamorous styling, plastic skin,
 cartoon or anime style, chibi proportions, nudity, blood, injuries, weapons, zombies, any resemblance to a real or famous person.
 ```
+
+---
+
+## 2b. ISABELLA — la protagonista (identidad real del juego)
+
+**Por qué existe esta sección:** el primer video de la muchacha (§5) mostró a una mujer genérica que **no era Isabella**, porque el prompt la describía solo como
+«young woman, dark hair, dark tactical clothes». **Isabella del juego NO tiene pelo oscuro ni ropa táctica negra**: es una mujer joven de pelo **rojo oscuro** con
+**capucha negra**, túnica verde oliva y faja roja. Los datos de abajo salen del modelo real (`actors/player/player.tscn` -> `assets/characters/cony/cony.glb`,
+modelo Mixamo «Erika Archer» al que `tools/strip_quiver.gd` le quitó carcaj, flechas y correa, ver `docs/GDD.md`) y de las capturas
+`docs/capturas_escenas/isabella_*.png` (hechas con `tools/capture_isabella.gd`, luz de estudio, 1280x720). Los colores hex son **aproximados**, medidos en esas capturas con luz neutra.
+Lo que no está en el juego va marcado **[propuesta]**.
+
+### 2b.1 Ficha (qué es real y qué no)
+| Rasgo | Valor | Origen |
+|---|---|---|
+| Pelo | **rojo oscuro / borgoña** (~#5a0a0a), corto, flequillo largo **cayendo de lado sobre la frente**, un mechón más largo tras una oreja; casi todo queda bajo la capucha | modelo |
+| Capucha | **siempre puesta**: negra (~#0d0a0e), con borde interior verde oliva/mostaza (~#7a6a20) en dentadura de hojas sobre la frente | modelo |
+| Cara | piel clara cálida (~#e3b59c), ojos claros verdosos con párpados algo caídos, nariz recta, labios rosados cerrados, expresión seria y cansada; sin maquillaje llamativo | modelo |
+| Cuello / hombros | alto cuello vuelto gris-verdoso (~#4a4a3e) con relieve de bandas; **esclavina/hombreras negras** con remaches grises y una pequeña hebilla a la izquierda | modelo |
+| Torso | túnica corta de manga corta, **verde oliva apagado** (~#4a4636) con bordes gris-azulados; llega a media cadera | modelo |
+| Cintura | **cinturón ancho negro** con **placa/peto dorado-mostaza** (~#7a6428) al frente y **faja roja oscura** (~#7a0f10) anudada, con una cola larga colgando por el lado izquierdo | modelo |
+| Brazos | **muñequeras negras** con tela verde-gris debajo, largas (cubren antebrazo); manos desnudas | modelo |
+| Piernas | pantalón **negro** holgado hasta las rodillas, **correa marrón con hebilla** en el muslo derecho; **vendas gris-beige** (~#8a8470) en las pantorrillas | modelo |
+| Botas | negras, con borde superior mostaza, **tiras marrones cruzadas** y suela con puntera abierta tipo sandalia (~#3a2a14) | modelo |
+| Mochila / carcaj / arco | **ninguno visible** (carcaj, flechas y correa se quitaron del modelo). El guion dice que la mochila de Isabella lleva el collar de Leo en el cap. 2: en el modelo no se ve mochila | modelo / `docs/GUION_FINAL.md` |
+| Arma | en juego sostiene una **pistola** (y otras armas) en la mano derecha al apuntar; en reposo, manos vacías | `actors/player/held_weapon.tscn` |
+| Edad aparente | mujer joven adulta, **~27 años** **[propuesta]** | no fijada |
+| Complexión / altura | esbelta, atlética, hombros angostos, ~**1,68 m** **[propuesta]** | no fijada |
+| Leo | **no la lleva en brazos**: Leo (gata gris pequeña) camina **a su lado / a sus pies** y la sigue; solo cuando Isabella se queda quieta guía a la pista | `docs/GDD.md` (Leo) |
+| Postura | de pie, peso parejo, puños sueltos algo cerrados, mirada al frente con gesto serio | animación Idle |
+
+### 2b.2 IDENTIDAD de Isabella (en inglés, pegar SIEMPRE igual)
+
+```
+IDENTITY ISABELLA: a slim, athletic young woman, about 27 years old, about 1.68 m tall, fair warm skin, light greenish eyes with slightly heavy lids, straight nose, closed pink lips,
+a serious tired expression, no glamour makeup. Short dark-red (burgundy, about #5a0a0a) hair with a long side-swept fringe falling across her forehead, and one longer lock behind one ear.
+She ALWAYS wears a black hood up (about #0d0a0e) with an olive-mustard leaf-shaped trim (about #7a6a20) over the forehead, a tall grey-green high collar (about #4a4a3e),
+and a black shoulder cape with small grey rivets. A short-sleeved muted olive-green tunic (about #4a4636) with blue-grey hems, ending at mid-hip.
+A wide black belt with a mustard-gold front plate (about #7a6428) and a dark-red sash (about #7a0f10) knotted at the front with one long tail hanging on her left side.
+Long black fabric bracers with grey-green cloth under them on both forearms, bare hands. Loose black knee-length trousers, a brown strap with a small buckle on her right thigh,
+grey-beige bandage wraps (about #8a8470) on both calves, and black ankle boots with a mustard top edge, crossed brown straps and open toes. No quiver, no bow, no arrows, no backpack, no jewelry.
+```
+
+### 2b.3 Prompt A de Isabella (hoja de personaje con las capturas del juego como referencia)
+
+**Adjunta, en este orden:** (1) `isabella_frente.png`, (2) `isabella_tres_cuartos.png`, (3) `isabella_perfil.png`, (4) `isabella_espalda.png`, (5) `isabella_cara.png`
+(todas en `docs/capturas_escenas/`; si la herramienta admite pocas imágenes, usa 1, 5 y 4). Pega: bloque de estilo §2.1 + pose §2.2 + esto
+(las capturas son un modelo 3D del juego: la herramienta debe **copiar el diseño, no el aspecto de «render 3D»**):
+
+```
+[paste STYLE block 2.1 + POSE block 2.2]
+The attached images are screenshots of the 3D game model of ISABELLA from five angles (front, three-quarter, profile, back, face close-up). Keep the exact face, hair, outfit and colors of the attached references:
+same dark-red side-swept fringe, same black hood with olive-mustard trim, same olive tunic, same red sash and gold belt plate, same bracers, trousers, calf wraps and boots. Do not redesign anything, do not add or remove any item.
+Draw her as a realistic-but-stylized concept art character (not a 3D render), keeping the same proportions.
+Character turnaround sheet of ISABELLA, 4 full-body views side by side on one wide image (16:9): front, three-quarter front-left, left profile, back.
+Same height and same ground line for all views, boots fully visible, whole body inside the frame with margin. Exactly one Isabella per view, hands empty. Equal lighting in all views.
+[paste ISABELLA IDENTITY here]
+[paste AVOID block here]
+```
+
+Guarda el resultado como **`isabella_A_cuerpo.png`**. (Cuando ya tengas la hoja A, pide la cara y las manos igual que en los otros personajes: adjunta la hoja A y pega el prompt B del §3.1 cambiando el nombre.)
+**Nota:** el bloque de estilo 2.1 dice «no weapons» y «neutral mid-gray background»: correcto para la hoja. Isabella en la hoja va **sin arma**.
 
 ---
 
@@ -263,6 +325,7 @@ the navy sweatshirt, and the blue backpack (front, back, side, strap detail, no 
   **corbata granate** de Arturo y el **abrigo rojo** de la señora de Hernán (en la foto): se repiten a propósito.
 - **Parecido Arturo–muchacha:** las mismas cejas gruesas y la misma nariz recta. No más que eso (que se note sin ser gemelos).
 - **Parecido muchacha–Isabella:** el guion lo usa («con esta luz, se parecen»): joven, pelo oscuro, talla parecida; la ropa es lo que las distingue. **No** copies la ropa de Isabella.
+  Ojo: Isabella no es morena, es de **pelo rojo oscuro bajo capucha negra** (§2b); la muchacha es la de pelo oscuro. Siempre describe a Isabella con su bloque de identidad (§2b.2), nunca con «dark hair».
 - **El mismo fondo gris (#8a8a8a)** en todas las hojas: sirve para recortarlas sin trabajo.
 - **Nombres de archivo sugeridos** (los subes a donde tú me los pases): `arturo_A_cuerpo.png`, `arturo_B_cara_manos.png`, `arturo_C_ropa.png`, `hernan_A_cuerpo.png`, … `muchacha_C_ropa.png`, `hernan_D_foto.png`.
 
@@ -288,45 +351,58 @@ Haz **primero la muchacha** y, si el resultado te sirve, otro día la de Arturo.
 
 ### 5.2 Qué adjuntar (capturas del juego y hojas)
 
-Adjunta, **en este orden de importancia** (si la herramienta admite pocas imágenes, usa 1–3):
-1. **`docs/capturas_escenas/escena_muchacha_casa_de_cambios.png`**: la sala real, desde la cámara del juego (ladrillo, pizarra, escritorio, puerta, luz). Isabella (de negro, con pelo oscuro) y Leo (gata gris) se ven en cuadro.
+Adjunta **en este orden** (si la herramienta admite pocas imágenes, usa las 1, 2 y 3; el orden importa: lo primero pesa más):
+1. **`isabella_A_cuerpo.png`**: la hoja de Isabella que generas con el Prompt A de §2b.3 (así el video usa a la Isabella real). Si todavía no la tienes, adjunta
+   `docs/capturas_escenas/isabella_frente.png` y `isabella_cara.png`.
 2. **`muchacha_A_cuerpo.png`** (la hoja aprobada): la identidad de la muchacha.
-3. **Una captura de Isabella** bien iluminada (de pie, cuerpo entero, de frente): sácala tú desde el teléfono en cualquier sala con luz (por ejemplo la sala de espera del andén). Si no puedes, usa la captura 1.
+3. **`docs/capturas_escenas/escena_muchacha_casa_de_cambios.png`**: la sala real, desde la cámara del juego (ladrillo, pizarra, escritorio, puerta, luz). Isabella y Leo (gata gris) se ven en cuadro, pero en pequeño: la identidad de Isabella la manda la imagen 1.
 4. (Opcional) **`docs/capturas_escenas/escena_arturo_anden.png`** y **`escena_hernan_oficina_jefe.png`**: solo para que veas el «antes» y no los copies.
 
-Las 3 capturas del juego que dejé hechas están en `docs/capturas_escenas/` (1280×720, con las franjas negras de cine arriba y abajo; el subtítulo está en la franja de abajo: **dile al generador que ignore las franjas negras**).
+Las capturas de la sala están en `docs/capturas_escenas/` (1280x720, con las franjas negras de cine arriba y abajo; el subtítulo está en la franja de abajo: **dile al generador que ignore las franjas negras**).
 Abre el archivo desde GitHub en tu teléfono y guárdalo; no necesitas PC.
+
+**Problema del primer intento:** en el plano 1 del video salió **Isabella duplicada** (dos Isabellas en cuadro), y Isabella no se parecía a la del juego. Causas: el prompt solo decía
+«young woman, dark hair», y el plano ancho no decía cuántas personas había. Arreglo en el prompt de abajo: bloque de identidad + «exactly one Isabella and exactly one girl in the frame, no one else».
+Si aun así se duplica, genera el plano 1 aparte (5 s: planos 1-2) con la frase al inicio y al final del prompt.
 
 ### 5.3 Prompt del video (en inglés) — plano por plano
 
 ```
 Use the attached screenshot as the exact room reference (a small brick-walled exchange office at night: wooden floor, a blackboard on the back wall, a green padded bench along the right wall,
 a desk with an old radio on the left, a wooden door at the back, one warm tungsten lamp). Ignore the black letterbox bars and the subtitle text in the screenshot.
-Use the attached character sheet for the school girl (same face, hair, white blouse, navy skirt, navy socks, black school shoes, blue backpack) and the attached reference for Isabella
-(young woman, dark hair, dark tactical clothes) and her small gray cat Leo.
+ATTACHMENTS, in this order: image 1 = character sheet of ISABELLA (the protagonist); image 2 = character sheet of the school girl; image 3 = the room screenshot.
+Use image 1 for Isabella: keep the exact face, hair and outfit of the attached sheet, do not redesign her. Use image 2 for the school girl (same face, hair, white blouse, navy skirt, navy socks,
+black school shoes, blue backpack). Isabella's small gray cat Leo is a plain solid-gray small cat.
+CAST: exactly one Isabella and exactly one girl in the frame, plus exactly one cat. No other people, no duplicates, no reflections or twins of any character in any shot.
+
+IDENTITY ISABELLA: a slim, athletic young woman, about 27, short dark-red (burgundy) hair with a long side-swept fringe across her forehead, ALWAYS wearing a black hood up with an olive-mustard trim, grey-green high collar,
+black shoulder cape with grey rivets, short-sleeved muted olive-green tunic, wide black belt with a mustard-gold front plate and a dark-red sash knotted at the front with one long tail on her left, long black bracers on both forearms,
+loose black knee-length trousers, grey-beige calf wraps, black boots with crossed brown straps. No quiver, no bow, no backpack. Hands empty.
 
 STYLE: cinematic survival-horror, slow and tense, late-1990s PlayStation horror cutscene feel with modern image quality. Low-key warm lamp light against cold blue night coming through the door,
 desaturated colors, subtle film grain, shallow depth of field in close-ups, handheld-free LOCKED-OFF cameras (no camera movement within a shot), hard cuts only (no fades, no dissolves, no whip pans).
 Aspect 16:9. Duration exactly 10 seconds, 7 shots, no on-screen text, no subtitles, no music, quiet room tone only, soft footsteps, one door creak at the end.
 
-SHOT 1 (0.0-1.5 s) WIDE, high corner camera like a fixed surveillance angle: Isabella enters from the dark doorway on the left and stops, the gray cat at her feet.
+SHOT 1 (0.0-1.5 s) WIDE, high corner camera like a fixed surveillance angle: exactly one Isabella (hooded, dark-red hair) enters from the dark doorway on the left and stops, the gray cat at her feet.
 In the middle of the room a small hunched figure is crouched behind the green bench, very still, half in shadow.
 SHOT 2 (1.5-3.0 s) MEDIUM, camera at eye level on the crouched girl: she lifts her head sharply, wide eyes, one hand rises toward her mouth, she is trembling but silent.
 SHOT 3 (3.0-4.5 s) REVERSE ANGLE from the opposite side of the room (Isabella is not in frame): the girl stands up abruptly, steps back with both hands out in front of her, palms open.
 She says in a trembling Chilean Spanish whisper: "¡Ay! ¿Estái mordida? ¿Estái viva?"
 SHOT 4 (4.5-6.0 s) MEDIUM on the girl, same side as shot 2: she raises her right index finger and counts in the air, slowly, three times, her eyes fixed on the door behind her. No sound except her breath.
-SHOT 5 (6.0-7.5 s) CLOSE-UP on Isabella: she says nothing. She slowly lowers her eyes to the gray cat at her feet. The cat lowers its head. A long silent beat.
+SHOT 5 (6.0-7.5 s) CLOSE-UP on Isabella, her face visible under the black hood with the dark-red side-swept fringe: she says nothing. She slowly lowers her eyes to the gray cat at her feet. The cat lowers its head. A long silent beat.
 SHOT 6 (7.5-9.0 s) MEDIUM on the girl: a small nervous smile, she tightens the backpack strap on her shoulder and says softly: "Es mi papá. Me debe estar esperando en Paine."
 SHOT 7 (9.0-10.0 s) WIDE, same angle as shot 1: the girl walks away from camera to the wooden door at the back, opens it (a short creak), a cold blue night light floods in, she steps out and the door closes.
 Isabella and the cat stand alone and still under the warm lamp. Hold.
 
-KEEP THE GIRL IDENTICAL IN EVERY SHOT (same face, ponytail, blouse, skirt, socks, shoes, backpack). Isabella and the cat identical in every shot.
-AVOID: any text or subtitles on screen, logos, blood, wounds, zombies, weapons drawn, jump scares, camera movement, fades, other people, music, fantasy elements, glamorous look,
+KEEP THE GIRL IDENTICAL IN EVERY SHOT (same face, ponytail, blouse, skirt, socks, shoes, backpack). Isabella (exactly as in image 1: hood, dark-red hair, olive tunic, red sash) and the cat identical in every shot.
+REMINDER: exactly one Isabella and exactly one girl in the frame in every shot.
+AVOID: a second Isabella or any duplicate or look-alike of her, Isabella with black or brown hair, Isabella without the hood, Isabella in modern tactical gear, any text or subtitles on screen, logos, blood, wounds, zombies, weapons drawn, jump scares, camera movement, fades, other people, music, fantasy elements, glamorous look,
 anything sexualized, the school girl looking older than 17.
 ```
 
 **Si tu herramienta solo da 8 s:** quita el plano 4 y acorta el 1 a 1,0 s.
 **Si el audio sale en otro idioma o con voces raras:** pide la misma toma **sin voz** («no dialogue, mouth movements only»); lo importante es la **dirección de planos y la actuación**, no el audio.
+**Si Isabella no se parece o sale duplicada:** repite el video adjuntando primero `isabella_A_cuerpo.png` y la frase «exactly one Isabella» al inicio y al final; si sigue, genera por separado los planos 1-4 y 5-7.
 **Si falla la consistencia de la muchacha entre planos:** genera dos videos de 5 s por separado (planos 1–4 y 5–7) cuando tengas el cupo del siguiente día.
 
 ### 5.4 Qué hará Claude con el video
@@ -342,9 +418,9 @@ y decidirá si la muchacha se ve mejor agachada junto al bastidor `(0.0, -1.6)` 
 | Video de la muchacha (sala y luz) | `docs/capturas_escenas/escena_muchacha_casa_de_cambios.png` | ya está en el repo |
 | Video / hojas: «cómo se ve hoy» (Arturo) | `docs/capturas_escenas/escena_arturo_anden.png` | ya está en el repo |
 | Video / hojas: «cómo se ve hoy» (Hernán) | `docs/capturas_escenas/escena_hernan_oficina_jefe.png` | ya está en el repo |
-| Referencia de Isabella (pelo, ropa, altura) | una captura de pantalla de Isabella de pie, cuerpo entero, bien iluminada | la sacas tú en el teléfono |
+| Referencia de Isabella (pelo, ropa, altura) | `docs/capturas_escenas/isabella_{frente,tres_cuartos,perfil,espalda,cara}.png` | ya están en el repo; con ellas generas `isabella_A_cuerpo.png` (§2b.3) |
 | Referencia de Leo | una captura de Leo (gata gris) cerca de Isabella | la sacas tú en el teléfono |
-| Consistencia de cada personaje | la hoja A de ese personaje (`*_A_cuerpo.png`) | la generas tú en Nano Banana |
+| Consistencia de cada personaje (Isabella incluida) | la hoja A de ese personaje (`*_A_cuerpo.png`) | la generas tú en Nano Banana |
 
 **Reglas de las capturas:** sin el HUD (si puedes, pausa el juego antes), sin dedos en pantalla, sin texto de diálogo encima de la cara, con el brillo al máximo; si hay franjas negras, avisa a la herramienta que las ignore.
 
@@ -353,3 +429,6 @@ y decidirá si la muchacha se ve mejor agachada junto al bastidor `(0.0, -1.6)` 
 ## 7. Notas de avance
 
 (Quien genere las imágenes o el video anota aquí qué salió, qué falló y cuántos intentos hicieron falta.)
+
+- **16-12-2026 (Claude):** el primer video de la muchacha salió con una Isabella genérica y duplicada en el plano 1. Se agregó §2b (identidad real de Isabella, Prompt A con las capturas
+  `docs/capturas_escenas/isabella_*.png`) y se corrigió el prompt del video (§5.3). Falta: que Chris genere `isabella_A_cuerpo.png` y repita el video.
