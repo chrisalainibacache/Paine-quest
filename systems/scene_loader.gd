@@ -85,7 +85,7 @@ func _play_opening() -> void:
     GameState.set_flag("cinematic:intro")
     GameState.flags.erase("cinematic:intro_pending")
     CinematicGuard.begin(get_tree(), player)
-    await VideoCinematic.play(self, OPENING_VIDEO, "PAINE", "Viernes · 23:40")
+    await VideoCinematic.play(self, OPENING_VIDEO)
     CinematicGuard.end(get_tree(), player)
     player.controls_locked = false
 

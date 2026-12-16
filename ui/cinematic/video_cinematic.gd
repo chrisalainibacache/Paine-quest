@@ -8,6 +8,8 @@ extends CanvasLayer
 signal finished
 
 const SKIP_AFTER := 1.0
+## Proporción del intro actual (848×480).
+const VIDEO_ASPECT := 848.0 / 480.0
 const TITLE_FADE := 0.9
 const TITLE_HOLD := 1.8
 
@@ -65,17 +67,16 @@ func _ready() -> void:
     _player.play()
 
 
-## Escala el video para cubrir la pantalla sin deformarlo (se recortan un poco los costados).
+## Escala el video para que quepa entero en la pantalla sin deformarlo (bandas negras si sobra).
 func _cover() -> void:
     if _stream == null or _player == null:
         return
     var screen := get_viewport().get_visible_rect().size
-    var video_aspect := 1280.0 / 544.0
     var height := screen.y
-    var width := height * video_aspect
-    if width < screen.x:
+    var width := height * VIDEO_ASPECT
+    if width > screen.x:
         width = screen.x
-        height = width / video_aspect
+        height = width / VIDEO_ASPECT
     _player.size = Vector2(width, height)
     _player.position = (screen - _player.size) * 0.5
 
@@ -119,6 +120,11 @@ func _end_video() -> void:
         return
     _titled = true
     _player.stop()
+    # Sin título: el video ya trae su propia tarjeta final.
+    if _title == "" and _subtitle == "":
+        _done = true
+        finished.emit()
+        return
     # Título sobre negro y salida.
     _veil.color.a = 1.0
     var tween := create_tween()
