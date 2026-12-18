@@ -411,6 +411,140 @@ y decidirá si la muchacha se ve mejor agachada junto al bastidor `(0.0, -1.6)` 
 
 ---
 
+## 5b. Video de ARTURO (andén norte, escena E1)
+
+**Qué es:** reemplaza la caminata 3D de Arturo (`GUION_MEJORADO.md` §E1) por un video de 10 s, como el de la muchacha (§5). **Un solo prompt, todo junto** (Nano Banana no acepta dos).
+Las voces se dejan **sin audio**: la IA inventa un español raro. El diálogo va en **subtítulos del juego**, con los textos de abajo, tal cual.
+
+### 5b.1 Qué adjuntar, en este orden (el primero pesa más)
+1. **`isabella_A_cuerpo.png`** (hoja de Isabella, §2b.3). Si aún no la tienes: `docs/capturas_escenas/isabella_frente.png` + `isabella_cara.png`.
+2. **`arturo_A_cuerpo.png`** (hoja de Arturo, §3.1 Prompt A).
+3. **`docs/capturas_escenas/sala_anden_cam4.png`**: el andén **limpio** (sin Arturo, sin franjas negras ni subtítulos), con Isabella y Leo (gata gris, pequeña) en su marca. Es la sala y la luz de los planos 1, 4 y 5.
+4. (Opcional, si admite una cuarta) **`docs/capturas_escenas/sala_anden_cam1.png`**: la misma sala desde el otro ángulo (detrás de Isabella, hacia el andén y los rieles), para los planos 2 y 3.
+   `sala_anden_cam2.png` es un plano general del andén entero (sirve si quieres un plano de establecimiento extra; el prompt no lo usa).
+
+Notas de las capturas (para que no te sorprenda): hay un **cajón azul** pequeño en el suelo (adelante a la izquierda en cam4) y manchas oscuras en el piso: son del juego, el prompt dice que se ignoren los objetos sueltos.
+Las capturas son del juego (modelos 3D): la IA debe copiar **la sala y la luz**, no el aspecto de «render 3D» de Isabella ni de Leo.
+
+### 5b.2 Subtítulos del juego (tal cual; **no** van en el video)
+| Plano | Segundos en el video | Línea |
+|---|---|---|
+| 1 | 1,0 – 2,0 | Arturo: ¿Hija? |
+| 2 | 2,2 – 4,0 | Arturo: No… Perdone. Con esta luz, se parecen. |
+| 3 | 4,1 – 6,0 | Arturo: Estudia en Buin. Ningún tren la trajo de vuelta. |
+| 3 | 6,0 – 7,6 | Arturo: Voy a pie. Usted también busca a alguien, ¿no? |
+| 4 | 7,7 – 8,5 | Isabella: «…A mi hermana.» |
+
+(Son tiempos de guía; los ajusta Claude viendo el video.)
+
+### 5b.3 Prompt (pegar completo)
+
+```
+ATTACHMENTS, in this order: image 1 = character sheet of ISABELLA (the protagonist). image 2 = character sheet of ARTURO (the father). image 3 = the exact room reference: a night railway platform with a red-and-ochre waiting-room wall, a cobblestone floor, a wooden bench, two dark brick crates on the right, black iron pillars, a warm lamp over the wall, a landscape poster on the wall. Image 3 also shows the protagonist and her gray cat standing in the room. Image 4 (if present) = the same platform seen from another angle, from behind and slightly left of Isabella. In images 3 and 4 IGNORE any lettering, ignore the small blue box and the dark stains on the floor, and note that Arturo is NOT in those images: he must be added from image 2.
+The game screenshots are 3D renders: copy the ROOM, the LIGHT and the CAMERA ANGLES from them, but draw the people in the realistic cinematic style of the character sheets, not as 3D game models.
+
+RULE (read twice): exactly ONE Isabella, exactly ONE Arturo and exactly ONE gray cat (Leo) in every single frame of the video, from the first frame to the last. Never two Isabellas, never a twin, a reflection, a ghost or a look-alike. No other people, no extra cats.
+
+IDENTITY ISABELLA (keep it identical in every shot, copy it from image 1, do not redesign her): a slim, athletic young woman, about 27 years old, about 1.68 m tall, fair warm skin, light greenish eyes with slightly heavy lids, straight nose, closed pink lips, a serious tired expression, no glamour makeup. Short dark-red (burgundy, about #5a0a0a) hair with a long side-swept fringe falling across her forehead, and one longer lock behind one ear. She ALWAYS wears a black hood up (about #0d0a0e) with an olive-mustard leaf-shaped trim (about #7a6a20) over the forehead, a tall grey-green high collar (about #4a4a3e), and a black shoulder cape with small grey rivets. A short-sleeved muted olive-green tunic (about #4a4636) with blue-grey hems, ending at mid-hip. A wide black belt with a mustard-gold front plate (about #7a6428) and a dark-red sash (about #7a0f10) knotted at the front with one long tail hanging on her left side. Long black fabric bracers with grey-green cloth under them on both forearms, bare hands. Loose black knee-length trousers, a brown strap with a small buckle on her right thigh, grey-beige bandage wraps (about #8a8470) on both calves, and black ankle boots with a mustard top edge, crossed brown straps and open toes. No quiver, no bow, no arrows, no backpack, no jewelry, hands empty.
+
+IDENTITY ARTURO (keep it identical in every shot, copy it from image 2): a Chilean man of about 55, office worker, slightly heavy-set but upright, around 1.75 m tall. Short gray-white hair neatly combed to the side, clean-shaven, tired kind eyes with dark circles, thin round metal-framed glasses, thick eyebrows, straight medium nose, soft jaw. He wears a worn but clean and well-pressed medium-gray two-piece suit (#666870) with darker gray lapels (#4D4D54), an off-white dress shirt (#E6E6DB) buttoned to the collar, a dark red (burgundy) tie (#591419) correctly knotted, a thin dark brown leather belt, dark gray socks and dark brown leather lace-up dress shoes (#291A12). He carries a plain scuffed brown leather briefcase (#382114, about 42 cm wide, no logos, one handle) in his RIGHT hand. No coat, no hat, no hood. Polite, dignified, exhausted bearing. ARTURO MUST LOOK CLEARLY DIFFERENT FROM ISABELLA: he is a middle-aged man in a gray business suit, white shirt and burgundy tie, with gray hair and glasses and no head covering. He never wears or carries anything of hers (no hood, no cape, no sash, no olive tunic, no bracers), and she never wears anything of his.
+
+LEO: Isabella's small cat, a plain solid-gray short-haired cat, no collar, no markings, always close to Isabella's feet.
+
+STYLE: cinematic survival-horror, slow and tense, late-1990s PlayStation horror cutscene feel with modern image quality. Night. Warm tungsten lamplight from the waiting-room wall against a cold blue night, desaturated colors, subtle film grain. LOCKED-OFF cameras (no camera movement inside a shot), hard cuts only (no fades, no dissolves, no whip pans, no zooms). Aspect 16:9, exactly 10 seconds, 5 shots. No on-screen text, no subtitles. NO DIALOGUE AND NO VOICES: nobody speaks out loud; Arturo's lips move softly as if saying short polite phrases, Isabella's lips stay closed. Audio: only quiet night ambience, soft footsteps on cobblestones, one door closing far away at the very end.
+
+SHOT 1 (0.0-2.0 s) WIDE, the framing of image 3 (high front angle, the waiting-room wall behind). Isabella already stands still in her place at the center of the frame, facing toward the left edge; Leo sits at her feet. From the LEFT edge of the frame, as if he has just come through the waiting-room door that is out of camera, ARTURO walks onto the cobblestones (he is never seen coming through a wall), briefcase in his right hand, and stops about two meters from her. Hurried half-step, then he raises his open left hand toward her, his lips forming one short word, hopeful.
+SHOT 2 (2.0-4.1 s) MEDIUM, a second camera placed behind and slightly to the left of Isabella (image 4 if present): Isabella is seen from behind, only her black hood, the shoulder cape and a sliver of her back at the edge of the frame, Arturo stands facing her in the middle of the frame, his face fully visible. His raised hand lowers slowly, his hopeful face falls into polite embarrassment, he shakes his head gently, lips moving softly.
+SHOT 3 (4.1-6.0 s) MEDIUM-CLOSE on Arturo, same camera: he holds his hand flat at shoulder height ("she is this tall"), looks at Isabella, then lifts the briefcase and points it away from the platform toward the dark railway tunnel, off frame. He asks her something with a tired kind look.
+SHOT 4 (6.0-8.0 s) WIDE, same angle as shot 1: Isabella slowly lowers her eyes to the floor, silent, the hood hiding part of her face; Leo looks up at her. Arturo nods once, gently, then straightens his burgundy tie with his free hand, dignified, sad.
+SHOT 5 (8.0-10.0 s) WIDE, same angle as shot 1: Arturo turns and walks away calmly (he does not run), briefcase in his right hand, off through the LEFT edge of the frame, back toward the waiting-room door that is out of camera, and he is gone from the frame by second 9.3. Isabella and Leo stay alone and completely still in the lamplight. Hold on them until the end; a faint door closes far away.
+
+ABOUT THE LAST SHOTS: the cat Leo must be in shots 1, 4 and 5 visible next to Isabella; in shots 2 and 3 it may be out of frame but never a second one.
+
+CONSISTENCY: Arturo identical in every shot (gray suit, burgundy tie, round glasses, gray hair, briefcase in his right hand). Isabella identical in every shot (black hood, dark-red hair, olive tunic, dark-red sash). Leo identical in every shot.
+REMINDER (middle of the video): exactly one Isabella, exactly one Arturo, exactly one gray cat in every frame.
+
+PRIORITIES if you cannot do everything: (1) exactly one Isabella, one Arturo and one cat, no duplicates; (2) Arturo's clothes clearly different from Isabella's, and Isabella with her black hood and dark-red hair; (3) Arturo enters from the left edge and leaves through the left edge, never through a wall; (4) the five-shot structure with hard cuts and locked cameras; (5) the gestures (raised hand, head shake, shoulder-height hand, briefcase pointing, tie fix); (6) the silent hold at the end. Drop the gestures before dropping any of the first three.
+
+AVOID: a second Isabella or any duplicate or look-alike of her; Isabella with black or brown hair or without her hood; Isabella in modern tactical gear; Arturo wearing a hood, cape, sash, olive tunic or any item of Isabella's; Arturo with black or brown hair, without glasses, or without his briefcase; two Arturos; two cats or no cat; any text, letters or subtitles on screen; logos; blood on people; wounds; zombies; weapons; jump scares; camera movement, zooms or fades; spoken dialogue or voices; music; other people; fantasy elements; a glamorous look.
+```
+
+### 5b.4 Si algo sale mal (Arturo)
+- **Isabella duplicada o distinta:** repite adjuntando solo 1, 2 y 3 y pon la frase «exactly one Isabella» también al inicio de cada plano.
+- **Arturo con la ropa de Isabella (capucha, faja):** agrega al inicio «Arturo wears NO hood and NO sash, only a gray suit and a burgundy tie» y repite.
+- **Arturo atraviesa el muro / aparece de la nada:** cambia el plano 1 a «Arturo is already standing at the left edge of the frame when the shot starts» (pierdes la entrada, ganas limpieza).
+- **El plano 2 sale raro:** si la herramienta no entiende «detrás de Isabella», pide ese plano de frente (Arturo hablándole a cámara) y conserva el resto.
+- **Solo 8 s:** quita el plano 3 y acorta el 1 y el 5 a 1,5 s.
+
+---
+
+## 5c. Video de HERNÁN (oficina del jefe, escena E2)
+
+**Qué es:** reemplaza la entrada 3D de Hernán (`GUION_MEJORADO.md` §E2, con `found:pistol`: Isabella va armada, por eso «¡No dispare!»). Misma regla: **un solo prompt**, **sin voz**, diálogo en **subtítulos del juego**.
+Tras el video, el juego agrega (sin imagen) la tos de Raúl tras la puerta del baño; **no** la pidas en el video.
+
+### 5c.1 Qué adjuntar, en este orden
+1. **`isabella_A_cuerpo.png`** (hoja de Isabella, §2b.3; o `isabella_frente.png` + `isabella_cara.png`).
+2. **`hernan_A_cuerpo.png`** (hoja de Hernán, §3.2 Prompt A). (La foto de su señora, `hernan_D_foto.png` del Prompt D, es opcional y va como **imagen 5**, al final: sirve para que la foto en su mano tenga el mismo aspecto; en cuadro nunca se ve legible.)
+3. **`docs/capturas_escenas/sala_oficina_cam1.png`**: la oficina **limpia** (sin Hernán, sin franjas ni subtítulos), vista desde el este, con Isabella a la izquierda y Leo (gata gris) junto a sus pies. Es el plano ancho (planos 2 y 4).
+4. **`docs/capturas_escenas/sala_oficina_cam2.png`**: la misma oficina vista desde el oeste, **detrás de Isabella** (ella queda justo al lado de la cámara; en esa captura no se ve). Es el «contraplano» (planos 1, 3 y 5): la puerta del fondo es por donde entra y sale Hernán.
+   (Si la herramienta solo admite 4 imágenes, deja fuera la foto D.)
+
+Notas: las capturas son del juego (3D): copia **sala, luz y ángulos**, no el aspecto de modelo 3D de las personas. La sala es oscura y cálida (vigas, piso de tablas, mesa larga de madera, escritorio con radio, armario, muro de piedra): es normal.
+
+### 5c.2 Subtítulos del juego (tal cual; **no** van en el video)
+| Plano | Segundos en el video | Línea |
+|---|---|---|
+| 1 | 1,2 – 2,3 | Hernán: ¡No dispare! Estoy vivo. |
+| 2 | 2,5 – 4,3 | Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30. |
+| 3 | 4,4 – 6,3 | Hernán: En Buin juntan a la gente en el andén. Ella no estaba. |
+| 4 | 6,4 – 7,4 | Hernán: Así que está en la vía. |
+| 4 | 7,4 – 8,0 | Hernán: Viva. |
+
+(Tiempos de guía; los ajusta Claude viendo el video.)
+
+### 5c.3 Prompt (pegar completo)
+
+```
+ATTACHMENTS, in this order: image 1 = character sheet of ISABELLA (the protagonist). image 2 = character sheet of HERNAN (a working man). image 3 = the exact room reference, camera A: a small dim office with a plank wooden floor, ceiling beams, a long wooden table in the middle, a desk with an old radio and a green desk pad at the left, a tall wooden cabinet, a stone wall on the right, wooden doors, warm amber lamplight. In image 3 the protagonist stands at the left with her gray cat at her feet, seen from the front. image 4 = the same office from the opposite side, camera B: the camera is right behind Isabella, a door stands at the far end of the room, the long table in the foreground, a desk on the right. IGNORE any lettering in images 3 and 4. Hernan is NOT in images 3 and 4: he must be added from image 2. (If a fifth image shows a small old photograph, it is the photo he holds: faces never readable.)
+The game screenshots are 3D renders: copy the ROOM, the LIGHT and the CAMERA ANGLES from them, but draw the people in the realistic cinematic style of the character sheets, not as 3D game models.
+
+RULE (read twice): exactly ONE Isabella, exactly ONE Hernan and exactly ONE gray cat (Leo) in every single frame of the video, from the first frame to the last. Never two Isabellas, never a twin, a reflection, a ghost or a look-alike. No other people, no extra cats. Raul, the boss, is NOT in the video and is never seen.
+
+IDENTITY ISABELLA (keep it identical in every shot, copy it from image 1, do not redesign her): a slim, athletic young woman, about 27 years old, about 1.68 m tall, fair warm skin, light greenish eyes with slightly heavy lids, straight nose, closed pink lips, a serious tired expression, no glamour makeup. Short dark-red (burgundy, about #5a0a0a) hair with a long side-swept fringe falling across her forehead, and one longer lock behind one ear. She ALWAYS wears a black hood up (about #0d0a0e) with an olive-mustard leaf-shaped trim (about #7a6a20) over the forehead, a tall grey-green high collar (about #4a4a3e), and a black shoulder cape with small grey rivets. A short-sleeved muted olive-green tunic (about #4a4636) with blue-grey hems, ending at mid-hip. A wide black belt with a mustard-gold front plate (about #7a6428) and a dark-red sash (about #7a0f10) knotted at the front with one long tail hanging on her left side. Long black fabric bracers with grey-green cloth under them on both forearms, bare hands. Loose black knee-length trousers, a brown strap with a small buckle on her right thigh, grey-beige bandage wraps (about #8a8470) on both calves, and black ankle boots with a mustard top edge, crossed brown straps and open toes. No quiver, no bow, no arrows, no backpack, no jewelry. In this scene she holds a small pistol in her right hand pointing at the floor (never aimed at anyone, never fired). If you cannot show a pistol, show her right hand empty and relaxed.
+
+IDENTITY HERNAN (keep it identical in every shot, copy it from image 2): a Chilean working man of about 45, lean and wiry, around 1.72 m tall, weathered face with a three-day dark stubble beard, short dark messy hair with some gray at the temples, deep-set tense eyes with dark circles, thick straight eyebrows, a slightly crooked nose, hard jaw, rough sun-worn skin. He wears a zip-up gray-green work jacket (#475C40) closed to the collar, with a chest pocket on the wearer's left side and button cuffs, a light gray cotton T-shirt underneath (only visible at the neck), dark blue work trousers/denim (#242E4D) with a plain dark leather belt, and worn dark brown work boots. His neck is clean and fully visible, no scarf. In his right hand he holds a small old color photograph (about 12 x 16 cm, cream-white paper, white border, the picture side facing out). Strong calloused hands. Urgent, stubborn, tense bearing. HERNAN MUST LOOK CLEARLY DIFFERENT FROM ISABELLA: he is a stubbled middle-aged man in a long gray-green zip work jacket and BLUE denim trousers, bare dark hair, no head covering. He never wears or carries anything of hers (no hood, no cape, no sash, no tunic, no bracers, no calf wraps), and she never wears anything of his.
+
+LEO: Isabella's small cat, a plain solid-gray short-haired cat, no collar, no markings, always close to Isabella's feet.
+
+STYLE: cinematic survival-horror, slow and tense, late-1990s PlayStation horror cutscene feel with modern image quality. Dim amber lamplight in a dark wooden office, deep shadows, desaturated colors, subtle film grain. LOCKED-OFF cameras (no camera movement inside a shot), hard cuts only (no fades, no dissolves, no whip pans, no zooms). Aspect 16:9, exactly 10 seconds, 5 shots. No on-screen text, no subtitles. NO DIALOGUE AND NO VOICES: nobody speaks out loud; Hernan's lips move as if saying short urgent phrases, Isabella's lips stay closed. Audio: only quiet room tone, footsteps on wooden planks, one wooden door closing hard at the end.
+
+SHOT 1 (0.0-2.4 s) WIDE from camera B (image 4: right behind Isabella, her black hood and shoulder cape fill the left foreground edge slightly out of focus, Leo at her feet in the lower left corner). At the far end of the room a wooden door opens and HERNAN steps through it (he never walks through a wall), hands raised high beside his head, the small photograph held in his right hand, and walks quickly toward the camera until he stops by the long table about two meters from Isabella. Tense eyes, lips forming "don't shoot".
+SHOT 2 (2.4-4.4 s) MEDIUM-WIDE from camera A (image 3: Isabella at the left of the frame seen from the front, pistol lowered, Leo at her feet; Hernan in the middle-center): Hernan lowers his left hand and turns the photograph toward Isabella with his right hand, holding it firm and steady at chest height, his eyes on her.
+SHOT 3 (4.4-6.4 s) MEDIUM from camera B on Hernan (Isabella's hood at the edge of the frame): he shakes his head, his free left hand closes into a fist, his jaw tight, lips moving fast.
+SHOT 4 (6.4-8.0 s) MEDIUM-WIDE from camera A: Hernan slides the photograph into his gray-green jacket's chest pocket (his left chest) and pats it twice with his flat hand; he is already turning away. Isabella stays still, silent, the pistol low; Leo looks at him.
+SHOT 5 (8.0-10.0 s) WIDE from camera B: Hernan jogs back across the room to the far door, goes out, and the door shuts hard behind him. Isabella (hood at the frame edge) and Leo stay alone and completely still. Hold on the closed door until the end.
+
+CONSISTENCY: Hernan identical in every shot (gray-green zip work jacket, blue denim trousers, stubble, short dark hair, the photograph in his right hand until shot 4). Isabella identical in every shot (black hood, dark-red hair, olive tunic, dark-red sash). Leo identical in every shot.
+REMINDER (middle of the video): exactly one Isabella, exactly one Hernan, exactly one gray cat in every frame.
+
+PRIORITIES if you cannot do everything: (1) exactly one Isabella, one Hernan and one cat, no duplicates; (2) Hernan's clothes clearly different from Isabella's (blue trousers, work jacket, no hood) and Isabella with her black hood and dark-red hair; (3) Hernan enters through the far door and leaves through it, never through a wall; (4) the five-shot structure with hard cuts and locked cameras; (5) the gestures (hands up, photo shown, head shake with fist, pocketing the photo); (6) the pistol, and the silent hold at the end. Drop the pistol and the gestures before dropping any of the first three.
+
+AVOID: a second Isabella or any duplicate or look-alike of her; Isabella with black or brown hair or without her hood; Isabella in modern tactical gear; Hernan wearing a hood, cape, sash, olive tunic or any item of Isabella's; Hernan with a shaved face, without the photograph or without his jacket; two Hernans; a third person; two cats or no cat; any text, letters or subtitles on screen; logos; blood on people; wounds; zombies; Isabella aiming or shooting; jump scares; camera movement, zooms or fades; spoken dialogue or voices; music; fantasy elements; a glamorous look.
+```
+
+### 5c.4 Si algo sale mal (Hernán)
+- **Isabella duplicada o distinta / Hernán con su ropa:** mismas soluciones que en §5b.4. Hernán **no** lleva capucha ni faja; su chaqueta verde grisáceo se parece al verde oliva de ella: insiste en «**blue denim trousers**» y «**no hood**».
+- **La IA rechaza la pistola:** borra la frase de la pistola (queda con la mano vacía); no cambia nada del guion.
+- **Hernán atraviesa un muro:** pon en el plano 1 «Hernan is already standing by the long table when the shot starts» y en el 5 «he walks out through the far door».
+- **El contraplano B no se entiende:** reemplaza «from camera B» por «from the opposite side of the room» y quita la descripción del hombro de Isabella (pierdes el borde con su capucha, pero la regla sigue valiendo).
+- **Solo 8 s:** quita el plano 3 y acorta el 1 y el 5 a 1,5 s.
+
+### 5c.5 Qué hará Claude con los dos videos
+Los pasa por la misma revisión que el de la muchacha: duración de cada plano, subtítulos sincronizados con la **posición del video**, y las capturas limpias de `docs/capturas_escenas/sala_*` sirven para comprobar que la sala del video se parece a la real. Capturas hechas con `tools/capture_sala_limpia.gd` (ver su cabecera).
+
+---
+
 ## 6. Lista de capturas que Chris debe adjuntar (resumen)
 
 | Para qué | Archivo | De dónde |
@@ -418,6 +552,8 @@ y decidirá si la muchacha se ve mejor agachada junto al bastidor `(0.0, -1.6)` 
 | Video de la muchacha (sala y luz) | `docs/capturas_escenas/escena_muchacha_casa_de_cambios.png` | ya está en el repo |
 | Video / hojas: «cómo se ve hoy» (Arturo) | `docs/capturas_escenas/escena_arturo_anden.png` | ya está en el repo |
 | Video / hojas: «cómo se ve hoy» (Hernán) | `docs/capturas_escenas/escena_hernan_oficina_jefe.png` | ya está en el repo |
+| Video de Arturo (sala limpia, con Isabella y Leo) | `docs/capturas_escenas/sala_anden_cam4.png` (+ `sala_anden_cam1.png`, `sala_anden_cam2.png`) | ya están en el repo (§5b) |
+| Video de Hernán (sala limpia, con Isabella y Leo) | `docs/capturas_escenas/sala_oficina_cam1.png` + `sala_oficina_cam2.png` | ya están en el repo (§5c) |
 | Referencia de Isabella (pelo, ropa, altura) | `docs/capturas_escenas/isabella_{frente,tres_cuartos,perfil,espalda,cara}.png` | ya están en el repo; con ellas generas `isabella_A_cuerpo.png` (§2b.3) |
 | Referencia de Leo | una captura de Leo (gata gris) cerca de Isabella | la sacas tú en el teléfono |
 | Consistencia de cada personaje (Isabella incluida) | la hoja A de ese personaje (`*_A_cuerpo.png`) | la generas tú en Nano Banana |
@@ -432,3 +568,4 @@ y decidirá si la muchacha se ve mejor agachada junto al bastidor `(0.0, -1.6)` 
 
 - **16-12-2026 (Claude):** el primer video de la muchacha salió con una Isabella genérica y duplicada en el plano 1. Se agregó §2b (identidad real de Isabella, Prompt A con las capturas
   `docs/capturas_escenas/isabella_*.png`) y se corrigió el prompt del video (§5.3). Falta: que Chris genere `isabella_A_cuerpo.png` y repita el video.
+- **18-12-2026 (Claude):** se agregaron §5b (video de Arturo) y §5c (video de Hernán), con capturas limpias de las salas en `docs/capturas_escenas/sala_*.png` (hechas con `tools/capture_sala_limpia.gd`, sin NPC, HUD ni franjas). Falta: que Chris genere las hojas A de Arturo y Hernán y pruebe un video por día.
