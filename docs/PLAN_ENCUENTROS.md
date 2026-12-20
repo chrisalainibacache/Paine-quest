@@ -518,3 +518,17 @@ Velocidad natural de clip medida (`measure_stride.gd`): Walk mujer 0,73, enferme
 **Pruebas** (`tests/encounters_test.gd`): se dispara una sola vez; las 5 líneas en la franja y en orden; no se salta con un toque; controles/HUD/inmunidad bloqueados y devueltos; audio en silencio; 3D apagado y restaurado; Isabella y Leo en su sitio; flag a tiempo y guardado; aborto por muerte y reintento; cambio de sala y carga a mitad del video; respaldo con el archivo ausente, roto o que no arranca; interruptor apagado; `LOW_RES`. Las pruebas de la escena viva EN5 corren con el video apagado.
 
 **Capturas xvfb:** el entorno **sí decodifica** el video (software). `tools/capture_encounter.gd` con `PAINE_VIDEO=1` (p. ej. `... -- /tmp/m levels/tracks/switch_house.tscn from_underpass 0.5,2,3.5,5,6.2,7,8.4,9.5 Muchacha`) muestra el video entre las franjas con el subtítulo dentro de la franja inferior; sin esa variable captura la escena viva.
+
+## Video Arturo: la escena E1/EN3 del andén como FMV (agente Sonnet, 20-12-2026)
+
+Segundo caso del mismo mecanismo que «Video muchacha» (mismo código: `encounter_fmv.gd`, `encounter_video.gd`, estado `VIDEO`; solo cambian los datos en `tools/level_gen/platform.py`, regenerado con `python3 tools/level_gen/platform.py`).
+
+- **Archivos:** `assets/video/arturo_anden.ogv` (960×540, Theora q6 + Vorbis, 1,5 MB), `arturo_anden_low.ogv` (640×360 sin audio, 0,8 MB, para `LOW_RES`); fuente `docs/referencias_video/arturo_anden_nanobanana.mp4` (1280×720, 10,03 s).
+- **Disparo idéntico a la escena viva:** tras la intro del andén (`intro:...platform.tscn`) y la espera de siempre, cámara Cam4, una sola vez (`met:arturo`), no con `found:pistol` (queda `encounter_skipped:arturo`), no con `seen:arturo_runs`, no con infectado vivo. No se salta; controles/HUD/stick bloqueados y devueltos al terminar o abortar; 3D apagado mientras suena.
+- **Estado final = el del video:** Arturo no se arma (sin modelo vivo); Isabella y Leo no se mueven; `met:arturo` se marca a los **9,4 s**, cuando Arturo sale del cuadro (revisado a 10 cuadros/s: sale a 8,5–9,4 s).
+- **Cortes del video:** 2,0 y 5,96 s (plano general, plano cerrado de Arturo 2,0–5,96, plano general). Subtítulos (las 5 líneas del guion, tal cual): 1,0–2,0 / 2,2–4,0 / 4,1–6,0 / 6,0–7,6 / 7,7–8,5 (Isabella «…A mi hermana.», con el plano general de nuevo).
+- **Audio del juego** (el del video va en silencio): ambiente `station_night` de la sala, 4 pasos sobre adoquín al entrar (`step_gravel`), 4 al salir apurado y una puerta lejana (`door_close`, -16 dB) a 9,75 s.
+- **Respaldo e interruptor:** igual que la muchacha (`.ogv` ausente/roto/que no avanza en 2 s → escena viva EN3 completa; `EncounterDirector.video_enabled = false` o quitar el bloque `video_*` de `platform.py`).
+- **Pruebas** (`tests/encounters_test.gd`, `_arturo_video*`): disparo único, líneas y estado final, bloqueo y restauración, aborto por muerte y reintento, respaldo (falta el archivo, no arranca, interruptor), no disparo (pistola, `seen:arturo_runs`, intro hablando). Las pruebas de la escena viva EN3 corren con el video apagado.
+- **Capturas xvfb:** `PAINE_VIDEO=1 ... -- /tmp/a levels/station/platform.tscn start 1,2.5,3.5,5,6.5,7.5,8.7,9.7 Arturo`.
+- Pendiente (como la muchacha): probar el rendimiento Theora en el teléfono.

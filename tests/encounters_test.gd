@@ -46,6 +46,10 @@ func _run() -> void:
     await _muchacha_video_abort()
     await _muchacha_video_room_change()
     await _muchacha_video_fallback()
+    await _arturo_video()
+    await _arturo_video_abort()
+    await _arturo_video_fallback()
+    await _arturo_video_no_fire()
     _convoy_worker()
     _finish()
 
@@ -621,8 +625,9 @@ func _arturo_node() -> Node:
 
 
 ## Partida nueva sin pistola en el andén (con la intro real si `intro`). El director queda encendido.
-func _platform_new(intro: bool, armed: bool = false) -> Node:
+func _platform_new(intro: bool, armed: bool = false, video: bool = false) -> Node:
     DIRECTOR.enabled = true
+    DIRECTOR.video_enabled = video   # las pruebas de la escena viva (respaldo) corren con el video apagado
     SceneLoader.intros_enabled = intro
     GameState.new_game()
     GameState.inventory.clear()
@@ -724,6 +729,7 @@ func _arturo() -> void:
     _check(d.state == DIRECTOR.State.DONE and GameState.has_flag("encounter_skipped:arturo") and d.actor == null, "Arturo: con found:pistol no ocurre")
     # 3. Partida antigua que ya vio al corredor: no ocurre ni se arma el modelo.
     DIRECTOR.enabled = true
+    DIRECTOR.video_enabled = false
     GameState.new_game()
     GameState.set_flag("seen:arturo_runs")
     SceneLoader.go_to(PLATFORM, "start")
@@ -1352,5 +1358,169 @@ func _muchacha_video_fallback() -> void:
     _check(VIDEO.resolve_path("res://assets/video/muchacha_descubrimiento.ogv").ends_with("_low.ogv") and ResourceLoader.exists(VIDEO.resolve_path("res://assets/video/muchacha_descubrimiento.ogv")),
         "Baja resolución: LOW_RES elige el _low.ogv, que existe")
     VIDEO.low_res = VIDEO.LOW_RES
+    DIRECTOR.enabled = false
+    DIRECTOR.video_enabled = false
+
+
+# --- Video Arturo (FMV del andén): reemplaza a la escena viva EN3; la viva queda de respaldo -------------------------------------
+
+## Parte del andén con el video: el director espera el turno (la intro ya vista) y corre el FMV de una vez.
+func _platform_video(video_path := "") -> Node:
+    var d := await _platform_new(false, false, true)
+    if video_path != "":
+        d.video_path = video_path
+    GameState.set_flag(PLATFORM_INTRO)
+    GameState.mark_checkpoint()
+    return d
+
+
+func _arturo_video() -> void:
+    var player: Player = main.player
+    var d := await _platform_video()
+    _check(d.video_path.ends_with("arturo_anden.ogv") and ResourceLoader.exists(d.video_path), "Video Arturo: la sala apunta al .ogv y el archivo existe")
+    _check(Array(d.lines) == ARTURO_LINES and d.trigger_flag == "intro:" + PLATFORM and d.forbid_flag == "found:pistol" and d.skip_if_flag == "seen:arturo_runs" and d.once_flag == "met:arturo",
+        "Video Arturo: mismas líneas y mismas condiciones de disparo que la escena viva")
+    var ok_times: bool = d.video_starts.size() == d.lines.size() and d.video_ends.size() == d.lines.size()
+    for i in d.lines.size():
+        if ok_times:
+            ok_times = d.video_starts[i] < d.video_ends[i] and d.video_ends[i] <= d.video_seconds and (i == 0 or d.video_starts[i] >= d.video_ends[i - 1] - 0.001)
+    _check(ok_times, "Video Arturo: un inicio y un fin por línea, en orden y dentro de los 10 s")
+    _check(d.video_flag_at > 8.0 and d.video_flag_at < d.video_seconds, "Video Arturo: la bandera se marca cuando sale del cuadro (%.1f s)" % d.video_flag_at)
+    _check(d.actor == null and d.get_node_or_null("Actor") == null, "Video Arturo: no se arma el modelo vivo")
+    var isabella_start: Vector3 = player.global_position
+    var leo_node: Node3D = main.leo
+    var leo_start: Vector3 = leo_node.global_position if leo_node != null else Vector3.ZERO
+    var seen_lines: Array[String] = []
+    var locked_all := true
+    var hud_hidden := true
+    var muted := true
+    var disable3d_seen := false
+    var flag_early := false
+    var tapped := false
+    var max_pos := 0.0
+    var steps_before := Sfx.play_count("step_gravel")
+    var elapsed := 0.0
+    Engine.time_scale = 4.0
+    while d.state != DIRECTOR.State.DONE and elapsed < 40.0:
+        await physics_frame
+        elapsed += 1.0 / 60.0 / 4.0
+        var v := _video_state(d)
+        if v == null:
+            continue
+        max_pos = maxf(max_pos, v.video_pos)
+        locked_all = locked_all and player.controls_locked and player.cinematic_immune and Dialogue.is_open()
+        hud_hidden = hud_hidden and not _hud().visible
+        muted = muted and v.player.volume_db <= -60.0
+        disable3d_seen = disable3d_seen or root.disable_3d
+        if v.video_pos >= 3.0 and not tapped:
+            tapped = true
+            var touch := InputEventScreenTouch.new()
+            touch.pressed = true
+            touch.position = Vector2(300, 300)
+            Input.parse_input_event(touch)
+        if v.video_pos < d.video_flag_at - 0.2 and GameState.has_flag("met:arturo"):
+            flag_early = true
+        var box := get_first_node_in_group("letterbox")
+        if box != null and box._text.visible:
+            var shown: String = (box._name.text.capitalize() + ": " if box._name.visible else "") + box._text.text
+            if seen_lines.is_empty() or seen_lines[seen_lines.size() - 1] != shown:
+                seen_lines.append(shown)
+                _check(shown.length() <= 72, "Video Arturo: subtítulo corto (%d)" % shown.length())
+    Engine.time_scale = 1.0
+    _check(d.state == DIRECTOR.State.DONE and d.history.has(DIRECTOR.State.VIDEO) and not d.history.has(DIRECTOR.State.TALKING), "Video Arturo: corre por VIDEO hasta el final, sin escena viva")
+    _check(max_pos > 9.0 and tapped, "Video Arturo: se reprodujo entero aunque se tocó la pantalla (%.2f s)" % max_pos)
+    _check(seen_lines.size() == ARTURO_LINES.size(), "Video Arturo: se muestran las %d líneas (%d)" % [ARTURO_LINES.size(), seen_lines.size()])
+    _check(locked_all and hud_hidden and muted, "Video Arturo: controles, HUD e inmunidad bloqueados y audio del video en silencio")
+    _check(disable3d_seen and not root.disable_3d, "Video Arturo: el 3D se apaga durante el video y vuelve")
+    _check(Sfx.play_count("step_gravel") >= steps_before + 6, "Video Arturo: suenan los pasos sobre adoquín del juego")
+    _check(not flag_early and GameState.has_flag("met:arturo") and "met:arturo" in str(GameState.to_data()), "Video Arturo: «met:arturo» se marca al salir del cuadro y se guarda")
+    _check(not GameState.has_flag("encounter_skipped:arturo") and not GameState.has_flag("seen:arturo_runs"), "Video Arturo: no marca «saltada» ni toca el corredor")
+    await _seconds(0.6)
+    _check(not player.controls_locked and not player.cinematic_immune and _hud().visible and Dialogue.holds() == 0 and not Dialogue.is_open() and not paused,
+        "Video Arturo: al terminar vuelven controles, HUD y diálogo")
+    _check(player.global_position.distance_to(isabella_start) < 0.05, "Video Arturo: Isabella sigue en su sitio")
+    if leo_node != null:
+        _check(leo_node.global_position.distance_to(leo_start) < 1.5, "Video Arturo: Leo sigue junto a ella")
+    # Una sola vez: al volver al andén no se repite.
+    SceneLoader.go_to("res://levels/station/waiting_room.tscn", "from_platform")
+    await _seconds(1.0)
+    SceneLoader.go_to(PLATFORM, "from_waiting_room")
+    await _seconds(3.0)
+    d = _arturo_node()
+    _check(d.state == DIRECTOR.State.DONE and not d.history.has(DIRECTOR.State.VIDEO), "Video Arturo: al volver no se repite")
+    DIRECTOR.enabled = false
+    DIRECTOR.video_enabled = false
+
+
+func _arturo_video_abort() -> void:
+    var d := await _platform_video()
+    var t := 0.0
+    while (_video_state(d) == null or _video_state(d).video_pos < 3.0) and t < 30.0:
+        await physics_frame
+        t += 1.0 / 60.0
+    _check(_video_state(d) != null and main.player.controls_locked and root.disable_3d, "Video Arturo abort: a mitad, con controles bloqueados y 3D apagado")
+    main.player.health = 0
+    await _seconds(0.6)
+    _check(d.state == DIRECTOR.State.DONE and _video_state(d) == null and d.actor == null, "Video Arturo abort: la muerte aborta y suelta el video")
+    _check(not root.disable_3d and _hud().visible and Dialogue.holds() == 0 and not paused and not main.player.cinematic_immune and not GameState.has_flag("met:arturo"),
+        "Video Arturo abort: todo restaurado y sin bandera")
+    main.queue_free()
+    await _frames(3)
+    DIRECTOR.video_enabled = true
+    _check(GameState.restore_checkpoint() and not GameState.has_flag("met:arturo"), "Video Arturo abort: el reintento deja la escena pendiente")
+    await _boot_main()
+    d = _arturo_node()
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.VIDEO) and GameState.has_flag("met:arturo"), "Video Arturo abort: tras reintentar el video corre completo")
+    await _seconds(0.5)
+    _check(not main.player.controls_locked and _hud().visible and Dialogue.holds() == 0 and not root.disable_3d, "Video Arturo abort: tras reintentar todo queda libre")
+    DIRECTOR.enabled = false
+    DIRECTOR.video_enabled = false
+
+
+## Respaldo: sin el archivo o con el video que no arranca corre la escena viva de Arturo, completa; con el interruptor apagado también.
+func _arturo_video_fallback() -> void:
+    var d := await _platform_video("res://assets/video/no_existe.ogv")
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.TALKING) and not d.history.has(DIRECTOR.State.VIDEO) and GameState.has_flag("met:arturo"), "Video Arturo respaldo (falta el .ogv): corre la escena viva completa")
+    await _seconds(0.5)
+    _check(not main.player.controls_locked and _hud().visible and Dialogue.holds() == 0 and not root.disable_3d, "Video Arturo respaldo (falta el .ogv): todo queda libre")
+    d = await _platform_video()
+    var t := 0.0
+    while d.state != DIRECTOR.State.VIDEO and t < 15.0:
+        await physics_frame
+        t += 1.0 / 60.0
+    _check(d.state == DIRECTOR.State.VIDEO and _video_state(d) != null, "Video Arturo respaldo (no arranca): empezó por VIDEO")
+    _video_state(d).player.stream = null
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.TALKING) and d._fmv.failed and GameState.has_flag("met:arturo"), "Video Arturo respaldo (no arranca): pasa a la escena viva y la completa")
+    await _seconds(0.5)
+    _check(not main.player.controls_locked and _hud().visible and Dialogue.holds() == 0 and not root.disable_3d, "Video Arturo respaldo (no arranca): todo queda libre")
+    d = await _platform_new(false, false, false)
+    GameState.set_flag(PLATFORM_INTRO)
+    await _run_until(d, DIRECTOR.State.DONE)
+    _check(d.history.has(DIRECTOR.State.TALKING) and not d.history.has(DIRECTOR.State.VIDEO), "Video Arturo: con el interruptor apagado va la escena viva")
+    DIRECTOR.enabled = false
+    DIRECTOR.video_enabled = false
+
+
+## Con el video activo valen las mismas condiciones de no disparo: pistola, corredor antiguo, intro sin terminar.
+func _arturo_video_no_fire() -> void:
+    var d := await _platform_new(false, true, true)
+    GameState.set_flag(PLATFORM_INTRO)
+    await _seconds(2.5)
+    _check(d.state == DIRECTOR.State.DONE and GameState.has_flag("encounter_skipped:arturo") and not d.history.has(DIRECTOR.State.VIDEO) and d.actor == null,
+        "Video Arturo: con found:pistol no corre el video y queda «saltada»")
+    DIRECTOR.enabled = true
+    DIRECTOR.video_enabled = true
+    GameState.new_game()
+    GameState.set_flag("seen:arturo_runs")
+    SceneLoader.go_to(PLATFORM, "start")
+    await _seconds(2.5)
+    d = _arturo_node()
+    _check(d.state == DIRECTOR.State.DONE and not d.history.has(DIRECTOR.State.VIDEO), "Video Arturo: con seen:arturo_runs no corre")
+    d = await _platform_new(true, false, true)   # con la intro hablando no empieza
+    await _seconds(3.0)
+    _check(d.state == DIRECTOR.State.WAITING and not d.history.has(DIRECTOR.State.VIDEO) and _video_state(d) == null, "Video Arturo: no empieza mientras suena la intro")
     DIRECTOR.enabled = false
     DIRECTOR.video_enabled = false
