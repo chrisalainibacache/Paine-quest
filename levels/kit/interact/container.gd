@@ -50,7 +50,6 @@ func interact(_player: Player) -> void:
         return
 
     var amounts: Array[int] = []
-    var totals: Dictionary = {}
     var loaded_items: Array[ItemData] = []
     for index in content_item_ids.size():
         var amount: int = counts[index] if index < counts.size() else 1
@@ -64,19 +63,19 @@ func interact(_player: Player) -> void:
             await Dialogue.say(["No puedo identificar uno de los objetos."])
             return
         loaded_items.append(item)
-        totals[item.id] = int(totals.get(item.id, 0)) + amounts[index]
-    for item_id: String in totals:
-        var item_path := "res://data/items/%s.tres" % item_id
-        var item := load(item_path) as ItemData
-        if item == null or GameState.inventory.space_for(item) < int(totals[item_id]):
-            await Dialogue.say(["No me cabe todo en la mochila. Primero tengo que hacer espacio."])
-            return
+    # Se prueba todo junto en una copia de la mochila: revisar ítem por ítem dejaba pasar
+    # dos objetos distintos con una sola casilla libre y el segundo se perdía.
+    if not _fits_all(loaded_items, amounts):
+        await Dialogue.say(["No me cabe todo en la mochila. Primero tengo que hacer espacio."])
+        return
 
     var found: Array[String] = []
     for index in content_item_ids.size():
         var item: ItemData = loaded_items[index]
         var amount: int = amounts[index]
-        GameState.inventory.add(item, amount)
+        var left: int = GameState.inventory.add(item, amount)
+        if left > 0:
+            push_error("Contenedor %s: no cupieron %d de %s" % [puzzle.id, left, item.id])
         found.append(item.display_name + (" ×%d" % amount if amount > 1 else ""))
 
     if not PuzzleState.mark_container_searched(puzzle.id):
@@ -89,6 +88,16 @@ func interact(_player: Player) -> void:
         for entry: String in found:
             lines.append("— " + entry)
         await Dialogue.say(lines)
+
+
+## ¿Cabe todo el contenido a la vez en la mochila?
+func _fits_all(items: Array[ItemData], amounts: Array[int]) -> bool:
+    var trial := Inventory.new(GameState.inventory.capacity)
+    trial.from_data(GameState.inventory.to_data())
+    for index in items.size():
+        if trial.add(items[index], amounts[index]) > 0:
+            return false
+    return true
 
 
 func _container_lock_id() -> String:
