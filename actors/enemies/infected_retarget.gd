@@ -8,7 +8,8 @@ extends RefCounted
 const SOURCE_SCENE := "res://assets/characters/animations/ual2_zombie.glb"
 ## Clips de los modelos vinish (Z4): su esqueleto de origen es el de los vinish, no el de UAL.
 const VINISH_SCENE := "res://assets/characters/infected/vinish/zombie_woman.glb"
-const VINISH_CLIPS: Array[String] = ["Zombie_Run", "Zombie_Scream", "Zombie_Bite", "Death02", "Zombie_Walk_Shamble"]
+const VINISH_CLIPS: Array[String] = ["Zombie_Run", "Zombie_Scream", "Zombie_Bite", "Death02", "Zombie_Walk_Shamble",
+    "Zombie_Attack", "Zombie_Hit"]
 const FPS := 30.0
 ## Animaciones en las que los brazos del clip original cuelgan hacia ATRÁS (se ven "con las manos cruzadas atrás").
 ## Se les adelanta el brazo: dirección del brazo (x se invierte en el lado derecho) y cuánto del vaivén original se conserva.

@@ -206,11 +206,21 @@ func _clips_and_scream() -> void:
         and clips.clip_for("bite") == "Zombie_Scratch" and clips.clip_for("death_b") == "Death01",
         "clips: sin los clips nuevos, clip_for devuelve el respaldo")
     _check(not clips.can_scream(), "clips: sin clip de grito no hay grito")
+    _check(clips.attack_clip(0.9) == "Zombie_Scratch" and clips.body_hit_clip("Hit_Chest", 0.1) == "Hit_Chest",
+        "clips: sin zarpazo ni golpe de vinish, ataque y reacción usan los de antes")
     library.add_animation("Zombie_Run", Animation.new())
     library.add_animation("Death02", Animation.new())
     _check(clips.clip_for("run") == "Zombie_Run" and clips.clip_for("death_b") == "Death02",
         "clips: con el clip presente, clip_for devuelve el pedido")
     _check(clips.death_clip(0.1) == "Death02" and clips.death_clip(0.9) == "Death01", "clips: la muerte se sortea entre dos variantes")
+    library.add_animation("Zombie_Bite", Animation.new())
+    library.add_animation("Zombie_Attack", Animation.new())
+    library.add_animation("Zombie_Hit", Animation.new())
+    _check(clips.attack_clip(0.1) == "Zombie_Bite" and clips.attack_clip(0.9) == "Zombie_Attack",
+        "clips: el ataque se sortea entre mordida y zarpazo")
+    _check(clips.body_hit_clip("Hit_Chest", 0.1) == "Zombie_Hit" and clips.body_hit_clip("Hit_Chest", 0.9) == "Hit_Chest"
+        and clips.body_hit_clip("Hit_Head", 0.1) == "Hit_Head" and clips.body_hit_clip("Hit_Knockback", 0.1) == "Hit_Knockback",
+        "clips: el tiro al cuerpo alterna Hit_Chest y Zombie_Hit; cabeza y empujón no cambian")
     bare.free()
     # Todos los modelos traen los cuatro clips y las poses de la cadera quedan a su altura.
     var previous := GraphicsSettings.is_modern()
@@ -220,9 +230,9 @@ func _clips_and_scream() -> void:
             var sample := _spawn(type_name)
             await _frames(1)
             var all_present := true
-            for action in ["run", "scream", "bite", "death_b"]:
+            for action in ["run", "scream", "bite", "death_b", "attack_alt", "hit_body"]:
                 all_present = all_present and sample._clips.has_wanted(action)
-            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite y Death02" % [type_name, "moderno" if modern else "retro"])
+            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite, Death02, Attack y Hit" % [type_name, "moderno" if modern else "retro"])
             sample.queue_free()
     GraphicsSettings.set_modern(previous)
     # El rápido corre con Zombie_Run en su ráfaga.

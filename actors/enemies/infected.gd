@@ -394,6 +394,7 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
                 if zone == _hurt.Zone.HEAD:
                     _daze_hold = _hurt.DAZE_TIME
                 _stagger_anim = InfectedGore.reaction(hit_point, global_position.y, damage)  # GORE: reacción según el lugar del impacto
+                _stagger_anim = _clips.body_hit_clip(_stagger_anim, randf())
                 var away := global_position - from_position
                 away.y = 0.0
                 _knock = away.normalized() * (2.2 if _stagger_anim == "Hit_Knockback" else 0.6)
@@ -642,8 +643,8 @@ func _enter(new_state: State) -> void:
                 Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -4.0, 0.15)
         State.ATTACK:
             _attack_landed = false
-            # Mordida con la misma duración que el rasguño: el daño y el enfriamiento no cambian.
-            var bite: String = _clips.clip_for("bite")
+            # Mordida o zarpazo, con la misma duración que el rasguño: el daño y el enfriamiento no cambian.
+            var bite: String = _clips.attack_clip(randf())
             _attack_length = _anim.get_animation("z/Zombie_Scratch").length
             _play(bite, 0.15, _clips.speed_to_last(bite, _attack_length))
         State.THROW:

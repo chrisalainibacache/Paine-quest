@@ -16,7 +16,7 @@ const FALL_PELLETS := 4
 const KNOCK_MIN := 1.5
 const KNOCK_MAX := 5.0
 const FULL_BLAST := 8.0
-const CLIPS: Array[String] = ["Hit_Knockback", "Hit_Chest", "Hit_Head"]
+const CLIPS: Array[String] = ["Hit_Knockback", "Hit_Chest", "Hit_Head", "Zombie_Hit"]
 const CLIP_SCALE_MIN := 0.85
 const CLIP_SCALE_MAX := 1.15
 

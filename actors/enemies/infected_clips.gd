@@ -1,5 +1,5 @@
 extends RefCounted
-## Clips propios de zombi (Z4): carrera, grito, mordida y segunda muerte, con respaldo
+## Clips propios de zombi (Z4): carrera, grito, mordida, segundo ataque, golpe recibido y segunda muerte, con respaldo
 ## si el modelo o la biblioteca no los trae. `clip_for(accion)` nunca devuelve un clip inexistente.
 
 ## Acción -> clip pedido.
@@ -10,6 +10,8 @@ const WANTED := {
     "walk_alt": "Zombie_Walk_Shamble",
     "death_a": "Death01",
     "death_b": "Death02",
+    "attack_alt": "Zombie_Attack",
+    "hit_body": "Zombie_Hit",
 }
 ## Acción -> clip que ya existía y se usa si falta el pedido.
 const FALLBACK := {
@@ -19,6 +21,8 @@ const FALLBACK := {
     "walk_alt": "Zombie_Walk_Fwd",
     "death_a": "Death01",
     "death_b": "Death01",
+    "attack_alt": "Zombie_Scratch",
+    "hit_body": "Hit_Chest",
 }
 ## Metros por segundo que cubre Zombie_Run a velocidad 1 (tools/measure_stride.gd: vinish 1,17 a 1,42).
 const RUN_NATURAL_SPEED := 1.2
@@ -81,3 +85,18 @@ func begin_scream() -> float:
 ## Muerte al azar entre la normal y la variante (`roll` en [0, 1); se pasa para poder probarlo).
 func death_clip(roll: float) -> String:
     return clip_for("death_b" if roll < 0.5 else "death_a")
+
+
+## Ataque al azar entre la mordida y el zarpazo de vinish (`roll` en [0, 1)). Sin el zarpazo, siempre la mordida.
+func attack_clip(roll: float) -> String:
+    if roll >= 0.5 and has_wanted("attack_alt"):
+        return clip_for("attack_alt")
+    return clip_for("bite")
+
+
+## Reacción a un tiro en el cuerpo: la mitad de las veces el golpe de vinish en vez de Hit_Chest.
+## Cabeza y empujón fuerte (`Hit_Head`, `Hit_Knockback`) no cambian.
+func body_hit_clip(reaction: String, roll: float) -> String:
+    if reaction == "Hit_Chest" and roll < 0.5:
+        return clip_for("hit_body")
+    return reaction
