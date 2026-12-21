@@ -31,7 +31,7 @@ const THROW_KEYS := [
     [1.00, Vector3(-0.25, -0.55, 0.80), Vector3(-0.05, -0.30, 0.95)],
 ]
 
-## Reposo de cada esqueleto fuente (por escena): {bones: nombre -> {parent, local, global}, order, frame, hips_y}.
+## Reposo de cada esqueleto fuente (por escena): {bones: nombre -> {parent, local, global}, order, frame}.
 static var _sources: Dictionary = {}
 
 
@@ -42,9 +42,7 @@ static func _load_source(path: String) -> Dictionary:
     var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
     var bones: Dictionary = {}
     var order: Array[String] = []
-    var hips := skeleton.find_bone("Hips")
-    var info := {"bones": bones, "order": order, "frame": _frame_of(skeleton, scene),
-        "hips_y": skeleton.get_bone_rest(hips).origin.y if hips >= 0 else 0.0}
+    var info := {"bones": bones, "order": order, "frame": _frame_of(skeleton, scene)}
     for i in skeleton.get_bone_count():
         var bone_name := skeleton.get_bone_name(i)
         var parent := skeleton.get_bone_parent(i)
@@ -81,27 +79,16 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
         throw.loop_mode = Animation.LOOP_NONE
         throw.length = THROW_LENGTH
         library.add_animation("Zombie_Throw", throw)
-    var hips := skeleton.find_bone("Hips")
     for anim_name: StringName in library.get_animation_list():
         var vinish := String(anim_name) in VINISH_CLIPS
         var source := _load_source(VINISH_SCENE if vinish else SOURCE_SCENE)
         # Giro que lleva del espacio del esqueleto fuente al del destino.
         var to_target_q := (target_frame.inverse() * (source["frame"] as Basis)).get_rotation_quaternion()
         var animation := library.get_animation(anim_name)
+        # La pista de posición de la cadera viene normalizada por la altura de la cadera (el esqueleto la multiplica por su
+        # `motion_scale`), así que vale igual para cualquier modelo: no se corrige. Sumarle la diferencia de alturas en metros
+        # dejaba a los modelos altos en el aire (el brute, ~25 cm, con todos los clips vinish).
         _convert(anim_name, animation, skeleton, target_rest, to_target_q, skeleton_path, source)
-        if vinish and hips >= 0:
-            _shift_hips(animation, skeleton.get_bone_rest(hips).origin.y - float(source["hips_y"]))
-
-
-## Los clips vinish traen la cadera a otra altura que este modelo: se corrige la pista de posición.
-static func _shift_hips(animation: Animation, dy: float) -> void:
-    for t in animation.get_track_count():
-        if animation.track_get_type(t) != Animation.TYPE_POSITION_3D or animation.track_get_path(t).get_subname_count() == 0:
-            continue
-        if String(animation.track_get_path(t).get_subname(0)) != "Hips":
-            continue
-        for k in animation.track_get_key_count(t):
-            animation.track_set_key_value(t, k, (animation.track_get_key_value(t, k) as Vector3) + Vector3(0.0, dy, 0.0))
 
 
 static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, src: Dictionary) -> void:
