@@ -379,6 +379,12 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 - Al entrar Isabella en una `CameraZone`, esa cámara pasa a ser la actual (corte seco).
 - Opcional por zona: cámara que **sigue** a Isabella solo sobre un riel (pasillos largos).
 - La cámara nunca la controla el jugador. FOV 50–60, a 3–6 m de Isabella.
+- **Cámara estable (pedido de Chris, 21-12: "la cámara cambia mucho"):** el planificador elegía cada cámara por separado y en
+  los capítulos 1 y 2 había 30 cortes de 75 que daban vuelta la imagen (contraplano). Las salas en `STABLE_ROOMS` de
+  `tools/plan_cameras.gd` usan otra regla: todas sus cámaras miran hacia el mismo lado (±35°), van a 3,7 m o más con picado
+  de 25° a 62° y la sala se reparte en pocas zonas; un recodo que no se ve desde ahí usa una dirección de reserva a 90° como
+  máximo, nunca un contraplano. Prueba: Tren descarrilado (4 cámaras, 3 mirando al oeste y la de la puerta al sur). Costo:
+  Isabella se pierde en 13,8 % de los puntos (antes 1,9 %; el CI acepta 15 %) y hay que volver a renderizar los fondos.
 
 ## 4. Controles (táctil)
 
