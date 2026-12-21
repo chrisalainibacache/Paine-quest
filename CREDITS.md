@@ -17,7 +17,7 @@
 - Infectado con polera y jeans (modo Moderno): **"Zombie" de Pixelhouse**
   (https://pixelhouse.com.ar), licencia CC-BY 3.0 —
   https://opengameart.org/content/zombie
-- Infectados de realismo medio (modo Moderno): **"Zombie Nurse", "Zombie Soldier", "Zombie Brute", "Zombie Office Worker",
+- Infectados de realismo medio (modo Moderno): **"Zombie Nurse", "Zombie Soldier", "Zombie Office Worker",
   "Zombie Prisoner" y "Zombie Woman" de vinish.dev** (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 —
   https://creativecommons.org/licenses/by/4.0/ (mallas simplificadas y texturas reducidas a 512 px por nosotros).
 - Carabinero del cadáver de la bodega: **"Soldier" de grab3d.com**, CC0 — https://grab3d.com/models/characters/soldier/

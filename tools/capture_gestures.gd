@@ -76,7 +76,7 @@ func _make_model(who: String, holder: Node3D) -> Node3D:
     var model: Node3D
     var ap := AnimationPlayer.new()
     match who:
-        "woman", "office_worker", "nurse", "prisoner", "soldier", "brute":
+        "woman", "office_worker", "nurse", "prisoner", "soldier":
             model = (load("res://assets/characters/infected/vinish/zombie_%s.glb" % who) as PackedScene).instantiate()
         "ignacia":
             model = (load("res://assets/characters/ignacia/ignacia.glb") as PackedScene).instantiate()

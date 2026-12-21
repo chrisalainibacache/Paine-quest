@@ -10,8 +10,8 @@ const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const CLIPS := ["Idle", "Walk", "Jog_Fwd"]
 ## Velocidad natural de cada clip (m/s, medida con tools/measure_stride.gd -- ual:<modelo> Walk Jog_Fwd): con speed_scale = velocidad / natural
 ## los pies no patinan.
-const WALK_NATURAL := {"woman": 0.73, "nurse": 0.74, "office_worker": 0.77, "prisoner": 0.78, "soldier": 0.79, "brute": 0.90}
-const JOG_NATURAL := {"woman": 2.16, "nurse": 2.19, "office_worker": 2.25, "prisoner": 2.29, "soldier": 2.32, "brute": 2.65}
+const WALK_NATURAL := {"woman": 0.73, "nurse": 0.74, "office_worker": 0.77, "prisoner": 0.78, "soldier": 0.79}
+const JOG_NATURAL := {"woman": 2.16, "nurse": 2.19, "office_worker": 2.25, "prisoner": 2.29, "soldier": 2.32}
 const TURN_RATE := 5.0   # rad/s al doblar una esquina del recorrido
 const TURN_FIRST := 0.9   # rad: si debe girar más que esto, se detiene y gira antes de avanzar
 const FACE_RATE := PI    # rad/s al girarse hacia alguien
