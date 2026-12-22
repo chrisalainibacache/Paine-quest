@@ -73,8 +73,8 @@ func _bodies() -> void:
                     var at := skeleton.get_bone_global_pose(skeleton.find_bone(feet[k])).origin
                     if before.size() <= k:
                         before.append(at)
-                    elif scene_name == "tope" and ((t > 6.9 and t < 8.4) or (t > 16.5 and t < 19.2)):
-                        before[k] = at   # ella retrocede y vuelve a acercarse mientras solo se le ve la cara
+                    elif scene_name == "tope" and ((t > 6.9 and t < 8.4) or (t > 16.5 and t < 19.5)):
+                        before[k] = at   # ella retrocede y vuelve a acercarse mientras se le ve de la cintura para arriba (los pies salen recién a los 22,4 s)
                     slide = maxf(slide, before[k].distance_to(at))
             _check(slide < 0.03, "%s, %s: los pies no patinan (%.3f m)" % [scene_name, who, slide])
     cast.call("rest", &"salinas_lista", &"objetos_lista", 0.0)

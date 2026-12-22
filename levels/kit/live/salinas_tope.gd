@@ -24,7 +24,7 @@ func _write() -> void:
         # 2. La cuña salta y la rueda parte; las botas de él, al fondo.
         {"at": 2.7, "pos": Vector3(6.55, 0.42, -0.35), "to_pos": Vector3(6.35, 0.42, -0.30), "look": Vector3(4.6, 0.42, 1.0), "fov": 46.0, "key": [Vector3(5.0, 0.9, -0.4), WARM, 1.0], "rim": [Vector3(3.2, 0.9, 0.2), WARM, 0.8], "shake": 0.9},
         # 3. Ella lo ve antes que él.
-        {"at": 4.2, "pos": Vector3(2.0, 1.52, 0.80), "to_pos": Vector3(1.85, 1.52, 0.86), "look": Vector3(0.05, 0.0, 0.0), "follow": &"isabella", "fov": 34.0, "to_fov": 30.0, "shake": 1.2, "key": her_key, "rim": her_rim},
+        {"at": 4.2, "pos": Vector3(1.88, 1.52, 0.58), "to_pos": Vector3(1.74, 1.52, 0.66), "look": Vector3(0.05, 0.0, 0.0), "follow": &"isabella", "fov": 34.0, "to_fov": 30.0, "shake": 1.2, "key": her_key, "rim": her_rim},
         # 4. Él se da vuelta y el vagón ya está encima.
         {"at": 5.7, "pos": Vector3(1.55, 1.52, -0.35), "to_pos": Vector3(1.65, 1.50, -0.20), "look": Vector3(2.95, 1.42, 1.15), "fov": 48.0, "shake": 1.4, "key": [Vector3(1.9, 1.95, -0.2), WARM, 0.9], "rim": [Vector3(3.3, 2.4, 0.0), COLD, 1.6]},
         # 5. El golpe, de lado: el vagón lo parte por la cintura contra el tablón.
@@ -85,7 +85,7 @@ func _hit(sound: String, at: Vector3, db: float, strength: float) -> void:
 
 ## Una sola vibración del celular: nadie contesta.
 func _phone() -> void:
-    Sfx.play("phone_buzz", null, -4.0, 0.0)
+    Sfx.play("phone_buzz", null, -13.0, 0.0)
     Input.vibrate_handheld(350)
 
 

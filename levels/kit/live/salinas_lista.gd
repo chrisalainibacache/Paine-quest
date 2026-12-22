@@ -13,7 +13,7 @@ func _write() -> void:
             "key": [Vector3(0.6, 2.6, -0.4), WARM, 0.35]},
         {"at": 4.0, "pos": Vector3(1.32, 1.36, 0.78), "to_pos": Vector3(1.38, 1.37, 0.82), "look": Vector3(-0.05, 0.07, 0.02), "follow": &"salinas", "fov": 31.0,
             "key": [Vector3(1.0, 1.75, 0.35), WARM, 0.8], "rim": [Vector3(3.2, 2.1, 0.5), COLD, 0.84]},
-        {"at": 7.0, "pos": Vector3(2.2, 1.45, 0.62), "to_pos": Vector3(2.12, 1.46, 0.66), "look": Vector3(0.05, 0.03, 0.0), "follow": &"isabella", "fov": 30.0,
+        {"at": 7.0, "pos": Vector3(1.78, 1.45, 0.24), "to_pos": Vector3(1.74, 1.46, 0.30), "look": Vector3(0.05, 0.03, 0.0), "follow": &"isabella", "fov": 30.0,
             "key": [Vector3(1.9, 1.9, 0.5), WARM, 0.9], "rim": [Vector3(0.1, 2.1, 0.7), COLD, 0.72]},
         {"at": 10.0, "pos": Vector3(1.2, 1.42, 0.98), "to_pos": Vector3(1.42, 1.43, 1.02), "look": Vector3(-0.03, 0.05, 0.0), "follow": &"salinas", "fov": 30.0, "to_fov": 25.0,
             "key": [Vector3(1.1, 1.8, 0.45), WARM, 0.8], "rim": [Vector3(3.3, 2.0, 0.4), COLD, 0.90]},
