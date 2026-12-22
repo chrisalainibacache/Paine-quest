@@ -137,11 +137,11 @@ static func mark_checkpoint() -> void:
 static func restore_checkpoint() -> bool:
     if run_checkpoint.is_empty():
         return false
-    # Lo ya visto (apertura, cinemáticas, intros) no se repite al reintentar: el video
-    # de apertura dejaba la pantalla negra y los controles bloqueados ~10 s.
+    # Lo ya visto completo (apertura, cinemáticas, intros, escenas con personas) no se repite al reintentar:
+    # el video de apertura dejaba la pantalla negra y los controles bloqueados ~10 s, y el de Arturo dura otros 10.
     var seen: Array[String] = []
     for flag: String in flags:
-        if flag != "cinematic:intro_pending" and (flag.begins_with("cinematic:") or flag.begins_with("intro:")):
+        if flag != "cinematic:intro_pending" and (flag.begins_with("cinematic:") or flag.begins_with("intro:") or flag.begins_with("met:")):
             seen.append(flag)
     from_data(run_checkpoint)
     flags.erase("cinematic:intro_pending")
@@ -180,6 +180,10 @@ static func from_data(data: Dictionary) -> void:
     for path: String in data.get("documents", []):
         documents.append(path)
     flags = (data.get("flags", {}) as Dictionary).duplicate()
+    # Partidas de antes del 22-12: la llave del maquinista abría la reja del paso; ahora abre el galpón.
+    if flags.has("unlocked:underpass_gate"):
+        flags["unlocked:shed_gate"] = true
+        flags["one_way_open:underpass_gate"] = true
     progress_revision = 0
     health = int(data.get("health", 100))
     clip = int(data.get("clip", 0))
