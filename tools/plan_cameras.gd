@@ -53,6 +53,17 @@ const STABLE_MAX_PITCH := 62.0
 ## Giro máximo (grados) entre una cámara y la dirección de la sala: entre dos cámaras vecinas, a lo más el doble.
 const STABLE_MAX_TURN := 35.0
 const STABLE_LAST_TURN := 90.0
+## Parches de rincón: hasta cuántos por nivel, con cuántos puntos malos como mínimo y cuánto margen (m) alrededor.
+const STABLE_MAX_PATCHES := 2
+const STABLE_PATCH_MIN_POINTS := 6
+const STABLE_PATCH_MARGIN := 0.5
+## Salas donde un rincón sin salida solo se ve mirando al revés y Chris aceptó ese contraplano solo ahí (22-12: Tren descarrilado,
+## el tramo este donde se examinan la cabina y el vagón del túnel).
+const STABLE_REVERSE_PATCH_ROOMS := ["derailed_train"]
+## Un rincón entre muros altos se ve mejor casi desde arriba.
+const STABLE_PATCH_MAX_PITCH := 75.0
+## El parche se acepta con menos cobertura propia: igual se queda solo si deja menos puntos malos que antes.
+const STABLE_PATCH_MIN_COVERAGE := 0.5
 ## Desde arriba y en una sola dirección no todo cabe igual de bien: se acepta un poco menos de cuadro y de cobertura por cámara.
 const STABLE_MIN_FRAME := 0.85
 const STABLE_MIN_COVERAGE := 0.7
@@ -96,6 +107,11 @@ var _stable_main := Vector2.ZERO
 var _stable_alt := Vector2.ZERO
 var _stable_min_height := STABLE_MIN_HEIGHT
 var _stable_turn := STABLE_MAX_TURN
+## Direcciones de los parches ya puestos: uno nuevo no puede girar más de 90° respecto de ellos (nada de rincones enfrentados).
+var _patch_dirs: Array = []
+## Picado máximo de la búsqueda en curso (los parches de rincón pueden mirar más desde arriba).
+var _max_pitch := MAX_PITCH
+var _reverse_patch := false
 var _stable_min_pitch := STABLE_MIN_PITCH
 
 
@@ -106,6 +122,7 @@ func _plan_room(path: String) -> Array:
     _stable_dir = _stable_main
     _stable_min_height = float(dirs[2]) if dirs.size() > 2 else STABLE_MIN_HEIGHT
     _stable_min_pitch = float(dirs[3]) if dirs.size() > 3 else STABLE_MIN_PITCH
+    _reverse_patch = STABLE_REVERSE_PATCH_ROOMS.has(path.get_file().get_basename())
     var room := (load(path) as PackedScene).instantiate() as Room
     root.add_child(room)
     for i in 4:
@@ -151,6 +168,8 @@ func _plan_room(path: String) -> Array:
                 z["zone_center"] = [z["zone_center"][0], 1.35, z["zone_center"][2]]
                 z["zone_size"] = [z["zone_size"][0], 3.3, z["zone_size"][2]]
             best_plan.append(z)
+        if _stable_main != Vector2.ZERO:
+            best_plan.append_array(_corner_patches(space, points, plan, area_of(points)))
     print("%s: %d cámaras (%.0f s)" % [path.get_file().get_basename(), best_plan.size(), (Time.get_ticks_msec() - started) / 1000.0])
     room.free()
     await physics_frame
@@ -284,12 +303,18 @@ func _best_camera(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
                 for h: float in HEIGHTS:
                     var pos := Vector3(x, h, z)
                     var pitch := rad_to_deg(atan2(h - target.y, flat))
-                    if pitch < 8.0 or pitch > MAX_PITCH:
+                    if pitch < 8.0 or pitch > _max_pitch:
                         continue
                     if _stable_dir != Vector2.ZERO:
                         var look := Vector2(target.x - x, target.z - z).normalized()
-                        if h < _stable_min_height or pitch < _stable_min_pitch or pitch > STABLE_MAX_PITCH \
+                        if h < _stable_min_height or pitch < _stable_min_pitch or pitch > maxf(STABLE_MAX_PITCH, _max_pitch) \
                                 or absf(rad_to_deg(look.angle_to(_stable_dir))) > _stable_turn:
+                            continue
+                        var clash := false
+                        for d: Vector2 in _patch_dirs:
+                            if absf(rad_to_deg(look.angle_to(d))) > STABLE_LAST_TURN:
+                                clash = true
+                        if clash:
                             continue
                     if not _free_space(space, pos, sphere):
                         continue
@@ -318,7 +343,10 @@ func _best_camera(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
                             var seen := Check.frame_problem(xf, fov, d) == "" and Check.frame_problem(xf, fov, d + Vector3.UP * 1.3) == "" \
                                 and not Check.occluded(space, pos, d)
                             score += DOOR_WEIGHT if seen else -DOOR_WEIGHT
-                        if coverage >= (STABLE_MIN_COVERAGE if _stable_dir != Vector2.ZERO else 0.8):
+                        var min_cov := STABLE_MIN_COVERAGE if _stable_dir != Vector2.ZERO else 0.8
+                        if _max_pitch > MAX_PITCH:
+                            min_cov = STABLE_PATCH_MIN_COVERAGE
+                        if coverage >= min_cov:
                             candidates.append([score, pos, fov, coverage])
             z += CELL
         x += CELL
@@ -352,6 +380,114 @@ func _free_space(space: PhysicsDirectSpaceState3D, pos: Vector3, sphere: SphereS
     var up := PhysicsRayQueryParameters3D.create(pos, pos + Vector3.UP * 0.3)
     up.collision_mask = Check.SIGHT_MASK
     return space.intersect_ray(up).is_empty()
+
+
+func area_of(points: Array) -> Rect2:
+    return _points_rect(points)
+
+
+## ¿Se ve bien Isabella en p? Igual que tools/audit_cameras.gd: mandan las zonas de mayor prioridad que contienen el punto
+## y todas tienen que verla bien.
+func _point_ok(space: PhysicsDirectSpaceState3D, plan: Array, p: Vector3) -> bool:
+    var top := -999
+    var inside: Array = []
+    for z: Dictionary in plan:
+        var c: Array = z["zone_center"]
+        var sz: Array = z["zone_size"]
+        if absf(p.x - c[0]) <= sz[0] * 0.5 and absf(p.z - c[2]) <= sz[2] * 0.5:
+            inside.append(z)
+            top = maxi(top, int(z.get("priority", 0)))
+    if inside.is_empty():
+        return true
+    for z: Dictionary in inside:
+        if int(z.get("priority", 0)) != top:
+            continue
+        var pos := Vector3(z["cam_pos"][0], z["cam_pos"][1], z["cam_pos"][2])
+        var tgt := Vector3(z["target"][0], z["target"][1], z["target"][2])
+        if Check.problem(space, Transform3D(Basis.looking_at(tgt - pos, Vector3.UP), pos), z["fov"], p) != "":
+            return false
+    return true
+
+
+## Rincones sin salida (el muro justo detrás de la dirección común): donde las cámaras del reparto pierden a Isabella se pone
+## una zona chica con más prioridad y su propia cámara, a 90° o menos de la dirección de la sala. Se queda solo si la ve mejor.
+func _corner_patches(space: PhysicsDirectSpaceState3D, points: Array, plan: Array, area: Rect2) -> Array:
+    var patches: Array = []
+    _patch_dirs = []
+    var base_priority := 1 if _level_high else 0
+    var index := plan.size() + 1
+    for round in STABLE_MAX_PATCHES:
+        var all_zones := plan + patches
+        var bad: Array = []
+        for p: Vector3 in points:
+            if not _point_ok(space, all_zones, p):
+                bad.append(p)
+        if bad.size() < STABLE_PATCH_MIN_POINTS:
+            break
+        # El grupo más grande de puntos malos vecinos.
+        var cluster := _largest_cluster(bad)
+        if cluster.size() < STABLE_PATCH_MIN_POINTS:
+            break
+        var box := _points_rect(cluster).grow(STABLE_PATCH_MARGIN)
+        var inside: Array = []
+        for p: Vector3 in points:
+            if box.has_point(Vector2(p.x, p.z)) or Vector2(p.x, p.z).distance_to(box.get_center()) < 0.01:
+                inside.append(p)
+        _stable_turn = 180.0 if _reverse_patch else STABLE_LAST_TURN
+        _max_pitch = STABLE_PATCH_MAX_PITCH
+        var cam := _best_camera(space, inside, area)
+        _stable_turn = STABLE_MAX_TURN
+        _max_pitch = MAX_PITCH
+        if cam["coverage"] < 0.0:
+            print("  rincón: %d puntos malos sin cámara posible" % cluster.size())
+            break
+        var level_zone: Dictionary = plan[0]
+        cam["name"] = ("Hi%d" if _level_high else "Cam%d") % index
+        cam["zone_center"] = [box.get_center().x, level_zone["zone_center"][1], box.get_center().y]
+        cam["zone_size"] = [box.size.x, level_zone["zone_size"][1], box.size.y]
+        cam["priority"] = base_priority + 2
+        cam["points"] = inside.size()
+        var good := 0
+        var bad_before := 0
+        var pos := Vector3(cam["cam_pos"][0], cam["cam_pos"][1], cam["cam_pos"][2])
+        var tgt := Vector3(cam["target"][0], cam["target"][1], cam["target"][2])
+        var xf := Transform3D(Basis.looking_at(tgt - pos, Vector3.UP), pos)
+        for p: Vector3 in inside:
+            if Check.problem(space, xf, cam["fov"], p) == "":
+                good += 1
+            if not _point_ok(space, all_zones, p):
+                bad_before += 1
+        cam["coverage"] = float(good) / maxf(inside.size(), 1)
+        var bad_after := inside.size() - good
+        print("  rincón %s: %d puntos, malos %d -> %d" % [cam["name"], inside.size(), bad_before, bad_after])
+        if bad_after >= bad_before:
+            break
+        patches.append(cam)
+        _patch_dirs.append(Vector2(tgt.x - pos.x, tgt.z - pos.z).normalized())
+        index += 1
+    _patch_dirs = []
+    return patches
+
+
+func _largest_cluster(pts: Array) -> Array:
+    var left := pts.duplicate()
+    var best: Array = []
+    while not left.is_empty():
+        var group: Array = [left.pop_back()]
+        var i := 0
+        while i < group.size():
+            var a: Vector3 = group[i]
+            var j := left.size() - 1
+            while j >= 0:
+                var b: Vector3 = left[j]
+                if Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z)) <= 0.6:
+                    group.append(b)
+                    left.remove_at(j)
+                j -= 1
+            i += 1
+        if group.size() > best.size():
+            best = group
+    return best
 
 
 ## Cuántos puntos de aparición no se ven bien desde la cámara de alguna zona que los contenga.
