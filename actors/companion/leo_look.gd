@@ -5,6 +5,7 @@ extends RefCounted
 const FUR_SHADER := preload("res://shaders/leo_fur.gdshader")
 const SHELL_SHADER := preload("res://shaders/leo_fur_shell.gdshader")
 const EYE_SHADER := preload("res://shaders/leo_eye.gdshader")
+const WHISKER_SHADER := preload("res://shaders/leo_whisker.gdshader")
 ## Capas de pelo sobre la malla (0 = solo el sombreado base). Cuestan una pasada de 1.600 vértices cada una.
 const SHELLS := 4
 const HEAD_BONE := "Bone_003"
@@ -13,7 +14,10 @@ const EYE_POINTS := [Vector3(0.278, 0.024, 0.296), Vector3(0.278, -0.024, 0.296)
 const EYE_RADIUS := 0.0085
 ## Raíz de los bigotes (espacio del esqueleto) y su largo.
 const WHISKER_ROOT := Vector3(0.322, 0.017, 0.268)
-const WHISKER_LENGTH := 0.085
+const WHISKER_LENGTH := 0.038
+## Medio grosor real de un bigote en la raíz (m); el sombreador lo afina hacia la punta.
+const WHISKER_HALF_WIDTH := 0.00028
+const WHISKER_SEGMENTS := 4
 
 
 ## Reemplaza los materiales planos de «Fur» y «WhiteFur» por el pelaje con capas.
@@ -94,44 +98,47 @@ static func add_eyes(skeleton: Skeleton3D) -> ShaderMaterial:
     return material
 
 
-## Tres bigotes finos por lado (líneas de 1 píxel, ligeramente curvas hacia abajo).
+## Tres bigotes finos por lado, curvos hacia abajo. Son cintas que miran a la cámara: no bajan de un
+## píxel de ancho, pero se transparentan en la misma proporción, así de lejos se borran sin parpadear.
 static func add_whiskers(skeleton: Skeleton3D) -> void:
     var head := skeleton.find_bone(HEAD_BONE)
     if head < 0:
         return
     var attachment := _attachment(skeleton, "Whiskers")
-    var head_rest := skeleton.get_bone_global_rest(head)
-    var inverse := head_rest.affine_inverse()
+    var inverse := skeleton.get_bone_global_rest(head).affine_inverse()
     var vertices := PackedVector3Array()
-    var colors := PackedColorArray()
-    var spreads := [-0.28, 0.0, 0.28]
-    for side in [1.0, -1.0]:
+    var tangents := PackedVector3Array()
+    var uvs := PackedVector2Array()
+    var indices := PackedInt32Array()
+    for side: float in [1.0, -1.0]:
         for k in 3:
-            var spread: float = spreads[k]
-            var root := WHISKER_ROOT + Vector3(0, 0.0, 0.0)
-            root.y *= side
-            root.z += (1 - k) * 0.006
-            var previous := root
-            for seg in 3:
-                var u := float(seg + 1) / 3.0
-                var dir := Vector3(0.45, side * (0.9 + 0.4 * spread), spread * 0.45 - 0.55 * u * u).normalized()
-                var point := root + dir * WHISKER_LENGTH * u + Vector3(0, 0, -0.012 * u * u)
-                vertices.append(inverse * previous)
-                vertices.append(inverse * point)
-                var fade := 1.0 - 0.6 * u
-                colors.append(Color(0.92, 0.92, 0.9, 0.85 * fade))
-                colors.append(Color(0.92, 0.92, 0.9, 0.85 * (fade - 0.2)))
-                previous = point
+            var spread: float = [-0.28, 0.0, 0.28][k]
+            var root := WHISKER_ROOT * Vector3(1, side, 1) + Vector3(0, 0, (1 - k) * 0.006)
+            var points := PackedVector3Array()
+            for i in WHISKER_SEGMENTS + 1:
+                var u := float(i) / WHISKER_SEGMENTS
+                var dir := Vector3(0.1, side * (0.9 + 0.4 * spread), spread * 0.45 - 0.4 * u * u).normalized()
+                points.append(inverse * (root + dir * WHISKER_LENGTH * u))
+            for i in points.size():
+                var along := points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]
+                var base := vertices.size()
+                for edge: float in [-1.0, 1.0]:
+                    vertices.append(points[i])
+                    tangents.append(along.normalized())
+                    uvs.append(Vector2(float(i) / WHISKER_SEGMENTS, edge))
+                if i > 0:
+                    indices.append_array([base - 2, base - 1, base, base - 1, base + 1, base])
     var arrays := []
     arrays.resize(Mesh.ARRAY_MAX)
     arrays[Mesh.ARRAY_VERTEX] = vertices
-    arrays[Mesh.ARRAY_COLOR] = colors
+    arrays[Mesh.ARRAY_NORMAL] = tangents
+    arrays[Mesh.ARRAY_TEX_UV] = uvs
+    arrays[Mesh.ARRAY_INDEX] = indices
     var mesh := ArrayMesh.new()
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
-    var material := StandardMaterial3D.new()
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    material.vertex_color_use_as_albedo = true
-    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+    var material := ShaderMaterial.new()
+    material.shader = WHISKER_SHADER
+    material.set_shader_parameter("half_width", WHISKER_HALF_WIDTH)
     mesh.surface_set_material(0, material)
     var whiskers := MeshInstance3D.new()
     whiskers.mesh = mesh

@@ -100,7 +100,7 @@ escribe con ese cariño.
 - **Aspecto y movimiento (S8, pedido de Chris: «que se vea más real»):** modelo en metros reales (antes
   armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris plomo liso (sin rayas, decisión de Chris) procedural con
   pecho y patas blancos (`shaders/leo_fur*.gdshader`) y 4 capas de pelo corto, ojos con iris verde y pupila
-  vertical que se dilata con poca luz o alerta, 3 bigotes por lado. Animaciones propias horneadas con
+  vertical que se dilata con poca luz o alerta, 3 bigotes finos y cortos por lado, que de lejos se desvanecen. Animaciones propias horneadas con
   `tools/bake_leo_animations.gd` (`leo_animations.res`): caminar, trotar, galopar (patas traseras juntas,
   espalda que se estira), sentarse, echarse (tras 25 s quieta), bufido (lomo arqueado, cola erizada) y
   acicalarse (sentada, cada 9–16 s). Velocidades de marcha 0,6 / 1,3 / 3,2 m/s = velocidad natural de cada
