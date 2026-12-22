@@ -5,7 +5,7 @@ T = "res://levels/tracks/%s.tscn"
 # Vía norte: Isabella y Leo bajaron del andén sur y siguen por la vía. Al fondo,
 # un vagón volcado cruza la vía y hay fuego: el tren de las 6:30.
 # Lo que piensa Isabella al empezar el capítulo 2.
-INTRO = ['Pasada la medianoche. La vía, hacia el norte.', 'Adelante, humo y un resplandor rojo. El tren de las 6:30.', 'Sin señal. Lo último de Paz: «No vengas a la estación.»', 'Isabella: «Aguanta, Paz. Ya vamos.»', 'Leo: Yo voy adelante. Siempre te he llevado yo.']
+INTRO = ['Detrás, el túnel se vino abajo.', 'Pasada la medianoche. La vía, hacia el norte.', 'Adelante, humo y un resplandor rojo. El tren de las 6:30.', 'Sin señal. Lo último de Paz: «No vengas a la estación.»', 'Isabella: «Aguanta, Paz. Ya vamos.»', 'Leo: Yo voy adelante. Siempre te he llevado yo.']
 k = Kit("TrackNorth", "Vía norte", intro=INTRO, ambience="tracks_night", cinematic="res://levels/cinematics/creature_door.tscn")
 night(k)
 X0, X1, Z0, Z1 = -9.0, 9.0, -5.2, 3.5   # trinchera más ancha al norte: cabe el ramal con el vagón
@@ -51,6 +51,9 @@ def tunnel_collapse(k, prefix="WestCollapse"):
 
 
 tunnel_collapse(k)
+# Retumbo la primera vez: golpe grave y polvo que sale por la boca, justo antes de la intro.
+k.s.node("CollapseRumble", "Node3D", "Interactables", position=v3((-9.4, 1.2, 0.0)),
+         script=k.s.res("res://levels/kit/intro_rumble.gd", "Script"))
 mouth_debris(k, X1, 0.0, -1, "EastMouth", solid=True)   # L4: algo visible explica el bloqueo
 # Puerta de servicio de la trinchera (muro sur): el personal la usaba para rodear el desvío. Es el paso que sigue.
 DX = 7.0

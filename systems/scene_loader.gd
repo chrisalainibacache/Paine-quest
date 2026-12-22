@@ -214,8 +214,16 @@ func _play_intro() -> void:
     var flag := "intro:" + GameState.room_path
     if not room.intro_lines.is_empty() and not GameState.has_flag(flag):
         GameState.set_flag(flag)
+        await _play_intro_rumbles()
         await Dialogue.say(Array(room.intro_lines))
     await _play_story_beat()
+
+
+## Retumbos de la sala (levels/kit/intro_rumble.gd): suenan antes de la primera intro, una sola vez.
+func _play_intro_rumbles() -> void:
+    for node in get_tree().get_nodes_in_group("intro_rumbles"):
+        if room.is_ancestor_of(node) and node.has_method("play"):
+            await node.play()
 
 
 ## Después de la intro suena a lo más una pieza de historia por entrada (la primera que cumpla las condiciones).

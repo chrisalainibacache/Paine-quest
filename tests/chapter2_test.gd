@@ -48,6 +48,11 @@ func _no_puzzles() -> void:
     var north := _room("track_north")
     _check(north.get_node_or_null("Interactables/TunnelFire") != null and north.get_node("Interactables/TunnelFire").get_script() == null,
         "el fuego del túnel norte arde siempre")
+    var rumble: Node3D = north.get_node_or_null("Interactables/CollapseRumble")
+    _check(rumble != null and rumble.has_method("play") and rumble.position.x < -9.0,
+        "el derrumbe del túnel oeste retumba junto a su boca")
+    _check(not north.intro_lines.is_empty() and north.intro_lines[0] == "Detrás, el túnel se vino abajo.",
+        "la intro de la vía norte abre con el derrumbe")
     north.free()
     var shed := _room("galpon_carga")
     var stock: Interactable = shed.get_node("Interactables/CargoStock")
