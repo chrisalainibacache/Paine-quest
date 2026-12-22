@@ -81,6 +81,9 @@ size = Vector3(6.4375, 3.3, 4.375)
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
 size = Vector3(6.4375, 3.3, 4.375)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(2.25, 3.3, 3)
+
 [node name="DerailedTrain" type="Node3D"]
 script = ExtResource("1_room")
 room_name = "Tren descarrilado"
@@ -892,6 +895,21 @@ shape = SubResource("BoxShape3D_10")
 [node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
 position = Vector3(-1.4187, 4.25, -5.7625)
 rotation = Vector3(-0.7515, 3.0619, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
+[node name="Cam6" type="Area3D" parent="Cameras"]
+position = Vector3(6.625, 1.35, 1)
+script = ExtResource("37_camera_zone")
+camera_priority = 2
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam6"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam6"]
+position = Vector3(-5.325, 4.25, -1.45)
+rotation = Vector3(-0.7583, -1.8491, 0)
 fov = 56
 near = 0.1
 far = 60.0

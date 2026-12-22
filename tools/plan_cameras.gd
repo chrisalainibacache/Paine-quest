@@ -57,6 +57,9 @@ const STABLE_LAST_TURN := 90.0
 const STABLE_MAX_PATCHES := 2
 const STABLE_PATCH_MIN_POINTS := 6
 const STABLE_PATCH_MARGIN := 0.5
+## Salas donde un rincón sin salida solo se ve mirando al revés y Chris aceptó ese contraplano solo ahí (22-12: Tren descarrilado,
+## el tramo este donde se examinan la cabina y el vagón del túnel).
+const STABLE_REVERSE_PATCH_ROOMS := ["derailed_train"]
 ## Un rincón entre muros altos se ve mejor casi desde arriba.
 const STABLE_PATCH_MAX_PITCH := 75.0
 ## El parche se acepta con menos cobertura propia: igual se queda solo si deja menos puntos malos que antes.
@@ -108,6 +111,7 @@ var _stable_turn := STABLE_MAX_TURN
 var _patch_dirs: Array = []
 ## Picado máximo de la búsqueda en curso (los parches de rincón pueden mirar más desde arriba).
 var _max_pitch := MAX_PITCH
+var _reverse_patch := false
 var _stable_min_pitch := STABLE_MIN_PITCH
 
 
@@ -118,6 +122,7 @@ func _plan_room(path: String) -> Array:
     _stable_dir = _stable_main
     _stable_min_height = float(dirs[2]) if dirs.size() > 2 else STABLE_MIN_HEIGHT
     _stable_min_pitch = float(dirs[3]) if dirs.size() > 3 else STABLE_MIN_PITCH
+    _reverse_patch = STABLE_REVERSE_PATCH_ROOMS.has(path.get_file().get_basename())
     var room := (load(path) as PackedScene).instantiate() as Room
     root.add_child(room)
     for i in 4:
@@ -428,7 +433,7 @@ func _corner_patches(space: PhysicsDirectSpaceState3D, points: Array, plan: Arra
         for p: Vector3 in points:
             if box.has_point(Vector2(p.x, p.z)) or Vector2(p.x, p.z).distance_to(box.get_center()) < 0.01:
                 inside.append(p)
-        _stable_turn = STABLE_LAST_TURN
+        _stable_turn = 180.0 if _reverse_patch else STABLE_LAST_TURN
         _max_pitch = STABLE_PATCH_MAX_PITCH
         var cam := _best_camera(space, inside, area)
         _stable_turn = STABLE_MAX_TURN
