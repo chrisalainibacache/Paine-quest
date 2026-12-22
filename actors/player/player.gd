@@ -271,7 +271,7 @@ func quick_turn_progress() -> float:
 
 ## Pose de reposo: con una pistola equipada, la pose armada de RE (arma en la mano); si no, Idle.
 func idle_clip() -> String:
-    if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol" and not cinematic_immune:
+    if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
         return "Pistol_Idle"
     return "Idle"
 

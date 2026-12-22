@@ -166,8 +166,8 @@ func _aim_poses(room: Room) -> void:
     infected.start_state = "lying"
     room.add_child(infected)
     infected.global_position = player.global_position + Vector3(2.5, 0.0, 0.0)
+    infected._lie_hold = 999.0   # que no se levante durante la prueba (antes del primer cuadro de física)
     await _frames(2)
-    infected._lie_hold = 999.0   # que no se levante durante la prueba
     Input.action_press(&"aim")
     await _seconds(0.5)
     _check(player.combat.target == infected, "apunta al infectado tendido")
