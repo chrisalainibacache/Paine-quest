@@ -1,6 +1,6 @@
 extends Control
-## Pantalla de fin de capítulo. Si existe el capítulo siguiente se puede seguir
-## (punto de control: guarda la partida al empezar el capítulo).
+## Pantalla de fin de capítulo. Si existe el capítulo siguiente, la partida queda guardada en su
+## comienzo apenas se abre: volver al título o cerrar la app aquí no pierde el capítulo terminado.
 
 const TITLE_SCENE := "res://ui/title/title_screen.tscn"
 const GAME_SCENE := "res://main.tscn"
@@ -21,7 +21,7 @@ const CHAPTER_STARTS := {
 
 const TEXTS := {
     1: ["FIN DEL CAPÍTULO 1", "La estación",
-        "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\nArriba, las siluetas del andén se dan vuelta. Ya no miran la estación.",
+        "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\nLas siluetas de la vía se dan vuelta. Ya no miran la estación.",
         "Continuará en el Capítulo 2: Las vías"],
     2: ["FIN DEL CAPÍTULO 2", "Las vías",
         "Amanece. Al otro lado del río, el letrero dice BUIN. Nada se mueve.\nLa radio de Jorge se enciende sola. Una voz de hombre, muy cerca:\n«No bajen en Buin.»\n(Estática.) «…Ya los vimos.»",
@@ -57,7 +57,9 @@ func _ready() -> void:
     var minutes := int(GameState.play_time) / 60
     var seconds := int(GameState.play_time) % 60
     $Summary.text = "Tiempo: %d:%02d     Notas encontradas: %d" % [minutes, seconds, GameState.documents.size()]
-    $Buttons/Continue.visible = CHAPTER_STARTS.has(chapter + 1) and chapter < release_last_chapter
+    $Buttons/Continue.visible = _has_next_chapter()
+    if _save_next_chapter():
+        $Summary.text += "     Partida guardada"
     if SUSPENSE.has(chapter):
         _build_suspense(SUSPENSE[chapter])
     $Buttons/Continue.pressed.connect(continue_to_next_chapter)
@@ -119,17 +121,26 @@ func _build_suspense(cfg: Dictionary) -> void:
     $Next.offset_bottom = 560
 
 
-## Empieza el capítulo siguiente y guarda ahí (punto de control).
-func continue_to_next_chapter() -> void:
+func _has_next_chapter() -> bool:
+    return CHAPTER_STARTS.has(chapter + 1) and chapter < release_last_chapter
+
+
+## Deja la partida en la primera sala del capítulo siguiente y la guarda (punto de control).
+func _save_next_chapter() -> bool:
+    if not _has_next_chapter():
+        return false
     var next := chapter + 1
-    if not CHAPTER_STARTS.has(next) or chapter >= release_last_chapter:
-        return
     GameState.room_path = CHAPTER_STARTS[next]
     GameState.spawn_id = "start"
     GameState.use_spawn_transform = false
     GameState.spawn_transform = Transform3D.IDENTITY
     GameState.set_flag("chapter_started:%d" % next)
-    SaveSystem.save_game()
-    # Al cargar se vuelve a la primera sala del capítulo por su punto de inicio.
-    GameState.use_spawn_transform = false
+    return SaveSystem.save_game()
+
+
+## Empieza el capítulo siguiente.
+func continue_to_next_chapter() -> void:
+    if not _has_next_chapter():
+        return
+    _save_next_chapter()   # aunque el teléfono no deje guardar, se puede seguir jugando
     get_tree().change_scene_to_file(GAME_SCENE)
