@@ -21,15 +21,23 @@ static func save_game() -> bool:
 
 
 static func load_game() -> bool:
-    if not has_save():
-        return false
-    var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
-    if not data is Dictionary:
-        push_error("Partida guardada dañada: %s" % save_path)
+    var data := read_data()
+    if data.is_empty():
         return false
     GameState.from_data(data)
     GameState.mark_checkpoint()
     return true
+
+
+## Lee la ranura sin aplicarla (vacío si no hay o está dañada).
+static func read_data() -> Dictionary:
+    if not has_save():
+        return {}
+    var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+    if not data is Dictionary:
+        push_error("Partida guardada dañada: %s" % save_path)
+        return {}
+    return data
 
 
 static func delete_save() -> void:

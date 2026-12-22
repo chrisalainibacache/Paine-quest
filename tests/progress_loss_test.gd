@@ -1,0 +1,112 @@
+extends "res://tests/test_case.gd"
+## Tres casos en que se perdía avance: reintentar tras reanudar la sesión, cajones
+## con dos objetos y una sola casilla libre, y pasar a otra app con un mensaje abierto.
+
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
+const RIFLE_AMMO := preload("res://data/items/ammo_rifle.tres")
+const AMMO_9MM := preload("res://data/items/ammo_9mm.tres")
+const HANDROLL := preload("res://data/items/handroll.tres")
+
+
+func _run() -> void:
+    await _start_game("user://test_progress_loss.json")
+    await _retry_after_cold_resume()
+    await _container_with_one_free_slot()
+    await _pause_with_dialogue_open()
+    SESSION_RESUME.clear_session()
+    _finish()
+
+
+## Android mata el proceso y al volver Isabella muere: REINTENTAR no debe empezar de cero.
+func _retry_after_cold_resume() -> void:
+    GameState.set_flag("found:prueba_avance")
+    SaveSystem.save_game()   # máquina de escribir: aquí queda el punto de reintento
+    var saved := SESSION_RESUME.save_session(main.player, main.get_node("InventoryMenu"), main.room)
+    _check(saved, "Sesión: se guarda el snapshot")
+    var session := SESSION_RESUME.load_session()
+    _check(not (session.get("run_checkpoint", {}) as Dictionary).is_empty(),
+        "Sesión: el snapshot lleva el punto de reintento")
+
+    # Proceso nuevo: las variables estáticas vuelven a su valor inicial.
+    GameState.run_checkpoint = {}
+    GameState.inventory.clear()
+    GameState.flags.clear()
+    SESSION_RESUME.restore_game_state(session)
+    _check(not GameState.run_checkpoint.is_empty(), "Sesión: tras reanudar hay punto de reintento")
+    _check(GameState.restore_checkpoint() and GameState.has_flag("found:prueba_avance")
+        and GameState.inventory.has_id("pistol"),
+        "Sesión: REINTENTAR vuelve a la máquina de escribir con la pistola y el avance")
+
+    # Snapshot viejo (sin punto de reintento): se usa la ranura manual.
+    session.erase("run_checkpoint")
+    GameState.run_checkpoint = {}
+    SESSION_RESUME.restore_game_state(session)
+    _check(GameState.run_checkpoint.get("flags", {}).has("found:prueba_avance"),
+        "Sesión: un snapshot viejo usa la máquina de escribir como punto de reintento")
+
+    # Sin ranura manual ni punto guardado: el estado reanudado.
+    SaveSystem.delete_save()
+    GameState.run_checkpoint = {}
+    SESSION_RESUME.restore_game_state(session)
+    _check(GameState.restore_checkpoint() and GameState.inventory.has_id("pistol"),
+        "Sesión: sin máquina de escribir, REINTENTAR vuelve al estado reanudado")
+    SESSION_RESUME.clear_session()
+    await _frames(2)
+
+
+## Cajón de la boletería (balas 9 mm + handroll) con una sola casilla libre.
+func _container_with_one_free_slot() -> void:
+    var room := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()
+    root.add_child(room)
+    await _frames(3)
+    var box: SearchContainer = null
+    for node in room.find_children("*", "", true, false):
+        if node is SearchContainer and Array((node as SearchContainer).content_item_ids).has("handroll"):
+            box = node
+    _check(box != null, "Cajón: está el cajón de balas y handroll en la boletería")
+    if box == null:
+        room.queue_free()
+        return
+    PuzzleState.reset_puzzle(box.puzzle.id)
+    GameState.inventory.clear()
+    GameState.give_pistol(AMMO_9MM.max_stack)   # pistola + una caja de balas llena
+    GameState.inventory.add(RIFLE_AMMO, RIFLE_AMMO.max_stack * (Inventory.SIZE - 3))
+    var free := 0
+    for i in GameState.inventory.capacity:
+        if GameState.inventory.get_item(i) == null:
+            free += 1
+    _check(free == 1, "Cajón: la mochila queda con una casilla libre (%d)" % free)
+    var ammo_before := GameState.inventory.count_of(AMMO_9MM)
+
+    box.interact(main.player)
+    await _close_dialogues()
+    _check(GameState.inventory.count_of(HANDROLL) == 0 and GameState.inventory.count_of(AMMO_9MM) == ammo_before,
+        "Cajón: si no cabe todo, no saca nada")
+    _check(not PuzzleState.is_container_searched(box.puzzle.id),
+        "Cajón: si no cabe todo, no queda marcado como revisado")
+
+    # Con espacio para todo, entrega los dos.
+    GameState.inventory.take(RIFLE_AMMO, RIFLE_AMMO.max_stack)
+    box.interact(main.player)
+    await _close_dialogues()
+    _check(GameState.inventory.count_of(HANDROLL) == 1
+        and GameState.inventory.count_of(AMMO_9MM) == ammo_before + 15,
+        "Cajón: con espacio entrega las balas y el handroll")
+    _check(PuzzleState.is_container_searched(box.puzzle.id), "Cajón: después queda revisado")
+    room.queue_free()
+    GameState.inventory.clear()
+    GameState.give_pistol()
+    await _frames(2)
+
+
+## Pasar a otra app con un mensaje en pantalla guarda la sesión igual.
+func _pause_with_dialogue_open() -> void:
+    SESSION_RESUME.clear_session()
+    Dialogue.say(["Recogí: Balas 9 mm (10)."])
+    await _frames(3)
+    _check(Dialogue.is_open(), "Mensaje: hay un mensaje abierto")
+    main.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+    _check(FileAccess.file_exists(SESSION_RESUME.SESSION_PATH),
+        "Mensaje: con un mensaje abierto también se guarda la sesión")
+    await _close_dialogues()
+    SESSION_RESUME.clear_session()

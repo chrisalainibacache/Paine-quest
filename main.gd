@@ -23,7 +23,7 @@ func _ready() -> void:
     if resume_data.is_empty():
         resume_data = SESSION_RESUME.load_session()
     if not resume_data.is_empty():
-        GameState.from_data(resume_data.get("game_state", {}))
+        SESSION_RESUME.restore_game_state(resume_data)
         SESSION_RESUME.pending_session = resume_data
     elif not GameState.started:
         GameState.new_game()
@@ -98,7 +98,12 @@ func _notification(what: int) -> void:
         return
     if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
         return
-    if player != null and player.is_alive() and loader.room != null and not loader.busy and not Dialogue.is_open():
+    # Con un mensaje abierto también se guarda: lo que el mensaje cuenta (recoger, abrir,
+    # leer) ya quedó aplicado en GameState. Antes se borraba el snapshot y, si Android
+    # cerraba el juego, se volvía a la última máquina de escribir. Solo las escenas
+    # guionadas (Dialogue.hold) siguen sin foto, porque su estado no está en GameState.
+    if player != null and player.is_alive() and loader.room != null and not loader.busy \
+            and Dialogue.holds() == 0:
         var saved: bool = SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
         if not saved:
             SESSION_RESUME.clear_session()

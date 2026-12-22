@@ -22,7 +22,7 @@ func _ready() -> void:
     preload("res://actors/enemies/infected_library.gd").precache_async()
     var session := SESSION_RESUME.load_session()
     if not session.is_empty():
-        GameState.from_data(session.get("game_state", {}))
+        SESSION_RESUME.restore_game_state(session)
         SESSION_RESUME.pending_session = session
         get_tree().change_scene_to_file(GAME_SCENE)
         return
