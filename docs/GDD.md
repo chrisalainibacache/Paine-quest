@@ -712,7 +712,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 
 ## Ajustes tras la prueba en el teléfono (2026-12-09)
 - **Muerte:** el reintento vuelve al último punto de *esta* partida (inicio o máquina de escribir), nunca a un guardado viejo de otra partida (antes «Nueva partida» no borraba el guardado y morir te mandaba al capítulo 2). «VER ANUNCIO: SEGUIR AQUÍ» deja a Isabella en la misma sala, por su entrada, con vida llena y el mismo inventario.
-- **Dificultad:** ~~la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código~~ (cambiado el 2026-12-22: vuelve al casillero de don Héctor, ver «Sustos, fusil y ropa»). Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
+- **Dificultad:** ~~la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código~~ (cambiado el 2026-12-22: vuelve al casillero de don Héctor, ver «Sustos con sonido y fusil al casillero»). Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
 - **Letreros:** se quitaron los carteles blancos con el destino sobre los dinteles de las puertas (`door_frame` ignora `sign`). Los carteles de pared del escenario se mantienen. Las flechas de puertas siguen apagadas por defecto.
 - **Objetos del suelo:** ya no brillan todo el rato; destellan ~0,5 s cada 4,5 s (`Pickup.FLASH_PERIOD`).
 
@@ -804,10 +804,11 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Televisor:** el mueble va en el fondo prerenderizado y la imagen (`tv_screen.tscn`, `shaders/tv_screen.gdshader`) dentro de `Interactables`, para que parpadee en vivo sin costo de luces ni script.
 - **Piezas nuevas** en `tools/level_gen/office_props.py`, hechas por código (sin modelos de terceros).
 
-## Sustos, fusil y ropa de Isabella (2026-12-22, pedido de Chris: «haz un plan de cambio para las 3 cosas»)
+## Sustos con sonido y fusil al casillero (2026-12-22, pedido de Chris)
 - **Los sustos se oyen, no se narran.** `levels/kit/sound_cues.gd` reproduce una secuencia de sonidos con lugar y tiempo; la usan los `StoryBeat` (hijo `Sounds`) o la intro de la sala (`with_intro`). Sala de espera: cinco pasos pesados cruzan el techo, paran encima de Isabella y recién ahí hablan. Paso bajo nivel: siete pasos más graves van de la entrada a la salida mientras se lee la intro. Bodega: la puerta revienta. Vagón: manotazos en cuatro ventanas y un vidrio que se quiebra.
 - **Las emboscadas no pausan el juego.** `StoryBeat.shout_only` dice las líneas como gritos (`Dialogue.shout`), sin cuadro y sin quitar el control. Regla: un susto en plena acción nunca abre un cuadro de diálogo.
 - **Silencio antes del golpe:** `AudioDirector.hush(segundos)` corta la música mientras está abierto el mensaje «Encontré…» y durante la secuencia; después vuelve de a poco.
 - **Los infectados oyen los disparos** (pendiente desde el 2026-11-24): `actors/enemies/infected_hearing.gd` y `noise_range` en cada arma: pistola 9 m, Mauser 10, fusil 12, escopeta 14, rifle con mira 16, lanzagranadas 18, bazuca 20. Reaccionan a destiempo (más tarde los más lejanos), solo en el mismo piso; los que se hacen los muertos oyen a la mitad de esa distancia.
 - **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
+- **Isabella no cambia de ropa** (decisión de Chris, 2026-12-22: «Déjala como está»): cambiarla obligaba a rehacer los videos de Arturo y de la muchacha.
 - Pruebas: `tests/scares_test.gd`.
