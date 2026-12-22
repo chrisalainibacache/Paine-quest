@@ -26,11 +26,31 @@ k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0
 k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),
          light_color=col((1.0, 0.28, 0.1)), light_energy="1.5", omni_range="7.0")
 k.prop("TunnelFlames", glow, "fire", (X1 + 6.0, 0, 0.0))
-# Túnel por el que vinieron (oeste): está abierto (el tren de las 6:30 también pasó por ahí), pero a oscuras;
-# una pared invisible en la boca evita que Isabella se meta a un tubo sin salida. Sin reja: nadie la cerró.
+# Túnel por el que vinieron (oeste): se vino abajo detrás de ellas. La boca queda libre (por ahí pasaron) y el
+# derrumbe llena el tubo un metro adentro, hasta la bóveda; la pared invisible de la boca es la del derrumbe.
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))
 k.s.node("Shape", "CollisionShape3D", "TunnelMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
-mouth_debris(k, X0, 0.0, +1, "WestMouth", solid=True)
+
+
+def tunnel_collapse(k, prefix="WestCollapse"):
+    """Derrumbe fresco dentro del túnel oeste: llena el tubo hasta la bóveda y bota piedras sobre la vía de la boca."""
+    B = lambda n, pos, size, mat, rot=None: k.block(prefix + n, "Interactables", pos, size, mat, solid=False, rot=rot)
+    B("Core", (-11.7, 1.45, 0.0), (2.2, 2.9, 3.3), "concrete_wall")
+    B("Crown", (-11.0, 2.75, 0.3), (1.0, 0.9, 2.2), "old_bricks_wall", (0.2, 0.1, 0.25))
+    B("Slope", (-10.4, 0.55, 0.0), (1.6, 1.1, 3.2), "concrete_wall", (0.0, 0.0, -0.45))
+    B("SlabA", (-10.0, 1.15, -0.6), (2.0, 0.3, 1.3), "old_bricks_wall", (0.15, 0.2, -0.75))
+    B("SlabB", (-10.4, 1.7, 0.8), (1.6, 0.28, 1.1), "concrete_wall", (-0.2, -0.3, -0.9))
+    B("SlabC", (-10.6, 2.3, -1.0), (1.2, 0.3, 0.9), "old_bricks_wall", (0.4, 0.0, -1.0))
+    B("BentRail", (-9.9, 0.35, -0.72), (1.4, 0.07, 0.07), "metal", (0.0, 0.15, 0.35))
+    for i, (x, y, z, sx, sy, sz, mat, r) in enumerate([
+            (-9.55, 0.18, -0.9, 0.5, 0.36, 0.6, "concrete_wall", (0.2, 0.6, 0.1)),
+            (-9.45, 0.13, 0.7, 0.4, 0.26, 0.45, "old_bricks_wall", (0.0, 1.1, 0.3)),
+            (-9.75, 0.22, 0.1, 0.55, 0.4, 0.5, "concrete_wall", (0.3, 0.4, -0.2)),
+            (-9.25, 0.08, -0.3, 0.25, 0.16, 0.3, "old_bricks_wall", (0.0, 0.5, 0.0))]):
+        B("Chunk%d" % i, (x, y, z), (sx, sy, sz), mat, r)
+
+
+tunnel_collapse(k)
 mouth_debris(k, X1, 0.0, -1, "EastMouth", solid=True)   # L4: algo visible explica el bloqueo
 # Puerta de servicio de la trinchera (muro sur): el personal la usaba para rodear el desvío. Es el paso que sigue.
 DX = 7.0
@@ -84,7 +104,7 @@ k.decal("Pool", "blood_pool", (4.0, 0.03, 1.2), 1.6, "up")
 k.decal("Footprints", "blood_footprints", (-3.0, 0.03, 1.4), (2.0, 1.0), "up", rot=0.1)
 # Interactuables.
 k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north", prompt="SEGUIR", reach=1.5)
-k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel de vuelta a Paine. Escombros hasta el techo.", "Mejor así. Allá no queda nadie que me espere."], reach=1.4)
+k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel por donde vinimos. Se vino abajo apenas salimos.", "Mejor así. Allá no queda nadie que me espere."], reach=1.4)
 k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana."], reach=1.4)
 k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Lleva así todo el día.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
 k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=1.6, kind="ticket")
