@@ -383,8 +383,14 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
   los capítulos 1 y 2 había 30 cortes de 75 que daban vuelta la imagen (contraplano). Las salas en `STABLE_ROOMS` de
   `tools/plan_cameras.gd` usan otra regla: todas sus cámaras miran hacia el mismo lado (±35°), van a 3,7 m o más con picado
   de 25° a 62° y la sala se reparte en pocas zonas; un recodo que no se ve desde ahí usa una dirección de reserva a 90° como
-  máximo, nunca un contraplano. Prueba: Tren descarrilado (4 cámaras, 3 mirando al oeste y la de la puerta al sur). Costo:
-  Isabella se pierde en 13,8 % de los puntos (antes 1,9 %; el CI acepta 15 %) y hay que volver a renderizar los fondos.
+  máximo, nunca un contraplano; si ni así cabe (el extremo de un pasillo con el muro detrás), hasta 90°. Prueba: Tren
+  descarrilado (5 cámaras: 4 al oeste y la de la puerta al sur; Isabella se pierde en 4,6 % de los puntos, antes 1,9 %) y
+  Galpón de carga (7 cámaras al oeste y noroeste, piso y pasarelas; 4,4 %, antes 2,6 %). El Paso bajo nivel NO admite este
+  modo: es un túnel de 3 m con techo a 2,8 m y el tramo del fondo solo se ve mirando al revés.
+- **Trenes de Tren descarrilado:** las cajas de choque quedan invisibles y lo que se ve son los trenes del kit
+  (`levels/kit/props`, grupo «Trains»). Los fondos se renderizaron con ellos porque los modelos CC0 de
+  `fetch_trains.py` y Poly Haven no se pudieron bajar; con esos modelos en `render_src/`, `derailed_train_scene.py` vuelve
+  a usarlos solo (oculta el grupo «Trains»).
 
 ## 4. Controles (táctil)
 

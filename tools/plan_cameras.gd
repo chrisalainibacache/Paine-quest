@@ -35,18 +35,24 @@ const DOOR_RANGE := 3.0
 const DOOR_WEIGHT := 0.06
 ## Salas con cámara estable (pedido de Chris, diciembre: "la cámara cambia mucho"): todas sus cámaras miran hacia el mismo
 ## lado (dirección x, z del valor), van altas y son 3 como máximo, así un corte nunca da vuelta la imagen ni el stick.
-## Valor: [dirección principal, dirección de reserva]. La de reserva (a 90° como máximo de la principal) solo se usa en una zona
-## que no se puede ver desde la principal, como un recodo junto a la puerta: un corte puede girar 90°, nunca dar vuelta la imagen.
+## Valor: [dirección principal, dirección de reserva, altura mínima, picado mínimo]. La de reserva (a 90° como máximo de la
+## principal) solo se usa en una zona que no se ve bien desde la principal, como un recodo junto a la puerta: un corte puede girar
+## 90°, nunca dar vuelta la imagen. Altura y picado son opcionales (una sala con techo bajo no admite cámaras altas).
 const STABLE_ROOMS := {
     # Tren descarrilado: mira al oeste (hacia la entrada y las puertas); el recodo de la puerta de servicio se ve mirando al sur.
     "derailed_train": [Vector2(-1.0, 0.0), Vector2(0.0, 1.0)],
+    # Galpón de carga: piso y pasarelas miran al oeste, hacia la puerta del convoy.
+    "galpon_carga": [Vector2(-1.0, 0.0), Vector2.ZERO],
+    # Paso bajo nivel: NO. Túnel de 3 m de ancho con techo a 2,8 m: la cámara del extremo no cabe detrás de su zona y la única
+    # forma de ver ese tramo es mirando al revés (probado el 21-12: el tramo del fondo queda 0 % visible).
 }
-const STABLE_LAYOUTS := [[1, 1], [2, 1], [1, 2], [3, 1], [2, 2], [3, 2]]
+const STABLE_LAYOUTS := [[1, 1], [2, 1], [1, 2], [3, 1], [2, 2], [3, 2], [4, 1], [4, 2]]
 const STABLE_MIN_HEIGHT := 3.7
 const STABLE_MIN_PITCH := 25.0
 const STABLE_MAX_PITCH := 62.0
 ## Giro máximo (grados) entre una cámara y la dirección de la sala: entre dos cámaras vecinas, a lo más el doble.
 const STABLE_MAX_TURN := 35.0
+const STABLE_LAST_TURN := 90.0
 ## Desde arriba y en una sola dirección no todo cabe igual de bien: se acepta un poco menos de cuadro y de cobertura por cámara.
 const STABLE_MIN_FRAME := 0.85
 const STABLE_MIN_COVERAGE := 0.7
@@ -88,6 +94,9 @@ var _level_high := false
 var _stable_dir := Vector2.ZERO
 var _stable_main := Vector2.ZERO
 var _stable_alt := Vector2.ZERO
+var _stable_min_height := STABLE_MIN_HEIGHT
+var _stable_turn := STABLE_MAX_TURN
+var _stable_min_pitch := STABLE_MIN_PITCH
 
 
 func _plan_room(path: String) -> Array:
@@ -95,6 +104,8 @@ func _plan_room(path: String) -> Array:
     _stable_main = (dirs[0] as Vector2).normalized()
     _stable_alt = (dirs[1] as Vector2).normalized()
     _stable_dir = _stable_main
+    _stable_min_height = float(dirs[2]) if dirs.size() > 2 else STABLE_MIN_HEIGHT
+    _stable_min_pitch = float(dirs[3]) if dirs.size() > 3 else STABLE_MIN_PITCH
     var room := (load(path) as PackedScene).instantiate() as Room
     root.add_child(room)
     for i in 4:
@@ -162,6 +173,9 @@ func _plan_level(path: String, space: PhysicsDirectSpaceState3D, points: Array) 
             all_count += z["points"]
         var mean := total / maxf(all_count, 1)
         var score := mean - 0.02 * plan.size() + 0.03 * worst
+        if stable:
+            # Donde aparece Isabella al entrar tiene que verse bien: un reparto que la pierde ahí pierde puntaje.
+            score -= 0.1 * _bad_spawns(space, plan)
         print("  %s %s %dx%d: %d cámaras, peor zona %.1f%%, media %.1f%%" % [path.get_file().get_basename(), "ALTO" if _level_high else "bajo", layout[0], layout[1], plan.size(), worst * 100.0, mean * 100.0])
         if score > best_score:
             best_score = score
@@ -213,6 +227,12 @@ func _plan_layout(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
                 _stable_dir = _stable_main
                 if alt["coverage"] > best["coverage"] + 0.05:
                     best = alt
+            if _stable_main != Vector2.ZERO and best["coverage"] < 0.0:
+                # Último recurso (el extremo de un pasillo, con el muro justo detrás): cualquier ángulo a 90° o menos de la
+                # dirección de la sala. Sigue sin haber contraplano.
+                _stable_turn = STABLE_LAST_TURN
+                best = _best_camera(space, weighted, area, wanted)
+                _stable_turn = STABLE_MAX_TURN
             # La búsqueda usa una muestra; el resultado se mide con todos los puntos.
             var pos := Vector3(best["cam_pos"][0], best["cam_pos"][1], best["cam_pos"][2])
             var tgt := Vector3(best["target"][0], best["target"][1], best["target"][2])
@@ -268,8 +288,8 @@ func _best_camera(space: PhysicsDirectSpaceState3D, points: Array, area: Rect2, 
                         continue
                     if _stable_dir != Vector2.ZERO:
                         var look := Vector2(target.x - x, target.z - z).normalized()
-                        if h < STABLE_MIN_HEIGHT or pitch < STABLE_MIN_PITCH or pitch > STABLE_MAX_PITCH \
-                                or absf(rad_to_deg(look.angle_to(_stable_dir))) > STABLE_MAX_TURN:
+                        if h < _stable_min_height or pitch < _stable_min_pitch or pitch > STABLE_MAX_PITCH \
+                                or absf(rad_to_deg(look.angle_to(_stable_dir))) > _stable_turn:
                             continue
                     if not _free_space(space, pos, sphere):
                         continue
@@ -332,6 +352,29 @@ func _free_space(space: PhysicsDirectSpaceState3D, pos: Vector3, sphere: SphereS
     var up := PhysicsRayQueryParameters3D.create(pos, pos + Vector3.UP * 0.3)
     up.collision_mask = Check.SIGHT_MASK
     return space.intersect_ray(up).is_empty()
+
+
+## Cuántos puntos de aparición no se ven bien desde la cámara de alguna zona que los contenga.
+func _bad_spawns(space: PhysicsDirectSpaceState3D, plan: Array) -> int:
+    var bad := 0
+    for sp: Vector3 in _spawns:
+        if (sp.y >= 0.9) != _level_high:
+            continue
+        var seen := false
+        var inside := false
+        for z: Dictionary in plan:
+            var c: Array = z["zone_center"]
+            var sz: Array = z["zone_size"]
+            if absf(sp.x - c[0]) > sz[0] * 0.5 or absf(sp.z - c[2]) > sz[2] * 0.5:
+                continue
+            inside = true
+            var pos := Vector3(z["cam_pos"][0], z["cam_pos"][1], z["cam_pos"][2])
+            var tgt := Vector3(z["target"][0], z["target"][1], z["target"][2])
+            if Check.problem(space, Transform3D(Basis.looking_at(tgt - pos, Vector3.UP), pos), z["fov"], sp) == "":
+                seen = true
+        if inside and not seen:
+            bad += 1
+    return bad
 
 
 func _points_rect(points: Array) -> Rect2:

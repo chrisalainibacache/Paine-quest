@@ -859,7 +859,7 @@ shape = SubResource("BoxShape3D_10")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(4.925, 3.55, -1.7)
-rotation = Vector3(-0.7365, 1.9376, 0)
+rotation = Vector3(-0.7366, 1.9376, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -872,8 +872,8 @@ script = ExtResource("19_camera_zone")
 shape = SubResource("BoxShape3D_11")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
-position = Vector3(6.425, 1.85, 1.3)
-rotation = Vector3(-0.3776, 1.3712, 0)
+position = Vector3(5.425, 2.95, 2.3)
+rotation = Vector3(-0.5607, 1.1698, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -886,8 +886,8 @@ script = ExtResource("19_camera_zone")
 shape = SubResource("BoxShape3D_12")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
-position = Vector3(5.175, 2.95, 2.3)
-rotation = Vector3(-0.5787, 1.1526, 0)
+position = Vector3(6.175, 2.35, 1.3)
+rotation = Vector3(-0.4566, 1.3633, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -900,9 +900,9 @@ script = ExtResource("19_camera_zone")
 shape = SubResource("BoxShape3D_13")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
-position = Vector3(-5.325, 3.55, 2.3)
-rotation = Vector3(-0.67, -1.126, 0)
-fov = 56
+position = Vector3(1.675, 2.35, 2.3)
+rotation = Vector3(-0.7664, 0.7575, 0)
+fov = 68
 near = 0.1
 far = 60.0
 
@@ -930,9 +930,9 @@ camera_priority = 1
 shape = SubResource("BoxShape3D_15")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
-position = Vector3(5.55, 2.225, 1.175)
-rotation = Vector3(-0.3852, 1.3622, 0)
-fov = 56
+position = Vector3(4.55, 2.225, 1.175)
+rotation = Vector3(-0.4552, 1.3181, 0)
+fov = 68
 near = 0.1
 far = 60.0
 
@@ -945,9 +945,9 @@ camera_priority = 1
 shape = SubResource("BoxShape3D_16")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
-position = Vector3(-6.5333, 2.225, 1.175)
-rotation = Vector3(-0.3555, -1.3797, 0)
-fov = 56
+position = Vector3(2.4667, 2.225, 1.175)
+rotation = Vector3(-0.6297, 1.1888, 0)
+fov = 68
 near = 0.1
 far = 60.0
 
