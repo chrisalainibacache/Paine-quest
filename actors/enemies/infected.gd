@@ -174,7 +174,7 @@ func _ready() -> void:
     collision_mask = 1 | 2
     if not data.heavy:  # los pesados ya tienen su paso propio
         add_child(FOOTSTEPS.new().setup(self, -17.0))  # pasos por piso, más suaves que los de Isabella
-    health = data.health
+    health = clampi(int(GameState.get_flag(_wound_flag(), data.health)), 1, data.health)   # un herido sigue herido al volver
     var modern := GraphicsSettings.is_modern() and data.modern_model_scene != null
     var scene: PackedScene = data.model_scene
     if modern:
@@ -370,6 +370,7 @@ func take_hit(damage: int, from_position: Vector3, hit_point: Vector3, stagger_c
     if health <= 0:
         _die()
         return
+    GameState.set_flag(_wound_flag(), health)
     var zone: int = _hurt.on_hit(self, hit_point)   # Z13: ¿herido? ¿pierna? ¿cabeza?
     if state == State.CHASE:
         _apply_clip_speed()   # recién herido: el clip baja a −20 %
@@ -743,7 +744,9 @@ func _die() -> void:
     remove_from_group("enemies")
     collision_layer = 0
     collision_mask = 1  # muerto: solo choca con el piso; Isabella ya no lo empuja ni lo arrastra
-    GameState.set_flag(_dead_flag())
+    # La bandera guarda dónde cayó (números sueltos: la partida se guarda en JSON).
+    GameState.set_flag(_dead_flag(), [global_position.x, global_position.y, global_position.z, model.rotation.y])
+    GameState.flags.erase(_wound_flag())
     _play_death_sound()
     died.emit(self)
     _spawn_stain()
@@ -757,20 +760,51 @@ func _lie_dead() -> void:
     collision_mask = 1
     if _thrower != null:
         _thrower.hide_prop()
+    var fell: Variant = GameState.get_flag(_dead_flag())
+    if start_state != "corpse" and fell is Array and (fell as Array).size() == 4:
+        global_position = Vector3(fell[0], fell[1], fell[2])
+        model.rotation.y = fell[3]
+        _lie_on_floor()
+        return
     var posed := _skeleton_of_model()
     if corpse_pose == "sit_wall" and posed != null:
         _anim.stop()
         CORPSE_POSE.sit_wall(posed, model)
         CORPSE_POSE.dress_sitting.call_deferred(self, posed)
         return
-    _anim.play("z/Death01")
-    _anim.seek(_anim_length("Death01"), true)
-    _anim.pause()
+    _lie_on_floor()
     if corpse_pose == "prone":
         # Death01 termina boca arriba: se gira el modelo 180° sobre el eje cabeza-pies (Z del modelo) para dejarlo boca abajo.
         model.rotate_object_local(Vector3.BACK, PI)
         model.position.y += 0.22
+
+
+## Último cuadro de la muerte, detenido, con su mancha.
+func _lie_on_floor() -> void:
+    _anim.play("z/Death01")
+    _anim.seek(_anim_length("Death01"), true)
+    _anim.pause()
     _spawn_stain.call_deferred()
+
+
+## De pie y suelto (ni tendido, ni comiendo, ni moribundo, ni muerto).
+func is_standing() -> bool:
+    return state not in [State.FEEDING, State.LYING, State.RISING, State.DYING, State.DEAD]
+
+
+## Lo cambia de lugar al volver a la sala y corta el ataque que hubiera alcanzado a empezar (reentry_guard.gd).
+func relocate(to: Vector3) -> void:
+    global_position = to
+    velocity = Vector3.ZERO
+    if state != State.IDLE:
+        _enter(State.CHASE)
+
+
+## No ataca hasta que pasen `seconds` (reentry_guard.gd).
+func hold_attack(seconds: float) -> void:
+    _cooldown = maxf(_cooldown, seconds)
+    if state == State.ATTACK:
+        _enter(State.CHASE)
 
 
 func _play_chase_sound() -> void:
@@ -814,6 +848,10 @@ func _spawn_stain() -> void:
 
 func _dead_flag() -> String:
     return "dead:" + GameState.node_key(self)
+
+
+func _wound_flag() -> String:
+    return "wound:" + GameState.node_key(self)
 
 
 func _can_see_target() -> bool:
