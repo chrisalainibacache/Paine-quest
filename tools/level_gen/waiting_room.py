@@ -182,10 +182,13 @@ s.node("Spawns", "Node3D", ".")
 s.node("from_platform", "Marker3D", "Spawns", position=v3((-2.5, 0.05, D / 2 - 0.9)))
 s.node("from_ticket_office", "Marker3D", "Spawns", position=v3((2.9, 0.05, -D / 2 + 0.9)), rotation=v3((0, math.pi, 0)))
 s.node("from_banos", "Marker3D", "Spawns", position=v3((-W / 2 + 0.9, 0.05, -0.4)), rotation=v3((0, math.pi / 2, 0)))
-from roomkit import add_leo_hint, add_story_beat
+from roomkit import add_leo_hint, add_story_beat, roof_steps
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.', 'Leo: Aquí no hay nadie, Isabella. Todavía.', 'Leo: Entra por la puerta SOLO PERSONAL hacia la boletería.'], hide_if='found:pistol')
-add_story_beat(s, 'StoryTecho', ["Arriba, en el techo, algo pesado camina.", "Se detiene. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»"], requires_flag='found:pistol', once_flag='beat:techo')
+# Primero se oye: cinco pasos pesados cruzan el techo hasta quedar sobre la llegada desde la boletería, y un silencio. Recién ahí hablan.
+_steps = roof_steps([(-4.2, H + 0.2, 3.0), (-2.6, H + 0.2, 1.7), (-1.0, H + 0.2, 0.4), (0.6, H + 0.2, -0.9), (2.2, H + 0.2, -2.2)], start=0.4, db=3.0, pitch=0.95)
+add_story_beat(s, 'StoryTecho', ["Lo del techo se detuvo. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»"], requires_flag='found:pistol', once_flag='beat:techo',
+               sounds=dict(cues=_steps, tail=1.3, vibrate_ms=40))
 add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Toca la máquina y elige GUARDAR. Así no perdemos nada.'], show_if='found:pistol')
 detail_adapter = SceneKitAdapter(s, block, prop)

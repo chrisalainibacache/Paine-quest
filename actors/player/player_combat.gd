@@ -11,6 +11,7 @@ signal target_changed(target: Node3D)
 
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
+const HEARING := preload("res://actors/enemies/infected_hearing.gd")
 const RECOIL_KICK := preload("res://actors/player/recoil_kick.gd")
 const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
@@ -194,6 +195,7 @@ func _fire_one(used_weapon: WeaponData) -> bool:
     GameState.clip = clip
     _emit_ammo()
     Sfx.play(used_weapon.sound, player.global_position + Vector3.UP * 1.3, 2.0)
+    HEARING.shot_fired(get_tree(), player.global_position, used_weapon.noise_range)
     player.play_action("Pistol_Shoot", 0.35)
     if _recoil:
         _recoil.kick(used_weapon.recoil, used_weapon.recoil_time, used_weapon.recoil_step)

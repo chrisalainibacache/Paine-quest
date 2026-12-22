@@ -15,8 +15,8 @@ const DATE_START := "^\\s*((lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado
 const CAP12 := {
     "platform_note": ["6:30", "Alameda", "Linderos", "El jefe dice que esperemos adentro", "hombre tirado en el andén", "curado", "me siguió con los ojos", "No se le acerquen"],
     "station_notice": ["servicios a Santiago", "tren de evacuación", "Son las once", "cerraron la línea en Buin", "La pistola del guardia quedó en la boletería", "llave de la reja de la rampa", "en la bodega, al fondo del pasillo de servicio", "Rosa"],
-    "ticket_log": ["6:55", "7:05", "7:12", "6:30", "seis veces", "7:20", "7:40", "bodega", "escritorio", "su pistola, su arma larga y las balas", "Rosa, boletería"],
-    "station_safe_note": ["Raúl", "la pistola y el arma larga de don Héctor quedaron en el escritorio", "casillero del pasillo, el H. SOTO", "la hora que usted dijo", "6:30", "está en el libro", "el reloj de la sala se paró ahí mismo", "Rosa"],
+    "ticket_log": ["6:55", "7:05", "7:12", "6:30", "seis veces", "7:20", "7:40", "bodega", "escritorio", "su pistola y unas balas", "El arma larga la guardé en su casillero, con candado", "Rosa, boletería"],
+    "station_safe_note": ["Raúl", "la pistola de don Héctor quedó en el escritorio", "El arma larga y sus balas", "casillero del pasillo, el H. SOTO", "la hora que usted dijo", "6:30", "está en el libro", "el reloj de la sala se paró ahí mismo", "Rosa"],
     "stationmaster_diary": ["El 6:30 quedó volcado en el desvío, antes de Linderos", "Jorge, el maquinista", "coche 3", "miliciano", "bodega", "escopeta", "candado a la reja de la rampa", "La llave queda en el cajón de esta mesa", "Don Héctor", "me voy a la of"],
     "carabinero_notebook": ["6:30", "coche 3", "Rojas", "Linderos", "22:30", "alto, mucho más alto que un hombre", "No corre", "gato", "bodega", "cinco cartuchos", "Cabo Fuentes, Milicia de Buin"],
     "passenger_ticket": ["Boleto Paine – Alameda, 6:30. Coche 3, asiento 14.", "El caballero del asiento 15 subió en Paine con la mano vendada", "Al rato empezó a toser sangre", "Le avisé al conductor y se rió", "Ahora ya nadie se ríe."],

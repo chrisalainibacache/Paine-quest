@@ -20,3 +20,4 @@ stagger_chance = 0.35
 impact = "pistol"
 recoil = 0.8
 recoil_time = 0.18
+noise_range = 9.0

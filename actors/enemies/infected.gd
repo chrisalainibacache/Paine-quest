@@ -151,6 +151,8 @@ var _hurt: Node
 var _clips: RefCounted   # clips propios de zombi con respaldo (infected_clips.gd)
 ## Esquivar muebles, separarse de otros infectados y frenar ante muros (E1, infected_steering.gd).
 var _steer: Node
+## Oído (infected_hearing.gd): los disparos cercanos lo despiertan.
+var _hearing: RefCounted = preload("res://actors/enemies/infected_hearing.gd").new()
 ## Andar propio de cada infectado (E2, infected_gait.gd): perfil, giro con pausa y clip de caminar; es hijo del esqueleto.
 var _gait: SkeletonModifier3D
 var _attack_length := 1.0
@@ -420,6 +422,9 @@ func _physics_process(delta: float) -> void:
     var same_level: bool = level_gap < LEVEL_TOLERANCE
     var target_alive: bool = target != null and target.has_method("is_alive") and target.is_alive()
 
+    if _hearing.tick(delta):
+        _wake_by_noise()
+
     var move := Vector3.ZERO
     match state:
         State.IDLE:
@@ -574,6 +579,20 @@ func _play_gait(blend: float, new_stride := false) -> void:
 ## Primer aviso (IDLE/FEEDING): grita una sola vez y luego persigue; sin clip de grito, persigue directo.
 func _alert() -> void:
     _enter(State.SCREAM if _clips.can_scream() and data.kit != "skull" else State.CHASE)
+
+
+## Llamado por infected_hearing.gd: un disparo sonó a `distance` metros, en su mismo piso.
+func hear_shot(distance: float, radius: float) -> void:
+    _hearing.listen(distance, radius, state == State.LYING, state in [State.IDLE, State.FEEDING, State.LYING])
+
+
+func _wake_by_noise() -> void:
+    match state:
+        State.IDLE, State.FEEDING:
+            _alert()
+        State.LYING:
+            if _state_time >= _lie_hold:
+                _enter(State.RISING)
 
 
 ## Fase del paso (dos pasos por ciclo del clip de caminar) para el trompicón al avanzar.

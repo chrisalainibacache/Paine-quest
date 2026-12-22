@@ -32,6 +32,9 @@ extends Resource
 ## siendo damage_at), y de eso depende cuánto se empuja y si cae al suelo (infected_blast.gd).
 @export var pellets: int = 1
 
+## Hasta cuántos metros oyen el disparo los infectados de la sala (infected_hearing.gd).
+@export var noise_range: float = 9.0
+
 @export_group("Explosivo")
 ## Radio de la explosión (0 = bala normal). El daño baja hacia el borde.
 @export var explosive_radius: float = 0.0

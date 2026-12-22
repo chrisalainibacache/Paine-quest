@@ -3,6 +3,7 @@ extends Node3D
 ## Pieza de historia de una sala: unas líneas que suenan una sola vez.
 ## Normal: SceneLoader reproduce la primera que cumpla las condiciones al entrar a la sala
 ## (una por entrada). Con play_now suena en cuanto se cumplen (emboscadas dentro de la sala).
+## Si tiene un hijo SoundCues, sus sonidos van antes de las líneas (o a la vez, con `shout_only`).
 
 ## Solo suena si esta bandera ya existe (vacío = sin condición).
 @export var requires_flag := ""
@@ -13,6 +14,8 @@ extends Node3D
 @export var lines: PackedStringArray = []
 ## Revisa las condiciones cada 0,25 s en vez de esperar a entrar a la sala.
 @export var play_now := false
+## Líneas como gritos (Dialogue.shout): no pausan el juego ni quitan el control. Para sustos en plena acción.
+@export var shout_only := false
 
 var _busy := false
 
@@ -23,6 +26,8 @@ func _ready() -> void:
         var timer := Timer.new()
         timer.name = "PollTimer"
         timer.wait_time = 0.25
+        if shout_only:
+            timer.process_mode = Node.PROCESS_MODE_ALWAYS   # con el mensaje abierto el juego está en pausa: igual hay que cortar la música
         add_child(timer)
         timer.timeout.connect(_poll)
         timer.start()
@@ -44,7 +49,25 @@ func is_ready_to_play() -> bool:
 func play() -> void:
     if not once_flag.is_empty():
         GameState.set_flag(once_flag)
+    var cues := _sound_cues()
+    if shout_only:
+        if cues != null:
+            cues.play()
+        Dialogue.shout(Array(lines))
+        return
+    if cues != null:
+        await cues.play()
+        # Durante los sonidos Isabella se mueve: pudo abrir un mensaje o salir de la sala.
+        while Dialogue.is_open() or SceneLoader.is_busy():
+            await get_tree().process_frame
     await Dialogue.say(Array(lines))
+
+
+func _sound_cues() -> SoundCues:
+    for child in get_children():
+        if child is SoundCues:
+            return child
+    return null
 
 
 func _poll() -> void:
@@ -52,6 +75,10 @@ func _poll() -> void:
         return
     # Espera a que termine lo que se esté diciendo (p. ej. «Encontré: …») o el cambio de sala.
     if Dialogue.is_open() or SceneLoader.is_busy():
+        if shout_only and Dialogue.is_open():
+            AudioDirector.hush(0.6)   # el silencio parte con el mensaje abierto; el golpe llega al cerrarlo
+        return
+    if get_tree().paused:
         return
     _busy = true
     await play()

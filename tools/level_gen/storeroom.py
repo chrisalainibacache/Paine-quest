@@ -70,8 +70,11 @@ k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio. Detrás, un abrigo y una bo
 # El guardia (infectado pesado), de cara a la pared.
 k.infected("Guard", (2.4, 0.05, -2.2), yaw=math.pi, heavy=True)
 # Estallido: al sacar la llave del cajón, la puerta del pasillo (la barra ya la quitó Isabella) se abre de un empujón y entran cuatro infectados.
-k.story_beat("StoryEstallido", ["Un golpe. La puerta del pasillo se abre de un empujón.", "Leo: ¡Por la puerta, Isabella! ¡Muchos!", "Isabella: «¡Chucha! ¡Atrás!»"],
-             requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True)
+# El golpe se oye y se siente (no se narra) y los gritos no pausan el juego: Isabella puede moverse desde el primer cuadro.
+k.story_beat("StoryEstallido", ["Leo: ¡Por la puerta, Isabella! ¡Muchos!", "Isabella: «¡Chucha! ¡Atrás!»"],
+             requires_flag=_BURST, once_flag="beat:estallido_bodega", play_now=True, shout_only=True,
+             sounds=dict(cues=[(0.0, "creature_door_smash", 4.0, 1.0, (-3.4, 1.2, 1.6)), (0.35, "impact_wood", 2.0, 0.7, (-3.2, 0.4, 1.4)),
+                               (0.7, "creature_scream_far", 0.0, 1.1, (-3.0, 1.5, 0.6))], tail=0.8, vibrate_ms=180))
 # A 1,5 m o más del punto de llegada desde el pasillo (-2.7; 1.6): si Isabella vuelve con ellos vivos (empiezan en CHASE) no aparece encima de ninguno.
 for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.1, "infected"), (-2.3, 0.1, "infected_worker"),
                                       (-1.6, 0.1, "infected_police"), (-2.5, -0.5, "infected_pale")]):

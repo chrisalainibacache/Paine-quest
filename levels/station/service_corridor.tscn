@@ -557,8 +557,8 @@ failed_text = "El candado no cede. Son cuatro números: una hora."
 position = Vector3(-2.72, 0, -0.35)
 script = ExtResource("23_container")
 puzzle = ExtResource("22_station_lock")
-content_item_ids = PackedStringArray("ammo_rifle", "ammo_9mm")
-counts = PackedInt32Array(45, 20)
+content_item_ids = PackedStringArray("assault_rifle", "ammo_rifle", "ammo_9mm")
+counts = PackedInt32Array(1, 75, 20)
 reach = 1.1
 required_flag = "puzzle:station_locker_code:code_solved"
 locked_text = "Casillero «H. SOTO». Candado de cuatro números."
@@ -574,7 +574,7 @@ outline_size = 0
 [node name="LeoLocker" type="Marker3D" parent="."]
 position = Vector3(-2, 0, 0.3)
 script = ExtResource("24_leo_hint")
-lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Era de don Héctor, el guardia.", "Leo: Rosa dejó la clave en un papel, en la boletería.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
+lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Rosa guardó ahí su arma larga.", "Leo: Rosa dejó la clave en un papel, en la boletería.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
 show_if_flag = "found:pistol"
 hide_if_flag = "puzzle:station_locker:container_searched"
 

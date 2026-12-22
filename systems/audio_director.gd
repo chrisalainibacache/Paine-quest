@@ -21,6 +21,9 @@ var _was_chasing := false
 var _dialogue_was_open := false
 var _inventory_was_open := false
 var _dead := false
+## Silencio antes de un susto: mientras quede tiempo, la música no suena.
+var _hush_time := 0.0
+var _hush_tween: Tween
 
 
 func _ready() -> void:
@@ -45,6 +48,16 @@ static func play_music(track: String) -> void:
         _instance._set_music(track)
 
 
+## Corta la música en seco durante `seconds` y después la deja volver de a poco.
+static func hush(seconds: float) -> void:
+    if _instance != null and enabled:
+        _instance._start_hush(seconds)
+
+
+static func is_hushed() -> bool:
+    return _instance != null and _instance._hush_time > 0.0
+
+
 static func current_music_track() -> String:
     return _instance._music_track if _instance != null else ""
 
@@ -59,6 +72,10 @@ func _process(delta: float) -> void:
     if player and not player.is_alive():
         _on_player_died()
         return
+    if _hush_time > 0.0:
+        _hush_time -= delta
+        if _hush_time <= 0.0:
+            _fade_music_to(_music_target_db(), 1.2)
     var chasing := _has_pursuit()
     if chasing:
         _tension_time = 0.0
@@ -131,7 +148,8 @@ func _set_music(track: String) -> void:
     _music.stream = stream
     _music.volume_db = -60.0
     _music.play()
-    _music.create_tween().tween_property(_music, "volume_db", _music_target_db(), 1.5)
+    if _hush_time <= 0.0:
+        _fade_music_to(_music_target_db(), 1.5)
 
 
 func _set_ambience(track: String) -> void:
@@ -154,13 +172,27 @@ func _set_ambience(track: String) -> void:
     _ambience.create_tween().tween_property(_ambience, "volume_db", AMBIENCE_DB, 1.5)
 
 
+func _start_hush(seconds: float) -> void:
+    if _hush_time <= 0.0:
+        _fade_music_to(-60.0, 0.25)
+    _hush_time = maxf(_hush_time, seconds)
+
+
+func _fade_music_to(volume_db: float, seconds: float) -> void:
+    if _hush_tween != null:
+        _hush_tween.kill()
+    if _music.playing:
+        _hush_tween = _music.create_tween()
+        _hush_tween.tween_property(_music, "volume_db", volume_db, seconds)
+
+
 func _music_target_db() -> float:
     return MUSIC_DB - (6.0 if _dialogue_was_open else 0.0)
 
 
 func _update_music_volume() -> void:
-    if _music.playing:
-        _music.create_tween().tween_property(_music, "volume_db", _music_target_db(), 0.2)
+    if _music.playing and _hush_time <= 0.0:
+        _fade_music_to(_music_target_db(), 0.2)
 
 
 func _on_player_died() -> void:

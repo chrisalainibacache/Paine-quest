@@ -27,8 +27,10 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
     s.node(name, "Marker3D", ".", **p)
 
 
-def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0)):
-    """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now."""
+def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0),
+                   shout_only=False, sounds=None):
+    """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now.
+    shout_only: subtítulos que no pausan. sounds: parámetros de add_sound_cues (lo que se oye antes de las líneas, o a la vez con shout_only)."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
     p = {"position": v3(pos), "script": s.res("res://levels/kit/story_beat.gd", "Script"),
          "lines": "PackedStringArray(%s)" % ", ".join('"%s"' % q(l) for l in lines)}
@@ -36,7 +38,28 @@ def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag
     if requires_item: p["requires_item"] = '"%s"' % requires_item
     if once_flag: p["once_flag"] = '"%s"' % once_flag
     if play_now: p["play_now"] = "true"
+    if shout_only: p["shout_only"] = "true"
     s.node(name, "Node3D", ".", **p)
+    if sounds: add_sound_cues(s, "Sounds", parent=name, **sounds)
+
+
+def add_sound_cues(s, name, cues, parent=".", tail=0.6, vibrate_ms=0, with_intro=False):
+    """Secuencia de sonidos con lugar y tiempo (levels/kit/sound_cues.gd). cues: [(segundo, sonido, dB, tono, (x, y, z)), ...] en
+    coordenadas de la sala. with_intro: suena junto con la primera intro."""
+    line = lambda c: '"%s:%s:%s:%s:%s"' % (fmt(float(c[0])), c[1], fmt(float(c[2])), fmt(float(c[3])), ",".join(fmt(float(x)) for x in c[4]))
+    p = {"script": s.res("res://levels/kit/sound_cues.gd", "Script"), "cues": "PackedStringArray(%s)" % ", ".join(line(c) for c in cues), "tail": fmt(float(tail))}
+    if vibrate_ms: p["vibrate_ms"] = str(vibrate_ms)
+    if with_intro: p["with_intro"] = "true"
+    s.node(name, "Node3D", parent, **p)
+
+
+def roof_steps(points, start=0.0, gap=0.62, db=0.0, pitch=1.0):
+    """Pasos de algo pesado por el techo: uno por punto (x, y, z), con el compás un poco cojo para que no parezca una máquina."""
+    out, t = [], start
+    for i, at in enumerate(points):
+        out.append((round(t, 2), "creature_step_far", db, pitch * (1.0 if i % 2 == 0 else 0.94), at))
+        t += gap * (1.0 if i % 2 == 0 else 1.18)
+    return out
 
 
 def add_flag_zone(s, name, center, size, flag):
@@ -531,6 +554,9 @@ class Kit:
 
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)
+
+    def sound_cues(self, name, cues, **extra):
+        add_sound_cues(self.s, name, cues, **extra)
 
     def leo_hint(self, name, pos, lines, **conditions):
         add_leo_hint(self.s, name, pos, lines, **conditions)

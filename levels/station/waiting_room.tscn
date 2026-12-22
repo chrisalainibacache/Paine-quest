@@ -43,12 +43,13 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="41_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="42_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="43_story_beat"]
-[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="44_paint_red"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="45_extinguisher"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="46_seat_fabric"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="47_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_0.tres" id="48_supply_waiti"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_1.tres" id="49_supply_waiti"]
+[ext_resource type="Script" path="res://levels/kit/sound_cues.gd" id="44_sound_cues"]
+[ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="45_paint_red"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="46_extinguisher"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="47_seat_fabric"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="48_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_0.tres" id="49_supply_waiti"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_waiting_room_1.tres" id="50_supply_waiti"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -729,9 +730,15 @@ hide_if_flag = "found:pistol"
 [node name="StoryTecho" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("43_story_beat")
-lines = PackedStringArray("Arriba, en el techo, algo pesado camina.", "Se detiene. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»")
+lines = PackedStringArray("Lo del techo se detuvo. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»")
 requires_flag = "found:pistol"
 once_flag = "beat:techo"
+
+[node name="Sounds" type="Node3D" parent="StoryTecho"]
+script = ExtResource("44_sound_cues")
+cues = PackedStringArray("0.4:creature_step_far:3:0.95:-4.2,3.4,3", "1.02:creature_step_far:3:0.893:-2.6,3.4,1.7", "1.75:creature_step_far:3:0.95:-1,3.4,0.4", "2.37:creature_step_far:3:0.893:0.6,3.4,-0.9", "3.1:creature_step_far:3:0.95:2.2,3.4,-2.2")
+tail = 1.3
+vibrate_ms = 40
 
 [node name="StoryPaz1" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
@@ -752,14 +759,14 @@ show_if_flag = "found:pistol"
 position = Vector3(-1.175, 0.55, -3.47)
 script = ExtResource("2_kit_block")
 size = Vector3(6.55, 1.1, 0.05)
-surface = ExtResource("44_paint_red")
+surface = ExtResource("45_paint_red")
 solid = false
 
 [node name="DadoMidN_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(4.075, 0.55, -3.47)
 script = ExtResource("2_kit_block")
 size = Vector3(0.75, 1.1, 0.05)
-surface = ExtResource("44_paint_red")
+surface = ExtResource("45_paint_red")
 solid = false
 
 [node name="DadoCapN" type="StaticBody3D" parent="Detail"]
@@ -794,14 +801,14 @@ solid = false
 position = Vector3(-3.925, 0.55, 3.47)
 script = ExtResource("2_kit_block")
 size = Vector3(1.05, 1.1, 0.05)
-surface = ExtResource("44_paint_red")
+surface = ExtResource("45_paint_red")
 solid = false
 
 [node name="DadoMidS_2" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.425, 0.55, 3.47)
 script = ExtResource("2_kit_block")
 size = Vector3(6.05, 1.1, 0.05)
-surface = ExtResource("44_paint_red")
+surface = ExtResource("45_paint_red")
 solid = false
 
 [node name="DadoCapS" type="StaticBody3D" parent="Detail"]
@@ -844,7 +851,7 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("45_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("46_extinguisher")]
 position = Vector3(-3.75, 0.1, 3.44)
 rotation = Vector3(0, 3.1416, 0)
 
@@ -908,7 +915,7 @@ far = 60.0
 position = Vector3(3.8, 0.15, 2.6)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("46_seat_fabric")
+surface = ExtResource("47_seat_fabric")
 solid = false
 rotation = Vector3(0, 0.75, 0)
 
@@ -922,8 +929,8 @@ rotation = Vector3(0, 0.75, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(3.8, 0, 2.6)
-script = ExtResource("47_container")
-puzzle = ExtResource("48_supply_waiti")
+script = ExtResource("48_container")
+puzzle = ExtResource("49_supply_waiti")
 content_item_ids = PackedStringArray("handroll")
 counts = PackedInt32Array(1)
 reach = 1.3
@@ -933,7 +940,7 @@ prompt = "REGISTRAR BOLSO"
 position = Vector3(0.5, 0.15, 0.2)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("46_seat_fabric")
+surface = ExtResource("47_seat_fabric")
 solid = false
 rotation = Vector3(0, 1.07, 0)
 
@@ -947,8 +954,8 @@ rotation = Vector3(0, 1.07, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(0.5, 0, 0.2)
-script = ExtResource("47_container")
-puzzle = ExtResource("49_supply_waiti")
+script = ExtResource("48_container")
+puzzle = ExtResource("50_supply_waiti")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(10)
 reach = 1.3

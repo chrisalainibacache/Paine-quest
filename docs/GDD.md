@@ -482,15 +482,15 @@ Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobr
 Regla: **cada sala cabe en 1–3 cámaras** y está cerrada por todos lados.
 
 ### Capítulo 1 — Estación de Paine (completo)
-Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y un casillero opcional (código 0712, solo munición). Sin baúl. Hay dos máquinas de escribir (sala de espera y andén sur).
+Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y un casillero opcional (código 0712: el fusil y sus balas). Sin baúl. Hay dos máquinas de escribir (sala de espera y andén sur).
 
 | # | Sala (`levels/station/`) | Qué pasa |
 | --- | --- | --- |
 | 1 | Andén norte (`platform`) | Inicio tranquilo, nota en la banca. Al volver con la pistola llegan infectados de la vía. |
 | 2 | Sala de espera (`waiting_room`) | **Sala segura** (máquina de escribir). Aviso de la estación, reloj parado a las 7:12. Con la pistola: «algo pesado camina en el techo». Bolso con munición. |
-| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola** y **metralleta** de Rosa sobre el escritorio, balas, libro de la boletería, caja fuerte (0712). |
+| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola** de don Héctor sobre el escritorio, balas, libro de la boletería, caja fuerte abierta con el papel de Rosa. |
 | 4 | Oficina del jefe (`oficina_jefe`) | Mapa en el estante. **Raúl tras la puerta «BAÑO PERSONAL»** (primera voz humana: mordido, no abre; dice dónde está la llave). |
-| 5 | Pasillo de servicio (`service_corridor`) | Barra caída; la puerta a la bodega está trancada y se oye arrastrar los pies. Casillero de Héctor (código 0712, opcional). |
+| 5 | Pasillo de servicio (`service_corridor`) | Barra caída; la puerta a la bodega está trancada y se oye arrastrar los pies. Casillero de Héctor (código 0712, opcional): **fusil de asalto** y 75 balas. |
 | 6 | Baños (`banos`) | Espejo con el mensaje de Rosa («ME FUI A BUIN POR LA VÍA»). |
 | 7 | Sala de máquinas (`sala_maquinas`) | Munición; une oficina, pasillo y andén sur. |
 | 8 | Cabina de señales (`cabina_senales`) | Caja de herramientas con balas; desde aquí se ve la linterna de Rosa en la vía. |
@@ -712,7 +712,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 
 ## Ajustes tras la prueba en el teléfono (2026-12-09)
 - **Muerte:** el reintento vuelve al último punto de *esta* partida (inicio o máquina de escribir), nunca a un guardado viejo de otra partida (antes «Nueva partida» no borraba el guardado y morir te mandaba al capítulo 2). «VER ANUNCIO: SEGUIR AQUÍ» deja a Isabella en la misma sala, por su entrada, con vida llena y el mismo inventario.
-- **Dificultad:** la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código. El casillero de don Héctor guarda solo munición. Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
+- **Dificultad:** ~~la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código~~ (cambiado el 2026-12-22: vuelve al casillero de don Héctor, ver «Sustos, fusil y ropa»). Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
 - **Letreros:** se quitaron los carteles blancos con el destino sobre los dinteles de las puertas (`door_frame` ignora `sign`). Los carteles de pared del escenario se mantienen. Las flechas de puertas siguen apagadas por defecto.
 - **Objetos del suelo:** ya no brillan todo el rato; destellan ~0,5 s cada 4,5 s (`Pickup.FLASH_PERIOD`).
 
@@ -803,3 +803,11 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
     computador de partes, banco de trabajo con la caja de herramientas encima y la ventana a la vía que el texto ya mencionaba.
 - **Televisor:** el mueble va en el fondo prerenderizado y la imagen (`tv_screen.tscn`, `shaders/tv_screen.gdshader`) dentro de `Interactables`, para que parpadee en vivo sin costo de luces ni script.
 - **Piezas nuevas** en `tools/level_gen/office_props.py`, hechas por código (sin modelos de terceros).
+
+## Sustos, fusil y ropa de Isabella (2026-12-22, pedido de Chris: «haz un plan de cambio para las 3 cosas»)
+- **Los sustos se oyen, no se narran.** `levels/kit/sound_cues.gd` reproduce una secuencia de sonidos con lugar y tiempo; la usan los `StoryBeat` (hijo `Sounds`) o la intro de la sala (`with_intro`). Sala de espera: cinco pasos pesados cruzan el techo, paran encima de Isabella y recién ahí hablan. Paso bajo nivel: siete pasos más graves van de la entrada a la salida mientras se lee la intro. Bodega: la puerta revienta. Vagón: manotazos en cuatro ventanas y un vidrio que se quiebra.
+- **Las emboscadas no pausan el juego.** `StoryBeat.shout_only` dice las líneas como gritos (`Dialogue.shout`), sin cuadro y sin quitar el control. Regla: un susto en plena acción nunca abre un cuadro de diálogo.
+- **Silencio antes del golpe:** `AudioDirector.hush(segundos)` corta la música mientras está abierto el mensaje «Encontré…» y durante la secuencia; después vuelve de a poco.
+- **Los infectados oyen los disparos** (pendiente desde el 2026-11-24): `actors/enemies/infected_hearing.gd` y `noise_range` en cada arma: pistola 9 m, Mauser 10, fusil 12, escopeta 14, rifle con mira 16, lanzagranadas 18, bazuca 20. Reaccionan a destiempo (más tarde los más lejanos), solo en el mismo piso; los que se hacen los muertos oyen a la mitad de esa distancia.
+- **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
+- Pruebas: `tests/scares_test.gd`.

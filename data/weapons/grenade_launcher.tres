@@ -24,3 +24,4 @@ impact = "heavy"
 recoil = 1.5
 recoil_time = 0.28
 recoil_step = 0.03
+noise_range = 18.0

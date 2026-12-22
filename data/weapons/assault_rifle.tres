@@ -22,3 +22,4 @@ sound = "assault"
 impact = "light"
 recoil = 0.55
 recoil_time = 0.15
+noise_range = 12.0

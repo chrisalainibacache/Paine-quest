@@ -54,5 +54,8 @@ k.spawn("from_drain", (-3.0, 0.05, 0.6), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoExit', (5.9, 0, 0.0), ['Leo: Mira mis ojos. Corren rápido, pero yo los oigo antes.', 'Leo: No mires el fondo. Mira mis ojos. Hay una puerta al final.', 'Leo: Sigue hasta la salida del túnel. Arriba está la casa de cambios.'])
 k.door_frame("FrameDrain", -3.0, 1.8, "x", width=1.0, wall_side=-1, panel="metal", group="Interactables")
+# Los pasos del techo suenan mientras se lee la intro: siete, de la entrada hacia la salida, más graves y lentos que los de la estación.
+k.sound_cues("RoofSteps", roof_steps([(-7.0 + i * 2.0, H + 0.4, 0.0) for i in range(7)], start=0.3, gap=0.85, db=5.0, pitch=0.78),
+             with_intro=True, tail=1.5, vibrate_ms=70)
 k.save(REPO + "/levels/tracks/underpass.tscn")
 print("underpass ok")

@@ -53,7 +53,11 @@ k.infected("Lying", (0.2, 0.05, 0.0), yaw=1.57, state="lying", kind="infected_bu
 k.infected("Standing", (5.7, 0.05, 0.0), yaw=math.pi / 2, kind="infected_pale")
 # Estallido 1: al sacar la llave del estuche suben tres infectados por el extremo este (el coche es angosto: no más).
 _BURST = "puzzle:cap2_tool_case:container_searched"
-k.story_beat("StoryEstallido", ["Golpes en todas las ventanas. Muchas manos.", "Isabella: «No, no, no… ¡mierda!»"], requires_flag=_BURST, once_flag="beat:estallido_coche", play_now=True)
+# Manotazos que recorren las ventanas de oeste a este y un vidrio que revienta por donde suben. Sin pausa.
+k.story_beat("StoryEstallido", ["Isabella: «No, no, no… ¡mierda!»", "Leo: ¡Por el fondo! ¡Están subiendo!"], requires_flag=_BURST, once_flag="beat:estallido_coche",
+             play_now=True, shout_only=True,
+             sounds=dict(cues=[(0.0, "impact_metal", 3.0, 0.6, (-4.5, 1.5, -1.7)), (0.22, "impact_metal", 3.0, 0.55, (-2.0, 1.5, 1.7)), (0.4, "impact_metal", 3.0, 0.62, (0.5, 1.5, -1.7)),
+                               (0.55, "impact_metal", 4.0, 0.58, (2.5, 1.5, 1.7)), (0.8, "glass_break", 5.0, 0.85, (5.5, 1.5, -1.6))], tail=0.8, vibrate_ms=70))
 for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infected_worker"), (4.6, 0.0, "infected_pale")]):
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=math.pi / 2, kind=_kind, appear_flag=_BURST)
 # Sargento Rojas (milicia), moribundo, sentado en su asiento (el este del par SeatsS0, de espaldas al respaldo, mirando al oeste).

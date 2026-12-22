@@ -1543,15 +1543,17 @@ func _p15_station_puzzles() -> void:
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
     var locker: Node = corridor.get_node("Interactables/HectorLocker")
-    _check("ammo_rifle" in locker.content_item_ids
+    _check("assault_rifle" in locker.content_item_ids and "ammo_rifle" in locker.content_item_ids
         and locker.required_flag == "puzzle:station_locker_code:code_solved",
-        "P15: el casillero de Héctor guarda munición de rifle y 9 mm, tras la clave")
+        "P15: el casillero de Héctor guarda el fusil con sus balas y 9 mm, tras la clave")
     _check(corridor.get_node("Interactables/LockerCode").puzzle == locker_code, "P15: el candado del casillero usa la clave 0712")
     corridor.free()
     var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()
     var safe_box: Node = ticket.get_node("Interactables/SafeContents")
     _check(safe_box.required_flag.is_empty() and ticket.get_node_or_null("Interactables/SafeCode") == null,
         "P15: la caja fuerte está abierta; el papel de Rosa encima es la pista del casillero")
+    _check(ticket.get_node_or_null("Interactables/GuardRifle") == null and ticket.get_node_or_null("Interactables/GuardPistol") != null,
+        "P15: en el escritorio de la boletería queda solo la pistola")
     _check(ticket.get_node("Interactables/SignalDiagram").document.id == "station_safe_note", "P15: la pista de Rosa sigue en la boletería")
     ticket.free()
 
