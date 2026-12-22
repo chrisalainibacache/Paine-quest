@@ -71,11 +71,8 @@ k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1
            key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',
            locked_text='"La reja de la rampa. Cadena nueva, candado nuevo.\\nRaúl la cerró hoy. Para que no subieran."',
            question='"Al fondo del túnel, un resplandor rojo sobre la vía.\\n¿Bajar a la vía? No hay vuelta a la estación."')
-# Reja del candado en la boca de la rampa: desaparece al abrir el candado (unlocked:gate_south).
-_gate = k.flag_toggle("RampGateToggle", "unlocked:gate_south", visible_when_set=False)
-k.block("RampGate", _gate, (5.0, 0.9, -0.95), (1.6, 1.8, 0.06), "metal", solid=False)
-for _i in range(5):
-    k.block("RampGateBar%d" % _i, _gate, (4.3 + _i * 0.35, 0.9, -0.95), (0.04, 1.8, 0.04), "rust", solid=False)
+# Reja del candado en la boca de la rampa (tools/level_gen/ramp_gate.py): se dibuja en vivo y se abre sola con unlocked:gate_south.
+k.prop("RampGate", "Interactables", "ramp_gate", (5.195, 0, -1.06))
 # Pluma del paso: quedó arriba (girada como la dejaba flag_lift); solo el candado cierra la rampa.
 k.s.node("RampBarrier", "Node3D", "Interactables", position=v3((5.85, 0, -0.45)), rotation=v3((0, 0, -1.25)))
 k.block("RampBarrierPost", "Interactables", (5.85, 0.5, -0.45), (0.2, 1.0, 0.2), "olive", solid=False)   # el poste no gira con la pluma

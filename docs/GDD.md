@@ -812,3 +812,9 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
 - **Isabella no cambia de ropa** (decisión de Chris, 2026-12-22: «Déjala como está»): cambiarla obligaba a rehacer los videos de Arturo y de la muchacha.
 - Pruebas: `tests/scares_test.gd`.
+
+## Reja de la rampa, salida del capítulo 1 (2026-12-22, pedido de Chris: «parece un pedazo de lata parado»)
+- La plancha lisa del andén sur es ahora un portón de fierro de dos hojas: pilares apernados al piso, barrotes con punta, argollas, bisagras, chapa «PROHIBIDO BAJAR A LA VÍA»,
+  cadena nueva y candado (los que ya contaba el texto). Antes desaparecía al usar la llave; ahora la cadena cae, suena y las hojas se abren hacia la vía mientras se lee el mensaje.
+- Es solo la imagen (`levels/kit/ramp_gate.gd`, pieza y mallas de `tools/level_gen/ramp_gate.py`): llave, textos, pregunta y paso siguen en `chapter_exit.gd`. Se dibuja en vivo dentro de
+  `Interactables`: los fondos prerenderizados del andén sur no cambian. Mallas propias, con las texturas CC0 del juego.
