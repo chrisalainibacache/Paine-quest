@@ -745,7 +745,7 @@ material_override = SubResource("StandardMaterial3D_4")
 [node name="PhoneLook" type="Node3D" parent="Interactables"]
 position = Vector3(-10, 0, 3.2)
 script = ExtResource("25_examine_spot")
-reach = 1
+reach = 1.4
 lines = PackedStringArray("Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN.")
 
 [node name="Esposa" parent="Enemies" instance=ExtResource("32_infected")]
