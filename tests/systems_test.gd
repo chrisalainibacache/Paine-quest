@@ -1136,7 +1136,7 @@ func _weapons(player: Player) -> void:
 
 
 ## Capítulo 2: continuar desde el fin del capítulo 1 (punto de control), la
-## linterna en el apagón, la reja con la llave del maquinista y el final.
+## linterna en el apagón, el galpón con la llave del maquinista y el final.
 func _chapter_two() -> void:
     var end_screen := current_scene
     _check(end_screen != null and end_screen.has_method("continue_to_next_chapter"), "el fin del capítulo 1 ofrece seguir al capítulo 2")
@@ -1164,17 +1164,19 @@ func _chapter_two() -> void:
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     var gate: Door = main.room.get_node("Interactables/ToUnderpass")
-    _check(gate.is_locked(), "la reja del paso bajo nivel tiene candado")
+    _check(gate.is_locked() and gate.one_way and not gate.one_way_origin, "la reja del paso bajo nivel solo se abre desde abajo")
+    var shed: Door = main.room.get_node("Interactables/ToShed")
+    _check(shed.is_locked(), "el galpón de carga tiene candado")
     GameState.inventory.add(load("res://data/items/engineer_key.tres"))
-    player.interaction.use(gate)
+    player.interaction.use(shed)
     await _close_dialogues()
     await _seconds(1.4)
-    _check(main.room.scene_file_path == "res://levels/tracks/underpass.tscn", "con la llave del maquinista se baja al paso")
+    _check(main.room.scene_file_path == "res://levels/tracks/galpon_carga.tscn", "con la llave del maquinista se entra al galpón")
 
     SceneLoader.go_to("res://levels/tracks/switch_house.tscn", "from_underpass")
     await _seconds(1.4)
     var exit: Interactable = main.room.get_node("Interactables/TrackExit")
-    _check(exit.call("requirements_met"), "capítulo 2: la salida no exige puzles (la única llave fue la del paso bajo nivel)")
+    _check(exit.call("requirements_met"), "capítulo 2: la salida no exige puzles (la única llave fue la del galpón)")
     player.interaction.use(exit)
     await _frames(4)
     Dialogue.choose(0)
