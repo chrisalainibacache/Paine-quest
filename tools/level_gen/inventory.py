@@ -72,13 +72,13 @@ s.node("Keys", "ScrollContainer", "Root", **rect(left=360, top=118, right=1240, 
 s.node("List", "VBoxContainer", "Root/Keys", size_flags_horizontal="3",
        theme_override_constants_separation="12")
 # Mapa de zona: se activa solo cuando Isabella encuentra el mapa correspondiente.
-s.node("Map", "ScrollContainer", "Root", **rect(left=360, top=118, right=1240, bottom=694))
+# Más ancho que las otras pestañas y sin título ni leyenda de texto: el plano ocupa todo
+# el espacio y la leyenda la dibuja zone_map_view.gd (3c769fe).
+s.node("Map", "ScrollContainer", "Root", vertical_scroll_mode="0", **rect(left=360, top=118, right=1580, bottom=694))
 s.node("Content", "VBoxContainer", "Root/Map", size_flags_horizontal="3",
        theme_override_constants_separation="12")
-label("MapTitle", "Root/Map/Content", "MAPA DE ZONA", 30, col((0.85, 0.72, 0.5)))
-label("MapLegend", "Root/Map/Content", "SIN VISITAR · VISITADA · CON PENDIENTES · 🔑 PUERTA CERRADA", 18, DIM)
 s.node("MapView", "Control", "Root/Map/Content", script=s.res("res://ui/inventory/zone_map_view.gd", "Script"),
-       custom_minimum_size="Vector2(900, 500)", size_flags_horizontal="3")
+       custom_minimum_size="Vector2(1220, 560)", size_flags_horizontal="3", size_flags_vertical="3", mouse_filter="1")
 # Examinar: el ítem en grande, se gira con el dedo.
 s.node("Examine", "Control", "Root", anchors_preset="15", anchor_right="1.0", anchor_bottom="1.0", grow_horizontal="2", grow_vertical="2")
 s.node("Shade", "ColorRect", "Root/Examine", anchors_preset="15", anchor_right="1.0", anchor_bottom="1.0", grow_horizontal="2", grow_vertical="2",
