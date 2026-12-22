@@ -192,6 +192,23 @@ func _hand_height(body: Infected, skeleton: Skeleton3D) -> float:
     return (body.model.global_transform * (skeleton.transform * hand)).y - body.global_position.y
 
 
+## Altura (m, sobre los pies del cuerpo) del pie o dedo más bajo a lo largo del clip.
+func _lowest_foot(body: Infected, clip: String) -> float:
+    var skeleton: Skeleton3D = body.model.find_children("*", "Skeleton3D", true, false)[0]
+    var length := body._anim.get_animation("z/" + clip).length
+    var lowest := INF
+    for i in 9:
+        body._anim.play("z/" + clip)
+        body._anim.seek(length * i / 8.0, true)
+        body._anim.pause()
+        skeleton.force_update_all_bone_transforms()
+        for foot in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+            var bone := skeleton.find_bone(foot)
+            if bone >= 0:
+                lowest = minf(lowest, (skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin).y - body.global_position.y)
+    return lowest
+
+
 ## Clips propios de zombi (Z4): respaldo cuando falta el clip, clips presentes en todos los modelos y grito de una sola vez.
 func _clips_and_scream() -> void:
     var clips_script := load("res://actors/enemies/infected_clips.gd")
@@ -206,11 +223,21 @@ func _clips_and_scream() -> void:
         and clips.clip_for("bite") == "Zombie_Scratch" and clips.clip_for("death_b") == "Death01",
         "clips: sin los clips nuevos, clip_for devuelve el respaldo")
     _check(not clips.can_scream(), "clips: sin clip de grito no hay grito")
+    _check(clips.attack_clip(0.9) == "Zombie_Scratch" and clips.body_hit_clip("Hit_Chest", 0.1) == "Hit_Chest",
+        "clips: sin zarpazo ni golpe de vinish, ataque y reacción usan los de antes")
     library.add_animation("Zombie_Run", Animation.new())
     library.add_animation("Death02", Animation.new())
     _check(clips.clip_for("run") == "Zombie_Run" and clips.clip_for("death_b") == "Death02",
         "clips: con el clip presente, clip_for devuelve el pedido")
     _check(clips.death_clip(0.1) == "Death02" and clips.death_clip(0.9) == "Death01", "clips: la muerte se sortea entre dos variantes")
+    library.add_animation("Zombie_Bite", Animation.new())
+    library.add_animation("Zombie_Attack", Animation.new())
+    library.add_animation("Zombie_Hit", Animation.new())
+    _check(clips.attack_clip(0.1) == "Zombie_Bite" and clips.attack_clip(0.9) == "Zombie_Attack",
+        "clips: el ataque se sortea entre mordida y zarpazo")
+    _check(clips.body_hit_clip("Hit_Chest", 0.1) == "Zombie_Hit" and clips.body_hit_clip("Hit_Chest", 0.9) == "Hit_Chest"
+        and clips.body_hit_clip("Hit_Head", 0.1) == "Hit_Head" and clips.body_hit_clip("Hit_Knockback", 0.1) == "Hit_Knockback",
+        "clips: el tiro al cuerpo alterna Hit_Chest y Zombie_Hit; cabeza y empujón no cambian")
     bare.free()
     # Todos los modelos traen los cuatro clips y las poses de la cadera quedan a su altura.
     var previous := GraphicsSettings.is_modern()
@@ -220,11 +247,21 @@ func _clips_and_scream() -> void:
             var sample := _spawn(type_name)
             await _frames(1)
             var all_present := true
-            for action in ["run", "scream", "bite", "death_b"]:
+            for action in ["run", "scream", "bite", "death_b", "attack_alt", "hit_body"]:
                 all_present = all_present and sample._clips.has_wanted(action)
-            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite y Death02" % [type_name, "moderno" if modern else "retro"])
+            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite, Death02, Attack y Hit" % [type_name, "moderno" if modern else "retro"])
             sample.queue_free()
     GraphicsSettings.set_modern(previous)
+    # Los clips vinish pisan el suelo igual que Zombie_Idle en todos los modelos (antes el brute quedaba ~25 cm en el aire).
+    for type_name in ["infected_laborer", "infected_office", "infected"]:
+        var grounded := _spawn(type_name)
+        await _frames(1)
+        grounded.set_physics_process(false)
+        var idle_floor := _lowest_foot(grounded, "Zombie_Idle")
+        for clip in ["Zombie_Scream", "Zombie_Attack", "Zombie_Hit", "Zombie_Bite"]:
+            var gap := _lowest_foot(grounded, clip) - idle_floor
+            _check(absf(gap) < 0.06, "clips: %s pisa el suelo con %s (%.2f m respecto de Idle)" % [type_name, clip, gap])
+        grounded.queue_free()
     # El rápido corre con Zombie_Run en su ráfaga.
     var ground := StaticBody3D.new()
     ground.collision_layer = 1

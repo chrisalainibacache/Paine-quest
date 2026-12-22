@@ -5,7 +5,7 @@ extends SceneTree
 ## 6.º argumento: número de modelo (0 a 2) para una sola fila grande; 7.º: `retro` usa el modelo retro (gráficos Clásico) de infected_worker. `clip` = Zombie_Walk_Fwd (por defecto) o Zombie_Walk_Shamble; con `arms` como 5.º argumento, los brazos van caídos (arms_down = 1).
 
 const MODELS := ["res://assets/characters/infected/infected_city.glb", "res://assets/characters/infected/vinish/zombie_woman.glb",
-    "res://assets/characters/infected/vinish/zombie_brute.glb"]
+    "res://assets/characters/infected/vinish/zombie_prisoner.glb"]
 ## Clip de referencia (caminar) y los cuatro nuevos.
 const CLIPS := ["Zombie_Walk_Fwd", "Zombie_Run", "Zombie_Scream", "Zombie_Bite", "Death02"]
 

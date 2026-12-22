@@ -695,7 +695,7 @@ position = Vector3(-10.9, 0.05, 3.5)
 rotation = Vector3(0, 0.6, 0)
 data = ExtResource("31_infected_lab")
 start_state = "corpse"
-cloth_names = PackedStringArray("Tank_Grey")
+cloth_names = PackedStringArray("Orange")
 cloth_colors = PackedColorArray(0.28, 0.36, 0.25, 1)
 
 [node name="HernanLook" type="Node3D" parent="Interactables"]
