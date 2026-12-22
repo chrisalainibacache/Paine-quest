@@ -16,17 +16,28 @@ TR = "res://render_src/trains/%s.glb"
 PI = math.pi
 rng = random.Random(7)
 s = Scene()
-s.node("DerailedTrainDetail", "Node3D", **{"metadata/hide": '["Props/Locomotive", "Props/Wagon", "Props/JackknifeWagon"]'})
+# Los modelos CC0 (render_src/trains y render_src/polyhaven) se bajan de sitios que no siempre están al alcance. Sin ellos el
+# fondo se renderiza igual con los trenes del kit que ya trae la sala (grupo «Trains»), sin maleza ni rocas: nunca con cajas.
+HAS_TRAINS = all(os.path.exists(ROOT + "/render_src/trains/%s.glb" % m) for m in ("locomotive", "freight_wagon", "passenger_car"))
+HAS_PH = os.path.isdir(ROOT + "/render_src/polyhaven")
+HIDE = ["Props/Locomotive", "Props/Wagon", "Props/JackknifeWagon"]
+if HAS_TRAINS:
+    HIDE += ["Trains/LocoTipped", "Trains/WreckTipped", "Trains/CoachWest", "Trains/CoachEast", "Trains/FreightJammed"]
+s.node("DerailedTrainDetail", "Node3D", **{"metadata/hide": "[%s]" % ", ".join('"%s"' % h for h in HIDE)})
 # centro (en el marco del modelo) de cada tren: se resta para que el nodo contenedor quede en el centro.
 CENTER_Y = {"locomotive": 2.9358, "freight_wagon": 2.6968, "passenger_car": 2.1094}
 
 
 def train(label, model, pos, rot):
+    if not HAS_TRAINS:
+        return
     s.node(label, "Node3D", ".", position=v3(pos), rotation=v3(rot))
     s.node(label + "Mesh", None, label, instance=s.res(TR % model, "PackedScene"), position=v3((0, -CENTER_Y[model], 0)))
 
 
 def ph(name, pos, yaw=0.0, sc=1.0):
+    if not HAS_PH:
+        return
     p = {"position": v3(pos), "rotation": v3((0, yaw, 0))}
     if abs(sc - 1.0) > 1e-3:
         p["scale"] = v3((sc,) * 3)

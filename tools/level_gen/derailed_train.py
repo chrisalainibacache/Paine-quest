@@ -30,10 +30,23 @@ k.s.node("Shape", "CollisionShape3D", "WestMouthBlock", shape=k.s.subres("BoxSha
 carve(k.block, k.prop, +1, X1, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")   # túnel este, tapado por el vagón
 # Locomotora volcada de costado (norte): 19,9 x 4,7 de alto (de costado) x 3,4. Solo choque/oclusión.
 k.block("Locomotive", "Props", (-1.0, 1.7, -2.75), (19.9, 3.4, 4.7), "train_red")
+k.s.nodes[-1][1]["visible"] = "false"
 # Coche de pasajeros fuera de la vía (sur): 24 x 3 x 4,2.
 k.block("Wagon", "Props", (0.5, 2.1, 3.95), (24.0, 4.2, 3.0), "train_blue")
+k.s.nodes[-1][1]["visible"] = "false"
 # Vagón de carga empujado contra la boca del túnel este: cierra el paso.
 k.block("JackknifeWagon", "Props", (15.6, 2.1, 0.4), (16.0, 4.2, 3.3), "rust", rot=(0, 0.18, 0))
+k.s.nodes[-1][1]["visible"] = "false"
+# Las cajas de arriba quedan invisibles (solo choque): lo que se ve son los trenes del kit (levels/kit/props, train_props.py),
+# así la sala no se ve de cajas ni en vivo ni en un fondo renderizado sin los modelos CC0. Grupo aparte de «Props» para que
+# Room no les agregue choque extra. La locomotora (12 m) va volcada con el techo contra el muro norte y detrás un coche
+# siniestrado también volcado; el coche de pasajeros (14 m + 7,5 m) queda ladeado al sur; el vagón del túnel es otro coche roto.
+k.group("Trains")
+k.prop("LocoTipped", "Trains", "locomotive", (-4.9, 1.5, -0.45), rot=(math.pi / 2, math.pi, 0))
+k.prop("WreckTipped", "Trains", "train_wagon_half_wrecked", (5.0, 1.45, -0.45), rot=(-math.pi / 2, 0, 0))
+k.prop("CoachWest", "Trains", "train_wagon_wrecked", (-4.0, 0.0, 3.95), rot=(-0.07, math.pi, 0))
+k.prop("CoachEast", "Trains", "train_wagon_half", (6.75, 0.0, 3.95), rot=(0.07, 0, 0))
+k.prop("FreightJammed", "Trains", "train_wagon_wrecked", (15.0, 0.0, 0.4), rot=(0, 0.18, 0))
 # El fuego de la locomotora (petróleo derramado) arde siempre; vive en Interactables (se dibuja en vivo, animado).
 fire = k.live_group("Fires")
 k.prop("FireCab", fire, "fire", (6.3, 0, -0.1))
