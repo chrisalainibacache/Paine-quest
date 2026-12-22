@@ -340,6 +340,7 @@ const SPEAKERS := {
     "Raúl": Color(0.8, 0.62, 0.3),   # ocre
     "Fuentes": Color(0.52, 0.6, 0.42),   # verde militar apagado
     "Rojas": Color(0.52, 0.6, 0.42),
+    "Salinas": Color(0.62, 0.68, 0.48),   # verde milicia, algo más claro que Fuentes
     "Jorge": Color(0.6, 0.76, 0.86),   # celeste frío
     "Lucho": Color(0.75, 0.71, 0.65),   # gris cálido
     "Arturo": Color(0.93, 0.89, 0.74),   # crema

@@ -1,0 +1,103 @@
+extends Node3D
+## Elenco de una escena en vivo: arma los modelos al cargar la sala y los pone en el cuadro que pide el reloj de live_scene.gd.
+## Isabella actúa con una copia de su propio modelo (mismo cuerpo y misma ropa); la del juego queda oculta mientras dura la escena.
+
+const ISABELLA := preload("res://assets/characters/cony/cony.glb")
+const SALINAS := preload("res://assets/characters/salinas/salinas.glb")
+const SOAK := preload("res://shaders/blood_soak.gdshader")
+const HEADS := {&"salinas": "Bip01 Head", &"isabella": "Head"}
+
+## Animaciones por nombre: «salinas_lista», «isabella_lista», «objetos_lista»…
+@export var clips: Dictionary[StringName, Animation] = {}
+## Objetos que se mueven con la escena (hoja, lápiz): nodos hijos de este.
+
+var _soak := ShaderMaterial.new()
+var _skeletons: Dictionary[StringName, Skeleton3D] = {}
+var _players: Dictionary[StringName, AnimationPlayer] = {}
+var _player: Player
+var _leo: Node3D
+var _playing: Dictionary = {}
+
+
+func _ready() -> void:
+    _add_person(&"salinas", SALINAS)
+    _add_person(&"isabella", ISABELLA)
+    _soak.shader = SOAK
+    _skeletons[&"isabella"].get_parent_node_3d().visible = false
+    var props := AnimationPlayer.new()
+    add_child(props)
+    props.root_node = props.get_path_to(self)
+    _players[&"objetos"] = props
+    for who: StringName in _players:
+        var library := AnimationLibrary.new()
+        for clip: StringName in clips:
+            if String(clip).begins_with(String(who) + "_"):
+                library.add_animation(clip, clips[clip])
+        _players[who].add_animation_library(&"", library)
+
+
+func _add_person(who: StringName, scene: PackedScene) -> void:
+    var model := scene.instantiate() as Node3D
+    model.name = String(who).capitalize()
+    add_child(model)
+    var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+    for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+        mesh.extra_cull_margin = 16.0   # el cuerpo se mueve lejos del origen del modelo
+    var player := AnimationPlayer.new()
+    model.add_child(player)
+    player.root_node = player.get_path_to(skeleton)
+    _skeletons[who] = skeleton
+    _players[who] = player
+
+
+func person(who: StringName) -> Node3D:
+    return get_node(String(who).capitalize())
+
+
+func begin(player: Player, acting: Dictionary) -> void:
+    _player = player
+    _playing = acting
+    for who: StringName in acting:
+        _players[who].play(acting[who])
+        _players[who].pause()
+    person(&"isabella").visible = true
+    player.model.visible = false
+    _leo = get_tree().get_first_node_in_group("leo") as Node3D
+    if _leo != null:
+        _leo.visible = false
+
+
+func pose(t: float) -> void:
+    for who: StringName in _playing:
+        _players[who].seek(minf(t, clips[_playing[who]].length), true)
+
+
+## Fuera de escena: el teniente (y sus cosas) sigue en el segundo `t` de una actuación.
+func rest(clip: StringName, props: StringName, t: float) -> void:
+    _playing = {&"salinas": clip, &"objetos": props}
+    for who: StringName in _playing:
+        _players[who].play(_playing[who])
+        _players[who].pause()
+    pose(t)
+
+
+## Sangre que sube por la ropa del teniente hasta la altura `level` (0 = limpio; la capa ni se dibuja).
+func soak(level: float, center: Vector3) -> void:
+    _soak.set_shader_parameter("level_y", level)
+    _soak.set_shader_parameter("center", to_global(center))
+    for mesh: MeshInstance3D in person(&"salinas").find_children("*", "MeshInstance3D", true, false):
+        if (mesh.material_overlay != null) != (level > 0.0):
+            mesh.material_overlay = _soak if level > 0.0 else null
+
+
+func head_of(who: StringName) -> Vector3:
+    var skeleton := _skeletons[who]
+    return to_local(skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(HEADS[who])).origin)
+
+
+func end() -> void:
+    person(&"isabella").visible = false
+    if is_instance_valid(_player):
+        _player.model.visible = true
+    if is_instance_valid(_leo):
+        _leo.visible = true

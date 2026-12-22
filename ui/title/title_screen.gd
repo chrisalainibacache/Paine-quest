@@ -35,6 +35,7 @@ func _ready() -> void:
     credits_button.pressed.connect(_show_credits)
     options_button.pressed.connect(options_menu.open)
     $BossButton.pressed.connect(_boss_test)
+    $SceneButton.pressed.connect(_scene_test)
     var title := $Title as Label
     title.modulate.a = 0.0
     create_tween().tween_property(title, "modulate:a", 1.0, 2.0)
@@ -58,6 +59,18 @@ func _boss_test() -> void:
     GameState.inventory.add(load("res://data/items/ammo_shells.tres") as ItemData, 12)
     GameState.inventory.add(load("res://data/items/ammo_rifle.tres") as ItemData, 30)
     GameState.room_path = "res://levels/test/skull_arena.tscn"
+    GameState.mark_checkpoint()
+    get_tree().change_scene_to_file(GAME_SCENE)
+
+
+## Sala de prueba de la escena en vivo del teniente Salinas: partida nueva aparte, sin tocar el guardado.
+func _scene_test() -> void:
+    Sfx.play("menu", null, -6.0)
+    GameState.new_game()
+    GameState.give_pistol(20)
+    GameState.flags.erase("cinematic:intro_pending")
+    GameState.room_path = "res://levels/test/galpon_salinas.tscn"
+    GameState.spawn_id = "start"
     GameState.mark_checkpoint()
     get_tree().change_scene_to_file(GAME_SCENE)
 

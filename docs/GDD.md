@@ -812,3 +812,10 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
 - **Isabella no cambia de ropa** (decisión de Chris, 2026-12-22: «Déjala como está»): cambiarla obligaba a rehacer los videos de Arturo y de la muchacha.
 - Pruebas: `tests/scares_test.gd`.
+
+## Escenas en vivo con personas descargadas: el teniente Salinas (2026-12-22, pedido de Chris: «movimientos reales, no inventarlos»)
+- **Estado: prueba en rama aparte, falta que Chris apruebe los cuerpos.** Viven en una sala de prueba (`levels/test/galpon_salinas.tscn`, botón ESCENA · PRUEBA del título); el galpón del juego no cambia.
+- **«La lista» (23,6 s):** el teniente cuenta gente apoyado en el tope de la vía y arranca la hoja con el nombre de Isabella. **«El tope» (24,4 s):** se suelta el vagón y lo aprieta contra el tope. El golpe no se ve: se oye y se corta a la lámpara. Entre las dos, TOMAR LA HOJA (o esperar 8 s).
+- **Cuerpo y movimiento:** Microsoft Rocketbox (MIT), captura de movimiento real; encima se calculan mirada, ojos, boca según el texto y manos apoyadas. Isabella conserva su modelo y su ropa: solo recibe movimiento (no tiene huesos en la boca, así que habla fuera de plano o con la cabeza baja).
+- **Reglas:** 18 a 25 s; cámaras propias; franjas y subtítulos de siempre; no se salta, un toque tras 1 s pasa a la línea siguiente; solo milicia; todo se restaura al terminar o cortar. Motor en `levels/kit/live/`, tubería en `tools/cinematics/README.md`.
+- Pruebas: `tests/live_scene_test.gd`.

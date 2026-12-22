@@ -24,6 +24,8 @@
   (reducido y re-teñido por nosotros).
 - Infectado detallado (modo Moderno): **"Male City Zombie" de Rikindle3D**, CC0 —
   https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines
+- **Teniente Salinas** (modelo «Military_Male_05») y la captura de movimiento de sus escenas: **Microsoft Rocketbox**, licencia MIT,
+  Copyright (c) 2020 Microsoft — https://github.com/microsoft/Microsoft-Rocketbox (uniforme repintado por nosotros).
 - **Ignacia** (modelo base, pelo y esqueleto, «Universal Base Characters»), Leo, animaciones de infectados (UAL), escopeta, fusil y rifle: **Quaternius**, CC0 —
   https://quaternius.com
 - Más detalle de cada asset y su licencia: `assets/**/LICENSE.txt` y `docs/ASSETS.md`.
@@ -47,6 +49,8 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   /hungry-ghoul · /80-cc0-creature-sfx · /ripping-into-meat · /8-wet-squish-slurp-impacts · /impact · /female-hurt-grunts-groans
 
 - Impactos de bala en carne (`hit_pistol/light/heavy_N`, `head_pistol/light/heavy_N`): **sintetizados** con numpy en `tools/audio/build_impacts.py`; no usan bancos de terceros ni requieren licencia.
+
+- Escena del galpón (`pencil`, `paper_tear`, `wagon_*`, `drip`, `phone_buzz`, `lamp_creak`, `shed_wind`): **sintetizados** con numpy en `tools/cinematics/galpon_salinas_sfx.py`; no requieren licencia.
 
 - Pasos por piso, impactos de bala en pared/metal/madera, pistola, quejidos de Isabella y Skull (todo **CC0**, OpenGameArt, mezclados con `tools/audio/build_foley.py`):
   **Different steps on wood, stone, leaves, gravel and mud** ([kdd]), **Metal footsteps on concrete**, **Impact** (qubodup),
