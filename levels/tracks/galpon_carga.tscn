@@ -77,12 +77,15 @@ size = Vector3(5.25, 3.3, 7)
 size = Vector3(5.75, 3.3, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_14"]
-size = Vector3(6.3333, 3.25, 3.25)
+size = Vector3(3, 3.3, 2.75)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_15"]
-size = Vector3(5.8333, 3.25, 3.25)
+size = Vector3(6.3333, 3.25, 3.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(5.8333, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
 size = Vector3(6.3333, 3.25, 3.25)
 
 [node name="CargoShed" type="Node3D"]
@@ -906,13 +909,28 @@ fov = 68
 near = 0.1
 far = 60.0
 
+[node name="Cam5" type="Area3D" parent="Cameras"]
+position = Vector3(7.5, 1.35, 1.625)
+script = ExtResource("19_camera_zone")
+camera_priority = 2
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
+position = Vector3(0.8, 2.95, -2.325)
+rotation = Vector3(-1.0097, 2.6731, 0)
+fov = 56
+near = 0.1
+far = 60.0
+
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.3333, 3.375, -1.875)
 script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_14")
+shape = SubResource("BoxShape3D_15")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
 position = Vector3(4.6333, 2.225, 0.175)
@@ -927,7 +945,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_15")
+shape = SubResource("BoxShape3D_16")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
 position = Vector3(4.55, 2.225, 1.175)
@@ -942,7 +960,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
-shape = SubResource("BoxShape3D_16")
+shape = SubResource("BoxShape3D_17")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
 position = Vector3(2.4667, 2.225, 1.175)
