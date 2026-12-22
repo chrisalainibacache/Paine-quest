@@ -388,6 +388,11 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
   descarrilado (5 cámaras: 4 al oeste y la de la puerta al sur; Isabella se pierde en 4,6 % de los puntos, antes 1,9 %) y
   Galpón de carga (7 cámaras al oeste y noroeste, piso y pasarelas; 4,4 %, antes 2,6 %). El Paso bajo nivel NO admite este
   modo: es un túnel de 3 m con techo a 2,8 m y el tramo del fondo solo se ve mirando al revés.
+- **Parches de rincón (22-12):** en una sala estable, donde el reparto pierde a Isabella (un rincón sin salida con el muro detrás)
+  el planificador pone una zona chica con más prioridad y su cámara, a 90° o menos de la dirección de la sala y entre parches,
+  casi desde arriba si hace falta; se queda solo si deja menos puntos malos. Galpón de carga: 2,1 % (antes del modo estable
+  2,6 %). Tren descarrilado: su tramo este sin salida solo se ve mirando al este; Chris aceptó (22-12) ese contraplano solo
+  ahí (`STABLE_REVERSE_PATCH_ROOMS`): 1,1 % (antes 1,9 %).
 - **Trenes de Tren descarrilado:** las cajas de choque quedan invisibles y lo que se ve son los trenes del kit
   (`levels/kit/props`, grupo «Trains»). Los fondos se renderizaron con ellos porque los modelos CC0 de
   `fetch_trains.py` y Poly Haven no se pudieron bajar; con esos modelos en `render_src/`, `derailed_train_scene.py` vuelve
