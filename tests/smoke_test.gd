@@ -15,7 +15,7 @@ func _run() -> void:
 
     _check(room != null and player != null, "la sala y Isabella se cargan")
     _check(room.get_active_camera() != null, "hay una cámara fija activa al empezar")
-    _check(player.get_current_animation() == "Idle", "Isabella empieza en Idle (está: %s)" % player.get_current_animation())
+    _check(player.get_current_animation() == player.idle_clip(), "Isabella empieza en reposo (está: %s)" % player.get_current_animation())
 
     # Caminar: la animación cambia y Isabella se desplaza.
     var start := player.global_position
@@ -25,7 +25,7 @@ func _run() -> void:
     _check(player.get_current_animation() == Player.JOG_CLIP, "animación de trote (está: %s)" % player.get_current_animation())
     Input.action_release(&"move_left")
     await _seconds(0.3)
-    _check(player.get_current_animation() == "Idle", "vuelve a Idle al soltar")
+    _check(player.get_current_animation() == player.idle_clip(), "vuelve al reposo al soltar (está: %s)" % player.get_current_animation())
 
     # Leo la sigue con animación (no una pose fija).
     var leo: Node3D = main.leo

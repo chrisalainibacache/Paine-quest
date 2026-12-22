@@ -464,7 +464,7 @@ func _physics_process(delta: float) -> void:
             if not _attack_landed and _state_time > length * 0.45:
                 _attack_landed = true
                 if target_alive and same_level and distance < data.attack_range + 0.35 and target.has_method("take_damage"):
-                    target.take_damage(data.attack_damage, global_position)
+                    target.take_damage(data.attack_damage, global_position, data.sprint_speed > 0.0 or data.heavy)
                     Sfx.play("bite", target.global_position + Vector3.UP * 1.4)
             if _state_time > length:
                 _cooldown = data.attack_cooldown
@@ -672,7 +672,7 @@ func _resolve_charge_collisions() -> void:
         if collider.has_method("take_damage"):
             if not _charge_hit:
                 _charge_hit = true
-                collider.take_damage(data.attack_damage + _charger.HIT_BONUS, global_position)
+                collider.take_damage(data.attack_damage + _charger.HIT_BONUS, global_position, true)
             _enter(State.CHASE)
             return
         _stun_extra = _charger.STUN_TIME

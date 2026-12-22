@@ -392,6 +392,14 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
   mano y dice qué hace: RECOGER, LEER, ABRIR, USAR, EXAMINAR.
 - **MOCHILA**: arriba a la derecha. Pausa el juego.
 - Sin salto, sin cuerpo a cuerpo.
+- **Movimiento estilo RE3 (pedido de Chris, 2026-12-22, rama `feature/isabella-movimiento-re3`):** stick hacia
+  atrás (más de 135° del cuerpo), quieta o caminando = **giro rápido de 180°** en 0,22 s sin avanzar; trotando
+  frena y gira como antes. Con pistola y quieta usa la **pose armada** (`Pistol_Idle`, arma en la mano).
+  Apuntando, la pose sigue al blanco (**arriba**, al frente o **abajo**, siempre abajo si está tendido).
+  **Precaución:** encorvada, brazo izquierdo al costado. **Peligro:** más encorvada, brazo al estómago y **cojera
+  de la pierna derecha** al caminar o trotar (`player_posture.gd`, sin clips nuevos). Un golpe alto (corredor,
+  pesado, embestida, objeto lanzado) usa `Hit_Head`; al recibir un golpe gira hacia el atacante rápido, no en un
+  cuadro. Sin esquiva ni control tanque (Chris eligió este paquete).
 
 ## 5. Armas (solo armas de fuego)
 

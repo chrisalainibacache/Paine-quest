@@ -112,7 +112,7 @@ func _impact(at: Vector3, hit_player: bool) -> void:
     if hit_player:
         Sfx.play("thrown_hit", at, -1.0)
         BloodBurst.spawn(parent, at, (at - _origin).normalized(), 0.8)
-        _target.take_damage(damage, _origin)
+        _target.take_damage(damage, _origin, true)
     queue_free()
 
 
