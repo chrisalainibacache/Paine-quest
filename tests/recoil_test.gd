@@ -30,6 +30,11 @@ func _run() -> void:
         _finish()
         return
     player.anim.active = false   # pose congelada: se mide solo el culatazo
+    # La postura RE3 (player_posture.gd) suelta y recoge el brazo con su propio ritmo tras cada disparo: apagada,
+    # para que esos pocos milirradianes no se confundan con culatazo (fallaba a veces en _blocked).
+    for child in skeleton.get_children():
+        if child.get_script() == Player.POSTURE:
+            child.active = false
     await _frames(3)
     for file in _weapon_files():
         await _kick_weapon(load(WEAPON_DIR + file) as WeaponData, file.get_basename())
