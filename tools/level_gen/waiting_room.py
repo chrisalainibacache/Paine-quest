@@ -63,10 +63,11 @@ for i, x in enumerate((-2.2, -0.2)):
     block("Frame%d" % i, "TicketOffice", (x, 2.1, -D / 2 + 0.04), (1.4, 0.08, 0.08), "wood", solid=False)
     for j in range(5):
         block("Bar%d_%d" % (i, j), "TicketOffice", (x - 0.5 + j * 0.25, 1.65, -D / 2 + 0.06), (0.03, 0.85, 0.03), "metal", solid=False)
-s.node("Sign", "Label3D", "TicketOffice", position=v3((-1.2, 2.55, -D / 2 + 0.03)), text='"BOLETERÍA"', font_size="72",
+block("SignBoard", "TicketOffice", (-1.2, 2.46, -D / 2 + 0.015), (2.5, 0.56, 0.03), "sign_board", solid=False)   # sin fondo, el horario no se leía
+s.node("Sign", "Label3D", "TicketOffice", position=v3((-1.2, 2.55, -D / 2 + 0.04)), text='"BOLETERÍA"', font_size="72",
        pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
-s.node("Hours", "Label3D", "TicketOffice", position=v3((-1.2, 2.3, -D / 2 + 0.03)), text='"Lunes a domingo · 6:00 a 22:00"', font_size="40",
-       pixel_size="0.004", modulate=col((0.6, 0.58, 0.5)), outline_size="0")
+s.node("Hours", "Label3D", "TicketOffice", position=v3((-1.2, 2.3, -D / 2 + 0.04)), text='"Lunes a domingo · 6:00 a 22:00"', font_size="40",
+       pixel_size="0.004", modulate=col((0.8, 0.78, 0.68)), outline_size="0")
 block("DoorPanel", "TicketOffice", (2.9, 1.1, -D / 2 + 0.04), (1.0, 2.2, 0.06), "planks", solid=False)
 block("DoorFrameL", "TicketOffice", (2.34, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
 block("DoorFrameR", "TicketOffice", (3.46, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
@@ -90,6 +91,15 @@ block("DoorLintel", "SouthDetails", (-2.5, 2.46, D / 2 - 0.06), (1.44, 0.12, 0.1
 s.node("ExitSign", "Label3D", "SouthDetails", position=v3((-2.5, 2.75, D / 2 - 0.03)), rotation=v3((0, math.pi, 0)),
        text='"ANDÉN 1"', font_size="48", pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
 prop("Clock", "SouthDetails", "wall_clock", (0.6, 1.95, D / 2 - 0.03), rot=(0, math.pi, 0), scale=v3((1.7, 1.7, 1.7)))   # a la altura de los ojos y grande: es la pista de la caja fuerte
+# Balazo en el vidrio del reloj (lo cuenta el texto al examinarlo).
+hole = s.subres("StandardMaterial3D", {"albedo_color": col((0.03, 0.03, 0.03)), "roughness": "0.9"})
+crack = s.subres("StandardMaterial3D", {"albedo_color": col((0.36, 0.35, 0.32)), "roughness": "0.5"})
+HX, HY, HZ = 0.73, 2.08, D / 2 - 0.09
+s.node("ClockHole", "MeshInstance3D", "SouthDetails", position=v3((HX, HY, HZ)), rotation=v3((math.pi / 2, 0, 0)), material_override=hole,
+       mesh=s.subres("CylinderMesh", {"top_radius": "0.026", "bottom_radius": "0.026", "height": "0.006", "radial_segments": "9", "rings": "1"}))
+for i, (a, length) in enumerate([(0.3, 0.13), (1.3, 0.1), (2.2, 0.2), (3.3, 0.24), (4.2, 0.3), (5.3, 0.14)]):
+    s.node("ClockCrack%d" % i, "MeshInstance3D", "SouthDetails", position=v3((HX + math.cos(a) * length / 2, HY + math.sin(a) * length / 2, HZ + 0.001)),
+           rotation=v3((0, 0, a)), material_override=crack, mesh=s.subres("BoxMesh", {"size": v3((length, 0.006, 0.003))}))
 # Puerta a los baños (muro oeste): hoja, marco y dintel para que no sea solo una flecha en el aire.
 block("BathDoorPanel", "SouthDetails", (-W / 2 + 0.04, 1.1, -0.4), (0.06, 2.2, 1.0), "planks", solid=False)
 block("BathDoorFrameL", "SouthDetails", (-W / 2 + 0.06, 1.2, -0.96), (0.12, 2.4, 0.12), "wood", solid=False)
@@ -104,7 +114,12 @@ for i, (x, z) in enumerate([(-3.4, 0.7), (-1.5, 0.7), (-1.5, -1.0)]):
 prop("Vending", "Props", "vending_machine", (-4.08, 0, -2.6), rot=(0, math.pi / 2, 0))
 block("TrashBin", "Props", (-4.15, 0.4, 2.9), (0.42, 0.8, 0.42), "rust")
 prop("Desk", "Props", "typewriter_desk", (4.1, 0, 1.4), rot=(0, -math.pi / 2, 0))
-prop("CrateA", "Props", "crate", (3.9, 0, -1.4), rot=(0, 0.3, 0))
+# Sala de espera: asientos y pizarra de salidas al este, televisor con el aviso al oeste y equipaje que nadie volvió a buscar.
+prop("Seats", "Props", "seat_row", (4.18, 0, -1.3), rot=(0, -math.pi / 2, 0))
+prop("Departures", "Props", "departure_board", (W / 2, 1.95, -1.3), rot=(0, -math.pi / 2, 0))
+prop("LuggageA", "Props", "luggage", (-0.6, 0, 3.05), rot=(0, math.pi - 0.12, 0))
+TV_POS, TV_ROT = (-W / 2, 2.3, 1.73), (0, math.pi / 2 - 0.12, 0)
+prop("Television", "Props", "tv_crt", TV_POS, rot=TV_ROT)
 for i, (x, z, sz, seed) in enumerate([(1.2, -2.0, 1.6, 2.1), (2.3, -2.9, 1.0, 5.2), (-0.4, 1.9, 1.2, 8.3), (3.2, 2.6, 0.8, 1.7)]):
     prop("Stain%d" % i, "Props", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 
@@ -146,6 +161,9 @@ s.node("Sushi", "Node3D", "Interactables", position=v3((-1.0, 0.49, -1.0)), scri
 s.node("Ammo", "Node3D", "Interactables", position=v3((-3.0, 0.0, -2.3)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("ammo_9mm"), "Resource"), count="15", model_rotation=v3((0, 0.9, 0)))
 
+# Imagen del televisor: en vivo (no va en el fondo prerenderizado) para que parpadee.
+prop("TelevisionPicture", "Interactables", "tv_screen", TV_POS, rot=TV_ROT)
+
 # Sala segura (máquina de escribir): sin infectados.
 s.node("Enemies", "Node3D", ".")
 
@@ -173,7 +191,9 @@ add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir 
 detail_adapter = SceneKitAdapter(s, block, prop)
 detail.dress(detail_adapter, -4.5, 4.5, -3.5, 3.5, H, theme="corridor", seed=506,
              avoid=[(-2.5, 3.15, 1.0), (2.9, -3.15, 1.0), (-4.2, -0.4, 0.9),
-                    (0.0, 0.0, 1.2), (3.2, 1.4, 1.0)])
+                    (0.0, 0.0, 1.2), (3.2, 1.4, 1.0)],
+             windows=False, furniture=False, extinguisher=False)   # muebles a mano: el relleno tapaba el reloj, la boletería y la sangre
+prop("Extinguisher", "Props", "extinguisher", (-3.75, 0.1, D / 2 - 0.06), rot=(0, math.pi, 0))
 # El zócalo, la moldura, las ventanas y las pilastras de detail.dress pasaban por delante de las puertas N y S (tapaban la hoja):
 # se abren los huecos con la misma rutina del kit, con hojas temporales en un grupo "Doors" que se quitan enseguida.
 import types

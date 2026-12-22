@@ -27,7 +27,23 @@ FLOOR_DECALS = []
 CLEAR = 1.4     # franja central libre (|z| < CLEAR)
 
 
-def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0, windows=True, outdoor=False):
+def wall_window(k, name, x, z, wall, width=1.3, y=2.2, height=1.0):
+    """Ventana de noche con reja pegada al muro. (x, z) = punto del plano del muro; wall = hacia dónde mira ('+z', '-z', '+x', '-x')."""
+    along_x = wall[1] == "z"
+    s = 1.0 if wall[0] == "+" else -1.0
+    at = lambda l, yy, d: (x + l, yy, z + d * s) if along_x else (x + d * s, yy, z + l)
+    size = lambda l, h, d: (l, h, d) if along_x else (d, h, l)
+    k.mesh(name, "Detail", size(width, height, 0.03), k.s.res("res://levels/kit/materials/window_night.tres", "Material"), at(0, y, 0.02))
+    k.block(name + "Sill", "Detail", at(0, y - height / 2 - 0.04, 0.08), size(width + 0.2, 0.08, 0.16), "wood", solid=False)
+    k.block(name + "Lintel", "Detail", at(0, y + height / 2 + 0.05, 0.05), size(width + 0.2, 0.1, 0.1), "wood", solid=False)
+    for tag, l in (("L", -width / 2 - 0.04), ("R", width / 2 + 0.04)):
+        k.block(name + "Jamb" + tag, "Detail", at(l, y, 0.05), size(0.08, height, 0.1), "wood", solid=False)
+    n = max(3, int(width / 0.3))
+    for j in range(n):
+        k.block("%sBar%d" % (name, j), "Detail", at(-width / 2 + width * (j + 0.5) / n, y, 0.06), size(0.03, height, 0.03), "metal", solid=False)
+
+
+def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0, windows=True, outdoor=False, furniture=True, extinguisher=True):
     rnd = random.Random(seed)
     avoid = list(avoid) + [(x, z, 0.9) for x, z in getattr(k, "_occupied", [])]   # spawns, puertas y objetos interactivos ya colocados
     sx, sz = sq
@@ -53,7 +69,8 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
     # --- Instalaciones: tubería, lámparas colgantes, extintor, aviso ---
     for i, x in enumerate((x0 + W * 0.28, x0 + W * 0.72)):
         k.light("CeilLight%d" % i, "Lights", P(x, h - 0.5, cz + (1.0 if i else -1.0)), (1.0, 0.84, 0.6), 0.9, 6.5)   # foco de techo sin malla: no tapa la cámara
-    k.prop("Extinguisher", "Detail", "extinguisher", P(x0 + 0.5, 0.35, z1 - 0.2), rot=(0, math.pi, 0))
+    if extinguisher:
+        k.prop("Extinguisher", "Detail", "extinguisher", P(x0 + 0.5, 0.35, z1 - 0.2), rot=(0, math.pi, 0))
     # (sin reloj de pared automático: los relojes se ponen a mano donde cuentan la historia)
 
     # --- Mobiliario por tema, en dos hileras contra los muros N y S ---
@@ -64,7 +81,7 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
             slots.append((x0 + 1.6 + i * 1.6 + rnd.uniform(-0.1, 0.1), zrow, face))
     rnd.shuffle(slots)
     placed = 0
-    for scene in T["items"]:
+    for scene in (T["items"] if furniture else ()):   # furniture=False: la sala pone sus muebles a mano
         while slots:
             x, z, face = slots.pop()
             if abs(z) >= CLEAR and ok(x, z):

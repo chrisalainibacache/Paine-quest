@@ -11,23 +11,24 @@ k.shell(-4.0, 4.0, -4.0, 4.0, H, floor="planks", wall="old_bricks_wall",
         ceiling="concrete_wall", wainscot="wood")
 # Forma en L: cabina de mando al norte y brazo estrecho hacia el andén sur.
 # Panel de señales con tres palancas soldadas (decorado) y diagrama enmarcado.
-k.block("SignalPanel", "SignalControls", (-1.1, 1.55, -3.65), (3.4, 1.9, 0.18), "metal")
+k.block("SignalPanel", "SignalControls", (-1.1, 1.6, -3.9), (3.4, 2.1, 0.18), "metal")
+# Bastidor de las palancas: apoya en el piso y llega hasta el panel.
+k.block("LeverFrame", "SignalControls", (-1.1, 0.385, -3.54), (3.0, 0.77, 0.86), "metal")
+k.prop("TrackDiagram", "SignalControls", "track_diagram", (-1.1, 2.22, -3.81))
 for index, x in enumerate((-2.0, -1.1, -0.2)):
     k.block("LeverBase%d" % index, "SignalControls", (x, 0.85, -3.35), (0.5, 0.16, 0.5), "iron_green")
     k.block("LeverStem%d" % index, "SignalControls", (x, 1.2, -3.35), (0.08, 0.65, 0.08), "metal", solid=False)
     k.block("LeverHandle%d" % index, "SignalControls", (x, 1.55, -3.35), (0.28, 0.12, 0.12), "rust", solid=False)
-    k.label("LeverLabel%d" % index, "SignalControls", (x, 2.1, -3.55),
+    k.label("LeverLabel%d" % index, "SignalControls", (x, 1.76, -3.8),
             ["1 · LIBRE", "2 · DESVÍO", "3 · BLOQUEO"][index], 18, (0.8, 0.7, 0.5))
-k.block("DiagramFrame", "SignalControls", (1.0, 1.75, -3.65), (1.8, 1.3, 0.12), "wood", solid=False)
 # Consola, silla y teléfono de emergencia.
 k.block("ConsoleTop", "Furniture", (-1.2, 0.85, -1.8), (3.2, 0.08, 0.85), "wood")
 k.block("ConsoleFront", "Furniture", (-1.2, 0.48, -1.45), (3.0, 0.72, 0.12), "metal")
 k.block("ConsoleSideL", "Furniture", (-2.65, 0.48, -1.8), (0.12, 0.72, 0.8), "metal")
 k.block("ConsoleSideR", "Furniture", (0.25, 0.48, -1.8), (0.12, 0.72, 0.8), "metal")
-k.block("PhoneBase", "Furniture", (1.9, 0.85, -1.8), (0.5, 0.08, 0.35), "metal", solid=False)
-k.block("PhoneHandset", "Furniture", (1.9, 1.05, -1.8), (0.12, 0.28, 0.08), "rust", solid=False)
-k.block("ChairSeat", "Furniture", (-1.2, 0.45, -0.4), (0.7, 0.08, 0.7), "wood")
-k.block("ChairBack", "Furniture", (-1.2, 0.85, -0.75), (0.7, 0.8, 0.08), "wood", solid=False)
+k.prop("ConsolePhone", "Furniture", "desk_phone", (-0.35, 0.89, -1.75), rot=(0, 0.25, 0))
+k.prop("ConsoleRadio", "Furniture", "field_radio", (0.12, 0.89, -1.9), rot=(0, 0.5, 0), scale=v3((0.6, 0.6, 0.6)))
+k.prop("ConsoleChair", "Furniture", "office_chair", (-1.2, 0, -0.42), rot=(0, math.pi + 0.5, 0))
 # Puertas hacia las tres conexiones.
 k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1)
 k.door_frame("ToTicket", -3.85, 0.0, "z", width=1.1, wall_side=1)
@@ -38,27 +39,26 @@ k.door("door_cabina_sur", (3.6, 0, 1.0), "res://levels/station/south_platform.ts
 k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_ticket_office", (-3.0, 0.05, 0.0), (1, 0))
 k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
-# Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado).
-k.container("SignalToolbox", (2.4, 0, 2.3), "station_signal_toolbox", kind="toolbox",
-            item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
+# Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado). Va sobre el banco de trabajo.
+k.furniture("toolbox", "SignalToolbox", (2.35, 0.9, 3.55), face="-z")
+k.container("SignalToolbox", (2.35, 0, 3.2), "station_signal_toolbox", item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
 # F4: el libro de turnos (mismo punto de antes) y un manual, sobre la consola.
 k.note("ShiftLog", (-1.2, 0, -1.2), "signal_shift_book", paper_rot=(0, 0.4, 0), paper_offset=(0, 0.9, -0.6), reach=1.1, kind="ledger", paper_scale=1.2)
 k.note("SignalManual", (-2.2, 0, -1.2), "signal_manual", paper_rot=(0, -0.3, 0), paper_offset=(0, 0.9, -0.6), reach=1.0, kind="book", paper_scale=1.2)
 k.examine("Levers", (-1.1, 0, -2.9), ["Palancas soldadas. Nadie mueve esto desde los setenta.", "El panel lleva años muerto: el cable se pierde en la pared."], reach=1.3)
-# Pasada oficial de detalle de oficina, evitando panel, puertas y caja de herramientas.
-detail.dress(k, -3.7, 3.7, -3.7, 3.7, H, theme="office", seed=503,
-             avoid=[(-1.1, -3.65, 1.5), (0.0, -3.2, 1.4), (2.4, 2.3, 1.0),
-                    (0.0, 3.6, 0.9), (-3.6, 0.0, 0.9), (3.6, 1.0, 0.9)])
-own_props = [
-    ("ControlDesk", "office_desk", (-1.2, 0.0, -1.8)),
-    ("Board", "notice_board", (2.8, 0.0, 2.6)), ("Shelf", "shelf_unit", (-3.0, 0.0, 2.6)),
-    ("Radio", "field_radio", (1.8, 0.9, -1.8)),
-    ("LampA", "hanging_lamp", (-1.8, 2.5, 0.0)), ("LampB", "hanging_lamp", (1.8, 2.5, 0.0)),
-    ("Lantern", "wall_lantern", (-3.8, 2.2, 1.8)),
-    ("PipeRack", "pipe_rack", (-3.8, 0.0, -2.6)), ("Extinguisher", "extinguisher", (3.5, 0.0, -2.6)),
-]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "Props", scene_name, prop_pos, scale=v3((0.48, 0.48, 0.48)))
+# Zócalo y luces de la pasada de detalle; los muebles van a mano para que la sala se lea como cabina de señales.
+detail.dress(k, -4.0, 4.0, -4.0, 4.0, H, theme="office", seed=503, windows=False, furniture=False, extinguisher=False)
+detail.wall_window(k, "TrackPane", 4.0, -0.7, "-x", width=1.7, y=1.75, height=1.1)   # la ventana del punto «TrackWindow»
+k.prop("ReportDesk", "Props", "office_desk", (-1.95, 0, 3.58), rot=(0, math.pi, 0))
+k.prop("ReportComputer", "Props", "crt_computer_signals", (-1.95, 0.77, 3.62), rot=(0, math.pi - 0.15, 0))
+k.prop("Shelf", "Props", "shelf_unit", (-3.72, 0, 2.35), rot=(0, math.pi / 2, 0))
+k.prop("Archive", "Props", "filing_cabinet", (-3.68, 0, 1.25), rot=(0, math.pi / 2, 0))
+k.prop("ToolBench", "Props", "workbench", (2.6, 0, 3.58), rot=(0, math.pi, 0))
+k.prop("Board", "Props", "notice_board", (2.5, 0.1, 3.96), rot=(0, math.pi, 0))
+k.prop("Extinguisher", "Props", "extinguisher", (3.94, 0.1, 2.05), rot=(0, -math.pi / 2, 0))
+k.prop("Lantern", "Props", "wall_lantern", (-4.0, 2.2, 1.25), rot=(0, math.pi / 2, 0))
+k.prop("LampA", "Props", "hanging_lamp", (-2.4, H, 0.9))
+k.prop("LampB", "Props", "hanging_lamp", (0.6, H, 1.6))
 camera_specs = [
     ("Panel", (-1.2, 1.5, -2.8), (5.5, 3.0, 5.5), (2.0, 3.0, 2.5), (-1.1, 0.5, -3.3)),
     ("Console", (-1.5, 1.5, -1.0), (5.5, 3.0, 5.5), (2.5, 3.0, 1.8), (-1.0, 0.5, -1.8)),
