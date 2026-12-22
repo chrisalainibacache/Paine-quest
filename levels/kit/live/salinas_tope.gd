@@ -72,6 +72,10 @@ func _phone() -> void:
     Input.vibrate_handheld(350)
 
 
+func _soft_face(close: bool) -> void:
+    (get_parent().get_node("Lamp/Cone") as SpotLight3D).shadow_enabled = not close
+
+
 func _stage(t: float) -> void:
     var roll := clampf((t - ROLL) / (HIT - ROLL), 0.0, 1.0)
     var swing := 0.03 * sin(t * 1.1)

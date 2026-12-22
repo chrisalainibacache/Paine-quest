@@ -52,5 +52,9 @@ func _wind() -> void:
     Sfx.play("shed_wind", null, -9.0, 0.0)
 
 
+func _soft_face(close: bool) -> void:
+    (get_parent().get_node("Lamp/Cone") as SpotLight3D).shadow_enabled = not close
+
+
 func _stage(t: float) -> void:
     get_parent().call("set_stage", 0.0, 0.025 * sin(t * 1.1), 0.0, 1.0)

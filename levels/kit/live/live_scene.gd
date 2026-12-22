@@ -140,8 +140,15 @@ func _frame(shot: Dictionary, t: float, cut: bool) -> void:
     var drift := Vector3(sin(t * 0.9 * speed + 1.0) + sin(t * 1.7 * speed), sin(t * 1.1 * speed + 2.0) + sin(t * 2.3 * speed + 0.5), sin(t * 0.7 * speed)) * hand
     _camera.position = pos + drift * 0.6
     _camera.look_at(to_global(look + drift), Vector3.UP)
+    if cut:   # en los primeros planos la sombra de la lámpara mancha la cara: se apaga (y ahorra)
+        _soft_face(shot.has("follow"))
     _light(_key, shot.get("key", []))
     _light(_rim, shot.get("rim", []))
+
+
+## Se sobrescribe si la escena tiene una luz con sombra encima de las caras.
+func _soft_face(_close: bool) -> void:
+    pass
 
 
 func _light(light: OmniLight3D, data: Array) -> void:
