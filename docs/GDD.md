@@ -64,7 +64,7 @@ Isabella llega a la estación vacía buscando un tren a Santiago. La estación e
 Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina cuando Isabella baja a la vía desde el andén sur.
 
 ### Capítulo 2 — Las vías
-Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel de regreso está cerrado por escombros: no hay vuelta atrás. Las vías nunca terminan en una pared.
+Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel por donde llegaron se vino abajo apenas salieron: la boca queda libre y el derrumbe llena el tubo un metro adentro, hasta la bóveda (así se entiende por dónde pasaron y por qué no hay vuelta atrás). Las vías nunca terminan en una pared.
 
 **Escalada en tres tiempos**
 - *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
