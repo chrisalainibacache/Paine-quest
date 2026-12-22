@@ -28,12 +28,12 @@ PAINE es un juego de survival horror 2.5D para Android, diseñado para jugarse e
 
 Acompaña a Isabella y a su gatita Leo por la línea férrea del sur de Chile. Desde la estación de Paine, sigue las pistas que dejó una noche que terminó en desastre y busca una ruta hacia Santiago.
 
-Explora andenes, boleterías, vagones, pasos bajo nivel y sectores rurales de Buin. Las cámaras fijas construyen encuadres de terror clásico: cada sala es un espacio que debes observar con cuidado. Encuentra documentos, reúne objetos, resuelve obstáculos y descubre qué ocurrió con quienes quedaron atrás.
+Explora andenes, boleterías, vagones, un galpón de carga y pasos bajo nivel. Las cámaras fijas construyen encuadres de terror clásico: cada sala es un espacio que debes observar con cuidado. Encuentra documentos, reúne objetos, resuelve obstáculos y descubre qué ocurrió con quienes quedaron atrás.
 
 **CARACTERÍSTICAS**
 
 - Survival horror 2.5D con cámaras fijas.
-- Exploración de estaciones, espacios ferroviarios y sectores rurales inspirados en el sur de Chile.
+- Exploración de una estación y de espacios ferroviarios inspirados en el sur de Chile.
 - Combate con armas de fuego y munición limitada.
 - Inventario y gestión de recursos de curación.
 - Documentos, pistas y obstáculos ambientales.
@@ -53,12 +53,12 @@ PAINE is a 2.5D survival-horror game for Android, designed for landscape play.
 
 Join Isabella and her cat Leo as they follow the railway line through southern Chile. Starting at Paine train station, follow the clues left behind after a night that ended in disaster and search for a route toward Santiago.
 
-Explore platforms, ticket offices, train cars, underpasses and rural areas around Buin. Fixed cameras create classic survival-horror framing: every room is a space you must study carefully. Find documents, collect items, overcome obstacles and uncover what happened to the people who were left behind.
+Explore platforms, ticket offices, train cars, a cargo shed and underpasses. Fixed cameras create classic survival-horror framing: every room is a space you must study carefully. Find documents, collect items, overcome obstacles and uncover what happened to the people who were left behind.
 
 **FEATURES**
 
 - 2.5D survival horror with fixed-camera views.
-- Exploration across railway stations, train areas and rural locations inspired by southern Chile.
+- Exploration of a railway station and train areas inspired by southern Chile.
 - Firearm combat with limited ammunition.
 - Inventory and healing-resource management.
 - Documents, clues and environmental obstacles.
@@ -103,7 +103,7 @@ Se proponen seis capturas reales del juego, en horizontal y sin añadir funcione
 | 3 | Boletería o sala con documentos y máquina de escribir | «Busca pistas. Guarda tu progreso» | No mostrar texto ilegible ni datos de desarrollo. |
 | 4 | Inventario con arma y munición limitada | «Cada recurso cuenta» | No incluir botones de recompensa si el SDK publicitario aún no está en el build. |
 | 5 | Encuentro con infectados en una zona ferroviaria | «Sobrevive al encuentro» | Evitar sangre excesiva en la imagen promocional; mantenerla fiel al juego. |
-| 6 | Paso bajo nivel, convoy o sector rural de Buin | «Sigue las vías hacia lo desconocido» | No mostrar personajes o escenarios que aún no estén en el AAB. |
+| 6 | Paso bajo nivel o convoy | «Sigue las vías hacia lo desconocido» | No mostrar personajes o escenarios que aún no estén en el AAB. |
 
 ## 8. Recursos gráficos pendientes
 
