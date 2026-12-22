@@ -38,6 +38,7 @@ import detail
 detail.dress(k, -6, 6, -4, 4, 4.4, theme="workshop", seed=3, avoid=[(x, z, 0.6), ...])  # medidas reales; avoid = objetos propios de la sala
 ```
 Piezas nuevas de utilería (en `tools/level_gen/props3.py`): `locker_row`, `shelf_unit`, `workbench`, `cot`, `oil_barrel`, `notice_board`, `extinguisher`, `pipe_rack`, `filing_cabinet`, `office_desk`, `cable_drum`, `tire`, `ladder`, `hanging_lamp`.
+Piezas que dicen qué es la sala (en `tools/level_gen/office_props.py`): `tv_crt` + `tv_screen`, `crt_computer` (boletería) y `crt_computer_signals` (señales), `desk_phone`, `office_chair`, `seat_row`, `luggage`, `departure_board`, `wall_calendar`, `ticket_printer`, `track_diagram`.
 **Efecto medido:** las 7 salas de La Maestranza pasaron de 2–6 props a **38–43** y de ~55 a **~140 nodos** con esta llamada (ya la usan vía `maestranza_common.create_room(..., theme=...)`).
 Úsala **y además** agrega detalle propio de cada sala (objetos con historia, carteles, desorden con causa): la herramienta pone la base, no el carácter. Si necesitas una pieza que falta, **créala en `props3.py`** (no a mano en `.tscn`).
 
