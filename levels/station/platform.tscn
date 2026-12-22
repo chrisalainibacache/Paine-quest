@@ -46,13 +46,14 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="44_doc_crumpled"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="45_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="46_ammo_9mm"]
-[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="47_encounter_di"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="48_leo_hint"]
-[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="49_infected_pol"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="50_infected"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="51_seat_fabric"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="52_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_platform_0.tres" id="53_supply_platf"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="47_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="48_encounter_di"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="49_leo_hint"]
+[ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="50_infected_pol"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="51_infected"]
+[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="52_seat_fabric"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="53_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_platform_0.tres" id="54_supply_platf"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -984,8 +985,14 @@ one_way_origin = false
 locked_text = "El portón al andén sur. Trancado por el otro lado.\nAlguien no quería que nada entrara desde allá."
 metal_door = true
 
+[node name="EdgeLook" type="Node3D" parent="Interactables"]
+position = Vector3(-1.4, 0, -0.75)
+script = ExtResource("47_examine_spot")
+reach = 1.0
+lines = PackedStringArray("La baranda. Abajo, la vía y un túnel sin luz.", "Leo: Por ahí saltaron los otros. Huelo su miedo.", "Isabella: «Yo, por la rampa. Si me tuerzo un pie, no corro.»")
+
 [node name="Arturo" type="Node3D" parent="Interactables"]
-script = ExtResource("47_encounter_di")
+script = ExtResource("48_encounter_di")
 id = "arturo"
 kind = "office_worker"
 entry_path = PackedVector3Array(3.2, 0.05, 4.9, 3, 0.05, 4.2, 2.2, 0.05, 3.4, 0.5, 0.05, 3.2, -2.3, 0.05, 3.1)
@@ -1029,13 +1036,13 @@ rotation = Vector3(0, 0, 0)
 
 [node name="LeoWaitingRoom" type="Marker3D" parent="."]
 position = Vector3(3, 0, 4.2)
-script = ExtResource("48_leo_hint")
+script = ExtResource("49_leo_hint")
 lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora. Aquí disparó alguien, y no hace tanto.", "Leo: Entra a la sala de espera. Ahí hay luz.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoGateKey" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 2.6)
-script = ExtResource("48_leo_hint")
+script = ExtResource("49_leo_hint")
 lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se abre desde el andén sur. No desde aquí.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas.")
 show_if_flag = "found:pistol"
 hide_if_flag = "one_way_open:station_shortcut_1"
@@ -1155,27 +1162,27 @@ far = 60.0
 [node name="Horde0" parent="Enemies" instance=ExtResource("30_infected")]
 position = Vector3(-1, 0.05, 3.8)
 rotation = Vector3(0, 2.78, 0)
-data = ExtResource("49_infected_pol")
+data = ExtResource("50_infected_pol")
 requires_flag = "found:pistol"
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("30_infected")]
 position = Vector3(-0.7, 0.05, -0.4)
 rotation = Vector3(0, -1.74, 0)
-data = ExtResource("50_infected")
+data = ExtResource("51_infected")
 start_state = "feeding"
 requires_flag = "found:pistol"
 
 [node name="Horde2" parent="Enemies" instance=ExtResource("30_infected")]
 position = Vector3(6.2, 0.05, -0.4)
 rotation = Vector3(0, -0.87, 0)
-data = ExtResource("50_infected")
+data = ExtResource("51_infected")
 requires_flag = "found:pistol"
 
 [node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
 position = Vector3(-2.5, 0.15, 1.4)
 script = ExtResource("2_kit_block")
 size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("51_seat_fabric")
+surface = ExtResource("52_seat_fabric")
 solid = false
 rotation = Vector3(0, 1.16, 0)
 
@@ -1189,8 +1196,8 @@ rotation = Vector3(0, 1.16, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-2.5, 0, 1.4)
-script = ExtResource("52_container")
-puzzle = ExtResource("53_supply_platf")
+script = ExtResource("53_container")
+puzzle = ExtResource("54_supply_platf")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(8)
 reach = 1.3

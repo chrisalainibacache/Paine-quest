@@ -41,7 +41,9 @@ k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maqui
 _bar = k.flag_toggle("BarricadeToggle", "unlocked:station_latch_removed", visible_when_set=False)
 k.block("BarricadeA", _bar, (5.42, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(0.5, 0, 0))
 k.block("BarricadeB", _bar, (5.40, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(-0.5, 0, 0))
-k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), lock_id='"station_latch_removed"', reach=fmt(1.7))
+# Sin la pistola la barra no se mueve: al otro lado está la bodega, y sin pasar por la boletería el capítulo se terminaba con las manos vacías.
+k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
+           blocked_lines='PackedStringArray("Al otro lado, algo arrastra los pies. Es pesado.", "Isabella: «Con las manos vacías, no.»", "Leo: Rosa dejó un arma en la boletería.")')
 k.pickup("Handroll", (-1.7, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
 # Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
 k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
@@ -83,7 +85,8 @@ k.spawn("from_platform", (-5.2, 0.05, 0.0), (1, 0))
 k.spawn("from_banos", (-4.0, 0.05, 0.5), (0, -1))
 k.spawn("from_machine_room", (0.5, 0.05, -0.5), (0, 1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], hide_item='gate_key')
+k.leo_hint('LeoUnarmed', (-4.6, 0, 0.0), ['Leo: Sin arma no, Isabella.', 'Leo: Con las manos vacías, no. Rosa dejó algo en la boletería.', 'Leo: La pistola está en la boletería. Se entra por la sala de espera.'], hide_if='found:pistol')
+k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_item='gate_key')
 k.leo_hint('LeoBack', (4.8, 0, -0.3), ['Leo: Ya tienes la llave. Volvamos a la bodega.', 'Leo: El candado no está aquí. Está donde termina el andén.', 'Leo: Sal por el andén sur y usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
 detail.dress(k, -5.5, 5.5, -1.0, 1.0, H, theme="corridor", seed=505,   # solo el pasillo (la antigua ala al sur ya no existe)
              avoid=[(-5.6, 0.0, 1.0), (5.6, 0.0, 1.0), (-4.0, 1.0, 0.9),
@@ -96,6 +99,6 @@ for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.45, 0.45, 0.45)))
 k.door_frame("FrameMachines", 0.5, -1.0, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
 k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
-k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_item='gate_key', once_flag='beat:paz_2')
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/service_corridor.tscn")
 print("corridor ok")

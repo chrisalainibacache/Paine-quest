@@ -1134,6 +1134,8 @@ prompt = "LLAMAR"
 sets_flag = "talked:raul"
 lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.", "Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.", "Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
 repeat_lines = PackedStringArray("(Nadie contesta. La respiración ya no lleva el ritmo.)")
+known_item = "gate_key"
+known_lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: ¿Encontró la llave de la reja? Entonces ya vio a don Héctor.", "Raúl: Cuarenta años cuidando esa bodega. Perdónelo.", "Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
 
 [node name="LeoRaul" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 2)
@@ -1152,6 +1154,7 @@ once_flag = "beat:paz_1"
 position = Vector3(-2.35, 1, 2.5)
 script = ExtResource("32_flag_zone")
 sets_flag = "zone:hernan_office"
+requires_flag = "found:pistol"
 
 [node name="Zone" type="CollisionShape3D" parent="ZoneHernan"]
 shape = SubResource("BoxShape3D_8")

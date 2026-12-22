@@ -97,6 +97,8 @@ k.camera("Archive", (1.8, 1.5, -2.4), (6.0, 3.0, 5.5), (-1.0, 3.0, 1.5), (3.2, 0
 k.camera("Wing", (3.6, 1.5, 1.5), (5.0, 3.0, 5.5), (1.0, 3.0, 3.8), (4.2, 0.5, -0.2), fov=62)
 k.camera("Entry", (-4.0, 1.5, 1.0), (5.5, 3.0, 5.5), (0.8, 3.0, 4.0), (-4.0, 0.5, 0.5), fov=62)
 RAUL_LINES = ['(Una respiración al otro lado. Una frente se apoya en la puerta.)', 'Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.', 'Raúl: No viene ningún tren. Cerraron la línea en Buin.', 'Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.', 'Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.', 'Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.', 'Raúl: Usted váyase por la vía. Y no se dé vuelta.', 'Isabella: «Gracias, don Raúl.»']
+# Si llega con la llave ya en el bolso (Héctor quedó atrás), no la manda a buscarla.
+RAUL_WITH_KEY = RAUL_LINES[:3] + ['Raúl: ¿Encontró la llave de la reja? Entonces ya vio a don Héctor.', 'Raúl: Cuarenta años cuidando esa bodega. Perdónelo.'] + RAUL_LINES[5:]
 RAUL_REPEAT = ['(Nadie contesta. La respiración ya no lleva el ritmo.)']
 # Raúl, mordido, habla a través de la puerta del baño personal (marco dibujado en vivo: no cambia el fondo).
 with k.untracked():
@@ -104,7 +106,8 @@ with k.untracked():
     k.label("BanoPersonalSign", "Interactables", (-4.94, 2.05, 2.3), "BAÑO PERSONAL", 14, (0.86, 0.78, 0.55), rot=(0, math.pi / 2, 0))
     k.interact("RaulDoor", "voice_door", (-4.55, 0, 2.3), reach="1.4", prompt='"LLAMAR"', sets_flag='"talked:raul"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_LINES) + ")",
-        repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")")
+        repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")",
+        known_item='"gate_key"', known_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_WITH_KEY) + ")")
 k.leo_hint("LeoRaul", (-4.2, 0, 2.0), ["Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Ahí adentro hay alguien vivo. Toca despacio."], hide_if="talked:raul")
 k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 # Hernán (overol de trabajo gris-verde, foto en la mano): escena de encuentro E2 (docs/PLAN_ENCUENTROS.md). Con la pistola ya encontrada, al
@@ -112,7 +115,7 @@ k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya está
 # «¡No dispare!», cuenta lo de su señora y sale al trote por donde vino; luego Raúl tose tras la puerta del baño (en cuadro, a la izquierda).
 # Zona de disparo y marca de Isabella caen solo en Cam1 (no hay corte de cámara). Si StoryPaz1 suena al entrar, la escena espera a que termine.
 # Una sola vez (met:hernan). Su cadáver aparece en derailed_train (T72). La sala no tiene infectados.
-k.flag_zone("ZoneHernan", (-2.35, 1.0, 2.5), (2.3, 2.0, 1.8), "zone:hernan_office")
+k.flag_zone("ZoneHernan", (-2.35, 1.0, 2.5), (2.3, 2.0, 1.8), "zone:hernan_office", requires_flag="found:pistol")   # sin pistola no se marca: si no, al volver él entraba encima de Isabella
 k.encounter(
     "Hernan", "hernan", "prisoner",
     entry_path=[(4.5, 0.05, -0.4), (3.2, 0.05, 0.8), (0.6, 0.05, 2.1), (-1.4, 0.05, 1.95)],

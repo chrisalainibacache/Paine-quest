@@ -517,6 +517,8 @@ position = Vector3(5, 0, 0)
 script = ExtResource("15_bar_latch")
 lock_id = "station_latch_removed"
 reach = 1.7
+requires_flag = "found:pistol"
+blocked_lines = PackedStringArray("Al otro lado, algo arrastra los pies. Es pesado.", "Isabella: «Con las manos vacías, no.»", "Leo: Rosa dejó un arma en la boletería.")
 
 [node name="Handroll" type="Node3D" parent="Interactables"]
 position = Vector3(-1.7, 0.45, -0.4)
@@ -662,10 +664,17 @@ rotation = Vector3(0, 0, 0)
 position = Vector3(0.5, 0.05, -0.5)
 rotation = Vector3(0, 3.1416, 0)
 
+[node name="LeoUnarmed" type="Marker3D" parent="."]
+position = Vector3(-4.6, 0, 0)
+script = ExtResource("24_leo_hint")
+lines = PackedStringArray("Leo: Sin arma no, Isabella.", "Leo: Con las manos vacías, no. Rosa dejó algo en la boletería.", "Leo: La pistola está en la boletería. Se entra por la sala de espera.")
+hide_if_flag = "found:pistol"
+
 [node name="LeoStoreroom" type="Marker3D" parent="."]
 position = Vector3(4.8, 0, 0)
 script = ExtResource("24_leo_hint")
 lines = PackedStringArray("Leo: Cuidado. No todos los que están en el suelo están muertos.", "Leo: No todos los del suelo están muertos. Yo los huelo.", "Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.")
+show_if_flag = "found:pistol"
 hide_if_item = "gate_key"
 
 [node name="LeoBack" type="Marker3D" parent="."]
@@ -923,6 +932,7 @@ once_flag = "beat:paz_1"
 position = Vector3(0, 0, 0)
 script = ExtResource("41_story_beat")
 lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»")
+requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
 

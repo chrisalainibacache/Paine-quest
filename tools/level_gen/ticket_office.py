@@ -57,8 +57,8 @@ k.container("SafeContents", (2.55, 0, -3.0), "station_safe",
             item_ids=("ammo_9mm", "handroll"), counts=(15, 1), reach=1.2, focus_penalty=0.6)
 k.note("SignalDiagram", (2.8, 0.93, -3.15), "station_safe_note", paper_rot=(0, 0.3, 0), reach=1.2, focus_penalty=0.6, kind="sticky", paper_scale=1.6)
 k.leo_hint("LeoSafe", (2.2, 0, -1.6), [
-    "Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.",
-    "Leo: Rosa le dejó la clave a Héctor. Es una hora.",
+    "Leo: Rosa dejó un papel sobre la caja fuerte. Es para Raúl.",
+    "Leo: Rosa le dejó la clave a Raúl. Es una hora.",
     "Leo: La hora del reloj de la sala de espera. Está en el libro."
 ], hide_if="puzzle:station_locker_code:code_solved")
 k.examine("Windows", (-0.8, 0, 2.2), ["Por la ventanilla se ve la sala de espera.", "Rosa vendía boletos aquí. Veía llegar a todo el pueblo."], reach=1.0)

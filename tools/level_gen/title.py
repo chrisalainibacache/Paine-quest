@@ -15,7 +15,7 @@ s.node("Title", "Label", ".", anchors_preset="0", anchor_left="0.0", anchor_righ
        theme_override_colors_font_shadow_color=col((0, 0, 0, 0.85)), theme_override_constants_shadow_offset_x="3", theme_override_constants_shadow_offset_y="3")
 s.node("Subtitle", "Label", ".", anchors_preset="0", anchor_left="0.0", anchor_right="0.0", grow_horizontal="1",
        offset_left="74.0", offset_top="252.0", offset_right="800.0", offset_bottom="290.0", horizontal_alignment="0",
-       text='"La estación  ·  Las vías  ·  Buin"', theme_override_font_sizes_font_size="26", theme_override_colors_font_color=col((0.9, 0.86, 0.8)),
+       text='"La estación  ·  Las vías"', theme_override_font_sizes_font_size="26", theme_override_colors_font_color=col((0.9, 0.86, 0.8)),
        theme_override_colors_font_shadow_color=col((0, 0, 0, 0.85)), theme_override_constants_shadow_offset_x="2", theme_override_constants_shadow_offset_y="2")
 s.node("Menu", "VBoxContainer", ".", anchors_preset="0", anchor_left="0.0", anchor_right="0.0", grow_horizontal="1",
        offset_left="70.0", offset_top="300.0", offset_right="430.0", offset_bottom="716.0", theme_override_constants_separation="14")

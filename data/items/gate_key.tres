@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/key.tscn" id="2_model"]
 
 [resource]
-lock_ids = PackedStringArray("gate_south")
 script = ExtResource("1_data")
+lock_ids = PackedStringArray("gate_south")
 id = "gate_key"
 display_name = "Llave de la reja"
 description = "Llave de candado. Etiqueta a mano: «REJA RAMPA – ANDÉN SUR»."
