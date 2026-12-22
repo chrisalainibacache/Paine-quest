@@ -8,7 +8,7 @@ enum Step { WAITING, LISTA, SHEET, TOPE, DONE }
 
 const TRIGGER := 3.0
 const SHEET_WAIT := 8.0
-const ROLL_M := 1.94
+const ROLL_M := 2.2
 const WHEEL_RADIUS := 0.42
 const END_FLAG := "salinas:muerto"
 const HER_SPOT := Vector3(0.86, 0.05, 1.36)
@@ -115,6 +115,6 @@ func set_stage(roll: float, swing: float, blood: float, wedge_in: float, since :
         var u := clampf(since / 0.7, 0.0, 1.0)
         wedge.position = _wedge_home.origin + Vector3(-0.35 * u, 0.5 * sin(u * PI) - 0.13 * u, -0.42 * u)
         wedge.rotation = Vector3(u * 6.283, _wedge_home.basis.get_euler().y + u * 2.2, u * 6.283)
-    cast.call("soak", 0.86 + 0.26 * blood if blood > 0.0 else 0.0, Vector3(2.5, 0.0, 1.25))
-    for mesh: MeshInstance3D in $Blood.get_children():
+    cast.call("soak", 0.80 + 0.26 * blood if blood > 0.0 else 0.0, Vector3(2.5, 0.0, 1.25))
+    for mesh: MeshInstance3D in $Blood.get_children() + [$Wagon/WagonFace]:
         (mesh.material_override as ShaderMaterial).set_shader_parameter("progress", blood * float(mesh.get_meta("speed", 1.0)))

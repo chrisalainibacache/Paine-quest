@@ -31,6 +31,12 @@ func _bake(source: String, out: String) -> void:
         animation.track_set_path(track, NodePath(".:" + bone))
         for i in frames:
             animation.position_track_insert_key(track, i / fps, Vector3(data[i * 3], data[i * 3 + 1], data[i * 3 + 2]))
+    for shape: String in head.get("shapes", []):   # gestos de la cara
+        var data := f.get_buffer(frames * 4).to_float32_array()
+        var track := animation.add_track(Animation.TYPE_BLEND_SHAPE)
+        animation.track_set_path(track, NodePath("Cara:" + shape))
+        for i in frames:
+            animation.blend_shape_track_insert_key(track, i / fps, data[i])
     for node: String in head.get("nodes", []):
         var turns := f.get_buffer(frames * 16).to_float32_array()
         var places := f.get_buffer(frames * 12).to_float32_array()

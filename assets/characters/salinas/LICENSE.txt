@@ -1,5 +1,6 @@
 salinas.glb: "Military_Male_05" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
 Uniforme repintado (camuflaje y parche MILICIA) y texturas reducidas a 1024 px por nosotros: tools/cinematics/salinas_model.py.
+salinas_cortado.glb: el mismo cuerpo partido por la cintura para «El tope» (tools/cinematics/salinas_cortado.py).
 Las animaciones de data/live/galpon_salinas/ salen de la captura de movimiento de la misma biblioteca (tools/cinematics/).
 La licencia pide conservar este aviso:
 

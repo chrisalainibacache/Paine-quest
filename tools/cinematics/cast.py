@@ -20,8 +20,9 @@ for g, r in SIDES:
         ALIGN += [(g + f + a, g + f + b, "Bip01 %s Finger%s" % (r, n), "Bip01 %s Finger%s1" % (r, n)), (g + f + b, g + f + c, "Bip01 %s Finger%s1" % (r, n), "Bip01 %s Finger%s2" % (r, n)),
                   (g + f + c, "mixamorig_%sHand%s4" % (g, {"Little": "Pinky"}.get(f, f)), "Bip01 %s Finger%s1" % (r, n), "Bip01 %s Finger%s2" % (r, n))]
 
+_names = {b[0] for b in json.load(open(DATA + "/sk_isabella.json"))}   # puntas de dedo y cara: sin captura, siguen a su hueso
 SALINAS = Body(DATA + "/sk_salinas.json", DATA + "/rest_m.npz", {n: n for n in np.load(DATA + "/rest_m.npz")["names"]})
-ISABELLA = Body(DATA + "/sk_cony.json", DATA + "/rest_f.npz", {k: "Bip01 " + v for k, v in MIXAMO.items()}, ALIGN)
+ISABELLA = Body(DATA + "/sk_isabella.json", DATA + "/rest_f.npz", {k: "Bip01 " + v for k, v in MIXAMO.items()}, [a for a in ALIGN if a[1] in _names])
 _clips = {}
 
 
@@ -35,7 +36,7 @@ class Actor:
     def __init__(self, body, rocketbox):
         self.b = body; B = (lambda a, c: body.i(a)) if rocketbox else (lambda a, c: body.i(c))
         self.spine = B("Bip01 Spine2", "UpperChest"); self.neck = B("Bip01 Neck", "Neck"); self.head = B("Bip01 Head", "Head")
-        self.eyes = [B("Bip01 LEye", "LeftEye"), B("Bip01 REye", "RightEye")]
+        self.eyes = [B("Bip01 LEye", "Bip01 LEye"), B("Bip01 REye", "Bip01 REye")]
         self.arm = {s: [B("Bip01 %s %s" % (s, a), g + c) for a, c in (("UpperArm", "UpperArm"), ("Forearm", "LowerArm"), ("Hand", "Hand"))] for g, s in SIDES}
         self.leg = {s: [B("Bip01 %s %s" % (s, a), g + c) for a, c in (("Thigh", "UpperLeg"), ("Calf", "LowerLeg"), ("Foot", "Foot"))] for g, s in SIDES}
         self.scale = body.P0[0][1] / 0.895 if rocketbox else (body.P0[0][1] - body.P0[self.leg["L"][2]][1]) / 0.83
@@ -86,3 +87,24 @@ def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, s
     for x in times: shut = np.maximum(shut, np.exp(-((t - x) / 0.055) ** 2))
     for s in "LR": mv(s + "EyeBlinkTop", y=-0.0125 * shut, z=0.001 * shut); mv(s + "EyeBlinkBottom", y=0.0015 * shut)
     return shut
+
+
+def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
+    """Cara de Isabella con las formas de su modelo (0..1 por cuadro). fear: ojos abiertos, cejas arriba, boca tensa; shut: ojos apretados;
+    cry: comisuras abajo; gasp: mandíbula abierta. Devuelve {forma: curva} para Pose.save(shapes=...)."""
+    one = np.ones(len(t)); fear, shut, cry, gasp = fear * one, shut * one, cry * one, gasp * one; op, wide, closed = mouth(t, lines); op = op * (1 - closed)
+    talk = np.clip(op * 1.6, 0, 1); blink = shut.copy()
+    for x in blinks: blink = np.maximum(blink, np.exp(-((t - x) / 0.055) ** 2))
+    s = {"AK_25_JawOpen": np.maximum(0.30 * op, 0.46 * gasp), "AK_03_BrowInnerUp": np.maximum(fear, 0.9 * cry), "AK_32_MouthFunnel": 0.5 * np.clip(-wide, 0, 1) * op, "AK_27_MouthClose": 0.0 * one}
+    pair = {"AK_%s_EyeWide": (21, fear * (1 - blink)), "AK_%s_EyeBlink": (9, blink), "AK_%s_EyeSquint": (19, np.maximum(0.8 * shut, 0.4 * cry)), "AK_%s_MouthStretch": (46, np.maximum(0.65 * fear, 0.35 * np.clip(wide, 0, 1) * op)),
+            "AK_%s_MouthLowerDown": (34, np.maximum(0.45 * talk, 0.8 * gasp)), "AK_%s_MouthUpperUp": (48, np.maximum(0.35 * talk, 0.7 * gasp)), "AK_%s_MouthFrown": (30, 0.8 * cry), "AK_%s_MouthPress": (36, 0.6 * closed)}
+    for name, (n, v) in pair.items(): s[name % ("%02d" % n) + "Left"] = v; s[name % ("%02d" % (n + 1)) + "Right"] = v
+    return s
+
+
+def cover_mouth(e, w, side="R", low=0.0):
+    """Isabella se tapa la boca con la palma (w: 0 = como iba, 1 = tapada)."""
+    up, lo, hand = ELLA.arm[side]; F = len(e.t); sgn = 1.0 if side == "R" else -1.0; fwd = e.forward(ELLA.head); left = np.cross(np.broadcast_to([0, 1.0, 0], fwd.shape), fwd); left /= np.linalg.norm(left, axis=-1, keepdims=True); top = np.cross(fwd, left)
+    lips = e.P[:, e.b.i("Bip01 MUpperLip")]; fingers = left * sgn * 0.80 + top * 0.60; palm = lips + fwd * (0.038 + 0.02 * low) - top * (0.01 + low)
+    e.reach(up, lo, hand, palm - fingers * 0.085, np.broadcast_to([0.35, -0.9, 0.35 * sgn], (F, 3)), w)
+    q = qm(frame(fingers * (-1.0 if side == "R" else 1.0), fwd), np.broadcast_to(e.b.R[hand], (F, 4))); e.orient(hand, q, w)

@@ -119,7 +119,7 @@ k.light("YardGlow", "Lights", (14.5, 4.5, 2.0), (0.35, 0.5, 0.95), 2.2, 11.0); k
 cloth = std(albedo_color=col((0.16, 0.07, 0.05)), roughness="0.8"); paper = std(albedo_color=col((0.50, 0.48, 0.42)), roughness="0.95", cull_mode="2")
 piece("Notebook", F, box((0.20, 0.012, 0.29)), cloth, (2.25, 0.806, 1.28)); piece("Pages", F, box((0.175, 0.008, 0.26)), paper, (2.25, 0.815, 1.28))
 C = F + "/Cast"
-CLIPS = ["salinas_lista", "salinas_tope", "isabella_lista", "isabella_tope", "objetos_lista", "objetos_tope"]
+CLIPS = ["salinas_lista", "salinas_tope", "piernas_tope", "isabella_lista", "isabella_tope", "objetos_lista", "objetos_tope"]
 k.s.node("Cast", "Node3D", F, script=S("live_cast"), clips="Dictionary[StringName, Animation]({%s})" % ", ".join('&"%s": %s' % (c, k.s.res("res://data/live/galpon_salinas/%s.res" % c, "Animation")) for c in CLIPS))
 k.s.node("Sheet", "Node3D", C)
 page = std(albedo_color=col((0.60, 0.58, 0.52)), albedo_texture=k.s.res("res://data/live/galpon_salinas/hoja_lista.png", "Texture2D"), roughness="0.95", cull_mode="2")
@@ -136,6 +136,11 @@ def blood(name, size, pos, rot, origin, run, reach, speed, prio):
 blood("BeamTop", (1.3, 0.25), (2.25, 0.8035, 1.17), (-math.pi / 2, math.pi / 2, 0), (0.5, 0.0), 0.0, 0.52, 1.0, 1)
 blood("BeamFace", (1.2, 0.29), (2.1175, 0.65, 1.17), (0, -math.pi / 2, 0), (0.5, 0.0), 1.0, 0.42, 1.0, 1)
 blood("Ground", (1.6, 1.1), (1.95, 0.055, 1.17), (-math.pi / 2, math.pi / 2, 0), (0.5, 0.35), 0.0, 0.62, 1.0, 1)
+blood("WagonFace", (1.2, 0.26), (-0.006, 0.93, -0.08), (0, -math.pi / 2, 0), (0.5, 0.0), 1.0, 0.45, 1.6, 1)
+k.s.nodes[-1] = (k.s.nodes[-1][0].replace('parent="%s/Blood"' % F, 'parent="%s"' % W), k.s.nodes[-1][1])
+blood("Rails", (1.5, 1.0), (2.85, 0.085, 1.20), (-math.pi / 2, math.pi / 2, 0), (0.5, 0.5), 0.0, 0.60, 1.3, 1)
+drop = k.s.subres("SphereMesh", {"radius": "0.5", "height": "1.0", "radial_segments": "8", "rings": "4"})
+k.s.node("Spray", "MultiMeshInstance3D", F, position=v3((2.36, 0.92, RZ)), script=S("blood_spray"), drop=drop)
 k.camera("West", (-5.0, 3.0, 0.0), (8.0, 6.0, 5.8), (-0.8, 3.6, 2.4), (-5.2, 0.5, -0.2), fov=60)
 k.camera("East", (3.5, 1.4, 0.0), (9.6, 2.8, 5.8), (-1.9, 3.3, 2.3), (2.4, 0.7, 0.4), fov=58)
 k.camera("Loft", (3.0, 4.3, -1.6), (10.5, 2.6, 2.6), (-1.6, 5.4, 2.2), (3.6, 2.8, -1.8), fov=60, priority=1)

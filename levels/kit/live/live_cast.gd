@@ -2,8 +2,10 @@ extends Node3D
 ## Elenco de una escena en vivo: arma los modelos al cargar la sala y los pone en el cuadro que pide el reloj de live_scene.gd.
 ## Isabella actúa con una copia de su propio modelo (mismo cuerpo y misma ropa); la del juego queda oculta mientras dura la escena.
 
-const ISABELLA := preload("res://assets/characters/cony/cony.glb")
+const ISABELLA := preload("res://assets/characters/isabella/isabella.glb")
 const SALINAS := preload("res://assets/characters/salinas/salinas.glb")
+const SALINAS_CORTADO := preload("res://assets/characters/salinas/salinas_cortado.glb")
+const FACE_BLOOD := preload("res://assets/characters/isabella/isabella_cabeza_sangre.jpg")
 const SOAK := preload("res://shaders/blood_soak.gdshader")
 const HEADS := {&"salinas": "Bip01 Head", &"isabella": "Head"}
 
@@ -22,16 +24,19 @@ var _playing: Dictionary = {}
 func _ready() -> void:
     _add_person(&"salinas", SALINAS)
     _add_person(&"isabella", ISABELLA)
+    _add_half(&"torso", "Piernas")
+    _add_half(&"piernas", "Torso")
     _soak.shader = SOAK
-    _skeletons[&"isabella"].get_parent_node_3d().visible = false
+    person(&"isabella").visible = false
     var props := AnimationPlayer.new()
     add_child(props)
     props.root_node = props.get_path_to(self)
     _players[&"objetos"] = props
     for who: StringName in _players:
         var library := AnimationLibrary.new()
+        var source := "salinas" if who == &"torso" else String(who)   # el torso repite la actuación del cuerpo entero
         for clip: StringName in clips:
-            if String(clip).begins_with(String(who) + "_"):
+            if String(clip).begins_with(source + "_"):
                 library.add_animation(clip, clips[clip])
         _players[who].add_animation_library(&"", library)
 
@@ -48,6 +53,44 @@ func _add_person(who: StringName, scene: PackedScene) -> void:
     player.root_node = player.get_path_to(skeleton)
     _skeletons[who] = skeleton
     _players[who] = player
+
+
+## Una mitad del teniente («El tope»): mismo esqueleto, sin la otra mitad y con la ropa del cuerpo entero.
+func _add_half(who: StringName, other: String) -> void:
+    _add_person(who, SALINAS_CORTADO)
+    var whole := person(&"salinas").find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+    var clothes := {}
+    for i in whole.mesh.get_surface_count():
+        clothes[whole.mesh.surface_get_material(i).resource_name] = whole.mesh.surface_get_material(i)
+    for mesh: MeshInstance3D in person(who).find_children("*", "MeshInstance3D", true, false):
+        if String(mesh.name) == other:
+            mesh.free()
+            continue
+        for i in mesh.mesh.get_surface_count():
+            mesh.set_surface_override_material(i, clothes.get(mesh.mesh.surface_get_material(i).resource_name))
+    person(who).visible = false
+
+
+## Cambia el cuerpo entero por las dos mitades (o al revés).
+func split(cut: bool) -> void:
+    person(&"salinas").visible = not cut
+    person(&"torso").visible = cut
+    person(&"piernas").visible = cut
+
+
+## Salpicaduras en la cara de Isabella.
+func stain(on: bool) -> void:
+    for mesh: MeshInstance3D in person(&"isabella").find_children("Cara", "MeshInstance3D", true, false):
+        for i in mesh.mesh.get_surface_count():
+            var base := mesh.mesh.surface_get_material(i) as BaseMaterial3D
+            if base.resource_name != "isa_cabeza":
+                continue
+            if on and mesh.get_surface_override_material(i) == null:
+                var wet := base.duplicate() as BaseMaterial3D
+                wet.albedo_texture = FACE_BLOOD
+                mesh.set_surface_override_material(i, wet)
+            elif not on:
+                mesh.set_surface_override_material(i, null)
 
 
 func person(who: StringName) -> Node3D:
@@ -85,7 +128,7 @@ func rest(clip: StringName, props: StringName, t: float) -> void:
 func soak(level: float, center: Vector3) -> void:
     _soak.set_shader_parameter("level_y", level)
     _soak.set_shader_parameter("center", to_global(center))
-    for mesh: MeshInstance3D in person(&"salinas").find_children("*", "MeshInstance3D", true, false):
+    for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false).filter(func(m: Node) -> bool: return person(&"salinas").is_ancestor_of(m) or person(&"torso").is_ancestor_of(m)):
         if (mesh.material_overlay != null) != (level > 0.0):
             mesh.material_overlay = _soak if level > 0.0 else null
 
@@ -97,6 +140,7 @@ func head_of(who: StringName) -> Vector3:
 
 func end() -> void:
     person(&"isabella").visible = false
+    stain(false)
     if is_instance_valid(_player):
         _player.model.visible = true
     if is_instance_valid(_leo):

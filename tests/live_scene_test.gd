@@ -15,6 +15,7 @@ func _run() -> void:
     await _load_room()
     _script_rules()
     _bodies()
+    _her_face()
     await _trigger()
     await _touch()
     await _finish_lista()
@@ -36,7 +37,7 @@ func _script_rules() -> void:
         var scene := _flow.get_node(scene_name)
         scene.call("_write")
         var length := float(scene.get("length"))
-        _check(length >= 18.0 and length <= 25.0, "%s: dura entre 18 y 25 s (%.1f)" % [scene_name, length])
+        _check(length >= 18.0 and length <= 27.0, "%s: dura entre 18 y 27 s (%.1f)" % [scene_name, length])
         var last := 0.0
         for line: Dictionary in scene.get("lines"):
             var text: String = line["text"]
@@ -60,18 +61,20 @@ func _bodies() -> void:
         for who: StringName in [&"salinas", &"isabella"]:
             var skeleton: Skeleton3D = skeletons[who]
             var feet := ["Bip01 L Foot", "Bip01 R Foot"] if who == &"salinas" else ["LeftFoot", "RightFoot"]
-            cast.set("_playing", {who: StringName("%s_%s" % [who, scene_name])})
+            _act(cast, who, StringName("%s_%s" % [who, scene_name]))
             var before: Array[Vector3] = []
             var slide := 0.0
-            for i in 230:
+            for i in 260:
                 var t := i * 0.1
+                if scene_name == "tope" and who == &"salinas" and t > 7.1:
+                    break   # el vagón lo parte: las piernas pasan a ser otro cuerpo
                 cast.call("pose", t)
                 for k in 2:
                     var at := skeleton.get_bone_global_pose(skeleton.find_bone(feet[k])).origin
                     if before.size() <= k:
                         before.append(at)
-                    elif scene_name == "tope" and absf(t - 6.95) < 0.15:
-                        before[k] = at   # el choque lo empuja, entre dos planos
+                    elif scene_name == "tope" and ((t > 6.9 and t < 8.4) or (t > 16.5 and t < 19.2)):
+                        before[k] = at   # ella retrocede y vuelve a acercarse mientras solo se le ve la cara
                     slide = maxf(slide, before[k].distance_to(at))
             _check(slide < 0.03, "%s, %s: los pies no patinan (%.3f m)" % [scene_name, who, slide])
     cast.call("rest", &"salinas_lista", &"objetos_lista", 0.0)
@@ -118,12 +121,13 @@ func _finish_tope() -> void:
     var scene := _flow.get_node("Tope")
     var wagon := _flow.get_node("Wagon") as Node3D
     _check(absf(wagon.position.x - 4.62) < 0.01, "el vagón parte sujeto por la cuña")
-    scene.set("clock", 24.2)
+    scene.set("clock", 26.2)
     await _seconds(0.7)
     _check(int(_flow.get("step")) == 4 and GameState.has_flag("salinas:muerto"), "termina «El tope» y queda anotado")
-    _check(absf(wagon.position.x - 2.68) < 0.01, "el vagón queda contra el tope")
+    _check(absf(wagon.position.x - 3.344) < 0.01, "el vagón retrocede y deja el cuerpo a la vista")
     _check(not _player.controls_locked and _player.model.visible and not Dialogue.is_open(), "vuelve el control después de «El tope»")
-    _check((_flow.get_node("Cast/Salinas") as Node3D).visible, "el cuerpo se queda")
+    var cast := _flow.get_node("Cast")
+    _check(not (cast.get_node("Salinas") as Node3D).visible and (cast.get_node("Torso") as Node3D).visible and (cast.get_node("Piernas") as Node3D).visible, "el cuerpo se queda, partido en dos")
     _check(not bool(_flow.get_node("TakeSheet").call("can_interact")), "la hoja ya no se ofrece")
 
 
@@ -139,3 +143,23 @@ func _abort() -> void:
     var hud := get_first_node_in_group("hud") as CanvasLayer
     _check(not _player.controls_locked and hud.visible and _player.model.visible and not Dialogue.is_open() and not _player.cinematic_immune,
         "cortar la escena a la mitad deja todo como estaba")
+
+
+## Isabella habla con la boca y pone cara de miedo: las formas de su cara se mueven con la escena.
+func _her_face() -> void:
+    var cast := _flow.get_node("Cast")
+    var face := cast.find_child("Isabella", false, false).find_children("Cara", "MeshInstance3D", true, false)[0] as MeshInstance3D
+    _act(cast, &"isabella", &"isabella_tope")
+    var jaw := face.find_blend_shape_by_name("AK_25_JawOpen")
+    var wide := face.find_blend_shape_by_name("AK_21_EyeWideLeft")
+    cast.call("pose", 1.0)
+    var calm := face.get_blend_shape_value(jaw)
+    cast.call("pose", 5.0)
+    _check(face.get_blend_shape_value(jaw) > calm + 0.2 and face.get_blend_shape_value(wide) > 0.6, "Isabella grita con la boca y con los ojos")
+
+
+func _act(cast: Node, who: StringName, clip: StringName) -> void:
+    cast.set("_playing", {who: clip})
+    var actor := (cast.get("_players") as Dictionary)[who] as AnimationPlayer
+    actor.play(clip)
+    actor.pause()

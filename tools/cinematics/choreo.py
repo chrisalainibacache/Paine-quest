@@ -143,7 +143,7 @@ class Pose:
     def orient(self, bone, world_q, w):
         """lleva el hueso a un giro del mundo (los hijos lo siguen)."""
         r = qm(np.broadcast_to(world_q, (len(self.t), 4)), qc(self.G[:, bone])); self.turn(bone, qpow(r, np.broadcast_to(w, (len(self.t),))))
-    def save(self, path, face_bones=()):
+    def save(self, path, shapes=None):
         """giros y posiciones locales, listos para bake_clips.gd."""
         F, n = len(self.t), self.b.n; L = np.zeros((F, n, 4))
         for i in range(n):
@@ -153,13 +153,14 @@ class Pose:
             s = np.where((L[k] * L[k - 1]).sum(-1) < 0, -1.0, 1.0); L[k] *= s[:, None]
         still = [bool(np.abs(L[:, i] - L[:1, i]).max() < 1e-4 and np.abs(L[0, i] - self.b.lrot[i] * np.sign((L[0, i] * self.b.lrot[i]).sum())).max() < 1e-4) for i in range(n)]
         rot = [i for i in range(n) if not still[i]]; pos = [i for i in range(n) if self.b.par[i] < 0 or np.abs(self.O[:, i]).max() > 1e-5]
-        head = json.dumps({"fps": FPS, "frames": F, "rot": [self.b.names[i] for i in rot], "pos": [self.b.names[i] for i in pos]}).encode()
+        head = json.dumps({"fps": FPS, "frames": F, "rot": [self.b.names[i] for i in rot], "pos": [self.b.names[i] for i in pos], "shapes": list(shapes or {})}).encode()
         with open(path, "wb") as f:
             f.write(struct.pack("<I", len(head))); f.write(head)
             for i in rot: f.write(L[:, i][:, [1, 2, 3, 0]].astype("<f4").tobytes())
             for i in pos:
                 v = self.root if self.b.par[i] < 0 else np.broadcast_to(self.b.off[i], (F, 3)) + self.O[:, i]
                 f.write(v.astype("<f4").tobytes())
+            for v in (shapes or {}).values(): f.write(np.clip(v, 0, 1).astype("<f4").tobytes())
 
 
 def save_nodes(path, nodes):
