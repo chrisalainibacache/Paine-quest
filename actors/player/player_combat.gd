@@ -142,7 +142,8 @@ func _physics_process(delta: float) -> void:
             player.end_shoot_action()
         aiming_changed.emit(aiming)
     if held:
-        held.visible = aiming or reloading
+        # Con la pose armada en reposo (Pistol_Idle) el arma también se ve, como en RE.
+        held.visible = aiming or reloading or player.shows_idle_weapon()
 
     if not aiming:
         return

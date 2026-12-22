@@ -11,6 +11,8 @@ signal damaged(amount: int)
 signal died
 
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
+const POSTURE := preload("res://actors/player/player_posture.gd")
+const QUICK_TURN := preload("res://actors/player/player_quick_turn.gd")
 const WALK_SPEED := 1.5
 const JOG_SPEED := 3.8
 ## Clip de carrera (UAL Sprint, cadencia ~170 pasos/min). Su velocidad natural se mide con el PIE APOYADO
@@ -36,6 +38,12 @@ const TURN_SPEED_FLOOR := 0.25
 const RELOCK_ANGLE := deg_to_rad(30.0)
 const TURN_SPEED := 10.0
 const AIM_STICK_TURN_SPEED := 3.5
+## Al recibir un golpe se gira hacia el atacante rápido, pero no de golpe en un cuadro.
+const HIT_TURN_SPEED := 18.0
+## Apuntar arriba o abajo según la altura del blanco respecto al pecho (m).
+const AIM_UP_HEIGHT := 0.9
+const AIM_DOWN_HEIGHT := -0.6
+const CHEST_HEIGHT := 1.35
 const GRAVITY := 18.0
 const ANIM_BLEND := 0.12
 const MAX_HEALTH := 100
@@ -74,6 +82,10 @@ var _danger_breath_timer := 0.0
 var _speed := 0.0
 var _move_direction := Vector3.ZERO
 var _wants_jog := false
+## Giro rápido de 180° (player_quick_turn.gd).
+var quick_turn = QUICK_TURN.new()
+## Hacia dónde se gira tras un golpe (cero = nada).
+var _hit_face := Vector3.ZERO
 
 
 func _enter_tree() -> void:
@@ -98,6 +110,13 @@ func _ready() -> void:
     anim.add_animation_library(&"cony", ANIMATIONS)
     _make_textures_crisp(model)
     _play("Idle")
+    _attach_posture.call_deferred()
+
+
+func _attach_posture() -> void:
+    var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    if skeleton != null:
+        skeleton.add_child(POSTURE.new().setup(self, skeleton))
 
 
 func set_camera(camera: Camera3D) -> void:
@@ -112,6 +131,7 @@ func reset_motion() -> void:
     _reference_locked = false
     _cut_pending = false
     _action_anim = ""
+    quick_turn.cancel()
 
 
 ## Linterna para salas a oscuras (apagón).
@@ -151,7 +171,8 @@ func get_condition() -> String:
     return "Peligro"
 
 
-func take_damage(amount: int, from_position: Vector3) -> void:
+## `high` = golpe alto (corredor, pesado, embestida u objeto lanzado): reacciona con la cabeza.
+func take_damage(amount: int, from_position: Vector3, high: bool = false) -> void:
     if not is_alive() or _invulnerable_time > 0.0 or cinematic_immune:
         return
     health = maxi(health - amount, 0)
@@ -162,7 +183,11 @@ func take_damage(amount: int, from_position: Vector3) -> void:
         _danger_breath_timer = 2.5
     Input.vibrate_handheld(180)
     if not combat.aiming and not combat.reloading:
-        face_direction(from_position - global_position, 1.0)
+        quick_turn.cancel()
+        if health <= 0:
+            face_direction(from_position - global_position, 1.0)   # cae mirando al atacante
+        else:
+            _hit_face = from_position - global_position
     health_changed.emit(health, MAX_HEALTH)
     damaged.emit(amount)
     if health <= 0:
@@ -177,7 +202,7 @@ func take_damage(amount: int, from_position: Vector3) -> void:
         # recargar y disparar); solo la frena un instante si no está en combate.
         if not combat.reloading:
             _hurt_time = HURT_TIME
-            play_action("Hit_Chest", HURT_TIME)
+            play_action("Hit_Head" if high else "Hit_Chest", HURT_TIME)
 
 
 func _play_hurt_sound() -> void:
@@ -229,6 +254,33 @@ func get_forward() -> Vector3:
     return Vector3(sin(model.rotation.y), 0.0, cos(model.rotation.y))
 
 
+## Velocidad horizontal actual (m/s).
+func get_speed() -> float:
+    return _speed
+
+
+## Verdadero mientras dura una animación de acción (disparo, recarga, golpe).
+func is_in_action() -> bool:
+    return _action_anim != ""
+
+
+## Avance del giro rápido (0 a 1), o -1 si no está girando.
+func quick_turn_progress() -> float:
+    return quick_turn.progress()
+
+
+## Pose de reposo: con una pistola equipada, la pose armada de RE (arma en la mano); si no, Idle.
+func idle_clip() -> String:
+    if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
+        return "Pistol_Idle"
+    return "Idle"
+
+
+## Verdadero si la pose actual lleva el arma visible aunque no apunte (pose armada en reposo).
+func shows_idle_weapon() -> bool:
+    return _current_anim == "Pistol_Idle"
+
+
 func _physics_process(delta: float) -> void:
     _hurt_time = maxf(_hurt_time - delta, 0.0)
     _invulnerable_time = maxf(_invulnerable_time - delta, 0.0)
@@ -236,6 +288,10 @@ func _physics_process(delta: float) -> void:
     _update_danger_breath(delta)
     if _action_time <= 0.0:
         _action_anim = ""
+    if _hit_face != Vector3.ZERO:
+        face_direction(_hit_face, HIT_TURN_SPEED * delta)
+        if not is_hurt():
+            _hit_face = Vector3.ZERO
 
     var input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
     var strength := minf(input.length(), 1.0)
@@ -251,7 +307,16 @@ func _physics_process(delta: float) -> void:
     var target_speed := 0.0
     _wants_jog = false
     var aiming := combat.aiming or combat.reloading
-    if aiming:
+    if aiming or not is_alive():
+        quick_turn.cancel()
+    else:
+        quick_turn.try_start(model.rotation.y, get_forward(), direction, _speed)
+    var turning: bool = quick_turn.active()
+    if turning:
+        # Giro rápido: pivota sin avanzar (frena enseguida si venía caminando).
+        model.rotation.y = quick_turn.step(delta)
+        _speed = move_toward(_speed, 0.0, QUICK_TURN.BRAKE * delta)
+    elif aiming:
         # Apuntando no camina: se planta al tiro (aun corriendo) y el stick sólo la gira (si no hay blanco).
         _speed = 0.0
         if direction != Vector3.ZERO and combat.target == null:
@@ -266,7 +331,8 @@ func _physics_process(delta: float) -> void:
         var align := maxf(0.0, get_forward().dot(direction))
         target_speed *= lerpf(TURN_SPEED_FLOOR, 1.0, align * align)
         _move_direction = get_forward()
-    _speed = move_toward(_speed, target_speed, (ACCELERATION if target_speed > _speed else DECELERATION) * delta)
+    if not turning:
+        _speed = move_toward(_speed, target_speed, (ACCELERATION if target_speed > _speed else DECELERATION) * delta)
     velocity.x = _move_direction.x * _speed
     velocity.z = _move_direction.z * _speed
     velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
@@ -292,9 +358,9 @@ func _update_animation(speed: float, aiming: bool) -> void:
     if not is_alive() or _action_anim != "":
         return
     if aiming:
-        _play("Pistol_Aim_Neutral")
-    elif speed < 0.05:
-        _play("Idle")
+        _play(_aim_clip(), 1.0, 0.12)
+    elif speed < 0.05 or quick_turn.active():
+        _play(idle_clip(), 1.0, 0.2 if _current_anim in ["Idle", "Pistol_Idle"] else ANIM_BLEND)
     elif _wants_jog and speed > WALK_SPEED * 0.9:
         _play(JOG_CLIP, maxf(speed / JOG_NATURAL_SPEED, JOG_MIN_SCALE))
     else:
@@ -302,16 +368,31 @@ func _update_animation(speed: float, aiming: bool) -> void:
         _play("Walk", maxf(speed / WALK_NATURAL_SPEED, 0.5))
 
 
+## Pose de apuntar según la altura del blanco: arriba, al frente o abajo (blanco tendido o bajo el pecho).
+func _aim_clip() -> String:
+    var target: Node3D = combat.target
+    if target == null or not is_instance_valid(target):
+        return "Pistol_Aim_Neutral"
+    if target is Infected and (target as Infected).state == Infected.State.LYING:
+        return "Pistol_Aim_Down"
+    var height: float = target.get_aim_point().y - (global_position.y + CHEST_HEIGHT)
+    if height > AIM_UP_HEIGHT:
+        return "Pistol_Aim_Up"
+    if height < AIM_DOWN_HEIGHT:
+        return "Pistol_Aim_Down"
+    return "Pistol_Aim_Neutral"
+
+
 func get_current_animation() -> String:
     return _current_anim
 
 
-func _play(anim_name: String, speed_scale: float = 1.0) -> void:
+func _play(anim_name: String, speed_scale: float = 1.0, blend: float = ANIM_BLEND) -> void:
     anim.speed_scale = speed_scale
     if _current_anim == anim_name:
         return
     _current_anim = anim_name
-    anim.play("cony/" + anim_name, ANIM_BLEND)
+    anim.play("cony/" + anim_name, blend)
 
 
 ## Base horizontal de la cámara (sin inclinación): adelante = hacia donde mira.
