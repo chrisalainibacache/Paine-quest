@@ -7,6 +7,9 @@ const TARGETS := ["Spine", "Chest", "Head", "RightUpperArm", "LeftUpperArm"]
 const MOVE_MIN := 0.02   # rad que debe moverse cada hueso objetivo
 const REST_MAX := 0.004   # rad: «volvió a su pose»
 const RETURN_MAX := 0.5   # s
+## rad: por debajo no es movimiento sino redondeo. Quaternion.angle_to() usa acos(): un solo paso de float32 bajo 1 ya da
+## 0,00069 rad con la pose idéntica, y según el redondeo aparecía o no (cortó la compilación del APK dos veces).
+const STILL_MAX := 0.002
 
 var skeleton: Skeleton3D
 var kick: SkeletonModifier3D
@@ -30,8 +33,7 @@ func _run() -> void:
         _finish()
         return
     player.anim.active = false   # pose congelada: se mide solo el culatazo
-    # La postura RE3 (player_posture.gd) suelta y recoge el brazo con su propio ritmo tras cada disparo: apagada,
-    # para que esos pocos milirradianes no se confundan con culatazo (fallaba a veces en _blocked).
+    # La postura RE3 (player_posture.gd) también mueve estos huesos: apagada, para medir solo el culatazo.
     for child in skeleton.get_children():
         if child.get_script() == Player.POSTURE:
             child.active = false
@@ -138,27 +140,29 @@ func _stacking() -> void:
 
 ## Con cinemática o controles bloqueados no hay retroceso.
 func _blocked(player: Player) -> void:
-    var base := _pose()
     player.cinematic_immune = true
-    kick.kick(2.0, 0.3, 0.05)
-    await _frames(6)
-    var dev := _max_dev(base)
-    _check(dev.max() < 0.0001 and not kick.active, "cinemática: no se mueve (%.5f rad)" % dev.max())
+    _check(await _stays_still(), "cinemática: no se mueve")
     player.cinematic_immune = false
     player.controls_locked = true
-    kick.kick(2.0, 0.3, 0.05)
-    await _frames(6)
-    dev = _max_dev(base)
-    _check(dev.max() < 0.0001 and not kick.active, "controles bloqueados: no se mueve")
+    _check(await _stays_still(), "controles bloqueados: no se mueve")
     player.controls_locked = false
     # CinematicGuard.begin también bloquea: mismo resultado.
     CinematicGuard.begin(self, player)
-    kick.kick(2.0, 0.3, 0.05)
-    await _frames(6)
-    dev = _max_dev(base)
-    _check(dev.max() < 0.0001, "CinematicGuard: sin culatazo")
+    _check(await _stays_still(), "CinematicGuard: sin culatazo")
     CinematicGuard.end(self, player)
     player.controls_locked = false   # end() solo devuelve la inmunidad y los enemigos
+
+
+## Intenta un culatazo fuerte y dice si Isabella siguió quieta. Mide dentro del modificador (como _kick_weapon):
+## al terminar el cuadro el esqueleto ya restauró la pose y no se vería ni un golpe real.
+func _stays_still() -> bool:
+    _sample_base = _pose()
+    _peak.fill(0.0)
+    kick.modification_processed.connect(_sample)
+    kick.kick(2.0, 0.3, 0.05)
+    await _frames(6)
+    kick.modification_processed.disconnect(_sample)
+    return _peak.max() < STILL_MAX and not kick.active and kick.current() == 0.0
 
 
 ## Un disparo real de PlayerCombat dispara el culatazo (y sin munición no).
