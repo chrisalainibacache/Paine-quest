@@ -24,6 +24,7 @@ var _playing: Dictionary = {}
 func _ready() -> void:
     _add_person(&"salinas", SALINAS)
     _add_person(&"isabella", ISABELLA)
+    IsabellaLook.close_up(person(&"isabella"))
     _add_half(&"torso", "Piernas")
     _add_half(&"piernas", "Torso")
     _soak.shader = SOAK
@@ -82,15 +83,9 @@ func split(cut: bool) -> void:
 func stain(on: bool) -> void:
     for mesh: MeshInstance3D in person(&"isabella").find_children("Cara", "MeshInstance3D", true, false):
         for i in mesh.mesh.get_surface_count():
-            var base := mesh.mesh.surface_get_material(i) as BaseMaterial3D
-            if base.resource_name != "isa_cabeza":
-                continue
-            if on and mesh.get_surface_override_material(i) == null:
-                var wet := base.duplicate() as BaseMaterial3D
-                wet.albedo_texture = FACE_BLOOD
-                mesh.set_surface_override_material(i, wet)
-            elif not on:
-                mesh.set_surface_override_material(i, null)
+            var clean := mesh.mesh.surface_get_material(i) as BaseMaterial3D
+            if clean.resource_name == "isa_cabeza":
+                (mesh.get_surface_override_material(i) as BaseMaterial3D).albedo_texture = FACE_BLOOD if on else clean.albedo_texture
 
 
 func person(who: StringName) -> Node3D:

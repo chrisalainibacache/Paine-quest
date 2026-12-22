@@ -38,7 +38,7 @@ func _write() -> void:
         # 9. Ella no puede mirar. Le miente.
         {"at": 16.5, "pos": Vector3(1.42, 1.44, 1.86), "to_pos": Vector3(1.40, 1.46, 1.78), "look": Vector3(0.03, -0.01, 0.0), "follow": &"isabella", "fov": 32.0, "key": [Vector3(1.6, 1.95, 1.9), WARM, 0.85], "rim": [Vector3(0.0, 2.1, 0.9), COLD, 0.9]},
         # 10. Le da la mano.
-        {"at": 19.1, "pos": Vector3(1.45, 1.45, -0.35), "to_pos": Vector3(1.5, 1.42, -0.2), "look": Vector3(1.85, 1.18, 1.25), "fov": 50.0, "key": [Vector3(1.6, 1.9, 0.1), WARM, 0.85], "rim": his_rim},
+        {"at": 18.2, "pos": Vector3(1.45, 1.45, -0.35), "to_pos": Vector3(1.5, 1.42, -0.2), "look": Vector3(1.85, 1.18, 1.25), "fov": 50.0, "key": [Vector3(1.6, 1.9, 0.1), WARM, 0.85], "rim": his_rim},
         # 11. El mismo cuadro del principio: el vagón retrocede y se ve todo.
         {"at": 22.4, "pos": Vector3(2.35, 1.40, -1.75), "to_pos": Vector3(2.60, 1.28, -1.45), "look": Vector3(1.95, 0.80, 1.2), "to_look": Vector3(1.95, 0.76, 1.2), "fov": 46.0, "key": [Vector3(2.3, 2.1, -0.7), WARM, 1.35], "rim": [Vector3(4.2, 1.3, -0.3), COLD, 1.4]},
     ]

@@ -13,29 +13,33 @@ TMP = OUT.rsplit("/", 1)[0] + "/carne.jpg"
 
 
 def flesh():
-    """Corte visto de frente: ropa y piel en el borde, grasa, músculo oscuro y la columna atrás."""
-    n = 256; r = np.random.default_rng(5); y, x = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1
-    def soft(s): return np.asarray(Image.fromarray((r.random((n, n)) * 255).astype("u1")).filter(ImageFilter.GaussianBlur(s))).astype(float) / 255 - 0.5
-    d = np.sqrt(x * x + y * y) + soft(7) * 1.2; m = np.stack([0.15 + soft(5) * 1.3 + soft(1.5) * 0.8, 0.008 + soft(4) * 0.05, 0.007 + soft(4) * 0.05], -1)
-    fat = np.clip(1 - np.abs(d - 0.86) / 0.08, 0, 1)[..., None]; fat = fat * np.clip(0.35 + soft(9)[..., None] * 9, 0, 0.6); m = m * (1 - fat) + np.array([0.34, 0.15, 0.07]) * fat
-    bone = np.clip(1.4 - np.sqrt(x * x + (y + 0.52) ** 2) / 0.10 + soft(3) * 3, 0, 0.85)[..., None]; m = m * (1 - bone) + np.array([0.36, 0.26, 0.17]) * bone
-    hole = np.clip(1.4 - np.sqrt(x * x + (y + 0.50) ** 2) / 0.035, 0, 1)[..., None]; m = m * (1 - hole) + np.array([0.12, 0.0, 0.0]) * hole
-    for _ in range(9):   # vísceras: manchas redondas más claras con borde oscuro
-        cx, cy, R = r.uniform(-0.5, 0.5), r.uniform(-0.25, 0.5), r.uniform(0.10, 0.20); q = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / R
-        a = np.clip((1 - q) * 4, 0, 1)[..., None]; m = m * (1 - a) + np.array([0.20, 0.022, 0.02]) * (1.15 - 0.6 * q[..., None]) * a
-    Image.fromarray((np.clip(m, 0, 1) ** (1 / 1.35) * 255).astype("u1")).save(TMP, quality=92)
+    """Corte visto de frente: borde de piel y grasa, músculo en hebras oscuras, coágulos y la columna atrás. Escribe color y relieve."""
+    n = 512; r = np.random.default_rng(5); y, x = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1
+    def soft(s): v = np.asarray(Image.fromarray((r.random((n, n)) * 255).astype("u1")).filter(ImageFilter.GaussianBlur(s))).astype(float); return (v - v.mean()) / (v.std() + 1e-6)
+    big, mid, fine = soft(26), soft(9), soft(2.2); d = np.sqrt(x * x + y * y) + big * 0.05 + mid * 0.03; ang = np.arctan2(y, x)
+    hebra = np.sin(ang * 26 + mid * 1.6 + d * 5) * 0.5 + 0.5; alto = 0.45 * big + 0.35 * mid + 0.25 * fine + 0.5 * hebra
+    m = np.array([0.062, 0.0055, 0.0045]) * np.clip(0.75 + 0.35 * alto, 0.12, 1.9)[..., None]
+    coag = np.clip(mid * 0.9 + big * 0.6 - 0.45, 0, 1)[..., None]; m = m * (1 - coag * 0.85) + np.array([0.018, 0.002, 0.002]) * coag * 0.85
+    fat = np.clip(1 - np.abs(d - 0.90) / 0.055, 0, 1) * np.clip(0.55 + 0.6 * mid, 0, 1); m = m * (1 - fat[..., None] * 0.75) + np.array([0.17, 0.060, 0.028]) * fat[..., None] * 0.75
+    q = np.sqrt((x / 1.15) ** 2 + (y + 0.52) ** 2) + mid * 0.034 + fine * 0.008; bone = np.clip((0.135 - q) / 0.02, 0, 1); hole = np.clip((0.045 - q) / 0.015, 0, 1)
+    m = m * (1 - bone[..., None] * 0.9) + np.array([0.165, 0.085, 0.045]) * np.clip(0.75 + 0.45 * mid[..., None] + 0.2 * fine[..., None], 0.1, 1.5) * bone[..., None] * 0.9; m = m * (1 - hole[..., None]) + np.array([0.03, 0.0, 0.0]) * hole[..., None]
+    h = alto * 0.5 + fat * 0.5 + bone * 1.0 - hole * 1.6 - coag[..., 0] * 0.7
+    Image.fromarray((np.clip(m, 0, 1) ** (1 / 2.2) * 255).astype("u1")).save(TMP, quality=92)
+    gx = np.gradient(h, axis=1) * 9; gy = np.gradient(h, axis=0) * 9; nz = 1 / np.sqrt(gx * gx + gy * gy + 1); nrm = np.stack([-gx * nz, -gy * nz, nz], -1)
+    Image.fromarray(((nrm * 0.5 + 0.5) * 255).astype("u1")).save(TMP.replace("carne", "carne_n"), quality=94)
 
 
 def meat(name, color=None):
-    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.42
-    if color: b.inputs["Base Color"].default_value = (*color, 1)
-    else:
-        t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(TMP); m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.74
+    if color: b.inputs["Base Color"].default_value = (*color, 1); b.inputs["Roughness"].default_value = 0.85; m.use_backface_culling = False; return m
+    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(TMP); m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
+    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(TMP.replace("carne", "carne_n")); t.image.colorspace_settings.name = "Non-Color"
+    k = m.node_tree.nodes.new("ShaderNodeNormalMap"); m.node_tree.links.new(t.outputs[0], k.inputs["Color"]); m.node_tree.links.new(k.outputs[0], b.inputs["Normal"])
     return m
 
 
-def half(src, name, keep_up, cap, raw, seed):
-    me = src.data.copy(); ob = src.copy(); ob.data = me; ob.name = name; bpy.context.collection.objects.link(ob); me.materials.append(cap); me.materials.append(raw)
+def half(src, name, keep_up, cap, raw, wet, seed):
+    me = src.data.copy(); ob = src.copy(); ob.data = me; ob.name = name; bpy.context.collection.objects.link(ob); me.materials.append(cap); me.materials.append(raw); me.materials.append(wet)
     mw = ob.matrix_world; mi = mw.inverted(); bm = bmesh.new(); bm.from_mesh(me)
     body = [f for f in bm.faces]
     # las manos en reposo quedan más abajo del corte: solo se corta el tronco
@@ -64,36 +68,51 @@ def half(src, name, keep_up, cap, raw, seed):
         v = bm.verts.new(mi @ p)
         for g, w in wsrc[dl].items(): v[dl][g] = w
         return v
-    rings = []
-    for k, (fr, dz) in enumerate(((0.955, -0.030), (0.90, 0.010), (0.62, 0.022), (0.30, 0.012))):
+    # la carne queda metida hacia adentro y despareja: nada de tapa lisa
+    rings = []; ondas = [rng.uniform(0, 6.28, 3) for _ in range(9)]
+    for k, (fr, dz) in enumerate(((0.985, -0.045), (0.93, -0.012), (0.80, -0.020), (0.64, -0.042), (0.47, -0.034), (0.30, -0.050), (0.14, -0.040))):
         row = []
         for i in range(N):
-            a = -math.pi + 2 * math.pi * i / N; r = ring_r[i] * fr; torn = rng.uniform(-0.012, 0.012) if k == 0 else rng.uniform(-0.012, 0.012)
-            p = Vector((c.x + r * math.cos(a), c.y + r * math.sin(a), CUT + s * (dz + torn))); row.append(add(p, cutv[int(np.argmin([(q - p).length for q in P]))]))
+            a = -math.pi + 2 * math.pi * i / N; r = ring_r[i] * fr * (1 + (0 if k == 0 else rng.uniform(-0.03, 0.03))); o = ondas[k]
+            bulto = 0.0 if k == 0 else 0.017 * math.sin(3 * a + o[0]) + 0.012 * math.sin(5 * a + o[1]) + rng.uniform(-0.008, 0.008)
+            p = Vector((c.x + r * math.cos(a), c.y + r * math.sin(a), CUT + s * (dz + bulto))); row.append(add(p, cutv[int(np.argmin([(q - p).length for q in P]))]))
         rings.append(row)
-    mid = add(Vector((c.x, c.y, CUT + s * 0.015)), cutv[0]); fl = []
+    mid = add(Vector((c.x, c.y, CUT - s * 0.045)), cutv[0]); fl = []
     for a_, b_ in zip(rings, rings[1:]):
         for i in range(N):
             j = (i + 1) % N; q = [a_[i], a_[j], b_[j], b_[i]]; fl += [bm.faces.new([q[0], q[1], q[2]]), bm.faces.new([q[0], q[2], q[3]])]
     for i in range(N): fl.append(bm.faces.new([rings[-1][i], rings[-1][(i + 1) % N], mid]))
-    ci = len(me.materials) - 2
+    ci = len(me.materials) - 3
     for f in fl:
         f.material_index = ci; f.smooth = True; f.normal_update()
         for l in f.loops: p = mw @ l.vert.co; R = max(ring_r); l[uv].uv = (0.5 + (p.x - c.x) / R * 0.5, 0.5 + (p.y - c.y) / R * 0.5)
     bmesh.ops.recalc_face_normals(bm, faces=fl)
     if (fl[len(fl) // 2].normal.z > 0) == keep_up: bmesh.ops.reverse_faces(bm, faces=fl)
-    # tiras: vísceras que cuelgan del torso y jirones sobre las piernas
+    # tela rota: el borde de la ropa sigue en puntas desparejas, empapadas y por los dos lados
+    orden = [cutv[i] for i in np.argsort(ang)]; uvs = {v: v.link_loops[0][uv].uv.copy() for v in orden if v.link_loops}; K = 46; prev = None; largo = 0.02
+    for i in range(K + 1):
+        a = -math.pi + 2 * math.pi * (i % K) / K; j = int(np.argmin(np.abs((ang - a + math.pi) % (2 * math.pi) - math.pi))); q = P[j]
+        if i % K == 0 and i: largo = primero
+        else: largo = 0.75 * rng.choice([0.004, 0.012, 0.022, 0.034, 0.062], p=[.2, .25, .25, .2, .1]) + 0.25 * largo
+        if i == 0: primero = largo
+        out = Vector((q.x - c.x, q.y - c.y, 0)).normalized(); base = add(q + out * 0.004 - Vector((0, 0, s * 0.028)), cutv[j]); tip = add(q + out * (0.004 + rng.uniform(-0.6, 0.35) * largo) + Vector((0, 0, s * largo)), cutv[j]); med = add(q + out * 0.007, cutv[j])
+        if prev:
+            for tri in ((prev[0], base, med), (prev[0], med, prev[2]), (prev[2], med, tip), (prev[2], tip, prev[1])):
+                f = bm.faces.new(tri); f.material_index = ci + 2; f.smooth = False
+                for l in f.loops: l[uv].uv = (0.5, 0.5)
+        prev = (base, tip, med)
+    # hebras: cuelgan pocas, cortas y desparejas
     near = cutv[int(np.argmin([(q - Vector((c.x, c.y - 0.1, CUT))).length for q in P]))]
-    for h in range(5 if keep_up else 3):
-        p = Vector((c.x + rng.uniform(-0.09, 0.09), c.y + rng.uniform(-0.09, 0.04), CUT + s * 0.0)); R0 = rng.uniform(0.014, 0.021); prev = None; L = rng.uniform(0.12, 0.26) if keep_up else rng.uniform(0.05, 0.09); d = Vector((rng.uniform(-.4, .4), rng.uniform(-.5, .1), s)).normalized()
-        for k in range(9):
-            u = k / 8; q = p + d * L * u + Vector((math.sin(u * 7 + h) * 0.028, math.cos(u * 6 + h * 2) * 0.024, 0)); rr = R0 * (1 - 0.35 * u) * (1 + 0.18 * math.sin(u * 22)) * (0.05 if k == 8 else 1)
-            row = [add(q + Vector((math.cos(z), math.sin(z), 0)) * rr, near) for z in np.arange(6) * math.pi / 3]
+    for h in range(6 if keep_up else 5):
+        a = rng.uniform(-math.pi, math.pi); p = Vector((c.x + 0.10 * math.cos(a), c.y + 0.07 * math.sin(a), CUT - s * 0.03)); R0 = rng.uniform(0.004, 0.009); prev = None; L = rng.uniform(0.07, 0.17) if keep_up else rng.uniform(0.03, 0.07); d = Vector((rng.uniform(-.5, .5), rng.uniform(-.5, .3), s)).normalized(); fase = rng.uniform(0, 6)
+        for k in range(8):
+            u = k / 7; q = p + d * L * u + Vector((math.sin(u * 5 + fase) * 0.018, math.cos(u * 4 + fase) * 0.015, 0)); rr = R0 * (1 - 0.6 * u) * rng.uniform(0.7, 1.35) * (0.05 if k == 7 else 1)
+            row = [add(q + Vector((math.cos(z), math.sin(z), 0)) * rr, near) for z in np.arange(5) * math.pi * 0.4]
             if prev:
-                for i in range(6):
-                    j = (i + 1) % 6
+                for i in range(5):
+                    j = (i + 1) % 5
                     for tri in ((prev[i], prev[j], row[j]), (prev[i], row[j], row[i])):
-                        f = bm.faces.new(tri); f.material_index = ci + 1; f.smooth = True
+                        f = bm.faces.new(tri if s > 0 else tri[::-1]); f.material_index = ci + 1; f.smooth = True
                         for l in f.loops: l[uv].uv = (0.5, 0.5)
             prev = row
     bm.to_mesh(me); bm.free(); return ob
@@ -104,8 +123,8 @@ arm = [o for o in bpy.data.objects if o.type == "ARMATURE"][0]; body = [o for o 
 for o in list(bpy.data.objects):
     if o != arm and o not in body: bpy.data.objects.remove(o, do_unlink=True)
 print([(o.name, len(o.data.polygons)) for o in body]); assert len(body) == 1
-cap, raw = meat("carne"), meat("visceras", (0.115, 0.008, 0.008))
-parts = [half(body[0], "Torso", True, cap, raw, 1), half(body[0], "Piernas", False, cap, raw, 2)]
+cap, raw, wet = meat("carne"), meat("visceras", (0.034, 0.003, 0.0025)), meat("tela_mojada", (0.030, 0.0013, 0.0012))
+parts = [half(body[0], "Torso", True, cap, raw, wet, 1), half(body[0], "Piernas", False, cap, raw, wet, 2)]
 bpy.data.objects.remove(body[0], do_unlink=True); bpy.ops.object.select_all(action="DESELECT")
 for o in parts + [arm]: o.select_set(True)
 for m in bpy.data.materials:   # la ropa y la cara usan en el juego los materiales de salinas.glb: aquí van sin imágenes

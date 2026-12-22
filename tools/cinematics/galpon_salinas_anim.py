@@ -64,8 +64,8 @@ def la_lista():
     e = act(ELLA, t, [("f_gestic_listen_nervous_01", 2.0, 0.8, None, True)], HER, 90)
     his = np.array([2.32, 1.56, 1.25]); look = np.clip(ease(t, 7.25, 7.85) - ease(t, 9.1, 9.7) + ease(t, 18.4, 19.0) - ease(t, 20.8, 21.4), 0, 1)
     aim = his * (1 - look)[:, None] + paper * look[:, None]
-    e.look(ELLA.neck, ELLA.head, ELLA.eyes, aim, 0.95, 1.0, max_head=1.1)
-    e.save(OUT + "/isabella_lista.bin", her_face(t, (), (1.1, 3.4, 5.6, 8.2, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.25 + 0.25 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
+    e.look(ELLA.neck, ELLA.head, [], his * (1 - 0.30 * look)[:, None] + paper * 0.30 * look[:, None], 0.95, 0.0, max_head=1.1); e.look(ELLA.neck, ELLA.head, ELLA.eyes, aim, 0.0, 1.0)   # baja la vista, no la cabeza
+    e.save(OUT + "/isabella_lista.bin", her_face(t, [(7.8, 1.6, "¿Para qué anotó mi nombre?")], (1.1, 3.4, 5.6, 8.2, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.12 + 0.30 * ease(t, 7.2, 7.8) + 0.10 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
 
 
 HIT, ROLL, BACK, FALL = 7.2, 3.4, 22.7, 23.0   # los mismos segundos de levels/kit/live/salinas_tope.gd

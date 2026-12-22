@@ -13,10 +13,10 @@ func _ready() -> void:
     random.seed = 11
     for i in COUNT:
         _speed.append(Vector3(random.randfn(-1.5, 1.1), random.randfn(1.7, 0.9), random.randfn(0.0, 1.0)))
-        _size.append(random.randf_range(0.003, 0.012) * (1.0 if i % 6 else 1.7))
+        _size.append(random.randf_range(0.002, 0.008) * (1.0 if i % 6 else 1.7))
     var wet := StandardMaterial3D.new()
-    wet.albedo_color = Color(0.26, 0.006, 0.005)
-    wet.roughness = 0.15
+    wet.albedo_color = Color(0.20, 0.004, 0.004)
+    wet.roughness = 0.35
     material_override = wet
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     multimesh = MultiMesh.new()

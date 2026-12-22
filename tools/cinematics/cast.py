@@ -95,9 +95,9 @@ def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
     one = np.ones(len(t)); fear, shut, cry, gasp = fear * one, shut * one, cry * one, gasp * one; op, wide, closed = mouth(t, lines); op = op * (1 - closed)
     talk = np.clip(op * 1.6, 0, 1); blink = shut.copy()
     for x in blinks: blink = np.maximum(blink, np.exp(-((t - x) / 0.055) ** 2))
-    s = {"AK_25_JawOpen": np.maximum(0.30 * op, 0.46 * gasp), "AK_03_BrowInnerUp": np.maximum(fear, 0.9 * cry), "AK_32_MouthFunnel": 0.5 * np.clip(-wide, 0, 1) * op, "AK_27_MouthClose": 0.0 * one}
-    pair = {"AK_%s_EyeWide": (21, fear * (1 - blink)), "AK_%s_EyeBlink": (9, blink), "AK_%s_EyeSquint": (19, np.maximum(0.8 * shut, 0.4 * cry)), "AK_%s_MouthStretch": (46, np.maximum(0.65 * fear, 0.35 * np.clip(wide, 0, 1) * op)),
-            "AK_%s_MouthLowerDown": (34, np.maximum(0.45 * talk, 0.8 * gasp)), "AK_%s_MouthUpperUp": (48, np.maximum(0.35 * talk, 0.7 * gasp)), "AK_%s_MouthFrown": (30, 0.8 * cry), "AK_%s_MouthPress": (36, 0.6 * closed)}
+    s = {"AK_25_JawOpen": np.maximum(0.24 * op, 0.36 * gasp), "AK_03_BrowInnerUp": np.maximum(fear, 0.9 * cry), "AK_32_MouthFunnel": 0.5 * np.clip(-wide, 0, 1) * op, "AK_27_MouthClose": 0.0 * one}
+    pair = {"AK_%s_EyeWide": (21, fear * (1 - blink)), "AK_%s_EyeBlink": (9, blink), "AK_%s_EyeSquint": (19, np.maximum(0.8 * shut, 0.4 * cry)), "AK_%s_MouthStretch": (46, np.maximum(0.55 * fear, 0.35 * np.clip(wide, 0, 1) * op)),
+            "AK_%s_MouthLowerDown": (34, np.maximum(0.35 * talk, 0.42 * gasp)), "AK_%s_MouthUpperUp": (48, np.maximum(0.28 * talk, 0.32 * gasp)), "AK_%s_BrowDown": (1, 0.30 * fear), "AK_%s_NoseSneer": (50, 0.22 * fear), "AK_%s_MouthFrown": (30, np.maximum(0.8 * cry, 0.25 * fear)), "AK_%s_MouthPress": (36, 0.6 * closed)}
     for name, (n, v) in pair.items(): s[name % ("%02d" % n) + "Left"] = v; s[name % ("%02d" % (n + 1)) + "Right"] = v
     return s
 
