@@ -15,6 +15,7 @@ fire_interval = 0.6
 reload_time = 1.5
 max_range = 40.0
 stagger_chance = 0.45
+grip_offset = Vector3(-0.04, 0.0, 0.0)
 muzzle_offset = Vector3(0, 0.106, 0.278)
 flash_scale = 1.0
 sound = "mauser"

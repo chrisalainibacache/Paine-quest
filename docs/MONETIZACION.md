@@ -16,7 +16,8 @@
 | Sonidos (armas, infectados, puertas, ambientes) | `assets/audio/` | OpenGameArt, CC0 | 🟢 |
 | Zombi con polera | `infected_shirt.glb` | Pixelhouse, **CC-BY 3.0** | 🟡 crédito visible en el juego |
 | Música (6 pistas) | `assets/audio/music/` | Kevin MacLeod, **CC-BY 4.0** | 🟡 crédito visible en el juego |
-| Isabella (modelo «Erika Archer» + animación de trote) | `assets/characters/cony/` | **Mixamo (Adobe)** | 🟡 Se puede usar en un juego comercial, **no redistribuir los archivos sueltos** (el repositorio es público) |
+| Isabella (cuerpo) | `assets/characters/isabella/` | Microsoft Rocketbox, **MIT** | ✅ con su aviso en `LICENSE.txt` |
+| Trote de Isabella; modelo anterior («Erika Archer», fuera del APK) | `assets/characters/cony/`, `cony_jog.res` | **Mixamo (Adobe)** | 🟡 Se puede usar en un juego comercial, **no redistribuir los archivos sueltos** (el repositorio es público) |
 | Infectados PSX: común, pálido, obrero, quemado, pesado | `infected_psx_05`, `infected_pale`, `infected_worker`, `infected_burnt`, `character_monster_07` | Bajados gratis de itch.io; sin README en el Drive | 🟡 se conservan (riesgo aceptado) |
 | Calle: vehículos, barreras, conos | `assets/environment/atomic_realm_post_apocalyptic/` | Atomic Realm (itch.io): comercial ✔, redistribuir ✘ | 🟡 repositorio privado |
 | Armas: Mauser, lanzagranadas, bazuca | `mauser.glb`, `grenade_launcher.glb`, `bazooka.glb` | Heavy Weapons Pack, bajado gratis de itch.io, sin archivo de licencia | 🟡 se conservan por decisión de Chris (riesgo aceptado) |

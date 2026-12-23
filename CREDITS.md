@@ -11,7 +11,8 @@
 - Trenes (locomotora, vagón de carga y coche de pasajeros): **tevy.dev** y **Grab3D / Cozy Trains**, CC0 —
   https://tevy.dev · https://grab3d.com
 - Vegetación, rocas, mobiliario y objetos de relleno de los fondos: **Poly Haven**, CC0 — https://polyhaven.com
-- Isabella (modelo base) y su animación de trote: **Mixamo** (Adobe), usados según los términos de Mixamo para juegos.
+- **Isabella:** armada con partes de **Microsoft Rocketbox** («Female_Adult_08» y «Female_Adult_12»), licencia MIT, Copyright (c) 2020 Microsoft —
+  https://github.com/microsoft/Microsoft-Rocketbox (ropa repintada; chaqueta y mochila propias). Su trote: **Mixamo** (Adobe), según sus términos para juegos.
 - Infectados «PSX» (común, pálido, obrero, quemado, pesado) y vehículos y barreras de la calle: paquetes de itch.io
   (**JashiPSX**, **Atomic Realm Assets** y otros), usados con licencia que permite uso comercial.
 - Infectado con polera y jeans (modo Moderno): **"Zombie" de Pixelhouse**

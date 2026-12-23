@@ -17,6 +17,7 @@ max_range = 40.0
 stagger_chance = 1.0
 explosive_radius = 2.6
 projectile_speed = 20.0
+grip_offset = Vector3(-0.055, 0.0, 0.0)
 muzzle_offset = Vector3(0, 0.089, 0.585)
 flash_scale = 1.4
 sound = "launcher"
