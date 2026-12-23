@@ -14,6 +14,7 @@ const ITEMS_DIR := "res://data/items/"
 func _run() -> void:
     _every_supply_uses_one_slot()
     _types_stay_apart()
+    _icons_leave_room_for_the_count()
     _full_bag_still_takes_known_supplies()
     _old_save_merges_repeated()
     await _start_game("user://test_bag_slots.json")
@@ -69,6 +70,20 @@ func _types_stay_apart() -> void:
     _check(used == types.size(), "cada munición y cada comida tiene su propia casilla (%d de %d)" % [used, types.size()])
     bag.add(PISTOL, 2)
     _check(_slots_of(bag, PISTOL) == 2, "las armas siguen ocupando una casilla cada una")
+
+
+## El número va abajo a la derecha: ahí el ícono no dibuja nada, para que se lean los dos en un teléfono.
+func _icons_leave_room_for_the_count() -> void:
+    for item: ItemData in _all_of(ItemData.Kind.AMMO) + _all_of(ItemData.Kind.HEALING):
+        var icon := (load("res://assets/ui/icons/%s.png" % item.id) as Texture2D).get_image()
+        icon.decompress()
+        var side := icon.get_width()
+        var covered := 0
+        for x in range(int(side * 0.53), side, 4):
+            for y in range(int(side * 0.74), side, 4):
+                if icon.get_pixel(x, y).a > 0.1:
+                    covered += 1
+        _check(covered == 0, "%s: el ícono deja libre la esquina de la cantidad (%d puntos encima)" % [item.id, covered])
 
 
 func _full_bag_still_takes_known_supplies() -> void:
