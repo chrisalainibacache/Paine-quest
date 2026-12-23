@@ -137,6 +137,24 @@ func _girl_asks_for_her_father() -> void:
         _check(not guilt.is_ready_to_play(), "Muchacha, %s: Isabella no dice nada antes de que se vaya" % title)
         GameState.set_flag("met:muchacha")
         _check(guilt.is_ready_to_play() == bool(expected[3]), "Muchacha, %s: después se arrepiente de callar = %s" % [title, expected[3]])
+    # La escena termina antes: con la muchacha saliendo (controles tomados) la sala espera.
+    _reset(["seen:arturo_dead"])
+    await _go(TR + "switch_house.tscn", "from_underpass")
+    SceneLoader.intros_enabled = true
+    main.player.controls_locked = true
+    GameState.set_flag("met:muchacha")
+    await _seconds(0.6)
+    _check(not Dialogue.is_open(), "Muchacha: la sala no habla encima de la escena")
+    said.clear()
+    _read_dialogues()
+    main.player.controls_locked = false
+    await _seconds(0.8)
+    _reading = false
+    _check(_heard("No supe decírselo"), "Muchacha: al recuperar el control, Isabella lo piensa (%s)" % str(said))
+    # La escena grabada ya trae esa línea en cámara: marca «beat:muchacha_gone» y la sala no la repite.
+    _reset(["seen:arturo_dead", "beat:muchacha_gone", "met:muchacha"])
+    _check(not (main.room.get_node("StoryMuchachaGone") as StoryBeat).is_ready_to_play(), "Muchacha: con beat:muchacha_gone la línea no sale dos veces")
+    SceneLoader.intros_enabled = false
 
 
 ## Mirar el cadáver de don Arturo queda anotado, y todavía tiene el maletín en la mano, como dice el texto.
@@ -276,6 +294,8 @@ func _isabella_lowers_the_gun_to_talk() -> void:
     _check(not is_equal_approx(player.anim.current_animation_position, at), "Isabella se mueve mientras conversa, no queda congelada")
     var moved := chest.get_bone_pose_rotation(chest.find_bone("Chest")).angle_to(breath)
     _check(moved > 0.002, "el herido respira mientras habla (%.4f rad)" % moved)
+    var away := await _isabella_face_error(_bone(chest, "Head"))
+    _check(away < 0.35, "agachada, Isabella le mira la cara al herido y no el suelo (%.2f rad)" % away)
     await _advance_all()
     await _seconds(0.5)
     _check(not paused and player.shows_idle_weapon() and player.combat.held.visible, "al terminar vuelve a tomar la pistola")
@@ -327,6 +347,21 @@ func _face_error(skeleton: Skeleton3D, body: Infected) -> float:
     var rest_forward := skeleton.global_basis.inverse() * (body.model.global_basis * Vector3.BACK)
     var face := (skeleton.global_basis * (turned * rest_forward)).normalized()
     return face.angle_to((main.player.global_position + Vector3.UP * 1.5 - _bone(skeleton, "Head")).normalized())
+
+
+## Ángulo entre hacia dónde mira la cara de Isabella y un punto, leído en la pose final (la que se dibuja).
+func _isabella_face_error(point: Vector3) -> float:
+    var skeleton := main.player.model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    var out := [PI]
+    var read := func() -> void:
+        var pose := skeleton.get_bone_global_pose(skeleton.find_bone("Head"))
+        var ahead: Vector3 = skeleton.global_basis.inverse() * (main.player.model.global_basis * Vector3.BACK)
+        var face: Vector3 = (skeleton.global_basis * (pose.basis * skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis.inverse() * ahead)).normalized()
+        out[0] = face.angle_to((point - skeleton.global_transform * pose.origin).normalized())
+    skeleton.skeleton_updated.connect(read)
+    await _frames(3)
+    skeleton.skeleton_updated.disconnect(read)
+    return out[0]
 
 
 func _seconds_paused(seconds: float) -> void:

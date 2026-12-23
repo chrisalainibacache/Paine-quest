@@ -84,6 +84,10 @@ func _poll() -> void:
         return
     if get_tree().paused:
         return
+    # Con una escena en curso (Isabella sin control) las líneas esperan: la de la muchacha salía encima del final de su video.
+    var player := get_tree().get_first_node_in_group("player") as Player
+    if not shout_only and player != null and player.controls_locked:
+        return
     _busy = true
     await play()
     _busy = false

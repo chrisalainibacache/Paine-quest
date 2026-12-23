@@ -825,11 +825,11 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - Prueba automática: `tests/logic_test.gd`.
 
 ## Diálogos, gestos y cuerpos de los capítulos 1 y 2 (2026-12-23, segunda revisión: «qué cosas no tienen sentido, diálogos, personajes, actitudes, movimientos»)
-- **Isabella baja la pistola para conversar** (`Player.begin_talk()` / `end_talk()`): con un moribundo se agacha, salvo que esté en un asiento; en la puerta de Raúl queda de pie. Al terminar recupera el arma.
+- **Isabella baja la pistola para conversar** (`Player.begin_talk()` / `end_talk()`): con un moribundo se agacha, salvo que esté en un asiento; en la puerta de Raúl queda de pie. Le mira la cara al herido (`actors/shared/face_look.gd`; el clip de agacharse mira al suelo). Al terminar recupera el arma.
 - **Nadie se congela al hablar:** el cuadro de diálogo pausa el juego, pero Isabella y el moribundo siguen respirando y él la mira. Muere a la vista: baja la cabeza mientras se leen las últimas líneas.
 - **Un moribundo vivo parece persona:** `civil=True` en `k.dying` le deja piel y ropa limpias hasta que se levanta. Don Lucho se sienta y se aprieta la pierna (`sit_leg`).
 - **Isabella le contesta a la muchacha según lo que sabe de don Arturo** (`line_variants` en `k.encounter`, primera bandera que calce): lo vio muerto (calla, y después lo piensa), habló con él o no lo conoció.
-- **`seen:arturo_dead`** se marca al mirar el cuerpo (`sets_flag` en `k.examine`); `also_requires` en `k.story_beat` pide una segunda bandera.
+- **`seen:arturo_dead`** se marca al mirar el cuerpo (`sets_flag` en `k.examine`); `also_requires` en `k.story_beat` pide una segunda bandera. Las líneas de sala esperan a que termine una escena en curso. Una escena que ya trae la línea final de la muchacha marca `beat:muchacha_gone`.
 - **Los cadáveres quedan enteros sobre el suelo** (`CORPSE_POSE.prone`): antes se daba vuelta la muerte de espaldas y la cabeza quedaba enterrada. El maletín de don Arturo es el mismo que lleva vivo.
 - **La sangre de la ropa son manchas, no lunares** (`TILED_CLOTH` en `infected_gore.gd`): los modelos de civil repiten su tela 20 veces por metro y la mancha salía cada 5 cm.
 - **Nadie nombra a quien no conoció**, y Paz pide siempre lo mismo: «No vengas a Alameda».

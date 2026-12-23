@@ -76,7 +76,7 @@ static func sit_leg(skeleton: Skeleton3D, model: Node3D) -> void:
     _aim(skeleton, to_model, "Neck", "Head", Vector3(0.12, 0.93, 0.36))
     var hip := _at(skeleton, to_model, "LeftUpperLeg")
     var knee := _at(skeleton, to_model, "LeftLowerLeg")
-    var thigh := hip.lerp(knee, 0.5)
+    var thigh := hip.lerp(knee, 0.68)   # sobre la rodilla: más arriba las manos quedaban en la ingle
     _reach(skeleton, to_model, "Left", thigh + Vector3(0.1, 0.05, 0.0), Vector3(0.9, -0.3, -0.4))
     _reach(skeleton, to_model, "Right", thigh + Vector3(-0.08, 0.06, 0.02), Vector3(-0.8, -0.4, -0.3))
 

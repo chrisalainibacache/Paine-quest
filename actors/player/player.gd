@@ -10,6 +10,7 @@ signal health_changed(health: int, max_health: int)
 signal damaged(amount: int)
 signal died
 
+const FACE_LOOK := preload("res://actors/shared/face_look.gd")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const POSTURE := preload("res://actors/player/player_posture.gd")
 const QUICK_TURN := preload("res://actors/player/player_quick_turn.gd")
@@ -66,6 +67,7 @@ var cinematic_immune := false
 ## Conversando con alguien (begin_talk): sin el arma en las manos y sin congelarse aunque el mensaje pause el juego.
 var at_ease := false
 var _talk_clip := "Idle"
+var _gaze: Node
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
 var _reference: Basis = Basis.IDENTITY
@@ -287,8 +289,8 @@ func shows_idle_weapon() -> bool:
 
 
 ## Va a hablar con una persona: baja el arma y sigue respirando mientras dura el diálogo (que pausa el árbol). `kneel`: se agacha junto a
-## quien está en el suelo o sentado. Lo termina PlayerInteraction al acabar la acción.
-func begin_talk(kneel := false) -> void:
+## quien está en el suelo o sentado. `eyes`: dónde está la cara del otro (sin él mira como trae la animación). Lo termina PlayerInteraction.
+func begin_talk(kneel := false, eyes := Vector3.INF) -> void:
     at_ease = true
     _talk_clip = "Crouch_Idle" if kneel else "Idle"
     _action_anim = ""
@@ -296,6 +298,10 @@ func begin_talk(kneel := false) -> void:
         combat.held.visible = false
     anim.process_mode = Node.PROCESS_MODE_ALWAYS
     _play(_talk_clip, 1.0, 0.35)
+    var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    if skeleton != null and eyes.is_finite():
+        _gaze = FACE_LOOK.of(skeleton, model)
+        _gaze.look_at_point(eyes)
 
 
 func end_talk() -> void:
@@ -303,6 +309,8 @@ func end_talk() -> void:
         return
     at_ease = false
     anim.process_mode = Node.PROCESS_MODE_INHERIT
+    if is_instance_valid(_gaze):
+        _gaze.release()
 
 
 func _physics_process(delta: float) -> void:

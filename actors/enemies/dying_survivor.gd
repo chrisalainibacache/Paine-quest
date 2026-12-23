@@ -122,7 +122,9 @@ func interact(player: Player) -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     _listener = player
     if player != null:
-        player.begin_talk(_body.corpse_pose != "sit_seat")   # junto a quien está en el suelo se agacha
+        # Junto a quien está en el suelo se agacha; de pie o agachada, le mira la cara.
+        var face := _skeleton.global_transform * _skeleton.get_bone_global_pose(_head).origin if _head >= 0 else Vector3.INF
+        player.begin_talk(_body.corpse_pose != "sit_seat", face)
     await Dialogue.say(Array(lines if known else unknown_lines))
     if item != null:
         GameState.set_flag(_given_flag())
