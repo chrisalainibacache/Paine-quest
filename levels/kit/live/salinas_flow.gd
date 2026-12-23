@@ -1,6 +1,6 @@
 extends Node3D
 ## Hilo de la escena del galpón: Isabella se acerca al teniente -> «La lista» -> TOMAR LA HOJA (o esperar) -> «El tope» -> control.
-## También mueve el decorado (vagón, cuña, lámpara, sangre), siempre a partir de los números que le pasa la escena.
+## También mueve el decorado (vagón, freno de vía, lámpara, sangre), siempre a partir de los números que le pasa la escena.
 
 signal scene_done(scene: StringName)
 
@@ -8,7 +8,10 @@ enum Step { WAITING, LISTA, SHEET, TOPE, DONE }
 
 const TRIGGER := 3.0
 const SHEET_WAIT := 8.0
-const ROLL_M := 2.2
+const WAGON_X := 6.82   # frente del bastidor, detenido
+const ROLL_M := 4.4     # hasta la viga del tope (2,42)
+const LEVER_ON := deg_to_rad(8.0)
+const LEVER_OFF := deg_to_rad(-10.0)
 const WHEEL_RADIUS := 0.42
 const END_FLAG := "salinas:muerto"
 const HER_SPOT := Vector3(0.86, 0.05, 1.36)
@@ -16,25 +19,23 @@ const HER_SPOT := Vector3(0.86, 0.05, 1.36)
 @export var auto_start := true
 var step := Step.WAITING
 var _wait := 0.0
-var _wedge_home: Transform3D
 
 @onready var cast: Node3D = $Cast
 @onready var lista: Node3D = $Lista
 @onready var tope: Node3D = $Tope
 @onready var sheet: Interactable = $TakeSheet
 @onready var wagon: Node3D = $Wagon
-@onready var wedge: Node3D = $Wedge
+@onready var brake: Node3D = $Brake
 @onready var lamp: Node3D = $Lamp
 
 
 func _ready() -> void:
-    _wedge_home = wedge.transform
     lista.finished.connect(_on_lista)
     tope.finished.connect(_on_tope)
     sheet.set("used", _on_take)
     sheet.set("available", false)
     cast.call("rest", &"salinas_lista", &"objetos_lista", 0.0)
-    set_stage(0.0, 0.0, 0.0, 1.0)
+    set_stage(0.0, 0.0, 0.0)
     _spare_shadows.call_deferred()
 
 
@@ -102,19 +103,17 @@ func _place_player() -> void:
         player.reset_motion()
 
 
-## roll: avance del vagón 0..1; swing: ángulo de la lámpara; blood: avance de la sangre 0..1; wedge_in: 1 = la cuña sujeta la rueda;
-## since: segundos desde que saltó.
-func set_stage(roll: float, swing: float, blood: float, wedge_in: float, since := 0.0) -> void:
-    wagon.position.x = 4.62 - ROLL_M * roll
+## roll: avance del vagón (1 = pegado a la viga); swing: ángulo de la lámpara; blood: avance de la sangre 0..1; lever: palanca del freno, 0 puesta y
+## 1 tirada; latch: gatillo de la palanca apretado 0..1; block: la traba, 0 sobre el riel y 1 afuera.
+func set_stage(roll: float, swing: float, blood: float, lever := 0.0, latch := 0.0, block := 0.0) -> void:
+    wagon.position.x = WAGON_X - ROLL_M * roll
     for wheel: Node3D in wagon.get_node("Wheels").get_children():
         wheel.rotation.z = ROLL_M * roll / WHEEL_RADIUS
     lamp.rotation = Vector3(swing * 0.35, 0.0, swing)
-    if wedge_in >= 1.0:
-        wedge.transform = _wedge_home
-    else:   # salta, da un par de vueltas y queda botada a un lado
-        var u := clampf(since / 0.7, 0.0, 1.0)
-        wedge.position = _wedge_home.origin + Vector3(-0.35 * u, 0.5 * sin(u * PI) - 0.13 * u, -0.42 * u)
-        wedge.rotation = Vector3(u * 6.283, _wedge_home.basis.get_euler().y + u * 2.2, u * 6.283)
-    cast.call("soak", 0.80 + 0.26 * blood if blood > 0.0 else 0.0, Vector3(2.5, 0.0, 1.25))
+    (brake.get_node("Lever") as Node3D).rotation.x = lerpf(LEVER_ON, LEVER_OFF, lever)
+    (brake.get_node("Lever/Latch") as Node3D).rotation.x = -0.16 * latch
+    (brake.get_node("Lever/Pawl") as Node3D).position.y = 0.37 + 0.018 * latch
+    (brake.get_node("Block") as Node3D).rotation.x = -1.75 * block
+    cast.call("soak", 1.06 + 0.26 * blood if blood > 0.0 else 0.0, Vector3(2.4, 0.0, 0.88))
     for mesh: MeshInstance3D in $Blood.get_children() + [$Wagon/WagonFace]:
         (mesh.material_override as ShaderMaterial).set_shader_parameter("progress", blood * float(mesh.get_meta("speed", 1.0)))

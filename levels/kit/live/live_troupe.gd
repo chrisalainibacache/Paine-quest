@@ -283,6 +283,8 @@ func pose(t: float) -> void:
         var spec: Dictionary = _light_data[i]
         if spec.has("curva"):   # [[segundo, energía]…]
             _lights[i].light_energy = _curve(spec["curva"], t)
+    for id: String in _shot.get("polvo", {}):   # {objeto: segundo del golpe, contado desde el plano (puede ser negativo: ya venía)}
+        _props[id].call("burst", t - float(_shot["polvo"][id]))
     for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
         PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
 

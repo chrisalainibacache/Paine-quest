@@ -49,7 +49,7 @@
  "hide": [],
  "shots": [
   {
-   "at": 0,
+   "at": 0.0,
    "pos": [
     0.85,
     1.62,
@@ -288,7 +288,7 @@
    "objects": "objetos_4"
   },
   {
-   "at": 25,
+   "at": 25.0,
    "pos": [
     -2.44,
     0.92,
@@ -402,7 +402,7 @@
    "text": "Fuentes: Mi sargento, Rojas, quedó en el tren volcado."
   },
   {
-   "at": 15,
+   "at": 15.0,
    "until": 18.7,
    "text": "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí."
   },
@@ -419,7 +419,7 @@
  ],
  "cues": [
   [
-   0,
+   0.0,
    "hush",
    33.0
   ],
@@ -517,7 +517,7 @@
    0.92
   ],
   [
-   26,
+   26.0,
    "cloth_move",
    -13,
    [

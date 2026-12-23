@@ -57,23 +57,24 @@ E.cue(4.8, "cloth_move", -17, [-2.8, 1.2, 3.], 1.05)
 t = E.time(5.9, 9.5); F = len(t); bol = v(HE[0], 1.34, HE[1]) + fH * .17 + lH * .10; fin = v(HE[0], 1.44, HE[1]) + fH * .31 - lH * .03   # el antebrazo sube y la muñeca queda descansada; ab = v(HE[0], 1.10, HE[1]) + fH * .25
 pe = v(HE[0], 1.31, HE[1]) + fH * .150 + lH * .01
 c = keys(t, [(0, bol), (.75, bol), (1.6, fin), (5, fin)]) + sway(t, .003, 4, 1.4); go = ease(t, 0, .55); out = ease(t, .8, 1.5)
-mir = keys(t, [(0, CI), (.35, CI), (.55, bol), (1.0, bol), (1.4, CI), (5, CI)]); p = he(t, YH, CI, eyes=mir, seed=9); up_hands(p, t, 1 - ease(t, .9, 2.2) * .999, "L")
-# la derecha pasa por cuatro posturas: arriba, adentro del abrigo, de canto y mostrando; la foto viaja pegada a los dedos
+mir = keys(t, [(0, CI), (.30, CI), (.55, bol), (1.35, bol), (1.8, CI), (5, CI)]); p = he(t, YH, CI, eyes=mir, seed=9); up_hands(p, t, 1 - ease(t, .8, 3.0) * .999, "L")
+# la derecha pasa por cinco posturas: arriba, los dedos adentro del bolsillo del pecho, saliendo, de canto y mostrando; la foto recién aparece cuando los dedos ya la tienen, y viaja pegada a ellos: sale tapada por la mano y él la corre hacia la punta para mostrarla
+BOCA = v(HE[0], 1.335, HE[1]) + fH * .150 + lH * .085; DB = unit(lH * .80 - UP * .46 - fH * .36)
 def postura(k):
     q = he(t, YH, CI, eyes=mir, seed=9); h = A.arm["R"][2]; o = None
     if k == 0: up_hands(q, t, 1., "R")
-    if k == 1: d = unit(lH * .92 + v(0, .30, 0)); hand(q, A, "R", bol + fH * .015 - d * .10, -lH * .8 + v(0, -.8, 0) + fH * .2); palm(q, A, "R", d, -fH)
+    if k in (1, 4): hand(q, A, "R", BOCA + fH * .030 - DB * (.080 if k == 1 else .215) + (fH * .02 if k == 4 else 0), -lH * .9 + v(0, .05, 0) + fH * .45); palm(q, A, "R", DB, -fH - lH * .25)
     if k == 2: d = unit(UP * .72 + lH * .42 + fH * .30); hand(q, A, "R", v(HE[0], 1.27, HE[1]) + fH * .27 - lH * .02, v(0, -1, 0) - lH * .4); palm(q, A, "R", d, unit(lH - fH * .25))
     if k == 3: o = photo(q, c, fH + v(0, .10, 0)); 
     return q.P[:, h], q.G[:, h], o
-K = [postura(k) for k in range(4)]; c = many(fin, F) + sway(t, .003, 4, 1.4); K[3] = postura(3); W, G = K[0][:2]
-for k, x, y in ((2, .02, .42), (1, .30, .70), (2, .80, 1.22), (3, 1.12, 1.72)): w = ease(t, x, y); W = mix(W, K[k][0], w); G = qmix(G, np.where((G * K[k][1]).sum(-1, keepdims=True) < 0, -K[k][1], K[k][1]), w)
-a_ = A.arm["R"]; p.reach(a_[0], a_[1], a_[2], W, None, 1.); p.orient(a_[2], G, 1.); W, G = p.P[:, a_[2]], p.G[:, a_[2]]; go = ease(t, .35, .62)
+K = [postura(k) for k in range(5)]; c = many(fin, F) + sway(t, .003, 4, 1.4); K[3] = postura(3); W, G = K[0][:2]
+for k, x, y in ((4, .05, .50), (1, .42, .78), (4, 1.02, 1.42), (2, 1.32, 1.80), (3, 1.62, 2.25)): w = ease(t, x, y); W = mix(W, K[k][0], w); G = qmix(G, np.where((G * K[k][1]).sum(-1, keepdims=True) < 0, -K[k][1], K[k][1]), w)
+a_ = A.arm["R"]; p.reach(a_[0], a_[1], a_[2], W, None, 1.); p.orient(a_[2], G, 1.); W, G = p.P[:, a_[2]], p.G[:, a_[2]]; go = ease(t, .74, .98)
 for f, g, k in (("Index", (-14, 8, 4), 3.), ("Middle", (-12, 8, 6), 0.), ("Ring", (22, 30, 18), -5.), ("Little", (30, 36, 22), -9.)): finger(p, A, "R", f, [x * go + 8 * (1 - go) for x in g], k)
-thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), go); c4, q4 = K[3][2]; q4 = np.broadcast_to(q4, (F, 4)); F3 = (W + qr(G, qr(qc(K[3][1]), c4 - K[3][0])) - fH * (.11 * (1 - ease(t, .74, 1.02)))[:, None] - UP * (6. * (t < .60))[:, None], qm(G, qm(qc(K[3][1]), q4)))
-face(p, t, [(1.35, 1.1, "Busco a mi señora."), (2.65, .75, "Abrigo rojo.")], worry=.85, brow=.1, jaw=.05)
+thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), go); c4, q4 = K[3][2]; q4 = np.broadcast_to(q4, (F, 4)); F3 = (W + qr(G, qr(qc(K[3][1]), c4 - K[3][0] - np.cross(*axes(many(fH + v(0, .10, 0), F))) * (.050 * (1 - ease(t, 1.40, 2.05)))[:, None])) - UP * (6. * (t < .90))[:, None], qm(G, qm(qc(K[3][1]), q4)))
+face(p, t, [(1.45, 1.05, "Busco a mi señora."), (2.65, .75, "Abrigo rojo.")], worry=.85, brow=.1, jaw=.05)
 E.shot((-2.68, 1.60, 2.52), (-1.42, 1.40, 1.98), 42, {"hernan": (p, None)}, {"Foto": F3}, (), R0, [light((-2.3, 2.0, 2.7), CAL, .7, 3.4, solo=True)], to_fov=39, tiene={"Foto": ("hernan", "R")})
-E.say(7.15, 11.2, "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30."); E.cue(6.3, "cloth_move", -14, [-1.4, 1.3, 2.], .95)
+E.say(7.15, 11.2, "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30."); E.cue(6.55, "cloth_move", -12, [-1.4, 1.3, 2.], .95); E.cue(7.0, "cloth_move", -14, [-1.4, 1.3, 2.], 1.1)
 
 # 4. La foto, desde los ojos de ella.
 t = E.time(9.5, 11.6); F = len(t); p = he(t, YH, CI, start_ := (("m_idle_nervous_01", 4., .8, None, True),)); c = fin + sway(t, .004, 14, 1.8); eye = v(-2.10, 1.50, 2.44); F4 = photo(p, c, eye - fin, 1.); face(p, t, [(.1, 1.1, "Venía en el 6:30.")], worry=.8)

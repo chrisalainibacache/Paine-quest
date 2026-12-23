@@ -90,11 +90,57 @@ def lean(p, who, deg):
     return p
 
 
+def camina(who, t, clip_, desde, vel, at, yaw):
+    """camina sin parar: repite la captura y junta los metros de cada vuelta. `at`: dónde está la cadera en t = 0."""
+    q = clip(clip_); ciclo = (len(q.q if hasattr(q, "q") else np.load("/home/user/cine/clips/%s.npz" % clip_)["q"]) - 1) / 30.; p = act(who, (desde + t * vel) % ciclo, [(clip_, 0., 1., None, False)], (0, 0), yaw, False); p.t = t; d = np.diff(p.root, axis=0); f = dir_(float(np.ravel(yaw)[0]))[0]; av = d @ f; salta = np.abs(av - np.median(av)) > .10; d[salta] = f * np.median(av); r = np.concatenate([[[0, 0, 0.]], np.cumsum(d, axis=0)])
+    p.root[:, 0] = at[0] + r[:, 0]; p.root[:, 2] = at[1] + r[:, 2]; p.fk(); return p
+def _capsulas(p, who):
+    """el cuerpo en tramos (inicio, fin, radio): tronco y cabeza primero."""
+    n = {x: i for i, x in enumerate(who.b.names)}; P = p.P; c = [(P[:, 0], P[:, who.neck], .125), (P[:, who.head], P[:, who.head] + p.forward(who.head) * .03 + UP * .08, .085)]
+    for s_ in "LR": a, l = who.arm[s_], who.leg[s_]; c += [(P[:, a[0]], P[:, a[1]], .045), (P[:, a[1]], P[:, a[2]], .035), (P[:, l[0]], P[:, l[1]], .07), (P[:, l[1]], P[:, l[2]], .05)]
+    return c
+def _entre(a, b, c, d):
+    """distancia entre dos tramos, por cuadro."""
+    k = np.linspace(0, 1, 9)[None, :, None]; x = (a[:, None] + (b - a)[:, None] * k)[:, :, None]; y = (c[:, None] + (d - c)[:, None] * k)[:, None]; return np.linalg.norm(x - y, axis=-1).min((1, 2))
+def se_meten(p, a, q, b):
+    """cuántos metros se mete un cuerpo en el tronco o la cabeza del otro, por cuadro."""
+    A, B = _capsulas(p, a), _capsulas(q, b); F = min(len(p.t), len(q.t)); out = np.zeros(F)
+    for i, (x, y, r) in enumerate(A):
+        for j, (u, w, s_) in enumerate(B):
+            if i < 2 or j < 2: out = np.maximum(out, r + s_ - _entre(x[:F], y[:F], u[:F], w[:F]))
+    return out
+def en_cuadro(x, cam, aim, fov, margen=.94):
+    """qué puntos (n, 3) caen dentro de lo que se ve: 16:7,2 con las franjas negras tapando arriba y abajo."""
+    z = unit(np.asarray(aim, float) - cam); r = unit(np.cross(z, UP)); u = np.cross(r, z); d = np.asarray(x) - cam; f = d @ z; k = np.tan(np.radians(fov) / 2) * np.maximum(f, 1e-6); return (f > .15) & (np.abs(d @ u) < k * 560 / 720 * margen) & (np.abs(d @ r) < k * 1600 / 720 * margen)
+def _cajas(spec):
+    """las piezas de un objeto como cajas: [(centro, giro, medio lado)]; None si es un modelo."""
+    if "telefono" in spec: return [(v(0, 0, 0), np.eye(3), v(.0365, .076, .0042))]
+    if "piezas" in spec: q = [_cajas(p) for p in spec["piezas"]]; return None if any(x is None for x in q) else sum(q, [])
+    if "caja" in spec: h = v(*spec["caja"]) / 2
+    elif "cuadro" in spec: h = v(spec["cuadro"][0] / 2, spec["cuadro"][1] / 2, .0005)
+    elif "cil" in spec: h = v(max(spec["cil"][:2]), spec["cil"][2] / 2, max(spec["cil"][:2]))
+    else: return None
+    a, b, c = np.radians(spec.get("rot", [0, 0, 0])); X = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]); Y = np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]]); Z = np.array([[np.cos(c), -np.sin(c), 0], [np.sin(c), np.cos(c), 0], [0, 0, 1]])
+    return [(v(*spec.get("p", [0, 0, 0])), Y @ X @ Z, h)]
+def suelto(p, who, side, spec, pos, giro):
+    """por cuadro, cuántos metros separan al objeto de la yema del pulgar y de la del dedo más cercano (lo que esté peor)."""
+    cajas = _cajas(spec)
+    if cajas is None: return None
+    F = len(p.t); giro = np.broadcast_to(giro, (F, 4)); pos = many(pos, F); out = []
+    for d in ("Thumb", "Index", "Middle", "Ring"):
+        a, b = p.P[:, bone(who, side, d, "Intermediate" if d != "Thumb" else "Proximal")], p.P[:, bone(who, side, d, "Distal")]; e = unit(b - a); mejor = np.full(F, 9.)
+        for k in np.linspace(-.012, .024, 7):
+            x = qr(qc(giro), b + e * k - pos)
+            for c, R, h in cajas: mejor = np.minimum(mejor, np.linalg.norm(np.maximum(np.abs((x - c) @ R) - h, 0), axis=1))
+        out.append(mejor)
+    return np.where(pos[:, 1] < -1, 0, np.maximum(out[0], np.min(out[1:], axis=0)))
+
+
 class Reel:
     def __init__(s, name, length, people, props=None, hide=(), brazos=False, **extra):
         """`brazos`: pasa cada brazo por articulaciones.py. En shot, `tiene` = {objeto: (persona, lado)} para lo que va en la mano (lado "RL": a dos manos) y `toca` = {(persona, lado): punto} para lo que no debe soltar;
         `pegado` = [(persona, lado)] si esa mano va fija a la cabeza."""
-        s.name = name; s.brazos = brazos; s.corre = 0.;   # `corre`: segundos que se atrasa todo lo que viene (un plano que se agrega al medio)
+        s.name = name; s.brazos = brazos; s.corre = 0.; s.rev = []; s.fallas = [];   # `corre`: segundos que se atrasa todo lo que viene (un plano que se agrega al medio)
         s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
         s.d = dict(length=length, people=people, props=props or {}, hide=list(hide), shots=[], lines=[], cues=[], **extra)
     def time(s, a, b): s.at = a + s.corre; s.dur = b - a; return np.arange(0, s.dur + 2.5 / FPS, 1 / FPS)
@@ -115,6 +161,18 @@ class Reel:
                     if n in dos:
                         c0, q0 = many(objects[n][0], F), np.broadcast_to(objects[n][1], (F, 4)); D = qm(x[1], qc(q0)); a = quien.arm[dos[n][1]]; W = p.P[:, a[2]].copy(); g = qm(D, p.G[:, a[2]]); p.reach(a[0], a[1], a[2], x[0] + qr(D, W - c0), None, 1.); p.orient(a[2], g, 1.)
                     objects[n] = x
+        for n, (w_, lados) in (tiene or {}).items():   # lo que va en la mano no se despega de los dedos
+            p = people[w_][0]; quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN) if a.b is p.b][0]; g = suelto(p, quien, lados[0], s.d["props"][n], *objects[n])
+            if g is not None and g.max() > .020: s.fallas.append("plano %d, %.2f s: %s queda a %.1f cm de los dedos de %s (%d cuadros)" % (k + 1, s.at + p.t[g.argmax()], n, g.max() * 100, w_, (g > .020).sum()))
+        gente = [(w_, p, [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN) if a.b is p.b][0]) for w_, (p, _) in (people or {}).items()]
+        for i, (w1, p1, a1) in enumerate(gente):   # dos cuerpos nunca se atraviesan
+            for w2, p2, a2 in gente[i + 1:]:
+                m = se_meten(p1, a1, p2, a2)
+                if m.max() > .02: s.fallas.append("plano %d, %.2f s: %s se mete %.1f cm en %s (%d cuadros)" % (k + 1, s.at + p1.t[m.argmax()], w1, m.max() * 100, w2, (m > .02).sum()))
+            if "bestia" in extra:   # Skull: un tronco de 45 cm de radio y brazos que alcanzan 1,6 m al abrirlos
+                R = np.array([x[:4] for x in extra["bestia"]["ruta"]], float); xz = np.stack([np.interp(p1.t, R[:, 0], R[:, 1]), np.interp(p1.t, R[:, 0], R[:, 3])], -1); lejos = np.linalg.norm(p1.P[:, 0][:, [0, 2]] - xz, axis=1); lim = 1.9 if extra["bestia"]["clip"] in ("gritar", "caer", "golpe") else .95
+                if lejos.min() < lim: s.fallas.append("plano %d, %.2f s: Skull queda a %.2f m de %s" % (k + 1, s.at + p1.t[lejos.argmin()], lejos.min(), w1))
+        ALIAS = dict(cerca="isabella", primera="isabella", escribe="salinas"); s.rev.append(dict(ini=(v(*cam), v(*aim), fov), fin=(v(*(cam if to_cam is None else to_cam)), v(*(aim if to_aim is None else to_aim)), to_fov or fov), gente={ALIAS.get(w_, w_): (p.P[0], p.P[int(round(s.dur * FPS)) - 1]) for w_, (p, _) in (people or {}).items()}, si=extra.get("si"), no=extra.get("no"), sale=extra.pop("sale", ()))); d.pop("sale", None)
         for who, (p, shapes) in (people or {}).items(): clip = f"{who}_{k}"; p.save(f"{s.bin}/{clip}.bin", shapes); d["people"][who] = clip
         if objects: F = len(next(iter(objects.values()))[0]); save_nodes(f"{s.bin}/objetos_{k}.bin", {n: (many(a, F), np.broadcast_to(q, (F, 4))) for n, (a, q) in objects.items()}); d["objects"] = f"objetos_{k}"
         s.d["shots"].append(d)
@@ -123,7 +181,18 @@ class Reel:
         for x in (text,) + tuple(b for _, b in segun): assert len(x) <= 70, x
         s.d["lines"].append(dict(at=round(at + s.corre, 3), until=round(until + s.corre, 3), text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
     def cue(s, at, *c): s.d["cues"].append([round(at + s.corre, 3)] + list(c))
+    def revisar(s):
+        """nadie aparece ni desaparece dentro de cuadro en un corte. `sale=("quien",)` en el plano donde ya no está: se fue por una puerta o lo tapa una pared."""
+        for con in {x["si"] or x["no"] for x in s.rev} - {None} or {None}:
+            for tiene_ in (True, False):
+                R = [(k, x) for k, x in enumerate(s.rev) if (x["si"] is None or tiene_) and (x["no"] is None or not tiene_)]
+                for (i, a), (j, b) in zip(R, R[1:]):
+                    for q, x, y, cam, m in [(q, a, b, b["ini"], "desaparece") for q in a["gente"]] + [(q, b, a, a["fin"], "aparece") for q in b["gente"]]:
+                        P = x["gente"][q][1 if x is a else 0]
+                        if q not in y["gente"] and q not in b["sale"] and en_cuadro(P[[0, len(P) // 4]], *cam).any(): f = "corte %d a %d: %s %s dentro de cuadro" % (i + 1, j + 1, q, m); s.fallas += [f] if f not in s.fallas else []
+        for f in s.fallas: print("  OJO", s.name, f)
     def write(s):
+        s.revisar()
         usados = {c + ".bin" for d in s.d["shots"] for c in list(d["people"].values()) + ([d["objects"]] if "objects" in d else [])}
         for viejo in (set(os.listdir(s.bin)) - usados): os.remove(s.bin + "/" + viejo)   # lo de versiones anteriores no se hornea
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])

@@ -14,28 +14,30 @@
 [ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="12_rust"]
 [ext_resource type="Resource" path="res://data/puzzles/cap2_cargo_stock.tres" id="13_cap2_cargo_s"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="14_container"]
-[ext_resource type="Script" path="res://levels/kit/live/salinas_flow.gd" id="15_salinas_flow"]
-[ext_resource type="Material" path="res://levels/kit/materials/wagon_oxide.tres" id="16_wagon_oxide"]
-[ext_resource type="Texture2D" path="res://data/live/galpon_salinas/hoja_limpia.png" id="17_hoja_limpia"]
-[ext_resource type="Script" path="res://levels/kit/live/live_cast.gd" id="18_live_cast"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/salinas_lista.res" id="19_salinas_list"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/salinas_tope.res" id="20_salinas_tope"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/piernas_tope.res" id="21_piernas_tope"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/isabella_lista.res" id="22_isabella_lis"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/isabella_tope.res" id="23_isabella_top"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/objetos_lista.res" id="24_objetos_list"]
-[ext_resource type="Animation" path="res://data/live/galpon_salinas/objetos_tope.res" id="25_objetos_tope"]
-[ext_resource type="Texture2D" path="res://data/live/galpon_salinas/hoja_lista.png" id="26_hoja_lista"]
-[ext_resource type="Script" path="res://levels/kit/live/salinas_lista.gd" id="27_salinas_list"]
-[ext_resource type="Script" path="res://levels/kit/live/salinas_tope.gd" id="28_salinas_tope"]
-[ext_resource type="Script" path="res://levels/kit/live/take_sheet.gd" id="29_take_sheet"]
-[ext_resource type="Shader" path="res://shaders/blood_spread.gdshader" id="30_blood_spread"]
-[ext_resource type="Script" path="res://levels/kit/live/blood_spray.gd" id="31_blood_spray"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/concrete_wall.tres" id="33_concrete_wal"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="35_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="36_crate"]
+[ext_resource type="Material" path="res://levels/kit/materials/track_steel.tres" id="15_track_steel"]
+[ext_resource type="Script" path="res://levels/kit/live/salinas_flow.gd" id="16_salinas_flow"]
+[ext_resource type="Material" path="res://levels/kit/materials/wagon_oxide.tres" id="17_wagon_oxide"]
+[ext_resource type="Texture2D" path="res://data/live/galpon_salinas/hoja_limpia.png" id="18_hoja_limpia"]
+[ext_resource type="Script" path="res://levels/kit/live/live_cast.gd" id="19_live_cast"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/salinas_lista.res" id="20_salinas_list"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/salinas_tope.res" id="21_salinas_tope"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/piernas_tope.res" id="22_piernas_tope"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/isabella_lista.res" id="23_isabella_lis"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/isabella_tope.res" id="24_isabella_top"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/vieja_tope.res" id="25_vieja_tope"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/objetos_lista.res" id="26_objetos_list"]
+[ext_resource type="Animation" path="res://data/live/galpon_salinas/objetos_tope.res" id="27_objetos_tope"]
+[ext_resource type="Texture2D" path="res://data/live/galpon_salinas/hoja_lista.png" id="28_hoja_lista"]
+[ext_resource type="Script" path="res://levels/kit/live/salinas_lista.gd" id="29_salinas_list"]
+[ext_resource type="Script" path="res://levels/kit/live/salinas_tope.gd" id="30_salinas_tope"]
+[ext_resource type="Script" path="res://levels/kit/live/take_sheet.gd" id="31_take_sheet"]
+[ext_resource type="Shader" path="res://shaders/blood_spread.gdshader" id="32_blood_spread"]
+[ext_resource type="Script" path="res://levels/kit/live/blood_spray.gd" id="33_blood_spray"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="34_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/concrete_wall.tres" id="35_concrete_wal"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="36_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="37_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="38_crate"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -118,9 +120,9 @@ size = Vector3(0.03, 0.05, 0.05)
 
 [sub_resource type="MultiMesh" id="MultiMesh_20"]
 transform_format = 1
-instance_count = 4
+instance_count = 8
 mesh = SubResource("BoxMesh_19")
-buffer = PackedFloat32Array(1, 0, 0, 2.115, 0, 1, 0, 0.645, 0, 0, 1, 0.33, 1, 0, 0, 2.115, 0, 1, 0, 0.645, 0, 0, 1, 0.45, 1, 0, 0, 2.115, 0, 1, 0, 0.645, 0, 0, 1, 2.05, 1, 0, 0, 2.115, 0, 1, 0, 0.645, 0, 0, 1, 2.17)
+buffer = PackedFloat32Array(1, 0, 0, 2.115, 0, 1, 0, 0.86, 0, 0, 1, 0.38, 1, 0, 0, 2.115, 0, 1, 0, 0.86, 0, 0, 1, 0.52, 1, 0, 0, 2.115, 0, 1, 0, 0.86, 0, 0, 1, 1.98, 1, 0, 0, 2.115, 0, 1, 0, 0.86, 0, 0, 1, 2.12, 1, 0, 0, 2.115, 0, 1, 0, 1, 0, 0, 1, 0.38, 1, 0, 0, 2.115, 0, 1, 0, 1, 0, 0, 1, 0.52, 1, 0, 0, 2.115, 0, 1, 0, 1, 0, 0, 1, 1.98, 1, 0, 0, 2.115, 0, 1, 0, 1, 0, 0, 1, 2.12)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21"]
 albedo_color = Color(0.13, 0.125, 0.12, 1)
@@ -141,83 +143,80 @@ instance_count = 16
 mesh = SubResource("BoxMesh_23")
 buffer = PackedFloat32Array(1, 0, 0, 0.7, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 0.7, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 1.65, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 1.65, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 2.6, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 2.6, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 3.55, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 3.55, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 4.5, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 4.5, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 5.45, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 5.45, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 6.4, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 6.4, 0, 1, 0, 2.12, 0, 0, 1, 1.2, 1, 0, 0, 7.35, 0, 1, 0, 2.12, 0, 0, 1, -1.2, 1, 0, 0, 7.35, 0, 1, 0, 2.12, 0, 0, 1, 1.2)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_25"]
-top_radius = 0.075
-bottom_radius = 0.075
-height = 0.24
-radial_segments = 20
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.03, 1.7, 0.03)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_26"]
-top_radius = 0.17
-bottom_radius = 0.17
-height = 0.05
-radial_segments = 28
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.03, 1.7, 0.03)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_27"]
-top_radius = 0.075
-bottom_radius = 0.075
-height = 0.24
-radial_segments = 20
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.03, 0.03, 0.33)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_28"]
-top_radius = 0.17
-bottom_radius = 0.17
-height = 0.05
-radial_segments = 28
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.03, 0.03, 0.33)
 
 [sub_resource type="BoxMesh" id="BoxMesh_29"]
-size = Vector3(0.1, 0.12, 0.08)
+size = Vector3(0.03, 0.03, 0.33)
 
 [sub_resource type="BoxMesh" id="BoxMesh_30"]
-size = Vector3(0.03, 1.7, 0.03)
+size = Vector3(0.03, 0.03, 0.33)
 
 [sub_resource type="BoxMesh" id="BoxMesh_31"]
-size = Vector3(0.03, 1.7, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_32"]
 size = Vector3(0.03, 0.03, 0.33)
 
-[sub_resource type="BoxMesh" id="BoxMesh_33"]
-size = Vector3(0.03, 0.03, 0.33)
-
-[sub_resource type="BoxMesh" id="BoxMesh_34"]
-size = Vector3(0.03, 0.03, 0.33)
-
-[sub_resource type="BoxMesh" id="BoxMesh_35"]
-size = Vector3(0.03, 0.03, 0.33)
-
-[sub_resource type="BoxMesh" id="BoxMesh_36"]
-size = Vector3(0.03, 0.03, 0.33)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_37"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_32"]
 top_radius = 0.06
 bottom_radius = 0.06
 height = 1.1
 radial_segments = 10
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_38"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_33"]
 top_radius = 0.42
 bottom_radius = 0.42
 height = 0.11
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_39"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_34"]
 top_radius = 0.37
 bottom_radius = 0.37
 height = 0.12
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_40"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_35"]
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.17
 radial_segments = 16
 
-[sub_resource type="BoxMesh" id="BoxMesh_41"]
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_42"]
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
 size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_40"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.11
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_41"]
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.12
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_42"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.17
+radial_segments = 16
 
 [sub_resource type="BoxMesh" id="BoxMesh_43"]
 size = Vector3(0.7, 0.055, 0.02)
@@ -225,65 +224,65 @@ size = Vector3(0.7, 0.055, 0.02)
 [sub_resource type="BoxMesh" id="BoxMesh_44"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_45"]
-top_radius = 0.42
-bottom_radius = 0.42
-height = 0.11
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_46"]
-top_radius = 0.37
-bottom_radius = 0.37
-height = 0.12
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+size = Vector3(0.7, 0.055, 0.02)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_47"]
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.17
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="BoxMesh_48"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_49"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_50"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_51"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_52"]
 top_radius = 0.06
 bottom_radius = 0.06
 height = 1.1
 radial_segments = 10
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_53"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_48"]
 top_radius = 0.42
 bottom_radius = 0.42
 height = 0.11
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_54"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_49"]
 top_radius = 0.37
 bottom_radius = 0.37
 height = 0.12
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_55"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_50"]
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.17
 radial_segments = 16
 
-[sub_resource type="BoxMesh" id="BoxMesh_56"]
+[sub_resource type="BoxMesh" id="BoxMesh_51"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_57"]
+[sub_resource type="BoxMesh" id="BoxMesh_52"]
 size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_53"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_54"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_55"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.11
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_56"]
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.12
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_57"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.17
+radial_segments = 16
 
 [sub_resource type="BoxMesh" id="BoxMesh_58"]
 size = Vector3(0.7, 0.055, 0.02)
@@ -291,65 +290,65 @@ size = Vector3(0.7, 0.055, 0.02)
 [sub_resource type="BoxMesh" id="BoxMesh_59"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_60"]
-top_radius = 0.42
-bottom_radius = 0.42
-height = 0.11
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_60"]
+size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_61"]
-top_radius = 0.37
-bottom_radius = 0.37
-height = 0.12
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_61"]
+size = Vector3(0.7, 0.055, 0.02)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_62"]
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.17
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="BoxMesh_63"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_64"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_65"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_66"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_67"]
 top_radius = 0.06
 bottom_radius = 0.06
 height = 1.1
 radial_segments = 10
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_68"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_63"]
 top_radius = 0.42
 bottom_radius = 0.42
 height = 0.11
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_69"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_64"]
 top_radius = 0.37
 bottom_radius = 0.37
 height = 0.12
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_70"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_65"]
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.17
 radial_segments = 16
 
-[sub_resource type="BoxMesh" id="BoxMesh_71"]
+[sub_resource type="BoxMesh" id="BoxMesh_66"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_72"]
+[sub_resource type="BoxMesh" id="BoxMesh_67"]
 size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_68"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_69"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_70"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.11
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_71"]
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.12
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_72"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.17
+radial_segments = 16
 
 [sub_resource type="BoxMesh" id="BoxMesh_73"]
 size = Vector3(0.7, 0.055, 0.02)
@@ -357,65 +356,65 @@ size = Vector3(0.7, 0.055, 0.02)
 [sub_resource type="BoxMesh" id="BoxMesh_74"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_75"]
-top_radius = 0.42
-bottom_radius = 0.42
-height = 0.11
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_75"]
+size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_76"]
-top_radius = 0.37
-bottom_radius = 0.37
-height = 0.12
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_76"]
+size = Vector3(0.7, 0.055, 0.02)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_77"]
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.17
-radial_segments = 16
-
-[sub_resource type="BoxMesh" id="BoxMesh_78"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_79"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_80"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_81"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_82"]
 top_radius = 0.06
 bottom_radius = 0.06
 height = 1.1
 radial_segments = 10
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_83"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_78"]
 top_radius = 0.42
 bottom_radius = 0.42
 height = 0.11
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_84"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_79"]
 top_radius = 0.37
 bottom_radius = 0.37
 height = 0.12
 radial_segments = 36
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_85"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_80"]
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.17
 radial_segments = 16
 
-[sub_resource type="BoxMesh" id="BoxMesh_86"]
+[sub_resource type="BoxMesh" id="BoxMesh_81"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_87"]
+[sub_resource type="BoxMesh" id="BoxMesh_82"]
 size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_83"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84"]
+size = Vector3(0.7, 0.055, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_85"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.11
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_86"]
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.12
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.17
+radial_segments = 16
 
 [sub_resource type="BoxMesh" id="BoxMesh_88"]
 size = Vector3(0.7, 0.055, 0.02)
@@ -423,189 +422,348 @@ size = Vector3(0.7, 0.055, 0.02)
 [sub_resource type="BoxMesh" id="BoxMesh_89"]
 size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_90"]
-top_radius = 0.42
-bottom_radius = 0.42
-height = 0.11
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_90"]
+size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_91"]
-top_radius = 0.37
-bottom_radius = 0.37
-height = 0.12
-radial_segments = 36
+[sub_resource type="BoxMesh" id="BoxMesh_91"]
+size = Vector3(0.7, 0.055, 0.02)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_92"]
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.17
-radial_segments = 16
+[sub_resource type="BoxMesh" id="BoxMesh_92"]
+size = Vector3(2.3, 0.16, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_93"]
-size = Vector3(0.7, 0.055, 0.02)
+size = Vector3(2.3, 0.16, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_94"]
-size = Vector3(0.7, 0.055, 0.02)
+size = Vector3(2.3, 0.16, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_95"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_96"]
-size = Vector3(0.7, 0.055, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_97"]
 size = Vector3(2.3, 0.16, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_96"]
+albedo_color = Color(0.2, 0.022, 0.018, 1)
+roughness = 0.8
+metallic = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_97"]
+albedo_color = Color(0.33, 0.31, 0.27, 1)
+roughness = 0.8
+metallic = 0.1
 
 [sub_resource type="BoxMesh" id="BoxMesh_98"]
-size = Vector3(2.3, 0.16, 0.08)
+size = Vector3(0.003, 0.2, 0.235)
 
 [sub_resource type="BoxMesh" id="BoxMesh_99"]
-size = Vector3(2.3, 0.16, 0.08)
+size = Vector3(0.003, 0.2, 0.235)
 
 [sub_resource type="BoxMesh" id="BoxMesh_100"]
-size = Vector3(2.3, 0.16, 0.08)
+size = Vector3(0.003, 0.2, 0.235)
 
-[sub_resource type="PrismMesh" id="PrismMesh_101"]
+[sub_resource type="BoxMesh" id="BoxMesh_101"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_102"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_103"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_104"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_105"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_106"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_107"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_108"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_109"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_110"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_111"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_112"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_113"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_114"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="BoxMesh" id="BoxMesh_115"]
+size = Vector3(0.003, 0.2, 0.235)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_116"]
+albedo_color = Color(0.42, 0.39, 0.35, 1)
+metallic = 0.6
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_117"]
+albedo_color = Color(0.33, 0.045, 0.03, 1)
+roughness = 0.7
+metallic = 0.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_118"]
 left_to_right = 0.0
-size = Vector3(0.30, 0.17, 0.13)
+size = Vector3(0.30, 0.26, 0.12)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_102"]
+[sub_resource type="BoxMesh" id="BoxMesh_119"]
+size = Vector3(0.09, 0.035, 0.3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_120"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.22
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="BoxMesh_121"]
+size = Vector3(0.34, 0.05, 0.26)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_122"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 3.32
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_123"]
+size = Vector3(0.42, 0.05, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_124"]
+size = Vector3(0.05, 0.03, 0.98)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_125"]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.018
+radial_segments = 40
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_126"]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.018
+radial_segments = 40
+
+[sub_resource type="BoxMesh" id="BoxMesh_127"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_128"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_129"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_130"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_131"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_132"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_133"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_134"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_135"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_136"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_137"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_138"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_139"]
+size = Vector3(0.1, 0.03, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_140"]
+size = Vector3(0.024, 0.86, 0.055)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_141"]
+top_radius = 0.0115
+bottom_radius = 0.0115
+height = 0.1
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_142"]
+top_radius = 0.0135
+bottom_radius = 0.0135
+height = 0.19
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_143"]
+radius = 0.020
+height = 0.040
+
+[sub_resource type="BoxMesh" id="BoxMesh_144"]
+size = Vector3(0.014, 0.15, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_145"]
+size = Vector3(0.02, 0.05, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_146"]
+top_radius = 0.0045
+bottom_radius = 0.0045
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_147"]
+size = Vector3(0.05, 0.05, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_148"]
 albedo_color = Color(0.1, 0.13, 0.11, 1)
 metallic = 0.4
 roughness = 0.5
 cull_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_103"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_149"]
 albedo_color = Color(1, 0.86, 0.62, 1)
 emission_enabled = true
 emission = Color(1, 0.8, 0.52, 1)
 emission_energy_multiplier = 5.0
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_104"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_150"]
 top_radius = 0.012
 bottom_radius = 0.012
 height = 2.1
 radial_segments = 6
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_105"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_151"]
 top_radius = 0.05
 bottom_radius = 0.27
 height = 0.2
 radial_segments = 24
 cap_bottom = false
 
-[sub_resource type="SphereMesh" id="SphereMesh_106"]
+[sub_resource type="SphereMesh" id="SphereMesh_152"]
 radius = 0.055
 height = 0.11
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_107"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_153"]
 albedo_color = Color(0.07, 0.06, 0.055, 1)
 roughness = 0.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_108"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_154"]
 albedo_color = Color(0.6, 0.58, 0.52, 1)
-albedo_texture = ExtResource("17_hoja_limpia")
+albedo_texture = ExtResource("18_hoja_limpia")
 roughness = 0.95
 cull_mode = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_109"]
+[sub_resource type="BoxMesh" id="BoxMesh_155"]
 size = Vector3(0.166, 0.01, 0.118)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_110"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_156"]
 size = Vector2(0.110, 0.152)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_111"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_157"]
 albedo_color = Color(0.6, 0.58, 0.52, 1)
-albedo_texture = ExtResource("26_hoja_lista")
+albedo_texture = ExtResource("28_hoja_lista")
 roughness = 0.95
 cull_mode = 2
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_112"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_158"]
 size = Vector2(0.110, 0.152)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_113"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_159"]
 top_radius = 0.0036
 bottom_radius = 0.0036
 height = 0.12
 radial_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_114"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_160"]
 albedo_color = Color(0.4, 0.27, 0.06, 1)
 roughness = 0.5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_115"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_161"]
 render_priority = 1
-shader = ExtResource("30_blood_spread")
+shader = ExtResource("32_blood_spread")
 shader_parameter/progress = 0.0
 shader_parameter/origin = Vector2(0.5, 0.0)
 shader_parameter/size_m = Vector2(1.3, 0.25)
 shader_parameter/run = 0
 shader_parameter/reach_m = 0.52
 
-[sub_resource type="QuadMesh" id="QuadMesh_116"]
+[sub_resource type="QuadMesh" id="QuadMesh_162"]
 size = Vector2(1.3, 0.25)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_117"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_163"]
 render_priority = 1
-shader = ExtResource("30_blood_spread")
+shader = ExtResource("32_blood_spread")
 shader_parameter/progress = 0.0
 shader_parameter/origin = Vector2(0.5, 0.0)
-shader_parameter/size_m = Vector2(1.2, 0.29)
+shader_parameter/size_m = Vector2(1.2, 0.26)
 shader_parameter/run = 1
 shader_parameter/reach_m = 0.42
 
-[sub_resource type="QuadMesh" id="QuadMesh_118"]
-size = Vector2(1.2, 0.29)
+[sub_resource type="QuadMesh" id="QuadMesh_164"]
+size = Vector2(1.2, 0.26)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_119"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_165"]
 render_priority = 1
-shader = ExtResource("30_blood_spread")
+shader = ExtResource("32_blood_spread")
 shader_parameter/progress = 0.0
 shader_parameter/origin = Vector2(0.5, 0.35)
 shader_parameter/size_m = Vector2(1.6, 1.1)
 shader_parameter/run = 0
 shader_parameter/reach_m = 0.62
 
-[sub_resource type="QuadMesh" id="QuadMesh_120"]
+[sub_resource type="QuadMesh" id="QuadMesh_166"]
 size = Vector2(1.6, 1.1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_121"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_167"]
 render_priority = 1
-shader = ExtResource("30_blood_spread")
+shader = ExtResource("32_blood_spread")
 shader_parameter/progress = 0.0
 shader_parameter/origin = Vector2(0.5, 0.0)
 shader_parameter/size_m = Vector2(1.2, 0.26)
 shader_parameter/run = 1
 shader_parameter/reach_m = 0.45
 
-[sub_resource type="QuadMesh" id="QuadMesh_122"]
+[sub_resource type="QuadMesh" id="QuadMesh_168"]
 size = Vector2(1.2, 0.26)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_123"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_169"]
 render_priority = 1
-shader = ExtResource("30_blood_spread")
+shader = ExtResource("32_blood_spread")
 shader_parameter/progress = 0.0
 shader_parameter/origin = Vector2(0.5, 0.5)
 shader_parameter/size_m = Vector2(1.5, 1.0)
 shader_parameter/run = 0
 shader_parameter/reach_m = 0.6
 
-[sub_resource type="QuadMesh" id="QuadMesh_124"]
+[sub_resource type="QuadMesh" id="QuadMesh_170"]
 size = Vector2(1.5, 1.0)
 
-[sub_resource type="SphereMesh" id="SphereMesh_125"]
+[sub_resource type="SphereMesh" id="SphereMesh_171"]
 radius = 0.5
 height = 1.0
 radial_segments = 8
 rings = 4
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_126"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_172"]
 size = Vector3(8, 6, 5.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_127"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_173"]
 size = Vector3(9.6, 2.8, 5.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_128"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_174"]
 size = Vector3(10.5, 2.6, 2.6)
 
 [node name="SalinasShed" type="Node3D"]
@@ -1299,54 +1457,110 @@ reach = 1.3
 
 [node name="Stop" type="Node3D" parent="."]
 
-[node name="StopPost0" type="StaticBody3D" parent="Stop"]
-position = Vector3(2.25, 0.36, 0.39)
+[node name="StopSill" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.2, 0.1, 1.25)
 script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.72, 0.18)
-surface = ExtResource("7_beam_wood")
+size = Vector3(0.44, 0.2, 2.3)
+surface = ExtResource("11_concrete_flo")
+metadata/surface = "concrete"
 cast_shadow = true
 
-[node name="StopBrace0" type="StaticBody3D" parent="Stop"]
-position = Vector3(1.86, 0.3, 0.39)
-rotation = Vector3(0, 0, -0.95)
+[node name="StopPost0_0" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 0.395)
 script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.95, 0.12)
-surface = ExtResource("9_metal")
+size = Vector3(0.15, 0.62, 0.022)
+surface = ExtResource("15_track_steel")
 solid = false
 cast_shadow = true
 
-[node name="StopPost1" type="StaticBody3D" parent="Stop"]
-position = Vector3(2.25, 0.36, 2.11)
+[node name="StopPost0_1" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 0.505)
 script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.72, 0.18)
-surface = ExtResource("7_beam_wood")
+size = Vector3(0.15, 0.62, 0.022)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopWeb0" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 0.45)
+script = ExtResource("2_kit_block")
+size = Vector3(0.022, 0.62, 0.11)
+surface = ExtResource("15_track_steel")
+cast_shadow = true
+
+[node name="StopBrace0" type="StaticBody3D" parent="Stop"]
+position = Vector3(1.86, 0.45, 0.45)
+rotation = Vector3(0, 0, -0.72)
+script = ExtResource("2_kit_block")
+size = Vector3(0.11, 1.1, 0.12)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopFoot0" type="StaticBody3D" parent="Stop"]
+position = Vector3(1.47, 0.045, 0.45)
+script = ExtResource("2_kit_block")
+size = Vector3(0.36, 0.09, 0.3)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopPost1_0" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 1.995)
+script = ExtResource("2_kit_block")
+size = Vector3(0.15, 0.62, 0.022)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopPost1_1" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 2.105)
+script = ExtResource("2_kit_block")
+size = Vector3(0.15, 0.62, 0.022)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopWeb1" type="StaticBody3D" parent="Stop"]
+position = Vector3(2.25, 0.5, 2.05)
+script = ExtResource("2_kit_block")
+size = Vector3(0.022, 0.62, 0.11)
+surface = ExtResource("15_track_steel")
 cast_shadow = true
 
 [node name="StopBrace1" type="StaticBody3D" parent="Stop"]
-position = Vector3(1.86, 0.3, 2.11)
-rotation = Vector3(0, 0, -0.95)
+position = Vector3(1.86, 0.45, 2.05)
+rotation = Vector3(0, 0, -0.72)
 script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.95, 0.12)
-surface = ExtResource("9_metal")
+size = Vector3(0.11, 1.1, 0.12)
+surface = ExtResource("15_track_steel")
+solid = false
+cast_shadow = true
+
+[node name="StopFoot1" type="StaticBody3D" parent="Stop"]
+position = Vector3(1.47, 0.045, 2.05)
+script = ExtResource("2_kit_block")
+size = Vector3(0.36, 0.09, 0.3)
+surface = ExtResource("15_track_steel")
 solid = false
 cast_shadow = true
 
 [node name="StopBeam" type="StaticBody3D" parent="Stop"]
-position = Vector3(2.25, 0.645, 1.25)
+position = Vector3(2.25, 0.93, 1.25)
 script = ExtResource("2_kit_block")
-size = Vector3(0.26, 0.3, 2.25)
-surface = ExtResource("7_beam_wood")
+size = Vector3(0.26, 0.26, 2.25)
+surface = ExtResource("15_track_steel")
 cast_shadow = true
 
 [node name="StopBolts" type="MultiMeshInstance3D" parent="Stop"]
 multimesh = SubResource("MultiMesh_20")
-material_override = ExtResource("9_metal")
+material_override = ExtResource("15_track_steel")
 
 [node name="SalinasFlow" type="Node3D" parent="."]
-script = ExtResource("15_salinas_flow")
+script = ExtResource("16_salinas_flow")
 
 [node name="Wagon" type="Node3D" parent="SalinasFlow"]
-position = Vector3(4.62, 0, 1.25)
+position = Vector3(6.82, 0, 1.25)
 
 [node name="Frame" type="StaticBody3D" parent="SalinasFlow/Wagon"]
 position = Vector3(4.2, 0.93, 0)
@@ -1359,7 +1573,7 @@ cast_shadow = true
 position = Vector3(4.28, 2.12, 0)
 script = ExtResource("2_kit_block")
 size = Vector3(8.28, 2.12, 2.36)
-surface = ExtResource("16_wagon_oxide")
+surface = ExtResource("17_wagon_oxide")
 cast_shadow = true
 
 [node name="Roof" type="StaticBody3D" parent="SalinasFlow/Wagon"]
@@ -1462,68 +1676,39 @@ surface = ExtResource("6_planks")
 solid = false
 cast_shadow = true
 
-[node name="BufferRod0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.1, 0.95, -0.76)
-rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("CylinderMesh_25")
-material_override = SubResource("StandardMaterial3D_21")
-
-[node name="BufferHead0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.235, 0.95, -0.76)
-rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("CylinderMesh_26")
-material_override = ExtResource("5_shed_iron")
-
-[node name="BufferRod1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.1, 0.95, 0.76)
-rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("CylinderMesh_27")
-material_override = SubResource("StandardMaterial3D_21")
-
-[node name="BufferHead1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.235, 0.95, 0.76)
-rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("CylinderMesh_28")
-material_override = ExtResource("5_shed_iron")
-
-[node name="Hook" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.02, 0.93, 0)
-mesh = SubResource("BoxMesh_29")
-material_override = SubResource("StandardMaterial3D_21")
-
 [node name="Ladder0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 1.95, 0.72)
-mesh = SubResource("BoxMesh_30")
+mesh = SubResource("BoxMesh_25")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Ladder1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 1.95, 1.05)
-mesh = SubResource("BoxMesh_31")
+mesh = SubResource("BoxMesh_26")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Rung0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 1.25, 0.885)
-mesh = SubResource("BoxMesh_32")
+mesh = SubResource("BoxMesh_27")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Rung1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 1.6, 0.885)
-mesh = SubResource("BoxMesh_33")
+mesh = SubResource("BoxMesh_28")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Rung2" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 1.95, 0.885)
-mesh = SubResource("BoxMesh_34")
+mesh = SubResource("BoxMesh_29")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Rung3" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 2.3, 0.885)
-mesh = SubResource("BoxMesh_35")
+mesh = SubResource("BoxMesh_30")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Rung4" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(-0.01, 2.65, 0.885)
-mesh = SubResource("BoxMesh_36")
+mesh = SubResource("BoxMesh_31")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Number" type="Label3D" parent="SalinasFlow/Wagon"]
@@ -1544,98 +1729,98 @@ position = Vector3(1.25, 0.57, 0)
 [node name="Bar" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_37")
+mesh = SubResource("CylinderMesh_32")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Tread0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_38")
+mesh = SubResource("CylinderMesh_33")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_39")
+mesh = SubResource("CylinderMesh_34")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_40")
+mesh = SubResource("CylinderMesh_35")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke0_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_41")
+mesh = SubResource("BoxMesh_36")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_42")
+mesh = SubResource("BoxMesh_37")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_43")
+mesh = SubResource("BoxMesh_38")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_44")
+mesh = SubResource("BoxMesh_39")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Tread1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_45")
+mesh = SubResource("CylinderMesh_40")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_46")
+mesh = SubResource("CylinderMesh_41")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_47")
+mesh = SubResource("CylinderMesh_42")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke1_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_48")
+mesh = SubResource("BoxMesh_43")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_49")
+mesh = SubResource("BoxMesh_44")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_50")
+mesh = SubResource("BoxMesh_45")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle0"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_51")
+mesh = SubResource("BoxMesh_46")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
@@ -1645,98 +1830,98 @@ position = Vector3(2.95, 0.57, 0)
 [node name="Bar" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_52")
+mesh = SubResource("CylinderMesh_47")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Tread0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_53")
+mesh = SubResource("CylinderMesh_48")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_54")
+mesh = SubResource("CylinderMesh_49")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_55")
+mesh = SubResource("CylinderMesh_50")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke0_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_56")
+mesh = SubResource("BoxMesh_51")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_57")
+mesh = SubResource("BoxMesh_52")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_58")
+mesh = SubResource("BoxMesh_53")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_59")
+mesh = SubResource("BoxMesh_54")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Tread1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_60")
+mesh = SubResource("CylinderMesh_55")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_61")
+mesh = SubResource("CylinderMesh_56")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_62")
+mesh = SubResource("CylinderMesh_57")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke1_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_63")
+mesh = SubResource("BoxMesh_58")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_64")
+mesh = SubResource("BoxMesh_59")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_65")
+mesh = SubResource("BoxMesh_60")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle1"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_66")
+mesh = SubResource("BoxMesh_61")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
@@ -1746,98 +1931,98 @@ position = Vector3(5.6, 0.57, 0)
 [node name="Bar" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_67")
+mesh = SubResource("CylinderMesh_62")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Tread0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_68")
+mesh = SubResource("CylinderMesh_63")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_69")
+mesh = SubResource("CylinderMesh_64")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_70")
+mesh = SubResource("CylinderMesh_65")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke0_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_71")
+mesh = SubResource("BoxMesh_66")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_72")
+mesh = SubResource("BoxMesh_67")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_73")
+mesh = SubResource("BoxMesh_68")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_74")
+mesh = SubResource("BoxMesh_69")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Tread1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_75")
+mesh = SubResource("CylinderMesh_70")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_76")
+mesh = SubResource("CylinderMesh_71")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_77")
+mesh = SubResource("CylinderMesh_72")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke1_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_78")
+mesh = SubResource("BoxMesh_73")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_79")
+mesh = SubResource("BoxMesh_74")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_80")
+mesh = SubResource("BoxMesh_75")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle2"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_81")
+mesh = SubResource("BoxMesh_76")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
@@ -1847,146 +2032,445 @@ position = Vector3(7.3, 0.57, 0)
 [node name="Bar" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_82")
+mesh = SubResource("CylinderMesh_77")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Tread0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_83")
+mesh = SubResource("CylinderMesh_78")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_84")
+mesh = SubResource("CylinderMesh_79")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_85")
+mesh = SubResource("CylinderMesh_80")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke0_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_86")
+mesh = SubResource("BoxMesh_81")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_87")
+mesh = SubResource("BoxMesh_82")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_88")
+mesh = SubResource("BoxMesh_83")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke0_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, -0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_89")
+mesh = SubResource("BoxMesh_84")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Tread1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.5)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_90")
+mesh = SubResource("CylinderMesh_85")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Face1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.504)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_91")
+mesh = SubResource("CylinderMesh_86")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Hub1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.51)
 rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("CylinderMesh_92")
+mesh = SubResource("CylinderMesh_87")
 material_override = SubResource("StandardMaterial3D_22")
 
 [node name="Spoke1_0" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0)
-mesh = SubResource("BoxMesh_93")
+mesh = SubResource("BoxMesh_88")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_1" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 0.7854)
-mesh = SubResource("BoxMesh_94")
+mesh = SubResource("BoxMesh_89")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_2" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("BoxMesh_95")
+mesh = SubResource("BoxMesh_90")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Spoke1_3" type="MeshInstance3D" parent="SalinasFlow/Wagon/Wheels/Axle3"]
 position = Vector3(0, 0, 0.566)
 rotation = Vector3(0, 0, 2.3562)
-mesh = SubResource("BoxMesh_96")
+mesh = SubResource("BoxMesh_91")
 material_override = SubResource("StandardMaterial3D_22")
 cast_shadow = 0
 
 [node name="Bogie0_0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(2.1, 0.72, -0.66)
-mesh = SubResource("BoxMesh_97")
+mesh = SubResource("BoxMesh_92")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Bogie0_1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(2.1, 0.72, 0.66)
-mesh = SubResource("BoxMesh_98")
+mesh = SubResource("BoxMesh_93")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Bogie1_0" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(6.45, 0.72, -0.66)
-mesh = SubResource("BoxMesh_99")
+mesh = SubResource("BoxMesh_94")
 material_override = SubResource("StandardMaterial3D_21")
 
 [node name="Bogie1_1" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
 position = Vector3(6.45, 0.72, 0.66)
-mesh = SubResource("BoxMesh_100")
+mesh = SubResource("BoxMesh_95")
 material_override = SubResource("StandardMaterial3D_21")
 
-[node name="Wedge" type="MeshInstance3D" parent="SalinasFlow"]
-position = Vector3(5.47, 0.235, 0.75)
+[node name="Stripe0W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 0.27)
+mesh = SubResource("BoxMesh_98")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe0E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 0.27)
+mesh = SubResource("BoxMesh_99")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe1W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 0.515)
+mesh = SubResource("BoxMesh_100")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe1E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 0.515)
+mesh = SubResource("BoxMesh_101")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe2W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 0.76)
+mesh = SubResource("BoxMesh_102")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe2E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 0.76)
+mesh = SubResource("BoxMesh_103")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe3W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 1.005)
+mesh = SubResource("BoxMesh_104")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe3E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 1.005)
+mesh = SubResource("BoxMesh_105")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe4W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 1.25)
+mesh = SubResource("BoxMesh_106")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe4E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 1.25)
+mesh = SubResource("BoxMesh_107")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe5W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 1.495)
+mesh = SubResource("BoxMesh_108")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe5E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 1.495)
+mesh = SubResource("BoxMesh_109")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe6W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 1.74)
+mesh = SubResource("BoxMesh_110")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe6E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 1.74)
+mesh = SubResource("BoxMesh_111")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe7W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 1.985)
+mesh = SubResource("BoxMesh_112")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe7E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 1.985)
+mesh = SubResource("BoxMesh_113")
+material_override = SubResource("StandardMaterial3D_97")
+cast_shadow = 0
+
+[node name="Stripe8W" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.1185, 0.93, 2.23)
+mesh = SubResource("BoxMesh_114")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Stripe8E" type="MeshInstance3D" parent="Stop"]
+position = Vector3(2.3815, 0.93, 2.23)
+mesh = SubResource("BoxMesh_115")
+material_override = SubResource("StandardMaterial3D_96")
+cast_shadow = 0
+
+[node name="Brake" type="Node3D" parent="SalinasFlow"]
+
+[node name="Block" type="Node3D" parent="SalinasFlow/Brake"]
+position = Vector3(7.58, 0.13, 0.53)
+
+[node name="Wedge" type="MeshInstance3D" parent="SalinasFlow/Brake/Block"]
+position = Vector3(0, 0.15, 0.22)
 rotation = Vector3(0, 3.1416, 0)
-mesh = SubResource("PrismMesh_101")
-material_override = ExtResource("7_beam_wood")
+mesh = SubResource("PrismMesh_118")
+material_override = SubResource("StandardMaterial3D_117")
+
+[node name="Arm" type="MeshInstance3D" parent="SalinasFlow/Brake/Block"]
+position = Vector3(0.02, 0.03, 0.1)
+mesh = SubResource("BoxMesh_119")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Hinge" type="MeshInstance3D" parent="SalinasFlow/Brake/Block"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_120")
+material_override = SubResource("StandardMaterial3D_22")
+
+[node name="Bed" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(7.58, 0.08, 0.53)
+mesh = SubResource("BoxMesh_121")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Shaft" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(9.24, 0.13, 0.43)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_122")
+material_override = SubResource("StandardMaterial3D_21")
+cast_shadow = 0
+
+[node name="Base" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.025, -0.55)
+mesh = SubResource("BoxMesh_123")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Link" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.99, 0.1, -0.06)
+mesh = SubResource("BoxMesh_124")
+material_override = SubResource("StandardMaterial3D_21")
+cast_shadow = 0
+
+[node name="Quadrant0" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.855, 0.06, -0.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_125")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Quadrant1" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.945, 0.06, -0.55)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_126")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Tooth0" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3142, -0.7788)
+rotation = Vector3(-0.733, 0, 0)
+mesh = SubResource("BoxMesh_127")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth1" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3401, -0.7462)
+rotation = Vector3(-0.6109, 0, 0)
+mesh = SubResource("BoxMesh_128")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth2" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.362, -0.7106)
+rotation = Vector3(-0.4887, 0, 0)
+mesh = SubResource("BoxMesh_129")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth3" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3793, -0.6726)
+rotation = Vector3(-0.3665, 0, 0)
+mesh = SubResource("BoxMesh_130")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth4" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3918, -0.6327)
+rotation = Vector3(-0.2443, 0, 0)
+mesh = SubResource("BoxMesh_131")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth5" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3995, -0.5917)
+rotation = Vector3(-0.1222, 0, 0)
+mesh = SubResource("BoxMesh_132")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth6" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.402, -0.55)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BoxMesh_133")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth7" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3995, -0.5083)
+rotation = Vector3(0.1222, 0, 0)
+mesh = SubResource("BoxMesh_134")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth8" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3918, -0.4673)
+rotation = Vector3(0.2443, 0, 0)
+mesh = SubResource("BoxMesh_135")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth9" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3793, -0.4274)
+rotation = Vector3(0.3665, 0, 0)
+mesh = SubResource("BoxMesh_136")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth10" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.362, -0.3894)
+rotation = Vector3(0.4887, 0, 0)
+mesh = SubResource("BoxMesh_137")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth11" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3401, -0.3538)
+rotation = Vector3(0.6109, 0, 0)
+mesh = SubResource("BoxMesh_138")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Tooth12" type="MeshInstance3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.3142, -0.3212)
+rotation = Vector3(0.733, 0, 0)
+mesh = SubResource("BoxMesh_139")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Lever" type="Node3D" parent="SalinasFlow/Brake"]
+position = Vector3(10.9, 0.06, -0.55)
+
+[node name="Bar" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 0.43, 0)
+mesh = SubResource("BoxMesh_140")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Neck" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("CylinderMesh_141")
+material_override = SubResource("StandardMaterial3D_22")
+
+[node name="Grip" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 1.02, 0)
+mesh = SubResource("CylinderMesh_142")
+material_override = SubResource("StandardMaterial3D_116")
+
+[node name="Knob" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 1.125, 0)
+mesh = SubResource("SphereMesh_143")
+material_override = SubResource("StandardMaterial3D_116")
+
+[node name="Latch" type="Node3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 0.86, 0.03)
+
+[node name="Trigger" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever/Latch"]
+position = Vector3(0, 0.095, 0.022)
+rotation = Vector3(0.1, 0, 0)
+mesh = SubResource("BoxMesh_144")
+material_override = SubResource("StandardMaterial3D_22")
+
+[node name="Pin" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever/Latch"]
+position = Vector3(0, 0, 0.004)
+mesh = SubResource("BoxMesh_145")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="LatchRod" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 0.6, 0.036)
+mesh = SubResource("CylinderMesh_146")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
+
+[node name="Pawl" type="MeshInstance3D" parent="SalinasFlow/Brake/Lever"]
+position = Vector3(0, 0.37, 0.03)
+mesh = SubResource("BoxMesh_147")
+material_override = SubResource("StandardMaterial3D_22")
+cast_shadow = 0
 
 [node name="Lamp" type="Node3D" parent="SalinasFlow"]
 position = Vector3(2.05, 5.3, 1.05)
 
 [node name="Cord" type="MeshInstance3D" parent="SalinasFlow/Lamp"]
 position = Vector3(0, -1.05, 0)
-mesh = SubResource("CylinderMesh_104")
+mesh = SubResource("CylinderMesh_150")
 material_override = SubResource("StandardMaterial3D_21")
 cast_shadow = 0
 
 [node name="Shade" type="MeshInstance3D" parent="SalinasFlow/Lamp"]
 position = Vector3(0, -2.16, 0)
-mesh = SubResource("CylinderMesh_105")
-material_override = SubResource("StandardMaterial3D_102")
+mesh = SubResource("CylinderMesh_151")
+material_override = SubResource("StandardMaterial3D_148")
 cast_shadow = 0
 
 [node name="Bulb" type="MeshInstance3D" parent="SalinasFlow/Lamp"]
 position = Vector3(0, -2.22, 0)
-mesh = SubResource("SphereMesh_106")
-material_override = SubResource("StandardMaterial3D_103")
+mesh = SubResource("SphereMesh_152")
+material_override = SubResource("StandardMaterial3D_149")
 cast_shadow = 0
 
 [node name="Cone" type="SpotLight3D" parent="SalinasFlow/Lamp"]
@@ -1999,8 +2483,8 @@ spot_angle = 61.0
 spot_angle_attenuation = 0.7
 spot_attenuation = 1.1
 shadow_enabled = true
-shadow_bias = 0.05
-shadow_normal_bias = 2.0
+shadow_bias = 0.12
+shadow_normal_bias = 3.0
 shadow_blur = 2.0
 
 [node name="Bounce" type="OmniLight3D" parent="SalinasFlow"]
@@ -2035,27 +2519,27 @@ light_energy = 0.7
 omni_range = 7
 
 [node name="Notebook" type="MeshInstance3D" parent="SalinasFlow"]
-position = Vector3(2.25, 0.805, 1.28)
-mesh = SubResource("BoxMesh_109")
-material_override = SubResource("StandardMaterial3D_107")
+position = Vector3(2.25, 1.065, 1.28)
+mesh = SubResource("BoxMesh_155")
+material_override = SubResource("StandardMaterial3D_153")
 
 [node name="Pages" type="MeshInstance3D" parent="SalinasFlow"]
-position = Vector3(2.25, 0.8112, 1.28)
+position = Vector3(2.25, 1.0712, 1.28)
 rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("PlaneMesh_110")
-material_override = SubResource("StandardMaterial3D_108")
+mesh = SubResource("PlaneMesh_156")
+material_override = SubResource("StandardMaterial3D_154")
 cast_shadow = 0
 
 [node name="Cast" type="Node3D" parent="SalinasFlow"]
-script = ExtResource("18_live_cast")
-clips = Dictionary[StringName, Animation]({&"salinas_lista": ExtResource("19_salinas_list"), &"salinas_tope": ExtResource("20_salinas_tope"), &"piernas_tope": ExtResource("21_piernas_tope"), &"isabella_lista": ExtResource("22_isabella_lis"), &"isabella_tope": ExtResource("23_isabella_top"), &"objetos_lista": ExtResource("24_objetos_list"), &"objetos_tope": ExtResource("25_objetos_tope")})
+script = ExtResource("19_live_cast")
+clips = Dictionary[StringName, Animation]({&"salinas_lista": ExtResource("20_salinas_list"), &"salinas_tope": ExtResource("21_salinas_tope"), &"piernas_tope": ExtResource("22_piernas_tope"), &"isabella_lista": ExtResource("23_isabella_lis"), &"isabella_tope": ExtResource("24_isabella_top"), &"vieja_tope": ExtResource("25_vieja_tope"), &"objetos_lista": ExtResource("26_objetos_list"), &"objetos_tope": ExtResource("27_objetos_tope")})
 
 [node name="Sheet" type="Node3D" parent="SalinasFlow/Cast"]
 
 [node name="Paper" type="MeshInstance3D" parent="SalinasFlow/Cast/Sheet"]
 position = Vector3(0, 0.002, 0.076)
-mesh = SubResource("PlaneMesh_112")
-material_override = SubResource("StandardMaterial3D_111")
+mesh = SubResource("PlaneMesh_158")
+material_override = SubResource("StandardMaterial3D_157")
 cast_shadow = 0
 
 [node name="Pencil" type="Node3D" parent="SalinasFlow/Cast"]
@@ -2063,77 +2547,77 @@ cast_shadow = 0
 [node name="Wood" type="MeshInstance3D" parent="SalinasFlow/Cast/Pencil"]
 position = Vector3(0.06, 0, 0)
 rotation = Vector3(0, 0, 1.5708)
-mesh = SubResource("CylinderMesh_113")
-material_override = SubResource("StandardMaterial3D_114")
+mesh = SubResource("CylinderMesh_159")
+material_override = SubResource("StandardMaterial3D_160")
 cast_shadow = 0
 
 [node name="Lista" type="Node3D" parent="SalinasFlow"]
-script = ExtResource("27_salinas_list")
+script = ExtResource("29_salinas_list")
 
 [node name="Tope" type="Node3D" parent="SalinasFlow"]
-script = ExtResource("28_salinas_tope")
+script = ExtResource("30_salinas_tope")
 
 [node name="TakeSheet" type="Node3D" parent="SalinasFlow"]
 position = Vector3(1.75, 0, 1.25)
-script = ExtResource("29_take_sheet")
+script = ExtResource("31_take_sheet")
 prompt = "TOMAR LA HOJA"
 reach = 1.6
 
 [node name="Blood" type="Node3D" parent="SalinasFlow"]
 
 [node name="BeamTop" type="MeshInstance3D" parent="SalinasFlow/Blood"]
-position = Vector3(2.25, 0.8035, 1.17)
+position = Vector3(2.25, 1.0635, 0.88)
 rotation = Vector3(-1.5708, 1.5708, 0)
-mesh = SubResource("QuadMesh_116")
-material_override = SubResource("ShaderMaterial_115")
+mesh = SubResource("QuadMesh_162")
+material_override = SubResource("ShaderMaterial_161")
 cast_shadow = 0
 metadata/speed = 1
 
 [node name="BeamFace" type="MeshInstance3D" parent="SalinasFlow/Blood"]
-position = Vector3(2.1175, 0.65, 1.17)
+position = Vector3(2.1155, 0.93, 0.88)
 rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("QuadMesh_118")
-material_override = SubResource("ShaderMaterial_117")
+mesh = SubResource("QuadMesh_164")
+material_override = SubResource("ShaderMaterial_163")
 cast_shadow = 0
 metadata/speed = 1
 
 [node name="Ground" type="MeshInstance3D" parent="SalinasFlow/Blood"]
-position = Vector3(1.95, 0.055, 1.17)
+position = Vector3(1.8, 0.022, 0.88)
 rotation = Vector3(-1.5708, 1.5708, 0)
-mesh = SubResource("QuadMesh_120")
-material_override = SubResource("ShaderMaterial_119")
+mesh = SubResource("QuadMesh_166")
+material_override = SubResource("ShaderMaterial_165")
 cast_shadow = 0
 metadata/speed = 1
 
 [node name="WagonFace" type="MeshInstance3D" parent="SalinasFlow/Wagon"]
-position = Vector3(-0.006, 0.93, -0.08)
+position = Vector3(-0.006, 0.93, -0.37)
 rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("QuadMesh_122")
-material_override = SubResource("ShaderMaterial_121")
+mesh = SubResource("QuadMesh_168")
+material_override = SubResource("ShaderMaterial_167")
 cast_shadow = 0
 metadata/speed = 1.6
 
 [node name="Rails" type="MeshInstance3D" parent="SalinasFlow/Blood"]
-position = Vector3(2.85, 0.085, 1.2)
+position = Vector3(2.85, 0.085, 0.92)
 rotation = Vector3(-1.5708, 1.5708, 0)
-mesh = SubResource("QuadMesh_124")
-material_override = SubResource("ShaderMaterial_123")
+mesh = SubResource("QuadMesh_170")
+material_override = SubResource("ShaderMaterial_169")
 cast_shadow = 0
 metadata/speed = 1.3
 
 [node name="Spray" type="MultiMeshInstance3D" parent="SalinasFlow"]
-position = Vector3(2.36, 0.92, 1.25)
-script = ExtResource("31_blood_spray")
-drop = SubResource("SphereMesh_125")
+position = Vector3(2.36, 1.04, 0.86)
+script = ExtResource("33_blood_spray")
+drop = SubResource("SphereMesh_171")
 
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="West" type="Area3D" parent="Cameras"]
 position = Vector3(-5, 3, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/West"]
-shape = SubResource("BoxShape3D_126")
+shape = SubResource("BoxShape3D_172")
 
 [node name="Camera" type="Camera3D" parent="Cameras/West"]
 position = Vector3(4.2, 0.6, 2.4)
@@ -2144,10 +2628,10 @@ far = 30.0
 
 [node name="East" type="Area3D" parent="Cameras"]
 position = Vector3(3.5, 1.4, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/East"]
-shape = SubResource("BoxShape3D_127")
+shape = SubResource("BoxShape3D_173")
 
 [node name="Camera" type="Camera3D" parent="Cameras/East"]
 position = Vector3(-5.4, 1.9, 2.3)
@@ -2158,11 +2642,11 @@ far = 30.0
 
 [node name="Loft" type="Area3D" parent="Cameras"]
 position = Vector3(3, 4.3, -1.6)
-script = ExtResource("32_camera_zone")
+script = ExtResource("34_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Loft"]
-shape = SubResource("BoxShape3D_128")
+shape = SubResource("BoxShape3D_174")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Loft"]
 position = Vector3(-4.6, 1.1, 3.8)
@@ -2185,32 +2669,32 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("34_extinguisher")]
+[node name="Extinguisher" parent="Detail" instance=ExtResource("36_extinguisher")]
 position = Vector3(-8.2, 0.35, 2.5)
 rotation = Vector3(0, 3.1416, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("35_shelf_unit")]
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("37_shelf_unit")]
 position = Vector3(-7.0796, 0, 2.15)
 rotation = Vector3(0, 3.2742, 0)
 
-[node name="SetCrate0" parent="Props" instance=ExtResource("36_crate")]
+[node name="SetCrate0" parent="Props" instance=ExtResource("38_crate")]
 position = Vector3(6.4, 0, -2.3)
 rotation = Vector3(0, 0.1, 0)
 
-[node name="SetCrate1" parent="Props" instance=ExtResource("36_crate")]
+[node name="SetCrate1" parent="Props" instance=ExtResource("38_crate")]
 position = Vector3(5.1, 0, -2.45)
 rotation = Vector3(0, -0.2, 0)
 
-[node name="SetCrate2" parent="Props" instance=ExtResource("36_crate")]
+[node name="SetCrate2" parent="Props" instance=ExtResource("38_crate")]
 position = Vector3(3, 0, -2.4)
 rotation = Vector3(0, 0.3, 0)
 
-[node name="SetCrate3" parent="Props" instance=ExtResource("36_crate")]
+[node name="SetCrate3" parent="Props" instance=ExtResource("38_crate")]
 position = Vector3(-3.1, 0, 2.2)
 rotation = Vector3(0, 0.15, 0)
 
-[node name="SetCrate4" parent="Props" instance=ExtResource("36_crate")]
+[node name="SetCrate4" parent="Props" instance=ExtResource("38_crate")]
 position = Vector3(-4.4, 0, 2.3)
 rotation = Vector3(0, -0.1, 0)

@@ -6,6 +6,7 @@ const ISABELLA := preload("res://assets/characters/isabella/isabella.glb")
 const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")   # sigue la espalda al inclinarse
 const SALINAS := preload("res://assets/characters/salinas/salinas.glb")
 const SALINAS_CORTADO := preload("res://assets/characters/salinas/salinas_cortado.glb")
+const VIEJA := preload("res://assets/characters/vieja/vieja.glb")   # solo la mano y la manga: nunca se le ve la cara
 const FACE_BLOOD := preload("res://assets/characters/isabella/isabella_cabeza_sangre.jpg")
 const SOAK := preload("res://shaders/blood_soak.gdshader")
 const HEADS := {&"salinas": "Bip01 Head", &"isabella": "Head"}
@@ -27,6 +28,8 @@ func _ready() -> void:
     _add_person(&"isabella", ISABELLA)
     IsabellaLook.close_up(person(&"isabella"))
     (person(&"isabella").find_child("Mochila", true, false) as MeshInstance3D).mesh = SOFT_PACK
+    _add_person(&"vieja", VIEJA)
+    person(&"vieja").visible = false
     _add_half(&"torso", "Piernas")
     _add_half(&"piernas", "Torso")
     _soak.shader = SOAK
@@ -54,6 +57,7 @@ func _add_person(who: StringName, scene: PackedScene) -> void:
     var player := AnimationPlayer.new()
     model.add_child(player)
     player.root_node = player.get_path_to(skeleton)
+    skeleton.motion_scale = 1.0   # las posiciones ya vienen en metros de la sala
     _skeletons[who] = skeleton
     _players[who] = player
 
@@ -90,6 +94,12 @@ func stain(on: bool) -> void:
                 (mesh.get_surface_override_material(i) as BaseMaterial3D).albedo_texture = FACE_BLOOD if on else clean.albedo_texture
 
 
+## Con la lámpara rasante, los mechones de Isabella se hacen sombra dentada entre ellos: en esos planos su cabeza no da sombra.
+func head_shadow(on: bool) -> void:
+    for mesh: MeshInstance3D in person(&"isabella").find_children("Cara", "MeshInstance3D", true, false):
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 func person(who: StringName) -> Node3D:
     return get_node(String(who).capitalize())
 
@@ -101,6 +111,7 @@ func begin(player: Player, acting: Dictionary) -> void:
         _players[who].play(acting[who])
         _players[who].pause()
     person(&"isabella").visible = true
+    person(&"vieja").visible = acting.has(&"vieja")
     player.model.visible = false
     _leo = get_tree().get_first_node_in_group("leo") as Node3D
     if _leo != null:
@@ -136,6 +147,7 @@ func head_of(who: StringName) -> Vector3:
 
 
 func end() -> void:
+    person(&"vieja").visible = false
     person(&"isabella").visible = false
     stain(false)
     if is_instance_valid(_player):

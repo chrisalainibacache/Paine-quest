@@ -7,7 +7,7 @@ from reel import *
 ISA = "res://assets/characters/isabella/isabella.glb"; A = MUCHACHA; IS = (-1.45, .05); MU = (.25, .0); AG = (.75, -1.55)
 VIO = "seen:arturo_dead"; CON = "met:arturo"
 PARA = 2.3   # lo que dura verla pararse
-E = Reel("muchacha", 24.4 + PARA, {"muchacha": dict(model="res://assets/characters/muchacha/muchacha.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)}, sala="res://levels/tracks/switch_house.tscn", hide=[], cortes=[[VIO, 20.0 + PARA]], banderas=[VIO, CON], brazos=True)
+E = Reel("muchacha", 24.4 + PARA + 1.3, {"muchacha": dict(model="res://assets/characters/muchacha/muchacha.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)}, sala="res://levels/tracks/switch_house.tscn", hide=[], cortes=[[VIO, 20.0 + PARA + 1.3]], banderas=[VIO, CON], brazos=True)
 E.d["props"]["Recuerdo"] = dict(cuadro=[1.66, .57], png="recuerdo.jpg", plano=True, sombra=False, p=[0, 30, 0])   # recuerdo.py
 CI = v(IS[0], 1.58, IS[1]); CM = v(MU[0], 1.57, MU[1]); f_, l_ = dir_(-90); R0 = .54; RS = .95   # sin sombras, la luz de la sala rinde menos
 
@@ -71,7 +71,7 @@ E.say(9.6, 12.05, "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.
 def calla(t):
     dw = v(-.35, .95, .10); hd_ = ease(t, .55, 1.1); return isa(t, 86, mix(many(CM, len(t)), dw, .75 * hd_), start=4., eyes_at=keys(t, [(0, CM), (.45, CM), (.7, dw), (4, dw)])), her_face(t, [], (.55, 2.45), cry=.10 + .50 * ease(t, .5, 1.2), fear=.10)
 CAM5 = ((-.68, 1.55, -.30), (-1.46, 1.53, .05)); L5 = [light((-.7, 1.95, -.3), CAL, .4, 2.6, solo=True)]
-t = E.time(12.2, 13.25); E.shot(*CAM5, 35, {"cerca": calla(t)}, None, (), RS, L5, to_fov=34, sin_sombra=True, si=VIO)
+t = E.time(12.2, 13.25); E.shot(*CAM5, 35, {"cerca": calla(t)}, None, (), RS, L5, to_fov=34, sin_sombra=True, si=VIO, sale=("muchacha",))
 t = E.time(13.25, 14.15); E.shot((0, 30, 1.0), (0, 30, 0), 40, None, None, ["Recuerdo"], .0, to_cam=(.012, 30.004, .955), shake=.15, si=VIO)
 t = E.time(14.15, 15.2); E.shot(*CAM5, 33, {"cerca": calla(t + 1.95)}, None, (), RS, L5, to_fov=32, sin_sombra=True, si=VIO)
 t = E.time(12.21, 15.2); e = isa(t, 86, CM, start=4., eyes_at=keys(t, [(0, CM), (1.5, CM), (1.75, v(-.5, 1.3, .6)), (2.1, v(-.5, 1.3, .6)), (2.35, CM), (4, CM)]))
@@ -84,16 +84,17 @@ face(p, t, [(.15, .6, "Es mi papá."), (.95, 1.3, "Me debe estar esperando en Pa
 E.shot((-1.75, 1.63, .45), (.26, 1.40, -.02), 30, {"muchacha": (p, None), "isabella": (isa(t, 90, CM, start=12.), her_face(t))}, None, (), RS, [light((-.5, 1.95, .5), CAL, .72, 2.8, solo=True)], to_fov=28, sin_sombra=True)
 E.say(15.3, 17.55, "Muchacha: Es mi papá. Me debe estar esperando en Paine.", (VIO, "Muchacha: Es mi papá. Me debe estar esperando en Paine."), (CON, "Muchacha: Es mi papá. Si anda por la vía, me lo topo.")); E.cue(15.35, "cloth_move", -16, [.2, 1.2, 0], 1.1)
 
-# 7. Pasa por su lado y se va por donde Isabella entró: el paso bajo nivel, hacia Paine. Isabella no se da vuelta.
-CAM7 = ((.02, 1.56, -.62), (-1.75, 1.42, .26)); L7 = [light((-.6, 1.95, -.5), CAL, .55, 3., solo=True)]
-t = E.time(17.7, 20.0); F = len(t); p = act(A, t, [("f_walk_slow_01", .02, .95, None, False)], (0, .72), -92, False); p.root[:, 0] += -.62 - p.root[0, 0]; p.root[:, 2] += -.62 * ease(t, .9, 2.4); p.fk(); look(p, A, v(-3.1, 1.45, .1), w=.7)
-wz = ease(t, .1, .6); e = isa(t, 84, mix(many(CM, F), v(-.3, .9, .25), wz * .7), start=17., eyes_at=keys(t, [(0, v(-.7, 1.5, .7)), (.3, v(-.9, 1.5, .9)), (.75, v(-.9, 1.5, .9)), (1.1, v(-.5, .8, .1)), (3, v(-.5, .8, .1))]))
-E.shot(*CAM7, 44, {"muchacha": (p, None), "cerca": (e, her_face(t, [], (.95,), cry=.55, fear=.1))}, None, (), RS, L7, to_fov=42, sin_sombra=True)
-for k in range(4): E.cue(17.85 + k * .55, "step_wood", -10 - k * .8, [-1.0 - k * .45, 0, .6 - .12 * k], 1.05)
+# 7. Desde la puerta: pasa por su lado, viene hacia la cámara y sale de cuadro caminando. Isabella, de espaldas, no se da vuelta. Se oye que abre, sale y cierra.
+CAM7 = ((.02, 1.56, -.62), (-1.75, 1.42, .26)); L7 = [light((-.6, 1.95, -.5), CAL, .55, 3., solo=True)]; SALE = 1.3
+t = E.time(17.7, 20.0 + SALE); F = len(t); p = camina(A, t, "f_walk_slow_01", .02, .93, (-.45, .66), -90); look(p, A, v(-3.9, 1.45, .55), w=.8); face(p, t, [], worry=.35, jaw=.03, blinks=(.7, 1.9), amp=.5)
+e = isa(t, 84, mix(many(CM, F), v(-.3, .75, .15), ease(t, 1.1, 2.1) * .5), start=17., w=.75)
+E.shot((-2.86, 1.50, -.20), (-1.40, 1.36, .56), 44, {"muchacha": (p, None), "isabella": (e, None)}, None, (), RS, [light((-2.2, 2.0, .2), CAL, .60, 3.2, solo=True)], to_fov=41, sin_sombra=True)
+for k in range(4): E.cue(17.95 + k * .56, "step_wood", -11 + k * .8, [-.8 - k * .5, 0, .6 - .08 * k], 1.05)
+E.cue(20.1, "door", -9, [-3., 1., 0], 1.0); E.cue(20.65, "step_wood", -15, [-3.1, 0, 0], 1.05); E.cue(21.05, "door_close", -8, [-3., 1., 0]); E.corre = PARA + SALE
 
 # 8. Ya sola: lo dice en voz baja, para nadie.
 t = E.time(20.0, 24.4); F = len(t); fl = v(-.45, .85, .1); dr = v(-1.2, 1.35, 1.6); tw = ease(t, .35, .95) * (1 - ease(t, 2.35, 2.95)); e = isa(t, 84, mix(many(fl, F), dr, .55 * tw), start=20., eyes_at=mix(many(fl, F), dr, ease(t, .2, .5) * (1 - ease(t, 2.2, 2.45))), w=.8)
-E.shot(CAM7[0], CAM7[1], 42, {"cerca": (e, her_face(t, [(.95, 1.35, "Va a pasar al lado de él."), (2.65, 1.1, "No supe decírselo.")], (.3, 2.3, 3.9), cry=.5, shut=.55 * ease(t, 3.95, 4.3)))}, None, (), RS, L7, to_cam=(-.30, 1.56, -.50), to_aim=(-1.55, 1.49, .10), to_fov=34, sin_sombra=True, si=VIO)
+E.shot(CAM7[0], CAM7[1], 42, {"cerca": (e, her_face(t, [(.95, 1.35, "Va a pasar al lado de él."), (2.65, 1.1, "No supe decírselo.")], (.3, 2.3, 3.9), cry=.5, shut=.55 * ease(t, 3.95, 4.3)))}, None, (), RS, L7, to_cam=(-.30, 1.56, -.50), to_aim=(-1.55, 1.49, .10), to_fov=34, sin_sombra=True, si=VIO, sale=("muchacha",))
 E.say(20.85, 24.1, "Isabella: «Va a pasar al lado de él. No supe decírselo.»", si=VIO)
-E.cue(19.8, "door_close", -8, [-3., 1., 0]); E.cue(20.9, "hush", 5)
+E.cue(20.9, "hush", 5)
 E.write()

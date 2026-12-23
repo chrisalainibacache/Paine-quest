@@ -3,6 +3,9 @@ extends RefCounted
 ## imagen, armas del juego. Los usa live_troupe.gd.
 
 
+const DUST := preload("res://levels/kit/live/dust_burst.gd")
+
+
 static func vector(a: Array) -> Vector3:
     return Vector3(a[0], a[1], a[2])
 
@@ -15,6 +18,9 @@ static func build(spec: Dictionary, folder: String) -> Node3D:
     var node: Node3D
     if spec.has("telefono"):
         node = _phone(load(folder.path_join(spec["telefono"])))
+    elif spec.has("polvo"):
+        node = DUST.new()
+        node.call("build", float(spec.get("radio", 1.0)))
     elif spec.has("escena"):
         node = Node3D.new()
         node.add_child((load(spec["escena"]) as PackedScene).instantiate())

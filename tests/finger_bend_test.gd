@@ -4,6 +4,7 @@ extends SceneTree
 ## Uso: godot --headless --path . -s res://tests/finger_bend_test.gd
 const BODIES := {
     "isabella": "res://assets/characters/isabella/isabella.glb", "cerca": "res://assets/characters/isabella/isabella.glb", "primera": "res://assets/characters/isabella/isabella.glb",
+    "vieja": "res://assets/characters/vieja/vieja.glb",
     "salinas": "res://assets/characters/salinas/salinas.glb", "escribe": "res://assets/characters/salinas/salinas.glb", "fuentes": "res://assets/characters/milicia/fuentes.glb",
     "arturo": "res://assets/characters/arturo/arturo.glb", "muchacha": "res://assets/characters/muchacha/muchacha.glb",
     "hernan": "res://assets/characters/hernan/hernan.glb"}

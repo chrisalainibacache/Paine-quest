@@ -82,6 +82,24 @@ def girar(who, t, layers, at, y0, y1, a, b, pasos=None):
     natural(p, who); return p, cuerpo
 
 
+def andar(who, t, layers, claves, plomo=2.2):
+    """Se desplaza y gira pisando de verdad. `claves`: [(x, z, rumbo)] de partida y después [(a, b, x, z, rumbo, pasos, pie que parte)]: entre los segundos
+    `a` y `b` llega ahí dando esos pasos, uno tras otro; el cuerpo va entre los dos pies. Devuelve (actuación, cuerpo x z rumbo por cuadro)."""
+    F = len(t); va = np.array(claves[0], float); pie = {s: np.tile(va, (F, 1)) for s in "LR"}; alza = {s: np.zeros(F) for s in "LR"}
+    for a, b, x, z, y, N, prim in claves[1:]:
+        de, a_, d = va, np.array([x, z, y], float), (b - a) / (N * .72 + .28); orden = "LR" if prim == "L" else "RL"
+        for k in range(N):
+            s = orden[k % 2]; w = ease(t, a + k * d * .72, a + k * d * .72 + d); f1 = min(1., (k + 1) / (N - 1.)); f0 = min(1., max(0., (k - 1) / (N - 1.))) if k > 1 else 0.
+            pie[s] = pie[s] + (a_ - de) * (f1 - f0) * w[:, None]; alza[s] = np.maximum(alza[s], np.sin(np.pi * w) * (.035 + .05 * min(1., np.hypot(*(a_ - de)[:2]) / N / .30)))
+        va = a_
+    G = lambda x: gauss(np.pad(x, 12, "edge"), plomo)[12:-12]; c = (pie["L"] + pie["R"]) / 2; c = np.stack([G(c[:, i]) for i in range(3)], -1); base = act(who, t, layers, (0, 0), 0.); p = act(who, t, layers, c[:, :2], c[:, 2], False); apoyo = G(alza["R"] - alza["L"]) / .06
+    r = np.radians(c[:, 2]); p.root = p.root + np.stack([np.cos(r) * apoyo * .022, -.014 * np.abs(apoyo), -np.sin(r) * apoyo * .022], -1); p.fk()
+    for s in "LR":
+        up, lo, ft = who.leg[s]; Y = qaxis((0, 1., 0), np.radians(pie[s][:, 2])); g = qr(Y, np.broadcast_to(np.median(base.P[:, ft], 0) * v(1, 0, 1), (F, 3))) + np.stack([pie[s][:, 0], 0 * t, pie[s][:, 1]], -1); g[:, 1] = who.b.P0[ft][1] + alza[s]; q = base.G[:, ft]; q = np.where((q * q[:1]).sum(-1, keepdims=True) < 0, -q, q); q = qn(np.median(q, 0))
+        rod = qr(qaxis((0, 1., 0), np.radians(pie[s][:, 2] * .5 + c[:, 2] * .5)), np.broadcast_to([0, 0, 1.], (F, 3))); p.reach(up, lo, ft, g, rod, 1.); p.orient(ft, qm(Y, np.broadcast_to(q, (F, 4))), 1.)
+    natural(p, who); return p, c
+
+
 def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1, pain=0.0, amp=1.0):
     """Cara del teniente: boca según el texto, pestañeo, cejas. brow: baja (−) o sube (+); worry: sube solo el centro; lids: párpados caídos 0..1;
     pain: ceño junto, ojos apretados y labios estirados sobre los dientes."""
