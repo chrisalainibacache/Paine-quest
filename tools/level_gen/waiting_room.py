@@ -151,7 +151,7 @@ interact("Notice", "note", (1.4, 1.45, -D / 2 + 0.03), document=s.res("res://dat
 s.node("Paper", None, "Interactables/Notice", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
        rotation=v3((math.pi / 2, 0, 0.05)), scale=v3((1.6, 1.6, 1.6)))
 interact("Clock", "examine_spot", (0.6, 0, D / 2 - 0.2), reach="1.6",
-         lines=lines("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. Me lo voy a tener que acordar.»"))
+         lines=lines("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. ¿Quién le dispara a un reloj?»"))
 interact("VendingLook", "examine_spot", (-3.6, 0, -2.6), reach="1.3",
          lines=lines("La máquina de bebidas zumba sola.", "Sangre en el vidrio, a la altura de una boca. Por dentro."))
 interact("Ticket", "examine_spot", (-1.2, 0, -D / 2 + 0.45), reach="1.5",

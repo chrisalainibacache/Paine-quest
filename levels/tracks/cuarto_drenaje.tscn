@@ -268,21 +268,22 @@ data = ExtResource("9_infected_pal")
 start_state = "lying"
 
 [node name="Lucho" parent="Enemies" instance=ExtResource("10_infected")]
-position = Vector3(2.7, 0.05, -1.1)
-rotation = Vector3(0, -2.2, 0)
+position = Vector3(3.7, 0.05, -1.15)
+rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("11_infected_gua")
 start_state = "dying"
-corpse_pose = "lying"
+corpse_pose = "sit_leg"
 
 [node name="Survivor" type="Node3D" parent="Enemies/Lucho"]
 script = ExtResource("12_dying_surviv")
 survivor_id = "lucho"
-lines = PackedStringArray("(Un guardavías de chaleco naranjo, tendido. Se aprieta una pierna.)", "Lucho: No baje todavía, niña. Escúcheme.", "Lucho: Cuarenta años en la vía. Y me tocó a mí, oiga.", "Lucho: Abajo se cortó la luz. Arriba camina algo grande.", "Lucho: Usted corra derecho y no mire pa' arriba.", "Lucho: En el bolso hay balas. Lléveselas, yo ya no cazo.")
-death_lines = PackedStringArray("Don Lucho suelta la pierna. Se queda mirando el techo.", "Isabella: «Perdón, don Lucho.»", "Leo: Isabella… se está moviendo.")
+lines = PackedStringArray("(Un guardavías de overol naranjo, en el suelo. Se aprieta una pierna.)", "Lucho: No baje todavía, niña. Soy Lucho, el guardavías.", "Lucho: Treinta y dos años en la vía. Y me tocó a mí, oiga.", "Isabella: «Apóyese en mí. Lo ayudo a salir.»", "Lucho: No, déjeme. Abajo no hay luz. Arriba camina algo grande.", "Lucho: Usted corra derecho y no mire pa' arriba.", "Lucho: En el bolso hay balas. Lléveselas, yo ya no cazo.")
+death_lines = PackedStringArray("Don Lucho suelta la pierna. Se le cae la cabeza.", "Isabella: «Perdón, don Lucho.»", "Leo: Isabella… se está moviendo.")
 rise_after_s = 8
 gives_item = "ammo_9mm"
 gives_amount = 15
 wound_bones = PackedStringArray("LeftUpperLeg")
+civil = true
 
 [node name="Cameras" type="Node3D" parent="."]
 

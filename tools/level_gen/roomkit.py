@@ -28,13 +28,14 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
 
 
 def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0),
-                   shout_only=False, sounds=None):
+                   shout_only=False, sounds=None, also_requires=""):
     """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now.
     shout_only: subtítulos que no pausan. sounds: parámetros de add_sound_cues (lo que se oye antes de las líneas, o a la vez con shout_only)."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
     p = {"position": v3(pos), "script": s.res("res://levels/kit/story_beat.gd", "Script"),
          "lines": "PackedStringArray(%s)" % ", ".join('"%s"' % q(l) for l in lines)}
     if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
+    if also_requires: p["also_requires"] = '"%s"' % also_requires
     if requires_item: p["requires_item"] = '"%s"' % requires_item
     if once_flag: p["once_flag"] = '"%s"' % once_flag
     if play_now: p["play_now"] = "true"
@@ -98,9 +99,10 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
                   arrive_cue="", leave_cue="", cloth=None, briefcase=False, trigger_flag="", requires_flag="", forbid_flag="", skip_if_flag="",
                   once_flag="", delay=1.0, walk_speed=1.0, exit_speed=1.0, exit_clip="Walk", door_sfx="door", close_sfx="door_close",
                   photo=False, backpack=False, after_sfx="", after_pos=(0, 0, 0), after_delay=1.2, after_pitch=1.0, after_db=-9.0,
-                  video_path="", video_starts=(), video_ends=(), video_cues=(), video_flag_at=0.0, video_seconds=10.0):
+                  video_path="", video_starts=(), video_ends=(), video_cues=(), video_flag_at=0.0, video_seconds=10.0, line_variants=None):
     """Escena de encuentro con una persona viva (levels/kit/encounter/encounter_director.gd, ver docs/PLAN_ENCUENTROS.md). Coordenadas de la sala.
     `entry_path`: primer punto = donde aparece (fuera de cámara, junto a la puerta), último = donde se detiene. `exit_path`: vacío = el de entrada al revés.
+    `line_variants`: {bandera: líneas} con otra versión del diálogo según lo que Isabella ya sabe (manda la primera bandera que exista).
     `lines` ("Nombre: texto") con su duración en `seconds`; `actor_cues` / `isabella_cues`: un gesto por línea ("nombre@lado:arg;look=player;point=x,y,z@lado")."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
     arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
@@ -108,6 +110,9 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
     p = {"script": s.res("res://levels/kit/encounter/encounter_director.gd", "Script"), "id": '"%s"' % enc_id, "kind": '"%s"' % kind,
          "entry_path": pts(entry_path), "isabella_mark": v3(isabella_mark), "lines": arr(lines),
          "seconds": "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in seconds), "door_pos": v3(door_pos)}
+    if line_variants:
+        assert all(len(v) == len(lines) for v in line_variants.values()), "line_variants: misma cantidad de líneas (%s)" % name
+        p["line_variants"] = "{%s}" % ", ".join('"%s": %s' % (flag, arr(v)) for flag, v in line_variants.items())
     if exit_path: p["exit_path"] = pts(exit_path)
     if actor_cues: p["actor_cues"] = arr(actor_cues)
     if isabella_cues: p["isabella_cues"] = arr(isabella_cues)
@@ -275,11 +280,12 @@ class Kit:
         self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/%s.tscn" % ("doc_" + kind if kind else "paper"), "PackedScene"),
                     rotation=v3(paper_rot), **extra)
 
-    def examine(self, name, pos, lines, reach=1.4, known_flag="", unknown_lines=()):
+    def examine(self, name, pos, lines, reach=1.4, known_flag="", unknown_lines=(), sets_flag=""):
         """`known_flag` + `unknown_lines`: lo que se dice si esa bandera falta (gente que Isabella no conoció)."""
         self.group("Interactables")
         arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % t for t in xs)
         extra = {"known_flag": '"%s"' % known_flag, "unknown_lines": arr(unknown_lines)} if known_flag else {}
+        if sets_flag: extra["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res(IA("examine_spot"), "Script"),
                     reach=fmt(reach), lines=arr(lines), **extra)
 
@@ -413,7 +419,7 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None, briefcase=False):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
@@ -423,15 +429,16 @@ class Kit:
         if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
         if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
+        if briefcase: p["corpse_briefcase"] = "true"   # cadáver que aprieta su maletín
         if cloth:   # {material: (r, g, b)}: ropa de un color propio (actors/enemies/cloth_tint.gd)
             p["cloth_names"] = "PackedStringArray(%s)" % ", ".join('"%s"' % n for n in cloth)
             p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=()):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
-        «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat. La pista de Leo va aparte (hide_if='talked:<id>')."""
+        «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat | sit_leg. `civil`: piel y ropa de persona hasta que se levanta. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
         q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
         arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
@@ -442,6 +449,7 @@ class Kit:
         if gives_clip >= 0: p["gives_clip"] = str(int(gives_clip))
         if rise_flag: p["rise_flag"] = '"%s"' % rise_flag
         if wound_bones: p["wound_bones"] = arr(wound_bones)
+        if civil: p["civil"] = "true"
         if known_flag: p["known_flag"] = '"%s"' % known_flag; p["unknown_lines"] = arr(unknown_lines)
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
 

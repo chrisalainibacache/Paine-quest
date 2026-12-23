@@ -47,7 +47,7 @@ k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR
 # La llave del maquinista (la única llave del capítulo: abre el galpón de carga) va en el estuche del conductor, sin candado.
 # Asiento abatible del conductor en el hueco de los asientos arrancados; el estuche va en el piso, delante, a la vista de la cámara (antes flotaba a medio metro).
 k.prop("ConductorSeat", "Seats", "conductor_seat", (-3.3, 0, Z0 + 0.01))
-k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico junto al asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave galpón de carga»."], reach=1.2)
+k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico, corrido de debajo del asiento. Candado roto.", "En la tapa, con plumón: «llave galpón de carga»."], reach=1.2)
 k.container("ToolCase", (-3.3, 0.0, -0.62), "cap2_tool_case", kind="toolbox", face="+z", h=0.26, item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1), reach=1.3)
 # Arma nueva del capítulo: el Mauser del sargento Rojas (milicia), sobre el portaequipaje encima de su asiento (él sigue sentado, moribundo).
 k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
@@ -72,18 +72,18 @@ for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infec
 # No entrega nada: el Mauser sigue en el portaequipaje. Se levanta junto con los de las ventanas (estallido 1) o 40 s después de hablar.
 with k.untracked():
     k.dying("Rojas", (-4.95, 0.05, 1.15), -math.pi / 2, "corpse_carabinero", "sit_seat", "rojas",
-            ["(Un sargento de la milicia, sentado. La mano negra hasta el codo.)",
+            ["(Un sargento de la milicia, sentado. Ya no mueve una mano.)",
              "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?",
-             "Isabella: «Llegó, sargento. Llegó.»",
-             "Rojas: Bien. Era bueno el cabro.",
+             "Isabella: «Llegó, sargento. Me pidió decirle que cumplió.»",
+             "Rojas: Cumplió… Buen cabro ese.",
              "Rojas: Mi Mauser está arriba. Lléveselo.",
              "Rojas: Lo alto anda por el patio. No le dispare. Corra."],
             ["Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido."],
             rise_after_s=40, rise_flag=_BURST, known_flag="talked:fuentes",
-            unknown_lines=["(Un sargento de la milicia, sentado. La mano negra hasta el codo.)",
+            unknown_lines=["(Un sargento de la milicia, sentado. Ya no mueve una mano.)",
                            "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?",
                            "Isabella: «Había un miliciano en la bodega, sargento.»",
-                           "Rojas: Bien. Era bueno el cabro.",
+                           "Rojas: Ese es. Entonces llegó. Buen cabro.",
                            "Rojas: Mi Mauser está arriba. Lléveselo.",
                            "Rojas: Lo alto anda por el patio. No le dispare. Corra."])
 # O9: bolso junto al estallido (en el hueco de los asientos arrancados), con balas para lo que se gastó.

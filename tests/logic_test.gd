@@ -312,7 +312,7 @@ func _raul_knows_you_have_the_key() -> void:
     await _go(ST + "oficina_jefe.tscn", "from_ticket_office")
     GameState.inventory.add(GATE_KEY)
     await _use("RaulDoor")
-    _check(not _heard("está en el cajón") and not _heard("Dispárele") and _heard("tren militar") and GameState.has_flag("talked:raul"),
+    _check(not _heard("está en el cajón") and not _heard("Dispárele") and _heard("pasan los militares") and GameState.has_flag("talked:raul"),
         "Raúl con la llave ya encontrada (%s)" % str(said))
 
 

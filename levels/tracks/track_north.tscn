@@ -113,7 +113,7 @@ script = ExtResource("1_room")
 room_name = "Vía norte"
 ambience = &"tracks_night"
 cinematic = "res://levels/cinematics/creature_door.tscn"
-intro_lines = PackedStringArray("Detrás, el túnel se vino abajo.", "Pasada la medianoche. La vía, hacia el norte.", "Adelante, humo y un resplandor rojo. El tren de las 6:30.", "Sin señal. Lo último de Paz: «No vengas a la estación.»", "Isabella: «Aguanta, Paz. Ya vamos.»", "Leo: Yo voy adelante. Siempre te he llevado yo.")
+intro_lines = PackedStringArray("Detrás, el túnel se vino abajo.", "Pasada la medianoche. La vía, hacia el norte.", "Adelante, humo y un resplandor rojo. El tren de las 6:30.", "Sin señal. Lo último de Paz: «No vengas a Alameda.»", "Isabella: «Aguanta, Paz. Ya vamos.»", "Leo: Yo voy adelante. Siempre te he llevado yo.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -855,7 +855,9 @@ prompt = "SEGUIR"
 position = Vector3(-8.3, 0, 0)
 script = ExtResource("25_examine_spot")
 reach = 1.4
-lines = PackedStringArray("El túnel por donde vinimos. Se vino abajo apenas salimos.", "Mejor así. Allá no queda nadie que me espere.")
+lines = PackedStringArray("El túnel por donde vinimos. Se vino abajo apenas salimos.", "Don Raúl quedó al otro lado. Con la puerta cerrada.")
+known_flag = "talked:raul"
+unknown_lines = PackedStringArray("El túnel por donde vinimos. Se vino abajo apenas salimos.", "Mejor así. Allá no queda nadie que me espere.")
 
 [node name="EastTunnel" type="Node3D" parent="Interactables"]
 position = Vector3(7.9, 0, 0)
@@ -867,7 +869,7 @@ lines = PackedStringArray("La vía principal sigue por ese túnel. Adentro, fueg
 position = Vector3(-3.5, 0, -2.3)
 script = ExtResource("25_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Una señal en rojo. Lleva así todo el día.", "Isabella: «Pare. Sí, ya entendí.»")
+lines = PackedStringArray("Una señal en rojo. Nadie vino a cambiarla.", "Isabella: «Pare. Sí, ya entendí.»")
 
 [node name="Ticket" type="Node3D" parent="Interactables"]
 position = Vector3(-1.2, 0.03, 2.5)
@@ -930,16 +932,9 @@ rotation = Vector3(0, 1.57, 0)
 data = ExtResource("37_infected_off")
 start_state = "corpse"
 corpse_pose = "prone"
+corpse_briefcase = true
 cloth_names = PackedStringArray("Suit")
 cloth_colors = PackedColorArray(0.4, 0.4, 0.43, 1)
-
-[node name="ArturoCase" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-1.75, 0.09, -0.45)
-rotation = Vector3(0, 0.5, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.42, 0.13, 0.3)
-surface = ExtResource("5_wood")
-solid = false
 
 [node name="ArturoLook" type="Node3D" parent="Interactables"]
 position = Vector3(-2.3, 0, -0.1)
@@ -948,6 +943,7 @@ reach = 1.3
 lines = PackedStringArray("El caballero del andén. Boca abajo entre los durmientes.", "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.", "Leo: No lo mires mucho, Isabella. Ya no está aquí.")
 known_flag = "met:arturo"
 unknown_lines = PackedStringArray("Un hombre de terno gris. Boca abajo entre los durmientes.", "Todavía aprieta un maletín.", "Leo: No lo mires mucho, Isabella. Ya no está aquí.")
+sets_flag = "seen:arturo_dead"
 
 [node name="Cameras" type="Node3D" parent="."]
 

@@ -48,15 +48,23 @@ with k.untracked():
 # La muchacha (hija de Arturo): escena de encuentro E3 (docs/PLAN_ENCUENTROS.md, GUION_MEJORADO §E3). Isabella llega del paso bajo nivel; la muchacha entra por la
 # puerta de la vía (x=3, detrás de las cámaras Cam1/Cam3: solo se oye), se detiene a 1,8 m, habla y vuelve por donde vino. Disparo, marca de Isabella y parada caen en la
 # franja donde se solapan Cam1 y Cam3 (|z| < 0,5, x < 0,5): no hay corte de cámara. Una sola vez (met:muchacha). Sin infectados en la sala (sala segura).
+_ASKS = ["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
+         "Muchacha: ¿Viste a un caballero de terno gris? Con maletín."]
+_FATHER_WAITS = "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+# Isabella sabía que estaba muerto y no se lo dijo: lo piensa cuando la muchacha ya salió hacia allá.
+k.story_beat("StoryMuchachaGone", ["Isabella: «Va a pasar al lado de él. No supe decírselo.»"], requires_flag="met:muchacha", also_requires="seen:arturo_dead",
+             once_flag="beat:muchacha_gone", play_now=True)
 k.flag_zone("ZoneMuchacha", (-1.9, 1.0, 0.0), (2.0, 2.0, 0.9), "zone:muchacha_house")
 k.encounter(
     "Muchacha", "muchacha", "woman",
     entry_path=[(2.62, 0.05, 0.6), (1.5, 0.05, 0.5), (0.3, 0.05, 0.2)],
     isabella_mark=(-1.5, 0.05, 0.05),
     door_pos=(3.0, 1.0, 0.6),
-    lines=["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
-           "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."],
-    seconds=[1.3, 1.7, 1.7, 0.6, 1.6],
+    lines=_ASKS[:2] + ["Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «No he visto a nadie así.»", _FATHER_WAITS],
+    # Isabella contesta según lo que sabe de don Arturo: lo vio muerto en la vía norte (calla), habló con él en el andén, o no lo conoció.
+    line_variants={"seen:arturo_dead": _ASKS + ["Isabella: «…»", _FATHER_WAITS],
+                   "met:arturo": _ASKS + ["Isabella: «Se fue por la vía. Te anda buscando.»", "Muchacha: Es mi papá. Si anda por la vía, me lo topo."]},
+    seconds=[1.3, 1.7, 1.7, 1.3, 1.6],
     actor_cues=["step_back;hands_front;look=player", "count@1:3;look=player", "hands_front;look=player", "look=player", "adjust_strap@1;head_tilt;look=player"],
     isabella_cues=["look=actor", "look=actor", "look_down", "look_down", "self_hold;look=actor"],
     arrive_cue="look_back@1", leave_cue="nod",
@@ -65,9 +73,9 @@ k.encounter(
     trigger_flag="zone:muchacha_house", once_flag="met:muchacha", delay=1.0,
     # Versión FMV (video de Nano Banana, 10 s, 960x540): REEMPLAZA a la escena viva de arriba, que queda de respaldo (si el .ogv falta o no arranca).
     # Para volver a la viva: video_enabled = false en encounter_director.gd, o quitar este bloque y regenerar. Cortes del video: 1,67 2,96 4,46 5,67 7,42 8,96 s.
-    # Subtítulos = las mismas 5 líneas; tiempos del video (la 4 es el silencio de Isabella, plano 5). Audio del video en silencio: suenan el ambiente y estos sonidos.
+    # Subtítulos = las mismas 5 líneas; tiempos del video (la 4 es la respuesta de Isabella, plano 5). Audio del video en silencio: suenan el ambiente y estos sonidos.
     video_path="res://assets/video/muchacha_descubrimiento.ogv", video_seconds=10.0, video_flag_at=8.96,
-    video_starts=[1.2, 3.0, 4.75, 6.85, 7.45], video_ends=[2.9, 4.7, 6.75, 7.4, 9.35],
+    video_starts=[1.2, 3.0, 4.75, 6.15, 7.6], video_ends=[2.9, 4.7, 6.1, 7.55, 9.4],
     video_cues=["0.35:door_metal:-8", "0.95:step_wood:-15", "1.4:step_wood:-15", "2.2:step_wood:-17", "9.05:door_metal:-6", "9.85:door_close:-8"])
 # Cámaras.
 k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4, -0.6), fov=64)

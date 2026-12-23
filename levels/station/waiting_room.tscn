@@ -673,7 +673,7 @@ scale = Vector3(1.6, 1.6, 1.6)
 position = Vector3(0.6, 0, 3.3)
 script = ExtResource("36_examine_spot")
 reach = 1.6
-lines = PackedStringArray("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. Me lo voy a tener que acordar.»")
+lines = PackedStringArray("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. ¿Quién le dispara a un reloj?»")
 
 [node name="VendingLook" type="Node3D" parent="Interactables"]
 position = Vector3(-3.6, 0, -2.6)

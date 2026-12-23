@@ -84,6 +84,34 @@ static func attach_briefcase(skeleton: Skeleton3D) -> void:
     holder.add_child(box)
 
 
+## El mismo maletín tirado en el suelo, con la manilla dentro de la mano derecha: para un cadáver que no lo soltó (don Arturo).
+static func lay_briefcase(body: Node3D, skeleton: Skeleton3D) -> void:
+    var bone := skeleton.find_bone("RightHand")
+    if bone < 0:
+        return
+    var hand := (skeleton.global_transform * skeleton.get_bone_global_pose(bone)).origin
+    var elbow := (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.get_bone_parent(bone))).origin
+    var along := Vector3(hand.x - elbow.x, 0.0, hand.z - elbow.z).normalized()
+    var case := Node3D.new()
+    case.name = "Briefcase"
+    body.add_child(case)
+    var leather := StandardMaterial3D.new()
+    leather.albedo_color = Color(0.3, 0.17, 0.1)
+    leather.roughness = 0.6
+    for part: Array in [[Vector3(0.42, 0.09, 0.3), Vector3.ZERO], [Vector3(0.14, 0.025, 0.02), Vector3(0.0, 0.0, -0.2)],
+            [Vector3(0.02, 0.025, 0.06), Vector3(-0.06, 0.0, -0.17)], [Vector3(0.02, 0.025, 0.06), Vector3(0.06, 0.0, -0.17)]]:
+        var piece := MeshInstance3D.new()
+        var mesh := BoxMesh.new()
+        mesh.size = part[0]
+        piece.mesh = mesh
+        piece.material_override = leather
+        piece.position = part[1]
+        case.add_child(piece)
+    # La manilla (z = -0,2 del maletín) queda en la palma; el cuerpo del maletín sigue la línea del brazo.
+    case.global_position = Vector3(hand.x, body.global_position.y + 0.09, hand.z) + along * 0.27
+    case.global_rotation = Vector3(0.0, atan2(along.x, along.z), 0.0)
+
+
 ## Una foto en la mano derecha (Hernán): papel chico y claro, plano, hacia adelante.
 static func attach_photo(skeleton: Skeleton3D) -> void:
     if skeleton.find_bone("RightHand") < 0:

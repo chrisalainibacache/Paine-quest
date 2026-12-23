@@ -752,7 +752,7 @@ rotation = Vector3(0, -1.5708, 0)
 [node name="LeoGuardDesk" type="Marker3D" parent="."]
 position = Vector3(-1.5, 0, -0.65)
 script = ExtResource("27_leo_hint")
-lines = PackedStringArray("Leo: El escritorio del guardia. Rosa dejó aquí sus balas.", "Leo: Rosa la dejó para alguien. Para ti.", "Leo: Recoge la pistola y las balas del escritorio del guardia.")
+lines = PackedStringArray("Leo: El escritorio del guardia. Ahí quedó su pistola.", "Leo: Esa pistola era de don Héctor. A él ya no le sirve.", "Leo: Recoge la pistola y las balas del escritorio del guardia.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoCorridor" type="Marker3D" parent="."]

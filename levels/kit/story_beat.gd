@@ -7,6 +7,8 @@ extends Node3D
 
 ## Solo suena si esta bandera ya existe (vacío = sin condición).
 @export var requires_flag := ""
+## Otra bandera que también tiene que existir (vacío = basta con `requires_flag`).
+@export var also_requires := ""
 ## Solo suena si Isabella lleva este ítem en la mochila (vacío = sin condición).
 @export var requires_item := ""
 ## Bandera única: se marca antes de hablar y evita que se repita.
@@ -39,6 +41,8 @@ func is_ready_to_play() -> bool:
     if not once_flag.is_empty() and GameState.has_flag(once_flag):
         return false
     if not requires_flag.is_empty() and not GameState.has_flag(requires_flag):
+        return false
+    if not also_requires.is_empty() and not GameState.has_flag(also_requires):
         return false
     if not requires_item.is_empty() and not GameState.inventory.has_id(requires_item):
         return false

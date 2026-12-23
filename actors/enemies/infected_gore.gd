@@ -28,9 +28,20 @@ static func dress(zombie: Node3D, min_strength := 0.45) -> void:
         material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
         material.roughness = 0.3
         material.uv1_offset = offset
-        material.uv1_scale = Vector3(randf_range(0.9, 1.7), randf_range(0.9, 1.7), 1.0)
+        material.uv1_scale = Vector3(randf_range(0.9, 1.7), randf_range(0.9, 1.7), 1.0) * (TILED_CLOTH if _has_tiled_cloth(mi.mesh) else 1.0)
         material.cull_mode = BaseMaterial3D.CULL_BACK
         mi.material_overlay = material
+
+
+## Modelos vinish de civil (oficinista, preso, mujer, enfermera): la tela repite su textura unas 20 veces por metro. Con la escala normal la
+## mancha salía cada 5 cm y la ropa parecía a lunares; así mide unos 70 cm. El soldado no: su uniforme trae la textura al tamaño correcto.
+const TILED_CLOTH := 0.055
+
+
+## Los civiles se reconocen por el nombre de su piel («Skin_Pale» o «Skin_Grey»; el soldado es «Skin_Brown»).
+static func _has_tiled_cloth(mesh: Mesh) -> bool:
+    var skin := mesh.surface_get_material(0) if mesh != null and mesh.get_surface_count() > 0 else null
+    return skin != null and skin.resource_name in ["Skin_Pale", "Skin_Grey"]
 
 
 ## Qué animación de reacción toca según dónde pegó el tiro: cabeza, pecho o empujón fuerte (escopeta y armas pesadas).

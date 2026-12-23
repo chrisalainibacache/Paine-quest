@@ -14,6 +14,9 @@ extends Node3D
 @export var exit_path: PackedVector3Array = []
 @export var isabella_mark := Vector3.ZERO
 @export var lines: PackedStringArray = []
+## Otras versiones de las mismas líneas según lo que Isabella ya sabe: {bandera: líneas}. Manda la primera bandera que exista, en el orden
+## escrito; sin ninguna, `lines`. Tienen que traer la misma cantidad de líneas (los tiempos y gestos son los mismos).
+@export var line_variants: Dictionary = {}
 @export var seconds: PackedFloat32Array = []
 ## Gestos por línea («nombre@lado:arg» separados por «;», «look=player|actor|none», «point=x,y,z@lado»), de la persona y de Isabella.
 @export var actor_cues: PackedStringArray = []

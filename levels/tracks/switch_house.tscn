@@ -28,11 +28,12 @@
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="26_chapter_exit"]
 [ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="27_voice_door"]
 [ext_resource type="Resource" path="res://data/items/radio_jorge.tres" id="28_radio_jorge"]
-[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="29_flag_zone"]
-[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="30_encounter_di"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="33_extinguisher"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="29_story_beat"]
+[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="30_flag_zone"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="31_encounter_di"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="33_leo_hint"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="34_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -455,23 +456,33 @@ model_rotation = Vector3(0, 0.6, 0)
 sets_flag = "found:radio_jorge"
 scale = Vector3(0.6, 0.6, 0.6)
 
+[node name="StoryMuchachaGone" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("29_story_beat")
+lines = PackedStringArray("Isabella: «Va a pasar al lado de él. No supe decírselo.»")
+requires_flag = "met:muchacha"
+also_requires = "seen:arturo_dead"
+once_flag = "beat:muchacha_gone"
+play_now = true
+
 [node name="ZoneMuchacha" type="Area3D" parent="."]
 position = Vector3(-1.9, 1, 0)
-script = ExtResource("29_flag_zone")
+script = ExtResource("30_flag_zone")
 sets_flag = "zone:muchacha_house"
 
 [node name="Zone" type="CollisionShape3D" parent="ZoneMuchacha"]
 shape = SubResource("BoxShape3D_4")
 
 [node name="Muchacha" type="Node3D" parent="Interactables"]
-script = ExtResource("30_encounter_di")
+script = ExtResource("31_encounter_di")
 id = "muchacha"
 kind = "woman"
 entry_path = PackedVector3Array(2.62, 0.05, 0.6, 1.5, 0.05, 0.5, 0.3, 0.05, 0.2)
 isabella_mark = Vector3(-1.5, 0.05, 0.05)
-lines = PackedStringArray("Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.", "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine.")
-seconds = PackedFloat32Array(1.3, 1.7, 1.7, 0.6, 1.6)
+lines = PackedStringArray("Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.", "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «No he visto a nadie así.»", "Muchacha: Es mi papá. Me debe estar esperando en Paine.")
+seconds = PackedFloat32Array(1.3, 1.7, 1.7, 1.3, 1.6)
 door_pos = Vector3(3, 1, 0.6)
+line_variants = {"seen:arturo_dead": PackedStringArray("Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.", "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."), "met:arturo": PackedStringArray("Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.", "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «Se fue por la vía. Te anda buscando.»", "Muchacha: Es mi papá. Si anda por la vía, me lo topo.")}
 actor_cues = PackedStringArray("step_back;hands_front;look=player", "count@1:3;look=player", "hands_front;look=player", "look=player", "adjust_strap@1;head_tilt;look=player")
 isabella_cues = PackedStringArray("look=actor", "look=actor", "look_down", "look_down", "self_hold;look=actor")
 arrive_cue = "look_back@1"
@@ -482,8 +493,8 @@ door_sfx = "door_metal"
 close_sfx = "door_metal"
 backpack = true
 video_path = "res://assets/video/muchacha_descubrimiento.ogv"
-video_starts = PackedFloat32Array(1.2, 3, 4.75, 6.85, 7.45)
-video_ends = PackedFloat32Array(2.9, 4.7, 6.75, 7.4, 9.35)
+video_starts = PackedFloat32Array(1.2, 3, 4.75, 6.15, 7.6)
+video_ends = PackedFloat32Array(2.9, 4.7, 6.1, 7.55, 9.4)
 video_cues = PackedStringArray("0.35:door_metal:-8", "0.95:step_wood:-15", "1.4:step_wood:-15", "2.2:step_wood:-17", "9.05:door_metal:-6", "9.85:door_close:-8")
 video_flag_at = 8.96
 walk_speed = 0.95
@@ -500,7 +511,7 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="LeoDawn" type="Marker3D" parent="."]
 position = Vector3(2, 0, 0.6)
-script = ExtResource("32_leo_hint")
+script = ExtResource("33_leo_hint")
 lines = PackedStringArray("Leo: Ya casi amanece, Isabella.", "Leo: Después de esa reja no hay vuelta atrás.", "Leo: Guarda en la máquina de escribir antes de salir.")
 
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
@@ -515,13 +526,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("33_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("34_extinguisher")]
 position = Vector3(-2.913, 0.1, 1.05)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, -1.25)
-script = ExtResource("31_camera_zone")
+script = ExtResource("32_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_5")
@@ -535,7 +546,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, -1.25)
-script = ExtResource("31_camera_zone")
+script = ExtResource("32_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_6")
@@ -549,7 +560,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, 1.25)
-script = ExtResource("31_camera_zone")
+script = ExtResource("32_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_7")
@@ -563,7 +574,7 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, 1.25)
-script = ExtResource("31_camera_zone")
+script = ExtResource("32_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
 shape = SubResource("BoxShape3D_8")

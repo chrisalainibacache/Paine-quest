@@ -570,7 +570,7 @@ outline_size = 0
 [node name="LeoLocker" type="Marker3D" parent="."]
 position = Vector3(-2, 0, 0.3)
 script = ExtResource("26_leo_hint")
-lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Rosa guardó ahí su arma larga.", "Leo: Rosa dejó la clave en un papel, en la boletería.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
+lines = PackedStringArray("Leo: Ese casillero dice H. SOTO. Rosa guardó ahí el arma larga.", "Leo: Rosa dejó la clave en un papel, en la boletería.", "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712.")
 show_if_flag = "found:pistol"
 hide_if_flag = "puzzle:station_locker:container_searched"
 
@@ -834,7 +834,7 @@ once_flag = "beat:paz_1"
 [node name="StoryPaz2" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("41_story_beat")
-lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»")
+lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»")
 requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
