@@ -6,7 +6,7 @@ from reel import *
 ISA = "res://assets/characters/isabella/isabella.glb"; A = HERNAN; IS = (-2.90, 3.0); HE = (-1.40, 1.95); YI, YH = 125, -55
 E = Reel("hernan", 25.8, {"hernan": dict(model="res://assets/characters/hernan/hernan.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)},
          dict(Pistola=dict(escena="res://actors/player/pistol.tscn"), Foto=dict(piezas=[dict(cuadro=[.130, .100], png="foto_senora.jpg", rug=.55, doble=False), dict(caja=[.130, .100, .0008], p=[0, 0, -.0008], col=[.80, .77, .69], rug=.9)])),
-         sala="res://levels/station/oficina_jefe.tscn", hide=[])
+         sala="res://levels/station/oficina_jefe.tscn", hide=[], brazos=True)
 CI = v(IS[0], 1.58, IS[1]); CH = v(HE[0], 1.70, HE[1]); PUERTA = v(4.6, 1.4, .0); R0 = 1.0
 q_ = lambda ax, a: qaxis(ax, np.array([a]))
 GQ = qm(qm(q_((0, 1., 0), -1.732), q_((1., 0, 0), -1.3828)), q_((0, 0, 1.), .1165)); GP = v(.022, .045, 0)   # dónde va la empuñadura dentro de pistol.tscn
@@ -18,8 +18,8 @@ def pistol(p, O, D, w=1.0):
     """pistola a dos manos: O el centro de la empuñadura, D hacia dónde apunta."""
     F = len(p.t); D = unit(many(D, F)); r = unit(np.cross(D, UP)); u = np.cross(r, D); O = many(O, F)
     ax = unit(u * .955 + D * .295)   # la empuñadura va inclinada
-    hold(p, ELLA, "R", O - u * .004, D * .92 - u * .32, -r, r * .7 - u * 1.0 - D * .2, w, 62, .014, (22, 34, 22)); thumb(p, ELLA, "R", (6, -4, 20, 22, 18), w)
-    hold(p, ELLA, "L", O - u * .046 - r * .020, D * .80 - u * .42 + r * .12, r - D * .12, -r * .8 - u * 1.0 - D * .1, w, 58, .030); thumb(p, ELLA, "L", (4, -4, 14, 16, 12), w)
+    hold(p, ELLA, "R", O - u * .004, D * .98 - u * .10, -r, r * .7 - u * 1.0 - D * .2, w, 62, .014, (22, 34, 22)); thumb(p, ELLA, "R", (6, -4, 20, 22, 18), w)
+    hold(p, ELLA, "L", O - u * .046 - r * .020, D * .92 - u * .20 + r * .12, r - D * .12, -r * .8 - u * 1.0 - D * .1, w, 58, .030); thumb(p, ELLA, "L", (4, -4, 14, 16, 12), w)
     R = frame(-r, u); q = qm(R, np.repeat(np.array([GQ[0, 0], *(-GQ[0, 1:])])[None], F, 0)); return O + u * .012 + D * .015 - qr(q, np.repeat(GP[None], F, 0)), q
 def up_hands(p, t, w, side):
     f, l = dir_(YH); s = 1 if side == "L" else -1; sh = p.P[:, A.arm[side][0]]
@@ -42,54 +42,66 @@ t = E.time(0, 3.6); F = len(t); yaw = -67; p = act(A, t, [("m_walk_bruised", .2,
 for sd in "LR":
     s = 1 if sd == "L" else -1; sh = p.P[:, A.arm[sd][0]]; hand(p, A, sd, sh + l * s * .17 + f * .22 + v(0, .16, 0), l * s * .8 + v(0, -1, 0)); palm(p, A, sd, v(0, 1, 0) + l * s * .12, f); curl(p, A, sd, 9, 6, spread=1.3)
 face(p, t, [(1.5, .7, "¡No dispare!"), (2.4, .7, "Estoy vivo.")], worry=.8, brow=.4, lids=-.2, jaw=.05)
-e = isa(t, 112, mix(many(PUERTA, F), v(.6, 1.6, 1.8), ease(t, .5, 2.8)), start=3.); f1, l1 = dir_(112); lift = ease(t, .15, .75); D = unit(mix(many(f1 + v(0, -.75, 0), F), v(.6, 1.35, 1.8) - v(IS[0], 1.42, IS[1]), lift)); O = v(IS[0], 1.40, IS[1]) + f1 * .46 - v(0, .30, 0) * (1 - lift)[:, None] + sway(t, .003, 7, 2.)
+e = isa(t, 112, mix(many(PUERTA, F), v(.6, 1.6, 1.8), ease(t, .5, 2.8)), start=3.); f1, l1 = dir_(112); lift = ease(t, .10, .95); D = unit(mix(many(f1 + v(0, -.75, 0), F), v(.6, 1.35, 1.8) - v(IS[0], 1.42, IS[1]), lift)); O = v(IS[0], 1.40, IS[1]) + f1 * .46 - v(0, .30, 0) * (1 - lift)[:, None] + sway(t, .003, 7, 2.)
 G1 = pistol(e, O, D)
-E.shot((-4.22, 1.66, 2.30), (.6, 1.12, 1.78), 44, {"hernan": (p, None), "isabella": (e, her_face(t))}, {"Pistola": G1}, (), R0, [light((.2, 2.3, 2.6), CAL, .9, 4.5, solo=True), light((-3.6, 2.2, 1.6), CAL, .5, 3.0, solo=True)], to_cam=(-4.08, 1.64, 2.30), to_fov=41)
+E.shot((-4.22, 1.66, 2.30), (.6, 1.12, 1.78), 44, {"hernan": (p, None), "isabella": (e, her_face(t))}, {"Pistola": G1}, (), R0, [light((.2, 2.3, 2.6), CAL, .9, 4.5, solo=True), light((-3.6, 2.2, 1.6), CAL, .5, 3.0, solo=True)], to_cam=(-4.08, 1.64, 2.30), to_fov=41, tiene={"Pistola": ("isabella", "RL")})
 E.say(1.4, 3.5, "Hernán: ¡No dispare! Estoy vivo."); E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "door_close", -8, [4.6, 1., 0]); E.cue(.2, "cloth_move", -14, [-2.8, 1.2, 3.], 1.05)
 for k in range(5): E.cue(.35 + k * .66, "step_wood", -14 + k * .8, [3.0 - k * .6, 0, .8 + k * .25])
 
 # 2. Ella, sin bajar el arma.
-t = E.time(3.6, 5.9); F = len(t); e = isa(t, YI, CH, start=8., jitter=.03); dn = ease(t, 1.15, 2.2); D = unit(mix(many(CH - v(0, .32, 0) - v(IS[0], 1.42, IS[1]), F), fI + v(0, -.95, 0), dn)); O = v(IS[0], 1.42, IS[1]) + fI * .47 - v(0, .30, 0) * dn[:, None] + sway(t, .004, 9, 2.4)
-E.shot((-1.62, 1.47, 2.42), (-2.88, 1.42, 2.99), 40, {"cerca": (e, her_face(t, [], (.35, 1.6), fear=.75 * (1 - .7 * dn), doubt=.5 * dn, gasp=.15 * (1 - dn)))}, {"Pistola": pistol(e, O, D)}, (), R0, [light((-1.9, 1.9, 2.0), CAL, .7, 3.2, solo=True)], to_fov=37)
+t = E.time(3.6, 5.9); F = len(t); e = isa(t, YI, CH, start=8., jitter=.03); dn = ease(t, 1.15, 2.2); D = unit(mix(many(CH - v(0, .32, 0) - v(IS[0], 1.42, IS[1]), F), fI + v(0, -.62, 0), dn)); O = v(IS[0], 1.42, IS[1]) + fI * .47 - v(0, .30, 0) * dn[:, None] + sway(t, .004, 9, 2.4)
+E.shot((-1.62, 1.47, 2.42), (-2.88, 1.42, 2.99), 40, {"cerca": (e, her_face(t, [], (.35, 1.6), fear=.75 * (1 - .7 * dn), doubt=.5 * dn, gasp=.15 * (1 - dn)))}, {"Pistola": pistol(e, O, D)}, (), R0, [light((-1.9, 1.9, 2.0), CAL, .7, 3.2, solo=True)], to_fov=37, tiene={"Pistola": ("cerca", "RL")})
 E.cue(4.8, "cloth_move", -17, [-2.8, 1.2, 3.], 1.05)
 
 # 3. Hernán baja una mano y saca la foto.
-t = E.time(5.9, 9.5); F = len(t); bol = v(HE[0], 1.34, HE[1]) + fH * .17 + lH * .10; fin = v(HE[0], 1.36, HE[1]) + fH * .40 + v(0, .02, 0); ab = v(HE[0], 1.10, HE[1]) + fH * .25
+t = E.time(5.9, 9.5); F = len(t); bol = v(HE[0], 1.34, HE[1]) + fH * .17 + lH * .10; fin = v(HE[0], 1.44, HE[1]) + fH * .31 - lH * .03   # el antebrazo sube y la muñeca queda descansada; ab = v(HE[0], 1.10, HE[1]) + fH * .25
 pe = v(HE[0], 1.31, HE[1]) + fH * .150 + lH * .01
 c = keys(t, [(0, bol), (.75, bol), (1.6, fin), (5, fin)]) + sway(t, .003, 4, 1.4); go = ease(t, 0, .55); out = ease(t, .8, 1.5)
-p = he(t, YH, CI, eyes=keys(t, [(0, CI), (.35, CI), (.55, bol), (1.0, bol), (1.4, CI), (5, CI)]), seed=9); up_hands(p, t, 1 - ease(t, .9, 2.2) * .999, "L"); up_hands(p, t, 1., "R")
-F3 = photo(p, c, mix(many(fH * .8 - lH * .5 + v(0, .5, 0), F), fH + v(0, .10, 0), out), go)
+mir = keys(t, [(0, CI), (.35, CI), (.55, bol), (1.0, bol), (1.4, CI), (5, CI)]); p = he(t, YH, CI, eyes=mir, seed=9); up_hands(p, t, 1 - ease(t, .9, 2.2) * .999, "L")
+# la derecha pasa por cuatro posturas: arriba, adentro del abrigo, de canto y mostrando; la foto viaja pegada a los dedos
+def postura(k):
+    q = he(t, YH, CI, eyes=mir, seed=9); h = A.arm["R"][2]; o = None
+    if k == 0: up_hands(q, t, 1., "R")
+    if k == 1: d = unit(lH * .92 + v(0, .30, 0)); hand(q, A, "R", bol + fH * .015 - d * .10, -lH * .8 + v(0, -.8, 0) + fH * .2); palm(q, A, "R", d, -fH)
+    if k == 2: d = unit(UP * .72 + lH * .42 + fH * .30); hand(q, A, "R", v(HE[0], 1.27, HE[1]) + fH * .27 - lH * .02, v(0, -1, 0) - lH * .4); palm(q, A, "R", d, unit(lH - fH * .25))
+    if k == 3: o = photo(q, c, fH + v(0, .10, 0)); 
+    return q.P[:, h], q.G[:, h], o
+K = [postura(k) for k in range(4)]; c = many(fin, F) + sway(t, .003, 4, 1.4); K[3] = postura(3); W, G = K[0][:2]
+for k, x, y in ((2, .02, .42), (1, .30, .70), (2, .80, 1.22), (3, 1.12, 1.72)): w = ease(t, x, y); W = mix(W, K[k][0], w); G = qmix(G, np.where((G * K[k][1]).sum(-1, keepdims=True) < 0, -K[k][1], K[k][1]), w)
+a_ = A.arm["R"]; p.reach(a_[0], a_[1], a_[2], W, None, 1.); p.orient(a_[2], G, 1.); W, G = p.P[:, a_[2]], p.G[:, a_[2]]; go = ease(t, .35, .62)
+for f, g, k in (("Index", (-14, 8, 4), 3.), ("Middle", (-12, 8, 6), 0.), ("Ring", (22, 30, 18), -5.), ("Little", (30, 36, 22), -9.)): finger(p, A, "R", f, [x * go + 8 * (1 - go) for x in g], k)
+thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), go); c4, q4 = K[3][2]; q4 = np.broadcast_to(q4, (F, 4)); F3 = (W + qr(G, qr(qc(K[3][1]), c4 - K[3][0])) - fH * (.11 * (1 - ease(t, .74, 1.02)))[:, None] - UP * (6. * (t < .60))[:, None], qm(G, qm(qc(K[3][1]), q4)))
 face(p, t, [(1.35, 1.1, "Busco a mi señora."), (2.65, .75, "Abrigo rojo.")], worry=.85, brow=.1, jaw=.05)
-E.shot((-2.68, 1.60, 2.52), (-1.42, 1.40, 1.98), 42, {"hernan": (p, None)}, {"Foto": F3}, (), R0, [light((-2.3, 2.0, 2.7), CAL, .7, 3.4, solo=True)], to_fov=39)
+E.shot((-2.68, 1.60, 2.52), (-1.42, 1.40, 1.98), 42, {"hernan": (p, None)}, {"Foto": F3}, (), R0, [light((-2.3, 2.0, 2.7), CAL, .7, 3.4, solo=True)], to_fov=39, tiene={"Foto": ("hernan", "R")})
 E.say(7.15, 11.2, "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30."); E.cue(6.3, "cloth_move", -14, [-1.4, 1.3, 2.], .95)
 
 # 4. La foto, desde los ojos de ella.
 t = E.time(9.5, 11.6); F = len(t); p = he(t, YH, CI, start_ := (("m_idle_nervous_01", 4., .8, None, True),)); c = fin + sway(t, .004, 14, 1.8); eye = v(-2.10, 1.50, 2.44); F4 = photo(p, c, eye - fin, 1.); face(p, t, [(.1, 1.1, "Venía en el 6:30.")], worry=.8)
-E.shot(eye, fin - v(0, .030, 0) - lH * .022, 30, {"hernan": (p, None)}, {"Foto": F4}, (), R0, [light((-2.2, 1.95, 2.3), CAL, .55, 2.6)], to_fov=27, shake=.6)
+E.shot(eye, fin - v(0, .030, 0) - lH * .022, 30, {"hernan": (p, None)}, {"Foto": F4}, (), R0, [light((-2.2, 1.95, 2.3), CAL, .55, 2.6)], to_fov=27, shake=.6, tiene={"Foto": ("hernan", "R")})
 
 # 5. De cerca: lo que vio en Buin.
 t = E.time(11.6, 15.4); F = len(t); lo = v(HE[0], 1.22, HE[1]) + fH * .30; p = he(t, YH, CI, (("m_gestic_talk_sad_01", 1.0, .6, None, True),), eyes=keys(t, [(0, CI), (1.55, CI), (1.85, lo), (2.9, lo), (3.2, CI), (5, CI)]), seed=11)
 F5 = at_chest(p, pe - v(0, .16, 0) + fH * .04 + sway(t, .003, 4, 1.4)); p.turn(A.head, qaxis((0, 1., 0), .13 * np.sin((t - 2.0) * 6.) * ease(t, 2.0, 2.2) * (1 - ease(t, 2.8, 3.1))))
 face(p, t, [(.2, 1.6, "En Buin juntan a la gente en el andén."), (2.2, .9, "Ella no estaba.")], worry=1., lids=.15, jaw=.05, blinks=(1.7, 3.25))
-E.shot((-2.02, 1.60, 2.40), (-1.40, 1.63, 1.975), 36, {"hernan": (p, None)}, {"Foto": F5}, (), R0, [light((-2.2, 1.95, 2.0), CAL, .6, 3.0, solo=True)], to_fov=31.5)
+E.shot((-2.02, 1.60, 2.40), (-1.40, 1.63, 1.975), 36, {"hernan": (p, None)}, {"Foto": F5}, (), R0, [light((-2.2, 1.95, 2.0), CAL, .6, 3.0, solo=True)], to_fov=31.5, tiene={"Foto": ("hernan", "R")})
 E.say(11.75, 15.25, "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.")
 
 # 6. Los dos: se guarda la foto contra el pecho.
 t = E.time(15.4, 20.6); F = len(t); g = ease(t, 1.3, 2.3); p = he(t, YH, CI, (("m_idle_neutral_03", 2.0, .8, None, True),), eyes=keys(t, [(0, CI), (1.7, CI), (1.95, v(1.5, 1.4, .8)), (3.1, v(1.5, 1.4, .8)), (3.5, CI), (6, CI)]))
 F6 = at_chest(p, mix(many(pe - v(0, .12, 0) + fH * .10, F), pe, g)); face(p, t, [(1.95, 1.15, "Yo vine por el camino."), (3.45, 1.2, "Así que está en la vía.")], worry=.7, jaw=.04)
-e = isa(t, YI, CH, start=14.); O = v(IS[0], 1.06, IS[1]) + fI * .30 + sway(t, .003, 9, 1.); G6 = pistol(e, O, fI + v(0, -1.1, 0))
-E.shot((-2.30, 1.50, .45), (-2.10, 1.24, 2.55), 50, {"hernan": (p, None), "isabella": (e, her_face(t, [(.25, 1.05, "Yo no la he visto.")], (1.6, 3.6), cry=.25))}, {"Foto": F6, "Pistola": G6}, (), R0, [light((-2.3, 2.1, 1.3), CAL, .6, 3.6, solo=True)], to_fov=47)
+e = isa(t, YI, CH, start=14.); O = v(IS[0], 1.02, IS[1]) + fI * .30 + sway(t, .003, 9, 1.); G6 = pistol(e, O, fI + v(0, -.62, 0))
+E.shot((-2.30, 1.50, .45), (-2.10, 1.24, 2.55), 50, {"hernan": (p, None), "isabella": (e, her_face(t, [(.25, 1.05, "Yo no la he visto.")], (1.6, 3.6), cry=.25))}, {"Foto": F6, "Pistola": G6}, (), R0, [light((-2.3, 2.1, 1.3), CAL, .6, 3.6, solo=True)], to_fov=47, tiene={"Foto": ("hernan", "R"), "Pistola": ("isabella", "RL")})
 E.say(15.5, 17.05, "Isabella: «Yo no la he visto.»"); E.say(17.2, 20.4, "Hernán: Yo vine por el camino. Así que está en la vía."); E.cue(16.9, "cloth_move", -16, [-1.4, 1.3, 2.], .95)
 
 # 7. «Viva.»
 t = E.time(20.6, 22.6); F = len(t); p = he(t, YH, CI, (("m_idle_neutral_03", 6.0, .7, None, True),), seed=21); F7 = at_chest(p, pe); face(p, t, [(.55, .6, "Viva.")], worry=.9, brow=.25, jaw=.04, blinks=(.25, 1.55))
-E.shot((-1.98, 1.62, 2.33), (-1.40, 1.655, 1.965), 32, {"hernan": (p, None)}, {"Foto": F7}, (), R0, [light((-2.2, 1.95, 2.0), CAL, .6, 3.0, solo=True)], to_fov=28)
+E.shot((-1.98, 1.62, 2.33), (-1.40, 1.655, 1.965), 32, {"hernan": (p, None)}, {"Foto": F7}, (), R0, [light((-2.2, 1.95, 2.0), CAL, .6, 3.0, solo=True)], to_fov=28, tiene={"Foto": ("hernan", "R")})
 E.say(21, 22.5, "Hernán: Viva.")
 
 # 8. Se va por donde vino; al otro lado del baño, alguien tose.
 t = E.time(22.6, 25.8); F = len(t); yb = 106; p = act(A, t, [("m_walk_bruised", .1, 1.0, None, False)], (0, 0), yb, False); f, l = dir_(yb); p.root += v(-.55, 0, 1.75) - p.root[0] * v(1, 0, 1); p.fk(); look(p, A, PUERTA, w=.4)
-tos = v(-4.95, 1.35, 2.25); e = isa(t, 110, mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.75, 2.2)), eyes_at=mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.65, 1.8)), start=20., max_head=1.35); f8, l8 = dir_(110); O = v(IS[0], 1.06, IS[1]) + f8 * .30 + sway(t, .003, 9, 1.); G8 = pistol(e, O, f8 + v(0, -1.1, 0))
-E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabella": (e, her_face(t, [], (1.7,), fear=.45 * ease(t, 1.7, 2.1)))}, {"Pistola": G8}, (), R0, [light((-3.3, 2.1, 1.9), CAL, .6, 3.4, solo=True)], to_fov=45)
+tos = v(-4.95, 1.35, 2.25); e = isa(t, 110, mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.72, 2.5)), eyes_at=mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.65, 1.85)), start=20., max_head=1.35); f8, l8 = dir_(110); O = v(IS[0], 1.02, IS[1]) + f8 * .30 + sway(t, .003, 9, 1.); G8 = pistol(e, O, f8 + v(0, -.62, 0))
+E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabella": (e, her_face(t, [], (1.7,), fear=.45 * ease(t, 1.7, 2.1)))}, {"Pistola": G8}, (), R0, [light((-3.3, 2.1, 1.9), CAL, .6, 3.4, solo=True)], to_fov=45, tiene={"Pistola": ("isabella", "RL")})
 for k in range(4): E.cue(22.70 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
 E.cue(24.15, "hurt", -9, [-5., 1.2, 2.3], 1.55); E.cue(25.00, "door_close", -12, [4.6, 1., 0])
 E.write()
