@@ -512,7 +512,7 @@ prompt = "SALIR"
 position = Vector3(-3.3, 0, -0.5)
 script = ExtResource("20_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave reja paso bajo nivel».")
+lines = PackedStringArray("Un estuche metálico bajo el asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave galpón de carga».")
 
 [node name="Furniture" type="Node3D" parent="."]
 
@@ -649,6 +649,8 @@ lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra ha
 death_lines = PackedStringArray("Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido.")
 rise_after_s = 40
 rise_flag = "puzzle:cap2_tool_case:container_searched"
+known_flag = "talked:fuentes"
+unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra hasta el codo.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Bien. Era bueno el cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
 
 [node name="BurstBagBody" type="StaticBody3D" parent="Interactables"]
 position = Vector3(1.1, 0.15, 1.2)
@@ -690,8 +692,9 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(-3.3, 0, -0.3)
 script = ExtResource("42_leo_hint")
-lines = PackedStringArray("Leo: El estuche del conductor, bajo el asiento.", "Leo: Ahí está la llave de la reja del paso bajo nivel.")
-hide_if_flag = "found:engineer_key"
+lines = PackedStringArray("Leo: El estuche del conductor, bajo el asiento.", "Leo: Ahí está la llave del galpón de carga.")
+hide_if_flag = "puzzle:cap2_tool_case:container_searched"
+hide_if_item = "engineer_key"
 
 [node name="LeoMauser" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 0.6)
@@ -703,7 +706,7 @@ hide_if_flag = "found:mauser"
 position = Vector3(6, 0, 0)
 script = ExtResource("42_leo_hint")
 lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Ya la tienes. Salgamos por el otro extremo.")
-hide_if_flag = "unlocked:underpass_gate"
+hide_if_flag = "unlocked:shed_gate"
 show_if_item = "engineer_key"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]

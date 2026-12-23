@@ -173,16 +173,17 @@ rooms = Array[Dictionary]([{
 "one_way": false,
 "target": "wagon_interior"
 }, {
-"key_item_id": "",
+"key_item_id": "engineer_key",
 "label": "Galpón de carga",
-"lock_id": "",
+"lock_id": "shed_gate",
 "one_way": false,
 "target": "galpon_carga"
 }, {
-"key_item_id": "engineer_key",
+"key_item_id": "",
 "label": "Paso bajo nivel",
 "lock_id": "underpass_gate",
-"one_way": false,
+"one_way": true,
+"origin": false,
 "target": "underpass"
 }]),
 "grid_position": Vector2i(2, 2),
@@ -197,17 +198,18 @@ rooms = Array[Dictionary]([{
 "target": "wagon_interior"
 }, {
 "dir": Vector2(1, 0),
-"key_item_id": "engineer_key",
+"key_item_id": "",
 "lock_id": "underpass_gate",
 "locked": true,
-"one_way": false,
+"one_way": true,
+"origin": false,
 "pos": Vector2(12.775, 1.6000001),
 "target": "underpass"
 }, {
 "dir": Vector2(0, 1),
-"key_item_id": "",
-"lock_id": "",
-"locked": false,
+"key_item_id": "engineer_key",
+"lock_id": "shed_gate",
+"locked": true,
 "one_way": false,
 "pos": Vector2(3.000001, 3.525),
 "target": "galpon_carga"
@@ -353,8 +355,9 @@ rooms = Array[Dictionary]([{
 "doors": Array[Dictionary]([{
 "key_item_id": "",
 "label": "Lateral del convoy",
-"lock_id": "",
-"one_way": false,
+"lock_id": "underpass_gate",
+"one_way": true,
+"origin": true,
 "target": "convoy_side"
 }, {
 "key_item_id": "",
@@ -374,9 +377,10 @@ rooms = Array[Dictionary]([{
 "map_doors": [{
 "dir": Vector2(-1, 0),
 "key_item_id": "",
-"lock_id": "",
-"locked": false,
-"one_way": false,
+"lock_id": "underpass_gate",
+"locked": true,
+"one_way": true,
+"origin": true,
 "pos": Vector2(-6.775, 0),
 "target": "convoy_side"
 }, {

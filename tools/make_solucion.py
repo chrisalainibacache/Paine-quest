@@ -9,8 +9,8 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = ROOT + "/ui/options/solucion_texto.gd"
-CHAPTERS = [("station", "CAPÍTULO 1 · ESTACIÓN PAINE"), ("tracks", "CAPÍTULO 2 · LAS VÍAS"), ("buin", "CAPÍTULO 3 · BUIN"),
-            ("maestranza", "CAPÍTULO 4 · MAESTRANZA"), ("centro_nos", "CAPÍTULO 5 · CENTRO DE NOS")]
+# Solo los capítulos que trae el juego publicado.
+CHAPTERS = [("station", "CAPÍTULO 1 · ESTACIÓN PAINE"), ("tracks", "CAPÍTULO 2 · LAS VÍAS")]
 EXT = re.compile(r'\[ext_resource [^\]]*path="([^"]+)" id="([^"]+)"')
 
 

@@ -836,12 +836,18 @@ func _office_new(armed: bool, from: String = "from_ticket_office") -> Node:
 ## E2 Hernán (oficina del jefe, EN4): empieza solo con la pistola, entra por detrás de la cámara, sin corte, sale al trote y Raúl tose.
 func _hernan() -> void:
     var player: Player = main.player
-    # 1. Sin pistola no ocurre (aunque pise la zona); al encontrarla, empieza sola.
+    # 1. Sin pistola no ocurre ni queda marcada la zona; al volver a pisarla con la pistola, empieza.
     var d := await _office_new(false)
     await _seconds(3.0)
     _check(d.state == DIRECTOR.State.WAITING and not d.actor.visible and not GameState.has_flag("met:hernan"), "Hernán: sin la pistola no empieza")
-    _check(GameState.has_flag("zone:hernan_office"), "Hernán: (la zona se pisó, y aun así espera la pistola)")
+    _check(not GameState.has_flag("zone:hernan_office"), "Hernán: sin la pistola la zona no se marca (si no, al volver entraba encima de Isabella)")
+    var on_mark := player.global_position
+    player.global_position = Vector3(2.4, on_mark.y, 0.8)
+    await _seconds(0.3)
     GameState.give_pistol()
+    await _seconds(0.3)
+    _check(d.state == DIRECTOR.State.WAITING, "Hernán: con la pistola espera a que Isabella pise la zona")
+    player.global_position = on_mark
     var t := 0.0
     while d.state == DIRECTOR.State.WAITING and t < 5.0:
         await physics_frame

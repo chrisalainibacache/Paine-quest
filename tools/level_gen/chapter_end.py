@@ -13,7 +13,7 @@ def centered(name, top, bottom, text, size, color, wrap=False):
            text='"%s"' % text, theme_override_font_sizes_font_size=str(size), theme_override_colors_font_color=col(color), **extra)
 centered("Title", 110, 190, "FIN DEL CAPÍTULO 1", 64, (0.62, 0.08, 0.06))
 centered("Subtitle", 195, 235, "La estación", 30, (0.6, 0.57, 0.5))
-centered("Story", 270, 420, "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\\nArriba, las siluetas del andén se dan vuelta. Ya no miran la estación.", 26, (0.85, 0.82, 0.75), True)
+centered("Story", 270, 420, "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\\nLas siluetas de la vía se dan vuelta. Ya no miran la estación.", 26, (0.85, 0.82, 0.75), True)
 centered("Summary", 440, 480, "", 22, (0.6, 0.57, 0.5))
 centered("Next", 500, 540, "Continuará en el Capítulo 2: Las vías", 24, (0.85, 0.72, 0.5))
 s.node("Buttons", "HBoxContainer", ".", anchors_preset="7", anchor_left="0.5", anchor_top="1.0", anchor_right="0.5", anchor_bottom="1.0",

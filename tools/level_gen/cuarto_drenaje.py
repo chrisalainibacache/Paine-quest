@@ -33,7 +33,7 @@ k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5,
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [
     "Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.",
-    "Leo: La escotilla baja al paso. Es de ida, no de vuelta."])
+    "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no."], hide_if="one_way_open:tracks_shortcut_drain")
 detail.dress(k, -3.7, 3.7, -2.7, 2.7, H, theme="storage", seed=604, extra=6, windows=False)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")
 print("cuarto_drenaje ok")

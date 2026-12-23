@@ -82,7 +82,7 @@ k.block("RampBarrierPost", "Interactables", (5.85, 0.5, -0.45), (0.2, 1.0, 0.2),
 for _i in range(4):
     k.block("RampBarrierArm%d" % _i, "Interactables/RampBarrier", (-0.45 - _i * 0.4, 1.0, 0), (0.4, 0.1, 0.1), "paint_red" if _i % 2 == 0 else "safety_yellow", solid=False)
 k.reserve((5.85, 0, -0.45))   # aquí estaba el elevador de la pluma
-k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó arriba. Lo que cierra es la reja.", "Abajo, en la vía, siluetas quietas. Todas miran la estación.", "Isabella: «¿Me esperan a mí… o esperan el tren?»"], reach=1.0)
+k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó arriba. Lo que cierra es la reja.", "Abajo, en la vía, siluetas quietas. Todas miran la estación.", "Isabella: «Los otros saltaron. Si me tuerzo un pie, no corro.»", "Isabella: «¿Me esperan a mí… o esperan el tren?»"], reach=1.0)
 k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
 # Sala segura: sin infectados vivos (Scene.save los borraba). Solo el cuerpo de decorado.
@@ -104,7 +104,8 @@ k.spawn("from_storeroom", (-4.4, 0.05, 3.7), (0, -1))
 k.spawn("from_machine_room", (-1.6, 0.05, 3.7), (0, -1))
 k.spawn("from_signal_cabin", (3.3, 0.05, 3.7), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoExitRamp', (4.3, 0, -0.6), ['Leo: La reja de la rampa tiene un candado nuevo.', 'Leo: Esa cadena es nueva. La llave también tiene que estar cerca.', 'Leo: La llave del candado está en el cajón de la mesa de la bodega.'], hide_if='unlocked:gate_south')
+k.leo_hint('LeoExitRamp', (4.3, 0, -0.6), ['Leo: La reja de la rampa tiene un candado nuevo.', 'Leo: Esa cadena es nueva. La llave también tiene que estar cerca.', 'Leo: La llave del candado está en el cajón de la mesa de la bodega.'], hide_if='unlocked:gate_south', hide_item='gate_key')
+k.leo_hint('LeoGateReady', (4.3, 0, -0.6), ['Leo: Ya tienes la llave. Es esa reja.', 'Leo: Ya tienes la llave. Es esa reja.', 'Leo: Usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
 k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren. Vamos nosotras.', 'Leo: Ve al túnel del resplandor rojo y toca SEGUIR.'], show_if='unlocked:gate_south')
 detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
              avoid=[(-5.6, 2.0, 1.2), (-4.4, 1.0, 1.0), (1.0, 1.0, 1.0),
@@ -117,6 +118,6 @@ own_props = [
 ]
 for prop_name, scene_name, prop_pos in own_props:
     k.prop(prop_name, "DetailProps", scene_name, prop_pos, rot=(0, math.pi, 0) if prop_name == "TravelPoster" else None, scale=v3((0.45, 0.45, 0.45)))
-k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_item='gate_key', once_flag='beat:paz_2')
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/south_platform.tscn")
 print("south platform ok")
