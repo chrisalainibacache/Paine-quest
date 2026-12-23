@@ -34,6 +34,16 @@ k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5,
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [
     "Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.",
     "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no."], hide_if="one_way_open:tracks_shortcut_drain")
-detail.dress(k, -3.7, 3.7, -2.7, 2.7, H, theme="storage", seed=604, extra=6, windows=False)
+# Cuarto de drenaje de verdad: canaleta con rejilla al centro, bomba de achique, cañerías y agua. Sin estantes ni cajas de bodega.
+detail.dress(k, -4.0, 4.0, -3.0, 3.0, H, theme="storage", seed=604, windows=False, furniture=False, extinguisher=False, dado=False)
+for i in range(5):
+    k.prop("Grate%d" % i, "Props", "drain_grate", (0.4, 0, -2.45 + i * 1.02), rot=(0, math.pi / 2, 0))
+detail.against(k, "DrainPump", "Props", "drain_pump", "-z", -1.9, wainscot=0.04)
+for i, x in enumerate((-2.5, 0.5, 2.5)):
+    detail.against(k, "MainPipe%d" % i, "Props", "wall_pipe", "+z", x, y=2.3)
+for i, x in enumerate((-0.18, 2.5)):
+    detail.against(k, "PumpPipe%d" % i, "Props", "wall_pipe", "-z", x, y=2.88)
+for i, (x, z, sz, rot) in enumerate([(-0.4, 0.9, 1.9, 0.3), (1.1, -0.9, 1.6, 2.1), (-1.7, 1.7, 1.3, 1.2)]):
+    k.decal("Puddle%d" % i, "damp_stain", (x, 0.014, z), sz, "up", rot=rot)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")
 print("cuarto_drenaje ok")

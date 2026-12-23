@@ -21,13 +21,13 @@ for r, x0 in enumerate((-2.9, 0.1)):
     for i, (dx, y, s) in enumerate([(0.4, 1.1, 0.4), (1.3, 1.1, 0.5), (0.6, 1.8, 0.45), (1.5, 0.4, 0.35)]):
         k.block("Rack%d_Box%d" % (r, i), "Racks", (x0 + dx, y + 0.025 + s / 2, -2.6), (s, s, s), "planks", solid=False)
 # Cajas apiladas y sacos sobre un pallet (obstáculos).
-k.prop("CrateA", "Props", "crate", (2.75, 0, -0.3), rot=(0, 0.1, 0))
-k.block("Pallet", "Props", (0.0, 0.08, 0.7), (1.3, 0.16, 1.1), "wood")
-k.block("Sacks", "Props", (0.0, 0.45, 0.7), (1.1, 0.6, 0.9), "gravel")
+detail.against(k, "CrateA", "Props", "crate", "-x", -0.45)
+k.prop("Sacks", "Props", "sack_pallet", (0.0, 0, 0.7))
+k.prop("CoatBottle", "Props", "coat_bottle", (-1.14, 0, 0.6), rot=(0, 1.2, 0))   # el abrigo y la botella del texto
 # Mesa con la llave del portón y el diario (rincón sureste).
-k.block("TableTop", "Props", (3.05, 0.74, 1.85), (0.7, 0.05, 1.4), "wood")
-for i, z in enumerate((1.25, 2.45)):
-    k.block("TableLeg%d" % i, "Props", (3.05, 0.36, z), (0.6, 0.72, 0.06), "wood")
+k.block("TableTop", "Props", (3.12, 0.74, 2.3), (0.7, 0.05, 1.36), "wood")
+for i, z in enumerate((1.68, 2.92)):
+    k.block("TableLeg%d" % i, "Props", (3.12, 0.36, z), (0.6, 0.72, 0.06), "wood")
 for i, (x, z, sz, seed) in enumerate([(1.8, -1.6, 1.6, 0.7), (-1.6, -0.4, 0.9, 3.3), (0.9, 2.2, 1.1, 5.1)]):
     k.prop("Stain%d" % i, "Props", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 # Luces.
@@ -37,12 +37,12 @@ k.light("MoonLight", "Lights", (-0.5, 2.4, -2.2), (0.55, 0.65, 0.9), 0.5, 3.5)
 # Interactuables.
 k.door("DoorToCorridor", (-3.1, 0, 1.6), "res://levels/station/service_corridor.tscn", "from_storeroom",
        prompt="VOLVER", lock_id="station_latch_removed", requires_flag=True)
-k.door_frame("ToSouth", 3.35, 1.0, "z", width=1.1, wall_side=-1, panel="metal")
+k.door_frame("ToSouth", 3.5, 0.85, "z", width=1.1, wall_side=-1, panel="metal")
 # Pestillo interior: se abre desde aquí y queda abierto de los dos lados (atajo de un solo lado).
-k.door("door_bodega_sur", (3.1, 0, 1.0), "res://levels/station/south_platform.tscn", "from_storeroom",
+k.door("door_bodega_sur", (3.1, 0, 0.85), "res://levels/station/south_platform.tscn", "from_storeroom",
        lock_id="station_bodega_sur", metal_door=True, one_way=True, one_way_origin=True)
 # Cajón de la mesa de Raúl: la llave del portón de la rampa (la única llave que hay que encontrar en el capítulo).
-k.container("TableDrawer", (2.55, 0, 1.6), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.0, focus_penalty=0.6)
+k.container("TableDrawer", (2.6, 0, 2.05), "station_gate_locker", item_ids=("gate_key",), counts=(1,), reach=1.0, focus_penalty=0.6)
 # Cabo Fuentes (milicia), moribundo: sentado contra la pared oeste, bajo el grafiti «KM 42», mordido en el cuello. Al HABLAR entrega la
 # escopeta (flag found:shotgun, igual que antes) y muere; se levanta 25 s después o con el estallido del cajón (solo si ya habló).
 # Los cartuchos que le quedaban están sobre la mesa de Raúl.
@@ -58,12 +58,12 @@ with k.untracked():
              "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro."],
             ["Isabella: «¿Cabo? ¿Fuentes?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora."],
             gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", gives_clip=5, rise_after_s=25, rise_flag=_BURST)
-    k.pickup("TableShells", (3.1, 0.78, 2.0), "ammo_shells", 8, rot=(0, 0.9, 0))
+    k.pickup("TableShells", (3.15, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.leo_hint("LeoFuentes", (-2.6, 0, -0.9), ["Leo: Huele a sangre fresca. Ese hombre todavía respira.", "Leo: Háblale. Y cuando se calle, aléjate."],
                hide_if="talked:fuentes")
-k.block("TableDrawerFront", "Interactables", (2.72, 0.6, 1.6), (0.04, 0.16, 0.5), "planks", solid=False)
-k.block("TableDrawerPull", "Interactables", (2.70, 0.6, 1.6), (0.03, 0.04, 0.18), "rust", solid=False)
-k.note("Diary", (3.0, 0.77, 1.5), "stationmaster_diary", paper_rot=(0, 1.4, 0), kind="agenda", paper_scale=1.2)
+k.block("TableDrawerFront", "Interactables", (2.79, 0.63, 2.05), (0.04, 0.16, 0.5), "planks", solid=False)
+k.block("TableDrawerPull", "Interactables", (2.77, 0.63, 2.05), (0.03, 0.04, 0.18), "rust", solid=False)
+k.note("Diary", (3.05, 0.77, 1.95), "stationmaster_diary", paper_rot=(0, 1.4, 0), kind="agenda", paper_scale=1.2)
 k.pickup("Ammo", (-1.9, 0.43, -2.5), "ammo_9mm", 15, rot=(0, 0.3, 0))
 k.pickup("Sushi", (0.9, 1.13, -2.5), "sushi", rot=(0, 0.2, 0))
 k.examine("Sacks", (0.0, 0, 1.45), ["Sacos de ripio. Detrás, un abrigo y una botella de pisco vacía.", "Isabella: «Alguien se escondió aquí. No le sirvió.»"], reach=1.0)
@@ -80,7 +80,7 @@ for _i, (_x, _z, _kind) in enumerate([(-3.0, 0.1, "infected"), (-2.3, 0.1, "infe
                                       (-1.6, 0.1, "infected_police"), (-2.5, -0.5, "infected_pale")]):
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=-math.pi / 2, kind=_kind, appear_flag=_BURST)
 # O9: bolso junto al estallido, con balas para lo que se gastó (un bolso de pasajero que quedó en la bodega).
-k.bag("BurstBag", (3.2, 0.0, 0.3), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
+k.bag("BurstBag", (2.6, 0.0, -1.1), "supply_storeroom_burst", ["ammo_9mm", "ammo_shells"], [12, 4], "bolso", yaw=0.4)
 # Libreta del cabo Fuentes, en el suelo junto a él.
 with k.untracked():
     k.note("CarabineroNotebook", (-2.7, 0.02, -0.05), "carabinero_notebook", paper_rot=(0, 0.5, 0), paper_scale=0.8, reach=1.0, kind="notebook")
@@ -98,20 +98,14 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (2.2, 0.05, 0.6), (-1, 0))   # a ~1 m del pestillo (antes 1,8 m); libre del cajón, la mesa y el cajón de cajas
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.55), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: La llave está en la mesa de Raúl. Huele a su tabaco.', 'Leo: El cajón de la mesa. Y habla con el del rincón: respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
-detail.dress(k, -3.2, 3.2, -2.8, 2.8, H, theme="storage", seed=506, windows=False,
-             avoid=[(-3.1, 1.6, 0.9), (3.1, 1.0, 0.9), (2.4, -2.2, 1.1),
-                    (3.05, 1.85, 1.1), (0.0, 0.7, 1.0), (-1.9, -2.5, 0.8),
-                    # huecos de los props propios (a escala 1,0), para que el relleno no se les encime
-                    (-1.6, 2.6, 0.4), (-0.3, 2.6, 0.4), (-3.1, -1.8, 0.2), (-2.2, -1.8, 0.3), (3.2, -2.6, 0.2), (2.8, -1.2, 0.4)])
-own_props = [
-    ("ShelfA", "shelf_unit", (-1.6, 0.0, 2.6)),
-    ("ShelfB", "shelf_unit", (-0.3, 0.0, 2.6)), ("OilBarrel", "oil_barrel", (-3.1, 0.0, -1.8)),
-    ("CableDrum", "cable_drum", (-2.2, 0.0, -1.8)), ("Ladder", "ladder", (3.2, 0.0, -2.6)),
-    ("Extinguisher", "extinguisher", (-3.2, 0.0, -2.2)),
-    ("PipeRack", "pipe_rack", (2.8, 0.0, -1.2)),
-    ]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "DetailProps", scene_name, prop_pos)
+k.leo_hint('LeoKey', (2.4, 0, 1.95), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: La llave está en la mesa de Raúl. Huele a su tabaco.', 'Leo: El cajón de la mesa. Y habla con el del rincón: respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+# Bodega: estantes, barril, carrete y escalera, cada uno contra su muro.
+detail.dress(k, -3.5, 3.5, -3.0, 3.0, H, theme="storage", seed=506, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "ShelfA", "DetailProps", "shelf_unit", "-z", -2.0)
+detail.against(k, "ShelfB", "DetailProps", "shelf_unit", "-z", -0.75)
+detail.against(k, "CableDrum", "DetailProps", "cable_drum", "-z", 0.5)
+k.prop("OilBarrel", "DetailProps", "oil_barrel", (-3.1, 0.0, -1.85))
+detail.against(k, "Ladder", "DetailProps", "ladder", "-x", -1.5)
+detail.against(k, "Extinguisher", "DetailProps", "extinguisher", "+x", 0.6, y=0.1)
 k.save(REPO + "/levels/station/storeroom.tscn")
 print("storeroom ok")

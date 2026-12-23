@@ -13,22 +13,20 @@ k.door_frame("ToUnderpass", X0, 0.0, "z", width=1.0, wall_side=1, panel="planks"
 k.door_frame("ToTracks", X1, 0.6, "z", width=1.1, wall_side=-1, panel="metal")
 k.label("ExitSign", "Details", (2.96, 2.4, 0.6), "VÍA NORTE · SANTIAGO", 30, (0.85, 0.82, 0.7), rot=(0, -math.pi / 2, 0))
 # Bastidor de palancas de cambios (muro norte).
-k.block("LeverFrame", "Details", (0.0, 0.45, -2.2), (3.6, 0.9, 0.4), "metal")
-for i in range(8):
-    color = "train_red" if i % 2 == 0 else "train_cream"
-    k.block("Lever%d" % i, "Details", (-1.5 + i * 0.43, 1.25, -2.15), (0.07, 0.8, 0.07), color, solid=False, rot=(0.25 if i % 3 else -0.25, 0, 0))
-k.block("TrackDiagram", "Details", (0.0, 1.95, -2.48), (2.4, 0.6, 0.03), "wood", solid=False)
+# Ocho palancas de fierro sobre su bastidor. Antes era una caja verde de 3,6 m que se leía como sillón.
+detail.against(k, "LeverFrame", "Details", "lever_frame", "+z", -0.4, wainscot=0.04)
+detail.against(k, "TrackDiagram", "Details", "track_diagram", "+z", -0.4, y=2.05)
 k.prop("Desk", "Props", "typewriter_desk", (2.5, 0, -1.4), rot=(0, -math.pi / 2, 0))
-k.block("Cot", "Props", (-2.2, 0.3, 1.6), (1.4, 0.3, 0.7), "seat_fabric")
-k.block("CotLegs", "Props", (-2.2, 0.08, 1.6), (1.3, 0.16, 0.6), "metal", solid=False)
+# Cama de campaña de tamaño real, con almohada (la nombra el texto), contra el muro sur.
+k.prop("Cot", "Props", "cot", (-1.85, 0, 2.04), rot=(0, math.pi / 2, 0))
 k.light("Lamp", "Lights", (0.0, 2.4, 0.0), (1.0, 0.8, 0.55), 1.0, 6.0, flicker=True)
 k.mesh("Bulb", "Lights", (0.1, 0.14, 0.1), k.emissive((1.0, 0.85, 0.6), 1.2), (0.0, H - 0.15, 0.0))
-k.decal("HandCot", "blood_handprint", (-2.98, 1.0, 1.4), 0.38, "+x", rot=0.2)
+k.decal("HandCot", "blood_handprint", (-2.98, 1.35, 1.7), 0.38, "+x", rot=0.2)
 k.decal("PoolCot", "blood_pool", (-1.6, 0.012, 1.4), 1.0, "up")
 # Interactuables.
 k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", reach=1.3)
 k.interact("Typewriter", "typewriter", (2.15, 0.8, -1.4), reach="1.4")
-k.note("EngineerNote", (-1.6, 0.47, 1.6), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4, kind="crumpled")
+k.note("EngineerNote", (-1.45, 0.6, 1.9), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4, kind="crumpled")
 k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
 k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
 k.examine("CotLook", (-2.0, 0, 0.95), ["Una cama de campaña. En la almohada, la forma de una cabeza.", "Todavía tibia."], reach=1.0)   # F10
@@ -45,7 +43,8 @@ with k.untracked():
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")
     # Su radio portátil sobre la cama, junto a la nota (objeto de historia, no abre nada).
-    k.pickup("JorgeRadio", (-2.3, 0.45, 1.85), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
+    k.pickup("JorgeRadio", (-2.0, 0.6, 2.05), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
+    k.s.nodes[-1][1]["scale"] = v3((0.6, 0.6, 0.6))   # tamaño real de una radio portátil (la misma de la cabina de señales)
 # La muchacha (hija de Arturo): escena de encuentro E3 (docs/PLAN_ENCUENTROS.md, GUION_MEJORADO §E3). Isabella llega del paso bajo nivel; la muchacha entra por la
 # puerta de la vía (x=3, detrás de las cámaras Cam1/Cam3: solo se oye), se detiene a 1,8 m, habla y vuelve por donde vino. Disparo, marca de Isabella y parada caen en la
 # franja donde se solapan Cam1 y Cam3 (|z| < 0,5, x < 0,5): no hay corte de cámara. Una sola vez (met:muchacha). Sin infectados en la sala (sala segura).
@@ -76,6 +75,7 @@ k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4,
 k.spawn("from_underpass", (-2.1, 0.05, 0.0), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Ya casi amanece, Isabella.', 'Leo: Después de esa reja no hay vuelta atrás.', 'Leo: Guarda en la máquina de escribir antes de salir.'])
-detail.dress(k, -2.7, 2.7, -2.2, 2.2, H, theme="storage", seed=620, extra=0, avoid=[(0.0, 1.8, 1.3), (-0.6, 2.1, 1.3), (0.0, -1.6, 1.3)])
+detail.dress(k, -3.0, 3.0, -2.5, 2.5, H, theme="storage", seed=620, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.05, y=0.1, wainscot=0.04)
 k.save(REPO + "/levels/tracks/switch_house.tscn")
 print("switch house ok")

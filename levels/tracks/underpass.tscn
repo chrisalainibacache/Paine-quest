@@ -260,43 +260,8 @@ solid = false
 
 [node name="Details" type="Node3D" parent="."]
 
-[node name="Step0" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.6, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step1" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.48, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step2" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.36, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step3" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.24, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step4" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.12, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
 [node name="Pipe" type="StaticBody3D" parent="Details"]
-position = Vector3(0, 2.5, -1.6)
+position = Vector3(0, 2.5, -1.74)
 script = ExtResource("2_kit_block")
 size = Vector3(14, 0.1, 0.1)
 surface = ExtResource("9_rust")

@@ -16,10 +16,10 @@ k.spawn("from_hub", (-3.6, 0.05, 0.0), (1, 0))
 vertical.balcony(k, "Catwalk", 0.6, 4.3, -3.4, -1.8, y=2.1, rail_sides="SE")
 vertical.stairs(k, "CatwalkStairs", -3.1, -2.6, "+x", width=1.3, rise=2.1)
 # Sin puzle: la cañería quedó cortada con el choque y el petróleo derramado sigue ardiendo afuera. Sala de recursos.
-for _pos in ((3.0, 0, 0.0), (3.6, 0, -0.9), (3.6, 0, 0.0), (3.6, 0, 0.9), (3.75, 1.35, -1.5)):
-    k.reserve(_pos)   # aquí estaban las válvulas y la placa: el relleno automático no cambia
-k.examine("FuelValves", (3.2, 0, 0.0), ["Las válvulas del estanque, cerradas. Alguien alcanzó a hacerlo.", "Lo que se derramó va a arder hasta acabarse."], reach=1.6)
-k.interact("Typewriter", "typewriter", (-2.5, 0.8, -3.0), reach="1.4", with_table="true")
+# El estanque y sus válvulas, que el texto nombraba y no estaban, contra el muro este.
+detail.against(k, "FuelTank", "Furniture", "fuel_tank", "-x", 0.4, wainscot=0.04)
+k.examine("FuelValves", (2.9, 0, 0.4), ["Las válvulas del estanque, cerradas. Alguien alcanzó a hacerlo.", "Lo que se derramó va a arder hasta acabarse."], reach=1.6)
+k.interact("Typewriter", "typewriter", (-1.6, 0.8, 3.15), reach="1.4", with_table="true", rotation=v3((0, math.pi, 0)))   # antes quedaba metida en la escalera
 k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4, kind="form", paper_scale=0.8)   # papel visible sobre la pasarela
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
             reach=1.3)
@@ -29,6 +29,11 @@ k.camera("East", (2.2, 1.5, 0.0), (4.6, 3.0, 6.8), (-1.8, 3.0, -3.0), (2.6, 0.5,
 k.leo_hint("LeoCatwalk", (-2.6, 0, -1.2), [
     "Leo: Arriba, en la pasarela, hay un compartimento de herramientas.",
     "Leo: Arriba hay un compartimento. Huele a grasa y a pólvora."], hide_if="puzzle:cap2_loco_cache:container_searched")
-detail.dress(k, -4.2, 4.2, -3.2, 3.2, H, theme="storage", seed=601, avoid_rects=[(-3.8, 4.7, -3.6, -1.6), (2.6, 4.4, -1.7, 1.7)], extra=8)
+detail.dress(k, -4.5, 4.5, -3.5, 3.5, H, theme="storage", seed=601, windows=False, furniture=False, extinguisher=False, dado=False)
+for i, (x, z) in enumerate(((-3.9, 3.0), (-3.2, 3.05), (-4.05, 2.3))):   # barriles de aceite y petróleo en el rincón
+    k.prop("OilBarrel%d" % i, "Props", "oil_barrel", (x, 0, z), rot=(0, i * 1.1, 0))
+detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.1, y=0.1, wainscot=0.04)
+detail.wall_window(k, "FireWindow", 1.2, 3.5, "-z", width=1.6, y=2.4, height=1.0, glass="window_glow")   # afuera arde el derrame
+k.light("FireWindowGlow", "Lights", (1.2, 2.4, 2.9), (1.0, 0.45, 0.15), 1.0, 4.5)
 k.save(REPO + "/levels/tracks/sala_locomotora.tscn")
 print("sala_locomotora ok")

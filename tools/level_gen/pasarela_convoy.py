@@ -19,7 +19,7 @@ k.door("ToHub", (0.0, 2.6, 1.3), T % "derailed_train", "from_walkway", prompt="B
 k.spawn("from_shed", (-8.6, 2.65, 0.0), (1, 0))
 k.spawn("from_drain", (8.6, 2.65, 0.0), (-1, 0))
 k.spawn("from_hub", (0.0, 2.65, 0.0), (0, -1))
-k.note("WalkwayNote", (-3.0, 2.95, -1.2), "walkway_note", paper_scale=0.9, kind="crumpled")
+k.note("WalkwayNote", (-3.0, 2.61, -1.2), "walkway_note", paper_scale=0.9, kind="crumpled")
 k.pickup("WalkwayAmmo", (4.0, 2.6, -1.1), "ammo_9mm", 10)
 k.camera("West", (-5.0, 2.8, 0.0), (10.0, 5.6, 3.8), (-1.5, 4.9, 1.7), (-5.5, 2.4, -0.3), fov=62)
 k.camera("East", (5.0, 2.8, 0.0), (10.0, 5.6, 3.8), (1.5, 4.9, -1.7), (5.5, 2.4, 0.3), fov=62)
@@ -27,7 +27,10 @@ k.leo_hint("LeoWalkway", (-6.0, 2.6, 0.0), [
     "Leo: Desde aquí arriba se ve el patio entero.",
     "Leo: Hay otra manera de volver abajo, si sabes dónde mirar.",
     "Leo: La puerta del medio baja al patio. El drenaje está al fondo."])
-detail.dress(k, -9.7, 9.7, -1.8, 1.8, H, theme="corridor", seed=603, extra=0, base_y=2.6, avoid=[(0.0, 1.3, 1.7)])
+detail.dress(k, -10.0, 10.0, -2.0, 2.0, H, theme="corridor", seed=603, base_y=2.6, windows=False, furniture=False, extinguisher=False, dado=False)
+# Ventanales hacia el patio, a la altura de los ojos: el texto dice que desde aquí se ve todo el desvío. (Las ventanas viejas quedaban bajo los pies.)
+for i, x in enumerate((-7.0, -2.4, 2.4, 7.0)):
+    detail.wall_window(k, "YardPane%d" % i, x, -2.0, "+z", width=2.6, y=4.2, height=1.5)
 k.door_frame("FrameShed", -9.55, 0.0, "z", width=1.2, wall_side=1, panel="metal", group="Interactables", base_y=2.6)
 k.door_frame("FrameDrain", 9.55, 0.0, "z", width=1.2, wall_side=-1, panel="metal", group="Interactables", base_y=2.6)
 k.door_frame("FrameHub", 0.0, 1.62, "x", width=1.2, wall_side=-1, panel="metal", group="Interactables", base_y=2.6)

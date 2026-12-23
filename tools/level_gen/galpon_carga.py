@@ -18,7 +18,7 @@ vertical.balcony(k, "Loft", -2.0, 8.0, -2.9, -0.9, y=2.7, rail_sides="SE", gap=(
 vertical.stairs(k, "LoftStairs", -6.5, -1.9, "+x", width=1.3, rise=2.7, fill=True)   # fill: nadie pasa por debajo del tramo alto (E0 / C5)
 k.door("ToWalkway", (7.4, 2.7, -1.9), T % "pasarela_convoy", "from_shed", prompt="SUBIR", reach=1.3, marker="PASARELA")
 k.container("CargoStock", (5.4, 2.7, -2.5), "cap2_cargo_stock", kind="chest", w=1.1, h=0.8, item_ids=("ammo_shells", "ammo_9mm"), counts=(6, 10), reach=1.3)
-k.note("Manifest", (-3.6, 0.9, 2.4), "cargo_manifest", paper_scale=0.8, reach=1.4, kind="form")
+k.note("Manifest", (-3.6, 0.91, 2.55), "cargo_manifest", paper_scale=0.8, reach=1.4, kind="form")
 k.infected("Stowaway", (3.0, 0.05, 1.5), yaw=2.6)
 k.pickup("ShedShells", (6.5, 0.0, 2.2), "ammo_shells", 4)
 k.camera("West", (-4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (-1.0, 5.2, 2.7), (-5.0, 0.5, -0.4), fov=62)
@@ -26,6 +26,14 @@ k.camera("East", (4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (1.0, 5.2, 2.7), (5.0, 0.8, -
 k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
     "Leo: Lo pesado se guarda alto.",
     "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben."])
-detail.dress(k, -8.7, 8.7, -2.7, 2.7, H, theme="storage", seed=602, avoid_rects=[(-6.9, 8.3, -3.2, -0.5)], extra=10)
+# Carga contra el muro sur. La planilla va sobre un cajón (antes flotaba a 0,9 m del piso).
+detail.dress(k, -9.0, 9.0, -3.0, 3.0, H, theme="storage", seed=602, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "ManifestCrate", "Props", "crate", "-z", -3.6, wainscot=0.04)
+detail.against(k, "CrateA", "Props", "crate", "-z", -7.2, wainscot=0.04)
+detail.against(k, "CrateB", "Props", "crate", "-z", -6.25, wainscot=0.04)
+detail.against(k, "SackPallet", "Props", "sack_pallet", "-z", -4.9, wainscot=0.04)
+detail.against(k, "ShelfA", "Props", "shelf_unit", "-z", 0.2, wainscot=0.04)
+detail.against(k, "ShelfB", "Props", "shelf_unit", "-z", 1.45, wainscot=0.04)
+detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.3, y=0.1, wainscot=0.04)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

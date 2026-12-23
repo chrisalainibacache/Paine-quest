@@ -829,3 +829,13 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
   cadena nueva y candado (los que ya contaba el texto). Antes desaparecía al usar la llave; ahora la cadena cae, suena y las hojas se abren hacia la vía mientras se lee el mensaje.
 - Es solo la imagen (`levels/kit/ramp_gate.gd`, pieza y mallas de `tools/level_gen/ramp_gate.py`): llave, textos, pregunta y paso siguen en `chapter_exit.gd`. Se dibuja en vivo dentro de
   `Interactables`: los fondos prerenderizados del andén sur no cambian. Mallas propias, con las texturas CC0 del juego.
+
+## Objetos con sentido en los capítulos 1 y 2 (2026-12-23, pedido de Chris: «asientos azules chiquititos… que no tienen ningún sentido»)
+- La causa era el relleno: `METRO_ROOMS` ponía sillas de un paquete a menos de la mitad de su tamaño, `detail.dress` arrimaba muebles a un muro imaginario a 30 cm del real y varias salas
+  usaban piezas a escala 0,45. El mínimo de 40 objetos por sala empujaba a eso: se eliminó (`docs/ESTANDAR_DETALLE.md`, «Objetos con sentido»).
+- Cada sala lleva solo lo que es: **baños** con inodoros, lavamanos con su espejo, el espejo roto de Rosa y los zapatos del cubículo; **sala de máquinas** con tablero, canaleta y taller contra el
+  muro; **oficina** con un solo escritorio y la sangre de Raúl hasta el baño personal; **bodega** con sacos, el abrigo y la botella que nombra el texto (la mesa ya no tapa la puerta al andén);
+  **caseta de combustible** con el estanque y sus válvulas; **cuarto de drenaje** con canaleta, bomba y cañerías; **casa de cambios** con palancas de fierro y cama de campaña; **pasarela** con
+  ventanales al patio; **vagón** con el asiento del conductor y el estuche en el piso; **galpón** con carga y la planilla sobre un cajón; **andén sur** con carro de equipaje.
+- `tests/placement_test.gd` abre las 20 salas antes de cada APK y falla si algo flota, no mide lo real, está al revés, se mete en otra cosa, tapa una puerta o no va en esa sala.
+- Pendiente: el video de la muchacha en la casa de cambios muestra un sillón verde donde hay palancas; se corrige al rehacer esa cinemática.

@@ -801,6 +801,20 @@ metadata/surface = "metal"
 [node name="Sign" parent="Props" instance=ExtResource("25_station_sign")]
 position = Vector3(0, 2.95, 0.15)
 
+[node name="SignRod0" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="SignRod1" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
 [node name="CrateA" parent="Props" instance=ExtResource("26_crate")]
 position = Vector3(-6.2, 0, 3)
 rotation = Vector3(0, 0.2, 0)

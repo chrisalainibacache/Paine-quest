@@ -3,7 +3,7 @@
 # Uso: GODOT=/ruta/godot ./tools/run_tests.sh
 GODOT="${GODOT:-godot}"
 status=0
-for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares logic; do
+for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares logic placement; do
     out=$("$GODOT" --headless --path . -s "res://tests/${t}_test.gd" 2>&1)
     code=$?
     echo "== $t: $(echo "$out" | grep 'RESULTADO' | tail -1)"

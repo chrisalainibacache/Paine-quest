@@ -25,7 +25,7 @@ k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0
          mesh=k.s.subres("QuadMesh", {"size": "Vector2(3.2, 3.4)"}), material_override=k.emissive((1.0, 0.2, 0.07), 1.5))
 k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),
          light_color=col((1.0, 0.28, 0.1)), light_energy="1.5", omni_range="7.0")
-k.prop("TunnelFlames", glow, "fire", (X1 + 6.0, 0, 0.0))
+k.prop("TunnelFlames", glow, "fire", (X1 + 1.7, 0, 0.0))   # delante del vagón pintado en el fondo: más adentro se veía flotando sobre él
 # Túnel por el que vinieron (oeste): se vino abajo detrás de ellas. La boca queda libre (por ahí pasaron) y el
 # derrumbe llena el tubo un metro adentro, hasta la bóveda; la pared invisible de la boca es la del derrumbe.
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))

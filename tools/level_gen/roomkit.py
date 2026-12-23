@@ -161,7 +161,8 @@ class Kit:
 
     def group(self, name, parent="."):
         if (parent, name) not in self._groups:
-            self.s.node(name, "Node3D", parent)
+            hidden = {"visible": "false"} if name == "RenderLights" else {}   # luces solo para la foto del fondo
+            self.s.node(name, "Node3D", parent, **hidden)
             self._groups.add((parent, name))
 
     def env(self, bg, ambient, energy, fog, fog_density):

@@ -4,15 +4,34 @@
 Hoy **solo el andén norte lo cumple**; el resto de las salas tiene entre 2 y 29 props y se ve vacío (La Maestranza: 2–6 props por sala).
 
 ## Referencia medida (`python3 tools/audit_detail.py`)
-| | Andén norte (referencia) | Mínimo exigido por sala |
+**Cambio del 22-12-2026: ya no hay mínimo de props, tipos, nodos ni manchas.** Exigir 40 props por sala llevó a rellenar con miniaturas, muebles flotando
+y objetos de otra sala (los asientos azules del andén sur). Ahora manda la sección «Objetos con sentido» de más abajo; los números quedan como referencia.
+
+| | Andén norte (referencia) | Exigido por sala |
 | --- | --- | --- |
-| Nodos de la escena | 180 | **≥ 150** |
-| Props instanciados | 44 | **≥ 40** |
-| Tipos distintos de prop | 15 | **≥ 14** |
-| Manchas / suciedad / decals | 29 | **≥ 15** |
+| Nodos de la escena | 180 | no |
+| Props instanciados | 44 | no |
+| Tipos distintos de prop | 15 | no |
+| Manchas / suciedad / decals | 29 | no |
 | Cámaras (zonas) | 6 | **≥ 2** (las pone el planificador; las salas grandes necesitan más) |
 
-La herramienta **falla** (`--check`) si una sala de `tools/detail_rooms.json` no llega. **Toda sala nueva o rehecha se agrega a esa lista** el mismo día que se crea (el CI la corre).
+La herramienta **falla** (`--check`) si una sala de `tools/detail_rooms.json` tiene menos de 2 cámaras. **Toda sala nueva o rehecha se agrega a esa lista** el mismo día que se crea (el CI la corre).
+
+## Objetos con sentido (22-12-2026, pedido de Chris)
+«Metiste unos asientos azules chiquititos al lado de la máquina de escribir que no tienen ningún sentido… ¿cómo podemos mejorar esa lógica?»
+`tests/placement_test.gd` corre con las demás pruebas y **frena el APK** si en una sala de los capítulos 1 y 2 un objeto:
+1. **flota** (no toca piso, muro ni otro objeto) o queda a más de 4 cm de lo que lo sostiene;
+2. **no mide lo que mide de verdad** (±12 %): nada de `scale` 0,45 para que quepa;
+3. va contra un muro y **no tiene la espalda en el muro**, o está al revés;
+4. **se mete** más de 6 cm en otro objeto o en un muro;
+5. **tapa una puerta**;
+6. **no corresponde a esa sala** o no está en el catálogo.
+
+El catálogo (`tools/placement.gd`, `CATALOG`) dice de cada objeto su medida real, dónde va sujeto y en qué salas tiene sentido. **Un objeto nuevo entra primero ahí.**
+Las excepciones llevan su motivo (`EXCEPTIONS`). Tabla para revisar a mano: `godot --headless --path . -s res://tools/audit_placement.gd -- <sala>`.
+Para colocar: `detail.against(k, nombre, grupo, pieza, "-z", x)` pega el mueble a su muro, a tamaño real y mirando a la sala. En los capítulos 1 y 2 `detail.dress` va
+con `furniture=False, extinguisher=False, windows=False`: solo pone luz (y zócalo). **En la duda, sacar.** Y si un texto nombra algo, tiene que verse.
+Lo que la prueba no puede saber es si un objeto cuenta la historia correcta: eso se mira en las capturas de todas las cámaras.
 
 ## Qué significa «el mismo detalle» (además de los números)
 1. **Cada rincón cuenta algo**: desorden con causa (maletas, un termo, un casco, un cartel arrancado, sangre seca con trayectoria), no props repetidos en fila.
@@ -25,7 +44,7 @@ La herramienta **falla** (`--check`) si una sala de `tools/detail_rooms.json` no
 
 ## Cómo se cumple (flujo)
 1. Quien arma la sala usa los props de `tools/level_gen/props*.py`, `buin_props.py`, `train_props.py`, `station_props.py` y **crea los que falten** como piezas generadas (no `.tscn` a mano).
-2. `python3 tools/audit_detail.py` muestra la sala; si falta, se agrega detalle **antes** de pedir cámaras.
+2. `tests/placement_test.gd` tiene que pasar **antes** de pedir cámaras; `python3 tools/audit_detail.py` solo informa cuánto hay.
 3. Claude planifica cámaras, renderiza fondos y revisa en capturas **al lado del andén norte**.
 4. Si una sala no se parece al andén norte en la captura, **no se da por terminada** aunque pase los números.
 
