@@ -16,6 +16,7 @@ reload_time = 1.8
 max_range = 40.0
 stagger_chance = 0.3
 burst = 3
+grip_offset = Vector3(-0.03, 0.025, 0.0)
 muzzle_offset = Vector3(0, 0.143, 0.624)
 flash_scale = 1.2
 sound = "assault"

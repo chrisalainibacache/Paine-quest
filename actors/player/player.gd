@@ -53,6 +53,8 @@ const INVULNERABLE_TIME := 0.9
 const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
 const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
+## Mochila de Isabella que sigue la espalda al agacharse (tools/bake_backpack.gd); la del modelo es rígida.
+const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")
 
 @onready var model: Node3D = $Model
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -113,6 +115,9 @@ func _ready() -> void:
     collision_layer = 2
     collision_mask = 1 | 8
     anim.add_animation_library(&"cony", ANIMATIONS)
+    var pack := model.find_child("Mochila", true, false) as MeshInstance3D
+    if pack != null:
+        pack.mesh = SOFT_PACK
     _make_textures_crisp(model)
     _play("Idle")
     _attach_posture.call_deferred()

@@ -24,7 +24,7 @@ size = Vector2(0.065, 0.052)
 script = ExtResource("1_held")
 
 [node name="Grip" type="Node3D" parent="."]
-position = Vector3(0.022, 0.045, 0)
+position = Vector3(-0.002, 0.082, 0)
 rotation = Vector3(-1.3828, -1.732, 0.1165)
 
 [node name="Muzzle" type="Node3D" parent="Grip"]
