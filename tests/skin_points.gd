@@ -36,3 +36,17 @@ static func filled(skeleton: Skeleton3D, piece: String) -> Array:
                 out.append([c[0][0] * w.x + c[1][0] * w.y + c[2][0] * w.z, c[0][1] * w.x + c[1][1] * w.y + c[2][1] * w.z])
         first += a[Mesh.ARRAY_VERTEX].size()
     return out
+
+
+## Los triángulos de la malla: cada uno, tres entradas [punto en reposo, punto en la pose].
+static func triangles(skeleton: Skeleton3D, piece: String) -> Array:
+    var points := of(skeleton, piece)
+    var mesh := (skeleton.find_child(piece, true, false) as MeshInstance3D).mesh
+    var out := []
+    var first := 0
+    for s in mesh.get_surface_count():
+        var a := mesh.surface_get_arrays(s)
+        for t in range(0, a[Mesh.ARRAY_INDEX].size(), 3):
+            out.append([points[first + a[Mesh.ARRAY_INDEX][t]], points[first + a[Mesh.ARRAY_INDEX][t + 1]], points[first + a[Mesh.ARRAY_INDEX][t + 2]]])
+        first += a[Mesh.ARRAY_VERTEX].size()
+    return out

@@ -32,6 +32,7 @@ func _run() -> void:
     for id in WEAPONS:
         await _check_weapon(player, skeleton, id)
     await _check_backpack(player, skeleton)
+    await _check_hood(player, skeleton)
     await _check_kneeling(player, skeleton)
     _expect(_users_of_old(["res://actors", "res://levels", "res://ui", "res://core", "res://game"]).is_empty(), "nadie en el juego carga a la Isabella anterior")
     print("%d movimientos revisados" % library.get_animation_list().size())
@@ -58,6 +59,32 @@ func _check_backpack(player: Player, skeleton: Skeleton3D) -> void:
                         gap = minf(gap, p[1].distance_to(q[1]))
             worst = maxf(worst, gap)
         _expect(worst < 0.02, "%s: la mochila toca la espalda de arriba abajo (se separa %.1f cm)" % [clip, worst * 100.0])
+
+
+## La capucha tapa las correas y las puntas del pelo: vista de espalda no asoma nada por debajo de su borde. Antes se veía manchada.
+func _check_hood(player: Player, skeleton: Skeleton3D) -> void:
+    for clip: String in ["Idle", "Jog", "Sprint", "Pistol_Aim_Neutral", player.KNEEL]:
+        player.anim.play("cony/" + clip, 0.0)
+        for i in 10:
+            await process_frame
+        await skeleton.skeleton_updated
+        var chest := (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("UpperChest")) * skeleton.get_bone_global_rest(skeleton.find_bone("UpperChest")).affine_inverse()).affine_inverse()
+        var under := func(p: Vector3) -> bool: return p.z < -0.1 and absf(p.x) < 0.1 and p.y > 1.34 and p.y < 1.42
+        var hood := SKIN.triangles(skeleton, "Ropa").filter(func(t: Array) -> bool: return t.any(func(p: Array) -> bool: return under.call(p[0])))
+        for piece: String in ["Correas", "Cara"]:
+            var out := 0
+            var seen := 0
+            for t: Array in SKIN.triangles(skeleton, piece):
+                var at: Vector3 = chest * ((t[0][1] + t[1][1] + t[2][1]) / 3.0)
+                if not under.call(at) or (t[1][0] - t[0][0]).cross(t[2][0] - t[0][0]).length() < 1e-9:
+                    continue
+                seen += 1
+                var from := Vector3(at.x, at.y, -1.0)
+                var covered := hood.any(func(h: Array) -> bool:
+                    var hit: Variant = Geometry3D.ray_intersects_triangle(from, Vector3.BACK, chest * h[0][1], chest * h[1][1], chest * h[2][1])
+                    return hit != null and hit.z < at.z)
+                out += 0 if covered else 1
+            _expect(out == 0, "%s: la capucha tapa %s por detrás (asoman %d de %d triángulos)" % [clip, "las correas" if piece == "Correas" else "el pelo", out, seen])
 
 
 ## Puntos de la costura (x = 0) que una mitad tiene y la otra no: por ahí se abre al doblarse.
