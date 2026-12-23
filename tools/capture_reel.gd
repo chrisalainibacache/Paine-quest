@@ -52,7 +52,10 @@ func _run() -> void:
             scene.set("_shot", -1)
             scene.set("clock", float(text))
             scene.call("_show", float(text))
-            for i in 3:
+            for i in 2:
+                await process_frame
+            scene.call("_show", float(text))   # otra vez: la sala prende sus sombras recién cuando ve la cámara nueva
+            for i in 2:
                 await process_frame
             await RenderingServer.frame_post_draw
             root.get_viewport().get_texture().get_image().save_jpg(args[1].path_join("%05.2f.jpg" % float(text)), 0.92)

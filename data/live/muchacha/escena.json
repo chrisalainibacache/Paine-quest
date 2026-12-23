@@ -96,7 +96,7 @@
    ],
    "fov": 40,
    "shake": 0.5,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "muchacha": "muchacha_1"
    },
@@ -118,6 +118,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "leo": [
     [
      -0.25,
@@ -142,7 +143,7 @@
    ],
    "fov": 44,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "muchacha": "muchacha_2",
     "isabella": "isabella_2"
@@ -165,6 +166,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "to_fov": 41
   },
   {
@@ -181,7 +183,7 @@
    ],
    "fov": 42,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "muchacha": "muchacha_3"
    },
@@ -203,6 +205,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "to_fov": 39
   },
   {
@@ -219,7 +222,7 @@
    ],
    "fov": 35,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "cerca": "cerca_4"
    },
@@ -241,6 +244,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "si": "seen:arturo_dead",
    "to_fov": 34
   },
@@ -285,7 +289,7 @@
    ],
    "fov": 33,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "cerca": "cerca_6"
    },
@@ -307,6 +311,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "si": "seen:arturo_dead",
    "to_fov": 32
   },
@@ -324,7 +329,7 @@
    ],
    "fov": 35,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "cerca": "cerca_7"
    },
@@ -346,6 +351,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "no": "seen:arturo_dead",
    "to_fov": 32
   },
@@ -363,7 +369,7 @@
    ],
    "fov": 30,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "muchacha": "muchacha_8",
     "isabella": "isabella_8"
@@ -386,6 +392,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "to_fov": 28
   },
   {
@@ -402,7 +409,7 @@
    ],
    "fov": 44,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "muchacha": "muchacha_9",
     "cerca": "cerca_9"
@@ -425,6 +432,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "to_fov": 42
   },
   {
@@ -441,7 +449,7 @@
    ],
    "fov": 42,
    "shake": 0.35,
-   "room": 0.54,
+   "room": 0.95,
    "people": {
     "cerca": "cerca_10"
    },
@@ -463,6 +471,7 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
    "si": "seen:arturo_dead",
    "to_pos": [
     -0.3,
@@ -519,7 +528,7 @@
     ],
     [
      "met:arturo",
-     "Muchacha: Es mi papá. Si va por la vía, lo alcanzo."
+     "Muchacha: Es mi papá. Si anda por la vía, me lo topo."
     ]
    ]
   },

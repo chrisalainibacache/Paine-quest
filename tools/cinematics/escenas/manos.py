@@ -97,7 +97,7 @@ f_, l_ = dir_(-88); f0 = unit(tg - v(-.35, 1.62, .55)); O0 = p.P[:, A.arm["R"][0
 d_ = unit(np.cross(D, UP)); u_ = np.cross(d_, D)
 hold(p, A, "R", O - D * .055 - u_ * .045, D * .75 - u_ * .1 - d_ * .2, -d_, -l_ + v(0, -.6, 0) - f_ * .3, 1., 58, .016, (28, 30, 18)); hold(p, A, "L", O + D * .28 - u_ * .020, d_ * .9 + D * .35, u_ + d_ * .2, l_ + v(0, -.8, 0), 1., 50, .022)
 face(p, t, [(1.0, 2.2, "Perdone. Teniente Salinas, milicia de Buin.")], worry=.3 + .45 * low, brow=-.3 * (1 - low) + .05, lids=.30 * low, jaw=.10, blinks=(.75, 2.0, 3.2))
-E.shot((-1.38, 1.62, .86), (-.35, 1.60, .50), 37, {"salinas": (p, None)}, {"Fusil": (O, along(D))}, (), R0, [light((-1.2, 2.0, 1.4), CAL, 1.0, 3.2, solo=True)], to_fov=34)
+E.shot((-1.38, 1.62, .86), (-.35, 1.60, .50), 37, {"salinas": (p, None)}, {"Fusil": (O, along(D))}, (), R0, [light((-1.2, 2.0, 1.4), CAL, 1.0, 3.2, solo=True)], to_fov=34, sin_sombra=True)
 E.say(13.3, 15.8, "Salinas: Perdone. Teniente Salinas, milicia de Buin."); E.cue(12.5, "weapon_equip", -10, [-.6, 1.2, .5], .9); E.cue(12.55, "click", -10, [-.6, 1.2, .5], .8)
 
 # 7. Saca la libreta. Busca a dos: ella baja la vista.
@@ -121,13 +121,13 @@ E.say(16.1, 18.6, "Salinas: Busco a dos míos. Un cabo y un sargento."); E.cue(1
 # 7b. Le cuesta decírselo: primero mira el suelo, y el segundo se lo dice a los ojos.
 t = E.time(18.8, 22.2); F = len(t); up_ = ease(t, 1.55, 1.95); fl = v(-1.35, .85, 1.35); hm = many(v(HM[0], 1.60, HM[1]), F)
 e = isa(t, 96, mix(many(v(-1.2, 1.25, 1.1), F), hm, up_), start=23., eyes_at=mix(many(fl, F), hm, ease(t, 1.45, 1.7)), w=.8)
-E.shot((-.98, 1.56, 1.42), (IS[0] + .13, 1.49, IS[1] - .16), 31, {"cerca": (e, her_face(t, [(.35, 1.2, "El cabo murió en la bodega."), (1.75, 1.35, "El sargento quedó en el tren.")], (.2, 1.5, 3.1), cry=.6 - .15 * up_, fear=.12))}, None, (), R0, [light((-1.0, 1.95, 1.9), CAL, .8, 3, solo=True)], to_fov=29, shake=.25)
+E.shot((-.98, 1.56, 1.42), (IS[0] + .13, 1.49, IS[1] - .16), 31, {"cerca": (e, her_face(t, [(.35, 1.2, "El cabo murió en la bodega."), (1.75, 1.35, "El sargento quedó en el tren.")], (.2, 1.5, 3.1), cry=.6 - .15 * up_, fear=.12))}, None, (), R0, [light((-1.0, 1.95, 1.9), CAL, 1.15, 3, solo=True)], to_fov=29, shake=.25, sin_sombra=True)
 E.say(19.0, 22.05, "Isabella: «En la bodega hay uno de los suyos. Está mordido.»", ("talked:fuentes", "Isabella: «El cabo murió en la bodega. El sargento quedó en el tren.»"))
 
 # 7c. Él se traga la noticia un segundo y vuelve a la lista.
 t = E.time(22.2, 25.0); F = len(t); g = np.clip(1 - ease(t, .55, 1.0) + ease(t, 1.15, 1.4), 0, 1); p, PG, nor, ade, ob = writing(t, at_px(np.full(F, 150.) + 3 * noise(t, .7, 5), np.full(F, Y0 - 20.) + 3 * noise(t, .6, 6)), g * .55, g)
 sw = np.exp(-((t - .8) / .22) ** 2); face(p, t, [(1.3, .9, "¿Su nombre?")], worry=.75 - .35 * ease(t, 1.0, 1.4), lids=.16 + .25 * ease(t, .4, .8) * (1 - ease(t, 1.0, 1.3)), jaw=.09 * (1 - sw), blinks=(.45, 1.1, 2.5))
-E.shot((-1.78, 1.58, 1.34), (HM[0] - .10, 1.53, HM[1] - .06), 32, {"salinas": (p, None)}, ob, (), R0, [light((-1.75, 2.0, 1.9), NEU, .30, 3, solo=True)], to_fov=30, shake=.25)
+E.shot((-1.78, 1.58, 1.34), (HM[0] - .10, 1.53, HM[1] - .06), 32, {"salinas": (p, None)}, ob, (), R0, [light((-1.75, 2.0, 1.9), NEU, .30, 3, solo=True)], to_fov=30, shake=.25, sin_sombra=True)
 E.say(23.4, 24.85, "Salinas: ¿Su nombre?")
 
 # 8. El lápiz se detiene al oír el nombre; recién después escribe.

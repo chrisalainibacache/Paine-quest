@@ -262,6 +262,8 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
+   "luna": 0.1,
    "to_fov": 43,
    "objects": "objetos_1"
   },
@@ -303,6 +305,8 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
+   "luna": 0.1,
    "to_fov": 30,
    "objects": "objetos_2"
   },
@@ -345,6 +349,7 @@
      "solo": true
     }
    ],
+   "luna": 0.1,
    "to_fov": 42,
    "objects": "objetos_3"
   },
@@ -384,6 +389,8 @@
      "solo": true
     }
    ],
+   "sin_sombra": true,
+   "luna": 0.1,
    "to_fov": 31.5
   },
   {

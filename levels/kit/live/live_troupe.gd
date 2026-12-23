@@ -25,6 +25,7 @@ var _leo_home := Transform3D.IDENTITY
 var _room: Node3D
 var _quiet := {}      # cuerpos de la sala y Leo en pausa -> cómo procesaban
 var _dimmed := {}     # luz de la sala -> energía propia
+var _unshaded := []   # luces de la sala que hacían sombra
 var _hidden: Array[Node3D] = []
 var _glints: Array[GeometryInstance3D] = []
 
@@ -203,7 +204,8 @@ func stage(shot: Dictionary) -> void:
             _infected_player.pause()
     for light in _dimmed:
         if is_instance_valid(light):
-            light.light_energy = _dimmed[light][0] * float(shot.get("room", 1.0))
+            light.light_energy = _dimmed[light][0] * float(shot.get("room", 1.0)) * (float(shot.get("luna", 1.0)) if light is DirectionalLight3D else 1.0)   # `luna`: bajo techo no llega
+    _unshade(false)
     for light in _lights:
         light.free()
     _lights.clear()
@@ -243,6 +245,8 @@ func _make_light(spec: Dictionary) -> Light3D:
 func pose(t: float) -> void:
     if _shot.is_empty():
         return
+    if _shot.get("sin_sombra", false):
+        _unshade(true)
     for who: String in _shot["people"]:
         var player: AnimationPlayer = _people[who]["player"]
         player.seek(minf(t, player.current_animation_length), true)
@@ -271,6 +275,21 @@ func pose(t: float) -> void:
             _lights[i].light_energy = _curve(spec["curva"], t)
     for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
         PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
+
+
+## De cerca, el pelo mancha la cara con sombras duras: en los planos `sin_sombra` las luces de la sala no hacen sombra.
+## Se mira en cada cuadro porque la sala las prende al dejar su fondo pintado.
+func _unshade(on: bool) -> void:
+    if on:
+        for light in _dimmed:
+            if is_instance_valid(light) and light.shadow_enabled:
+                light.shadow_enabled = false
+                _unshaded.append(light)
+        return
+    for light in _unshaded:
+        if is_instance_valid(light):
+            light.shadow_enabled = true
+    _unshaded.clear()
 
 
 func _rest_arms(weight: float) -> void:
@@ -313,6 +332,7 @@ func head_of(who: StringName) -> Vector3:
 
 ## Devuelve la sala como estaba y suelta todo lo de la escena.
 func end() -> void:
+    _unshade(false)
     for light in _dimmed:
         if is_instance_valid(light):
             light.light_energy = _dimmed[light][0]

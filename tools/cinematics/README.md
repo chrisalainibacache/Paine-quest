@@ -23,6 +23,8 @@ Escenas dentro del juego (no videos) con personas y movimientos descargados. Pri
 3. Revisar: `tools/capture_reel.gd` (cuadros sueltos, tramos o sonido). Grabar el MP4: `make_reel_mp4.sh`.
 4. Manos con más forma: `manos.py` (subdivide), `manos_tex.py` (piel y uñas), `bake_hands.gd` (las guarda como recursos con los huesos del juego).
 5. Sonidos propios: `planos_sfx.py`.
+6. Fusil terciado con correa: `correa.py` (escribe `correa.json`). El recuerdo de don Arturo en la escena de la muchacha: `escenas/recuerdo.py`, se fotografía una vez y su carpeta `zz_recuerdo` no va al repositorio.
+7. Texto o plano según la partida: `E.say(…, (bandera, texto))`, `si=` y `no=`; `banderas=[…]` son las del video.
 
 ## Dedos
 - Cada falange parte del giro de la anterior (`choreo.py`, `Body.align` con base) y la última conserva su nombre de origen (`Bip01 X FingerN2`): si se pierde ese nombre, el dedo se quiebra hacia atrás.
