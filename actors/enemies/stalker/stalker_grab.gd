@@ -4,7 +4,7 @@ extends RefCounted
 
 enum Step { REACH, HOOK, TURN, DRAG }
 
-const DATA := preload("res://data/enemies/stalker.tres")
+const DEATH_CAMERA := preload("res://actors/enemies/stalker/stalker_death_camera.gd")
 ## Dónde tiene que quedar el tobillo frente a él para que el gancho baje justo ahí (medido en el clip).
 const HOOK_SPOT := Vector3(0.40, 0.0, 1.61)
 const HOOK_AT := 1.42
@@ -43,6 +43,7 @@ func take_player() -> void:
     var player := _stalker.player
     player.seize(_stalker.global_position, SHOW_SECONDS)
     begin(player.model, player.model.find_child("GeneralSkeleton", true, false) as Skeleton3D, 0.95, INF)
+    DEATH_CAMERA.begin(_stalker, player)
 
 
 ## `wait`: lo que demora el cuerpo en quedar tendido. `meters`: cuánto lo arrastra. `direction`: hacia dónde (cero = hacia los pies).
@@ -125,6 +126,7 @@ func _hook() -> void:
         _hooked = true
         if _model.get_parent() is Player:
             _model.get_parent().set_physics_process(false)
+            _model.get_node("../BlobShadow").visible = false
         _model.top_level = true
         _chest = _bone(CHEST)
         Sfx.play("bite", _stalker.look.hook(), 2.0, 0.04, 0.7)

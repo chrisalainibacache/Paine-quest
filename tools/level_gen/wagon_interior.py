@@ -44,6 +44,12 @@ k.decal("Footprints", "blood_footprints", (-3.6, 0.014, 0.0), (1.6, 0.7), "up")
 # Interactuables.
 k.door("ToDerailed", (-6.6, 0, 0.0), T % "derailed_train", "from_wagon", prompt="SALIR", reach=1.2)
 k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR", reach=1.2)
+# Asedio de Skull a la puerta del oeste (stalker_siege.gd): se traba con el fierro del tren y, cuando se calla, se destraba desde adentro.
+with k.untracked():
+    k.interact("Siege", "stalker_siege", (-6.6, 0, 0.0), reach="1.3", door_path='NodePath("../ToDerailed")', spawn='"from_derailed"',
+               key_flag='"puzzle:cap2_tool_case:container_searched"', talk_flag='"talked:rojas"',
+               body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
+               quiet_lines='PackedStringArray("Leo: Se calló. Eso es peor.")')
 # La llave del maquinista (la única llave del capítulo: abre el galpón de carga) va en el estuche del conductor, sin candado.
 # Asiento abatible del conductor en el hueco de los asientos arrancados; el estuche va en el piso, delante, a la vista de la cámara (antes flotaba a medio metro).
 k.prop("ConductorSeat", "Seats", "conductor_seat", (-3.3, 0, Z0 + 0.01))

@@ -5,9 +5,10 @@ extends CharacterBody3D
 ## systems/pursuit.gd; de lo que se ve y se oye, stalker_look.gd; de los cuerpos que engancha, stalker_grab.gd.
 
 signal fell_to_knees
-signal lost_sight
+signal landed
 
-enum Phase { WAIT, ENTER, DROP, SCAN, HUNT, STRIKE, RECOVER, WARN, CHARGE, STUNNED, KNEEL, GRAB }
+## SCENE: lo maneja una escena de la sala (stalker_arrival.gd, stalker_train.gd).
+enum Phase { WAIT, ENTER, DROP, SCAN, HUNT, STRIKE, RECOVER, WARN, CHARGE, STUNNED, KNEEL, GRAB, SCENE }
 
 const LOOK := preload("res://actors/enemies/stalker/stalker_look.gd")
 const GRAB := preload("res://actors/enemies/stalker/stalker_grab.gd")
@@ -72,7 +73,7 @@ func _ready() -> void:
 # --- Lo que usan el arma, Leo y el director --------------------------------------------------------------------------
 
 func is_alive() -> bool:
-    return visible and phase not in [Phase.WAIT, Phase.KNEEL, Phase.GRAB]
+    return visible and phase not in [Phase.WAIT, Phase.KNEEL, Phase.GRAB, Phase.SCENE]
 
 
 ## Persiguiendo de verdad (música, anuncios).
@@ -107,7 +108,7 @@ func take_hit(damage: int, from: Vector3, point: Vector3, _stagger: float, _pell
     speed *= 0.75
     if _immune > 0.0 or phase in [Phase.ENTER, Phase.DROP]:
         return
-    _hurt += damage
+    _hurt += damage * (data.heavy_factor if impact == "heavy" else 1.0)
     if _hurt >= data.kneel_damage:
         kneel()
 
@@ -183,6 +184,12 @@ func _enter(next: Phase) -> void:
     look.pose.mouth = 0.0
 
 
+## Queda en manos de una escena de la sala: no decide nada hasta que lo suelten con scan() o lo mande a enganchar un cuerpo.
+func hold_for_scene() -> void:
+    _enter(Phase.SCENE)
+    speed = 0.0
+
+
 func _set_solid(on: bool) -> void:
     collision_layer = 8 if on else 0
     collision_mask = (1 | 2) if on else 0
@@ -191,7 +198,7 @@ func _set_solid(on: bool) -> void:
 # --- Cada cuadro -----------------------------------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
-    if phase == Phase.WAIT or player == null:
+    if phase in [Phase.WAIT, Phase.SCENE] or player == null:
         return
     phase_time += delta
     grace = maxf(grace - delta, 0.0)
@@ -245,6 +252,7 @@ func _tick_drop(delta: float) -> void:
     Input.vibrate_handheld(260)
     _enter(Phase.RECOVER)
     _cooldown = 1.2
+    landed.emit()
 
 
 func _tick_scan(delta: float) -> void:

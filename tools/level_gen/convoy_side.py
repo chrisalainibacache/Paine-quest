@@ -49,15 +49,12 @@ k.block("ShedChain", _lock, (3.0, 1.12, 3.27), (0.62, 0.05, 0.04), "rust", solid
 k.block("ShedLock", _lock, (3.0, 1.0, 3.25), (0.14, 0.18, 0.07), "metal", solid=False)
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
-# Un ferroviario anónimo en overol naranja (gente viva que huye; antes «la muchacha»: ella ahora tiene su escena en la casa de cambios, con otro modelo): a la mitad
-# de la sala sale corriendo desde el este hacia Paine, en sentido contrario a Isabella, y se mete al coche por la puerta del estribo (suena la puerta).
-# Avisa del rápido: 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella. Banderas y ruta sin cambios.
-k.flag_zone("ZoneFerroviario", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
-k.runner("Ferroviario", "prisoner", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
-         ["¡Corra, señorita! ¡Ese no camina, ese corre!"],
-         "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Detrás viene uno rápido. Prepárate."],
-         chaser_flag="chase:muchacha", entry_sfx="door_metal", exit_sfx="door", cloth={"Orange": (0.9, 0.38, 0.08)})
-k.infected("Chaser", (12.2, 0.05, 1.8), yaw=-math.pi / 2, kind="infected_fast", appear_flag="chase:muchacha")
+# Aparición de Skull (levels/kit/stalker_arrival.gd): con la llave del galpón en la mano, un ferroviario viene corriendo desde el este y Skull le cae
+# detrás desde el techo del vagón de carga, lo bota y se lo lleva. La cámara de este tramo mira desde el este: queda en primer plano.
+k.s.node("StalkerArrival", "Node3D", "Interactables", script=k.s.res("res://levels/kit/stalker_arrival.gd", "Script"),
+         requires_flag='"puzzle:cap2_tool_case:container_searched"', keep_infected='"Lying"', seen_from_x="0.2",
+         points="PackedVector3Array(12.2, 0.05, 1.6, 9.5, 0.05, 0.6, 5.6, 0.05, 0.3)", roof=v3((9.1, 4.35, -0.7)), landing=v3((7.4, 0.05, 0.35)),
+         lines='PackedStringArray("¡Corra, señorita! ¡Ese no camina, ese corre!")', after_lines='PackedStringArray("Leo: ¡Al galpón, Isabella! ¡Corre!")')
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Feeding", (9.6, 0.05, 0.4), yaw=-2.0, state="feeding", kind="infected_worker")

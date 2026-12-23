@@ -59,6 +59,10 @@ func _ready() -> void:
             material.metallic_specular = 0.28
             material.normal_scale = 0.65
             material.albedo_color = Color(0.97, 0.91, 0.83)
+            # Pegado a la cámara fija se desvanece: si no, el lente queda adentro del cuerpo y no se ve nada.
+            material.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+            material.distance_fade_min_distance = 0.7
+            material.distance_fade_max_distance = 1.5
             mesh.set_surface_override_material(i, material)
             _materials.append(material)
     _build_ember()

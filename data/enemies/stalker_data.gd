@@ -38,6 +38,8 @@ extends Resource
 @export_group("Aguante")
 ## Daño seguido que lo pone de rodillas (la escopeta de cerca hace 5) y cuánto olvida por segundo.
 @export var kneel_damage := 5.0
+## La escopeta y las explosiones pesan más: un escopetazo a menos de cinco metros basta.
+@export var heavy_factor := 1.7
 @export var damage_decay := 1.1
 @export var kneel_time := 5.5
 ## Después de pararse no vuelve a caer durante este rato.

@@ -24,7 +24,7 @@ var _side := 1.0
 ## Se ubica en el muro que hay detrás del marcador por el que llegó Isabella.
 static func at_marker(room: Node3D, marker: Transform3D) -> Node3D:
     var door: Node3D = load("res://actors/enemies/stalker/stalker_door.gd").new()
-    room.add_child(door)
+    room.get_node("Interactables").add_child(door)
     var into := -marker.basis.z
     into.y = 0.0
     into = into.normalized()
@@ -123,6 +123,33 @@ func bang() -> void:
     Sfx.play("impact_metal", global_position + Vector3.UP, 0.0, 0.08, 0.55)
     MOVES.dust(get_parent(), global_position + inward * 0.15 + Vector3.UP * 1.5, 0.5)
     Input.vibrate_handheld(90)
+
+
+## La hoja cede un poco y vuelve (asedio del vagón, stalker_siege.gd).
+func rattle(amount: float) -> void:
+    bang()
+    _show_open(true)
+    var tween := create_tween()
+    tween.tween_property(_hinge, "rotation:y", -amount, 0.07).set_ease(Tween.EASE_OUT)
+    tween.tween_property(_hinge, "rotation:y", 0.0, 0.28).set_ease(Tween.EASE_IN)
+    tween.tween_callback(_show_open.bind(false))
+
+
+## Se abre del todo o se cierra, y queda así.
+func swing(open: bool, seconds: float) -> void:
+    _show_open(true)
+    var tween := create_tween()
+    tween.tween_property(_hinge, "rotation:y", -1.75 if open else 0.0, seconds).set_ease(Tween.EASE_OUT)
+    if not open:
+        tween.tween_callback(_show_open.bind(false))
+
+
+## Cede de golpe y queda abierta (hasta swing(false)).
+func burst_open() -> void:
+    Sfx.play("creature_door_smash", global_position + Vector3.UP, 6.0, 0.02, 0.8)
+    MOVES.dust(get_parent(), global_position + inward * 0.4 + Vector3.UP * 0.9, 1.0)
+    Input.vibrate_handheld(200)
+    swing(true, OPEN_TIME)
 
 
 func burst() -> void:

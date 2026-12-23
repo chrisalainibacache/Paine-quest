@@ -22,6 +22,7 @@ const RETURN_DISTANCE := 5.0
 const MAX_STANDING := 1
 ## Más cerca que esto de la puerta, no cabe para entrar sin aplastarla.
 const PUSH_RANGE := 2.6
+const SAFE_HEALTH := 60
 
 static var _instance: Pursuit
 ## Quiénes piden que no aparezca (una conversación, una escena).
@@ -41,6 +42,8 @@ var _spawn := ""
 var _here := ""
 var _before := ""
 var _patience := 0.0
+## Una escena de la sala se encarga de que aparezca.
+var _scripted := false
 var _bang := 0.0
 var _last_spot := Vector3.ZERO
 
@@ -71,12 +74,19 @@ static func start(delay := 4.0) -> void:
         _instance.pending = delay
 
 
-## Una escena ya lo puso en la sala (stalker_arrival.gd, stalker_train.gd): desde aquí lo maneja la persecución.
-static func adopt(body: Stalker) -> void:
+## Una escena de la sala lo hace aparecer a su manera (stalker_arrival.gd): la persecución queda encendida y espera a que se vea. Si ella
+## se va antes, la sigue igual que siempre.
+static func start_with_scene() -> void:
     GameState.set_flag(MODE, HUNT)
     if _instance != null:
-        _instance.stalker = body
-        _instance.pending = -1.0
+        _instance._scripted = true
+
+
+## Punto de reintento justo antes de Skull: morir no devuelve hasta la última máquina de escribir. Con un mínimo de vida, para que
+## reintentar valga la pena.
+static func safe_point() -> void:
+    GameState.mark_checkpoint()
+    GameState.run_checkpoint["health"] = maxi(GameState.health, SAFE_HEALTH)
 
 
 ## Cuerpo listo para esta sala, todavía sin aparecer.
@@ -119,6 +129,7 @@ func _on_room_changed(room: Room) -> void:
     _door = null
     pending = -1.0
     _patience = 0.0
+    _scripted = false
     if config == null:
         if is_hunting():
             _forget(DATA.lost_min)
@@ -136,7 +147,7 @@ func _on_room_changed(room: Room) -> void:
         _meet_on_the_way_back()
     else:
         pending = clampf(travel + DATA.door_time, DATA.arrival_min, DATA.arrival_max) + config.extra_delay
-    _thin_out(room, config.keep_infected)
+    thin_out(room, config.keep_infected)
 
 
 ## El cuerpo se arma con la pantalla en negro y espera escondido; el mapa de la sala se calcula de a poco.
@@ -148,18 +159,20 @@ func _prepare_body(room: Room) -> void:
     stalker.can_charge = config.can_charge
     stalker.visible = false
     stalker.fell_to_knees.connect(LINES.kneeled)
-    room.add_child(stalker)
+    room.get_node("Enemies").add_child(stalker)   # ahí se dibuja en vivo aunque el fondo sea una imagen
 
 
 ## Lo que tarda en llegar a la puerta por la que ella salió.
 func _travel_time() -> float:
     if stalker == null or not is_instance_valid(stalker) or not stalker.visible:
         return 2.0
+    if stalker.phase == Stalker.Phase.SCENE:
+        return 6.0
     return stalker.path_left / DATA.run_speed + stalker.grab.seconds_left()
 
 
 ## Con él detrás cabe un infectado más, no tres: los otros no aparecen en esta visita (no cuentan como muertos).
-static func _thin_out(room: Room, keep: String) -> void:
+static func thin_out(room: Room, keep: String) -> void:
     for enemy: Infected in room.find_children("*", "Infected", true, false):
         if enemy.start_state in ["corpse", "dying"] or enemy.name == keep or not enemy.is_alive():
             continue
@@ -206,6 +219,9 @@ func _physics_process(delta: float) -> void:
         nav.build()
     if stalker.visible:
         _last_spot = stalker.global_position
+        _scripted = false
+        return
+    if _scripted:
         return
     if not _holds.is_empty() or player.cinematic_immune or SceneLoader.is_busy() or not player.is_alive():
         return
