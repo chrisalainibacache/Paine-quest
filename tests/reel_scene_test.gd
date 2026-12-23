@@ -1,10 +1,10 @@
 extends "res://tests/test_case.gd"
-## Escenas hechas de planos del capítulo 1 («¿Quién está contigo?», «Cumplí», «Las manos», don Arturo, la muchacha y Hernán), en su sala de verdad: los textos caben y se
+## Escenas hechas de planos del capítulo 1 («¿Quién está contigo?», «Cumplí», «Las manos», don Arturo, la muchacha y Hernán) y Skull en el tren descarrilado, en su sala de verdad: los textos caben y se
 ## alcanzan a leer, no falta ningún archivo, no se saltan, y al terminar o cortarse la sala queda como estaba.
 ## Uso: godot --headless --path . -s res://tests/reel_scene_test.gd
 
 const REEL := preload("res://levels/kit/live/live_reel.gd")
-const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan"]
+const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan", "skull_tren"]
 
 var _player: Player
 
@@ -62,7 +62,7 @@ func _files(id: String, data: Dictionary) -> void:
             if not (data["props"] as Dictionary).has(prop):
                 missing.append(prop)
     for cue: Array in data["cues"]:
-        if not cue[1] in ["hush", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]):
+        if not cue[1] in ["hush", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]) and not ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % cue[1]):
             missing.append("sonido " + String(cue[1]))
     _check(missing.is_empty(), "%s: no falta ninguna actuación, imagen ni sonido %s" % [id, missing])
 
@@ -90,7 +90,7 @@ func _plays(id: String, data: Dictionary) -> void:
     _check(root.get_camera_3d() == scene.get("_camera"), "%s: manda la cámara de la escena" % id)
     var tap := InputEventMouseButton.new()
     tap.pressed = true
-    var line: Dictionary = data["lines"][0]
+    var line: Dictionary = data["lines"][0] if not (data["lines"] as Array).is_empty() else {"at": 1.0}   # la de Skull no tiene texto
     scene.set("clock", float(line["at"]) + 0.3)
     await _frames(2)
     scene.call("_on_touch", tap)

@@ -837,6 +837,12 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **La muchacha se va por el paso bajo nivel**, por donde entró Isabella: viene de Buin y va a Paine. Con `seen:arturo_dead` Isabella recuerda el cuerpo, calla y al quedar sola dice «Va a pasar al lado de él. No supe decírselo.»; solo con `met:arturo` le cuenta que su papá la anda buscando por la vía; sin nada, que no ha visto a nadie así.
 - **Hernán (oficina del jefe, 25,8 s):** antes salía de espaldas; ahora se le ve la cara y muestra la foto de su señora de abrigo rojo. En fotos fijas; grabarla espera el sí de Chris. Al conectarla, su cadáver del tren descarrilado tiene que usar este mismo cuerpo.
 
+## Primer encuentro con Skull, tren descarrilado (2026-12-23, Chris: «Sí, ármala así»)
+- **Estado: en fotos fijas, sin grabar ni conectar.** `skull_tren`, 18,2 s, sin texto. Archivo previsto: `skull_tren.ogv`, bandera `cinematic:skull_tren`.
+- **Parte** al recoger el fierro en (-3,4; 2,0), de vuelta de la caseta, para que no quede pegada a «Contesta». **Termina** con Isabella en (-3,4; 1,35) mirando la puerta con el fierro en la mano derecha y Skull de pie en (4,8; 1,0). Correr y trabar la puerta lo hace el jugador.
+- En el túnel sigue apareciendo solo la sombra: aquí se le ve entero por primera vez. Nadie explica quién es.
+- Skull actúa con sus propios movimientos (`levels/kit/live/live_beast.gd`), no se hornea como las personas.
+
 ## Segunda revisión de las escenas (2026-12-23, Chris: «Decide tú los arreglos de lo que encuentres»)
 - **Textos según la partida:** en `escena.json` una línea puede traer `segun` (bandera → texto) y un plano o línea `si`/`no` (solo con, o sin, esa bandera). `banderas` dice con cuáles se graba el video. «La lista»: «Rojas habló con usted» solo con `talked:rojas`.
 - **Cuerpos y objetos:** el fusil de Salinas va terciado con correa (`tools/cinematics/correa.py`); Isabella guarda el teléfono antes de levantar las manos; al oído la pantalla va contra la mejilla y apagada; el infectado del andén sur es un obrero y cae con los brazos apoyados; las botas de Salinas se ven en «El tope»; la libreta es la misma en las dos escenas y tiene una persona por línea.

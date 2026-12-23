@@ -4,6 +4,7 @@ extends Node3D
 ## Isabella actúa con copias de su propio modelo; la del juego queda oculta. Los objetos se construyen aquí (live_prop.gd).
 
 const PROP := preload("res://levels/kit/live/live_prop.gd")
+const BEAST := preload("res://levels/kit/live/live_beast.gd")
 const HANDS := "res://assets/characters/%s/manos/"
 const HEADS := ["Bip01 Head", "Head"]
 const SCENE_LAYER := 2   # capa de dibujo 2: luces que solo tocan a los personajes
@@ -15,6 +16,7 @@ var _props: Dictionary = {}
 var _object_player: AnimationPlayer
 var _lights: Array[Light3D] = []
 var _light_data: Array = []
+var _beast: Node3D   # Skull (live_beast.gd)
 var _infected: Infected
 var _infected_player: AnimationPlayer
 var _shot: Dictionary = {}
@@ -44,6 +46,10 @@ func begin(player: Player, _acting: Dictionary) -> void:
     add_child(_object_player)
     _object_player.root_node = _object_player.get_path_to(self)
     _object_player.add_animation_library(&"", AnimationLibrary.new())
+    if data.has("bestia"):
+        _beast = BEAST.new()
+        add_child(_beast)
+        _beast.call("build", data["bestia"], 1 | SCENE_LAYER)
     if data.has("infected"):
         _add_infected(data["infected"])
     for shot: Dictionary in data["shots"]:
@@ -197,6 +203,8 @@ func stage(shot: Dictionary) -> void:
     if shot.has("objects"):
         _object_player.play(shot["objects"])
         _object_player.pause()
+    if _beast != null:
+        _beast.visible = shot.has("bestia")
     if _infected != null:
         _infected.visible = shot.has("infected")
         if shot.has("infected"):
@@ -252,6 +260,8 @@ func pose(t: float) -> void:
         player.seek(minf(t, player.current_animation_length), true)
     if _shot.has("objects"):
         _object_player.seek(minf(t, _object_player.current_animation_length), true)
+    if _shot.has("bestia"):
+        _beast.call("pose", _shot["bestia"], t)
     if _shot.has("infected"):
         var spec: Dictionary = _shot["infected"]
         var since := t
@@ -364,6 +374,7 @@ func end() -> void:
     _lights.clear()
     _light_data = []
     _shot = {}
+    _beast = null
     _infected = null
     _infected_player = null
     _object_player = null
