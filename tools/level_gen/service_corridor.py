@@ -61,7 +61,7 @@ with k.untracked():
                 locked_text="Casillero «H. SOTO». Candado de cuatro números.")
     k.label("HectorTag", "Interactables", (-2.72, 1.62, -0.52), "H. SOTO", 14, (0.92, 0.85, 0.6))
 k.leo_hint("LeoLocker", (-2.0, 0, 0.3), [
-    "Leo: Ese casillero dice H. SOTO. Rosa guardó ahí su arma larga.",
+    "Leo: Ese casillero dice H. SOTO. Rosa guardó ahí el arma larga.",
     "Leo: Rosa dejó la clave en un papel, en la boletería.",
     "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712."], show_if="found:pistol", hide_if="puzzle:station_locker:container_searched")
 # Hernán ya no cruza este pasillo: su escena de encuentro está en la oficina del jefe (oficina_jefe.py, E2).
@@ -95,6 +95,6 @@ detail.dress(k, -6.0, 6.0, -1.0, 1.0, H, theme="corridor", seed=505, windows=Fal
 detail.against(k, "Extinguisher", "DetailProps", "extinguisher", "-z", 5.2, y=0.35, wainscot=0.05)
 k.door_frame("FrameMachines", 0.5, -1.0, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
 k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
-k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/service_corridor.tscn")
 print("corridor ok")

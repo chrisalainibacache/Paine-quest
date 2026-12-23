@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3e5rw8qdjj5a"
-path="res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.ctex"
+path.s3tc="res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.s3tc.ctex"
+path.etc2="res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "92a24badd1ea315f996ef5f0deb1efdf"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_i1c_torso.jpg"
-dest_files=["res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.ctex"]
+dest_files=["res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.s3tc.ctex", "res://.godot/imported/isabella_i1c_torso.jpg-c23e7740940db6fe3e1efcde38339b39.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

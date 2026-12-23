@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhh3a5hyih741"
-path="res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.ctex"
+path.s3tc="res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.s3tc.ctex"
+path.etc2="res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1886bfa216af5032372fb2fb63a0bd63"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_i1_zapatillas.jpg"
-dest_files=["res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.ctex"]
+dest_files=["res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.s3tc.ctex", "res://.godot/imported/isabella_i1_zapatillas.jpg-43f0b6ca28b08dcb0758dfdab15740fd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

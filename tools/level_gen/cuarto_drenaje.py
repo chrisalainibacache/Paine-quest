@@ -17,18 +17,20 @@ k.door("ToUnderpass", (3.6, 0, 0.0), T % "underpass", "from_drain", prompt="BAJA
 k.spawn("from_walkway", (-3.2, 0.05, 0.0), (1, 0))
 k.spawn("from_underpass", (3.2, 0.05, 0.0), (-1, 0))
 k.infected("Drowned", (0.6, 0.05, 1.0), yaw=1.0, state="lying", kind="infected_pale")
-# Don Lucho, guardavías (chaleco naranjo), moribundo junto a la escotilla: entrega balas 9 mm y se levanta a los 8 s (pelea antes de bajar).
+# Don Lucho, guardavías (overol naranjo), moribundo junto a la escotilla: sentado contra la pared, se aprieta la pierna mordida. Sigue vivo: piel y ropa
+# de persona (civil) hasta que se levanta. Entrega balas 9 mm y se levanta a los 8 s (pelea antes de bajar).
 # La sala no es segura (sin máquina de escribir): puede haber infectados.
 with k.untracked():
-    k.dying("Lucho", (2.7, 0.05, -1.1), -2.2, "infected_guardavia", "lying", "lucho",
-            ["(Un guardavías de chaleco naranjo, tendido. Se aprieta una pierna.)",
-             "Lucho: No baje todavía, niña. Escúcheme.",
-             "Lucho: Cuarenta años en la vía. Y me tocó a mí, oiga.",
-             "Lucho: Abajo se cortó la luz. Arriba camina algo grande.",
+    k.dying("Lucho", (3.7, 0.05, -1.15), -math.pi / 2, "infected_guardavia", "sit_leg", "lucho",
+            ["(Un guardavías de overol naranjo, en el suelo. Se aprieta una pierna.)",
+             "Lucho: No baje todavía, niña. Soy Lucho, el guardavías.",
+             "Lucho: Treinta y dos años en la vía. Y me tocó a mí, oiga.",
+             "Isabella: «Apóyese en mí. Lo ayudo a salir.»",
+             "Lucho: No, déjeme. Abajo no hay luz. Arriba camina algo grande.",
              "Lucho: Usted corra derecho y no mire pa' arriba.",
              "Lucho: En el bolso hay balas. Lléveselas, yo ya no cazo."],
-            ["Don Lucho suelta la pierna. Se queda mirando el techo.", "Isabella: «Perdón, don Lucho.»", "Leo: Isabella… se está moviendo."],
-            gives_item="ammo_9mm", gives_amount=15, rise_after_s=8, wound_bones=("LeftUpperLeg",))
+            ["Don Lucho suelta la pierna. Se le cae la cabeza.", "Isabella: «Perdón, don Lucho.»", "Leo: Isabella… se está moviendo."],
+            gives_item="ammo_9mm", gives_amount=15, rise_after_s=8, wound_bones=("LeftUpperLeg",), civil=True)
 k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [

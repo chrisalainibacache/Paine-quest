@@ -73,7 +73,7 @@ k.spawn("from_corridor", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_office", (3.0, 0.05, -0.6), (-1, 0))
 k.spawn("from_signal_cabin", (-2.9, 0.05, -2.2), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio del guardia. Rosa dejó aquí sus balas.', 'Leo: Rosa la dejó para alguien. Para ti.', 'Leo: Recoge la pistola y las balas del escritorio del guardia.'], hide_if='found:pistol')
+k.leo_hint('LeoGuardDesk', (-1.5, 0, -0.65), ['Leo: El escritorio del guardia. Ahí quedó su pistola.', 'Leo: Esa pistola era de don Héctor. A él ya no le sirve.', 'Leo: Recoge la pistola y las balas del escritorio del guardia.'], hide_if='found:pistol')
 k.leo_hint('LeoCorridor', (1.6, 0, -0.6), ['Leo: Esta puerta dice JEFATURA.', 'Leo: Detrás de JEFATURA respira alguien. Despacio.', 'Leo: JEFATURA da a la oficina. La bodega está al fondo del pasillo.'], show_if='found:pistol', hide_item='gate_key')
 # Zócalo y luces de la pasada de detalle; los muebles van a mano para que la sala se lea como boletería.
 detail.dress(k, -4.0, 4.0, -3.5, 3.5, H, theme="office", seed=507, windows=False, furniture=False, extinguisher=False)

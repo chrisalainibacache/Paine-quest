@@ -22,3 +22,7 @@ impact = "pistol"
 recoil = 1.1
 recoil_time = 0.22
 noise_range = 10.0
+handle = Vector3(0, 0.022, -0.008)
+trigger = Vector3(0, 0.068, 0.036)
+support = Vector3(0, 0, 0.092)
+support_kind = "vertical"

@@ -539,8 +539,8 @@ corpse_pose = "sit_wall"
 [node name="Survivor" type="Node3D" parent="Enemies/Fuentes"]
 script = ExtResource("19_dying_surviv")
 survivor_id = "fuentes"
-lines = PackedStringArray("(Un miliciano joven, sentado contra la pared. Trapo rojo al cuello.)", "Fuentes: No se acerque tanto, señorita. Me mordieron en el andén.", "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.", "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.", "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.", "Isabella: «Se lo digo, cabo.»", "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
-death_lines = PackedStringArray("Isabella: «¿Cabo? ¿Fuentes?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora.")
+lines = PackedStringArray("(Un miliciano joven, sentado contra la pared. Sangre en el cuello.)", "Fuentes: No me toque, señorita. Me mordieron en el andén.", "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.", "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.", "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.", "Isabella: «Se lo digo, cabo.»", "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
+death_lines = PackedStringArray("Isabella: «¿Cabo? ¿Me oye?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora.")
 rise_after_s = 25
 gives_item = "shotgun"
 gives_amount = 1

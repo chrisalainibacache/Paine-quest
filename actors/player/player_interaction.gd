@@ -54,6 +54,7 @@ func _recover_if_stuck() -> void:
     if Time.get_ticks_msec() / 1000.0 - _busy_since > STUCK_AFTER:
         push_warning("PlayerInteraction: acción trabada, se libera a Isabella.")
         busy = false
+        player.end_talk()
         player.controls_locked = false
 
 
@@ -68,6 +69,7 @@ func use(target: Interactable) -> void:
     player.face_direction(target.global_position - player.global_position, 1.0)
     var started := Time.get_ticks_msec()
     await target.interact(player)
+    player.end_talk()
     Diag.log("fin de %s tras %.1f s" % [target.name, (Time.get_ticks_msec() - started) / 1000.0])
     finished.emit(target, (Time.get_ticks_msec() - started) / 1000.0)
     # Si la acción cambió de sala, el SceneLoader devuelve los controles al terminar.

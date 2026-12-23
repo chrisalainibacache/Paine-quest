@@ -61,10 +61,93 @@ static func sit_seat(skeleton: Skeleton3D, model: Node3D, seat_height := 0.56) -
     _aim(skeleton, to_model, "RightUpperLeg", "RightLowerLeg", Vector3(-0.16, -0.03, 1.0))
     _aim(skeleton, to_model, "RightLowerLeg", "RightFoot", Vector3(-0.06, -1.0, 0.12))
     _aim(skeleton, to_model, "RightFoot", "RightToes", Vector3(-0.05, -0.15, 1.0))
-    _aim(skeleton, to_model, "RightUpperArm", "RightLowerArm", Vector3(-0.15, -0.95, 0.2))
-    _aim(skeleton, to_model, "RightLowerArm", "RightHand", Vector3(-0.35, -0.25, 0.9))
-    _aim(skeleton, to_model, "LeftUpperArm", "LeftLowerArm", Vector3(0.15, -0.95, 0.2))
-    _aim(skeleton, to_model, "LeftLowerArm", "LeftHand", Vector3(0.35, -0.25, 0.9))
+    # Las manos descansan sobre los muslos (antes quedaban en el aire, a los lados).
+    for side: String in ["Left", "Right"]:
+        var knee := _at(skeleton, to_model, side + "LowerLeg")
+        var hip := _at(skeleton, to_model, side + "UpperLeg")
+        _reach(skeleton, to_model, side, hip.lerp(knee, 0.62) + Vector3.UP * 0.1, Vector3(0.5 if side == "Left" else -0.5, -0.4, -0.8))
+
+
+## «sit_leg»: sentado en el suelo contra la pared, apretándose el muslo izquierdo con las dos manos (don Lucho). Las piernas son las de sit_wall.
+static func sit_leg(skeleton: Skeleton3D, model: Node3D) -> void:
+    sit_wall(skeleton, model)
+    var to_model := model.global_transform.affine_inverse() * skeleton.global_transform
+    _aim(skeleton, to_model, "Spine", "Chest", Vector3(0.05, 1.0, 0.24))
+    _aim(skeleton, to_model, "Neck", "Head", Vector3(0.12, 0.93, 0.36))
+    var hip := _at(skeleton, to_model, "LeftUpperLeg")
+    var knee := _at(skeleton, to_model, "LeftLowerLeg")
+    var thigh := hip.lerp(knee, 0.68)   # sobre la rodilla: más arriba las manos quedaban en la ingle
+    _reach(skeleton, to_model, "Left", thigh + Vector3(0.1, 0.05, 0.0), Vector3(0.9, -0.3, -0.4))
+    _reach(skeleton, to_model, "Right", thigh + Vector3(-0.08, 0.06, 0.02), Vector3(-0.8, -0.4, -0.3))
+
+
+## «prone»: boca abajo, cayó hacia adelante (la cabeza hacia donde caminaba, +Z del modelo), la cara de lado, el brazo derecho estirado y el
+## izquierdo doblado junto al cuerpo. Antes se daba vuelta la muerte de espaldas y la cabeza quedaba 20 cm bajo tierra.
+static func prone(skeleton: Skeleton3D, model: Node3D) -> void:
+    skeleton.reset_bone_poses()
+    var to_model := model.global_transform.affine_inverse() * skeleton.global_transform
+    var hips := skeleton.find_bone("Hips")
+    if hips < 0:
+        return
+    var parent := skeleton.get_bone_parent(hips)
+    var parent_pose := skeleton.get_bone_global_pose(parent) if parent >= 0 else Transform3D.IDENTITY
+    skeleton.set_bone_pose_position(hips, parent_pose.affine_inverse() * (to_model.affine_inverse() * Vector3(0.0, 0.13, -0.25)))
+    # La pelvis gira 90° hacia adelante: el frente del cuerpo queda contra el suelo.
+    var tip := to_model.basis.orthonormalized().inverse() * Basis(Vector3.RIGHT, PI / 2) * to_model.basis.orthonormalized()
+    var parent_basis := parent_pose.basis.orthonormalized()
+    skeleton.set_bone_pose_rotation(hips, (parent_basis.inverse() * tip * parent_basis * Basis(skeleton.get_bone_pose_rotation(hips))).get_rotation_quaternion())
+    _aim(skeleton, to_model, "Spine", "Chest", Vector3(0.05, 0.05, 1.0))
+    _aim(skeleton, to_model, "Neck", "Head", Vector3(0.16, -0.12, 1.0))
+    var head := skeleton.find_bone("Head")
+    if head >= 0:   # la mejilla en el suelo
+        skeleton.set_bone_pose_rotation(head, skeleton.get_bone_pose_rotation(head) * Quaternion(Vector3.UP, 1.1))
+    _aim(skeleton, to_model, "LeftUpperLeg", "LeftLowerLeg", Vector3(0.3, -0.05, -1.0))
+    _aim(skeleton, to_model, "LeftLowerLeg", "LeftFoot", Vector3(0.05, 0.0, -1.0))
+    _aim(skeleton, to_model, "LeftFoot", "LeftToes", Vector3(0.5, -0.12, -0.8))
+    _aim(skeleton, to_model, "RightUpperLeg", "RightLowerLeg", Vector3(-0.12, -0.05, -1.0))
+    _aim(skeleton, to_model, "RightLowerLeg", "RightFoot", Vector3(-0.08, 0.0, -1.0))
+    _aim(skeleton, to_model, "RightFoot", "RightToes", Vector3(-0.4, -0.12, -0.9))
+    _aim(skeleton, to_model, "RightUpperArm", "RightLowerArm", Vector3(-0.55, -0.12, 0.8))
+    _aim(skeleton, to_model, "RightLowerArm", "RightHand", Vector3(0.1, -0.12, 1.0))
+    _aim(skeleton, to_model, "LeftUpperArm", "LeftLowerArm", Vector3(0.85, -0.18, -0.35))
+    _aim(skeleton, to_model, "LeftLowerArm", "LeftHand", Vector3(0.25, -0.1, 0.95))
+
+
+## Giros de los brazos ya sueltos, colgando a los lados: {hueso: giro}. Los usa el moribundo al soltar la pierna.
+static func loose_arms(skeleton: Skeleton3D, model: Node3D) -> Dictionary:
+    var to_model := model.global_transform.affine_inverse() * skeleton.global_transform
+    var bones := {}
+    for bone: String in ["LeftUpperArm", "LeftLowerArm", "RightUpperArm", "RightLowerArm"]:
+        bones[bone] = skeleton.get_bone_pose_rotation(skeleton.find_bone(bone))
+    for side: String in ["Left", "Right"]:
+        var out := 1.0 if side == "Left" else -1.0
+        _aim(skeleton, to_model, side + "UpperArm", side + "LowerArm", Vector3(0.42 * out, -0.88, 0.1))
+        _aim(skeleton, to_model, side + "LowerArm", side + "Hand", Vector3(0.45 * out, -0.75, 0.4))
+    var loose := {}
+    for bone: String in bones:
+        loose[bone] = skeleton.get_bone_pose_rotation(skeleton.find_bone(bone))
+        skeleton.set_bone_pose_rotation(skeleton.find_bone(bone), bones[bone])
+    return loose
+
+
+## Dónde está un hueso, en el espacio del modelo.
+static func _at(skeleton: Skeleton3D, to_model: Transform3D, bone_name: String) -> Vector3:
+    return to_model * skeleton.get_bone_global_pose(skeleton.find_bone(bone_name)).origin
+
+
+## Lleva la mano de ese lado a `target` (espacio del modelo) doblando el codo hacia `pole`.
+static func _reach(skeleton: Skeleton3D, to_model: Transform3D, side: String, target: Vector3, pole: Vector3) -> void:
+    var shoulder := _at(skeleton, to_model, side + "UpperArm")
+    var upper := shoulder.distance_to(_at(skeleton, to_model, side + "LowerArm"))
+    var lower := _at(skeleton, to_model, side + "LowerArm").distance_to(_at(skeleton, to_model, side + "Hand"))
+    var way := target - shoulder
+    var reach := clampf(way.length(), absf(upper - lower) + 0.01, upper + lower - 0.005)
+    var along := way.normalized()
+    var bend := (pole - along * pole.dot(along)).normalized()
+    var cos_a := clampf((upper * upper + reach * reach - lower * lower) / (2.0 * upper * reach), -1.0, 1.0)
+    var elbow := shoulder + along * upper * cos_a + bend * upper * sqrt(1.0 - cos_a * cos_a)
+    _aim(skeleton, to_model, side + "UpperArm", side + "LowerArm", elbow - shoulder)
+    _aim(skeleton, to_model, side + "LowerArm", side + "Hand", shoulder + along * reach - elbow)
 
 
 ## Gira el hueso por el camino más corto hasta que su hijo quede en la dirección `desired` (espacio del modelo).

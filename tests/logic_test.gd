@@ -5,7 +5,7 @@ extends "res://tests/test_case.gd"
 const ST := "res://levels/station/"
 const TR := "res://levels/tracks/"
 const AMMO := preload("res://data/items/ammo_9mm.tres")
-const SUSHI := preload("res://data/items/sushi.tres")
+const CRANK := preload("res://data/items/manivela.tres")   # una por casilla: llena la mochila
 const ENGINEER_KEY := preload("res://data/items/engineer_key.tres")
 const GATE_KEY := preload("res://data/items/gate_key.tres")
 const WAGON_BURST := "puzzle:cap2_tool_case:container_searched"
@@ -272,15 +272,14 @@ func _leo_hints() -> void:
 ## 7. Don Lucho no pierde balas: o caben todas o primero hay que hacer espacio.
 func _lucho_never_loses_ammo() -> void:
     _reset(false)
-    GameState.inventory.add(AMMO, AMMO.max_stack - 5)
-    GameState.inventory.add(SUSHI, Inventory.SIZE * SUSHI.max_stack)
+    GameState.inventory.add(CRANK, Inventory.SIZE)   # sin balas en la mochila: las suyas piden una casilla
     var before := GameState.inventory.count_of(AMMO)
     await _go(TR + "cuarto_drenaje.tscn", "from_walkway")
     _freeze_enemies()
     await _use("Survivor")
     _check(GameState.inventory.count_of(AMMO) == before and not GameState.has_flag("dying_gave:lucho") and not GameState.has_flag("talked:lucho"),
-        "Lucho con espacio para 5: espera a que haya lugar, no se pierde ninguna (%s)" % str(said))
-    GameState.inventory.take(SUSHI, 2)
+        "Lucho con la mochila llena: espera a que haya lugar, no se pierde ninguna (%s)" % str(said))
+    GameState.inventory.take(CRANK, 2)
     await _use("Survivor")
     _check(GameState.inventory.count_of(AMMO) == before + 15, "Lucho con espacio: entrega las 15")
     _check(_heard("(15)") and not _heard("(0)"), "Lucho: el mensaje dice cuántas entregó (%s)" % str(said.filter(func(l: String) -> bool: return "Recogí" in l)))
@@ -313,7 +312,7 @@ func _raul_knows_you_have_the_key() -> void:
     await _go(ST + "oficina_jefe.tscn", "from_ticket_office")
     GameState.inventory.add(GATE_KEY)
     await _use("RaulDoor")
-    _check(not _heard("está en el cajón") and not _heard("Dispárele") and _heard("tren militar") and GameState.has_flag("talked:raul"),
+    _check(not _heard("está en el cajón") and not _heard("Dispárele") and _heard("pasan los militares") and GameState.has_flag("talked:raul"),
         "Raúl con la llave ya encontrada (%s)" % str(said))
 
 
@@ -384,7 +383,7 @@ func _map_counts_the_dying() -> void:
 ## 12. Con la mochila llena el estuche entrega la llave igual (y empieza la emboscada); el resto espera adentro.
 func _tool_case_with_full_bag() -> void:
     _reset(false)
-    GameState.inventory.add(SUSHI, Inventory.SIZE * SUSHI.max_stack)
+    GameState.inventory.add(CRANK, Inventory.SIZE)
     await _go(TR + "wagon_interior.tscn", "from_derailed")
     _freeze_enemies()
     await _use("ToolCase")
@@ -393,7 +392,7 @@ func _tool_case_with_full_bag() -> void:
     await _use("ToolCase")
     _check(_heard("No me cabe") and not GameState.inventory.has_id("ammo_shells"), "estuche con mochila llena: el resto sigue adentro (%s)" % str(said))
     _check((main.room.get_node("Interactables/ToolCase") as SearchContainer).has_contents() and map.is_room_pending("wagon_interior"), "estuche con mochila llena: el mapa lo marca pendiente")
-    GameState.inventory.take(SUSHI, 3 * SUSHI.max_stack)
+    GameState.inventory.take(CRANK, 3)
     await _use("ToolCase")
     _check(GameState.inventory.count_of(ENGINEER_KEY) == 1 and GameState.inventory.has_id("ammo_shells") and not (main.room.get_node("Interactables/ToolCase") as SearchContainer).has_contents(),
         "estuche: con espacio entrega el resto, sin repetir la llave (%s)" % str(said))

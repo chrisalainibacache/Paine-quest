@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://51ql7syaielb"
-path="res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.ctex"
+path.s3tc="res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.s3tc.ctex"
+path.etc2="res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "af47833bd3767e065f4e59f5a97dde02"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_i1_mezclilla.jpg"
-dest_files=["res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.ctex"]
+dest_files=["res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.s3tc.ctex", "res://.godot/imported/isabella_i1_mezclilla.jpg-9830117e964e05c524023470227a6afa.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

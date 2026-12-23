@@ -14,7 +14,9 @@ func _init() -> void:
     prompt = "LLAMAR"
 
 
-func interact(_player: Player) -> void:
+func interact(player: Player) -> void:
+    if player != null:
+        player.begin_talk()   # a quien está al otro lado no se le habla con el arma en alto
     Sfx.play("door", global_position, -14.0)
     var first := sets_flag.is_empty() or not GameState.has_flag(sets_flag)
     var known := not known_lines.is_empty() and GameState.inventory.has_id(known_item)

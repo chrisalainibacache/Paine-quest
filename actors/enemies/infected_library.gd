@@ -11,17 +11,19 @@ const ENEMY_DIR := "res://data/enemies/"
 static var _cache: Dictionary = {}
 static var _mutex := Mutex.new()
 static var _task := -1
+## Modelos que usa el hilo: [ruta de la escena, modelo, esqueleto]. Los crea y los libera el hilo principal.
+static var _waiting: Array[Array] = []
 
 
 ## Arma en segundo plano las bibliotecas de todos los modelos de infectado (una sola vez por partida).
 static func precache_async() -> void:
-    if _task >= 0:
+    if _task >= 0 or not _waiting.is_empty():
         return
-    # Todo `load()` se hace aquí, en el hilo principal: un `load()` dentro del hilo puede necesitar al principal (texturas) y,
-    # si el principal carga lo mismo, se traban. El hilo solo instancia y reasigna.
+    # Todo `load()` e `instantiate()` se hace aquí, en el hilo principal (los 13 modelos toman ~4 ms en PC). Un `load()` dentro del hilo
+    # puede necesitar al principal y se traban; y al reabrir la app en una sala con infectados, el hilo instanciaba y liberaba las mismas
+    # escenas que el principal al mismo tiempo, algo que Godot no protege. El hilo solo hace las cuentas de las animaciones.
     RETARGET._load_source(RETARGET.SOURCE_SCENE)   # registro estático de esqueletos fuente listo antes del hilo
     RETARGET._load_source(RETARGET.VINISH_SCENE)
-    var scenes_to_build: Array[PackedScene] = []
     var paths := PackedStringArray()
     for file in DirAccess.get_files_at(ENEMY_DIR):
         var clean := file.trim_suffix(".remap")
@@ -35,22 +37,27 @@ static func precache_async() -> void:
         for scene: PackedScene in scenes:
             if scene != null and not scene.resource_path.is_empty() and not paths.has(scene.resource_path):
                 paths.append(scene.resource_path)
-                scenes_to_build.append(scene)
-    _task = WorkerThreadPool.add_task(_build_all.bind(scenes_to_build), false, "infected_library")
+                var model := scene.instantiate() as Node3D
+                _waiting.append([scene.resource_path, model, _find_skeleton(model)])
+    _task = WorkerThreadPool.add_task(_build_all.bind(_waiting.duplicate()), false, "infected_library")
 
 
-static func _build_all(scenes: Array[PackedScene]) -> void:
-    for scene in scenes:
+static func _build_all(models: Array) -> void:
+    for entry: Array in models:
         _mutex.lock()
-        var done := _cache.has(scene.resource_path)
+        var done := _cache.has(entry[0])
         _mutex.unlock()
-        if done:
-            continue
-        var model := scene.instantiate() as Node3D
-        var skeleton := _find_skeleton(model)
-        if skeleton != null:
-            _build(scene.resource_path, model, skeleton)
-        model.free()
+        if not done and entry[2] != null:
+            _build(entry[0], entry[1], entry[2])
+    _free_models.call_deferred()
+
+
+## En el hilo principal, cuando el otro terminó.
+static func _free_models() -> void:
+    for entry: Array in _waiting:
+        entry[1].free()
+    _waiting.clear()
+    _reap()
 
 
 ## Biblioteca para `model` (instancia de `model.scene_file_path`). Si el hilo todavía no llega a ese modelo, se arma aquí mismo
@@ -75,7 +82,9 @@ static func _reap() -> void:
 
 ## Reasigna las pistas de huesos a la ruta real del esqueleto del modelo y compensa su pose de reposo.
 static func _build(key: String, model: Node3D, skeleton: Skeleton3D) -> AnimationLibrary:
+    _mutex.lock()   # los dos hilos copian el mismo recurso
     var library := ANIMATIONS.duplicate(true) as AnimationLibrary
+    _mutex.unlock()
     var skeleton_path := str(model.get_path_to(skeleton))
     var mapped_tracks := 0
     for anim_name: StringName in library.get_animation_list():

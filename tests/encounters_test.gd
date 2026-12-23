@@ -810,7 +810,8 @@ func _arturo_load() -> void:
 
 
 const HERNAN_LINES := ["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
-    "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Hernán: Así que está en la vía.", "Hernán: Viva."]
+    "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»",
+    "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva."]
 
 
 func _hernan_node() -> Node:
@@ -1013,7 +1014,7 @@ func _boot_main() -> void:
 
 
 const MUCHACHA_LINES := ["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
-    "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «…»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."]
+    "Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «No he visto a nadie así.»", "Muchacha: Es mi papá. Me debe estar esperando en Paine."]
 
 
 func _muchacha_node() -> Node:
@@ -1225,7 +1226,7 @@ func _muchacha_video() -> void:
     _check(not d.history.has(DIRECTOR.State.ARRIVING) and not d.history.has(DIRECTOR.State.TALKING) and d.actor == null, "Video: no pasa por la escena viva")
     _check(max_pos > 9.0, "Video: se reprodujo hasta el final (%.2f s)" % max_pos)
     _check(seen_lines.size() == MUCHACHA_LINES.size(), "Video: se muestran las %d líneas en la franja (%d)" % [MUCHACHA_LINES.size(), seen_lines.size()])
-    _check(seen_lines.size() == MUCHACHA_LINES.size() and seen_lines[3].begins_with("Isabella") and seen_lines[3].ends_with("«…»"), "Video: Isabella solo calla (línea «…»)")
+    _check(seen_lines.size() == MUCHACHA_LINES.size() and seen_lines[3].begins_with("Isabella") and seen_lines[3].ends_with("«No he visto a nadie así.»"), "Video: sin haber conocido a don Arturo, Isabella responde que no lo vio")
     _check(tapped and blocked_tap, "Video: un toque a mitad no lo salta (no se puede saltar)")
     _check(locked_all and hud_hidden, "Video: controles, HUD e inmunidad bloqueados mientras suena")
     _check(camera_same and no_pause, "Video: sin corte de cámara ni pausa del árbol")

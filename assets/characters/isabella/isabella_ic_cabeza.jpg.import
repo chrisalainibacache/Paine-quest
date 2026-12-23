@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqnxy3nbjuudh"
-path="res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.ctex"
+path.bptc="res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.bptc.ctex"
+path.astc="res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2e659d3a295f9488fd365c8cdb2ddd29"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_ic_cabeza.jpg"
-dest_files=["res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.ctex"]
+dest_files=["res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.bptc.ctex", "res://.godot/imported/isabella_ic_cabeza.jpg-8bc00f6570aa9b24cd4ffb2b110d5326.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

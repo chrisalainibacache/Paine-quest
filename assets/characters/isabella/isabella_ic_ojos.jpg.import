@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://db781oc36m6wx"
-path="res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.ctex"
+path.s3tc="res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.s3tc.ctex"
+path.etc2="res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a85d801994ee858503e25870dee96616"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_ic_ojos.jpg"
-dest_files=["res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.ctex"]
+dest_files=["res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.s3tc.ctex", "res://.godot/imported/isabella_ic_ojos.jpg-908d5e07325a8b36271bb3747b57340f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

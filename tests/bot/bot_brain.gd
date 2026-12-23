@@ -181,7 +181,7 @@ func _do(plan: Dictionary) -> void:
     var state := state()
     var promised := _promised(item)
     if style.get("full_bag", false) and not promised.is_empty():
-        tricks.fill_bag(promised)
+        tricks.fill_bag()
     if not await use(item, plan.kind):
         if body.main() != null and body.room_name() == plan.room:
             failed(key, "no logra usar")

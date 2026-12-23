@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5xduhwc5r2by"
-path="res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.ctex"
+path.s3tc="res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.s3tc.ctex"
+path.etc2="res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eacfa67b31805ad7386cf1b8ddd4d960"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/isabella/isabella_i1_piernas.jpg"
-dest_files=["res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.ctex"]
+dest_files=["res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.s3tc.ctex", "res://.godot/imported/isabella_i1_piernas.jpg-732c4f32d4f4b54fb6768c775c6474ca.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

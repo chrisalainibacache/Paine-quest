@@ -80,7 +80,7 @@ func interact(player: Player) -> void:
 
 
 func _describe(amount: int) -> String:
-    return item.display_name + (" (%d)" % amount if item.is_stackable() else "")
+    return item.display_name + item.amount_text(amount)
 
 
 func _flag_key() -> String:
