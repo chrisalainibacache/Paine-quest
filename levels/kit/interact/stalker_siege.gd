@@ -135,6 +135,7 @@ func _physics_process(delta: float) -> void:
         return
     if _door == null:
         _door = DOOR.at_marker(SceneLoader._instance.room, (SceneLoader._instance.room.get_node("Spawns/" + spawn) as Node3D).global_transform)
+        _door.process_mode = Node.PROCESS_MODE_ALWAYS   # si no, con un mensaje abierto la hoja se queda a medio abrir
     if step != Step.BARRED and get_tree().paused:
         return
     _time += delta

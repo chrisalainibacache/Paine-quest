@@ -111,6 +111,7 @@ func interact(player: Player) -> void:
 ## Reemplazo de la cinemática: la cámara del otro extremo muestra cómo cae y ruge. Se quita sola cuando exista el video.
 func _stand_in(player: Player) -> void:
     var before := get_viewport().get_camera_3d()
+    get_tree().call_group("hud", "hide")
     var there := _room.get_node_or_null("Cameras/%s/Camera3D" % skull_camera) as Camera3D
     if there == null:
         there = _room.get_node("Cameras/" + skull_camera).get_camera()
@@ -130,6 +131,7 @@ func _stand_in(player: Player) -> void:
     skull.process_mode = Node.PROCESS_MODE_INHERIT
     if is_instance_valid(before):
         before.make_current()
+    get_tree().call_group("hud", "show")
     player.face_direction(toward, 1.0)
 
 

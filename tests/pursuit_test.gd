@@ -93,7 +93,7 @@ func _where_he_is() -> String:
     if not is_instance_valid(skull):
         return "sin cuerpo"
     return "%s en %s, ella en %s%s" % [Stalker.Phase.keys()[skull.phase], skull.global_position.snapped(Vector3.ONE * 0.1), player.global_position.snapped(Vector3.ONE * 0.1),
-        "" if skull._may_attack() else ", sin poder pegar: descanso %.1f, golpeable %s, control %s, mensaje %s" % [skull._cooldown, player.can_be_hit(), not player.controls_locked, Dialogue.is_open()]]
+        "" if skull.attacks.may_attack() else ", sin poder pegar: descanso %.1f, golpeable %s, control %s, mensaje %s" % [skull.cooldown, player.can_be_hit(), not player.controls_locked, Dialogue.is_open()]]
 
 
 func _out() -> bool:
@@ -374,6 +374,13 @@ func _siege_barred() -> void:
     _check(not main.room.get_node("Interactables/ToDerailed").is_in_group("interactables"), "Vagón: mientras golpea, la puerta no se usa")
     await _seconds(8.0)
     _check(player.health == 100 and siege.step == SIEGE.Step.BARRED, "Vagón: trabada no entra")
+    paused = true   # como cuando Rojas habla: los golpes siguen y la hoja vuelve a su lugar después de cada uno
+    var shut := 0
+    for i in 180:
+        await _frames(1)
+        shut += int(not siege._door._gap.visible)
+    paused = false
+    _check(shut > 90 and shut < 180, "Vagón: con un mensaje abierto sigue golpeando y la puerta no queda a medio abrir (%d de 180 cuadros cerrada)" % shut)
     _check(await _until(func() -> bool: return siege.step == SIEGE.Step.QUIET, 14.0), "Vagón: al rato se calla")
     _check(GameState.get_flag(TRAIN.STAGE, "") == TRAIN.DONE and siege.can_interact(), "Vagón: callado, el fierro se puede sacar desde adentro")
     player.interaction.use(siege)

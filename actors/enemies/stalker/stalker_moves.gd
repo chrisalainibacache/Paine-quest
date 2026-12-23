@@ -15,7 +15,7 @@ static func connect_blow(stalker: Stalker) -> void:
         return
     player.knock_down(stalker.data.strike_damage, at)
     stalker._enter(Stalker.Phase.RECOVER)
-    stalker._cooldown = stalker.data.recover_hit
+    stalker.cooldown = stalker.data.recover_hit
 
 
 ## Los infectados que quedan en su camino salen a un lado: no lo frenan ni los atraviesa.
