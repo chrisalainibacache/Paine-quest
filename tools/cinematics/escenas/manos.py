@@ -58,10 +58,10 @@ t = E.time(5.0, 7.0); F = len(t); SHOT = .42; hit = ease(t, SHOT, SHOT + .12); t
 e = act(ELLA, t, [("f_idle_nervous_01", 3., .8, None, True)], IS, 118); e.turn(ELLA.spine, qaxis((0, 1., 0), -.62 * (1 - ease(t, .05, .40)))); duck = hit * (1 - .55 * ease(t, .9, 1.7)); fw, lf = dir_(118)
 e.turn(ELLA.spine, qaxis(tuple(lf), .30 * duck)); look(e, ELLA, mix(many(v(-1.75, 1.5, 2.3), F), v(3.0, 1.5, .2), turn), eyes_at=mix(many(v(-2.6, 1.5, 2.1), F), v(3.0, 1.5, .2), ease(t, SHOT + .4, SHOT + .7)), w=.95, max_head=1.25)
 hc = e.P[:, ELLA.head]
-hand(e, ELLA, "L", hc + fw * .20 + lf * .17 + v(0, -.12, 0), lf + v(0, -1, 0), hit); palm(e, ELLA, "L", v(0, 1, 0) + fw * .2, fw * .4 - lf * .6, hit); curl(e, ELLA, "L", 20, w=hit)
+alz = ease(t, SHOT + .02, SHOT + .50); hand(e, ELLA, "L", hc + fw * .20 + lf * .17 + v(0, -.12, 0) - UP * (.35 * (1 - alz))[:, None], lf + v(0, -1, 0), alz); palm(e, ELLA, "L", v(0, 1, 0) + fw * .2, fw * .4 - lf * .6, alz); curl(e, ELLA, "L", 20, w=alz)
 # la derecha no suelta el teléfono: se cubre con él en la mano y, ya erguida, lo guarda en el bolsillo de atrás
-sv = ease(t, 1.05, 1.95); bow = np.sin(np.pi * sv); c0 = v(-1.72, 1.22, .98); c1 = hc + fw * .17 - lf * .20 + v(0, -.10, 0); c2 = e.P[:, 0] - fw * .115 - lf * .085 + v(0, -.03, 0)
-c = mix(mix(many(c0, F), c1, hit), c2, sv) - lf * (.16 * bow)[:, None]; N_ = unit(mix(mix(many(v(-.75, .5, 0), F), many(-fw + v(0, .25, 0), F), hit), many(-fw, F), sv) - lf * (.6 * bow)[:, None])
+sv = ease(t, 1.05, 2.1); bow = np.sin(np.pi * sv); c0 = v(-1.72, 1.22, .98); c1 = hc + fw * .17 - lf * .20 + v(0, -.10, 0); c2 = e.P[:, 0] - fw * .115 - lf * .085 + v(0, -.03, 0)
+c = mix(mix(many(c0, F), c1, alz), c2, sv) - lf * (.16 * bow)[:, None]; N_ = unit(mix(mix(many(v(-.75, .5, 0), F), many(-fw + v(0, .25, 0), F), alz), many(-fw, F), sv) - lf * (.6 * bow)[:, None])
 c, U, N = in_hand(e, c, N_, pole=mix(many(v(0, -1, 0) - lf * .6, F), many(-fw * .8 - lf * .8 + v(0, -.2, 0), F), sv))
 fall = np.clip((t - SHOT) / .75, 0, 1); b = v(-2.98, 0, 1.88); ax = unit(v(.25, 0, 1.)); push = np.clip((t - SHOT) / .5, 0, 1) ** .6
 near = np.where(t < SHOT, -.12 * (1 - t / SHOT), 0.)

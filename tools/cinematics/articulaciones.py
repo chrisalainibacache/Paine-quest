@@ -85,19 +85,27 @@ def natural_arm(p, who, side, objs=(), punto=None, limites=COMODO, vueltas=4, pe
     """Deja el brazo entero dentro de lo que puede una persona: codo, antebrazo y, si no basta, gira la mano lo que sobre. `objs`: [(posición, giro)] que
     van en esa mano y giran con ella; `punto`: lugar del mundo que la mano está tocando y no debe soltar (F, 3). `pegado`: hueso
     con el que la mano se mueve en bloque (la cabeza, con el teléfono al oído). Devuelve los objetos corregidos."""
-    b = who.b; F = len(p.t); up, lo, h = who.arm[side]; R = reposo(who, side); m = R["m"]; objs = [(many_(a, F), np.broadcast_to(q, (F, 4)).copy()) for a, q in objs]
-    f, d, pr, _ = brazo(p, who, side); t0, t1 = torsion(p, who, side)
-    if f.min() > -50 and f.max() < 55 and d.min() > -24 and d.max() < 20 and np.abs(pr).max() < 72 and np.abs(t0).max() < 38: return objs   # la captura ya venía bien: no se toca
+    b = who.b; F = len(p.t); up, lo, h = who.arm[side]; R = reposo(who, side); m = R["m"]; f, d, pr, _ = brazo(p, who, side); t0, _ = torsion(p, who, side)
+    mal = (f < -50) | (f > 55) | (d < -24) | (d > 20) | (np.abs(pr) > 72) | (np.abs(t0) > 38)
+    if not mal.any(): return objs   # la captura ya venía bien: no se toca
+    kids = b.kids[up]; G0, W0 = p.G.copy(), p.P[:, h].copy(); H0_ = p.G[:, h].copy()
     for v_ in range(vueltas):
         acomodar(p, who, side, **k); f, d, pr, _ = brazo(p, who, side); nf, nd, np_ = (_tope(x, *l) for x, l in zip((f, d, pr), limites))
         if max(np.abs(nf - f).max(), np.abs(nd - d).max(), np.abs(np_ - pr).max()) < 1.5: break
         E, W = p.P[:, lo], p.P[:, h].copy(); a = unit(W - E); u = _perp(p.P[:, up] - E, a); rf, rd = np.radians(nf), np.radians(nd); ah = R["x"] * (np.cos(rd) * np.cos(rf))[:, None] - R["l"] * np.sin(rd)[:, None] - R["n"] * (np.cos(rd) * np.sin(rf))[:, None]
         lh = _perp(qr(qbetween(np.broadcast_to(R["x"], ah.shape), ah), np.broadcast_to(R["l"], ah.shape)), ah); tw = qr(qaxis_v(a, m * np.radians(np_)), u); Hn = qm(frame(a, tw), qc(frame(ah, lh))); H0 = qm(p.G[:, h], np.broadcast_to(qc(b.R[h]), (F, 4))); D = qm(Hn, qc(H0)); D = np.where(D[:, :1] < 0, -D, D); D = qn(gauss(D, 1.6))
-        p.orient(h, qm(D, p.G[:, h]), 1.0); C = W if punto is None else many_(punto, F); Wn = C + qr(D, W - C); p.reach(up, lo, h, Wn, p.P[:, lo] - p.P[:, up], 1.0); W1 = p.P[:, h]; objs = [(W1 + qr(D, a_ - W), qm(D, q)) for a_, q in objs]
+        p.orient(h, qm(D, p.G[:, h]), 1.0); C = W if punto is None else many_(punto, F); p.reach(up, lo, h, C + qr(D, W - C), p.P[:, lo] - p.P[:, up], 1.0)
     if pegado is not None:   # la postura del cuadro más cómodo vale para todos: la mano no resbala por la cara
-        f, d, pr, _ = brazo(p, who, side); j = int(gauss((f / 60) ** 2 + (d / 25) ** 2 + (pr / 80) ** 2, 4.).argmin()); B, P_ = p.G[:, pegado], p.P[:, pegado]; rel = lambda q: qm(B, np.broadcast_to(qm(qc(B[j]), q[j]), (F, 4))); mov = lambda a_: P_ + qr(B, np.broadcast_to(qr(qc(B[j]), a_[j] - P_[j]), (F, 3)))
-        W, Q = mov(p.P[:, h]), rel(p.G[:, h]); objs = [(mov(a_), rel(q)) for a_, q in objs]; W0 = p.P[:, h]; p.reach(up, lo, h, W, p.P[:, lo] - p.P[:, up], 1.0); p.orient(h, Q, 1.0)
-    acomodar(p, who, side, **k); return objs
+        f, d, pr, _ = brazo(p, who, side); j = int(gauss((f / 60) ** 2 + (d / 25) ** 2 + (pr / 80) ** 2, 4.).argmin()); B, P_ = p.G[:, pegado], p.P[:, pegado]; Q = qm(B, np.broadcast_to(qm(qc(B[j]), p.G[j, h]), (F, 4)))
+        W = P_ + qr(B, np.broadcast_to(qr(qc(B[j]), p.P[j, h] - P_[j]), (F, 3))); p.reach(up, lo, h, W, p.P[:, lo] - p.P[:, up], 1.0); p.orient(h, Q, 1.0)
+    acomodar(p, who, side, **k)
+    if pegado is None and not mal.all():   # lejos del problema manda la captura; se entra y se sale de a poco
+        w = np.convolve(np.pad(mal.astype(float), 12, "edge"), np.ones(25), "valid") > .5; w = np.clip(gauss(w.astype(float), 5.), 0, 1); L = lambda G: {i: G[:, i] if i == up else qm(qc(G[:, b.par[i]]), G[:, i]) for i in kids}
+        A0, A1 = L(G0), L(p.G); new = {}
+        for i in kids: q = qmix(A0[i], A1[i], w); new[i] = q if i == up else qm(new[b.par[i]], q)
+        for i in kids: p.G[:, i] = new[i]
+        p.fk()
+    D = qm(p.G[:, h], qc(H0_)); return [(p.P[:, h] + qr(D, many_(a_, F) - W0), qm(D, np.broadcast_to(q, (F, 4)))) for a_, q in objs]
 
 
 def many_(a, F): a = np.asarray(a, float); return np.broadcast_to(a, (F, 3)).copy() if a.ndim == 1 else a
