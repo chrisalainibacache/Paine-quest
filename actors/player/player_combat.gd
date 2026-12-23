@@ -13,6 +13,7 @@ const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const HEARING := preload("res://actors/enemies/infected_hearing.gd")
 const RECOIL_KICK := preload("res://actors/player/recoil_kick.gd")
+const WEAPON_HOLD := preload("res://actors/player/weapon_hold.gd")
 const AIM_TURN_SPEED := 16.0
 const RETARGET_INTERVAL := 0.2
 
@@ -119,7 +120,13 @@ func _refresh_held() -> void:
         held = HELD_WEAPON_SCENE.instantiate()
         _hand.add_child(held)
         held.setup(weapon)
+    WEAPON_HOLD.fit(held, weapon)
     held.visible = aiming or reloading
+
+
+## Avance de la recarga (0 a 1).
+func reload_progress() -> float:
+    return clampf(1.0 - _reload_timer / weapon.reload_time, 0.0, 1.0) if reloading and weapon != null else 1.0
 
 func _physics_process(delta: float) -> void:
     _fire_timer = maxf(_fire_timer - delta, 0.0)
