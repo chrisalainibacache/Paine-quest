@@ -74,5 +74,6 @@ k.leo_hint('LeoShedKey', (3.0, 0, 2.6), ['Leo: El galpón. Esa llave es de EFE, 
 k.leo_hint('LeoNoKey', (-5.6, 0, 1.0), ['Leo: El galpón tiene candado. La llave quedó en el vagón.', 'Leo: Ese candado pide llave. El conductor guardó una en el vagón.', 'Leo: Vuelve al vagón. El estuche está junto al asiento del conductor.'], hide_item='engineer_key', hide_if='unlocked:shed_gate')
 k.leo_hint('LeoGate', (3.0, 0, 2.4), ['Leo: La reja del fondo no se abre desde aquí.', 'Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.', 'Leo: Cruza el galpón y la pasarela. Por el drenaje se baja al paso.'], show_if='unlocked:shed_gate', hide_if='one_way_open:underpass_gate')
 k.door_frame("FrameShed", 3.0, 3.38, "x", width=1.4, wall_side=-1, panel="metal", group="Interactables")
+k.stalker_room(keep="Lying", charge=True, drops={"from_wagon": ((-9.6, 4.35, -0.8), (-10.6, 0.05, 1.5))})
 k.save(REPO + "/levels/tracks/convoy_side.tscn")
 print("convoy ok")

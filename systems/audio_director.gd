@@ -127,6 +127,8 @@ func _has_pursuit() -> bool:
         var infected := node as Infected
         if infected and (infected.state == Infected.State.CHASE or infected.state == Infected.State.ATTACK):
             return true
+        if node is Stalker and (node as Stalker).is_chasing():
+            return true
     return false
 
 

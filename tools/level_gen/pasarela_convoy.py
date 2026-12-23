@@ -34,5 +34,6 @@ for i, x in enumerate((-7.0, -2.4, 2.4, 7.0)):
 k.door_frame("FrameShed", -9.55, 0.0, "z", width=1.2, wall_side=1, panel="metal", group="Interactables", base_y=2.6)
 k.door_frame("FrameDrain", 9.55, 0.0, "z", width=1.2, wall_side=-1, panel="metal", group="Interactables", base_y=2.6)
 k.door_frame("FrameHub", 0.0, 1.62, "x", width=1.2, wall_side=-1, panel="metal", group="Interactables", base_y=2.6)
+k.stalker_room(keep="Horde0", hold_intro=True)
 k.save(REPO + "/levels/tracks/pasarela_convoy.tscn")
 print("pasarela_convoy ok")

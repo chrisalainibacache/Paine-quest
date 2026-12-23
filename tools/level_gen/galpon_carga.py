@@ -35,5 +35,6 @@ detail.against(k, "SackPallet", "Props", "sack_pallet", "-z", -4.9, wainscot=0.0
 detail.against(k, "ShelfA", "Props", "shelf_unit", "-z", 0.2, wainscot=0.04)
 detail.against(k, "ShelfB", "Props", "shelf_unit", "-z", 1.45, wainscot=0.04)
 detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.3, y=0.1, wainscot=0.04)
+k.stalker_room(keep="Stowaway", charge=True)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

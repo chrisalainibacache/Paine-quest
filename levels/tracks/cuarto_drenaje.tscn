@@ -19,7 +19,9 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/wall_pipe.tscn" id="17_wall_pipe"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="18_damp_stain"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="19_decal"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="20_infected"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="20_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="21_maquinista"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -373,6 +375,12 @@ rotation = Vector3(-1.5708, 1.2, 0)
 texture = ExtResource("18_damp_stain")
 size = Vector2(1.3, 1.3)
 
+[node name="StalkerRoom" type="Node3D" parent="."]
+script = ExtResource("20_stalker_room")
+body = ExtResource("21_maquinista")
+extra_delay = 12
+overhead = true
+
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)
 script = ExtResource("13_camera_zone")
@@ -410,4 +418,4 @@ start_state = "lying"
 [node name="Horde1" parent="Enemies" instance=ExtResource("10_infected")]
 position = Vector3(2.3, 0.05, 2.3)
 rotation = Vector3(0, 0.64, 0)
-data = ExtResource("20_infected")
+data = ExtResource("22_infected")

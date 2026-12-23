@@ -9,6 +9,8 @@ const LINKS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), 
 var reach: RefCounted
 var _astar := AStar3D.new()
 var _ids := {}
+## Puntos encarecidos por tener a Skull al lado -> su peso normal.
+var _feared := {}
 
 
 ## Arma la grilla desde donde está Isabella. Falso si no cabe en ninguna celda cercana (quedó metida en algo).
@@ -21,6 +23,7 @@ func build(room: Node3D, from: Vector3) -> bool:
                 started = reach.flood(from + Vector3(ring, 0.0, 0.0).rotated(Vector3.UP, TAU * i / 8.0))
     _astar.clear()
     _ids.clear()
+    _feared.clear()
     if not started:
         return false
     _astar.reserve_space(reach.cells.size())
@@ -55,6 +58,33 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
     if _astar.get_point_count() == 0:
         return PackedVector3Array()
     return _astar.get_point_path(_astar.get_closest_point(from), _astar.get_closest_point(to))
+
+
+## Encarece lo que queda cerca de `danger`: el camino da la vuelta por donde se pueda. INF = ya no hay peligro.
+func fear(danger: Vector3, radius: float) -> void:
+    for id: int in _feared:
+        _astar.set_point_weight_scale(id, _feared[id])
+    _feared.clear()
+    if not danger.is_finite():
+        return
+    for cell: Vector3i in _ids:
+        var id: int = _ids[cell]
+        var gap := _astar.get_point_position(id).distance_to(danger)
+        if gap < radius:
+            _feared[id] = _astar.get_point_weight_scale(id)
+            _astar.set_point_weight_scale(id, _feared[id] + (radius - gap) * 14.0)
+
+
+## Metros libres en línea recta (hasta `limit`).
+func free_run(from: Vector3, direction: Vector3, limit: float) -> float:
+    var gone := 0.0
+    while gone < limit:
+        gone += REACH.CELL
+        var at := from + direction * gone
+        var p := _astar.get_point_position(_astar.get_closest_point(at))
+        if Vector2(p.x - at.x, p.z - at.z).length() > REACH.CELL * 0.9 or absf(p.y - from.y) > 0.9:
+            return gone - REACH.CELL
+    return limit
 
 
 ## Largo del camino en metros (INF si no hay).

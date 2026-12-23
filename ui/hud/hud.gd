@@ -167,7 +167,7 @@ func _on_damaged(_amount: int) -> void:
 
 
 func _on_died() -> void:
-    await get_tree().create_timer(1.8).timeout
+    await get_tree().create_timer(player.death_delay).timeout
     death_screen.visible = true
     reward_continue_button.visible = not _reward_continue_used and Ads.available()
     reward_continue_button.disabled = false
