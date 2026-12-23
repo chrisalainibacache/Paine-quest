@@ -22,7 +22,7 @@ var _player: Player
 var _leo: Node3D
 var _leo_was_visible := true
 var _room: Node3D
-var _quiet := {}      # cuerpos de la sala en pausa -> cómo procesaban
+var _quiet := {}      # cuerpos de la sala y Leo en pausa -> cómo procesaban
 var _dimmed := {}     # luz de la sala -> energía propia
 var _hidden: Array[Node3D] = []
 var _glints: Array[GeometryInstance3D] = []
@@ -54,6 +54,8 @@ func begin(player: Player, _acting: Dictionary) -> void:
     if _leo != null:
         _leo_was_visible = _leo.visible
         _leo.visible = false
+        _quiet[_leo] = _leo.process_mode
+        _leo.process_mode = Node.PROCESS_MODE_DISABLED   # ni maúlla
     for light: Light3D in _room.find_children("*", "Light3D", true, false):
         if not is_ancestor_of(light):
             _dimmed[light] = [light.light_energy, light.is_processing()]
