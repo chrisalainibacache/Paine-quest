@@ -1,0 +1,4 @@
+fuentes.glb: "Military_Male_02" y rojas.glb: "Military_Male_04" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Uniforme repintado (camuflaje y parche MILICIA) y texturas reducidas a 1024 px por nosotros.
+La licencia pide conservar este aviso:
+Copyright (c) Microsoft Corporation. MIT License.
