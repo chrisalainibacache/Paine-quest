@@ -325,6 +325,8 @@ func _end() -> void:
 
 
 func _hide_blocker() -> void:
+    if not is_inside_tree():   # la partida se cerró en este mismo cuadro
+        return
     await get_tree().process_frame
     if _depth == 0:
         blocker.visible = false

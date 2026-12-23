@@ -42,11 +42,12 @@ for j in range(7):
 # Utilería.
 for i, x in enumerate((-3.0, 1.0)):   # entre puertas, no sobre los dinteles
     k.prop("Lantern%d" % i, "Props", "wall_lantern", (x, 2.4, 4.89), rot=(0, math.pi, 0))
-k.prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
-k.block("CartBed", "Props", (1.6, 0.45, 3.6), (2.0, 0.08, 1.0), "planks")
-for i, (x, z) in enumerate([(0.75, 3.2), (2.45, 3.2), (0.75, 4.0), (2.45, 4.0)]):
-    k.block("CartWheel%d" % i, "Props", (x, 0.2, z), (0.12, 0.4, 0.4), "rust")
-k.block("Luggage", "Props", (1.3, 0.75, 3.6), (0.7, 0.5, 0.45), "planks", solid=False)
+# Letrero entre dos columnas (antes una columna lo atravesaba por la mitad) y colgado del alero con dos varillas.
+k.prop("Sign", "Props", "station_sign", (2.0, 2.95, 0.15))
+for i, dx in enumerate((-0.9, 0.9)):
+    k.block("SignRod%d" % i, "Props", (2.0 + dx, 3.37, 0.15), (0.03, 0.36, 0.03), "metal", solid=False)
+k.prop("LuggageCart", "Props", "luggage_cart", (1.6, 0, 3.6))
+k.prop("CartLuggage", "Props", "luggage", (1.2, 0.49, 3.68))
 for i, (x, z, sz, seed) in enumerate([(3.6, 0.6, 1.7, 2.2), (-3.4, 2.6, 1.0, 5.8), (4.6, -0.6, 1.3, 0.9)]):
     k.prop("Stain%d" % i, "Props", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 k.prop("LampWest", "Lights", "sodium_lamp", (-3.0, 3.34, 2.2))
@@ -64,8 +65,8 @@ k.door("door_sur_maquinas", (-1.6, 0, 4.5), "res://levels/station/sala_maquinas.
 k.door_frame("FrameCabina", 3.3, 4.9, "x", width=1.1, wall_side=-1, panel="planks")
 k.door("door_sur_cabina", (3.3, 0, 4.5), "res://levels/station/cabina_senales.tscn", "from_south_platform", prompt="VOLVER")
 # Las balas van sobre el carro de equipaje (visible desde las tres cámaras), no en el piso.
-k.pickup("Ammo", (2.15, 0.49, 3.6), "ammo_9mm", 10, rot=(0, 2.6, 0))
-k.interact("Typewriter", "typewriter", (5.0, 0.8, 3.6), reach="1.4", with_table="true")
+k.pickup("Ammo", (2.3, 0.49, 3.3), "ammo_9mm", 10, rot=(0, 2.6, 0))
+k.interact("Typewriter", "typewriter", (5.0, 0.8, 4.55), reach="1.4", with_table="true", rotation=v3((0, math.pi, 0)))
 # La salida es la reja de la rampa: un candado; la llave está en la bodega (el único cerrojo con llave del capítulo).
 k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1",
            key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',
@@ -74,13 +75,13 @@ k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1
 # Reja del candado en la boca de la rampa (tools/level_gen/ramp_gate.py): se dibuja en vivo y se abre sola con unlocked:gate_south.
 k.prop("RampGate", "Interactables", "ramp_gate", (5.195, 0, -1.06))
 # Pluma del paso: quedó arriba (girada como la dejaba flag_lift); solo el candado cierra la rampa.
-k.s.node("RampBarrier", "Node3D", "Interactables", position=v3((5.85, 0, -0.45)), rotation=v3((0, 0, -1.25)))
+k.s.node("RampBarrier", "Node3D", "Interactables", position=v3((5.85, 0.95, -0.45)), rotation=v3((0, 0, -1.25)))
 k.block("RampBarrierPost", "Interactables", (5.85, 0.5, -0.45), (0.2, 1.0, 0.2), "olive", solid=False)   # el poste no gira con la pluma
 for _i in range(4):
-    k.block("RampBarrierArm%d" % _i, "Interactables/RampBarrier", (-0.45 - _i * 0.4, 1.0, 0), (0.4, 0.1, 0.1), "paint_red" if _i % 2 == 0 else "safety_yellow", solid=False)
+    k.block("RampBarrierArm%d" % _i, "Interactables/RampBarrier", (-0.25 - _i * 0.4, 0, 0), (0.4, 0.1, 0.1), "paint_red" if _i % 2 == 0 else "safety_yellow", solid=False)
 k.reserve((5.85, 0, -0.45))   # aquí estaba el elevador de la pluma
 k.examine("RampBarrierLook", (5.85, 0, 0.15), ["La pluma del paso quedó arriba. Lo que cierra es la reja.", "Abajo, en la vía, siluetas quietas. Todas miran la estación.", "Isabella: «Los otros saltaron. Si me tuerzo un pie, no corro.»", "Isabella: «¿Me esperan a mí… o esperan el tren?»"], reach=1.0)
-k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje volcado a medias.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
+k.examine("Cart", (1.6, 0, 2.9), ["Un carro de equipaje a medio cargar.", "Las maletas siguen ahí. Nadie volvió por ellas."], reach=1.0)
 # Infectados.
 # Sala segura: sin infectados vivos (Scene.save los borraba). Solo el cuerpo de decorado.
 k.infected("Body", (4.3, 0.05, 1.7), yaw=1.9, state="corpse", kind="infected_worker")
@@ -104,17 +105,13 @@ k.spawn("from_signal_cabin", (3.3, 0.05, 3.7), (0, -1))
 k.leo_hint('LeoExitRamp', (4.3, 0, -0.6), ['Leo: La reja de la rampa tiene un candado nuevo.', 'Leo: Esa cadena es nueva. La llave también tiene que estar cerca.', 'Leo: La llave del candado está en el cajón de la mesa de la bodega.'], hide_if='unlocked:gate_south', hide_item='gate_key')
 k.leo_hint('LeoGateReady', (4.3, 0, -0.6), ['Leo: Ya tienes la llave. Es esa reja.', 'Leo: Ya tienes la llave. Es esa reja.', 'Leo: Usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
 k.leo_hint('LeoTracks', (4.3, 0, -0.75), ['Leo: La vía va hacia el norte. Hacia Santiago. Hacia Paz.', 'Leo: No va a venir ningún tren. Vamos nosotras.', 'Leo: Ve al túnel del resplandor rojo y toca SEGUIR.'], show_if='unlocked:gate_south')
-detail.dress(k, -5.5, 5.5, -5.0, 5.0, 3.8, theme="corridor", seed=508,
-             avoid=[(-5.6, 2.0, 1.2), (-4.4, 1.0, 1.0), (1.0, 1.0, 1.0),
-                    (4.6, 1.0, 1.0), (5.0, -0.75, 1.2), (1.6, 3.6, 1.2),
-                    (3.4, 1.2, 1.1), (-0.8, 1.0, 1.0), (3.3, 4.5, 1.3)])
-own_props = [
-    ("Extinguisher", "extinguisher", (-4.6, 0.0, 2.8)),
-    ("TravelPoster", "travel_poster", (-4.8, 1.5, 3.8)),
-    ("Crate", "crate", (4.8, 0.0, 3.8)),
-]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "DetailProps", scene_name, prop_pos, rot=(0, math.pi, 0) if prop_name == "TravelPoster" else None, scale=v3((0.45, 0.45, 0.45)))
+# Nada de relleno automático: el extintor a la salida de la bodega y el afiche entre dos puertas, a tamaño real y pegados al muro.
+detail.dress(k, -6.0, 6.0, -5.3, 4.9, 3.8, theme="corridor", seed=508, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "Extinguisher", "Props", "extinguisher", "-z", -5.45, plane=4.9)
+detail.against(k, "TravelPoster", "Props", "travel_poster", "-z", 0.0, y=1.6, plane=4.9)
+# Luz del borde de la vía: solo para la foto del fondo (render_backgrounds.gd la enciende), no gasta luces en el teléfono.
+for i, x in enumerate((-4.5, 4.5)):
+    k.light("TrackSpill%d" % i, "RenderLights", (x, 3.0, -4.3), (1.0, 0.72, 0.42), 1.4, 7.0)
 k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/south_platform.tscn")
 print("south platform ok")

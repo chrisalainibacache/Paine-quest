@@ -50,6 +50,10 @@ func _run() -> void:
         var group := room.get_node_or_null(group_name) as Node3D
         if group:
             group.visible = false
+    # Luces que solo existen para la foto (roomkit: grupo «RenderLights»): en el juego quedan apagadas y no cuestan nada.
+    var render_lights := room.get_node_or_null("RenderLights") as Node3D
+    if render_lights:
+        render_lights.visible = true
     await process_frame
     GraphicsSettings.apply(room)
     _upgrade_for_render(room)

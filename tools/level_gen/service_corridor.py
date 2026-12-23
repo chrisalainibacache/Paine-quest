@@ -14,12 +14,13 @@ k.label("StoreSign", "Details", (5.95, 2.3, 0.0), "BODEGA", 30, (0.8, 0.75, 0.6)
 # Casilleros, banca y cañerías.
 for i in range(4):
     k.block("Locker%d" % i, "Details", (-3.3 + i * 0.58, 0.95, -0.76), (0.55, 1.9, 0.44), "metal")
-k.block("Bench", "Details", (-1.9, 0.22, -0.4), (1.4, 0.44, 0.3), "wood")
+k.block("Bench", "Details", (-1.9, 0.41, -0.38), (1.4, 0.06, 0.3), "wood")   # banca de vestuario: tabla y patas, no un bloque
+for i, x in enumerate((-2.45, -1.35)):
+    k.block("BenchLeg%d" % i, "Details", (x, 0.19, -0.38), (0.06, 0.38, 0.26), "metal")
 for i, (z, y) in enumerate(((-0.78, 2.45), (-0.6, 2.5))):
     k.block("Pipe%d" % i, "Details", (0.0, y, z), (12.0, 0.08, 0.08), "rust", solid=False)
-k.mesh("FuseBox", "Details", (0.4, 0.5, 0.1), k.s.res(M("metal"), "Material"), (2.0, 1.5, 0.95))
-k.block("Bucket", "Details", (4.1, 0.2, 0.72), (0.35, 0.4, 0.35), "rust")
-k.block("Debris", "Details", (1.7, 0.12, -0.7), (0.8, 0.24, 0.4), "planks")
+k.prop("FuseBox", "Details", "junction_box", (2.0, 1.55, 0.998), rot=(0, math.pi, 0))
+k.prop("MopBucket", "Details", "mop_bucket", (4.1, 0, 0.74), rot=(0, math.pi, 0))
 for i, (x, z, sz, seed) in enumerate([(-3.4, 0.4, 1.3, 1.1), (-2.6, 0.1, 0.8, 4.0), (1.2, 0.2, 1.2, 2.5), (4.6, -0.3, 1.0, 6.2)]):
     k.prop("Stain%d" % i, "Details", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 # Luces: una normal y una que parpadea.
@@ -86,17 +87,12 @@ k.spawn("from_banos", (-4.0, 0.05, 0.5), (0, -1))
 k.spawn("from_machine_room", (0.5, 0.05, -0.5), (0, 1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoUnarmed', (-4.6, 0, 0.0), ['Leo: Sin arma no, Isabella.', 'Leo: Con las manos vacías, no. Rosa dejó algo en la boletería.', 'Leo: La pistola está en la boletería. Se entra por la sala de espera.'], hide_if='found:pistol')
-k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_if='unlocked:station_latch_removed')
+k.leo_hint('LeoStoreroomOpen', (4.8, 0, 0.1), ['Leo: La BODEGA. Despacio.', 'Leo: Quédate cerca. Ahí adentro huele a sangre fresca.', 'Leo: La barra ya no está. Entra a la BODEGA. Si bufo, dispara.'], show_if='unlocked:station_latch_removed', hide_item='gate_key')
 k.leo_hint('LeoBack', (4.8, 0, -0.3), ['Leo: Ya tienes la llave. Volvamos a la bodega.', 'Leo: El candado no está aquí. Está donde termina el andén.', 'Leo: Sal por el andén sur y usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
-detail.dress(k, -5.5, 5.5, -1.0, 1.0, H, theme="corridor", seed=505,   # solo el pasillo (la antigua ala al sur ya no existe)
-             avoid=[(-5.6, 0.0, 1.0), (5.6, 0.0, 1.0), (-4.0, 1.0, 0.9),
-                    (0.5, -0.8, 0.9), (4.8, 0.55, 0.9),
-                    (1.2, 0.25, 0.9), (2.0, 0.55, 0.8)])
-own_props = [
-    ("Crate", "crate", (3.4, 0.0, -0.65)),
-]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "DetailProps", scene_name, prop_pos, scale=v3((0.45, 0.45, 0.45)))
+# Zócalo rojo de muro a muro (antes se cortaba medio metro antes de las puertas) y un extintor junto a la bodega.
+detail.dress(k, -6.0, 6.0, -1.0, 1.0, H, theme="corridor", seed=505, windows=False, furniture=False, extinguisher=False)
+detail.against(k, "Extinguisher", "DetailProps", "extinguisher", "-z", 5.2, y=0.35, wainscot=0.05)
 k.door_frame("FrameMachines", 0.5, -1.0, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
 k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
 k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')

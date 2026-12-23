@@ -27,7 +27,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="25_examine_spot"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="26_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="27_ammo_9mm"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="28_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/suitcase.tscn" id="28_suitcase"]
 [ext_resource type="Resource" path="res://data/puzzles/cap2_hub_locker.tres" id="29_cap2_hub_loc"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="30_container"]
 [ext_resource type="Resource" path="res://data/enemies/infected_heavy.tres" id="31_infected_hea"]
@@ -279,7 +279,7 @@ surface = ExtResource("7_old_bricks_w")
 solid = false
 
 [node name="WestMouthBar0" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, -0.4)
+position = Vector3(-12.2, 0.835, -0.4)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -287,7 +287,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar1" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 0)
+position = Vector3(-12.2, 0.835, 0)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -295,7 +295,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar2" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 0.4)
+position = Vector3(-12.2, 0.835, 0.4)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -303,7 +303,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar3" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 0.8)
+position = Vector3(-12.2, 0.835, 0.8)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -311,7 +311,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar4" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 1.2)
+position = Vector3(-12.2, 0.835, 1.2)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -319,7 +319,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar5" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 1.6)
+position = Vector3(-12.2, 0.835, 1.6)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -327,7 +327,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar6" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 2)
+position = Vector3(-12.2, 0.835, 2)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -335,7 +335,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthBar7" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.2, 1.05, 2.4)
+position = Vector3(-12.2, 0.835, 2.4)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -343,7 +343,7 @@ surface = ExtResource("10_rust")
 solid = false
 
 [node name="WestMouthRail0" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-12.1625, 0.65, 1)
+position = Vector3(-11.9585, 0.4, 1)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 0.06, 3.1)
@@ -351,7 +351,7 @@ surface = ExtResource("6_metal")
 solid = false
 
 [node name="WestMouthRail1" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-11.9375, 1.55, 1)
+position = Vector3(-12.4502, 1.3, 1)
 rotation = Vector3(0, 0, 0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 0.06, 3.1)
@@ -682,19 +682,9 @@ metal_door = true
 one_way = true
 one_way_origin = false
 
-[node name="LostLuggageCase" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2, 0.22, 2.15)
-script = ExtResource("2_kit_block")
-size = Vector3(0.75, 0.44, 0.45)
-surface = ExtResource("28_seat_fabric")
-solid = false
-
-[node name="LostLuggageHandle" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2, 0.47, 2.15)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.05, 0.05)
-surface = ExtResource("6_metal")
-solid = false
+[node name="LostLuggageCase" parent="Interactables" instance=ExtResource("28_suitcase")]
+position = Vector3(-2, 0, 2.15)
+rotation = Vector3(0, 2.7, 0)
 
 [node name="LostLuggage" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, 2.15)

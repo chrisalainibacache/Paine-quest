@@ -23,16 +23,16 @@ for index, x in enumerate((-2.0, -1.1, -0.2)):
             ["1 · LIBRE", "2 · DESVÍO", "3 · BLOQUEO"][index], 18, (0.8, 0.7, 0.5))
 # Consola, silla y teléfono de emergencia.
 k.block("ConsoleTop", "Furniture", (-1.2, 0.85, -1.8), (3.2, 0.08, 0.85), "wood")
-k.block("ConsoleFront", "Furniture", (-1.2, 0.48, -1.45), (3.0, 0.72, 0.12), "metal")
-k.block("ConsoleSideL", "Furniture", (-2.65, 0.48, -1.8), (0.12, 0.72, 0.8), "metal")
-k.block("ConsoleSideR", "Furniture", (0.25, 0.48, -1.8), (0.12, 0.72, 0.8), "metal")
+k.block("ConsoleFront", "Furniture", (-1.2, 0.405, -1.45), (3.0, 0.81, 0.12), "metal")
+k.block("ConsoleSideL", "Furniture", (-2.65, 0.405, -1.8), (0.12, 0.81, 0.8), "metal")
+k.block("ConsoleSideR", "Furniture", (0.25, 0.405, -1.8), (0.12, 0.81, 0.8), "metal")
 k.prop("ConsolePhone", "Furniture", "desk_phone", (-0.35, 0.89, -1.75), rot=(0, 0.25, 0))
 k.prop("ConsoleRadio", "Furniture", "field_radio", (0.12, 0.89, -1.9), rot=(0, 0.5, 0), scale=v3((0.6, 0.6, 0.6)))
 k.prop("ConsoleChair", "Furniture", "office_chair", (-1.2, 0, -0.42), rot=(0, math.pi + 0.5, 0))
 # Puertas hacia las tres conexiones.
-k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1)
-k.door_frame("ToTicket", -3.85, 0.0, "z", width=1.1, wall_side=1)
-k.door_frame("ToSouth", 3.85, 1.0, "z", width=1.1, wall_side=-1)
+k.door_frame("ToOffice", 0.0, 4.0, "x", width=1.1, wall_side=-1)
+k.door_frame("ToTicket", -4.0, 0.0, "z", width=1.1, wall_side=1)
+k.door_frame("ToSouth", 4.0, 1.0, "z", width=1.1, wall_side=-1)
 k.door("door_cabina_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_signal_cabin", prompt="VOLVER")
 k.door("door_cabina_boleteria", (-3.6, 0, 0.0), "res://levels/station/ticket_office.tscn", "from_signal_cabin")
 k.door("door_cabina_sur", (3.6, 0, 1.0), "res://levels/station/south_platform.tscn", "from_signal_cabin")
@@ -40,8 +40,8 @@ k.spawn("from_office", (0.0, 0.05, 3.0), (0, -1))
 k.spawn("from_ticket_office", (-3.0, 0.05, 0.0), (1, 0))
 k.spawn("from_south_platform", (3.0, 0.05, 1.0), (-1, 0))
 # Depósito de herramientas: sin candado (las palancas del panel están soldadas, son decorado). Va sobre el banco de trabajo.
-k.furniture("toolbox", "SignalToolbox", (2.35, 0.9, 3.55), face="-z")
-k.container("SignalToolbox", (2.35, 0, 3.2), "station_signal_toolbox", item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
+k.furniture("toolbox", "SignalToolbox", (3.15, 0.935, 3.52), face="-z")   # al lado, no encima, de las herramientas del banco
+k.container("SignalToolbox", (3.1, 0, 3.1), "station_signal_toolbox", item_ids=("ammo_9mm",), counts=(6,), reach=1.3)
 # F4: el libro de turnos (mismo punto de antes) y un manual, sobre la consola.
 k.note("ShiftLog", (-1.2, 0, -1.2), "signal_shift_book", paper_rot=(0, 0.4, 0), paper_offset=(0, 0.9, -0.6), reach=1.1, kind="ledger", paper_scale=1.2)
 k.note("SignalManual", (-2.2, 0, -1.2), "signal_manual", paper_rot=(0, -0.3, 0), paper_offset=(0, 0.9, -0.6), reach=1.0, kind="book", paper_scale=1.2)

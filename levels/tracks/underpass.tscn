@@ -27,14 +27,13 @@
 [ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="25_flag_zone"]
 [ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="26_infected_pal"]
 [ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="27_infected_bur"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="28_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="29_olive"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="30_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_burst.tres" id="31_supply_under"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="32_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="33_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/sound_cues.gd" id="34_sound_cues"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_0.tres" id="35_supply_under"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="28_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="29_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_burst.tres" id="30_supply_under"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/sound_cues.gd" id="33_sound_cues"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_0.tres" id="34_supply_under"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -260,43 +259,8 @@ solid = false
 
 [node name="Details" type="Node3D" parent="."]
 
-[node name="Step0" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.6, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step1" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.48, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step2" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.36, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step3" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.24, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="Step4" type="StaticBody3D" parent="Details"]
-position = Vector3(-6.12, 0.05, 0)
-script = ExtResource("2_kit_block")
-size = Vector3(0.12, 0.1, 1.4)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
 [node name="Pipe" type="StaticBody3D" parent="Details"]
-position = Vector3(0, 2.5, -1.6)
+position = Vector3(0, 2.5, -1.74)
 script = ExtResource("2_kit_block")
 size = Vector3(14, 0.1, 0.1)
 surface = ExtResource("9_rust")
@@ -465,26 +429,14 @@ rotation = Vector3(0, 2.6, 0)
 data = ExtResource("27_infected_bur")
 start_state = "corpse"
 
-[node name="BurstBagBody" type="StaticBody3D" parent="Interactables"]
-position = Vector3(5.9, 0.21, -1.35)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("28_canvas")
-solid = false
-rotation = Vector3(0, 0.3, 0)
-
-[node name="BurstBagStrap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(5.9, 0.44, -1.35)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("29_olive")
-solid = false
+[node name="BurstBagBody" parent="Interactables" instance=ExtResource("28_bag_mochila")]
+position = Vector3(5.9, 0, -1.35)
 rotation = Vector3(0, 0.3, 0)
 
 [node name="BurstBag" type="Node3D" parent="Interactables"]
 position = Vector3(5.9, 0, -1.35)
-script = ExtResource("30_container")
-puzzle = ExtResource("31_supply_under")
+script = ExtResource("29_container")
+puzzle = ExtResource("30_supply_under")
 content_item_ids = PackedStringArray("ammo_9mm", "ammo_shells")
 counts = PackedInt32Array(10, 4)
 reach = 1.3
@@ -508,7 +460,7 @@ rotation = Vector3(0, 0, 0)
 
 [node name="LeoExit" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 0)
-script = ExtResource("33_leo_hint")
+script = ExtResource("32_leo_hint")
 lines = PackedStringArray("Leo: Mira mis ojos. Corren rápido, pero yo los oigo antes.", "Leo: No mires el fondo. Mira mis ojos. Hay una puerta al final.", "Leo: Sigue hasta la salida del túnel. Arriba está la casa de cambios.")
 
 [node name="FrameDrainPanel" type="StaticBody3D" parent="Interactables"]
@@ -568,7 +520,7 @@ surface = ExtResource("3_concrete_flo")
 solid = false
 
 [node name="RoofSteps" type="Node3D" parent="."]
-script = ExtResource("34_sound_cues")
+script = ExtResource("33_sound_cues")
 cues = PackedStringArray("0.3:creature_step_far:5:0.78:-7,3.2,0", "1.15:creature_step_far:5:0.7332:-5,3.2,0", "2.15:creature_step_far:5:0.78:-3,3.2,0", "3:creature_step_far:5:0.7332:-1,3.2,0", "4.01:creature_step_far:5:0.78:1,3.2,0", "4.86:creature_step_far:5:0.7332:3,3.2,0", "5.86:creature_step_far:5:0.78:5,3.2,0")
 tail = 1.5
 vibrate_ms = 70
@@ -576,7 +528,7 @@ with_intro = true
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.5833, 1.5, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_5")
@@ -590,7 +542,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(0, 1.5, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_6")
@@ -604,7 +556,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(4.5833, 1.5, 0)
-script = ExtResource("32_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_7")
@@ -621,26 +573,14 @@ position = Vector3(-0.4, 0.05, 1.1)
 rotation = Vector3(0, -1.34, 0)
 data = ExtResource("22_infected_fas")
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.1, 0.21, -1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("28_canvas")
-solid = false
-rotation = Vector3(0, 0.75, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.1, 0.44, -1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("29_olive")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("28_bag_mochila")]
+position = Vector3(1.1, 0, -1)
 rotation = Vector3(0, 0.75, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, -1)
-script = ExtResource("30_container")
-puzzle = ExtResource("35_supply_under")
+script = ExtResource("29_container")
+puzzle = ExtResource("34_supply_under")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3

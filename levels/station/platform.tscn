@@ -51,7 +51,7 @@
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="49_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="50_infected_pol"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="51_infected"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="52_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="52_bag_bolso"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="53_container"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_platform_0.tres" id="54_supply_platf"]
 
@@ -801,6 +801,20 @@ metadata/surface = "metal"
 [node name="Sign" parent="Props" instance=ExtResource("25_station_sign")]
 position = Vector3(0, 2.95, 0.15)
 
+[node name="SignRod0" type="StaticBody3D" parent="Interactables"]
+position = Vector3(-0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="SignRod1" type="StaticBody3D" parent="Interactables"]
+position = Vector3(0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
 [node name="CrateA" parent="Props" instance=ExtResource("26_crate")]
 position = Vector3(-6.2, 0, 3)
 rotation = Vector3(0, 0.2, 0)
@@ -1178,20 +1192,8 @@ rotation = Vector3(0, -0.87, 0)
 data = ExtResource("51_infected")
 requires_flag = "found:pistol"
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.5, 0.15, 1.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("52_seat_fabric")
-solid = false
-rotation = Vector3(0, 1.16, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.5, 0.32, 1.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("8_metal")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("52_bag_bolso")]
+position = Vector3(-2.5, 0, 1.4)
 rotation = Vector3(0, 1.16, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]

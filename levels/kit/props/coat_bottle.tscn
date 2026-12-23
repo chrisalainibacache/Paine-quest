@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/props/cloth/coat.obj" id="1_coat"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.24, 0.36, 0.2, 1)
+roughness = 0.2
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.2, 0.16, 0.13, 1)
+roughness = 0.95
+metallic = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[node name="CoatBottle" type="Node3D"]
+
+[node name="Coat" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_coat")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Bottle" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 0.038, 0.12)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+rotation = Vector3(1.5708, 0, 0.7)
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+position = Vector3(-0.543, 0.038, 0.231)
+mesh = SubResource("CylinderMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+rotation = Vector3(1.5708, 0, 0.7)

@@ -111,6 +111,8 @@ prop("PlantA", "Props", "plant_pot", (1.95, 0, 4.9))
 prop("PlantB", "Props", "plant_pot", (4.05, 0, 4.9))
 block("TrashBin", "Props", (-0.9, 0.4, 4.85), (0.42, 0.8, 0.42), "rust")
 prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
+for i, x in enumerate((-0.9, 0.9)):   # varillas en vivo: en el fondo el letrero quedaba suelto en el aire
+    block("SignRod%d" % i, "Interactables", (x, 3.28, 0.15), (0.03, 0.2, 0.03), "metal", solid=False)
 # Cajones apilados al fondo-oeste, lejos de la puerta de servicio y fuera de la línea de la cámara.
 prop("CrateA", "Props", "crate", (-6.2, 0, 3.0), rot=(0, 0.2, 0))
 prop("CrateB", "Props", "crate", (-6.3, 0, 4.1), rot=(0, -0.1, 0))
