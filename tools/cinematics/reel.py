@@ -60,8 +60,8 @@ def grip(p, who, side, c, U, N, pole, incl=.55, wx=.070, wy=-.110, wz=-.037, cur
 def in_hand(p, c, face, side="R", who=ELLA, pole=None, thumb=THUMB):
     """teléfono en la mano, con la pantalla hacia `face`; si el brazo no llega, el teléfono se acerca -> (c, U, N)."""
     F = len(p.t); U, N = axes(many(face, F)); m = 1 if side == "R" else -1; X = np.cross(U, N); c = many(c, F); a = who.arm[side]; b = who.b
-    reach = sum(np.linalg.norm(b.P0[a[i + 1]] - b.P0[a[i]]) for i in (0, 1)) * .965; h = p.P[:1, a[0]]
-    for _ in range(4): w = c[:1] + (X * m * .070 - U * .110 - N * .037)[:1]; d = w - h; c = c - d * max(0, 1 - reach / np.linalg.norm(d))
+    reach = sum(np.linalg.norm(b.P0[a[i + 1]] - b.P0[a[i]]) for i in (0, 1)) * .965; h = p.P[:, a[0]]
+    for _ in range(6): d = c + X * m * .070 - U * .110 - N * .037 - h; n = np.linalg.norm(d, axis=1); k = n.argmax(); c = c - d[k:k + 1] * max(0, 1 - reach / n[k])   # el cuadro en que el hombro queda más lejos manda
     grip(p, who, side, c, U, N, -U + X * m * .55 - N * .1 if pole is None else pole, thumb=thumb); return c, U, N
 def to_ear(p, side="R", who=ELLA):
     f = p.forward(who.head); h = p.P[:, who.head]; l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); u = np.cross(f, l); s = l * (-1 if side == "R" else 1); U, N = axes(-s * .96 + f * .24, u * .86 - f * .50)
