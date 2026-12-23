@@ -30,8 +30,22 @@ func _write() -> void:
     if _data.is_empty():
         _data = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
     length = _data["length"]
-    lines.assign(_data["lines"])
+    for cut: Array in _data.get("cortes", []):   # [bandera, segundo]: sin esa bandera, la escena termina antes
+        if not GameState.has_flag(cut[0]):
+            length = minf(length, float(cut[1]))
+    for raw: Dictionary in _data["lines"]:
+        if not goes(raw):
+            continue
+        # `segun`: [[bandera, texto]…]; vale la primera bandera puesta
+        var line := raw.duplicate()
+        for option: Array in raw.get("segun", []):
+            if GameState.has_flag(option[0]):
+                line["text"] = option[1]
+                break
+        lines.append(line)
     for raw: Dictionary in _data["shots"]:
+        if not goes(raw):
+            continue
         var shot := raw.duplicate()
         for key: String in ["pos", "to_pos", "look", "to_look", "up"]:
             if shot.has(key):
@@ -39,6 +53,11 @@ func _write() -> void:
         shots.append(shot)
     for cue: Array in _data["cues"]:
         cues.append([float(cue[0]), _cue_call.bind(cue)])
+
+
+## Un plano o una línea con `si` va solo si esa bandera está puesta; con `no`, solo si no lo está. Los que sobran no dejan hueco: sigue el anterior.
+static func goes(part: Dictionary) -> bool:
+    return (not part.has("si") or GameState.has_flag(part["si"])) and (not part.has("no") or not GameState.has_flag(part["no"]))
 
 
 func _cue_call(cue: Array) -> void:

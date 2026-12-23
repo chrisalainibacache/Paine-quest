@@ -260,6 +260,8 @@ func pose(t: float) -> void:
         var at := float(spec.get("from", 0.0)) + since * float(spec.get("speed", 1.0))
         var length := _infected_player.current_animation_length
         _infected_player.seek(fmod(at, length) if spec.get("loop", false) else minf(at, length - 0.01), true)
+        if spec.has("brazos"):   # [segundo, segundo]: al caer, los brazos terminan apoyados en el suelo y no en el aire
+            _rest_arms(smoothstep(float(spec["brazos"][0]), float(spec["brazos"][1]), since))
     for swap: Array in _shot.get("screens", []):   # [segundo, objeto, imagen]
         if t >= float(swap[0]):
             PROP.set_picture(_props[swap[1]], load(folder.path_join(swap[2])))
@@ -269,6 +271,29 @@ func pose(t: float) -> void:
             _lights[i].light_energy = _curve(spec["curva"], t)
     for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
         PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
+
+
+func _rest_arms(weight: float) -> void:
+    if weight <= 0.0:
+        return
+    var skeleton := _infected.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+    var hips := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Hips")).origin
+    for side: String in ["Left", "Right"]:
+        for pair: Array in [["UpperArm", "LowerArm", 0.09], ["LowerArm", "Hand", 0.05]]:
+            var bone := skeleton.find_bone(side + pair[0])
+            var pose := skeleton.global_transform * skeleton.get_bone_global_pose(bone)
+            var tip := (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(side + pair[1]))).origin
+            var reach := tip.distance_to(pose.origin)
+            var flat := tip - pose.origin
+            flat.y = 0.0
+            var body := hips - pose.origin
+            body.y = 0.0
+            flat = (flat.normalized() + body.normalized() * 0.55).normalized()   # algo recogidos hacia el cuerpo
+            var drop := clampf(_infected.global_position.y + float(pair[2]) - pose.origin.y, -reach * 0.95, reach * 0.95)
+            var goal := flat * sqrt(reach * reach - drop * drop) + Vector3(0.0, drop, 0.0)
+            var turn := Quaternion.IDENTITY.slerp(Quaternion((tip - pose.origin).normalized(), goal.normalized()), weight)
+            var parent := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.get_bone_parent(bone))
+            skeleton.set_bone_pose_rotation(bone, (parent.basis.get_rotation_quaternion().inverse() * turn * pose.basis.get_rotation_quaternion()).normalized())
 
 
 func _curve(points: Array, t: float) -> float:

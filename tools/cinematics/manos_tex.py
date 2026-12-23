@@ -34,7 +34,7 @@ for izq in(False,True):
         w=(P-d3)@la; w0=np.median(w[dd]); an=np.percentile(np.abs(w[dd]-w0),96); alto=(P-d3)@no; ln=.0125 if ded!='Thumb' else .0145; hw=an*.80; C=L-ln*.50+.0006
         x=(w-w0)/hw; y=(t-C)/(ln/2); q=np.abs(x)**2.6+np.where(y>0,np.abs(y)**3.2,np.abs(y)**2.2); arriba=cerca&((N@no)>.18)&dors
         una=np.clip((1-q)*7,0,1)*arriba; bor=np.clip(1-np.abs(q-1.08)/.30,0,1)*arriba; luna=np.clip(1-((x/.62)**2+((y+1.0)/.55)**2),0,1)*una; filo=np.clip((y-.72)/.12,0,1)*una
-        col=np.array([.80,.555,.485])*(1+.10*np.clip(1-np.abs(x+.25)*2.2,0,1))[...,None]; col=col*(1-luna[...,None]*.45)+np.array([.90,.76,.70])*luna[...,None]*.45; col=col*(1-filo[...,None]*.6)+np.array([.90,.82,.74])*filo[...,None]*.6
+        col=np.array([.775,.590,.475])*(1+.10*np.clip(1-np.abs(x+.25)*2.2,0,1))[...,None]; col=col*(1-luna[...,None]*.45)+np.array([.87,.745,.64])*luna[...,None]*.45; col=col*(1-filo[...,None]*.6)+np.array([.90,.82,.74])*filo[...,None]*.6
         a=a*(1-bor[...,None]*.30)+bor[...,None]*.30*np.array([.50,.27,.21]); a=a*(1-una[...,None])+una[...,None]*col; print(g,ded,'largo',round(L*1000,1),'ancho',round(hw*2000,1),int(una.sum()))
     # sin costuras oscuras: rellena fuera de la malla con el borde
     f=np.nan_to_num(a); k=m.astype(float)

@@ -16,7 +16,7 @@ P = E.d["props"]; AT = (2.02, -2.72)
 # ---- pantallas ----
 M = [("<", "¿Ya estás arriba del tren?"), ("<", "En Alameda se cortó la luz."), ("<", "Hay militares en la puerta.\nNo dejan salir a nadie."), ("h", "23:52"), (">", "No hay ningún tren."), ("x", "No enviado")]
 for n, pie in (("sms_a", "Busca señal"), ("sms_b", "Llamando…"), ("sms_c", "Sin señal")): tl.mensajes("23:58", 9, None, "última vez 23:52", M, btn="LLAMAR A PAZ", pie=pie).save(f"{E.out}/{n}.png")
-tl.entrante("Paz", "23:59", 9).save(E.out + "/entra.png"); tl.llamada("Paz", "00:14", "23:59", 9).save(E.out + "/oido.png")
+tl.entrante("Paz", "23:59", 9).save(E.out + "/entra.png"); Image.new("RGB", (64, 128), (3, 3, 4)).save(E.out + "/oido.png")   # al oído la pantalla se apaga
 tl.mensajes("00:00", 9, None, "última vez 23:59", M[:4] + [("-", "Paz eliminó este mensaje")], btn="LLAMAR A PAZ", pie="Sin señal").save(E.out + "/borrado.png")
 P["Telefono"] = dict(telefono="sms_a.png")
 
@@ -56,19 +56,20 @@ E.cue(0, "hush", E.d["length"] + 4); E.cue(.95, "click", -16, None, 1.5); E.cue(
 
 # 2. En la ventana, con el teléfono al oído.
 t = E.time(3.9, 8.1); gz = keys(t, [(0, v(1.55, 1.75, -3.9)), (1.9, v(1.55, 1.75, -3.9)), (2.6, v(2.1, 1.5, -3.9)), (4.2, v(1.4, 1.6, -3.9))]); e = oido(t, 205, gz, start=3.); c, U, N = to_ear(e, "L")
-E.shot((.55, 1.55, -1.35), (2.85, 1.38, -2.32), 42, {"isabella": (e, her_face(t, [(1.95, 1.9, "Aquí no hay ningún tren, Paz.")], (1.2, 3.1), fear=.1))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, TIBIA, brillo(.19)], to_cam=(.72, 1.55, -1.45), pack=[.045, .05, 7], to_fov=40, screens=OI)
+E.shot((.55, 1.55, -1.35), (2.85, 1.38, -2.32), 42, {"isabella": (e, her_face(t, [(1.95, 1.9, "Aquí no hay ningún tren, Paz.")], (1.2, 3.1), firm=.22, cry=.15))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, TIBIA, brillo(.19)], to_cam=(.72, 1.55, -1.45), pack=[.045, .05, 7], to_fov=40, screens=OI)
 E.say(4.05, 5.65, "Paz: ¿Isa? ¿Dónde estái?"); E.say(5.8, 8.0, "Isabella: «Aquí no hay ningún tren, Paz.»")
 E.cue(3.95, "radio_static", -24, None, 1.25)
 
 # 3. De cerca: el vagón que Paz no debía nombrar.
 CA = (1.42, 1.60, -3.12); LC = [light((1.2, 2.1, -3.2), FRI, .25, 2.2, solo=True), light((1.05, 1.72, -3.0), (1., .87, .72), .78, 2.2, solo=True), light((1.6, 1.5, -2.0), CAL, .5, 2.0, solo=True), brillo(.12)]   # la cara la llena una luz tibia de frente; el teléfono solo tiñe
 t = E.time(8.1, 13.3); gz = keys(t, [(0, v(1.35, 1.55, -3.4)), (2.4, v(1.35, 1.55, -3.4)), (2.9, v(1.05, 1.52, -3.0)), (5.2, v(1.15, 1.5, -3.1))]); e = oido(t, 222, gz, start=9.); c, U, N = to_ear(e, "L")
-E.shot(CA, (2.12, 1.52, -2.62), 38, {"cerca": (e, her_face(t, [(2.75, .9, "¿Qué vagón?")], (.7, 2.3, 4.4), fear=.18 + .3 * ease(t, 1.4, 2.2)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, LC, to_fov=36, screens=OI)
+E.shot(CA, (2.12, 1.52, -2.62), 38, {"cerca": (e, her_face(t, [(2.75, .9, "¿Qué vagón?")], (.7, 2.3, 4.4), fear=.12, doubt=.15 + .8 * ease(t, 1.7, 2.3) - .35 * ease(t, 4.3, 5.0)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, LC, to_fov=36, screens=OI)
 E.say(8.8, 10.6, "Paz: ¿Viste un vagón cerrado?"); E.say(10.75, 12.0, "Isabella: «¿Qué vagón?»"); E.d["lines"][-1]["until"] = 12.15; E.say(12.2, 13.6, "Paz: Nada. Olvídalo.")
 
 # 4. Un poco más cerca, quieta: alguien está respirando.
-t = E.time(13.7 - .1, 18.5); turn = ease(t, 3.5, 4.4); gz = mix(many(v(1.30, 1.55, -3.3), len(t)), many(v(1.75, 1.55, -3.9), len(t)), turn); e = oido(t, 222, gz, start=16.); c, U, N = to_ear(e, "L"); f4 = .35 + .55 * ease(t, 2.9, 3.7)
-E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [(1.75, .55, "Nadie.")], (.9, 2.9), fear=f4, gasp=.10 * ease(t, 3.4, 4.0)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .5, LC, to_fov=30.5, screens=OI)
+t = E.time(13.7 - .1, 18.5); turn = ease(t, 3.5, 4.4); gz = mix(many(v(1.30, 1.55, -3.3), len(t)), many(v(1.75, 1.55, -3.9), len(t)), turn); f4 = ease(t, 3.25, 3.65); tq = np.minimum(t, 3.45) + .02 * np.maximum(t - 3.45, 0)   # al oírlo deja de respirar: el cuerpo se detiene
+e = act(ELLA, tq, [("f_idle_nervous_01", 16., .8 * 1., None, True)], AT, 222); look(e, ELLA, gz, None, .9, jitter=.004); e.t = t; c, U, N = to_ear(e, "L")
+E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [(1.75, .55, "Nadie.")], (.9,), firm=.65 * ease(t, .9, 1.4) * (1 - f4), fear=f4, gasp=.16 * f4))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .5, LC, to_fov=30.5, screens=OI)
 E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 18.45, "Paz: Isa. Alguien está respirando.")
 E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 1, [4.2, 1.5, -.6], .80)
 

@@ -13,19 +13,26 @@ func _run() -> void:
     await _start_game("user://reel_scene_test.json")
     for id: String in IDS:
         var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
-        _texts(id, data)
-        _files(id, data)
-        await _plays(id, data)
+        # Una partida sin nada visto y la que se graba: los textos y los planos que cambian según las banderas también tienen que calzar.
+        for flags: Array in [[], data["banderas"]] if data.has("banderas") else [[]]:
+            for flag: String in flags:
+                GameState.set_flag(flag)
+            _texts(id, data)
+            _files(id, data)
+            await _plays(id, data)
     _finish()
 
 
 func _texts(id: String, data: Dictionary) -> void:
     var length := float(data["length"])
-    _check(length >= 18.0 and length <= 27.0, "%s: dura entre 18 y 27 s (%.1f)" % [id, length])
+    _check(length >= 18.0 and length <= 32.0, "%s: dura entre 18 y 32 s (%.1f)" % [id, length])
     var last := 0.0
     var slow := PackedStringArray()
-    for line: Dictionary in data["lines"]:
+    for line: Dictionary in data["lines"].filter(REEL.goes):
         var text: String = line["text"]
+        for option: Array in line.get("segun", []):
+            if String(option[1]).length() > text.length():
+                text = option[1]   # la más larga manda
         var time := float(line["until"]) - float(line["at"])
         if text.length() > 70 or "carabinero" in text.to_lower() or time < 1.39 or float(line["at"]) < last - 0.001 or float(line["until"]) > length or not Dialogue.SPEAKERS.has(Dialogue.speaker_of(text)):
             slow.append("%s (%.2f s)" % [text, time])
@@ -38,9 +45,10 @@ func _files(id: String, data: Dictionary) -> void:
     var missing := PackedStringArray()
     var last := -1.0
     for shot: Dictionary in data["shots"]:
-        if float(shot["at"]) <= last:
+        if REEL.goes(shot) and float(shot["at"]) <= last:
             missing.append("plano fuera de orden: %s" % shot["at"])
-        last = float(shot["at"])
+        if REEL.goes(shot):
+            last = float(shot["at"])
         var clips: Array = (shot["people"] as Dictionary).values()
         if shot.has("objects"):
             clips.append(shot["objects"])
@@ -87,11 +95,12 @@ func _plays(id: String, data: Dictionary) -> void:
     await _frames(2)
     scene.call("_on_touch", tap)
     _check(float(scene.get("clock")) < float(line["at"]) + 0.9, "%s: un toque apurado no adelanta" % id)
-    for shot: Dictionary in data["shots"]:
+    var length: float = scene.get("length")
+    for shot: Dictionary in data["shots"].filter(REEL.goes):
         scene.set("clock", float(shot["at"]) + 0.2)
         await _frames(2)
     _check(bool(scene.get("running")), "%s: pasa por todos sus planos" % id)
-    scene.set("clock", float(data["length"]) - 0.1)
+    scene.set("clock", length - 0.1)
     await _seconds(0.6)
     _check(not bool(scene.get("running")) and _state(room) == before and not _player.controls_locked and hud.visible and _player.model.visible and not Dialogue.is_open(), "%s: al terminar queda todo como estaba %s" % [id, _changed(before, _state(room))])
     scene.call("start", _player)

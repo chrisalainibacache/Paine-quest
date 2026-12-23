@@ -7,6 +7,7 @@ OUT = sys.argv[1]
 BEAM_TOP = 0.80      # tablón del tope: x 2,12 a 2,38
 HIM = (2.75, 1.25)   # de pie entre el tope y el vagón, mirando a -X
 HER = (0.86, 1.36)
+TRACK = 0.075         # los durmientes sobresalen del suelo: él está parado encima, con las botas a la vista
 UP = np.array([0, 1.0, 0])
 
 
@@ -36,6 +37,13 @@ def show_sheet(p, w):
     for _ in range(3): hand_to(p, "R", p.P[:, A.arm["R"][2]] + was - pinch(p), 1.0)
 
 
+def sheet_pose(t, swing, flip, wobble):
+    """giro de la hoja que cuelga de su borde de arriba. swing: 0 acostada en la libreta, 1,57 colgando, 2,6 tendida hacia Isabella;
+    flip: 0 escrita hacia él, 1 dada vuelta para que la lea ella. Ejes de la hoja: X el renglón, Y la cara escrita, Z hacia abajo."""
+    away = np.stack([np.cos(swing), -np.sin(swing), 0 * t], -1); face_ = np.stack([np.sin(swing), np.cos(swing), 0 * t], -1); face_ = qr(qaxis_v(away, np.pi * flip + wobble), face_)
+    return frame(np.cross(face_, away), face_), away
+
+
 GRIP = [" R Finger"]
 
 
@@ -49,7 +57,7 @@ def la_lista():
     t = np.arange(0, 36, 1 / FPS); her_eyes = np.array([HER[0] + 0.05, 1.60, HER[1]]); paper = np.array([2.25, BEAM_TOP, 1.28])
     stand = ease(t, 12.9, 14.6) * (1 - ease(t, 17.0, 18.2)) * 0.62
     p = act(TENIENTE, t, [("m_documents_idle", 1.6, 0.55, None, True), ("m_gestic_talk_sad_01", 2.0 - 12.5, 1.0, stand, False),
-                          ("m_documents_note", 6.0, 0.0, np.maximum(1 - ease(t, 12.6, 13.4), ease(t, 18.0, 18.6)), False, GRIP)], HIM, -90)
+                          ("m_documents_note", 6.0, 0.0, np.maximum(1 - ease(t, 12.6, 13.4), ease(t, 18.0, 18.6)), False, GRIP)], HIM, -90); p.root[:, 1] += TRACK; p.fk()
     # Mira la libreta; los ojos suben antes que la cabeza; después va y vuelve entre ella y el papel.
     up = np.clip(ease(t, 4.55, 5.35) - ease(t, 14.4, 15.3) * 0.75 + ease(t, 16.6, 17.4) * 0.75 - ease(t, 18.0, 18.6) + ease(t, 20.4, 21.2), 0, 1)
     eyes_up = np.clip(ease(t, 4.12, 4.30) - ease(t, 14.2, 14.5) + ease(t, 16.3, 16.5) - ease(t, 17.9, 18.1) + ease(t, 20.2, 20.4), 0, 1)
@@ -62,9 +70,10 @@ def la_lista():
     hand_to(p, "L", np.array([2.335, BEAM_TOP + 0.075, 1.45]) + np.stack([0 * t, 0.002 * noise(t, 0.4, 2), 0 * t], -1), 1 - 0.9 * ease(t, 13.0, 14.6) * (1 - ease(t, 16.8, 18.0)))
     row = np.mod(t * 0.42, 1.0); back = smooth((row - 0.80) / 0.20); line = np.clip(row / 0.80, 0, 1) * (1 - back); writing = 1 - ease(t, 3.9, 4.5)
     pen = np.stack([2.235 + 0.012 * (np.floor(t * 0.42) + back) + 0.004 * np.sin(t * 31) * (1 - back), BEAM_TOP + 0.022 + 0.004 * np.maximum(np.sin(t * 24), 0) + 0.025 * np.sin(np.pi * back),
-                    1.345 - 0.12 * line + 0.004 * np.sin(t * 27)], -1)
+                    1.326 - 0.092 * line + 0.004 * np.sin(t * 27)], -1)
     held = np.array([2.27, BEAM_TOP + 0.045, 1.20]); grab = np.array([2.19, BEAM_TOP + 0.02, 1.20]); torn = np.array([2.36, BEAM_TOP + 0.27, 1.06]); show = np.array([2.27, BEAM_TOP + 0.30, 1.14]); offer = np.array([1.93, 1.16, 1.20])
-    goal = keys(t, [(0, held), (17.9, held), (18.5, grab), (19.0, grab), (19.55, grab + [0.05, 0.05, -0.02]), (20.05, torn), (20.7, show), (21.9, offer), (36, offer)])
+    grab = np.array([2.178, BEAM_TOP + 0.02, 1.262])   # el borde de arriba de la hoja
+    goal = keys(t, [(0, held), (17.9, held), (18.5, grab), (19.0, grab), (19.55, grab + [0.05, 0.05, -0.02]), (20.05, torn), (20.75, show), (21.9, offer), (36, offer)])
     goal = goal * (1 - writing)[:, None] + pen * writing[:, None]; goal[:, 1] += 0.004 * noise(t, 0.6, 9) * ease(t, 21.5, 22)
     w_r = np.clip(1 - stand / 0.62 * ease(t, 13.0, 14.0), 0, 1)
     hand_to(p, "R", goal, w_r, pinch); show_sheet(p, ease(t, 20.0, 20.9))
@@ -73,9 +82,8 @@ def la_lista():
          worry=0.9 * ease(t, 13.4, 14.6) + 0.1, brow=0.25 * ease(t, 4.2, 4.6) * (1 - ease(t, 6.5, 8)), lids=0.38 * (1 - eyes_up) - 0.16 * eyes_up, seed=4)
     p.save(OUT + "/salinas_lista.bin")
     # La hoja: parte sobre la libreta y se va con los dedos. El lápiz sigue la punta de la mano.
-    fingers = pinch(p); free = ease(t, 18.9, 19.5); drop = keys(t, [(0, 0.0), (18.9, 0.0), (19.5, 0.25), (20.1, 1.15), (20.9, 0.9), (21.9, 0.42), (36, 0.42)])
-    away = np.stack([-np.cos(drop), -np.sin(drop), np.zeros(len(t))], -1); side = np.stack([0.10 * np.sin(t * 1.3) * free, 0.05 * free, np.ones(len(t))], -1)
-    q = frame(away, np.cross(side, away)); edge = paper + [0.085, 0.012, -0.02]   # el borde que toma está a su lado
+    fingers = pinch(p); free = ease(t, 18.9, 19.45); q, away = sheet_pose(t, keys(t, [(0, 0.0), (18.95, 0.0), (19.5, 1.0), (20.0, 1.66), (20.8, 1.62), (21.9, 2.55), (36, 2.55)]), ease(t, 19.35, 20.05), 0.10 * np.sin(t * 1.3) * free)
+    edge = paper + [-0.076, 0.012, 0.0]   # la toma de arriba, donde está el espiral
     pos = edge * (1 - free)[:, None] + (fingers - away * 0.012) * free[:, None]
     pen_up = np.stack([np.full(len(t), 0.45), np.full(len(t), 0.80), np.full(len(t), -0.38)], -1); pq = frame(pen_up, np.broadcast_to([0, 0, 1.0], pen_up.shape))
     laid = ease(t, 17.4, 17.9); pen_pos = (fingers - pen_up * 0.035) * (1 - laid)[:, None] + np.array([2.20, BEAM_TOP + 0.02, 1.02]) * laid[:, None]
@@ -83,10 +91,11 @@ def la_lista():
     save_nodes(OUT + "/objetos_lista.bin", {"Sheet": (pos, q), "Pencil": (pen_pos, pq)})
 
     e = act(ELLA, t, [("f_gestic_listen_nervous_01", 2.0, 0.8, None, True)], HER, 90)
+    rest = 1 - ease(t, 20.6, 21.4); on_leg(e, ELLA, "R"); on_strap(e, ELLA, "L", rest)   # cansada: el peso en una pierna y una mano en la correa
     his = np.array([2.32, 1.56, 1.25]); look = np.clip(ease(t, 7.25, 7.85) - ease(t, 9.1, 9.7) + ease(t, 18.4, 19.0) - ease(t, 20.8, 21.4), 0, 1)
     aim = his * (1 - look)[:, None] + paper * look[:, None]
     e.look(ELLA.neck, ELLA.head, [], his * (1 - 0.30 * look)[:, None] + paper * 0.30 * look[:, None], 0.95, 0.0, max_head=1.1); e.look(ELLA.neck, ELLA.head, ELLA.eyes, aim + saccades(t, 0.035, 12), 0.0, 1.0)   # baja la vista, no la cabeza
-    e.save(OUT + "/isabella_lista.bin", her_face(t, [(7.8, 1.6, "¿Para qué anotó mi nombre?")], (1.1, 3.4, 5.6, 7.35, 9.45, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.12 + 0.30 * ease(t, 7.2, 7.8) + 0.10 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
+    e.save(OUT + "/isabella_lista.bin", her_face_salinas(t, [(7.8, 1.6, "¿Para qué anotó mi nombre?")], (1.1, 3.4, 5.6, 7.35, 9.45, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.12 + 0.30 * ease(t, 7.2, 7.8) + 0.10 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
 
 
 HIT, ROLL, BACK, FALL = 7.2, 3.4, 22.7, 23.0   # los mismos segundos de levels/kit/live/salinas_tope.gd
@@ -100,7 +109,7 @@ def el_tope():
     her_eyes = np.array([HER[0] + 0.15, 1.58, HER[1]]); up = np.array([0.6, 3.1, -1.2]); wagon = np.array([3.0, 1.55, -0.9]); hands = np.array([2.15, BEAM_TOP, 1.2]); floor = np.array([1.6, 0.1, 1.3])
     p = act(A, t, [("m_documents_idle", 19.6, 0.5, None, False), ("m_documents_note", 6.0, 0.0, np.where(t < FALL, 1.0, 1 - ease(t, FALL, FALL + 0.4)), False, GRIP)], HIM, -90)
     # El golpe lo lleva contra el tablón y lo parte: el torso queda parado sobre la madera, 16 cm más abajo. Al soltarlo el vagón, cae hacia ella.
-    p.root = p.root + np.stack([-0.27 * after - 0.02 * fall, -0.165 * after + 0.11 * fall, 0 * t], -1); p.fk()
+    p.root = p.root + np.stack([-0.27 * after - 0.02 * fall, -0.165 * after + 0.11 * fall + TRACK * (1 - after), 0 * t], -1); p.fk()
     p.turn(0, qaxis((0, 0, 1.0), 1.42 * fall)); p.turn(0, qaxis((1.0, 0, 0), 0.10 * fall))
     over = ease(t, 4.3, 5.0) * (1 - ease(t, HIT - 0.05, HIT + 0.15)); s1 = p.b.i("Bip01 Spine1")
     p.turn(s1, qaxis((0, 1.0, 0), -0.75 * over)); p.turn(s1, qaxis((0, 0, 1.0), (0.10 * after + 0.75 * jerk + after * breath(t, 0.45, 0.025)) * (1 - fall) + 0.12 * fall)); p.turn(s1, qaxis((1.0, 0, 0), 0.10 * after * (1 - fall)))
@@ -121,16 +130,22 @@ def el_tope():
     p.save(OUT + "/salinas_tope.bin"); np.save(OUT + "/mano_salinas.npy", pinch(p))
 
     # Las piernas: se quedan de pie un momento, sin nada encima, y después se doblan y caen a lo largo de la vía.
-    g = act(A, t, [("m_documents_idle", 19.6, 0.5, None, False)], HIM, -90); lie = ease(t, 15.0, 16.0) ** 1.4; sag = ease(t, 14.4, 15.3)
-    g.root = g.root + np.stack([-0.10 * after - 0.02 * lie, -0.10 * after - 0.20 * sag * (1 - lie) - 0.60 * lie, 0.02 * lie], -1); g.fk()
+    g = act(A, t, [("m_documents_idle", 19.6, 0.5, None, False)], HIM, -90); g.root[:, 1] += TRACK; g.fk(); lie = ease(t, 15.0, 16.0) ** 1.4; sag = ease(t, 14.4, 15.3)
+    soles = {s: (g.P[:, A.leg[s][2]].copy(), g.G[:, A.leg[s][2]].copy()) for s in "LR"}   # las botas no se mueven del suelo mientras siga de pie
+    g.root = g.root + np.stack([-0.10 * after - 0.02 * lie, -0.10 * after - 0.20 * sag * (1 - lie) - 0.64 * lie, 0.02 * lie], -1); g.fk()
     for s, k, sp in (("L", 0.9, 0.10), ("R", 0.6, -0.16)):   # se vencen las rodillas
         th, ca, ft = A.leg[s]; g.turn(th, qaxis((0, 0, 1.0), -0.55 * k * sag * (1 - lie))); g.turn(ca, qaxis((0, 0, 1.0), (1.3 * k * sag) * (1 - lie))); g.turn(th, qaxis((1.0, 0, 0), sp * lie)); g.turn(ca, qaxis((0, 1.0, 0), 0.30 * k * lie))
-    g.turn(0, qaxis((0, 0, 1.0), 1.46 * lie)); g.turn(A.leg["L"][0], qaxis((0, 0, 1.0), 0.10 * lie)); g.turn(A.leg["L"][1], qaxis((0, 0, 1.0), -0.12 * lie)); g.save(OUT + "/piernas_tope.bin")
+    for s, out in (("L", 0.25), ("R", -0.25)):
+        th, ca, ft = A.leg[s]; stand = 1 - ease(t, 15.05, 15.5); g.reach(th, ca, ft, soles[s][0], np.array([-1.0, 0.1, out]), stand); g.orient(ft, soles[s][1], stand)
+    g.turn(0, qaxis((0, 0, 1.0), 1.46 * lie)); g.turn(A.leg["L"][0], qaxis((0, 0, 1.0), 0.10 * lie)); g.turn(A.leg["L"][1], qaxis((0, 0, 1.0), -0.12 * lie)); 
+    for s in "LR":   # al caer, las botas resbalan sobre el suelo, no a través
+        th, ca, ft = A.leg[s]; goal = g.P[:, ft].copy(); low = np.clip((soles[s][0][:, 1] - goal[:, 1]) / 0.02, 0, 1); goal[:, 1] = np.maximum(goal[:, 1], soles[s][0][:, 1]); g.reach(th, ca, ft, goal, np.array([-1.0, 0.6, 0.0]), low)
+    g.save(OUT + "/piernas_tope.bin")
 
     fingers = pinch(p); go = np.clip((t - 6.4) / 1.3, 0, 1); one = np.ones(len(t)); start = fingers[np.searchsorted(t, 6.4)]
-    ang = 0.42 + 1.1 * np.sin(go * 9) * (1 - go) * (go > 0); ang = np.where(go >= 1, 0.02, ang); away = np.stack([-np.cos(ang), -np.sin(ang), 0 * one], -1); side = np.stack([0.08 * one, 0.45 * np.sin(go * 11) * (go < 1), one], -1)
+    ang = 2.55 + 0.9 * np.sin(go * 9) * (1 - go) * (go > 0); ang = np.where(go >= 1, np.pi - 0.02, ang); q_sheet, away = sheet_pose(t, ang, one, np.where((go > 0) & (go < 1), 0.45 * np.sin(go * 11), 0.06))
     pos = np.where((go > 0)[:, None], start + (np.array([1.62, 0.035, 0.80]) - start) * np.stack([go, go ** 1.2, go], -1) + np.stack([0 * one, 0 * one, 0.18 * np.sin(go * 7) * (1 - go)], -1), fingers - away * 0.012)
-    save_nodes(OUT + "/objetos_tope.bin", {"Sheet": (pos, frame(away, np.cross(side, away))), "Pencil": (np.broadcast_to([2.20, BEAM_TOP + 0.02, 1.02], away.shape), frame(np.broadcast_to([0.3, 0, 0.95], away.shape), np.broadcast_to([0, 1.0, 0], away.shape)))})
+    save_nodes(OUT + "/objetos_tope.bin", {"Sheet": (pos, q_sheet), "Pencil": (np.broadcast_to([2.20, BEAM_TOP + 0.02, 1.02], away.shape), frame(np.broadcast_to([0.3, 0, 0.95], away.shape), np.broadcast_to([0, 1.0, 0], away.shape)))})
 
     # Isabella: ve el vagón antes que él, le grita y estira la mano; el golpe la echa atrás; se tapa la boca; no puede mirar; le miente; al final no aguanta.
     back = ease(t, HIT + 0.05, HIT + 0.55) * 0.42 - ease(t, 18.1, 19.4) * 0.92
@@ -151,7 +166,7 @@ def el_tope():
     shut = np.clip(ease(t, HIT, HIT + 0.08) * (1 - ease(t, 7.75, 8.1)) + ease(t, 10.0, 10.3) * (1 - ease(t, 11.1, 11.4)) + ease(t, 16.75, 17.1) * (1 - ease(t, 18.0, 18.4)) * 0.95 + ease(t, FALL + 0.7, FALL + 1.1), 0, 1)
     fear = np.clip(scared * (1 - 0.35 * ease(t, 15.5, 16.5)), 0, 1); shout = ease(t, 4.75, 4.95) * (1 - ease(t, 5.7, 6.0)); gasp = np.clip(1.25 * shout * (0.75 + 0.25 * np.sin((t - 4.75) * 9.0)) + 0.75 * ease(t, 7.7, 8.0) + 0.5 * scared * (1 - shout) * (t < HIT), 0, 1) * (1 - ease(t, 15.6, 16.2))
     lines = [(16.9, 0.55, "No."), (17.65, 0.75, "Nada.")]
-    e.save(OUT + "/isabella_tope.bin", her_face(t, lines, (1.4, 3.0, 4.28, 8.95, 12.6, 14.4, 16.6, 19.4, 21.2), fear=fear, shut=shut, cry=ease(t, 9.0, 10.5), gasp=gasp))
+    e.save(OUT + "/isabella_tope.bin", her_face_salinas(t, lines, (1.4, 3.0, 4.28, 8.95, 12.6, 14.4, 16.6, 19.4, 21.2), fear=fear, shut=shut, cry=ease(t, 9.0, 10.5), gasp=gasp))
 
 
 la_lista(); el_tope()

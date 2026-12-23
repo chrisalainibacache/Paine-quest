@@ -66,20 +66,21 @@ def plant_feet(who, pose, base):
         fwd = pose.forward(who.leg[s][1]); pose.reach(up, lo, foot, spot, fwd, 1.0); pose.orient(foot, q, 1.0)
 
 
-def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1):
-    """Cara del teniente: boca según el texto, pestañeo, cejas. brow: baja (−) o sube (+); worry: sube solo el centro; lids: párpados caídos 0..1."""
+def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1, pain=0.0):
+    """Cara del teniente: boca según el texto, pestañeo, cejas. brow: baja (−) o sube (+); worry: sube solo el centro; lids: párpados caídos 0..1;
+    pain: ceño junto, ojos apretados y labios estirados sobre los dientes."""
     b = pose.b; F = len(t); one = np.ones(F); I = lambda n: b.i("Bip01 " + n); op, wide, closed = mouth(t, lines)
-    op = op * (1 - closed); drop = np.radians(13.5) * np.maximum(op * 0.8, jaw * one)
+    op = op * (1 - closed); pain = pain * one; jaw = np.maximum(jaw * one, .10 * pain); drop = np.radians(13.5) * np.maximum(op * 0.8, jaw * one)
     pose.local(I("MJaw"), (1, 0, 0), drop)
     def mv(name, x=0.0, y=0.0, z=0.0):   # metros en el eje de la cabeza (x: hacia su izquierda, y arriba, z adelante) -> eje del hueso padre
         i = I(name); v = np.stack([x * one, y * one, z * one], -1); p = b.par[i]
         pose.O[:, i] += qr(np.broadcast_to(qc(b.R[p]), (F, 4)), v)
     for s, sx in (("L", 1.0), ("R", -1.0)):
-        mv(s + "MouthCorner", x=sx * wide * 0.0035 * (0.3 + op), y=-0.004 * op - 0.0015 * worry, z=-0.002 * np.abs(wide))
-        mv(s + "InnerEyebrow", y=0.006 * brow + 0.007 * worry); mv(s + "OuterEyebrow", y=0.005 * brow - 0.002 * worry)
-        mv(s + "Upperlip", y=0.0015 * op)
-    mv("MMiddleEyebrow", y=0.006 * brow + 0.005 * worry); mv("MUpperLip", y=0.0015 * op, z=-0.002 * closed); mv("MBottomLip", y=0.002 * closed)
-    shut = np.clip(lids * one, -0.3, 1)
+        mv(s + "MouthCorner", x=sx * (wide * 0.0035 * (0.3 + op) + 0.0055 * pain), y=-0.004 * op - 0.0015 * worry - 0.002 * pain, z=-0.002 * np.abs(wide))
+        mv(s + "InnerEyebrow", x=-sx * 0.003 * pain, y=0.006 * brow + 0.007 * worry - 0.006 * pain); mv(s + "OuterEyebrow", y=0.005 * brow - 0.002 * worry - 0.001 * pain)
+        mv(s + "Upperlip", y=0.0015 * op + 0.0035 * pain)
+    mv("MMiddleEyebrow", y=0.006 * brow + 0.005 * worry - 0.005 * pain); mv("MUpperLip", y=0.0015 * op + 0.003 * pain, z=-0.002 * closed); mv("MBottomLip", y=0.002 * closed)
+    shut = np.clip(np.maximum(lids * one, .55 * pain), -0.3, 1)
     rng = np.random.RandomState(seed); times = list(blinks)
     if blinks == ():
         x = 0.8 + rng.rand()
@@ -89,8 +90,24 @@ def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, s
     return shut
 
 
-def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
-    """Cara de Isabella con las formas de su modelo (0..1 por cuadro). fear: ojos abiertos, cejas arriba, boca tensa; shut: ojos apretados;
+def on_leg(p, who, side, w=1.0, dx=.038):
+    """carga el peso en una pierna: la cadera se corre hacia ese lado y se ladea, los pies no se mueven y la otra rodilla se suelta."""
+    F = len(p.t); w = np.broadcast_to(np.asarray(w, float), (F,)); m = 1 if side == "L" else -1; feet = {s: (p.P[:, who.leg[s][2]].copy(), p.G[:, who.leg[s][2]].copy()) for s in "LR"}
+    f = qr(p.yawq, np.broadcast_to([0, 0, 1.], (F, 3))); l = np.cross(np.broadcast_to([0, 1., 0], (F, 3)), f); p.root = p.root + (l * m * dx + np.array([0, -.010, 0])) * w[:, None]; p.fk()
+    p.turn(0, qaxis_v(f, -m * .060 * w)); p.turn(who.spine, qaxis_v(f, m * .075 * w))
+    for s in "LR":
+        a = who.leg[s]; loose = f * (1.6 if s != side else 1.0) + l * (.25 if s == "L" else -.25); p.reach(a[0], a[1], a[2], feet[s][0], loose, 1.0); p.orient(a[2], feet[s][1], 1.0)
+    return p
+
+
+def on_strap(p, who, side, w=1.0):
+    """la mano cerrada en la correa de la mochila, a la altura del pecho."""
+    F = len(p.t); f = qr(p.yawq, np.broadcast_to([0, 0, 1.], (F, 3))); m = 1 if side == "L" else -1; l = np.cross(np.broadcast_to([0, 1., 0], (F, 3)), f) * m; up = np.array([0, 1., 0]); a = who.arm[side]
+    p.reach(a[0], a[1], a[2], p.P[:, a[0]] + f * .150 - l * .040 - up * .135, l * .5 - up, w); palm(p, who, side, up * .92 - l * .38, -f, w); curl(p, who, side, 62, 20, w); thumb(p, who, side, (16, -6, 20, 20, 26), w); return p
+
+
+def her_face_salinas(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
+    """La cara que Christopher ya aprobó en «La lista» y «El tope»; las demás escenas usan her_face. Cara de Isabella con las formas de su modelo (0..1 por cuadro). fear: ojos abiertos, cejas arriba, boca tensa; shut: ojos apretados;
     cry: comisuras abajo; gasp: mandíbula abierta. Devuelve {forma: curva} para Pose.save(shapes=...)."""
     one = np.ones(len(t)); fear, shut, cry, gasp = fear * one, shut * one, cry * one, gasp * one; op, wide, closed = mouth(t, lines); op = op * (1 - closed)
     talk = np.clip(op * 1.6, 0, 1); blink = shut.copy()
@@ -98,6 +115,25 @@ def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
     s = {"AK_25_JawOpen": np.maximum(0.24 * op, 0.36 * gasp), "AK_03_BrowInnerUp": np.maximum(fear, 0.9 * cry), "AK_32_MouthFunnel": 0.5 * np.clip(-wide, 0, 1) * op, "AK_27_MouthClose": 0.0 * one}
     pair = {"AK_%s_EyeWide": (21, fear * (1 - blink)), "AK_%s_EyeBlink": (9, blink), "AK_%s_EyeSquint": (19, np.maximum(0.8 * shut, 0.4 * cry)), "AK_%s_MouthStretch": (46, np.maximum(0.55 * fear, 0.35 * np.clip(wide, 0, 1) * op)),
             "AK_%s_MouthLowerDown": (34, np.maximum(0.35 * talk, 0.42 * gasp)), "AK_%s_MouthUpperUp": (48, np.maximum(0.28 * talk, 0.32 * gasp)), "AK_%s_BrowDown": (1, 0.30 * fear), "AK_%s_NoseSneer": (50, 0.22 * fear), "AK_%s_MouthFrown": (30, np.maximum(0.8 * cry, 0.25 * fear)), "AK_%s_MouthPress": (36, 0.6 * closed)}
+    for name, (n, v) in pair.items(): s[name % ("%02d" % n) + "Left"] = v; s[name % ("%02d" % (n + 1)) + "Right"] = v
+    return s
+
+
+def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0, doubt=0.0, lie=0.0, firm=0.0):
+    """Cara de Isabella con las formas de su modelo (0..1 por cuadro). fear: ojos abiertos, cejas arriba, boca tensa; shut: ojos apretados;
+    cry: comisuras abajo; gasp: mandíbula abierta; doubt: una ceja arriba y la boca hacia un lado; lie: calma fingida, labios metidos y media sonrisa que no llega
+    a los ojos; firm: ceño y boca apretada. Cada estado mueve músculos distintos: así no terminan todos en la misma cara triste. Devuelve {forma: curva} para Pose.save(shapes=...)."""
+    one = np.ones(len(t)); fear, shut, cry, gasp = fear * one, shut * one, cry * one, gasp * one; doubt, lie, firm = doubt * one, lie * one, firm * one; op, wide, closed = mouth(t, lines); op = op * (1 - closed)
+    talk = np.clip(op * 1.6, 0, 1); blink = shut.copy()
+    for x in blinks: blink = np.maximum(blink, np.exp(-((t - x) / 0.055) ** 2))
+    top = np.maximum.reduce; q = 1 - 0.75 * np.clip(op * 2, 0, 1)   # al hablar, la boca manda sobre el gesto
+    s = {"AK_25_JawOpen": top([0.24 * op, 0.36 * gasp, 0.07 * fear]), "AK_03_BrowInnerUp": top([0.75 * fear, 0.95 * cry, 0.25 * lie]), "AK_32_MouthFunnel": 0.5 * np.clip(-wide, 0, 1) * op, "AK_27_MouthClose": 0.0 * one,
+         "AK_40_MouthRollLower": 0.65 * lie * q, "AK_41_MouthRollUpper": 0.30 * lie * q, "AK_42_MouthShrugLower": top([0.55 * cry, 0.35 * firm]) * q, "AK_33_MouthLeft": 0.55 * doubt * q,
+         "AK_04_BrowOuterUpLeft": top([0.55 * fear, 0.10 * doubt, 0.35 * lie]), "AK_05_BrowOuterUpRight": top([0.55 * fear, 1.0 * doubt, 0.35 * lie])}
+    pair = {"AK_%s_EyeWide": (21, fear * (1 - blink)), "AK_%s_EyeBlink": (9, np.maximum(blink, 0.22 * cry)), "AK_%s_EyeSquint": (19, top([0.8 * shut, 0.55 * cry, 0.45 * doubt, 0.55 * firm])), "AK_%s_MouthStretch": (46, top([0.75 * fear * q, 0.35 * np.clip(wide, 0, 1) * op])),
+            "AK_%s_MouthLowerDown": (34, top([0.35 * talk, 0.42 * gasp, 0.30 * fear * q])), "AK_%s_MouthUpperUp": (48, np.maximum(0.28 * talk, 0.32 * gasp)), "AK_%s_NoseSneer": (50, 0.12 * fear + 0.15 * firm), "AK_%s_MouthFrown": (30, top([0.95 * cry * q, 0.10 * fear])),
+            "AK_%s_MouthPress": (36, top([0.6 * closed, 0.55 * doubt * q, 0.5 * lie * q, 0.8 * firm * q])), "AK_%s_MouthDimple": (28, 0.35 * lie * q)}
+    s["AK_01_BrowDownLeft"] = top([0.18 * fear, 0.75 * doubt, 0.8 * firm]); s["AK_02_BrowDownRight"] = top([0.18 * fear, 0.8 * firm]); s["AK_44_MouthSmileLeft"] = 0.10 * lie * q; s["AK_45_MouthSmileRight"] = 0.28 * lie * q
     for name, (n, v) in pair.items(): s[name % ("%02d" % n) + "Left"] = v; s[name % ("%02d" % (n + 1)) + "Right"] = v
     return s
 

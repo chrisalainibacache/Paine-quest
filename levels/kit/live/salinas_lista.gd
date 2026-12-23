@@ -24,7 +24,7 @@ func _write() -> void:
     ]
     lines = [
         {"at": 0.6, "until": 3.9, "text": "Salinas: Doscientos once. Me falta uno."},
-        {"at": 4.6, "until": 7.0, "text": "Salinas: Rojas habló con usted. Se le nota."},
+        {"at": 4.6, "until": 7.0, "text": "Salinas: Rojas habló con usted. Se le nota." if GameState.has_flag("talked:rojas") else "Salinas: Usted viene del tren volcado. Se le nota."},
         {"at": 7.7, "until": 9.9, "text": "Isabella: «¿Para qué anotó mi nombre?»"},
         {"at": 10.2, "until": 13.9, "text": "Salinas: Al que viene de Paine no lo sacan. Lo cuentan."},
         {"at": 14.4, "until": 17.8, "text": "Salinas: Yo los llevaba caminando. Creí que era lo mejor."},

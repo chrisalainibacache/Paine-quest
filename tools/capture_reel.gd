@@ -20,6 +20,8 @@ func _run() -> void:
     GraphicsSettings.set_modern(true)
     GameState.new_game()
     GameState.room_path = data["sala"]
+    for flag: String in data.get("banderas", []):   # cómo viene la partida que se graba
+        GameState.set_flag(flag)
     change_scene_to_file("res://main.tscn")
     for i in 30:
         await process_frame

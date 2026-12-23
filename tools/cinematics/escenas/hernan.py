@@ -1,10 +1,10 @@
-"""Hernán (oficina del jefe, encuentro E2). Busca a su señora; ahora se le ve la cara. Mismas líneas, marca y bandera del encuentro.
+"""Hernán (oficina del jefe, encuentro E2). Busca a su señora; ahora se le ve la cara. Misma marca y bandera del encuentro.
 Uso: python3 tools/cinematics/escenas/hernan.py"""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from reel import *
 
 ISA = "res://assets/characters/isabella/isabella.glb"; A = HERNAN; IS = (-2.90, 3.0); HE = (-1.40, 1.95); YI, YH = 125, -55
-E = Reel("hernan", 23.4, {"hernan": dict(model="res://assets/characters/hernan/hernan.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)},
+E = Reel("hernan", 25.8, {"hernan": dict(model="res://assets/characters/hernan/hernan.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)},
          dict(Pistola=dict(escena="res://actors/player/pistol.tscn"), Foto=dict(piezas=[dict(cuadro=[.130, .100], png="foto_senora.jpg", rug=.55, doble=False), dict(caja=[.130, .100, .0008], p=[0, 0, -.0008], col=[.80, .77, .69], rug=.9)])),
          sala="res://levels/station/oficina_jefe.tscn", hide=[])
 CI = v(IS[0], 1.58, IS[1]); CH = v(HE[0], 1.70, HE[1]); PUERTA = v(4.6, 1.4, .0); R0 = 1.0
@@ -48,7 +48,7 @@ for k in range(5): E.cue(.35 + k * .66, "step_wood", -14 + k * .8, [3.0 - k * .6
 
 # 2. Ella, sin bajar el arma.
 t = E.time(3.6, 5.9); F = len(t); e = isa(t, YI, CH, start=8., jitter=.03); dn = ease(t, 1.15, 2.2); D = unit(mix(many(CH - v(0, .32, 0) - v(IS[0], 1.42, IS[1]), F), fI + v(0, -.95, 0), dn)); O = v(IS[0], 1.42, IS[1]) + fI * .47 - v(0, .30, 0) * dn[:, None] + sway(t, .004, 9, 2.4)
-E.shot((-1.62, 1.47, 2.42), (-2.88, 1.42, 2.99), 40, {"cerca": (e, her_face(t, [], (.35, 1.6), fear=.7 * (1 - .5 * dn), gasp=.15 * (1 - dn)))}, {"Pistola": pistol(e, O, D)}, (), R0, [light((-1.9, 1.9, 2.0), CAL, .7, 3.2, solo=True)], to_fov=37)
+E.shot((-1.62, 1.47, 2.42), (-2.88, 1.42, 2.99), 40, {"cerca": (e, her_face(t, [], (.35, 1.6), fear=.75 * (1 - .7 * dn), doubt=.5 * dn, gasp=.15 * (1 - dn)))}, {"Pistola": pistol(e, O, D)}, (), R0, [light((-1.9, 1.9, 2.0), CAL, .7, 3.2, solo=True)], to_fov=37)
 E.cue(4.8, "cloth_move", -17, [-2.8, 1.2, 3.], 1.05)
 
 # 3. Hernán baja una mano y saca la foto.
@@ -73,21 +73,21 @@ E.shot((-2.02, 1.60, 2.40), (-1.40, 1.63, 1.975), 36, {"hernan": (p, None)}, {"F
 E.say(11.75, 15.25, "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.")
 
 # 6. Los dos: se guarda la foto contra el pecho.
-t = E.time(15.4, 18.2); F = len(t); g = ease(t, .1, .9); p = he(t, YH, CI, (("m_idle_neutral_03", 2.0, .8, None, True),), eyes=keys(t, [(0, CI), (.9, CI), (1.2, v(1.5, 1.4, .8)), (1.9, v(1.5, 1.4, .8)), (2.2, CI), (4, CI)]))
-F6 = at_chest(p, mix(many(pe - v(0, .12, 0) + fH * .10, F), pe, g)); face(p, t, [(.75, 1.2, "Así que está en la vía.")], worry=.7, jaw=.04)
+t = E.time(15.4, 20.6); F = len(t); g = ease(t, 1.3, 2.3); p = he(t, YH, CI, (("m_idle_neutral_03", 2.0, .8, None, True),), eyes=keys(t, [(0, CI), (1.7, CI), (1.95, v(1.5, 1.4, .8)), (3.1, v(1.5, 1.4, .8)), (3.5, CI), (6, CI)]))
+F6 = at_chest(p, mix(many(pe - v(0, .12, 0) + fH * .10, F), pe, g)); face(p, t, [(1.95, 1.15, "Yo vine por el camino."), (3.45, 1.2, "Así que está en la vía.")], worry=.7, jaw=.04)
 e = isa(t, YI, CH, start=14.); O = v(IS[0], 1.06, IS[1]) + fI * .30 + sway(t, .003, 9, 1.); G6 = pistol(e, O, fI + v(0, -1.1, 0))
-E.shot((-2.30, 1.50, .45), (-2.10, 1.24, 2.55), 50, {"hernan": (p, None), "isabella": (e, her_face(t))}, {"Foto": F6, "Pistola": G6}, (), R0, [light((-2.3, 2.1, 1.3), CAL, .6, 3.6, solo=True)], to_fov=47)
-E.say(16.0, 18.0, "Hernán: Así que está en la vía."); E.cue(15.6, "cloth_move", -16, [-1.4, 1.3, 2.], .95)
+E.shot((-2.30, 1.50, .45), (-2.10, 1.24, 2.55), 50, {"hernan": (p, None), "isabella": (e, her_face(t, [(.25, 1.05, "Yo no la he visto.")], (1.6, 3.6), cry=.25))}, {"Foto": F6, "Pistola": G6}, (), R0, [light((-2.3, 2.1, 1.3), CAL, .6, 3.6, solo=True)], to_fov=47)
+E.say(15.5, 17.05, "Isabella: «Yo no la he visto.»"); E.say(17.2, 20.4, "Hernán: Yo vine por el camino. Así que está en la vía."); E.cue(16.9, "cloth_move", -16, [-1.4, 1.3, 2.], .95)
 
 # 7. «Viva.»
-t = E.time(18.2, 20.2); F = len(t); p = he(t, YH, CI, (("m_idle_neutral_03", 6.0, .7, None, True),), seed=21); F7 = at_chest(p, pe); face(p, t, [(.55, .6, "Viva.")], worry=.9, brow=.25, jaw=.04, blinks=(.25, 1.55))
+t = E.time(20.6, 22.6); F = len(t); p = he(t, YH, CI, (("m_idle_neutral_03", 6.0, .7, None, True),), seed=21); F7 = at_chest(p, pe); face(p, t, [(.55, .6, "Viva.")], worry=.9, brow=.25, jaw=.04, blinks=(.25, 1.55))
 E.shot((-1.98, 1.62, 2.33), (-1.40, 1.655, 1.965), 32, {"hernan": (p, None)}, {"Foto": F7}, (), R0, [light((-2.2, 1.95, 2.0), CAL, .6, 3.0, solo=True)], to_fov=28)
-E.say(18.6, 20.1, "Hernán: Viva.")
+E.say(21, 22.5, "Hernán: Viva.")
 
 # 8. Se va por donde vino; al otro lado del baño, alguien tose.
-t = E.time(20.2, 23.4); F = len(t); yb = 106; p = act(A, t, [("m_walk_bruised", .1, 1.0, None, False)], (0, 0), yb, False); f, l = dir_(yb); p.root += v(-.55, 0, 1.75) - p.root[0] * v(1, 0, 1); p.fk(); look(p, A, PUERTA, w=.4)
+t = E.time(22.6, 25.8); F = len(t); yb = 106; p = act(A, t, [("m_walk_bruised", .1, 1.0, None, False)], (0, 0), yb, False); f, l = dir_(yb); p.root += v(-.55, 0, 1.75) - p.root[0] * v(1, 0, 1); p.fk(); look(p, A, PUERTA, w=.4)
 tos = v(-4.95, 1.35, 2.25); e = isa(t, 110, mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.75, 2.2)), eyes_at=mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.65, 1.8)), start=20., max_head=1.35); f8, l8 = dir_(110); O = v(IS[0], 1.06, IS[1]) + f8 * .30 + sway(t, .003, 9, 1.); G8 = pistol(e, O, f8 + v(0, -1.1, 0))
 E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabella": (e, her_face(t, [], (1.7,), fear=.45 * ease(t, 1.7, 2.1)))}, {"Pistola": G8}, (), R0, [light((-3.3, 2.1, 1.9), CAL, .6, 3.4, solo=True)], to_fov=45)
-for k in range(4): E.cue(20.3 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
-E.cue(21.75, "hurt", -9, [-5., 1.2, 2.3], 1.55); E.cue(22.6, "door_close", -12, [4.6, 1., 0])
+for k in range(4): E.cue(22.70 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
+E.cue(24.15, "hurt", -9, [-5., 1.2, 2.3], 1.55); E.cue(25.00, "door_close", -12, [4.6, 1., 0])
 E.write()

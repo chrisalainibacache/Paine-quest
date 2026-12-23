@@ -116,14 +116,14 @@ def spot(name, pos, target, color, energy, rng, angle, shadow=True):
 k.group("Lights"); spot("Moon", (17.5, 6.2, -4.4), (5.5, 0.6, 0.2), (0.5, 0.66, 1.0), 9.0, 24.0, 19.0)
 k.light("YardGlow", "Lights", (14.5, 4.5, 2.0), (0.35, 0.5, 0.95), 2.2, 11.0); k.light("LoftGlow", "Lights", (-4.5, 3.4, 1.2), (0.45, 0.58, 0.95), 0.7, 7.0)
 # Libreta sobre el tablón, hoja y lápiz (se mueven con la actuación).
-cloth = std(albedo_color=col((0.16, 0.07, 0.05)), roughness="0.8"); paper = std(albedo_color=col((0.50, 0.48, 0.42)), roughness="0.95", cull_mode="2")
-piece("Notebook", F, box((0.20, 0.012, 0.29)), cloth, (2.25, 0.806, 1.28)); piece("Pages", F, box((0.175, 0.008, 0.26)), paper, (2.25, 0.815, 1.28))
+cloth = std(albedo_color=col((0.07, 0.06, 0.055)), roughness="0.8"); paper = std(albedo_color=col((0.60, 0.58, 0.52)), albedo_texture=k.s.res("res://data/live/galpon_salinas/hoja_limpia.png", "Texture2D"), roughness="0.95", cull_mode="2")   # la misma libreta de «Las manos»
+piece("Notebook", F, box((0.166, 0.010, 0.118)), cloth, (2.25, 0.805, 1.28)); piece("Pages", F, k.s.subres("PlaneMesh", {"size": "Vector2(0.110, 0.152)"}), paper, (2.25, 0.8112, 1.28), (0, math.pi / 2, 0), shadow=False)
 C = F + "/Cast"
 CLIPS = ["salinas_lista", "salinas_tope", "piernas_tope", "isabella_lista", "isabella_tope", "objetos_lista", "objetos_tope"]
 k.s.node("Cast", "Node3D", F, script=S("live_cast"), clips="Dictionary[StringName, Animation]({%s})" % ", ".join('&"%s": %s' % (c, k.s.res("res://data/live/galpon_salinas/%s.res" % c, "Animation")) for c in CLIPS))
 k.s.node("Sheet", "Node3D", C)
 page = std(albedo_color=col((0.60, 0.58, 0.52)), albedo_texture=k.s.res("res://data/live/galpon_salinas/hoja_lista.png", "Texture2D"), roughness="0.95", cull_mode="2")
-piece("Paper", C + "/Sheet", k.s.subres("PlaneMesh", {"size": "Vector2(0.17, 0.125)"}), page, (0.085, 0.002, 0), shadow=False)
+piece("Paper", C + "/Sheet", k.s.subres("PlaneMesh", {"size": "Vector2(0.110, 0.152)"}), page, (0, 0.002, 0.076), shadow=False)
 k.s.node("Pencil", "Node3D", C); piece("Wood", C + "/Pencil", cyl(0.0036, 0.12, 8), std(albedo_color=col((0.40, 0.27, 0.06)), roughness="0.5"), (0.06, 0, 0), (0, 0, math.pi / 2), shadow=False)
 k.s.node("Lista", "Node3D", F, script=S("salinas_lista")); k.s.node("Tope", "Node3D", F, script=S("salinas_tope"))
 k.s.node("TakeSheet", "Node3D", F, position=v3((1.75, 0.0, 1.25)), script=S("take_sheet"), prompt='"TOMAR LA HOJA"', reach="1.6")

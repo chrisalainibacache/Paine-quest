@@ -1,5 +1,5 @@
 {
- "length": 26.4,
+ "length": 30.0,
  "people": {
   "fuentes": {
    "model": "res://assets/characters/milicia/fuentes.glb",
@@ -195,7 +195,7 @@
    "objects": "objetos_2"
   },
   {
-   "at": 13.0,
+   "at": 14.9,
    "pos": [
     -2.44,
     0.92,
@@ -235,7 +235,7 @@
    "to_fov": 26
   },
   {
-   "at": 16.2,
+   "at": 18.8,
    "pos": [
     -3.05,
     1.1,
@@ -288,7 +288,7 @@
    "objects": "objetos_4"
   },
   {
-   "at": 22.4,
+   "at": 25,
    "pos": [
     -2.44,
     0.92,
@@ -327,18 +327,18 @@
    ]
   },
   {
-   "at": 24.3,
+   "at": 26.9,
    "pos": [
-    0.95,
-    2.25,
-    -1.75
+    0.35,
+    2.05,
+    -1.55
    ],
    "look": [
-    -2.5,
-    0.62,
-    -0.22
+    -2.55,
+    0.66,
+    -0.45
    ],
-   "fov": 46,
+   "fov": 44,
    "shake": 0.35,
    "room": 0.7,
    "people": {
@@ -366,15 +366,20 @@
      "solo": true
     }
    ],
-   "to_fov": 44,
+   "pack": [
+    0.04,
+    0.05,
+    7
+   ],
+   "to_fov": 42,
    "objects": "objetos_6"
   }
  ],
  "lines": [
   {
    "at": 0.55,
-   "until": 4.35,
-   "text": "Fuentes: No se acerque tanto, señorita. Me mordieron en el andén."
+   "until": 4.1,
+   "text": "Fuentes: No me toque, señorita. Me mordieron en el andén."
   },
   {
    "at": 4.75,
@@ -387,23 +392,28 @@
    "text": "Fuentes: ¿La mandó mi teniente?"
   },
   {
-   "at": 11.1,
-   "until": 13.0,
+   "at": 10.95,
+   "until": 12.6,
+   "text": "Isabella: «No. Busco a mi hermana.»"
+  },
+  {
+   "at": 12.75,
+   "until": 14.85,
    "text": "Fuentes: Mi sargento, Rojas, quedó en el tren volcado."
   },
   {
-   "at": 13.1,
-   "until": 16.1,
+   "at": 15,
+   "until": 18.7,
    "text": "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí."
   },
   {
-   "at": 16.35,
-   "until": 17.95,
+   "at": 18.95,
+   "until": 20.55,
    "text": "Isabella: «Se lo digo, cabo.»"
   },
   {
-   "at": 18.1,
-   "until": 22.1,
+   "at": 20.7,
+   "until": 24.7,
    "text": "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro."
   }
  ],
@@ -411,7 +421,7 @@
   [
    0,
    "hush",
-   29.4
+   33.0
   ],
   [
    0.05,
@@ -475,7 +485,7 @@
    ]
   ],
   [
-   17.95,
+   20.55,
    "weapon_equip",
    -13,
    [
@@ -486,7 +496,7 @@
    0.85
   ],
   [
-   20.7,
+   23.3,
    "weapon_equip",
    -9,
    [
@@ -496,7 +506,7 @@
    ]
   ],
   [
-   22.45,
+   25.05,
    "breath_low",
    2,
    [
@@ -507,7 +517,7 @@
    0.92
   ],
   [
-   23.4,
+   26,
    "cloth_move",
    -13,
    [
@@ -518,7 +528,17 @@
    0.8
   ],
   [
-   25.3,
+   27.9,
+   "cloth_move",
+   -13,
+   [
+    -2.2,
+    0.6,
+    -0.4
+   ]
+  ],
+  [
+   28.6,
    "drip",
    -10,
    [

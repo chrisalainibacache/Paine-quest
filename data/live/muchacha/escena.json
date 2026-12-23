@@ -1,5 +1,5 @@
 {
- "length": 18.9,
+ "length": 24.4,
  "people": {
   "muchacha": {
    "model": "res://assets/characters/muchacha/muchacha.glb"
@@ -12,7 +12,22 @@
    "close_up": true
   }
  },
- "props": {},
+ "props": {
+  "Recuerdo": {
+   "cuadro": [
+    1.66,
+    0.57
+   ],
+   "png": "recuerdo.jpg",
+   "plano": true,
+   "sombra": false,
+   "p": [
+    0,
+    30,
+    0
+   ]
+  }
+ },
  "hide": [],
  "shots": [
   {
@@ -226,10 +241,116 @@
      "solo": true
     }
    ],
+   "si": "seen:arturo_dead",
+   "to_fov": 34
+  },
+  {
+   "at": 13.25,
+   "pos": [
+    0.0,
+    30.0,
+    1.0
+   ],
+   "look": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "fov": 40,
+   "shake": 0.15,
+   "room": 0.0,
+   "people": {},
+   "show": [
+    "Recuerdo"
+   ],
+   "lights": [],
+   "si": "seen:arturo_dead",
+   "to_pos": [
+    0.012,
+    30.004,
+    0.955
+   ]
+  },
+  {
+   "at": 14.15,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 33,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "cerca": "cerca_6"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "si": "seen:arturo_dead",
    "to_fov": 32
   },
   {
-   "at": 14.2,
+   "at": 12.21,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 35,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "cerca": "cerca_7"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "no": "seen:arturo_dead",
+   "to_fov": 32
+  },
+  {
+   "at": 15.2,
    "pos": [
     -1.75,
     1.63,
@@ -244,8 +365,8 @@
    "shake": 0.35,
    "room": 0.54,
    "people": {
-    "muchacha": "muchacha_5",
-    "isabella": "isabella_5"
+    "muchacha": "muchacha_8",
+    "isabella": "isabella_8"
    },
    "show": [],
    "lights": [
@@ -268,51 +389,92 @@
    "to_fov": 28
   },
   {
-   "at": 16.7,
+   "at": 17.7,
    "pos": [
-    -2.6,
-    1.75,
-    1.35
+    0.02,
+    1.56,
+    -0.62
    ],
    "look": [
-    1.2,
-    1.0,
-    0.25
+    -1.75,
+    1.42,
+    0.26
    ],
-   "fov": 50,
+   "fov": 44,
    "shake": 0.35,
    "room": 0.54,
    "people": {
-    "muchacha": "muchacha_6",
-    "isabella": "isabella_6"
+    "muchacha": "muchacha_9",
+    "cerca": "cerca_9"
    },
    "show": [],
    "lights": [
     {
      "p": [
-      0.6,
-      2.1,
-      0.9
+      -0.6,
+      1.95,
+      -0.5
      ],
      "c": [
       1.0,
       0.86,
       0.7
      ],
-     "e": 0.35,
-     "r": 3.5,
+     "e": 0.55,
+     "r": 3.0,
      "solo": true
     }
    ],
-   "leo": [
-    [
-     -1.05,
-     0,
-     0.45
-    ],
-    75
+   "to_fov": 42
+  },
+  {
+   "at": 20.0,
+   "pos": [
+    0.02,
+    1.56,
+    -0.62
    ],
-   "to_fov": 47
+   "look": [
+    -1.75,
+    1.42,
+    0.26
+   ],
+   "fov": 42,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "cerca": "cerca_10"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.6,
+      1.95,
+      -0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.55,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "si": "seen:arturo_dead",
+   "to_pos": [
+    -0.3,
+    1.56,
+    -0.5
+   ],
+   "to_look": [
+    -1.55,
+    1.49,
+    0.1
+   ],
+   "to_fov": 34
   }
  ],
  "lines": [
@@ -333,20 +495,46 @@
   },
   {
    "at": 12.6,
-   "until": 14.05,
-   "text": "Isabella: «…»"
+   "until": 15.0,
+   "text": "Isabella: «No he visto a nadie así.»",
+   "segun": [
+    [
+     "seen:arturo_dead",
+     "Isabella: «…»"
+    ],
+    [
+     "met:arturo",
+     "Isabella: «Se fue por la vía. Te anda buscando.»"
+    ]
+   ]
   },
   {
-   "at": 14.3,
-   "until": 16.55,
-   "text": "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+   "at": 15.3,
+   "until": 17.55,
+   "text": "Muchacha: Es mi papá. Me debe estar esperando en Paine.",
+   "segun": [
+    [
+     "seen:arturo_dead",
+     "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+    ],
+    [
+     "met:arturo",
+     "Muchacha: Es mi papá. Si va por la vía, lo alcanzo."
+    ]
+   ]
+  },
+  {
+   "at": 20.85,
+   "until": 24.1,
+   "text": "Isabella: «Va a pasar al lado de él. No supe decírselo.»",
+   "si": "seen:arturo_dead"
   }
  ],
  "cues": [
   [
    0,
    "hush",
-   21.9
+   27.4
   ],
   [
    0.05,
@@ -401,7 +589,7 @@
    1.15
   ],
   [
-   14.35,
+   15.35,
    "cloth_move",
    -16,
    [
@@ -412,48 +600,74 @@
    1.1
   ],
   [
-   16.85,
+   17.85,
    "step_wood",
-   -11,
+   -10.0,
    [
-    1.2,
+    -1.0,
     0,
-    0.5
-   ],
-   1.05
-  ],
-  [
-   17.470000000000002,
-   "step_wood",
-   -12,
-   [
-    1.6,
-    0,
-    0.5
-   ],
-   1.05
-  ],
-  [
-   18.09,
-   "step_wood",
-   -13,
-   [
-    2.0,
-    0,
-    0.5
-   ],
-   1.05
-  ],
-  [
-   18.35,
-   "door_metal",
-   -9,
-   [
-    3.0,
-    1.0,
     0.6
+   ],
+   1.05
+  ],
+  [
+   18.400000000000002,
+   "step_wood",
+   -10.8,
+   [
+    -1.45,
+    0,
+    0.48
+   ],
+   1.05
+  ],
+  [
+   18.950000000000003,
+   "step_wood",
+   -11.6,
+   [
+    -1.9,
+    0,
+    0.36
+   ],
+   1.05
+  ],
+  [
+   19.5,
+   "step_wood",
+   -12.4,
+   [
+    -2.35,
+    0,
+    0.24
+   ],
+   1.05
+  ],
+  [
+   19.8,
+   "door_close",
+   -8,
+   [
+    -3.0,
+    1.0,
+    0
    ]
+  ],
+  [
+   20.9,
+   "hush",
+   5
   ]
  ],
- "sala": "res://levels/tracks/switch_house.tscn"
+ "sala": "res://levels/tracks/switch_house.tscn",
+ "cortes": [
+  [
+   "seen:arturo_dead",
+   20.0
+  ]
+ ],
+ "banderas": [
+  "seen:arturo_dead",
+  "met:arturo"
+ ]
 }

@@ -46,30 +46,41 @@ def in_hand(p, c, face, side="R", who=ELLA, pole=None, pulgar=None):
     for _ in range(6): d = c + X * m * W[0] + U * W[1] + N * W[2] - h; n = np.linalg.norm(d, axis=1); k = n.argmax(); c = c - d[k:k + 1] * max(0, 1 - reach / n[k])   # el cuadro en que el hombro queda más lejos manda
     grip(p, who, side, c, U, N, -U + X * m * .55 - N * .1 if pole is None else pole, pulgar=pulgar); return c, U, N
 def to_ear(p, side="R", who=ELLA):
-    f = p.forward(who.head); h = p.P[:, who.head]; l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); u = np.cross(f, l); s = l * (-1 if side == "R" else 1); U, N = axes(-s * .96 + f * .24, u * .86 - f * .50)
+    f = p.forward(who.head); h = p.P[:, who.head]; l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); u = np.cross(f, l); s = l * (-1 if side == "R" else 1); U, N = axes(-s * .95 - f * .30, u * .86 - f * .50)   # la pantalla va contra la mejilla: por fuera solo se ve la tapa
     front = qr(p.yawq, np.broadcast_to([0, 0, 1.], f.shape)); out = np.cross(np.broadcast_to(UP, f.shape), front) * (-1 if side == "R" else 1)   # el codo sale del cuerpo, no de la cabeza
     c = h + u * .028 + f * .050 + s * .084; grip(p, who, side, c, U, N, out * .55 + front * .75 + v(0, -1.0, 0), "oido"); return c, U, N
 def hold(p, who, side, at, fingers, normal, pole, w=1.0, g=56, radius=.017, index=None):
     """empuña algo cilíndrico (culata, guardamano, linterna) que pasa por `at`: los dedos salen hacia `fingers`, la palma mira a `normal`
     y se cierran alrededor; el pulgar da la vuelta por el otro lado. `index`: dedo índice estirado junto al gatillo."""
     F = len(p.t); n = unit(many(normal, F)); f = unit(many(fingers, F)); f = unit(f - n * (f * n).sum(-1, keepdims=True)); w_ = np.broadcast_to(np.asarray(w, float), (F,))
-    hand(p, who, side, many(at, F) - f * .088 - n * (.012 + radius), pole, w_); palm(p, who, side, f, n, w_); curl(p, who, side, g, w=w_, spread=.4)
+    goal = many(at, F) - f * .088 - n * (.012 + radius); hand(p, who, side, goal, pole, w_); off = p.P[:, who.arm[side][2]] - goal; palm(p, who, side, f, n, w_); curl(p, who, side, g, w=w_, spread=.4)
     if index is not None: finger(p, who, side, "Index", index, 2., w_)
-    thumb(p, who, side, (22, -14, 26, 18, 30), w_)
+    thumb(p, who, side, (22, -14, 26, 18, 30), w_); return many(at, F) + off   # si el brazo no alcanza, dónde quedó de verdad
 def pose_of(c, U, N): return c, frame(np.cross(U, N), U)   # posición y giro de un objeto cuya cara mira a N
 def along(direction, up=UP):
     """giro de un arma o linterna cuyo +Z va por `direction`."""
     d = unit(direction); x = unit(np.cross(np.broadcast_to(up, d.shape), d)); return frame(x, np.cross(d, x))
+TERCIADO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "correa.json")))   # correa.py
+FUSIL_ESPALDA = dict(piezas=TERCIADO["correa"] + [dict(escena="res://assets/weapons/assault_rifle.glb", **TERCIADO["fusil"])])
+def on_back(p, who):
+    """dónde va FUSIL_ESPALDA: pegado al pecho, se mueve con el torso."""
+    return p.P[:, who.spine], qm(p.G[:, who.spine], np.broadcast_to(qc(who.b.R[who.spine]), (len(p.t), 4)))
 def pipe(direction): d = unit(direction); return frame(np.cross(d, np.broadcast_to([.1, .2, 1.], d.shape)), d)   # cilindro cuyo eje Y va por `direction`
 def foot(p, who, side, goal, knee, toe, tilt=0.0):
     a = who.leg[side]; p.reach(a[0], a[1], a[2], many(goal, len(p.t)), many(knee, len(p.t)), 1.0); r = np.cross(UP, unit(toe)); q = qm(frame(r[None], UP[None])[0], qaxis((1., 0, 0), np.radians(tilt)))
     p.orient(a[2], qm(q[None], who.b.R[a[2]][None])[0], 1.0)
-def seated(who, t, at, yaw, back=12, hips=.13, feet=((.17, .62, .0), (-.16, .80, .0)), knees=(.42, .10), breath=.012):
+def seated(who, t, at, yaw, back=12, hips=.13, feet=((.17, .62, .0), (-.16, .80, .0)), knees=(.42, .10), breath=.012, rate=.42):
     """sentado en el suelo con la espalda en el muro; el pecho respira."""
     p = act(who, t, [("m_idle_neutral_03", 1.0, 1.0, None, True)], at, yaw, False); f, r = dir_(yaw); p.root = p.root * 0 + v(at[0], hips, at[1]); p.fk(); p.turn(0, qaxis(tuple(r), np.radians(-back - 6)))
-    s1 = who.b.i("Bip01 Spine1"); p.turn(s1, qaxis(tuple(r), np.radians(back * .9 + 4) + breath * np.sin(t * 2 * np.pi * .42)))
+    s1 = who.b.i("Bip01 Spine1"); p.turn(s1, qaxis(tuple(r), np.radians(back * .9 + 4) + breath * np.sin(t * 2 * np.pi * rate)))
     for side, (la, di, gi), k in zip("LR", feet, knees):
         g = v(at[0], 0, at[1]) + f * di + r * la; g[1] = who.b.P0[who.leg[side][2]][1]; foot(p, who, side, g, f * .3 + v(0, 1, 0) * (k * 4) + r * (la * 1.2), f + r * gi, -6)
+    return p
+def step(p, who, way, at=.0, first="L", dur=.42, lift=.05):
+    """un paso corto: el cuerpo se corre `way` (x, z) y los pies van uno detrás del otro."""
+    t = p.t; way = v(way[0], 0, way[1]); feet = {s: (p.P[:, who.leg[s][2]].copy(), p.G[:, who.leg[s][2]].copy()) for s in "LR"}; p.root = p.root + way * .80 * ease(t, at + .05, at + dur * 1.9)[:, None] + v(0, -.012, 0); p.fk(); f = qr(p.yawq, np.broadcast_to([0, 0, 1.], p.root.shape))
+    for k, s in enumerate((first, "R" if first == "L" else "L")):
+        a = who.leg[s]; w = ease(t, at + k * dur * .85, at + k * dur * .85 + dur); g = feet[s][0] + way * w[:, None] + UP * (lift * np.sin(np.pi * w))[:, None]; p.reach(a[0], a[1], a[2], g, f, 1.0); p.orient(a[2], feet[s][1], 1.0)
     return p
 def lean(p, who, deg):
     """inclina el tronco hacia adelante."""
@@ -92,7 +103,10 @@ class Reel:
         for who, (p, shapes) in (people or {}).items(): clip = f"{who}_{k}"; p.save(f"{s.bin}/{clip}.bin", shapes); d["people"][who] = clip
         if objects: F = len(next(iter(objects.values()))[0]); save_nodes(f"{s.bin}/objetos_{k}.bin", {n: (many(a, F), np.broadcast_to(q, (F, 4))) for n, (a, q) in objects.items()}); d["objects"] = f"objetos_{k}"
         s.d["shots"].append(d)
-    def say(s, at, until, text): assert len(text) <= 70, text; s.d["lines"].append(dict(at=at, until=until, text=text))
+    def say(s, at, until, text, *segun, **cond):
+        """`segun`: (bandera, texto) por si la partida va distinta; vale la primera bandera que esté puesta, y si no hay ninguna, `text`. `si=` y `no=` (también en shot): solo con, o sin, esa bandera."""
+        for x in (text,) + tuple(b for _, b in segun): assert len(x) <= 70, x
+        s.d["lines"].append(dict(at=at, until=until, text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
     def cue(s, *c): s.d["cues"].append(list(c))
     def write(s):
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])

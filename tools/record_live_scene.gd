@@ -18,6 +18,7 @@ func _run() -> void:
     SaveSystem.save_path = "user://grabacion_%s.json" % args[0]
     GameState.new_game()
     GameState.room_path = ROOM
+    GameState.set_flag("talked:rojas")   # el video cuenta la partida en que Isabella encontró al sargento
     change_scene_to_file("res://main.tscn")
     for i in 24:   # la sala termina de aparecer (fundido de entrada)
         await process_frame
