@@ -11,6 +11,7 @@ var _failures := 0
 
 
 func _init() -> void:
+    preload("res://tests/mix_wait.gd").every_frame(self)
     _run.call_deferred()
 
 
