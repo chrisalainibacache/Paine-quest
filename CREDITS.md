@@ -24,7 +24,7 @@
   (reducido y re-teñido por nosotros).
 - Infectado detallado (modo Moderno): **"Male City Zombie" de Rikindle3D**, CC0 —
   https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines
-- **Don Arturo** («Male_Adult_03») y **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12»): **Microsoft Rocketbox**, licencia MIT,
+- **Don Arturo** («Male_Adult_03»), **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12») y **Hernán** («Construction_Male_05»; su señora en la foto es «Female_Adult_09»): **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft (ropa, pelo y accesorios cambiados por nosotros).
 - **Teniente Salinas** (modelo «Military_Male_05») y la captura de movimiento de sus escenas: **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft — https://github.com/microsoft/Microsoft-Rocketbox (uniforme repintado por nosotros).

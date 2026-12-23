@@ -1,10 +1,10 @@
 extends "res://tests/test_case.gd"
-## Escenas hechas de planos del capítulo 1 («¿Quién está contigo?», «Cumplí», «Las manos», don Arturo y la muchacha), en su sala de verdad: los textos caben y se
+## Escenas hechas de planos del capítulo 1 («¿Quién está contigo?», «Cumplí», «Las manos», don Arturo, la muchacha y Hernán), en su sala de verdad: los textos caben y se
 ## alcanzan a leer, no falta ningún archivo, no se saltan, y al terminar o cortarse la sala queda como estaba.
 ## Uso: godot --headless --path . -s res://tests/reel_scene_test.gd
 
 const REEL := preload("res://levels/kit/live/live_reel.gd")
-const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha"]
+const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan"]
 
 var _player: Player
 

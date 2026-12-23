@@ -18,8 +18,13 @@ Escenas dentro del juego (no videos) con personas y movimientos descargados. Pri
 
 `reel.py` + `escenas/<id>.py` → `/home/user/cine/planos/<id>/*.bin` y `data/live/<id>/escena.json` → `bake_clips.gd` → `.res`. Cada plano trae su cámara, su actuación, sus objetos y sus luces; el corte esconde el cambio.
 
-1. `python3 tools/cinematics/escenas/<id>.py` (boleteria, cumpli, manos); las pantallas del teléfono salen de `telefono.py`.
+1. `python3 tools/cinematics/escenas/<id>.py` (boleteria, cumpli, manos, arturo, muchacha, hernan); las pantallas del teléfono salen de `telefono.py`.
 2. `godot --headless --path . -s res://tools/cinematics/bake_clips.gd -- <carpeta de .bin> res://data/live/<id>` y después `--import` si hay imágenes nuevas.
 3. Revisar: `tools/capture_reel.gd` (cuadros sueltos, tramos o sonido). Grabar el MP4: `make_reel_mp4.sh`.
 4. Manos con más forma: `manos.py` (subdivide), `manos_tex.py` (piel y uñas), `bake_hands.gd` (las guarda como recursos con los huesos del juego).
 5. Sonidos propios: `planos_sfx.py`.
+
+## Dedos
+- Cada falange parte del giro de la anterior (`choreo.py`, `Body.align` con base) y la última conserva su nombre de origen (`Bip01 X FingerN2`): si se pierde ese nombre, el dedo se quiebra hacia atrás.
+- `cast.natural()` limita toda actuación a lo que dobla una mano; `finger`, `curl` y `thumb` ponen ángulos absolutos, no se suman a la captura.
+- El agarre del teléfono sale de `resolver_agarre.py` (escribe `agarre.json`). La prueba es `tests/finger_bend_test.gd`: un cuerpo nuevo se agrega a su lista `BODIES`.

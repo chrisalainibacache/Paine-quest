@@ -828,7 +828,13 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Regla del teléfono (Chris):** si hay que leer la pantalla, primera persona y de frente; visto desde afuera, mano cerrada y teléfono al oído.
 - **Cómo están hechas:** `tools/cinematics/escenas/<id>.py` escribe planos, actuación, objetos, luces, textos y sonidos en `data/live/<id>/`; las corre `levels/kit/live/live_reel.gd` con su elenco propio y al final la sala queda como estaba. Las manos con más forma solo se usan en primeros planos.
 - **Falta para conectarlas:** boletería después de tomar la pistola (reemplaza StoryPaz1) y el botón de aguantar la respiración; bodega al HABLAR con Fuentes, con el cuerpo nuevo también cuando se levanta; andén sur después de StoryPaz2, que cambia a «NO vengas a Alameda» y «Ya voy caminando, tonta», y el infectado caído queda tendido.
+- **Dedos (Chris, 2026-12-23: «doblados hacia atrás»):** la media falange de Isabella recibía mal el movimiento. Corregido en las cinco escenas; `tests/finger_bend_test.gd` falla si una articulación se dobla más que una mano real.
 - Pruebas: `tests/reel_scene_test.gd`.
+
+## Encuentros rehechos con la Isabella definitiva (2026-12-23, Chris: «Haz las tres cosas»)
+- **Estado: en rama aparte, sin conectar.** Mismas líneas, lugar y banderas (`met:arturo`, `met:muchacha`, `met:hernan`).
+- **Don Arturo (andén norte, 18,4 s)** y **la muchacha (casa de cambios, 18,9 s):** aprobadas para grabar. Al conectarlas reemplazan `arturo_anden.ogv` y `muchacha_descubrimiento.ogv`, y hay que ajustar `tests/encounters_test.gd`.
+- **Hernán (oficina del jefe, 23,4 s):** antes salía de espaldas; ahora se le ve la cara y muestra la foto de su señora de abrigo rojo. En fotos fijas; grabarla espera el sí de Chris. Al conectarla, su cadáver del tren descarrilado tiene que usar este mismo cuerpo.
 
 ## Lógica de los capítulos 1 y 2 (2026-12-22, revisión pedida por Chris: «arregla todo»)
 - **Fin del capítulo 1:** la partida se guarda al llegar a la pantalla final, apuntando al capítulo 2. Cerrar el juego ahí ya no hace perder el capítulo.

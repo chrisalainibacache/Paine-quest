@@ -5,7 +5,8 @@ extends SceneTree
 const BODIES := {
     "isabella": "res://assets/characters/isabella/isabella.glb", "cerca": "res://assets/characters/isabella/isabella.glb", "primera": "res://assets/characters/isabella/isabella.glb",
     "salinas": "res://assets/characters/salinas/salinas.glb", "escribe": "res://assets/characters/salinas/salinas.glb", "fuentes": "res://assets/characters/milicia/fuentes.glb",
-    "arturo": "res://assets/characters/arturo/arturo.glb", "muchacha": "res://assets/characters/muchacha/muchacha.glb"}
+    "arturo": "res://assets/characters/arturo/arturo.glb", "muchacha": "res://assets/characters/muchacha/muchacha.glb",
+    "hernan": "res://assets/characters/hernan/hernan.glb"}
 const SKIP: PackedStringArray = ["objetos", "piernas"]   # cosas y piernas sueltas
 const NAMES := {"Thumb": ["Metacarpal", "Proximal"], "Index": ["Proximal", "Intermediate"], "Middle": ["Proximal", "Intermediate"], "Ring": ["Proximal", "Intermediate"], "Little": ["Proximal", "Intermediate"]}
 const BACK := {"nudillo": -30.0, "media": -8.0, "punta": -12.0}   # lo más hacia atrás que llega cada una

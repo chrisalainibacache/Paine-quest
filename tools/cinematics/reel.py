@@ -7,7 +7,7 @@ from cast import *
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WORK = "/home/user/cine/planos"
 def _cuerpo(quien, sexo): return Actor(Body("%s/sk_%s.json" % (DATA, quien), "%s/rest_%s.npz" % (DATA, sexo), {n: n for n in np.load("%s/rest_%s.npz" % (DATA, sexo))["names"]}), True)
-FUENTES, ARTURO, MUCHACHA = _cuerpo("fuentes", "m"), _cuerpo("arturo", "m"), _cuerpo("muchacha", "f")
+FUENTES, ARTURO, MUCHACHA, HERNAN = _cuerpo("fuentes", "m"), _cuerpo("arturo", "m"), _cuerpo("muchacha", "f"), _cuerpo("hernan", "m")
 UP = np.array([0, 1.0, 0]); CAL = (1., .86, .70); FRI = (.62, .74, 1.); NEU = (1., .95, .9)
 
 

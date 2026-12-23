@@ -1,0 +1,605 @@
+{
+ "length": 23.4,
+ "people": {
+  "hernan": {
+   "model": "res://assets/characters/hernan/hernan.glb"
+  },
+  "isabella": {
+   "model": "res://assets/characters/isabella/isabella.glb"
+  },
+  "cerca": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  }
+ },
+ "props": {
+  "Pistola": {
+   "escena": "res://actors/player/pistol.tscn"
+  },
+  "Foto": {
+   "piezas": [
+    {
+     "cuadro": [
+      0.13,
+      0.1
+     ],
+     "png": "foto_senora.jpg",
+     "rug": 0.55,
+     "doble": false
+    },
+    {
+     "caja": [
+      0.13,
+      0.1,
+      0.0008
+     ],
+     "p": [
+      0,
+      0,
+      -0.0008
+     ],
+     "col": [
+      0.8,
+      0.77,
+      0.69
+     ],
+     "rug": 0.9
+    }
+   ]
+  }
+ },
+ "hide": [],
+ "shots": [
+  {
+   "at": 0,
+   "pos": [
+    -4.22,
+    1.66,
+    2.3
+   ],
+   "look": [
+    0.6,
+    1.12,
+    1.78
+   ],
+   "fov": 44,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_0",
+    "isabella": "isabella_0"
+   },
+   "show": [
+    "Pistola"
+   ],
+   "lights": [
+    {
+     "p": [
+      0.2,
+      2.3,
+      2.6
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.9,
+     "r": 4.5,
+     "solo": true
+    },
+    {
+     "p": [
+      -3.6,
+      2.2,
+      1.6
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.5,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "to_pos": [
+    -4.08,
+    1.64,
+    2.3
+   ],
+   "to_fov": 41,
+   "objects": "objetos_0"
+  },
+  {
+   "at": 3.6,
+   "pos": [
+    -1.62,
+    1.47,
+    2.42
+   ],
+   "look": [
+    -2.88,
+    1.42,
+    2.99
+   ],
+   "fov": 40,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "cerca": "cerca_1"
+   },
+   "show": [
+    "Pistola"
+   ],
+   "lights": [
+    {
+     "p": [
+      -1.9,
+      1.9,
+      2.0
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.7,
+     "r": 3.2,
+     "solo": true
+    }
+   ],
+   "to_fov": 37,
+   "objects": "objetos_1"
+  },
+  {
+   "at": 5.9,
+   "pos": [
+    -2.68,
+    1.6,
+    2.52
+   ],
+   "look": [
+    -1.42,
+    1.4,
+    1.98
+   ],
+   "fov": 42,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_2"
+   },
+   "show": [
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -2.3,
+      2.0,
+      2.7
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.7,
+     "r": 3.4,
+     "solo": true
+    }
+   ],
+   "to_fov": 39,
+   "objects": "objetos_2"
+  },
+  {
+   "at": 9.5,
+   "pos": [
+    -2.1,
+    1.5,
+    2.44
+   ],
+   "look": [
+    -1.7276608177155968,
+    1.368,
+    2.1794305745404183
+   ],
+   "fov": 27,
+   "shake": 0.6,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_3"
+   },
+   "show": [
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -2.2,
+      1.95,
+      2.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.55,
+     "r": 2.6
+    }
+   ],
+   "to_fov": 24,
+   "objects": "objetos_3"
+  },
+  {
+   "at": 11.6,
+   "pos": [
+    -2.02,
+    1.6,
+    2.4
+   ],
+   "look": [
+    -1.4,
+    1.63,
+    1.975
+   ],
+   "fov": 36,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_4"
+   },
+   "show": [
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -2.2,
+      1.95,
+      2.0
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "to_fov": 31.5,
+   "objects": "objetos_4"
+  },
+  {
+   "at": 15.4,
+   "pos": [
+    -2.3,
+    1.5,
+    0.45
+   ],
+   "look": [
+    -2.1,
+    1.24,
+    2.55
+   ],
+   "fov": 50,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_5",
+    "isabella": "isabella_5"
+   },
+   "show": [
+    "Foto",
+    "Pistola"
+   ],
+   "lights": [
+    {
+     "p": [
+      -2.3,
+      2.1,
+      1.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.6,
+     "solo": true
+    }
+   ],
+   "to_fov": 47,
+   "objects": "objetos_5"
+  },
+  {
+   "at": 18.2,
+   "pos": [
+    -1.98,
+    1.62,
+    2.33
+   ],
+   "look": [
+    -1.4,
+    1.655,
+    1.965
+   ],
+   "fov": 32,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_6"
+   },
+   "show": [
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -2.2,
+      1.95,
+      2.0
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "to_fov": 28,
+   "objects": "objetos_6"
+  },
+  {
+   "at": 20.2,
+   "pos": [
+    -4.05,
+    1.58,
+    2.12
+   ],
+   "look": [
+    -2.0,
+    1.3,
+    2.62
+   ],
+   "fov": 48,
+   "shake": 0.35,
+   "room": 1.0,
+   "people": {
+    "hernan": "hernan_7",
+    "isabella": "isabella_7"
+   },
+   "show": [
+    "Pistola"
+   ],
+   "lights": [
+    {
+     "p": [
+      -3.3,
+      2.1,
+      1.9
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.4,
+     "solo": true
+    }
+   ],
+   "to_fov": 45,
+   "objects": "objetos_7"
+  }
+ ],
+ "lines": [
+  {
+   "at": 1.4,
+   "until": 3.5,
+   "text": "Hernán: ¡No dispare! Estoy vivo."
+  },
+  {
+   "at": 7.15,
+   "until": 11.2,
+   "text": "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30."
+  },
+  {
+   "at": 11.75,
+   "until": 15.25,
+   "text": "Hernán: En Buin juntan a la gente en el andén. Ella no estaba."
+  },
+  {
+   "at": 16.0,
+   "until": 18.0,
+   "text": "Hernán: Así que está en la vía."
+  },
+  {
+   "at": 18.6,
+   "until": 20.1,
+   "text": "Hernán: Viva."
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "hush",
+   26.4
+  ],
+  [
+   0.05,
+   "door_close",
+   -8,
+   [
+    4.6,
+    1.0,
+    0
+   ]
+  ],
+  [
+   0.2,
+   "cloth_move",
+   -14,
+   [
+    -2.8,
+    1.2,
+    3.0
+   ],
+   1.05
+  ],
+  [
+   0.35,
+   "step_wood",
+   -14.0,
+   [
+    3.0,
+    0,
+    0.8
+   ]
+  ],
+  [
+   1.01,
+   "step_wood",
+   -13.2,
+   [
+    2.4,
+    0,
+    1.05
+   ]
+  ],
+  [
+   1.67,
+   "step_wood",
+   -12.4,
+   [
+    1.8,
+    0,
+    1.3
+   ]
+  ],
+  [
+   2.33,
+   "step_wood",
+   -11.6,
+   [
+    1.2000000000000002,
+    0,
+    1.55
+   ]
+  ],
+  [
+   2.99,
+   "step_wood",
+   -10.8,
+   [
+    0.6000000000000001,
+    0,
+    1.8
+   ]
+  ],
+  [
+   4.8,
+   "cloth_move",
+   -17,
+   [
+    -2.8,
+    1.2,
+    3.0
+   ],
+   1.05
+  ],
+  [
+   6.3,
+   "cloth_move",
+   -14,
+   [
+    -1.4,
+    1.3,
+    2.0
+   ],
+   0.95
+  ],
+  [
+   15.6,
+   "cloth_move",
+   -16,
+   [
+    -1.4,
+    1.3,
+    2.0
+   ],
+   0.95
+  ],
+  [
+   20.3,
+   "step_wood",
+   -10.0,
+   [
+    -0.4,
+    0,
+    1.7
+   ]
+  ],
+  [
+   20.82,
+   "step_wood",
+   -11.8,
+   [
+    0.29999999999999993,
+    0,
+    1.5
+   ]
+  ],
+  [
+   21.34,
+   "step_wood",
+   -13.6,
+   [
+    0.9999999999999999,
+    0,
+    1.2999999999999998
+   ]
+  ],
+  [
+   21.75,
+   "hurt",
+   -9,
+   [
+    -5.0,
+    1.2,
+    2.3
+   ],
+   1.55
+  ],
+  [
+   21.86,
+   "step_wood",
+   -15.4,
+   [
+    1.6999999999999997,
+    0,
+    1.0999999999999999
+   ]
+  ],
+  [
+   22.6,
+   "door_close",
+   -12,
+   [
+    4.6,
+    1.0,
+    0
+   ]
+  ]
+ ],
+ "sala": "res://levels/station/oficina_jefe.tscn"
+}
