@@ -46,6 +46,8 @@ extends Resource
 @export var held_scene: PackedScene
 @export var held_model: PackedScene
 ## Boca del cañón respecto de la empuñadura.
+## Cuánto se corre el arma en la mano (x hacia el pulgar, y hacia los dedos) para que la empuñadura caiga en la palma.
+@export var grip_offset := Vector3.ZERO
 @export var muzzle_offset: Vector3 = Vector3(0, 0.05, 0.4)
 @export var flash_scale: float = 1.0
 ## Sonido del disparo (ver systems/sfx.gd).

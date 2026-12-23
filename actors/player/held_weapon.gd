@@ -23,6 +23,7 @@ func setup(weapon: WeaponData) -> void:
         _grip.add_child(model)
         _grip.move_child(model, 0)
         Player._make_textures_crisp(model)
+    _grip.position += weapon.grip_offset
     _muzzle.position = weapon.muzzle_offset
     _flash_scale = weapon.flash_scale
 

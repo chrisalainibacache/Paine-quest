@@ -810,7 +810,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Silencio antes del golpe:** `AudioDirector.hush(segundos)` corta la música mientras está abierto el mensaje «Encontré…» y durante la secuencia; después vuelve de a poco.
 - **Los infectados oyen los disparos** (pendiente desde el 2026-11-24): `actors/enemies/infected_hearing.gd` y `noise_range` en cada arma: pistola 9 m, Mauser 10, fusil 12, escopeta 14, rifle con mira 16, lanzagranadas 18, bazuca 20. Reaccionan a destiempo (más tarde los más lejanos), solo en el mismo piso; los que se hacen los muertos oyen a la mitad de esa distancia.
 - **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
-- **Isabella no cambia de ropa** (decisión de Chris, 2026-12-22: «Déjala como está»): cambiarla obligaba a rehacer los videos de Arturo y de la muchacha.
+- **Isabella cambia de aspecto** (decisión de Chris, 2026-12-22, tarde; reemplaza el «Déjala como está» de la mañana): cara 1 de pelo largo suelto, pelo rojizo, chaqueta de mezclilla, polerón mostaza, jeans, zapatillas y mochila chica. Ficha: `docs/ISABELLA.md`. Hay que rehacer los videos de Arturo y de la muchacha. En el juego desde el 23-12-2026 («Une las tres»); los dos videos siguen con la anterior hasta que entren sus escenas nuevas.
 - Pruebas: `tests/scares_test.gd`.
 
 ## Lógica de los capítulos 1 y 2 (2026-12-22, revisión pedida por Chris: «arregla todo»)
