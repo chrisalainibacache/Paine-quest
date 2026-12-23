@@ -1,7 +1,7 @@
 class_name Inventory
 extends RefCounted
 ## Mochila de Isabella: 16 casillas. Cada casilla guarda un ítem y su cantidad
-## (cada tipo de munición va entero en una sola; la comida ocupa una casilla cada una).
+## (cada tipo de munición y cada comida van enteros en una sola).
 
 signal changed
 
@@ -209,8 +209,8 @@ func from_data(data: Array) -> void:
                 var amount: int = int(raw_entry[1])
                 if _is_key_item(item):
                     _store_key(item, amount)
-                elif item != null and item.kind == ItemData.Kind.AMMO and _join_ammo(item, amount):
-                    # Partida anterior con la misma munición en dos casillas: se junta en la primera.
+                elif item != null and item.stack_limit() == ItemData.NO_LIMIT and _join(item, amount):
+                    # Partida anterior con lo mismo en varias casillas: se junta en la primera.
                     slots.append({})
                 elif item != null:
                     slots.append({"item": item, "count": amount})
@@ -232,8 +232,8 @@ func from_data(data: Array) -> void:
     changed.emit()
 
 
-## Suma munición a la casilla que ya la tiene. Falso si todavía no hay ninguna.
-func _join_ammo(item: ItemData, amount: int) -> bool:
+## Suma a la casilla que ya tiene ese ítem. Falso si todavía no hay ninguna.
+func _join(item: ItemData, amount: int) -> bool:
     for slot in slots:
         if slot.get("item") == item:
             slot.count += amount

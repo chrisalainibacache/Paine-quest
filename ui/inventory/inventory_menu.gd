@@ -221,7 +221,7 @@ func _build_slot(index: int) -> void:
     slot.focus_mode = Control.FOCUS_NONE
     slot.pressed.connect(select.bind(index))
     grid.add_child(slot)
-    # Ícono HD prerenderizado (assets/ui/icons, ver tools/prerender/render_item_icons.gd): más nítido y liviano que un visor 3D por casilla.
+    # Ícono HD prerenderizado (assets/ui/icons, ver tools/icons/render_iconos.py): más nítido y liviano que un visor 3D por casilla.
     var view := TextureRect.new()
     view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     view.offset_left = 6

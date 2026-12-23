@@ -2,7 +2,8 @@ extends RefCounted
 ## Mañas del jugador automático: lo que hace una persona que no juega «como se debe» (arrancar y volver, andar con la mochila
 ## llena, cerrar la app, morir y reintentar) y lo que el juego tiene que cumplir después. Las usa bot_brain.gd.
 
-const FILLERS: Array[ItemData] = [preload("res://data/items/handroll.tres"), preload("res://data/items/sushi.tres")]
+## Ocupa una casilla por unidad y ningún objeto de los capítulos 1 y 2 la entrega (la munición y la comida se juntan).
+const FILLER: ItemData = preload("res://data/items/manivela.tres")
 
 var brain: RefCounted
 var body: RefCounted
@@ -62,20 +63,19 @@ func run_and_return() -> void:
 
 # --- Mochila llena -------------------------------------------------------------------------------------------------------
 
-## Rellena los espacios libres con comida (de la que el objeto no entrega, para que no se junten).
-func fill_bag(promised: Dictionary) -> void:
-    var filler: ItemData = FILLERS[1] if promised.has(FILLERS[0].id) else FILLERS[0]
-    GameState.inventory.add(filler, Inventory.SIZE * filler.max_stack)
+## Rellena los espacios libres.
+func fill_bag() -> void:
+    GameState.inventory.add(FILLER, Inventory.SIZE)
 
 
-## No cupo: bota algo (comida primero, después balas) y lo intenta de nuevo. Tiene que entregar todo lo que quedó.
+## No cupo: bota algo (relleno primero, después balas o comida) y lo intenta de nuevo. Tiene que entregar todo lo que quedó.
 func again_with_space(plan: Dictionary, left: Dictionary) -> void:
     var bag := GameState.inventory
     var dropped := 0
-    for food: bool in [true, false]:
+    for filler: bool in [true, false]:
         for i in bag.slots.size():
             var thing := bag.get_item(i)
-            if dropped < left.size() + 1 and thing != null and thing.weapon == null and (thing.heal_amount > 0) == food:
+            if dropped < left.size() + 1 and thing != null and thing.weapon == null and (thing == FILLER) == filler:
                 bag.remove_at(i, bag.get_count(i))
                 dropped += 1
     var item: Interactable = body.room().get_node_or_null(plan.item)

@@ -41,7 +41,7 @@ Leyenda: ✅ lo tenemos · ⚠️ lo tenemos pero hay que revisar/adaptar · ❌
 | Pistola | ✅ | Low poly hecha con piezas (`actors/player/pistol.tscn`). |
 | Arsenal (7 armas) | ✅ | `assets/weapons/`: Heavy Weapons Pack (Mauser, lanzagranadas, bazuca; licencia por confirmar) + Quaternius CC0 (escopeta, fusil, rifle). Ver su `LICENSE.txt`. |
 | Munición nueva | ✅ | Cartuchos, balas de fusil, granadas y cohetes: modelos en `levels/kit/items/` (`tools/level_gen/ammo_items.py`). |
-| Íconos de inventario | ✅ | `inventory/` (+ íconos vectoriales hechos en código). |
+| Íconos de inventario | ✅ | `assets/ui/icons/<id>.png` (512 px, fondo transparente), hechos en Blender con `tools/icons/render_iconos.py`: mismas luces y mismo ángulo, y la esquina de la cantidad libre. Comida, municiones, pistola y Mauser son modelos propios; escopeta, fusil, rifle, lanzagranadas y bazuca usan los de `assets/weapons/`. |
 | Llaves, notas, comida | ✅ | Modelos en `levels/kit/items/`. Sushi y handroll al estilo chileno (salmón, palta, queso crema) con texturas de `tools/make_food_textures.gd`. |
 
 ## Interfaz
