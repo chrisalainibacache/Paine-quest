@@ -4,13 +4,21 @@ fierro contra el coche y él sale del incendio. No la salva la escena: termina c
 Uso: python3 tools/cinematics/escenas/skull_tren.py"""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from reel import *
+from PIL import Image
 
-ISA = "res://assets/characters/isabella/isabella.glb"; IS = (-3.4, 1.35); SK = (4.8, 1.0); PUERTA = v(-10.1, 1.45, 2.4); N = 18   # chispas
+ISA = "res://assets/characters/isabella/isabella.glb"; IS = (-3.4, 1.35); SK = (4.8, 1.0); PUERTA = v(-10.1, 1.45, 2.4); N, M = 44, 32   # chispas y tramos de la raya
 E = Reel("skull_tren", 18.2, {"isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)},
-         dict(Fierro=dict(piezas=[dict(cil=[.013, .013, .62], col=[.23, .15, .11], rug=.55, met=.6), dict(cil=[.013, .009, .09], p=[0, .335, .022], rot=[35, 0, 0], col=[.23, .15, .11], rug=.55, met=.6)]),
+         dict(Fierro=dict(piezas=[dict(cil=[.0155, .0155, .70], col=[.42, .37, .33], rug=.38, met=.55), dict(cil=[.0155, .011, .12], p=[0, .385, .032], rot=[38, 0, 0], col=[.52, .48, .44], rug=.32, met=.6), dict(cil=[.011, .0155, .07], p=[0, -.372, 0], col=[.52, .48, .44], rug=.32, met=.6)]),
               Manilla=dict(piezas=[dict(cil=[.012, .012, .20], rot=[0, 0, 90], col=[.55, .56, .58], met=.7, rug=.4), dict(caja=[.05, .12, .02], p=[.09, 0, .025], col=[.30, .31, .33], met=.6, rug=.5)], p=[-10.02, 1.98, 2.555]),
-              **{"Chispa%d" % i: dict(cil=[.0022, .0022, .05], col=[1., .62, .22], plano=True, suma=True, sombra=False) for i in range(N)}),
+              **{"Chispa%d" % i: dict(cuadro=[.05 + .11 * ((i * 7) % 11) / 10, .0075 + .004 * (i % 3)], png="chispa.png", col=[1.] * 3, plano=True, suma=True, sombra=False, orden=3) for i in range(N)},
+              **{"Raya%d" % i: dict(cuadro=[.115, .021], png="raya.png", alfa=True, col=[1., 1., 1.], rug=.35, met=.2, sombra=False, orden=1) for i in range(M)},
+              Estela=dict(cuadro=[.42, .034], png="chispa.png", plano=True, suma=True, sombra=False, orden=2), Fogon=dict(cuadro=[.30, .30], png="fogon.png", plano=True, suma=True, sombra=False, orden=3)),
          sala="res://levels/tracks/derailed_train.tscn", hide=["Trains/WreckTipped/Wagon/TailLamp1", "Trains/CoachWest/Wagon/TailLamp-1", "Trains/CoachWest/SootUpperS", "Trains/FreightJammed/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp1"], bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"))
+y_, x_ = np.mgrid[-1:1:32j, 0:1:256j]; k_ = np.clip(1 - np.abs(y_) / (.12 + .88 * x_), 0, 1) * x_ ** 1.4 * np.clip((1 - x_) / .05, 0, 1)   # la cabeza de la chispa va adelante y la cola se apaga
+Image.fromarray((np.dstack([np.clip(k_ * 2.2, 0, 1), np.clip(k_ * 1.9 - .22, 0, .92), np.clip(k_ * 2.4 - 1.05, 0, .75), k_ ** .5]) * 255).astype("u1")).save(E.out + "/chispa.png")
+y_, x_ = np.mgrid[-1:1:128j, -1:1:128j]; k_ = np.clip(1 - np.hypot(x_, y_), 0, 1); Image.fromarray((np.dstack([np.clip(k_ ** 2.2 * 1.6, 0, 1), np.clip(k_ ** 3 * 1.5, 0, 1), np.clip(k_ ** 6 * 1.6, 0, 1), np.clip(k_ * 3, 0, 1)]) * 255).astype("u1")).save(E.out + "/fogon.png")
+r_ = np.random.RandomState(9); y_, x_ = np.mgrid[-1:1:48j, 0:1:256j]; w_ = np.convolve(np.pad(r_.rand(256), 12, "wrap"), np.ones(25) / 25, "valid"); b_ = np.clip((.30 + 1.1 * (w_ - .5) - np.abs(y_ - .25 * (w_ - .5))) / .10, 0, 1); g_ = .62 + .30 * r_.rand(48)[:, None] + .08 * r_.rand(48, 256); c_ = np.clip((.72 - np.abs(y_)) / .25, 0, 1)   # metal pelado al centro, pintura levantada en los bordes
+Image.fromarray((np.dstack([b_ * g_ + (1 - b_) * .10, b_ * g_ * .97 + (1 - b_) * .07, b_ * g_ * .92 + (1 - b_) * .05, np.maximum(b_, c_ * .75)]) * 255).astype("u1")).save(E.out + "/raya.png")
 CI = v(IS[0], 1.58, IS[1]); CS = v(SK[0], 2.25, SK[1]); FUE = (1., .46, .18); LUN = (.55, .68, 1.); LAM = (1., .80, .5)
 W = .958   # metros por segundo de su caminar
 
@@ -27,19 +35,23 @@ def abajo(p, t, yaw):
 
 
 # 1. Recogió el fierro y mira la puerta. Atrás, entre los vagones, se enciende una brasa que ella no ve.
-t = E.time(0, 3.2); F = len(t); yaw = -90; f, l = dir_(yaw); b = ease(t, 1.2, 2.0); sube = v(IS[0], 1.16, IS[1]) + f * .33 - l * .10
-p = isa(t, yaw, mix(many(sube + f * .1, F), PUERTA, b), start=1.); G = fierro(p, mix(many(sube, F), v(IS[0], .98, IS[1]) + f * .22 - l * .20, b) + sway(t, .004, 3), mix(many(l * .55 + UP * .75 + f * .2, F), f * .8 - UP * .3 + l * .1, b), l)
+t = E.time(0, 3.2); F = len(t); yaw = -90; f, l = dir_(yaw); b = ease(t, 1.2, 2.0); sube = v(IS[0], 1.20, IS[1]) + f * .33 - l * .08
+p = isa(t, yaw, mix(many(sube + f * .1, F), PUERTA, b), start=1.); G = fierro(p, mix(many(sube, F), v(IS[0], 1.14, IS[1]) + f * .29 - l * .10, b) + sway(t, .004, 3), mix(many(l * .72 + UP * .66 + f * .10, F), l * .50 + UP * .80 + f * .22, b), f * .5 + l * .8)
 E.shot((-5.55, 1.50, .55), (-2.2, 1.34, 1.32), 42, {"isabella": (p, her_face(t, [], (.9, 2.4), firm=.35))}, {"Fierro": G}, (), 1.0,
        [light((-4.6, 2.2, .3), LUN, .8, 3.6, solo=True), light((-2.2, 1.8, .2), FUE, .5, 3., solo=True)], to_cam=(-5.3, 1.50, .60), bestia=skull("caminar", [[0, 10.3, .1, -2.0, -62], [3.2, 8.35, .1, -.10, -62, 1]], brasa=[[0, .3], [2.2, 2.4]]))
 
 # 2. El gancho raya el costado del coche y saca chispas.
-t = E.time(3.2, 4.9); F = len(t); x0 = 7.6; ROCE = {"upperarm_l": [[0, 0, 0, 17]], "lowerarm_l": [[0, 0, 0, 8]]}; r = np.random.RandomState(4); O2 = {}
-PUNTA = np.array([[7.496, 7.454, 7.402, 7.333, 7.216, 7.034, 6.857, 6.792, 6.837, 6.880, 6.804, 6.649, 6.492, 6.326, 6.162, 6.042, 5.979, 5.940], [.80, .80, .80, .79, .76, .75, .79, .84, .86, .84, .77, .70, .70, .72, .76, .79, .79, .80]])   # la punta del gancho cada 0,1 s
-for i in range(N):
-    vida = .22 + r.rand() * .2; fase = r.rand(); k = np.floor(t / vida + fase); s_ = (t / vida + fase - k) * vida; rr = np.array([np.random.RandomState(int(a) * 31 + i).rand(4) for a in k]); vel = np.stack([.6 + 1.6 * rr[:, 0], .9 * rr[:, 1] - .1, -.5 - 1.5 * rr[:, 2]], -1)
-    c = np.stack([np.interp(t - s_, np.arange(18) * .1, q) for q in PUNTA] + [2.40 + 0 * t], -1); c = c + vel * s_[:, None] - UP * (4.9 * s_ ** 2)[:, None]; O2["Chispa%d" % i] = (c, pipe(vel - UP * (9.8 * s_)[:, None]))
-E.shot((5.5, 1.05, .80), (6.75, 1.08, 2.30), 46, None, O2, (), 1.0, [light((5.6, 2.3, .6), LUN, 1.0, 4.), light((7.6, 1.5, .7), FUE, 2.0, 4.), light((6.5, .85, 2.1), (1., .6, .25), 1.2, 1.6, curva=[[k * .07, .5 + 1.4 * r.rand()] for k in range(26)])],
-       to_cam=(4.45, 1.05, .80), to_aim=(5.55, 1.08, 2.30), bestia=skull("caminar", [[0, x0, .1, 1.05, -90], [1.7, x0 - 1.7 * W, .1, 1.05, -90, 1]], .5, giros=ROCE))
+t = E.time(3.2, 4.9); F = len(t); x0 = 7.6; RO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skull_roce.json"))); TT = np.arange(19) * .1; r = np.random.RandomState(4); O2 = {}   # skull_roce.gd: el brazo sigue una línea del costado
+ROCE = {b_: [[round(k * .1, 2)] + [float(a) for a in g[q:q + 3]] + [1, 1] for k, g in enumerate(RO["g"])] for b_, q in (("upperarm_l", 0), ("lowerarm_l", 3))}
+P_ = np.array(RO["p"]); PUN = lambda s: np.stack([np.interp(s, TT, P_[:, i]) if i else np.where(s < 0, P_[0, 0] - s * .958, np.interp(s, TT, P_[:, 0])) for i in range(3)], -1); MURO = lambda y: 2.4960 + .0701 * y; C2 = v(5.0, 1.12, .80)
+for i in range(N):   # cada chispa sale del roce, cae y se renueva
+    vida = .16 + r.rand() * .34; fase = r.rand(); k = np.floor(t / vida + fase); s_ = (t / vida + fase - k) * vida; rr = np.array([np.random.RandomState(int(a) * 31 + i).rand(4) for a in k]); fu = 1.2 + 3.0 * rr[:, 3] ** 2
+    vel = np.stack([(.55 * rr[:, 0] + .10) * fu, (1.0 * rr[:, 1] - .35) * fu, -(.10 + .55 * rr[:, 2]) * fu], -1); c = PUN(t - s_); c[:, 2] = MURO(c[:, 1]) - .015; c = c + vel * s_[:, None] - UP * (4.9 * s_ ** 2)[:, None]; d = unit(vel - UP * (9.8 * s_)[:, None]); n = unit(C2 - c); n = unit(n - d * (n * d).sum(-1, keepdims=True)); O2["Chispa%d" % i] = (c, frame(d, np.cross(n, d)))
+for i in range(M):   # la raya que va quedando: antes de que empiece el plano ya venía rayando
+    s0 = -1.05 + i * .095; a, b = PUN(np.array([s0])), PUN(np.array([s0 + .095])); m = ((a + b) / 2)[0]; m[2] = MURO(m[1]) - .006; d = unit((a - b)[0] * v(1, 1, 0) + v(1e-4, 0, 0)); O2["Raya%d" % i] = (np.where((t > s0 + .06)[:, None], m, v(0, -3, 0)), np.repeat(frame(-d[None], np.cross(v(0, .07, -1.) / 1.00245, -d)[None]), F, 0))
+c = PUN(t); q = PUN(t - .05); d = unit((c - q) * v(1, 1, 0) - v(1e-4, 0, 0)); c[:, 2] = MURO(c[:, 1]) - .010; O2["Estela"] = (c - d * .20, frame(d, np.cross(np.broadcast_to(v(0, .07, -1.), d.shape), d))); n = unit(C2 - c); O2["Fogon"] = (c + n * .05 + sway(t, .006, 3, 14), frame(unit(np.cross(np.broadcast_to(UP, n.shape), n)), unit(np.cross(n, np.cross(np.broadcast_to(UP, n.shape), n)))))
+E.shot((5.35, 1.22, .95), (6.95, 1.24, 2.45), 44, None, O2, (), 1.0, [light((5.0, 2.4, .5), LUN, 1.5, 4.5), light((7.6, 1.6, .5), FUE, 2.2, 4.), light((6.6, 1.25, 2.30), (1., .62, .28), 1.2, 1.5, curva=[[k * .05, .5 + 1.6 * r.rand()] for k in range(36)])],
+       to_cam=(4.25, 1.22, .95), to_aim=(5.75, 1.24, 2.45), bestia=skull("caminar", [[0, x0, .1, 1.05, -90], [1.7, x0 - 1.7 * W, .1, 1.05, -90, 1]], .5, giros=ROCE))
 
 # 3. Lo oye. Da vuelta la cara de a poco.
 t = E.time(4.9, 7.1); F = len(t); w = ease(t, .7, 1.7); y3 = -90 - 95 * w; e = isa(t, y3, mix(many(PUERTA, F), CS, ease(t, .45, 1.35)), start=6., max_head=1.25); G = abajo(e, t, y3)

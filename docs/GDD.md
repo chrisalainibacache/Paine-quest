@@ -841,6 +841,8 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Estado: en fotos fijas, sin grabar ni conectar.** `skull_tren`, 18,2 s, sin texto. Archivo previsto: `skull_tren.ogv`, bandera `cinematic:skull_tren`.
 - **Parte** al recoger el fierro en (-3,4; 2,0), de vuelta de la caseta, para que no quede pegada a «Contesta». **Termina** con Isabella en (-3,4; 1,35) mirando la puerta con el fierro en la mano derecha y Skull de pie en (4,8; 1,0). Correr y trabar la puerta lo hace el jugador.
 - En el túnel sigue apareciendo solo la sombra: aquí se le ve entero por primera vez. Nadie explica quién es.
+- **Trenes:** pintura remachada con óxido y fierro de bogie (`tools/make_train_textures.py`, a partir de las texturas CC0 del juego); cambia `train_blue`, `train_red` y suma `train_iron`. La forma y los recorridos no cambian.
+- **Capucha de Isabella:** `tools/isabella/capucha.py` quita del modelo las correas y el pelo que la atravesaban por atrás.
 - Skull actúa con sus propios movimientos (`levels/kit/live/live_beast.gd`), no se hornea como las personas.
 
 ## Segunda revisión de las escenas (2026-12-23, Chris: «Decide tú los arreglos de lo que encuentres»)

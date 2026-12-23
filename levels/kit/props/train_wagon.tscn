@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/kit/kit_block.gd" id="1_kit_block"]
 [ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="2_rust"]
-[ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="3_metal"]
+[ext_resource type="Material" path="res://levels/kit/materials/train_iron.tres" id="3_metal"]
 [ext_resource type="Material" path="res://levels/kit/materials/train_blue.tres" id="4_train_blue"]
 [ext_resource type="Material" path="res://levels/kit/materials/train_cream.tres" id="5_train_cream"]
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="6_soot"]
