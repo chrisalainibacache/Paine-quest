@@ -49,7 +49,7 @@ def crouched(t, at, yaw, gaze, down, hands=True, w=.9, **k):
     e = act(ELLA, t, [("f_idle_breathe_01", 1., .5, None, True), ("m_crouch_idle", 1., .5, down, True)], at, yaw); fr, lf = dir_(yaw); e = look(lean(e, ELLA, -16), ELLA, gaze, w=w, **k)
     if hands:
         for s, m in (("L", 1), ("R", -1)):
-            kn = e.P[:, ELLA.leg[s][1]]; hand(e, ELLA, s, kn + v(0, .075, 0) - fr * .02, lf * m + v(0, -.3, 0) - fr * .4, down); palm(e, ELLA, s, fr * .8 + v(0, -.45, 0) - lf * .35 * m, v(0, -1, 0) - fr * .3, down); curl(e, ELLA, s, 24)
+            kn = e.P[:, ELLA.leg[s][1]]; hand(e, ELLA, s, kn + v(0, .075, 0) - fr * .02, lf * m + v(0, -.3, 0) - fr * .4, down); palm(e, ELLA, s, fr * .8 + v(0, -.45, 0) - lf * .35 * m, v(0, -1, 0) - fr * .3, down); curl(e, ELLA, s, 22, w=down)
     return e
 t = E.time(8.3, 13.0); down = ease(t, -1.7, .6); hd = v(-2.42, .98, -.42); e = crouched(t, (-2.30, -.40), 238, HF + v(0, .02, 0), down, seed=11); e.turn(ELLA.head, qaxis((0, 1., 0), .20 * np.sin((t - 2.15) * 7.2) * ease(t, 2.1, 2.35) * (1 - ease(t, 2.95, 3.2))))   # dice que no con la cabeza
 p = fuentes(t, hd, lines=[(.95, 1.2, "¿La mandó mi teniente?"), (3.05, 1.5, "Mi sargento, Rojas, quedó en el tren volcado.")], seed=15, eyes=keys(t, [(0, hd), (2.9, hd), (3.2, v(-2.2, .5, -.2)), (4.8, v(-2.3, .7, -.3))]))
@@ -66,12 +66,11 @@ E.say(13.1, 16.1, "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí."
 t = E.time(16.2, 22.4); F = len(t); D = unit(v(-.66, .16, -.72)); O = keys(t, [(0, v(-2.74, .40, -.80)), (1.7, v(-2.74, .40, -.80)), (3.0, v(-2.52, .60, -.60)), (3.9, v(-2.52, .60, -.60)), (5.2, v(-2.40, .66, -.52)), (7, v(-2.40, .66, -.52))]) + sway(t, .003, 30, .9)
 S1 = unit(np.cross(D, UP)); give = 1 - ease(t, 4.0, 5.2)
 def left(p):
-    rest_ = v(F0[0], .055, F0[1]) + f0 * .30 + l0 * .40; g = O + D * .42 + v(-.035, -.055, 0); hand(p, A, "L", mix(many(rest_, F), g, give), mix(many(l0 + v(0, .4, 0), F), many(v(0, -1, -.6), F), give)); palm(p, A, "L", mix(many(f0 * .8 + l0 * .2, F), many(v(.6, .35, -.35), F), give), mix(many(v(0, -1, 0), F), many(v(.3, .8, .3), F), give)); curl(p, A, "L", 22 + 26 * give, 11 + 14 * give)
+    rest_ = v(F0[0], .055, F0[1]) + f0 * .30 + l0 * .40; g = O + D * .42 + v(-.035, -.055, 0); hand(p, A, "L", mix(many(rest_, F), g, give), mix(many(l0 + v(0, .4, 0), F), many(v(0, -1, -.6), F), give)); palm(p, A, "L", mix(many(f0 * .8 + l0 * .2, F), many(v(.6, .35, -.35), F), give), mix(many(v(0, -1, 0), F), many(v(.3, .8, .3), F), give)); curl(p, A, "L", 22 * (1 - give) + 50 * give, 11 + 14 * give)
 p = fuentes(t, v(-2.40, 1.0, -.40), left=left, lids=.3, lines=[(2.05, 3.3, "Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")], seed=33, eyes=keys(t, [(0, v(-2.4, 1., -.4)), (1.6, v(-2.4, 1., -.4)), (2.0, v(-2.5, .5, -.6)), (2.9, v(-2.4, 1., -.4)), (7, v(-2.4, 1., -.4))]))
 take = ease(t, 2.5, 3.5); takeL = ease(t, 3.3, 4.2); ey = mix(many(HF, F), O + D * .1, np.clip(ease(t, 2.0, 2.5) - ease(t, 4.6, 5.0), 0, 1)); e = crouched(t, (-2.20, -.35), 240, HF, np.ones(F), eyes_at=ey, w=.85, seed=36); fr, lf = dir_(240)
-def to(side, goal, pole, dirs, normal, w, g):
-    h = e.P[:, ELLA.arm[side][2]].copy(); hand(e, ELLA, side, mix(h, goal, w), many(pole, F)); palm(e, ELLA, side, dirs, normal, w); curl(e, ELLA, side, (g - 24) * w, 12 * w)
-to("R", O - D * .10 + v(0, -.055, 0) + S1 * .05, v(.6, -.6, -.6), D + v(0, -.1, 0) - S1 * .3, -S1 + v(0, .3, 0), take, 52); to("L", O + D * .17 + v(0, -.06, 0) - S1 * .055, v(.2, -1, .9), S1 * .75 + D * .5 + v(0, .1, 0), v(0, 1, 0) + S1 * .2, takeL, 50)
+hold(e, ELLA, "R", O - D * .085 + v(0, -.012, 0), D * .55 + v(0, -.75, 0) - S1 * .25, -S1 + v(0, .15, 0), v(.6, -.6, -.6), take, 58)   # la garganta de la culata
+hold(e, ELLA, "L", O + D * .17 + v(0, -.012, 0), S1 * .9 + D * .30, v(0, 1, 0) + S1 * .15, v(.2, -1, .9), takeL, 50, .022)
 E.shot((-3.05, 1.10, .80), (-2.60, .76, -.62), 47, {"fuentes": p, "cerca": (e, her_face(t, [(.3, 1.1, "Se lo digo, cabo.")], (1.8, 4.7), fear=.3, cry=.35))}, {"Escopeta": gun(O, D, F)}, ["Charco"], R0, [light((-2.5, 1.5, .7), CAL, 1.1, 4, solo=True)], to_cam=(-3.00, 1.06, .70), to_fov=44, pack=[.05, .06, 9])
 E.say(16.35, 17.95, "Isabella: «Se lo digo, cabo.»"); E.say(18.1, 22.1, "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
 E.cue(17.95, "weapon_equip", -13, [-2.6, .5, -.7], .85); E.cue(20.7, "weapon_equip", -9, [-2.4, .7, -.5])
@@ -83,7 +82,8 @@ E.cue(22.45, "breath_low", 2, [-3.1, .8, -.9], .92); E.cue(23.4, "cloth_move", -
 
 # 7. Desde arriba, igual que al volver el control: ella con la escopeta, él quieto.
 t = E.time(24.3, 26.4); F = len(t); O = v(-1.72, 1.02, .58) + sway(t, .004, 50, .6); D = unit(v(-.55, -.62, -.62)); p = fuentes(t, v(-2.55, .10, -.75), floor=1.0, dead=np.ones(F), lids=.95, w=1.0, seed=44)
-e = isa(t, (-1.62, .85), 215, HF, start=20.); hand(e, ELLA, "R", O - D * .06 + v(0, -.04, 0), v(.8, -1, .2)); palm(e, ELLA, "R", D + v(0, .1, 0), v(-.7, .1, .7)); curl(e, ELLA, "R", 55, 30); hand(e, ELLA, "L", O + D * .36 + v(0, -.05, 0), v(-.4, -1, .5)); palm(e, ELLA, "L", v(.5, .1, -.7), v(0, 1, 0)); curl(e, ELLA, "L", 55, 30)
+e = isa(t, (-1.62, .85), 215, HF, start=20.); S1 = unit(np.cross(D, UP))
+hold(e, ELLA, "R", O - D * .085 + v(0, -.012, 0), D * .55 + v(0, -.75, 0) - S1 * .25, -S1 + v(0, .15, 0), v(.8, -1, .2), 1., 58); hold(e, ELLA, "L", O + D * .34 + v(0, -.010, 0), S1 * .9 + D * .3, v(0, 1, 0) + S1 * .15, v(-.4, -1, .5), 1., 50, .022)
 E.shot((.95, 2.25, -1.75), (-2.5, .62, -.22), 46, {"fuentes": p, "isabella": (e, her_face(t, [], (1.1,), fear=.7))}, {"Escopeta": gun(O, D, F)}, ["Charco"], R0, [FILL], to_fov=44)
 E.cue(25.3, "drip", -10, [-2.9, .1, -.7])
 E.write()

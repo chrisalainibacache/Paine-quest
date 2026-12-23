@@ -21,6 +21,7 @@ var _shot: Dictionary = {}
 var _player: Player
 var _leo: Node3D
 var _leo_was_visible := true
+var _leo_home := Transform3D.IDENTITY
 var _room: Node3D
 var _quiet := {}      # cuerpos de la sala y Leo en pausa -> cómo procesaban
 var _dimmed := {}     # luz de la sala -> energía propia
@@ -55,7 +56,10 @@ func begin(player: Player, _acting: Dictionary) -> void:
         _leo_was_visible = _leo.visible
         _leo.visible = false
         _quiet[_leo] = _leo.process_mode
+        _leo_home = _leo.global_transform
         _leo.process_mode = Node.PROCESS_MODE_DISABLED   # ni maúlla
+        for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
+            player_.process_mode = Node.PROCESS_MODE_ALWAYS   # pero sigue moviendo la cola donde un plano lo muestra
     for light: Light3D in _room.find_children("*", "Light3D", true, false):
         if not is_ancestor_of(light):
             _dimmed[light] = [light.light_energy, light.is_processing()]
@@ -184,6 +188,11 @@ func stage(shot: Dictionary) -> void:
             _settle_pack(_people[who]["node"], shot.get("pack", [0.0, 0.0, 0.0]))
     for id: String in _props:
         (_props[id] as Node3D).visible = id in shot.get("show", [])
+    if _leo != null:   # `leo`: [lugar, hacia dónde mira en grados]
+        _leo.visible = shot.has("leo")
+        if shot.has("leo"):
+            _leo.global_position = to_global(PROP.vector(shot["leo"][0]))
+            _leo.global_rotation = Vector3(0.0, deg_to_rad(float(shot["leo"][1])), 0.0)
     if shot.has("objects"):
         _object_player.play(shot["objects"])
         _object_player.pause()
@@ -300,6 +309,9 @@ func end() -> void:
         _player.model.visible = true
     if is_instance_valid(_leo):
         _leo.visible = _leo_was_visible
+        _leo.global_transform = _leo_home
+        for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
+            player_.process_mode = Node.PROCESS_MODE_INHERIT
     for child in get_children():
         child.queue_free()
     _people.clear()

@@ -10,19 +10,19 @@ FINGERS = {"Thumb": ("0", "Metacarpal", "Proximal", "Distal"), "Index": ("1", "P
 for g, r in SIDES:
     MIXAMO.update({g + "Shoulder": r + " Clavicle", g + "UpperArm": r + " UpperArm", g + "LowerArm": r + " Forearm", g + "Hand": r + " Hand",
                    g + "UpperLeg": r + " Thigh", g + "LowerLeg": r + " Calf", g + "Foot": r + " Foot"})
-    for f, (n, a, b, c) in FINGERS.items(): MIXAMO.update({g + f + a: "%s Finger%s" % (r, n), g + f + b: "%s Finger%s1" % (r, n), g + f + c: "%s Finger%s2" % (r, n)})
+    for f, (n, a, b, c) in FINGERS.items(): MIXAMO.update({g + f + a: "%s Finger%s" % (r, n), g + f + b: "%s Finger%s1" % (r, n), "Bip01 %s Finger%s2" % (r, n): "%s Finger%s2" % (r, n)})   # la última falange conserva su nombre de origen
 ALIGN = []
 for g, r in SIDES:
     ALIGN += [(g + "UpperArm", g + "LowerArm", "Bip01 %s UpperArm" % r, "Bip01 %s Forearm" % r), (g + "LowerArm", g + "Hand", "Bip01 %s Forearm" % r, "Bip01 %s Hand" % r),
               (g + "Hand", g + "MiddleProximal", "Bip01 %s Hand" % r, "Bip01 %s Finger2" % r),
               (g + "UpperLeg", g + "LowerLeg", "Bip01 %s Thigh" % r, "Bip01 %s Calf" % r), (g + "LowerLeg", g + "Foot", "Bip01 %s Calf" % r, "Bip01 %s Foot" % r)]
     for f, (n, a, b, c) in FINGERS.items():
-        ALIGN += [(g + f + a, g + f + b, "Bip01 %s Finger%s" % (r, n), "Bip01 %s Finger%s1" % (r, n)), (g + f + b, g + f + c, "Bip01 %s Finger%s1" % (r, n), "Bip01 %s Finger%s2" % (r, n)),
-                  (g + f + c, "mixamorig_%sHand%s4" % (g, {"Little": "Pinky"}.get(f, f)), "Bip01 %s Finger%s1" % (r, n), "Bip01 %s Finger%s2" % (r, n))]
+        last = "Bip01 %s Finger%s2" % (r, n)   # cada falange parte del giro de la anterior: así solo se dobla, no se tuerce
+        ALIGN += [(g + f + a, g + f + b, "Bip01 %s Finger%s" % (r, n), "Bip01 %s Finger%s1" % (r, n), g + "Hand"), (g + f + b, last, "Bip01 %s Finger%s1" % (r, n), last, g + f + a),
+                  (last, None, "Bip01 %s Finger%s1" % (r, n), last, g + f + b)]
 
-_names = {b[0] for b in json.load(open(DATA + "/sk_isabella.json"))}   # puntas de dedo y cara: sin captura, siguen a su hueso
 SALINAS = Body(DATA + "/sk_salinas.json", DATA + "/rest_m.npz", {n: n for n in np.load(DATA + "/rest_m.npz")["names"]})
-ISABELLA = Body(DATA + "/sk_isabella.json", DATA + "/rest_f.npz", {k: "Bip01 " + v for k, v in MIXAMO.items()}, [a for a in ALIGN if a[1] in _names])
+ISABELLA = Body(DATA + "/sk_isabella.json", DATA + "/rest_f.npz", {k: "Bip01 " + v for k, v in MIXAMO.items()}, ALIGN)
 _clips = {}
 
 
@@ -55,7 +55,7 @@ def act(who, t, layers, at, yaw, plant=True):
     xz = np.broadcast_to(np.asarray(at, float), (F, 2)); root = qr(qaxis((0, 1, 0), yaw_r), rel); root[:, 0] += xz[:, 0]; root[:, 2] += xz[:, 1]
     pose = Pose(who.b, t, D, root, yaw_r)
     if plant: plant_feet(who, pose, pose if len(layers) == 1 else act(who, t, layers[:1], at, yaw, False))
-    return pose
+    natural(pose, who); return pose
 
 
 def plant_feet(who, pose, base):
@@ -102,9 +102,77 @@ def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0):
     return s
 
 
-def cover_mouth(e, w, side="R", low=0.0):
-    """Isabella se tapa la boca con la palma (w: 0 = como iba, 1 = tapada)."""
-    up, lo, hand = ELLA.arm[side]; F = len(e.t); sgn = 1.0 if side == "R" else -1.0; fwd = e.forward(ELLA.head); left = np.cross(np.broadcast_to([0, 1.0, 0], fwd.shape), fwd); left /= np.linalg.norm(left, axis=-1, keepdims=True); top = np.cross(fwd, left)
-    lips = e.P[:, e.b.i("Bip01 MUpperLip")]; fingers = left * sgn * 0.80 + top * 0.60; palm = lips + fwd * (0.038 + 0.02 * low) - top * (0.01 + low)
-    e.reach(up, lo, hand, palm - fingers * 0.085, np.broadcast_to([0.35, -0.9, 0.35 * sgn], (F, 3)), w)
-    q = qm(frame(fingers * (-1.0 if side == "R" else 1.0), fwd), np.broadcast_to(e.b.R[hand], (F, 4))); e.orient(hand, q, w)
+def v(*x): return np.array(x, float)
+def unit(a): a = np.asarray(a, float); return a / np.linalg.norm(a, axis=-1, keepdims=True)
+def bone(who, side, finger, joint):
+    g = "Left" if side == "L" else "Right"; num = FINGERS[finger][0]; k = FINGERS[finger].index(joint) - 1; n = [g + finger + joint, f"Bip01 {side} Finger{num}" + ("" if k == 0 else str(k))]
+    return [i for i, x in enumerate(who.b.names) if x in n][0]
+def blend_chain(p, h, ids, goals, w):
+    """lleva las falanges `ids` a `goals`, mezclando cada una respecto de la anterior (en el mundo, a medio camino se darían vuelta)."""
+    F = len(p.t); w = np.broadcast_to(np.asarray(w, float), (F,)); up = [h] + ids[:-1]; was = [qm(qc(p.G[:, u]), p.G[:, i]) for u, i in zip(up, ids)]; to = [p.G[:, h]] + goals[:-1]
+    for u, i, q0, u1, q1 in zip(up, ids, was, to, goals): p.G[:, i] = qm(p.G[:, u], qmix(q0, qm(qc(u1), q1), w))
+    p.fk()
+LIMITS = {"finger": ((-18, 88), (0, 105), (-3, 68)), "thumb": ((-4, 55), (-8, 68))}   # hasta dónde dobla de verdad cada articulación
+def natural(p, who):
+    """la captura a veces cierra de más el puño o abre de más la mano: cada articulación queda dentro de lo que puede una mano."""
+    for side in "LR":
+        for name in FINGERS:
+            for k, (lo, hi) in enumerate(LIMITS["thumb" if name == "Thumb" else "finger"]):
+                g = bends_of(who, p.P, p.G, side, (name,))[side + name][k]; g = np.where(g < -100, g + 360, g); fix = np.clip(g, lo, hi) - g
+                if np.abs(fix).max() < .01: continue
+                ids = [bone(who, side, name, j) for j in FINGERS[name][1:]]; i = ids[k + (name == "Thumb")]; p.turn(i, qaxis_v(qr(p.G[:, ids[2]], np.broadcast_to([0, 0, 1.], p.P[:, 0].shape)), np.radians(fix)))
+SPREAD = {"Index": 3., "Middle": 0., "Ring": -2.5, "Little": -6.}
+def finger(p, who, side, name, bends, spread=None, w=1.0):
+    """pone un dedo entero: `bends` son los grados que dobla cada articulación hacia la palma (0 = derecho), sin importar cómo venía de la captura.
+    `spread`: apertura hacia el pulgar; `w` mezcla con la captura."""
+    b = who.b; F = len(p.t); one = np.ones(F); h = who.arm[side][2]; ids = [bone(who, side, name, j) for j in FINGERS[name][1:]]; pts = [b.P0[i] for i in ids]
+    H = qm(p.G[:, h], np.broadcast_to(qc(b.R[h]), (F, 4))); rest = [unit(pts[1] - pts[0]), unit(pts[2] - pts[1]), None]; rest[2] = unit(qr(b.R[ids[2]], v(1, 0, 0)))
+    a = qr(b.R[ids[2]], v(0, 0, 1.))   # el eje Z de la última falange: hacia donde dobla el dedo (biped)
+    if name == "Thumb": d = rest[0]
+    else:
+        mid = unit(b.P0[bone(who, side, "Middle", "Proximal")] - b.P0[h]); lat = unit(b.P0[bone(who, side, "Index", "Proximal")] - b.P0[bone(who, side, "Little", "Proximal")]); lat = unit(lat - mid * (lat @ mid))
+        s = np.radians(SPREAD[name] if spread is None else spread); d = mid * np.cos(s) + lat * np.sin(s)
+    a = unit(a - d * (a @ d)); qs = []; tot = 0 * one
+    for i, r, g in zip(ids, rest, bends): tot = tot + np.radians(g) * one; qs.append(qm(qm(H, qaxis_v(np.broadcast_to(a, (F, 3)), tot)), np.broadcast_to(qm(qbetween(r, d), b.R[i]), (F, 4))))
+    blend_chain(p, h, ids, qs, w)
+def curl(p, who, side, g, thumb=None, w=1.0, spread=1.0):
+    """cierra la mano g grados por articulación (la punta dobla menos, como en una mano real)."""
+    for f, k in zip(("Index", "Middle", "Ring", "Little"), (.92, 1., 1.04, 1.06)): finger(p, who, side, f, (g * k, g * 1.12 * k, g * .72 * k), SPREAD[f] * spread, w)
+    th = g * .5 if thumb is None else thumb; finger(p, who, side, "Thumb", (th * .5, th * .8, th), None, w)
+def bends_of(who, P, G, sides="LR", names=tuple(FINGERS)):
+    """{mano+dedo: [nudillo, media, punta]} en grados por cuadro, + hacia la palma; el pulgar da [base, punta]."""
+    b = who.b; out = {}
+    for side in sides:
+        h = who.arm[side][2]
+        for name in names:
+            ids = [bone(who, side, name, j) for j in FINGERS[name][1:]]; Z = qr(G[:, ids[2]], np.broadcast_to([0, 0, 1.], P[:, 0].shape)); d = [unit(P[:, ids[1]] - P[:, ids[0]]), unit(P[:, ids[2]] - P[:, ids[1]])]
+            d.append(qr(G[:, ids[2]], np.broadcast_to([1., 0, 0], P[:, 0].shape)))
+            if name != "Thumb": d.insert(0, unit(P[:, bone(who, side, "Middle", "Proximal")] - P[:, h]))
+            def ang(x, y): ax = unit(Z - y * (Z * y).sum(-1, keepdims=True)); return np.degrees(np.arctan2((np.cross(x, y) * ax).sum(-1), (x * y).sum(-1)))
+            out[side + name] = [ang(d[k], d[k + 1]) for k in range(len(d) - 1)]
+    return out
+def thumb(p, who, side, q, w=1.0):
+    """pulgar por ángulos: (cierra, abre, rueda) en la base y lo que doblan sus dos articulaciones; cada uno puede cambiar por cuadro."""
+    b = who.b; F = len(p.t); h = who.arm[side][2]; ids = [bone(who, side, "Thumb", j) for j in FINGERS["Thumb"][1:]]; pts = [b.P0[i] for i in ids]; m = 1 if side == "R" else -1; q = np.broadcast_to(np.asarray(q, float), (F, 5))
+    H = qm(p.G[:, h], np.broadcast_to(qc(b.R[h]), (F, 4))); d = unit(pts[1] - pts[0]); a = qr(b.R[ids[2]], v(0, 0, 1.)); a = unit(a - d * (a @ d)); o = np.cross(a, d)
+    R_ = lambda ax, g: qaxis_v(np.broadcast_to(ax, (F, 3)), np.radians(g)); Q = qm(qm(qm(H, R_(d, q[:, 2] * m)), R_(o, q[:, 1] * m)), R_(a, q[:, 0])); rest = [d, unit(pts[2] - pts[1]), unit(qr(b.R[ids[2]], v(1., 0, 0)))]
+    blend_chain(p, h, ids, [qm(qm(Q, R_(a, tot)), np.broadcast_to(qm(qbetween(r, d), b.R[i]), (F, 4))) for i, r, tot in zip(ids, rest, (0 * q[:, 3], q[:, 3], q[:, 3] + q[:, 4]))], w)
+
+
+def palm(p, who, side, fingers, normal, w=1.0):
+    """orienta la mano: hacia dónde apuntan los dedos y hacia dónde mira la palma."""
+    F = len(p.t); h = who.arm[side][2]; b = who.b; x0 = unit(b.P0[bone(who, side, "Middle", "Proximal")] - b.P0[h]); l = b.P0[bone(who, side, "Index", "Proximal")] - b.P0[bone(who, side, "Little", "Proximal")]
+    n0 = unit(np.cross(x0, l) * (1 if side == "L" else -1)); F0 = frame(x0[None], n0[None])[0]; F1 = frame(unit(np.broadcast_to(np.asarray(fingers, float), (F, 3))), np.broadcast_to(np.asarray(normal, float), (F, 3)))
+    p.orient(h, qm(qm(F1, np.broadcast_to(qc(F0), (F, 4))), np.broadcast_to(b.R[h], (F, 4))), w)
+
+
+def cover_mouth(e, w, side="R", low=0.0, who=None):
+    """Se tapa la boca: los dedos juntos cruzan los labios y siguen la curva de la mejilla (w: 0 = como iba, 1 = tapada)."""
+    who = who or ELLA; up, lo, hand = who.arm[side]; F = len(e.t); m = 1.0 if side == "R" else -1.0; fwd = e.forward(who.head); left = unit(np.cross(np.broadcast_to([0, 1.0, 0], fwd.shape), fwd)); top = np.cross(fwd, left)
+    lips = e.P[:, e.b.i("Bip01 MUpperLip")]; along = unit(left * m * 0.86 + top * 0.48 - fwd * 0.24); mouth_at = lips + fwd * (0.012 + 0.018 * (low > 0)) - top * (0.010 + low) - left * m * 0.004
+    e.reach(up, lo, hand, mouth_at - along * 0.098, np.broadcast_to([0.35, -0.9, 0.35 * m], (F, 3)), w)
+    x = unit(e.b.P0[bone(who, side, "Middle", "Proximal")] - e.b.P0[hand]); l = e.b.P0[bone(who, side, "Index", "Proximal")] - e.b.P0[bone(who, side, "Little", "Proximal")]; back = np.cross(l, x) * (-1 if side == "R" else 1)   # dorso de la mano
+    if back @ np.cross(x, qr(e.b.R[bone(who, side, "Index", "Distal")], v(0, 0, 1.))) < 0: back = -back
+    q = qm(qm(frame(along, fwd + left * m * 0.28), np.broadcast_to(qc(frame(x[None], unit(back)[None])[0]), (F, 4))), np.broadcast_to(e.b.R[hand], (F, 4))); e.orient(hand, q, w)
+    for f, a in zip(("Index", "Middle", "Ring", "Little"), ((8, 22, 14), (9, 24, 15), (10, 25, 15), (10, 26, 15))): finger(e, who, side, f, a, SPREAD[f] * 0.1, w)
+    thumb(e, who, side, (4, -6, 0, 10, 16), w)

@@ -80,10 +80,10 @@ class Body:
         self.map = {}; self.A = {}
         for t, src in mapping.items():
             if t in self.names and src in self.sn: self.map[self.names.index(t)] = self.sn.index(src); self.A[self.names.index(t)] = np.array([1.0, 0, 0, 0])
-        for t, child_t, src, child_s in (align or []):   # brazos y piernas: el reposo del juego (T) no es el de la captura (A)
-            if t not in self.names: continue
-            a, b = self.names.index(t), self.names.index(child_t); c, d = self.sn.index(src), self.sn.index(child_s)
-            self.A[a] = qbetween(self.P0[b] - self.P0[a], self.sp[d] - self.sp[c])
+        for t, child_t, src, child_s, *base in (align or []):   # brazos, piernas y dedos: el reposo del juego (T) no es el de la captura (A)
+            a = self.names.index(t); c, d = self.sn.index(src), self.sn.index(child_s); B = self.A[self.names.index(base[0])] if base else np.array([1.0, 0, 0, 0])
+            to = self.P0[self.names.index(child_t)] - self.P0[a] if child_t else self.P0[a] - self.P0[self.par[a]]   # sin hijo (última falange): sigue derecha
+            self.A[a] = qm(qbetween(qr(B, to), self.sp[d] - self.sp[c]), B)
         self.kids = [[j for j in range(n) if self._under(j, i)] for i in range(n)]
     def _under(self, j, i):
         while j >= 0:
@@ -186,6 +186,17 @@ def qaxis_v(axis, ang):
     return np.concatenate([np.cos(h), axis * np.sin(h)], -1)
 
 
+def FINGER_PARENTS(names):
+    """(dedo, hueso del que cuelga), de la mano hacia la punta."""
+    names = list(names); out = []
+    for s in "LR":
+        for f in "01234":
+            for k in ("", "1", "2"):
+                n = "Bip01 %s Finger%s%s" % (s, f, k)
+                if n in names: out.append((names.index(n), names.index("Bip01 %s Hand" % s if k == "" else "Bip01 %s Finger%s%s" % (s, f, "" if k == "1" else "1"))))
+    return out
+
+
 def mix_layers(t, layers, names):
     """[(clip, inicio, velocidad, peso(t) o None, repite[, huesos])]: la primera es la base y cada una se funde sobre la anterior.
     `huesos`: trozos de nombre; la capa solo toca esos (p. ej. los dedos de una mano)."""
@@ -194,7 +205,9 @@ def mix_layers(t, layers, names):
         q, p = clip.at(t, start, speed, loop)
         if D is None: D, P = q, p; continue
         w = np.broadcast_to(w, (len(t),)); m = np.array([not only or any(o in n for o in only[0]) for n in names], float)
-        D = qmix(D, q, w[:, None] * m[None])
+        base = D; D = qmix(D, q, w[:, None] * m[None])
+        for i, j in FINGER_PARENTS(names):   # los dedos se mezclan respecto de su mano: mezclados en el mundo se dan vuelta
+            own = qmix(qm(qc(base[:, j]), base[:, i]), qm(qc(q[:, j]), q[:, i]), w * m[i]); D[:, i] = qm(D[:, j], own)
         if not only: P = P * (1 - w)[:, None, None] + p * w[:, None, None]
     return D, P
 

@@ -57,7 +57,7 @@ t = E.time(5.0, 7.0); F = len(t); SHOT = .42; hit = ease(t, SHOT, SHOT + .12); t
 e = act(ELLA, t, [("f_idle_nervous_01", 3., .8, None, True)], IS, 118); e.turn(ELLA.spine, qaxis((0, 1., 0), -.62 * (1 - ease(t, .05, .40)))); duck = hit * (1 - .55 * ease(t, .9, 1.7)); fw, lf = dir_(118)
 e.turn(ELLA.spine, qaxis(tuple(lf), .30 * duck)); look(e, ELLA, mix(many(v(-1.75, 1.5, 2.3), F), v(3.0, 1.5, .2), turn), eyes_at=mix(many(v(-2.6, 1.5, 2.1), F), v(3.0, 1.5, .2), ease(t, SHOT + .4, SHOT + .7)), w=.95, max_head=1.25)
 hc = e.P[:, ELLA.head]
-for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, hc + fw * .20 + lf * m * .17 + v(0, -.12 - .0, 0), lf * m + v(0, -1, 0), hit); palm(e, ELLA, s, v(0, 1, 0) + fw * .2, fw * .4 - lf * m * .6, hit); curl(e, ELLA, s, 20)
+for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, hc + fw * .20 + lf * m * .17 + v(0, -.12 - .0, 0), lf * m + v(0, -1, 0), hit); palm(e, ELLA, s, v(0, 1, 0) + fw * .2, fw * .4 - lf * m * .6, hit); curl(e, ELLA, s, 20, w=hit)
 fall = np.clip((t - SHOT) / .75, 0, 1); b = v(-2.98, 0, 1.88); ax = unit(v(.25, 0, 1.)); push = np.clip((t - SHOT) / .5, 0, 1) ** .6
 near = np.where(t < SHOT, -.12 * (1 - t / SHOT), 0.)
 E.shot((.10, 1.35, .95), (-2.75, 1.08, 1.45), 46, {"isabella": (e, her_face(t, [], (SHOT + .05,), fear=.3 + .7 * hit, gasp=.8 * hit * (1 - ease(t, 1.2, 1.9)), shut=.8 * np.exp(-((t - SHOT - .1) / .12) ** 2)))}, {"Infectado": (b + near[:, None] * v(.89, 0, -.45) + push[:, None] * v(-.42, 0, .20), np.broadcast_to(qaxis((0, 1., 0), np.radians(117.)), (F, 4))), "Chorro": still((-3.42, 1.48, 2.15), F)}, (), R0, [light((.2, 1.7, .1), NEU, 1.0, 4.5)], shake=1.2,
@@ -67,8 +67,8 @@ E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + S
 # 4. La linterna la encandila: un hombre armado avanza hacia ella.
 def aiming(p, target, w=1.0):
     F = len(p.t); h = p.P[:, A.head]; f = unit(target - h); d = unit(np.cross(f, UP)); O = p.P[:, A.arm["R"][0]] + f * .30 + v(0, .045, 0) - d * .045
-    hand(p, A, "R", O - f * .075 + v(0, -.075, 0) + d * .02, d * .9 + v(0, -.8, 0), w); palm(p, A, "R", f * .75 + v(0, .35, 0) - d * .2, -d, w); curl(p, A, "R", 55, 25)
-    hand(p, A, "L", O + f * .30 + v(0, -.075, 0) - d * .02, v(0, -1, 0) - d * .5, w); palm(p, A, "L", f * .8 + d * .5, v(0, 1, 0), w); curl(p, A, "L", 45, 20); return O, f
+    hold(p, A, "R", O - f * .055 + v(0, -.045, 0), f * .75 + v(0, .05, 0) - d * .2, -d, d * .9 + v(0, -.8, 0), w, 58, .016, (28, 30, 18))
+    hold(p, A, "L", O + f * .30 + v(0, -.020, 0), d * .9 + f * .35, v(0, 1, 0) + d * .2, v(0, -1, 0) - d * .5, w, 50, .022); return O, f
 EY = v(IS[0] + .06, 1.58, IS[1])
 t = E.time(7.0, 9.7); F = len(t); p = act(A, t, [("m_walk_bruised", 0., .62, None, True)], (1.45, .60), -94, False); p.look(A.neck, A.head, [], EY, .9, 0, max_head=1.); p.look(A.neck, A.head, A.eyes, EY, 0, 1); O, f = aiming(p, EY + sway(t, .03, 61, .7)); LF = O + f * .52 + v(0, -.015, 0)
 face(p, t, [(.35, 2.1, "¡Las manos! ¡Muéstreme las manos!")], jaw=.1, brow=-.4); e = isa(t, 98, v(1.6, 1.6, .6), start=8.); raise_ = ease(t, 1.5, 2.6); fw, lf = dir_(98); hc = e.P[:, ELLA.head]
@@ -89,7 +89,8 @@ E.say(10.3, 12.2, "Isabella: «No me mordieron.»")
 # 6. Él baja el arma: una cara cansada.
 t = E.time(12.4, 15.9); F = len(t); low = ease(t, .1, 1.1); tg = v(-.8, 1.52, .55); p = sal(t, -88, tg, at=(-.35, .55), start=4., eyes=keys(t, [(0, tg), (1.2, tg), (1.5, v(-1.2, 1.0, .6)), (1.9, tg), (3.6, tg)]), w=.9)
 f_, l_ = dir_(-88); f0 = unit(tg - v(-.35, 1.62, .55)); O0 = p.P[:, A.arm["R"][0]] + f0 * .30 + v(0, .02, 0); O1 = p.P[:, A.spine] + f_ * .26 + v(0, -.22, 0) - l_ * .05; D1 = unit(f_ * .25 + v(0, -.72, 0) + l_ * .62); D = unit(mix(many(f0, F), many(D1, F), low)); O = mix(O0, O1, low)
-hand(p, A, "R", O - D * .06 + f_ * .03 - UP * (.05 * (1 - low))[:, None], -l_ + v(0, -.6, 0) - f_ * .3); curl(p, A, "R", 50, 25); hand(p, A, "L", O + D * .28 + f_ * .02 - UP * (.06 * (1 - low))[:, None], l_ + v(0, -.8, 0)); curl(p, A, "L", 45, 20)
+d_ = unit(np.cross(D, UP)); u_ = np.cross(d_, D)
+hold(p, A, "R", O - D * .055 - u_ * .045, D * .75 - u_ * .1 - d_ * .2, -d_, -l_ + v(0, -.6, 0) - f_ * .3, 1., 58, .016, (28, 30, 18)); hold(p, A, "L", O + D * .28 - u_ * .020, d_ * .9 + D * .35, u_ + d_ * .2, l_ + v(0, -.8, 0), 1., 50, .022)
 face(p, t, [(1.0, 2.2, "Perdone. Teniente Salinas, milicia de Buin.")], worry=.3 + .45 * low, brow=-.3 * (1 - low) + .05, lids=.30 * low, jaw=.10, blinks=(.75, 2.0, 3.2))
 E.shot((-1.38, 1.62, .86), (-.35, 1.60, .50), 37, {"salinas": (p, None)}, {"Fusil": (O, along(D))}, (), R0, [light((-1.2, 2.0, 1.4), CAL, 1.0, 3.2, solo=True)], to_fov=34)
 E.say(13.3, 15.8, "Salinas: Perdone. Teniente Salinas, milicia de Buin."); E.cue(12.5, "weapon_equip", -10, [-.6, 1.2, .5], .9); E.cue(12.55, "click", -10, [-.6, 1.2, .5], .8)
@@ -122,7 +123,7 @@ E.say(20.3, 21.75, "Isabella: «Isabella.»"); E.say(22.75, 24.3, "Salinas: Una 
 # 9. Ya en la vía, la guía con la linterna.
 t = E.time(24.4, 27.0); F = len(t); AV = (-.75, -2.65); BZ = (-1.75, -.74); go = ease(t, 1.25, 2.5); p = sal(t, -50, v(BZ[0], 1.5, BZ[1]), at=AV, start=9., w=.8); p.root = p.root + v(0, -.95, 0); p.fk(); p.turn(0, qaxis((0, 1., 0), 0 * go))
 q0 = many(v(BZ[0], 1.5, BZ[1]), F); look(p, A, mix(q0, v(4.0, .8, -2.2), go), w=.95, seed=99); p.turn(A.spine, qaxis((0, 1., 0), .55 * go)); wave = np.sin((t - .3) * 6.0) * ease(t, .2, .5) * (1 - ease(t, 1.2, 1.6)); DL = unit(v(.93, -.20, .10) + v(-.10, .10, .25) * wave[:, None]); LM = p.P[:, A.arm["L"][0]] + v(.24, -.24, .20) + v(.02, .03, .05) * wave[:, None]
-hand(p, A, "L", LM - DL * .05, v(.2, -1, -.2)); palm(p, A, "L", DL * .5 + v(-.2, 0, -.8), v(0, 1, 0)); curl(p, A, "L", 60, 30); face(p, t, [(.4, 1.2, "Camine detrás de mí.")], worry=.3)
+DS = unit(np.cross(UP, DL)); hold(p, A, "L", LM, DS * -.9 + v(0, .1, 0), v(0, 1, 0) + DL * .1, v(.2, -1, -.2), 1., 58, .016); face(p, t, [(.4, 1.2, "Camine detrás de mí.")], worry=.3)
 e = isa(t, 170, v(AV[0], .72, AV[1]), at=BZ, start=30.); f2, l2 = dir_(178)
 for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, v(BZ[0], 1.14, -1.05) + l2 * m * .17, l2 * m * .9 + v(0, -1, .6)); palm(e, ELLA, s, f2 * .8 - l2 * m * .2, v(0, -1, 0)); curl(e, ELLA, s, 35, 15)
 sf, sl = dir_(-50)

@@ -47,10 +47,8 @@ OI = [[0, "Telefono", "oido.png"]]
 
 # 1. En primera persona: aprieta LLAMAR, no hay señal; en eso entra Paz.
 t = E.time(0, 3.9); e = act(ELLA, t, [("f_idle_nervous_01", 2., .5, None, True)], (1.95, -2.35), 62); vis = v(-.80, .40, -.46)
-c0 = v(2.40, 1.36, -2.12); U0, N0 = axes(vis); X0 = np.cross(U0, N0)[0]; press = np.exp(-((t - .95) / .16) ** 2) + np.exp(-((t - 1.75) / .15) ** 2) + .9 * np.exp(-((t - 3.65) / .22) ** 2); near = np.clip(ease(t, .25, .7) * (1 - ease(t, 2.1, 2.6)), 0, 1); ans = ease(t, 3.2, 3.55)
-rest, over, push = np.array(THUMB), np.array(((.044, -.066, .012), (.020, -.058, .026), (-.004, -.052, .024))), np.array(((.044, -.066, .010), (.020, -.060, .020), (-.004, -.055, .0085)))
-base = rest[:, None] * (1 - np.maximum(near, ans))[None, :, None] + over[:, None] * np.maximum(near, ans)[None, :, None]; th = base * (1 - press)[None, :, None] + push[:, None] * press[None, :, None]
-buzz = ((t > 2.62) & (t < 3.62)) * .0011; c, U, N = in_hand(e, c0 + sway(t, .0035, 3, .35) + np.sin(t * 2 * np.pi * 14)[:, None] * buzz[:, None] * X0, vis + sway(t, .012, 8, .3), thumb=th)
+c0 = v(2.40, 1.36, -2.12); U0, N0 = axes(vis); X0 = np.cross(U0, N0)[0]; press = np.exp(-((t - .95) / .16) ** 2) + np.exp(-((t - 1.75) / .15) ** 2); near = np.clip(ease(t, .25, .7) * (1 - ease(t, 2.1, 2.6)), 0, 1); ans = ease(t, 3.2, 3.55)
+buzz = ((t > 2.62) & (t < 3.62)) * .0011; c, U, N = in_hand(e, c0 + sway(t, .0035, 3, .35) + np.sin(t * 2 * np.pi * 14)[:, None] * buzz[:, None] * X0, vis + sway(t, .012, 8, .3), pulgar=dict(over=np.maximum(near, ans), push=np.clip(press, 0, 1), contesta=np.exp(-((t - 3.66) / .16) ** 2)))
 o = c0 * 0 + c[0] + N0[0] * .37
 E.shot(o, o - N0[0], 33, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, brillo(.14)], to_fov=31, shake=.5, screens=[[0, "Telefono", "sms_a.png"], [1.0, "Telefono", "sms_b.png"], [1.45, "Telefono", "sms_c.png"], [1.8, "Telefono", "sms_b.png"], [2.2, "Telefono", "sms_c.png"], [2.6, "Telefono", "entra.png"]])
 E.say(.35, 2.35, "Isabella: «Sale, po. Sale.»")

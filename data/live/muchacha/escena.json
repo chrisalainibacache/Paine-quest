@@ -1,0 +1,459 @@
+{
+ "length": 18.9,
+ "people": {
+  "muchacha": {
+   "model": "res://assets/characters/muchacha/muchacha.glb"
+  },
+  "isabella": {
+   "model": "res://assets/characters/isabella/isabella.glb"
+  },
+  "cerca": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  }
+ },
+ "props": {},
+ "hide": [],
+ "shots": [
+  {
+   "at": 0,
+   "pos": [
+    2.55,
+    2.35,
+    1.95
+   ],
+   "look": [
+    -0.55,
+    0.55,
+    -0.75
+   ],
+   "fov": 58,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_0",
+    "isabella": "isabella_0"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      0.6,
+      2.0,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 3.5,
+     "solo": true
+    }
+   ],
+   "leo": [
+    [
+     -1.6,
+     0,
+     -0.35
+    ],
+    110
+   ],
+   "to_pos": [
+    2.45,
+    2.25,
+    1.8
+   ],
+   "to_fov": 54
+  },
+  {
+   "at": 3.3,
+   "pos": [
+    -0.55,
+    1.02,
+    -0.62
+   ],
+   "look": [
+    0.72,
+    0.88,
+    -1.55
+   ],
+   "fov": 40,
+   "shake": 0.5,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_1"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.2,
+      1.6,
+      -0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.5,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "leo": [
+    [
+     -0.25,
+     0,
+     -1.35
+    ],
+    70
+   ],
+   "to_fov": 36
+  },
+  {
+   "at": 6.5,
+   "pos": [
+    -2.18,
+    1.62,
+    0.52
+   ],
+   "look": [
+    0.2,
+    1.18,
+    -0.12
+   ],
+   "fov": 44,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_2",
+    "isabella": "isabella_2"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.8,
+      2.0,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.75,
+     "r": 3.4,
+     "solo": true
+    }
+   ],
+   "to_fov": 41
+  },
+  {
+   "at": 9.5,
+   "pos": [
+    -0.8,
+    1.6,
+    0.38
+   ],
+   "look": [
+    0.27,
+    1.455,
+    -0.02
+   ],
+   "fov": 42,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_3"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.5,
+      1.95,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.72,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "to_fov": 39
+  },
+  {
+   "at": 12.2,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 35,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "cerca": "cerca_4"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "to_fov": 32
+  },
+  {
+   "at": 14.2,
+   "pos": [
+    -1.75,
+    1.63,
+    0.45
+   ],
+   "look": [
+    0.26,
+    1.4,
+    -0.02
+   ],
+   "fov": 30,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_5",
+    "isabella": "isabella_5"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.5,
+      1.95,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.72,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "to_fov": 28
+  },
+  {
+   "at": 16.7,
+   "pos": [
+    -2.6,
+    1.75,
+    1.35
+   ],
+   "look": [
+    1.2,
+    1.0,
+    0.25
+   ],
+   "fov": 50,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_6",
+    "isabella": "isabella_6"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      0.6,
+      2.1,
+      0.9
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.35,
+     "r": 3.5,
+     "solo": true
+    }
+   ],
+   "leo": [
+    [
+     -1.05,
+     0,
+     0.45
+    ],
+    75
+   ],
+   "to_fov": 47
+  }
+ ],
+ "lines": [
+  {
+   "at": 3.95,
+   "until": 6.35,
+   "text": "Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?"
+  },
+  {
+   "at": 6.6,
+   "until": 9.35,
+   "text": "Muchacha: Vengo de Buin. No bajes allá. Los cuentan."
+  },
+  {
+   "at": 9.6,
+   "until": 12.05,
+   "text": "Muchacha: ¿Viste a un caballero de terno gris? Con maletín."
+  },
+  {
+   "at": 12.6,
+   "until": 14.05,
+   "text": "Isabella: «…»"
+  },
+  {
+   "at": 14.3,
+   "until": 16.55,
+   "text": "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "hush",
+   21.9
+  ],
+  [
+   0.05,
+   "door_close",
+   -12,
+   [
+    -3.0,
+    1.0,
+    0
+   ]
+  ],
+  [
+   0.45,
+   "step_wood",
+   -11,
+   [
+    -2.5,
+    0,
+    0
+   ]
+  ],
+  [
+   1.0,
+   "cloth_move",
+   -13,
+   [
+    0.8,
+    0.5,
+    -1.5
+   ],
+   1.1
+  ],
+  [
+   1.15,
+   "step_wood",
+   -12,
+   [
+    -2.1,
+    0,
+    0
+   ]
+  ],
+  [
+   3.7,
+   "cloth_move",
+   -14,
+   [
+    0.7,
+    0.8,
+    -1.5
+   ],
+   1.15
+  ],
+  [
+   14.35,
+   "cloth_move",
+   -16,
+   [
+    0.2,
+    1.2,
+    0
+   ],
+   1.1
+  ],
+  [
+   16.85,
+   "step_wood",
+   -11,
+   [
+    1.2,
+    0,
+    0.5
+   ],
+   1.05
+  ],
+  [
+   17.470000000000002,
+   "step_wood",
+   -12,
+   [
+    1.6,
+    0,
+    0.5
+   ],
+   1.05
+  ],
+  [
+   18.09,
+   "step_wood",
+   -13,
+   [
+    2.0,
+    0,
+    0.5
+   ],
+   1.05
+  ],
+  [
+   18.35,
+   "door_metal",
+   -9,
+   [
+    3.0,
+    1.0,
+    0.6
+   ]
+  ]
+ ],
+ "sala": "res://levels/tracks/switch_house.tscn"
+}

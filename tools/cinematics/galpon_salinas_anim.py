@@ -21,6 +21,21 @@ def hand_to(p, side, goal, w, point=None):
     p.reach(a[0], a[1], a[2], goal - off, None, w)
 
 
+def pose_hand(p, who, side, fingers, normal, w, g=14, thumb_g=None, point=None):
+    """orienta la mano y la cierra `g` grados sin mover el punto que toca (`point`: la pinza; si no, la muñeca)."""
+    was = None if point is None else point(p, side).copy(); palm(p, who, side, fingers, normal, w); curl(p, who, side, g, thumb_g, w)
+    if was is not None:
+        for _ in range(2): a = who.arm[side]; p.reach(a[0], a[1], a[2], p.P[:, a[2]] + was - point(p, side), None, 1.0)
+
+
+def show_sheet(p, w):
+    """ofrece la hoja entre el pulgar y el índice, con la muñeca derecha."""
+    A = TENIENTE; was = pinch(p).copy(); palm(p, A, "R", (-1.0, -0.22, 0.10), (0.05, -0.45, 0.88), w)
+    for f, g in (("Index", (34, 42, 18)), ("Middle", (42, 52, 26)), ("Ring", (50, 60, 32)), ("Little", (56, 64, 34))): finger(p, A, "R", f, g, SPREAD[f] * 0.3, w)
+    thumb(p, A, "R", (14, -8, 26, 14, 14), w)
+    for _ in range(3): hand_to(p, "R", p.P[:, A.arm["R"][2]] + was - pinch(p), 1.0)
+
+
 GRIP = [" R Finger"]
 
 
@@ -52,7 +67,7 @@ def la_lista():
     goal = keys(t, [(0, held), (17.9, held), (18.5, grab), (19.0, grab), (19.55, grab + [0.05, 0.05, -0.02]), (20.05, torn), (20.7, show), (21.9, offer), (36, offer)])
     goal = goal * (1 - writing)[:, None] + pen * writing[:, None]; goal[:, 1] += 0.004 * noise(t, 0.6, 9) * ease(t, 21.5, 22)
     w_r = np.clip(1 - stand / 0.62 * ease(t, 13.0, 14.0), 0, 1)
-    hand_to(p, "R", goal, w_r, pinch)
+    hand_to(p, "R", goal, w_r, pinch); show_sheet(p, ease(t, 20.0, 20.9))
     face(p, t, [(0.7, 2.6, "Doscientos once. Me falta uno."), (4.7, 2.0, "Rojas habló con usted. Se le nota."), (10.3, 3.0, "Al que viene de Paine no lo sacan. Lo cuentan."),
                 (14.6, 2.6, "Yo los llevaba caminando. Creí que era lo mejor."), (21.3, 1.5, "Usted no pasó por aquí.")], blinks=(1.9, 4.05, 6.6, 9.4, 12.4, 14.15, 17.5, 20.25, 23.4, 26.0, 28.8, 31.5, 34.2),
          worry=0.9 * ease(t, 13.4, 14.6) + 0.1, brow=0.25 * ease(t, 4.2, 4.6) * (1 - ease(t, 6.5, 8)), lids=0.38 * (1 - eyes_up) - 0.16 * eyes_up, seed=4)
@@ -97,6 +112,8 @@ def el_tope():
     gl = keys(t, [(0, np.array([2.27, BEAM_TOP + 0.075, 1.50])), (4.4, np.array([2.27, BEAM_TOP + 0.075, 1.50])), (5.4, air), (HIT, air), (HIT + 0.18, beamL), (27, beamL)]); hand_to(p, "L", gl + shake, 1 - drop)
     gr = keys(t, [(0, offer), (4.6, offer), (HIT, offer + [0.05, 0.08, -0.1]), (HIT + 0.18, beamR), (19.2, beamR), (20.2, ask), (27, ask)]); hand_to(p, "R", gr + shake, 1 - drop)
     for side, z in (("L", 1.50), ("R", 1.02)): hand_to(p, side, np.array([1.86, 0.40, z]) + np.stack([0.03 * np.sin((t - FALL) * 5) * np.exp(-np.maximum(t - FALL - 0.6, 0) * 2.0), 0 * t, 0 * t], -1), drop)
+    show_sheet(p, 1 - ease(t, HIT - 0.15, HIT + 0.1)); asks = ease(t, 19.2, 20.0)   # la hoja; las palmas en el tablón; la mano abierta que pide; las manos que cuelgan
+    pose_hand(p, A, "R", (-0.86, -0.05, -0.50), (0, -1.0, 0), ease(t, HIT - 0.05, HIT + 0.18) * (1 - asks), 12, 8, pinch); pose_hand(p, A, "R", (-1.0, -0.05, 0.25), (0.1, 0.35, 0.90), asks * (1 - drop), 20, 8, pinch); curl(p, A, "R", 22, 10, drop)
     pain = after * (1 - fall)
     face(p, t, [(0.35, 2.3, "Váyase por arriba. Y no baje en"), (11.7, 1.9, "No me pasó nada, ¿cierto?"), (19.6, 1.9, "Entonces ayúdeme a salir.")],
          blinks=(0.9, 2.1, 10.9, 11.4, 13.6, 19.2, 21.8), worry=0.25 + 0.75 * np.maximum(after, over), brow=0.5 * over,
@@ -129,6 +146,7 @@ def el_tope():
     reach = ease(t, 4.7, 5.2) * (1 - ease(t, HIT, HIT + 0.25)); up_, lo_, ha_ = B.arm["R"]; e.reach(up_, lo_, ha_, np.array([1.44, 1.34, 1.40]) + 0.0 * e.P[:, ha_], np.array([0.0, -1.0, 0.4]), reach)
     up_, lo_, ha_ = B.arm["L"]; e.reach(up_, lo_, ha_, pinch(p) + np.array([0.025, 0.125, -0.02]), np.array([0.0, -1.0, -0.3]), hold)
     e.orient(ha_, np.broadcast_to(qm(qaxis((0, 0, 1.0), -0.22), B.b.R[ha_]), (len(t), 4)), hold)   # la palma sobre los dedos de él
+    curl(e, ELLA, "L", 34, 24, hold); curl(e, ELLA, "R", 10, 4, reach)   # se la toma de verdad; la otra, abierta al gritarle
     cover = np.clip(ease(t, 8.55, 9.15) * (1 - ease(t, 15.4, 16.2)) + ease(t, FALL + 0.15, FALL + 0.75), 0, 1); cover_mouth(e, cover, "R"); cover_mouth(e, ease(t, FALL + 0.35, FALL + 1.0), "L", 0.022)
     shut = np.clip(ease(t, HIT, HIT + 0.08) * (1 - ease(t, 7.75, 8.1)) + ease(t, 10.0, 10.3) * (1 - ease(t, 11.1, 11.4)) + ease(t, 16.75, 17.1) * (1 - ease(t, 18.0, 18.4)) * 0.95 + ease(t, FALL + 0.7, FALL + 1.1), 0, 1)
     fear = np.clip(scared * (1 - 0.35 * ease(t, 15.5, 16.5)), 0, 1); shout = ease(t, 4.75, 4.95) * (1 - ease(t, 5.7, 6.0)); gasp = np.clip(1.25 * shout * (0.75 + 0.25 * np.sin((t - 4.75) * 9.0)) + 0.75 * ease(t, 7.7, 8.0) + 0.5 * scared * (1 - shout) * (t < HIT), 0, 1) * (1 - ease(t, 15.6, 16.2))

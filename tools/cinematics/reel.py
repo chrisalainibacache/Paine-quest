@@ -6,7 +6,8 @@ from cast import *
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WORK = "/home/user/cine/planos"
-FUENTES = Actor(Body(DATA + "/sk_fuentes.json", DATA + "/rest_m.npz", {n: n for n in np.load(DATA + "/rest_m.npz")["names"]}), True)
+def _cuerpo(quien, sexo): return Actor(Body("%s/sk_%s.json" % (DATA, quien), "%s/rest_%s.npz" % (DATA, sexo), {n: n for n in np.load("%s/rest_%s.npz" % (DATA, sexo))["names"]}), True)
+FUENTES, ARTURO, MUCHACHA = _cuerpo("fuentes", "m"), _cuerpo("arturo", "m"), _cuerpo("muchacha", "f")
 UP = np.array([0, 1.0, 0]); CAL = (1., .86, .70); FRI = (.62, .74, 1.); NEU = (1., .95, .9)
 
 
@@ -24,49 +25,37 @@ def look(p, who, head_at, eyes_at=None, w=.9, max_head=1.1, max_eye=.42, seed=5,
     F = len(p.t); head_at = many(head_at, F); eyes_at = head_at if eyes_at is None else many(eyes_at, F)
     p.look(who.neck, who.head, [], head_at, w, 0, max_head=max_head); p.look(who.neck, who.head, who.eyes, eyes_at + saccades(p.t, jitter, seed), 0, 1, max_eye=max_eye); return p
 def hand(p, who, side, goal, pole=None, w=1.0): a = who.arm[side]; p.reach(a[0], a[1], a[2], many(goal, len(p.t)), None if pole is None else many(pole, len(p.t)), w)
-def bone(who, side, finger, joint):
-    g = "Left" if side == "L" else "Right"; num = FINGERS[finger][0]; k = FINGERS[finger].index(joint) - 1; n = [g + finger + joint, f"Bip01 {side} Finger{num}" + ("" if k == 0 else str(k))]
-    return [i for i, x in enumerate(who.b.names) if x in n][0]
-def palm(p, who, side, fingers, normal, w=1.0):
-    """orienta la mano: hacia dónde apuntan los dedos y hacia dónde mira la palma."""
-    F = len(p.t); h = who.arm[side][2]; b = who.b; x0 = unit(b.P0[bone(who, side, "Middle", "Proximal")] - b.P0[h]); l = b.P0[bone(who, side, "Index", "Proximal")] - b.P0[bone(who, side, "Little", "Proximal")]
-    n0 = unit(np.cross(x0, l) * (1 if side == "L" else -1)); F0 = frame(x0[None], n0[None])[0]; F1 = frame(unit(many(fingers, F)), many(normal, F))
-    p.orient(h, qm(qm(F1, np.broadcast_to(qc(F0), (F, 4))), np.broadcast_to(b.R[h], (F, 4))), w)
-def knuckles(p, who, side, finger, angles):
-    b = who.b; F = len(p.t); eje = unit(b.P0[bone(who, side, "Index", "Proximal")] - b.P0[bone(who, side, "Little", "Proximal")]) * (1 if side == "R" else -1)
-    for f, a in zip(FINGERS[finger][1:], angles):
-        i = bone(who, side, finger, f); q = qm(p.G[:, i], np.broadcast_to(qc(b.R[i]), (F, 4))); p.turn(i, qaxis_v(qr(q, np.broadcast_to(eje, (F, 3))), np.broadcast_to(np.radians(a), (F,)).astype(float)), fk=False)
-    p.fk()
-def curl(p, who, side, g, thumb=None):
-    for f in FINGERS: knuckles(p, who, side, f, [(g if f != "Thumb" else (g * .5 if thumb is None else thumb))] * 3)
-def aim_bone(p, i, child, goal):
-    a = p.P[:, i]; d0 = unit(p.P[:, child] - a if child is not None else a - p.P[:, p.b.par[i]]); d1 = unit(many(goal, len(p.t)) - a); ax = np.cross(d0, d1); s = np.linalg.norm(ax, axis=-1)
-    p.turn(i, qaxis_v(np.where(s[:, None] > 1e-6, ax, UP), np.arctan2(s, (d0 * d1).sum(-1))))
 def axes(face, up=UP):
     """pantalla hacia `face`, borde superior lo más cerca posible de `up` -> (U, N) por cuadro."""
     N = unit(face); N = N[None] if N.ndim == 1 else N; up = np.broadcast_to(up, N.shape); return unit(up - N * (up * N).sum(-1, keepdims=True)), N
 
 
-THUMB = ((.050, -.058, .004), (.034, -.042, .0165), (.013, -.039, .0150))
-def grip(p, who, side, c, U, N, pole, incl=.55, wx=.070, wy=-.110, wz=-.037, curls=((10, 62, 42), (8, 66, 46), (10, 68, 48), (14, 66, 44)), thumb=THUMB, roll=(-35, -35)):
-    """mano cerrada sobre el teléfono: dorso en la palma, cuatro dedos dando la vuelta al canto y el pulgar por delante (`thumb` puede moverse)."""
-    F = len(p.t); m = 1 if side == "R" else -1; U = np.broadcast_to(U, (F, 3)); N = np.broadcast_to(N, (F, 3)); X = np.cross(U, N) * m; c = many(c, F)
-    L = lambda q: c + X * many(q, F)[:, :1] + U * many(q, F)[:, 1:2] + N * many(q, F)[:, 2:]
-    hand(p, who, side, L((wx, wy, wz)), pole); palm(p, who, side, -X * np.sqrt(1 - incl ** 2) + U * incl + N * .10, N)
-    for d, a in zip(("Index", "Middle", "Ring", "Little"), curls): knuckles(p, who, side, d, a)
-    i, j, k = [bone(who, side, "Thumb", f) for f in FINGERS["Thumb"][1:]]; aim_bone(p, i, j, L(thumb[0])); aim_bone(p, j, k, L(thumb[1])); aim_bone(p, k, None, L(thumb[2]))
-    for b_, g_ in zip((j, k), roll):
-        h = [x for x in range(who.b.n) if who.b.par[x] == b_]; ax = p.P[:, h[0]] - p.P[:, b_] if h else p.P[:, b_] - p.P[:, who.b.par[b_]]; p.turn(b_, qaxis_v(ax, np.full(F, np.radians(g_ * m))))
-def in_hand(p, c, face, side="R", who=ELLA, pole=None, thumb=THUMB):
+AGARRE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "agarre.json")))   # resolver_agarre.py
+def grip(p, who, side, c, U, N, pole, como="leer", pulgar=None):
+    """mano cerrada sobre el teléfono, resuelta por resolver_agarre.py. `pulgar`: {pose: peso por cuadro} para que baje a tocar la pantalla."""
+    A = AGARRE[como]; F = len(p.t); m = 1 if side == "R" else -1; U = np.broadcast_to(U, (F, 3)); N = np.broadcast_to(N, (F, 3)); X = np.cross(U, N) * m; c = many(c, F); k = lambda q: X * q[0] + U * q[1] + N * q[2]
+    hand(p, who, side, c + k(A["wrist"]), pole); palm(p, who, side, k(A["fingers"]), N)
+    for f, q in A["bends"].items(): finger(p, who, side, f, q[:3], q[3])
+    T = {n: np.array(q) for n, q in A["thumb"].items()}; q = np.repeat(T["rest"][None], F, 0)
+    for n, w in (pulgar or {}).items(): q = q * (1 - w)[:, None] + T[n] * w[:, None]
+    thumb(p, who, side, q)
+def in_hand(p, c, face, side="R", who=ELLA, pole=None, pulgar=None):
     """teléfono en la mano, con la pantalla hacia `face`; si el brazo no llega, el teléfono se acerca -> (c, U, N)."""
-    F = len(p.t); U, N = axes(many(face, F)); m = 1 if side == "R" else -1; X = np.cross(U, N); c = many(c, F); a = who.arm[side]; b = who.b
+    F = len(p.t); U, N = axes(many(face, F)); m = 1 if side == "R" else -1; X = np.cross(U, N); c = many(c, F); a = who.arm[side]; b = who.b; W = AGARRE["leer"]["wrist"]
     reach = sum(np.linalg.norm(b.P0[a[i + 1]] - b.P0[a[i]]) for i in (0, 1)) * .965; h = p.P[:, a[0]]
-    for _ in range(6): d = c + X * m * .070 - U * .110 - N * .037 - h; n = np.linalg.norm(d, axis=1); k = n.argmax(); c = c - d[k:k + 1] * max(0, 1 - reach / n[k])   # el cuadro en que el hombro queda más lejos manda
-    grip(p, who, side, c, U, N, -U + X * m * .55 - N * .1 if pole is None else pole, thumb=thumb); return c, U, N
+    for _ in range(6): d = c + X * m * W[0] + U * W[1] + N * W[2] - h; n = np.linalg.norm(d, axis=1); k = n.argmax(); c = c - d[k:k + 1] * max(0, 1 - reach / n[k])   # el cuadro en que el hombro queda más lejos manda
+    grip(p, who, side, c, U, N, -U + X * m * .55 - N * .1 if pole is None else pole, pulgar=pulgar); return c, U, N
 def to_ear(p, side="R", who=ELLA):
     f = p.forward(who.head); h = p.P[:, who.head]; l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); u = np.cross(f, l); s = l * (-1 if side == "R" else 1); U, N = axes(-s * .96 + f * .24, u * .86 - f * .50)
     front = qr(p.yawq, np.broadcast_to([0, 0, 1.], f.shape)); out = np.cross(np.broadcast_to(UP, f.shape), front) * (-1 if side == "R" else 1)   # el codo sale del cuerpo, no de la cabeza
-    c = h + u * .028 + f * .050 + s * .090; grip(p, who, side, c, U, N, out * .55 + front * .75 + v(0, -1.0, 0), incl=.80, wx=.050, wy=-.098, thumb=((.047, -.036, .000), (.043, -.010, .006), (.036, .012, .0075))); return c, U, N
+    c = h + u * .028 + f * .050 + s * .084; grip(p, who, side, c, U, N, out * .55 + front * .75 + v(0, -1.0, 0), "oido"); return c, U, N
+def hold(p, who, side, at, fingers, normal, pole, w=1.0, g=56, radius=.017, index=None):
+    """empuña algo cilíndrico (culata, guardamano, linterna) que pasa por `at`: los dedos salen hacia `fingers`, la palma mira a `normal`
+    y se cierran alrededor; el pulgar da la vuelta por el otro lado. `index`: dedo índice estirado junto al gatillo."""
+    F = len(p.t); n = unit(many(normal, F)); f = unit(many(fingers, F)); f = unit(f - n * (f * n).sum(-1, keepdims=True)); w_ = np.broadcast_to(np.asarray(w, float), (F,))
+    hand(p, who, side, many(at, F) - f * .088 - n * (.012 + radius), pole, w_); palm(p, who, side, f, n, w_); curl(p, who, side, g, w=w_, spread=.4)
+    if index is not None: finger(p, who, side, "Index", index, 2., w_)
+    thumb(p, who, side, (22, -14, 26, 18, 30), w_)
 def pose_of(c, U, N): return c, frame(np.cross(U, N), U)   # posición y giro de un objeto cuya cara mira a N
 def along(direction, up=UP):
     """giro de un arma o linterna cuyo +Z va por `direction`."""
