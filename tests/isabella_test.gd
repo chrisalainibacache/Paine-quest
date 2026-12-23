@@ -1,7 +1,10 @@
 extends SceneTree
 ## La Isabella que se juega es la nueva y sus manos se mueven como manos: revisa cada movimiento de cony_animations.res en su cuerpo,
+## que con cada arma la derecha esté en la empuñadura, el índice en el gatillo y la izquierda sujetando (la madera en las armas largas),
 ## y que ninguna escena del juego cargue todavía el modelo anterior.
 ## Uso: godot --headless --path . -s res://tests/isabella_test.gd
+const HOLD := preload("res://actors/player/weapon_hold.gd")
+const WEAPONS: PackedStringArray = ["pistol", "mauser", "shotgun", "assault_rifle", "sniper_rifle", "grenade_launcher", "bazooka"]
 const LIBRARY := "res://actors/player/cony_animations.res"
 const OLD_MODEL := "characters/cony/cony.glb"
 const FINGERS := {"Thumb": ["Metacarpal", "Proximal"], "Index": ["Proximal", "Intermediate"], "Middle": ["Proximal", "Intermediate"], "Ring": ["Proximal", "Intermediate"], "Little": ["Proximal", "Intermediate"]}
@@ -25,10 +28,70 @@ func _run() -> void:
     var library := load(LIBRARY) as AnimationLibrary
     for clip in library.get_animation_list():
         _check_clip(clip, library.get_animation(clip), skeleton)
+    for id in WEAPONS:
+        await _check_weapon(player, skeleton, id)
     _expect(_users_of_old(["res://actors", "res://levels", "res://ui", "res://core", "res://game"]).is_empty(), "nadie en el juego carga a la Isabella anterior")
     print("%d movimientos revisados" % library.get_animation_list().size())
     print("RESULTADO: %s (%d fallas)" % ["OK" if _failures == 0 else "FALLA", _failures])
     quit(1 if _failures > 0 else 0)
+
+
+## Apunta, dispara y recarga con el arma, y mide las manos sobre el esqueleto ya resuelto.
+func _check_weapon(player: Player, skeleton: Skeleton3D, id: String) -> void:
+    var item := load("res://data/items/%s.tres" % id) as ItemData
+    var weapon := item.weapon
+    GameState.inventory.clear()
+    GameState.inventory.add(item)
+    GameState.equip(item)
+    var combat := player.combat
+    combat.set_physics_process(false)
+    combat.sync_from_state()
+    combat.aiming = true
+    combat.held.visible = true
+    for clip: String in ["Pistol_Aim_Neutral", "Pistol_Aim_Up", "Pistol_Aim_Down"]:
+        player.anim.play("cony/" + clip, 0.0)
+        for i in 40:
+            await process_frame
+        var first: Array = (await _measure(skeleton, combat, weapon))
+        _expect(first[0] < 0.045, "%s, %s: la izquierda sujeta el arma (%.1f cm)" % [id, clip, first[0] * 100.0])
+        _expect(first[1] < 0.02, "%s, %s: la derecha en la empuñadura (%.1f cm)" % [id, clip, first[1] * 100.0])
+        if weapon.trigger != Vector3.ZERO:
+            _expect(first[2] < 0.03, "%s, %s: el índice en el gatillo (%.1f cm)" % [id, clip, first[2] * 100.0])
+        if weapon.butt != Vector3.ZERO:
+            _expect(first[3] < 0.09, "%s, %s: el arma apoyada en el hombro (%.1f cm)" % [id, clip, first[3] * 100.0])
+        for i in 40:
+            await process_frame
+        var later: Array = (await _measure(skeleton, combat, weapon))
+        _expect(first[4].distance_to(later[4]) < 0.02, "%s, %s: las manos quietas al seguir apuntando (%.1f cm)" % [id, clip, first[4].distance_to(later[4]) * 100.0])
+    if weapon.butt != Vector3.ZERO:   # recarga: sale de la madera, y al terminar vuelve
+        combat.reloading = true
+        combat._reload_timer = weapon.reload_time * 0.8
+        for i in 40:
+            await process_frame
+        _expect((await _measure(skeleton, combat, weapon))[0] > 0.15, id + ": al recargar la izquierda va por munición")
+        combat._reload_timer = 0.0
+        combat.reloading = false
+        for i in 40:
+            await process_frame
+        _expect((await _measure(skeleton, combat, weapon))[0] < 0.045, id + ": después de recargar vuelve a sujetar")
+    combat.aiming = false
+    combat.held.visible = false
+    player.anim.play("cony/Idle", 0.0)
+    for i in 10:
+        await process_frame
+
+
+## [izquierda al punto de apoyo, derecha a la empuñadura, yema al gatillo, culata al hombro, muñeca izquierda], en metros.
+## Se mide al terminar los modificadores: fuera de ese momento Godot devuelve la pose de la animación sola.
+func _measure(skeleton: Skeleton3D, combat: PlayerCombat, weapon: WeaponData) -> Array:
+    await skeleton.skeleton_updated
+    var at := func(bone: String) -> Transform3D: return skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone))
+    var grip := (combat.held.get_node("Grip") as Node3D).global_transform
+    var left: Transform3D = at.call("LeftHand")
+    var right: Transform3D = at.call("RightHand")
+    var tip: Transform3D = at.call("Bip01 R Finger12")
+    return [(left * (HOLD.PALM_LEFT[weapon.support_kind] as Vector3)).distance_to(grip * weapon.support), (right * HOLD.PALM_RIGHT).distance_to(grip * weapon.handle),
+            (tip * Vector3(0.014, 0.0, 0.0)).distance_to(grip * weapon.trigger), (at.call("RightUpperArm") as Transform3D).origin.distance_to(grip * weapon.butt), left.origin]
 
 
 func _expect(ok: bool, text: String) -> void:

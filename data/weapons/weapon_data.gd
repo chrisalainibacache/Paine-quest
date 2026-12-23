@@ -46,8 +46,6 @@ extends Resource
 @export var held_scene: PackedScene
 @export var held_model: PackedScene
 ## Boca del cañón respecto de la empuñadura.
-## Cuánto se corre el arma en la mano (x hacia el pulgar, y hacia los dedos) para que la empuñadura caiga en la palma.
-@export var grip_offset := Vector3.ZERO
 @export var muzzle_offset: Vector3 = Vector3(0, 0.05, 0.4)
 @export var flash_scale: float = 1.0
 ## Sonido del disparo (ver systems/sfx.gd).
@@ -55,6 +53,21 @@ extends Resource
 ## Clase del impacto en carne: "pistol" (seco y corto), "light" (subfusil/fusil, rápido) o "heavy" (escopeta, grave).
 ## Suenan hit_<clase>_N (cuerpo) y head_<clase>_N (cabeza); ver tools/audio/build_impacts.py.
 @export_enum("pistol", "light", "heavy") var impact: String = "pistol"
+
+@export_group("Manos")
+## Puntos del arma, en el espacio de la empuñadura (z hacia el cañón, y hacia arriba); los usa actors/player/weapon_hold.gd.
+## Centro de la empuñadura: ahí cierra la mano derecha.
+@export var handle := Vector3.ZERO
+## El gatillo: ahí llega la yema del índice (cero = no tiene).
+@export var trigger := Vector3.ZERO
+## Lo que se apoya en el hombro derecho (cero = se apunta con los brazos estirados).
+@export var butt := Vector3.ZERO
+## Dónde sujeta la mano izquierda.
+@export var support := Vector3.ZERO
+## Cómo sujeta: «forend» (la madera, por abajo), «vertical» (empuñadura o cargador parado) o «cup» (envuelve el puño derecho).
+@export_enum("forend", "vertical", "cup") var support_kind: String = "cup"
+## Por dónde entra la munición (armas largas).
+@export var port := Vector3.ZERO
 
 @export_group("Culatazo")
 ## Fuerza del retroceso visible en Isabella (1 = pistola media; ver actors/player/recoil_kick.gd).

@@ -59,10 +59,10 @@ func _run() -> void:
             player.health = BODY[k][2]
             player._speed = 1.0 if BODY[k][0] in ["Walk", "Jog"] else 0.0
             _pose(BODY[k][0], BODY[k][1])
-            await _shot("%02d_%s_%d" % [k, BODY[k][0], BODY[k][2]], 50.0, false)
-            await _shot("%02d_%s_%d_atras" % [k, BODY[k][0], BODY[k][2]], 230.0, false)
+            await _shot("%02d_%s_%d" % [k, BODY[k][0], BODY[k][2]], 50.0, "")
+            await _shot("%02d_%s_%d_atras" % [k, BODY[k][0], BODY[k][2]], 230.0, "")
     else:
-        for id in WEAPONS:
+        for id in WEAPONS if args.size() < 4 else args[3].split(","):
             var item := load("res://data/items/%s.tres" % id) as ItemData
             GameState.inventory.clear()
             GameState.inventory.add(item)
@@ -72,11 +72,19 @@ func _run() -> void:
             await process_frame
             player.combat.held.visible = true
             _pose("Pistol_Aim_Neutral", 0.3)
-            await _shot(id + "_1_apunta", 50.0, false)
-            await _shot(id + "_2_mano", 100.0, true)
-            await _shot(id + "_3_mano", 240.0, true)
-            _pose("Pistol_Reload", 0.9)
-            await _shot(id + "_4_recarga", 50.0, false)
+            await _shot(id + "_1_derecha", 115.0, "")
+            await _shot(id + "_2_izquierda", -65.0, "")
+            await _shot(id + "_3_mano_d", 105.0, "RightHand")
+            await _shot(id + "_4_mano_i", -90.0, "LeftHand")
+            await _shot(id + "_7_mano_d_izq", -80.0, "RightHand", 0.8)
+            await _shot(id + "_8_mano_i_der", 100.0, "LeftHand", 0.8)
+            await _shot(id + "_5_frente", 20.0, "RightHand", 1.5)
+            player.combat.reloading = true
+            _pose("Pistol_Reload", 0.5)
+            for t: float in [0.2, 0.46]:
+                player.combat._reload_timer = item.weapon.reload_time * (1.0 - t)
+                await _shot("%s_6_recarga_%02d" % [id, int(t * 100)], 40.0, "")
+            player.combat.reloading = false
     quit()
 
 
@@ -86,14 +94,14 @@ func _pose(clip: String, at: float) -> void:
     player.anim.pause()
 
 
-func _shot(file: String, yaw: float, hand: bool) -> void:
+func _shot(file: String, yaw: float, hand: String, away := 1.1) -> void:
     player.model.rotation_degrees.y = yaw
     await create_timer(0.25).timeout
-    if hand:
+    if hand != "":
         var skeleton := player.model.find_child("GeneralSkeleton", true, false) as Skeleton3D
-        var at := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("RightHand")).origin
+        var at := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(hand)).origin
         cam.fov = 20.0
-        cam.global_position = at + Vector3(0.0, 0.18, 1.1)
+        cam.global_position = at + Vector3(0.0, 0.10, away)
         cam.look_at(at)
     else:
         cam.fov = 24.0
