@@ -11,25 +11,27 @@ k.shell(-4.5, 4.5, -4.0, 4.0, H, floor="concrete_floor", wall="concrete_wall",
         ceiling="concrete_wall", wainscot="tiles_wall", walls={"E": "old_bricks_wall"})
 # Planta en U: dos brazos técnicos y un tablero central protegido.
 # Tablero de señales, transformadores y canaletas.
-k.block("PowerBoard", "Electrical", (0.0, 1.5, -3.75), (2.4, 2.2, 0.18), "metal")
+k.block("PowerBoard", "Electrical", (0.0, 1.5, -3.91), (2.4, 2.2, 0.18), "metal")
 for index, x in enumerate((-0.85, 0.0, 0.85)):
-    k.block("FuseSlot%d" % index, "Electrical", (x, 1.6, -3.62), (0.42, 0.62, 0.08), "rust", solid=False)
-    k.block("FuseLabel%d" % index, "Electrical", (x, 2.05, -3.62), (0.38, 0.08, 0.04), "wood", solid=False)
-k.block("MainSwitch", "Electrical", (1.65, 1.0, -3.65), (0.42, 0.85, 0.16), "iron_green")
+    k.block("FuseSlot%d" % index, "Electrical", (x, 1.6, -3.78), (0.42, 0.62, 0.08), "rust", solid=False)
+    k.block("FuseLabel%d" % index, "Electrical", (x, 2.05, -3.80), (0.38, 0.08, 0.04), "wood", solid=False)
+k.block("MainSwitch", "Electrical", (1.65, 1.3, -3.90), (0.42, 0.85, 0.16), "iron_green")
 k.block("Transformer", "Electrical", (-2.8, 0.9, -2.4), (1.0, 1.8, 1.0), "rust")
 k.block("TransformerTop", "Electrical", (-2.8, 1.85, -2.4), (1.1, 0.08, 1.1), "metal", solid=False)
-for index, z in enumerate((-1.8, -1.2, -0.6, 0.0, 0.6, 1.2)):
-    k.block("CableTray%d" % index, "Electrical", (-3.9, 2.45, z), (0.08, 0.08, 0.5), "metal", solid=False)
-# Rejillas de ventilación y soportes de tubería.
-for index, x in enumerate((-2.8, -1.4, 0.0, 1.4, 2.8)):
-    k.block("VentFrame%d" % index, "Architecture", (x, 2.55, 3.75), (0.7, 0.12, 0.12), "rust", solid=False)
+# Canaleta de cables: sale del tablero y baja al transformador, pegada al muro.
+k.block("CableTrayWall", "Electrical", (-2.0, 2.35, -3.95), (1.7, 0.1, 0.1), "metal", solid=False)
+k.block("CableTrayDrop", "Electrical", (-2.8, 2.12, -3.95), (0.1, 0.46, 0.1), "metal", solid=False)
+k.block("CableTrayOut", "Electrical", (-2.8, 1.93, -3.4), (0.1, 0.1, 1.1), "metal", solid=False)
+k.decal("TransformerHand", "blood_handprint", (-2.295, 1.25, -2.2), 0.3, "+x", rot=0.3)   # la mano que nombra el texto
+# Dos rejillas de ventilación en el muro sur, sobre los estantes.
+for index, x in enumerate((-2.6, 2.6)):
+    k.block("VentFrame%d" % index, "Architecture", (x, 2.55, 3.98), (0.8, 0.5, 0.04), "rust", solid=False)
     for slat in range(4):
-        k.block("VentSlat%d_%d" % (index, slat), "Architecture",
-                (x, 2.35 + slat * 0.1, 3.7), (0.58, 0.035, 0.05), "metal", solid=False)
+        k.block("VentSlat%d_%d" % (index, slat), "Architecture", (x, 2.37 + slat * 0.12, 3.95), (0.68, 0.05, 0.04), "metal", solid=False)
 # Puertas de la ala de máquinas.
-k.door_frame("ToOffice", 0.0, 3.85, "x", width=1.1, wall_side=-1, sign="OFICINA")
-k.door_frame("ToSouth", 4.35, 1.0, "z", width=1.1, wall_side=-1, sign="ANDÉN SUR")
-k.door_frame("ToCorridor", -4.35, -0.1, "z", width=1.1, wall_side=1, panel="metal", sign="SERVICIO")
+k.door_frame("ToOffice", 0.0, 4.0, "x", width=1.1, wall_side=-1, sign="OFICINA")
+k.door_frame("ToSouth", 4.5, 1.0, "z", width=1.1, wall_side=-1, sign="ANDÉN SUR")
+k.door_frame("ToCorridor", -4.5, -0.1, "z", width=1.1, wall_side=1, panel="metal", sign="SERVICIO")
 k.door("door_maquinas_oficina", (0.0, 0, 3.6), "res://levels/station/oficina_jefe.tscn", "from_machine_room", prompt="VOLVER")
 k.door("door_maquinas_sur", (4.1, 0, 1.0), "res://levels/station/south_platform.tscn", "from_machine_room")
 k.door("door_maquinas_pasillo", (-4.1, 0, -0.1), "res://levels/station/service_corridor.tscn", "from_machine_room",
@@ -42,23 +44,18 @@ k.examine("FuseBoard", (0.0, 0, -3.25), ["El tablero de señales. Fusibles negro
 k.examine("Transformer", (-2.0, 0, -2.4), ["Un transformador. La carcasa está tibia.", "Alguien se apoyó aquí hace poco. Hay una mano de sangre."])
 k.container("MachineCache", (-2.8, 0, -1.6), "station_machine_cache", kind="toolbox", face="+z",
             item_ids=("ammo_9mm", "ammo_rifle"), counts=(10, 15), reach=1.3)
-# Pasada oficial de detalle de taller, con espacio libre para el tablero y las puertas.
-detail.dress(k, -4.2, 4.2, -3.7, 3.7, H, theme="workshop", seed=502, windows=False,
-             avoid=[(0.0, -3.25, 1.4), (-2.8, -2.4, 1.2), (0.0, 3.6, 0.9),
-                    (4.1, 1.0, 0.9), (-4.1, -0.1, 0.9), (1.65, -3.3, 0.8),
-                    # huecos de los props propios (a escala 1,0), para que el relleno no se les encime
-                    (-3.4, 2.8, 0.5), (-1.7, 3.2, 0.3), (2.8, 2.8, 0.5), (3.1, -1.9, 0.5), (-4.0, -3.4, 0.3)])
-own_props = [
-    ("Workbench", "workbench", (-3.4, 0.0, 2.8)), ("ShelfA", "shelf_unit", (-1.7, 0.0, 3.35)),
-    ("ShelfB", "shelf_unit", (2.8, 0.0, 2.8)), ("OilBarrel", "oil_barrel", (-3.7, 0.0, -1.8)),
-    ("CableDrum", "cable_drum", (-4.0, 0.0, -3.4)), ("Tire", "tire", (-3.4, 0.0, -1.0)),
-    ("Ladder", "ladder", (3.6, 0.0, -2.8)), ("CrateA", "crate", (3.1, 0.0, -1.9)),
-    ("CrateB", "crate", (3.1, 0.9, -1.9)),
-    ("LampA", "hanging_lamp", (-1.8, 2.7, 0.5)), ("LampB", "hanging_lamp", (1.8, 2.7, 0.5)),
-    ("Extinguisher", "extinguisher", (4.0, 0.0, -2.8)),
-    ]
-for prop_name, scene_name, prop_pos in own_props:
-    k.prop(prop_name, "Props", scene_name, prop_pos)
+# Muebles de taller, a tamaño real, de espaldas al muro y mirando a la sala.
+detail.dress(k, -4.5, 4.5, -4.0, 4.0, H, theme="workshop", seed=502, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "Workbench", "Props", "workbench", "-z", -3.2, wainscot=0.04)
+detail.against(k, "ShelfA", "Props", "shelf_unit", "-z", -1.6, wainscot=0.04)
+detail.against(k, "ShelfB", "Props", "shelf_unit", "-z", 2.4, wainscot=0.04)
+detail.against(k, "ShelfC", "Props", "shelf_unit", "-z", 3.65, wainscot=0.04)
+detail.against(k, "Ladder", "Props", "ladder", "-x", -0.6)
+detail.against(k, "Extinguisher", "Props", "extinguisher", "-x", 2.0, y=0.1, wainscot=0.04)
+detail.against(k, "CableDrum", "Props", "cable_drum", "-x", -3.2, wainscot=0.04)
+k.prop("OilBarrel", "Props", "oil_barrel", (-4.05, 0, -3.5))
+k.prop("LampA", "Props", "hanging_lamp", (-1.8, H, 0.5))
+k.prop("LampB", "Props", "hanging_lamp", (1.8, H, 0.5))
 camera_specs = [
     ("Board", (0.0, 1.5, -2.8), (6.0, 3.0, 5.5), (0.5, 3.0, 2.8), (0.0, 0.5, -3.4)),
     ("West", (-3.0, 1.5, 0.0), (5.5, 3.0, 5.5), (0.0, 3.0, 3.0), (-3.2, 0.5, -0.2)),

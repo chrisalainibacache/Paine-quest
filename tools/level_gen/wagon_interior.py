@@ -45,14 +45,15 @@ k.decal("Footprints", "blood_footprints", (-3.6, 0.014, 0.0), (1.6, 0.7), "up")
 k.door("ToDerailed", (-6.6, 0, 0.0), T % "derailed_train", "from_wagon", prompt="SALIR", reach=1.2)
 k.door("ToConvoy", (6.6, 0, 0.0), T % "convoy_side", "from_wagon", prompt="SALIR", reach=1.2)
 # La llave del maquinista (la única llave del capítulo: abre el galpón de carga) va en el estuche del conductor, sin candado.
-k.reserve((-3.3, 0.45, -1.1))   # aquí estaba el candado de código: el relleno no cambia
-k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico bajo el asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave galpón de carga»."], reach=1.2)
-k.container("ToolCase", (-3.3, 0.5, -0.85), "cap2_tool_case", kind="toolbox", item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1), reach=1.3)
+# Asiento abatible del conductor en el hueco de los asientos arrancados; el estuche va en el piso, delante, a la vista de la cámara (antes flotaba a medio metro).
+k.prop("ConductorSeat", "Seats", "conductor_seat", (-3.3, 0, Z0 + 0.01))
+k.examine("ToolCaseLook", (-3.3, 0, -0.5), ["Un estuche metálico junto al asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave galpón de carga»."], reach=1.2)
+k.container("ToolCase", (-3.3, 0.0, -0.62), "cap2_tool_case", kind="toolbox", face="+z", h=0.26, item_ids=("engineer_key", "ammo_shells", "handroll"), counts=(1, 12, 1), reach=1.3)
 # Arma nueva del capítulo: el Mauser del sargento Rojas (milicia), sobre el portaequipaje encima de su asiento (él sigue sentado, moribundo).
 k.pickup("CarabinerosMauser", (-4.5, 2.05, 1.45), "mauser", rot=(0, 0.7, 0), sets_flag="found:mauser")
 with k.untracked():
     k.pickup("MauserAmmo", (-4.2, 0.0, 0.55), "ammo_9mm", 20, rot=(0, 0.3, 0))
-k.note("ConductorLog", (-2.9, 0.5, -0.55), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.7, reach=1.3, kind="form")
+k.note("ConductorLog", (-3.3, 0.545, -1.36), "conductor_log", paper_rot=(0, 1.2, 0), paper_scale=0.7, reach=1.3, kind="form")
 k.examine("Seat15", (3.3, 0, -0.55), ["Asiento 15. En el suelo, una venda tiesa de sangre seca."], reach=1.0)   # F2
 k.examine("Window", (1.1, 0, 0.5), ["Por la ventana rota se ve la locomotora volcada.", "Afuera, algo se mueve entre los vagones. Se agacha cuando miro."], reach=1.0)
 # Infectados.
@@ -94,7 +95,7 @@ k.camera("East", (4.7, 1.25, 0.0), (4.6, 2.5, 2.7), (6.6, 2.2, 1.05), (1.8, 0.5,
 k.spawn("from_derailed", (-6.2, 0.05, 0.0), (1, 0))
 k.spawn("from_convoy", (6.2, 0.05, 0.0), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (-3.3, 0, -0.3), ['Leo: El estuche del conductor, bajo el asiento.', 'Leo: Ahí está la llave del galpón de carga.'], hide_if=_BURST, hide_item='engineer_key')
+k.leo_hint('LeoKey', (-3.3, 0, -0.3), ['Leo: El estuche del conductor, junto a su asiento.', 'Leo: Ahí está la llave del galpón de carga.'], hide_if=_BURST, hide_item='engineer_key')
 k.leo_hint('LeoMauser', (-4.2, 0, 0.6), ['Leo: El sargento dejó su arma arriba, en el portaequipaje.', 'Leo: El sargento dejó su arma arriba. Pega fuerte.'], hide_if='found:mauser')
 k.leo_hint('LeoExit', (6.0, 0, 0.0), ['Leo: Ya la tienes. Salgamos por el otro lado.', 'Leo: Ya la tienes. Salgamos por el otro extremo.'], show_item='engineer_key', hide_if='unlocked:shed_gate')
 k.save(REPO + "/levels/tracks/wagon_interior.tscn")

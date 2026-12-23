@@ -27,13 +27,13 @@ FLOOR_DECALS = []
 CLEAR = 1.4     # franja central libre (|z| < CLEAR)
 
 
-def wall_window(k, name, x, z, wall, width=1.3, y=2.2, height=1.0):
+def wall_window(k, name, x, z, wall, width=1.3, y=2.2, height=1.0, glass="window_night"):
     """Ventana de noche con reja pegada al muro. (x, z) = punto del plano del muro; wall = hacia dónde mira ('+z', '-z', '+x', '-x')."""
     along_x = wall[1] == "z"
     s = 1.0 if wall[0] == "+" else -1.0
     at = lambda l, yy, d: (x + l, yy, z + d * s) if along_x else (x + d * s, yy, z + l)
     size = lambda l, h, d: (l, h, d) if along_x else (d, h, l)
-    k.mesh(name, "Detail", size(width, height, 0.03), k.s.res("res://levels/kit/materials/window_night.tres", "Material"), at(0, y, 0.02))
+    k.mesh(name, "Detail", size(width, height, 0.03), k.s.res("res://levels/kit/materials/%s.tres" % glass, "Material"), at(0, y, 0.02))
     k.block(name + "Sill", "Detail", at(0, y - height / 2 - 0.04, 0.08), size(width + 0.2, 0.08, 0.16), "wood", solid=False)
     k.block(name + "Lintel", "Detail", at(0, y + height / 2 + 0.05, 0.05), size(width + 0.2, 0.1, 0.1), "wood", solid=False)
     for tag, l in (("L", -width / 2 - 0.04), ("R", width / 2 + 0.04)):
@@ -43,7 +43,25 @@ def wall_window(k, name, x, z, wall, width=1.3, y=2.2, height=1.0):
         k.block("%sBar%d" % (name, j), "Detail", at(-width / 2 + width * (j + 0.5) / n, y, 0.06), size(0.03, height, 0.03), "metal", solid=False)
 
 
-def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0, windows=True, outdoor=False, furniture=True, extinguisher=True):
+# Fondo de cada mueble desde su origen hasta la espalda (m): con esto queda pegado al muro, ni metido ni a medio camino.
+BACK = {"shelf_unit": 0.23, "workbench": 0.375, "filing_cabinet": 0.3, "office_desk": 0.375, "locker_row": 0.25, "crate": 0.45, "oil_barrel": 0.31,
+        "notice_board": 0.025, "travel_poster": 0.02, "extinguisher": 0.045, "wall_clock": 0.025, "washbasin": 0.22, "toilet": 0.34, "mirror": 0.0,
+        "mirror_broken": 0.0, "wall_pipe": 0.0, "drain_pump": 0.3, "fuel_tank": 0.65, "lever_frame": 0.3, "conductor_seat": 0.0, "mop_bucket": 0.21,
+        "sack_pallet": 0.5, "cable_drum": 0.33, "track_diagram": 0.03, "plant_pot": 0.27, "cot": 0.43, "park_bench": 0.27, "vending_machine": 0.35, "ladder": 0.03}
+FACE = {"+z": 0.0, "-z": math.pi, "+x": math.pi / 2, "-x": -math.pi / 2}
+
+
+def against(k, name, group, scene, wall, along, y=0.0, plane=None, wainscot=0.0):
+    """Pone un mueble de espaldas a un muro, a tamaño real y mirando a la sala. wall = hacia dónde mira ('+z' = muro norte, '-z' = sur,
+    '+x' = oeste, '-x' = este); along = coordenada a lo largo del muro; plane = plano del muro si la sala no usa shell()."""
+    if plane is None:
+        x0, x1, z0, z1 = k.bounds
+        plane = {"+z": z0, "-z": z1, "+x": x0, "-x": x1}[wall]
+    at = plane + (1 if wall[0] == "+" else -1) * (BACK[scene] + wainscot + 0.002)
+    k.prop(name, group, scene, (along, y, at) if wall[1] == "z" else (at, y, along), rot=(0, FACE[wall] + (math.pi if scene == "ladder" else 0.0), 0))   # la escalera apoya la punta en el muro
+
+
+def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(), doors_z=(0.0,), avoid_rects=(), extra=0, base_y=0.0, windows=True, outdoor=False, furniture=True, extinguisher=True, dado=True):
     rnd = random.Random(seed)
     avoid = list(avoid) + [(x, z, 0.9) for x, z in getattr(k, "_occupied", [])]   # spawns, puertas y objetos interactivos ya colocados
     sx, sz = sq
@@ -55,7 +73,7 @@ def dress(k, x0, x1, z0, z1, h, theme="workshop", seed=1, sq=(1.0, 1.0), avoid=(
     ok = lambda x, z, r=0.9: not inrect(x, z, 0.5) and all(math.hypot(x - ax, z - az) > r + ar for ax, az, ar in avoid) and all(abs(z - dz) > 1.3 or (x0 + 1.2 < x < x1 - 1.2) for dz in doors_z)
 
     # --- Estructura de muros: zócalo, moldura, pilastras y rodapié (N y S) ---
-    for tag, zw, face in (("N", z0 + 0.03, 1.0), ("S", z1 - 0.03, -1.0)):
+    for tag, zw, face in (("N", z0 + 0.03, 1.0), ("S", z1 - 0.03, -1.0)) if dado else ():
         k.block("DadoMid" + tag, "Detail", P(cx, 0.55, zw), (W - 0.1, 1.1, 0.05), T["dado"], solid=False)
         k.block("DadoCap" + tag, "Detail", P(cx, 1.12, zw + 0.02 * face), (W - 0.1, 0.06, 0.09), "wood", solid=False)
         k.block("Base" + tag, "Detail", P(cx, 0.07, zw + 0.02 * face), (W - 0.1, 0.14, 0.09), "concrete_wall", solid=False)

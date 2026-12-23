@@ -40,10 +40,9 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="38_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="39_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="40_infected_fir"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="41_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="42_olive"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="43_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="44_supply_track"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="41_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="42_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="43_supply_track"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -423,7 +422,7 @@ light_energy = 1.5
 omni_range = 7.0
 
 [node name="TunnelFlames" parent="Interactables/TunnelFire" instance=ExtResource("11_fire")]
-position = Vector3(15, 0, 0)
+position = Vector3(10.7, 0, 0)
 
 [node name="TunnelMouthBlock" type="StaticBody3D" parent="."]
 position = Vector3(-8.75, 1.5, 0)
@@ -545,7 +544,7 @@ surface = ExtResource("7_old_bricks_w")
 solid = false
 
 [node name="EastMouthBar0" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, -1.4)
+position = Vector3(8.2, 0.835, -1.4)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -553,7 +552,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar1" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, -1)
+position = Vector3(8.2, 0.835, -1)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -561,7 +560,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar2" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, -0.6)
+position = Vector3(8.2, 0.835, -0.6)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -569,7 +568,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar3" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, -0.2)
+position = Vector3(8.2, 0.835, -0.2)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -577,7 +576,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar4" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, 0.2)
+position = Vector3(8.2, 0.835, 0.2)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -585,7 +584,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar5" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, 0.6)
+position = Vector3(8.2, 0.835, 0.6)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -593,7 +592,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar6" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, 1)
+position = Vector3(8.2, 0.835, 1)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -601,7 +600,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthBar7" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.2, 1.05, 1.4)
+position = Vector3(8.2, 0.835, 1.4)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.05, 1.9, 0.05)
@@ -609,7 +608,7 @@ surface = ExtResource("13_rust")
 solid = false
 
 [node name="EastMouthRail0" type="StaticBody3D" parent="Interactables"]
-position = Vector3(8.1625, 0.65, 0)
+position = Vector3(7.9585, 0.4, 0)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 0.06, 3.1)
@@ -617,7 +616,7 @@ surface = ExtResource("6_metal")
 solid = false
 
 [node name="EastMouthRail1" type="StaticBody3D" parent="Interactables"]
-position = Vector3(7.9375, 1.55, 0)
+position = Vector3(8.4502, 1.3, 0)
 rotation = Vector3(0, 0, -0.5)
 script = ExtResource("2_kit_block")
 size = Vector3(0.06, 0.06, 3.1)
@@ -1044,26 +1043,14 @@ position = Vector3(-3.4, 0.05, -0.1)
 rotation = Vector3(0, -2.18, 0)
 data = ExtResource("40_infected_fir")
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(0.2, 0.21, -1.9)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("41_canvas")
-solid = false
-rotation = Vector3(0, 1.97, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(0.2, 0.44, -1.9)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("42_olive")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("41_bag_mochila")]
+position = Vector3(0.2, 0, -1.9)
 rotation = Vector3(0, 1.97, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(0.2, 0, -1.9)
-script = ExtResource("43_container")
-puzzle = ExtResource("44_supply_track")
+script = ExtResource("42_container")
+puzzle = ExtResource("43_supply_track")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3
