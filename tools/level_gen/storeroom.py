@@ -98,7 +98,7 @@ k.spawn("from_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_service_corridor", (-2.7, 0.05, 1.6), (1, 0))
 k.spawn("from_south_platform", (2.2, 0.05, 0.6), (-1, 0))   # a ~1 m del pestillo (antes 1,8 m); libre del cajón, la mesa y el cajón de cajas
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoKey', (2.4, 0, 1.95), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: La llave está en la mesa de Raúl. Huele a su tabaco.', 'Leo: El cajón de la mesa. Y habla con el del rincón: respira.'], hide_item='gate_key', hide_if='unlocked:gate_south')
+k.leo_hint('LeoKey', (2.4, 0, 1.95), ['Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.', 'Leo: La llave está en la mesa de Raúl. Huele a su tabaco.', 'Leo: Abre el cajón de la mesa de Raúl. Ahí está la llave de la reja.'], hide_item='gate_key', hide_if='unlocked:gate_south')
 # Bodega: estantes, barril, carrete y escalera, cada uno contra su muro.
 detail.dress(k, -3.5, 3.5, -3.0, 3.0, H, theme="storage", seed=506, windows=False, furniture=False, extinguisher=False, dado=False)
 detail.against(k, "ShelfA", "DetailProps", "shelf_unit", "-z", -2.0)

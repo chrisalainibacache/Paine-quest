@@ -171,12 +171,13 @@ class Kit:
             "fog_enabled": "true", "fog_light_color": col(fog), "fog_density": fmt(fog_density)})
         self.s.node("Environment", "WorldEnvironment", ".", environment=e)
 
-    def block(self, name, parent, pos, size, mat, solid=True, rot=None):
+    def block(self, name, parent, pos, size, mat, solid=True, rot=None, visible=True):
         self.group(parent) if "/" not in parent and parent != "." else None
         p = {"position": v3(pos)}
         if rot: p["rotation"] = v3(rot)
         p.update({"script": self.s.res(KB, "Script"), "size": v3(size), "surface": self.s.res(M(mat), "Material")})
         if not solid: p["solid"] = "false"
+        if not visible: p["visible"] = "false"   # solo colisión
         surface = SURFACE_OF.get(mat)   # tipo de piso para los pasos (actors/player/footsteps.gd)
         if surface and solid and not any(k in name for k in ("Wall", "Ceiling", "Wainscot")):
             p["metadata/surface"] = '"%s"' % surface

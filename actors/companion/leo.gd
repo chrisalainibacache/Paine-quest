@@ -250,14 +250,21 @@ func active_hint() -> Node3D:
     return null
 
 
-## El botón AYUDA aparece solo si la pista tiene una tercera línea explícita.
+## Primera pista activa con una tercera línea explícita: la que lee el botón AYUDA. Puede no ser la que Leo mira ahora
+## (una pista corta delante de la del camino dejaba al jugador sin botón).
+func help_hint() -> Node3D:
+    for hint: Node3D in get_tree().get_nodes_in_group("leo_hints"):
+        if hint.is_inside_tree() and hint.is_active() and not hint.was_heard() and hint.has_explicit_help():
+            return hint
+    return null
+
+
 func has_news() -> bool:
-    var hint := active_hint()
-    return hint != null and hint.has_explicit_help() and not _explaining
+    return help_hint() != null and not _explaining
 
 
 func explain_news() -> void:
-    var hint := active_hint()
+    var hint := help_hint()
     if hint:
         await explain(hint)
 

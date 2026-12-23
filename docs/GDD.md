@@ -840,3 +840,15 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - Los bolsos y mochilas con balas eran cajas azules: ahora tienen malla propia (`tools/level_gen/cloth_props.py`, con los sacos, el abrigo y la maleta del mapa del tren descarrilado). Se dibujan en vivo.
 - `tests/placement_test.gd` abre las 20 salas antes de cada APK y falla si algo flota, no mide lo real, está al revés, se mete en otra cosa, tapa una puerta o no va en esa sala.
 - Pendiente: el video de la muchacha en la casa de cambios muestra un sillón verde donde hay palancas; se corrige al rehacer esa cinemática.
+
+## Jugador automático (2026-12-23, pedido de Chris: «no puedo estar jugándolo cada rato»)
+- En cada versión la máquina juega sola los capítulos 1 y 2 completos, con los controles del teléfono y sin saberse el camino, de cuatro maneras: **completa** (lo recoge, lee y
+  conversa todo), **apurada** (directo a la salida, sin hablar con nadie y sin pistola mientras se pueda), **mochila** (siempre llena, y cerrando la app en cada sala nueva) y **porfiada**
+  (arranca y vuelve, muere una vez por capítulo y reintenta). Prueba: `tests/playthrough_test.gd`; piezas en `tests/bot/`.
+- Falla, y no sale el APK, si se queda pegada, si pierde avance, balas, llaves o notas, si un infectado la espera pegado a la puerta, o si un texto o una pista de Leo no calza con lo que
+  Isabella tiene, hizo o vio.
+- **Al escribir un texto que afirme algo sobre lo que Isabella tiene, hizo o vio, agrega su regla en `tests/bot/text_rules.gd`.** Sin regla, la máquina no sabe que el texto miente.
+- No mide si algo se ve bien, si asusta, ni la dificultad: pelea mal, y cuando le queda poca vida se la repone y lo cuenta.
+- **Rendijas trampa** (`tests/traps_test.gd`): un hueco de 0,56 m, el ancho justo de Isabella, la deja entrar y no salir. Pasaba entre los asientos del vagón; quedaron cerrados con una colisión
+  invisible. Todo hueco nuevo tiene que ser claramente más angosto o más ancho.
+- El botón AYUDA lee la primera pista activa que tenga explicación, aunque Leo esté mirando otra cosa.

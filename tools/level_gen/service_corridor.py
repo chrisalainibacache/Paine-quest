@@ -87,7 +87,8 @@ k.spawn("from_banos", (-4.0, 0.05, 0.5), (0, -1))
 k.spawn("from_machine_room", (0.5, 0.05, -0.5), (0, 1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoUnarmed', (-4.6, 0, 0.0), ['Leo: Sin arma no, Isabella.', 'Leo: Con las manos vacías, no. Rosa dejó algo en la boletería.', 'Leo: La pistola está en la boletería. Se entra por la sala de espera.'], hide_if='found:pistol')
-k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_item='gate_key')
+k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_if='unlocked:station_latch_removed')
+k.leo_hint('LeoStoreroomOpen', (4.8, 0, 0.1), ['Leo: La BODEGA. Despacio.', 'Leo: Quédate cerca. Ahí adentro huele a sangre fresca.', 'Leo: La barra ya no está. Entra a la BODEGA. Si bufo, dispara.'], show_if='unlocked:station_latch_removed', hide_item='gate_key')
 k.leo_hint('LeoBack', (4.8, 0, -0.3), ['Leo: Ya tienes la llave. Volvamos a la bodega.', 'Leo: El candado no está aquí. Está donde termina el andén.', 'Leo: Sal por el andén sur y usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
 # Zócalo rojo de muro a muro (antes se cortaba medio metro antes de las puertas) y un extintor junto a la bodega.
 detail.dress(k, -6.0, 6.0, -1.0, 1.0, H, theme="corridor", seed=505, windows=False, furniture=False, extinguisher=False)

@@ -732,7 +732,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(2.4, 0, 1.95)
 script = ExtResource("22_leo_hint")
-lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: La llave está en la mesa de Raúl. Huele a su tabaco.", "Leo: El cajón de la mesa. Y habla con el del rincón: respira.")
+lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: La llave está en la mesa de Raúl. Huele a su tabaco.", "Leo: Abre el cajón de la mesa de Raúl. Ahí está la llave de la reja.")
 hide_if_flag = "unlocked:gate_south"
 hide_if_item = "gate_key"
 
