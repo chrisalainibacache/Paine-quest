@@ -91,15 +91,23 @@ def lean(p, who, deg):
 
 
 class Reel:
-    def __init__(s, name, length, people, props=None, hide=(), **extra):
-        s.name = name; s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
+    def __init__(s, name, length, people, props=None, hide=(), brazos=False, **extra):
+        """`brazos`: pasa cada brazo por articulaciones.py. En shot, `tiene` = {objeto: (persona, lado)} para lo que va en la mano y `toca` = {(persona, lado): punto} para lo que no debe soltar;
+        `pegado` = [(persona, lado)] si esa mano va fija a la cabeza."""
+        s.name = name; s.brazos = brazos; s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
         s.d = dict(length=length, people=people, props=props or {}, hide=list(hide), shots=[], lines=[], cues=[], **extra)
     def time(s, a, b): s.at = a; s.dur = b - a; return np.arange(0, s.dur + 2.5 / FPS, 1 / FPS)
-    def shot(s, cam, aim, fov, people=None, objects=None, show=(), room=1.0, lights=(), to_cam=None, to_aim=None, to_fov=None, up=None, shake=.35, **extra):
+    def shot(s, cam, aim, fov, people=None, objects=None, show=(), room=1.0, lights=(), to_cam=None, to_aim=None, to_fov=None, up=None, shake=.35, tiene=None, toca=None, pegado=(), **extra):
         k = len(s.d["shots"]); d = dict(at=round(s.at, 4), pos=quat(cam), look=quat(aim), fov=fov, shake=shake, room=room, people={}, show=list(show) + [o for o in (objects or {}) if o in s.d["props"]], lights=list(lights), **extra)
         for key, val in (("to_pos", to_cam), ("to_look", to_aim), ("up", up)):
             if val is not None: d[key] = quat(val)
         if to_fov: d["to_fov"] = to_fov
+        for who, (p, _) in (people or {}).items() if s.brazos else ():
+            import articulaciones as art
+            quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN) if a.b is p.b][0]
+            for side in "LR":
+                lleva = [n for n, (w_, s_) in (tiene or {}).items() if (w_, s_) == (who, side)]; F = len(p.t); q = art.natural_arm(p, quien, side, [objects[n] for n in lleva], (toca or {}).get((who, side)), pegado=quien.head if (who, side) in pegado else None)
+                for n, x in zip(lleva, q): objects[n] = x
         for who, (p, shapes) in (people or {}).items(): clip = f"{who}_{k}"; p.save(f"{s.bin}/{clip}.bin", shapes); d["people"][who] = clip
         if objects: F = len(next(iter(objects.values()))[0]); save_nodes(f"{s.bin}/objetos_{k}.bin", {n: (many(a, F), np.broadcast_to(q, (F, 4))) for n, (a, q) in objects.items()}); d["objects"] = f"objetos_{k}"
         s.d["shots"].append(d)
