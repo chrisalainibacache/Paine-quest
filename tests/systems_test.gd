@@ -951,8 +951,13 @@ func _chapter_route(player: Player) -> void:
     SceneLoader.go_to(SOUTH_PLATFORM, "from_storeroom")
     await _seconds(1.4)
     _check(main.room.scene_file_path == SOUTH_PLATFORM, "por el pasillo y la bodega se llega al andén sur")
-    # La bajada a la vía exige solo el candado de la reja (gate_south).
+    # La bajada a la vía exige solo el candado de la reja (gate_south): cerrada con cadena; al abrir el candado las hojas giran.
+    var ramp_gate: Node3D = main.room.get_node("Interactables/RampGate")
+    _check(not ramp_gate.is_open() and ramp_gate.get_node("Closed").visible, "la reja de la rampa está cerrada con cadena y candado")
     GameState.set_flag("unlocked:gate_south")
+    await _seconds(2.4)
+    _check(ramp_gate.is_open() and not ramp_gate.get_node("Closed").visible and ramp_gate.get_node("LeafL").rotation.y > 1.0,
+        "al abrir el candado cae la cadena y la reja se abre hacia la vía")
 
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()

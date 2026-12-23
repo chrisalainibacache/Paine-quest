@@ -823,3 +823,9 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Los textos respetan lo que Isabella vio:** Hernán, Arturo, Rojas y Raúl tienen una versión para quien no los conoció (`known_flag`, `known_item`). Paz 2 no llega sin Paz 1.
 - **Por qué hace falta la llave de la rampa:** otros saltaron a la vía; Isabella no, porque con un pie torcido no podría correr.
 - Prueba automática: `tests/logic_test.gd`.
+
+## Reja de la rampa, salida del capítulo 1 (2026-12-22, pedido de Chris: «parece un pedazo de lata parado»)
+- La plancha lisa del andén sur es ahora un portón de fierro de dos hojas: pilares apernados al piso, barrotes con punta, argollas, bisagras, chapa «PROHIBIDO BAJAR A LA VÍA»,
+  cadena nueva y candado (los que ya contaba el texto). Antes desaparecía al usar la llave; ahora la cadena cae, suena y las hojas se abren hacia la vía mientras se lee el mensaje.
+- Es solo la imagen (`levels/kit/ramp_gate.gd`, pieza y mallas de `tools/level_gen/ramp_gate.py`): llave, textos, pregunta y paso siguen en `chapter_exit.gd`. Se dibuja en vivo dentro de
+  `Interactables`: los fondos prerenderizados del andén sur no cambian. Mallas propias, con las texturas CC0 del juego.
