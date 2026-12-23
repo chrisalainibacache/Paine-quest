@@ -10,7 +10,7 @@ const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
 const MIN_READ := 1.0
 
-## {at, pos, look, fov[, to_pos, to_look, to_fov, follow: &"salinas"|&"isabella", shake, key: [pos, color, energía], rim: [pos, color, energía]]}
+## {at, pos, look, fov[, to_pos, to_look, to_fov, up, follow: &"salinas"|&"isabella", shake, key: [pos, color, energía], rim: [pos, color, energía]]}
 var shots: Array[Dictionary] = []
 ## {at, until, text}
 var lines: Array[Dictionary] = []
@@ -66,7 +66,7 @@ func play(player: Player, live_cast: Node3D) -> void:
     _letterbox.open(0.25)
     (_letterbox.get_node("Catcher") as Control).gui_input.connect(_on_touch)
     _camera = Camera3D.new()
-    _camera.near = 0.05
+    _camera.near = 0.03
     add_child(_camera)
     _key = _make_light()
     _rim = _make_light()
@@ -139,7 +139,7 @@ func _frame(shot: Dictionary, t: float, cut: bool) -> void:
     var speed := 1.0 + _jolt * 14.0
     var drift := Vector3(sin(t * 0.9 * speed + 1.0) + sin(t * 1.7 * speed), sin(t * 1.1 * speed + 2.0) + sin(t * 2.3 * speed + 0.5), sin(t * 0.7 * speed)) * hand
     _camera.position = pos + drift * 0.6
-    _camera.look_at(to_global(look + drift), Vector3.UP)
+    _camera.look_at(to_global(look + drift), shot.get("up", Vector3.UP))
     if cut:   # en los primeros planos la sombra de la lámpara mancha la cara: se apaga (y ahorra)
         _soft_face(shot.has("follow"))
     _light(_key, shot.get("key", []))

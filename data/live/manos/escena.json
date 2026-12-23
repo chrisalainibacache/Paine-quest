@@ -1,0 +1,1100 @@
+{
+ "length": 27.0,
+ "people": {
+  "primera": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "without": [
+    "Cara"
+   ],
+   "hands": [
+    "isabella",
+    "primera"
+   ]
+  },
+  "isabella": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  },
+  "cerca": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true,
+   "hands": [
+    "isabella",
+    "cerca"
+   ]
+  },
+  "salinas": {
+   "model": "res://assets/characters/salinas/salinas.glb"
+  },
+  "escribe": {
+   "model": "res://assets/characters/salinas/salinas.glb",
+   "hands": [
+    "salinas",
+    "cerca"
+   ]
+  }
+ },
+ "props": {
+  "Telefono": {
+   "telefono": "paz.png"
+  },
+  "Fusil": {
+   "escena": "res://assets/weapons/assault_rifle.glb"
+  },
+  "Linterna": {
+   "piezas": [
+    {
+     "cil": [
+      0.022,
+      0.018,
+      0.14
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "col": [
+      0.05,
+      0.05,
+      0.05
+     ]
+    },
+    {
+     "cil": [
+      0.02,
+      0.02,
+      0.004
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "p": [
+      0,
+      0,
+      0.071
+     ],
+     "col": [
+      1.0,
+      0.97,
+      0.88
+     ],
+     "plano": true
+    }
+   ]
+  },
+  "Brillo": {
+   "cuadro": [
+    2.0,
+    2.0
+   ],
+   "png": "brillo.png",
+   "suma": true,
+   "plano": true,
+   "mira_camara": true,
+   "sombra": false
+  },
+  "BrilloChico": {
+   "cuadro": [
+    0.45,
+    0.45
+   ],
+   "png": "brillo.png",
+   "suma": true,
+   "plano": true,
+   "mira_camara": true,
+   "sombra": false
+  },
+  "Chorro": {
+   "cuadro": [
+    0.75,
+    0.75
+   ],
+   "png": "chorro.png",
+   "alfa": true,
+   "mira_camara": true,
+   "sombra": false
+  },
+  "Libreta": {
+   "piezas": [
+    {
+     "caja": [
+      0.118,
+      0.16,
+      0.01
+     ],
+     "col": [
+      0.07,
+      0.06,
+      0.055
+     ],
+     "p": [
+      0,
+      0,
+      -0.008
+     ]
+    }
+   ]
+  },
+  "Hoja": {
+   "cuadro": [
+    0.11,
+    0.152
+   ],
+   "png": "libreta_0.png",
+   "rug": 0.95,
+   "sombra": false
+  },
+  "Lapiz": {
+   "piezas": [
+    {
+     "cil": [
+      0.0036,
+      0.0036,
+      0.118
+     ],
+     "p": [
+      0,
+      0.079,
+      0
+     ],
+     "col": [
+      0.62,
+      0.4,
+      0.08
+     ],
+     "rug": 0.45
+    },
+    {
+     "cil": [
+      0.0036,
+      0.0011,
+      0.014
+     ],
+     "p": [
+      0,
+      0.013,
+      0
+     ],
+     "col": [
+      0.72,
+      0.55,
+      0.36
+     ]
+    },
+    {
+     "cil": [
+      0.0011,
+      0.0002,
+      0.006
+     ],
+     "p": [
+      0,
+      0.003,
+      0
+     ],
+     "col": [
+      0.05,
+      0.05,
+      0.055
+     ],
+     "rug": 0.4
+    },
+    {
+     "cil": [
+      0.0037,
+      0.0037,
+      0.008
+     ],
+     "p": [
+      0,
+      0.142,
+      0
+     ],
+     "col": [
+      0.55,
+      0.53,
+      0.48
+     ],
+     "met": 0.6,
+     "rug": 0.4
+    },
+    {
+     "cil": [
+      0.0035,
+      0.0035,
+      0.01
+     ],
+     "p": [
+      0,
+      0.151,
+      0
+     ],
+     "col": [
+      0.55,
+      0.22,
+      0.2
+     ]
+    }
+   ]
+  }
+ },
+ "hide": [
+  "Interactables/Typewriter",
+  "Walls/EastTunnelPortal/EndGlow"
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "pos": [
+    -2.055453637655855,
+    1.5162110517078986,
+    0.9728670229622199
+   ],
+   "look": [
+    -1.1738517025179545,
+    1.0551089520366117,
+    0.8720559043302
+   ],
+   "fov": 35,
+   "shake": 0.5,
+   "room": 0.75,
+   "people": {
+    "primera": "primera_0"
+   },
+   "show": [
+    "Telefono"
+   ],
+   "lights": [
+    {
+     "en": "Telefono",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "c": [
+      0.95,
+      0.8,
+      0.58
+     ],
+     "e": 0.05,
+     "r": 1.3,
+     "esp": 0.05
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "paz.png"
+    ]
+   ],
+   "to_fov": 32.5,
+   "objects": "objetos_0"
+  },
+  {
+   "at": 2.7,
+   "pos": [
+    0.15,
+    1.5,
+    0.55
+   ],
+   "look": [
+    -2.35,
+    1.22,
+    1.28
+   ],
+   "fov": 36,
+   "shake": 0.35,
+   "room": 0.75,
+   "people": {
+    "isabella": "isabella_1"
+   },
+   "show": [
+    "Telefono"
+   ],
+   "lights": [
+    {
+     "en": "Telefono",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "c": [
+      0.95,
+      0.8,
+      0.58
+     ],
+     "e": 0.18,
+     "r": 1.3,
+     "esp": 0.05
+    }
+   ],
+   "infected": {
+    "clip": "z/Zombie_Walk_Fwd",
+    "loop": true,
+    "speed": 0.95,
+    "from": 0.2
+   },
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "paz.png"
+    ]
+   ],
+   "to_pos": [
+    0.02,
+    1.5,
+    0.6
+   ],
+   "to_fov": 34,
+   "objects": "objetos_1"
+  },
+  {
+   "at": 5.0,
+   "pos": [
+    0.1,
+    1.35,
+    0.95
+   ],
+   "look": [
+    -2.75,
+    1.08,
+    1.45
+   ],
+   "fov": 46,
+   "shake": 1.2,
+   "room": 0.75,
+   "people": {
+    "isabella": "isabella_2"
+   },
+   "show": [
+    "Chorro"
+   ],
+   "lights": [
+    {
+     "p": [
+      0.2,
+      1.7,
+      0.1
+     ],
+     "c": [
+      1.0,
+      0.95,
+      0.9
+     ],
+     "e": 1.0,
+     "r": 4.5
+    }
+   ],
+   "infected": {
+    "clip": "z/Zombie_Walk_Fwd",
+    "loop": true,
+    "speed": 0.95,
+    "from": 1.05,
+    "then": {
+     "at": 0.42,
+     "clip": "z/Death01",
+     "speed": 1.6,
+     "from": 0.2
+    }
+   },
+   "fades": [
+    [
+     "Chorro",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.42,
+       0
+      ],
+      [
+       0.44999999999999996,
+       1
+      ],
+      [
+       0.6799999999999999,
+       0
+      ]
+     ]
+    ]
+   ],
+   "objects": "objetos_2"
+  },
+  {
+   "at": 7.0,
+   "pos": [
+    -2.78,
+    1.64,
+    1.38
+   ],
+   "look": [
+    1.75,
+    1.3,
+    0.5
+   ],
+   "fov": 34,
+   "shake": 0.9,
+   "room": 0.32,
+   "people": {
+    "salinas": "salinas_3",
+    "isabella": "isabella_3"
+   },
+   "show": [
+    "Fusil",
+    "Linterna",
+    "Brillo"
+   ],
+   "lights": [
+    {
+     "en": "Linterna",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "c": [
+      1.0,
+      0.96,
+      0.86
+     ],
+     "e": 9.0,
+     "r": 9.0,
+     "ang": 16.0,
+     "sombra": true
+    }
+   ],
+   "to_fov": 32,
+   "objects": "objetos_3"
+  },
+  {
+   "at": 9.7,
+   "pos": [
+    -0.75,
+    1.55,
+    0.78
+   ],
+   "look": [
+    -2.1,
+    1.44,
+    1.02
+   ],
+   "fov": 34,
+   "shake": 0.35,
+   "room": 0.45,
+   "people": {
+    "cerca": "cerca_4"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      1.0,
+      1.45,
+      0.55
+     ],
+     "d": [
+      -1.0,
+      0.02,
+      0.15
+     ],
+     "c": [
+      1.0,
+      0.96,
+      0.86
+     ],
+     "e": 3.4,
+     "r": 8.0,
+     "ang": 17.0,
+     "sombra": true,
+     "curva": [
+      [
+       0,
+       3.4
+      ],
+      [
+       2.3,
+       3.4
+      ],
+      [
+       2.7,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "to_fov": 32
+  },
+  {
+   "at": 12.4,
+   "pos": [
+    -1.38,
+    1.62,
+    0.86
+   ],
+   "look": [
+    -0.35,
+    1.6,
+    0.5
+   ],
+   "fov": 37,
+   "shake": 0.35,
+   "room": 0.75,
+   "people": {
+    "salinas": "salinas_5"
+   },
+   "show": [
+    "Fusil"
+   ],
+   "lights": [
+    {
+     "p": [
+      -1.2,
+      2.0,
+      1.4
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 1.0,
+     "r": 3.2,
+     "solo": true
+    }
+   ],
+   "to_fov": 34,
+   "objects": "objetos_5"
+  },
+  {
+   "at": 15.9,
+   "pos": [
+    -1.45,
+    1.52,
+    2.95
+   ],
+   "look": [
+    -1.52,
+    1.33,
+    0.85
+   ],
+   "fov": 37,
+   "shake": 0.35,
+   "room": 0.75,
+   "people": {
+    "salinas": "salinas_6",
+    "isabella": "isabella_6"
+   },
+   "show": [
+    "Libreta",
+    "Hoja",
+    "Lapiz",
+    "Fusil"
+   ],
+   "lights": [
+    {
+     "p": [
+      -1.5,
+      1.9,
+      2.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 1.0,
+     "r": 4,
+     "solo": true
+    }
+   ],
+   "to_pos": [
+    -1.48,
+    1.5,
+    2.7
+   ],
+   "to_fov": 35,
+   "objects": "objetos_6"
+  },
+  {
+   "at": 20.15,
+   "pos": [
+    -1.1753500148184484,
+    1.4811120353827125,
+    0.7452123531046906
+   ],
+   "look": [
+    -1.2694161212688948,
+    1.2225640721092539,
+    0.7349889336963142
+   ],
+   "fov": 38,
+   "shake": 0.25,
+   "room": 0.75,
+   "people": {
+    "escribe": "escribe_7"
+   },
+   "show": [
+    "Libreta",
+    "Hoja",
+    "Lapiz"
+   ],
+   "lights": [
+    {
+     "p": [
+      -1.0412466162190337,
+      1.568366946782931,
+      0.9824945878392501
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.26,
+     "r": 1.6
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Hoja",
+     "libreta_0.png"
+    ],
+    [
+     1.7125,
+     "Hoja",
+     "libreta_1.png"
+    ],
+    [
+     1.9625,
+     "Hoja",
+     "libreta_2.png"
+    ],
+    [
+     2.2125,
+     "Hoja",
+     "libreta_3.png"
+    ],
+    [
+     2.4625,
+     "Hoja",
+     "libreta_4.png"
+    ],
+    [
+     2.7125,
+     "Hoja",
+     "libreta_5.png"
+    ],
+    [
+     2.9625,
+     "Hoja",
+     "libreta_6.png"
+    ],
+    [
+     3.2125,
+     "Hoja",
+     "libreta_7.png"
+    ],
+    [
+     3.4625,
+     "Hoja",
+     "libreta_8.png"
+    ]
+   ],
+   "up": [
+    -0.859771325860657,
+    0.5026204573745306,
+    0.09036560770794107
+   ],
+   "to_fov": 33,
+   "objects": "objetos_7"
+  },
+  {
+   "at": 24.4,
+   "pos": [
+    -3.75,
+    1.95,
+    -0.55
+   ],
+   "look": [
+    -0.95,
+    0.73,
+    -1.95
+   ],
+   "fov": 45,
+   "shake": 0.35,
+   "room": 0.75,
+   "people": {
+    "salinas": "salinas_8",
+    "isabella": "isabella_8"
+   },
+   "show": [
+    "Fusil",
+    "Linterna",
+    "BrilloChico"
+   ],
+   "lights": [
+    {
+     "en": "Linterna",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "c": [
+      1.0,
+      0.96,
+      0.86
+     ],
+     "e": 9.0,
+     "r": 11.0,
+     "ang": 20.0,
+     "sombra": true
+    },
+    {
+     "p": [
+      -2.3,
+      1.7,
+      -2.6
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 1.1,
+     "r": 4.0,
+     "solo": true
+    },
+    {
+     "p": [
+      -1.2,
+      1.2,
+      -1.6
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.5,
+     "r": 2.5,
+     "solo": true
+    }
+   ],
+   "to_fov": 42,
+   "objects": "objetos_8"
+  }
+ ],
+ "lines": [
+  {
+   "at": 7.25,
+   "until": 9.6,
+   "text": "Salinas: ¡Las manos! ¡Muéstreme las manos!"
+  },
+  {
+   "at": 10.3,
+   "until": 12.2,
+   "text": "Isabella: «No me mordieron.»"
+  },
+  {
+   "at": 13.3,
+   "until": 15.8,
+   "text": "Salinas: Perdone. Teniente Salinas, milicia de Buin."
+  },
+  {
+   "at": 16.1,
+   "until": 18.6,
+   "text": "Salinas: Busco a dos míos. Un cabo y un sargento."
+  },
+  {
+   "at": 18.75,
+   "until": 20.15,
+   "text": "Salinas: ¿Su nombre?"
+  },
+  {
+   "at": 20.3,
+   "until": 21.75,
+   "text": "Isabella: «Isabella.»"
+  },
+  {
+   "at": 22.75,
+   "until": 24.3,
+   "text": "Salinas: Una más."
+  },
+  {
+   "at": 24.7,
+   "until": 26.6,
+   "text": "Salinas: Camine detrás de mí."
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "hush",
+   30.0
+  ],
+  [
+   0.25,
+   "phone_buzz",
+   -13
+  ],
+  [
+   0.25,
+   "vibrate",
+   200
+  ],
+  [
+   1.75,
+   "step_concrete",
+   -21,
+   [
+    -4.2,
+    0,
+    3.4
+   ],
+   0.85
+  ],
+  [
+   2.95,
+   "groan_far",
+   -12,
+   [
+    -3.8,
+    1.5,
+    2.4
+   ]
+  ],
+  [
+   3.35,
+   "step_concrete",
+   -13,
+   [
+    -3.6,
+    0,
+    2.3
+   ],
+   0.85
+  ],
+  [
+   4.0,
+   "step_concrete",
+   -10,
+   [
+    -3.4,
+    0,
+    2.1
+   ],
+   0.8
+  ],
+  [
+   4.6,
+   "groan_short",
+   -5,
+   [
+    -3.1,
+    1.5,
+    1.9
+   ]
+  ],
+  [
+   5.42,
+   "rifle_far",
+   4
+  ],
+  [
+   5.42,
+   "jolt",
+   0.55
+  ],
+  [
+   5.4799999999999995,
+   "hit_heavy",
+   -3,
+   [
+    -2.9,
+    1.4,
+    1.8
+   ]
+  ],
+  [
+   5.77,
+   "hurt",
+   -9,
+   [
+    -2.1,
+    1.5,
+    1.0
+   ],
+   1.25
+  ],
+  [
+   6.1,
+   "fall",
+   -3,
+   [
+    -3.3,
+    0.1,
+    2.0
+   ]
+  ],
+  [
+   7.02,
+   "click",
+   -6,
+   [
+    1.6,
+    1.4,
+    0.6
+   ],
+   0.8
+  ],
+  [
+   7.2,
+   "step_concrete",
+   -9,
+   [
+    1.9,
+    0,
+    0.6
+   ],
+   0.92
+  ],
+  [
+   7.75,
+   "step_concrete",
+   -8,
+   [
+    1.65,
+    0,
+    0.6
+   ],
+   0.92
+  ],
+  [
+   8.3,
+   "step_concrete",
+   -7,
+   [
+    1.4,
+    0,
+    0.6
+   ],
+   0.92
+  ],
+  [
+   8.85,
+   "step_concrete",
+   -6,
+   [
+    1.15,
+    0,
+    0.6
+   ],
+   0.92
+  ],
+  [
+   9.4,
+   "step_concrete",
+   -5,
+   [
+    0.8999999999999999,
+    0,
+    0.6
+   ],
+   0.92
+  ],
+  [
+   12.5,
+   "weapon_equip",
+   -10,
+   [
+    -0.6,
+    1.2,
+    0.5
+   ],
+   0.9
+  ],
+  [
+   12.55,
+   "click",
+   -10,
+   [
+    -0.6,
+    1.2,
+    0.5
+   ],
+   0.8
+  ],
+  [
+   16.0,
+   "page",
+   -12,
+   [
+    -1.0,
+    1.3,
+    0.7
+   ]
+  ],
+  [
+   21.7,
+   "pencil",
+   -5
+  ],
+  [
+   22.8,
+   "pencil",
+   -6,
+   null,
+   1.04
+  ],
+  [
+   24.45,
+   "step_gravel",
+   -6,
+   [
+    -0.8,
+    -1,
+    -2.6
+   ]
+  ],
+  [
+   26.1,
+   "step_gravel",
+   -8,
+   [
+    -0.6,
+    -1,
+    -2.6
+   ]
+  ]
+ ],
+ "sala": "res://levels/station/south_platform.tscn",
+ "infected": {
+  "kind": "infected_office"
+ }
+}

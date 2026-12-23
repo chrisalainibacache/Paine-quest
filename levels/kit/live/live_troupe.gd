@@ -1,0 +1,284 @@
+extends Node3D
+## Elenco de una escena hecha de planos (live_reel.gd). Arma personas, objetos y luces con lo que dice escena.json, solo mientras dura la
+## escena, y los pone en el cuadro que pide el reloj. Cada plano trae su propia actuación: el corte de cámara esconde el cambio.
+## Isabella actúa con copias de su propio modelo; la del juego queda oculta. Los objetos se construyen aquí (live_prop.gd).
+
+const PROP := preload("res://levels/kit/live/live_prop.gd")
+const HANDS := "res://assets/characters/%s/manos/"
+const HEADS := ["Bip01 Head", "Head"]
+const SCENE_LAYER := 2   # capa de dibujo 2: luces que solo tocan a los personajes
+
+var folder := ""
+var data: Dictionary = {}
+var _people: Dictionary = {}     # nombre -> {node, player, skeleton}
+var _props: Dictionary = {}
+var _object_player: AnimationPlayer
+var _lights: Array[Light3D] = []
+var _light_data: Array = []
+var _infected: Infected
+var _infected_player: AnimationPlayer
+var _shot: Dictionary = {}
+var _player: Player
+var _leo: Node3D
+var _leo_was_visible := true
+var _room: Node3D
+var _dimmed := {}     # luz de la sala -> energía propia
+var _hidden: Array[Node3D] = []
+var _glints: Array[GeometryInstance3D] = []
+
+
+func begin(player: Player, _acting: Dictionary) -> void:
+    _player = player
+    _room = _find_room()
+    for who: String in data["people"]:
+        _add_person(who, data["people"][who])
+    for id: String in data["props"]:
+        var node := PROP.build(data["props"][id], folder)
+        node.name = id
+        add_child(node)
+        _props[id] = node
+    _object_player = AnimationPlayer.new()
+    add_child(_object_player)
+    _object_player.root_node = _object_player.get_path_to(self)
+    _object_player.add_animation_library(&"", AnimationLibrary.new())
+    if data.has("infected"):
+        _add_infected(data["infected"])
+    for shot: Dictionary in data["shots"]:
+        for who: String in shot["people"]:
+            _learn(_people[who]["player"], shot["people"][who])
+        if shot.has("objects"):
+            _learn(_object_player, shot["objects"])
+    player.model.visible = false
+    _leo = get_tree().get_first_node_in_group("leo") as Node3D
+    if _leo != null:
+        _leo_was_visible = _leo.visible
+        _leo.visible = false
+    for light: Light3D in _room.find_children("*", "Light3D", true, false):
+        if not is_ancestor_of(light):
+            _dimmed[light] = [light.light_energy, light.is_processing()]
+            light.set_process(false)   # el parpadeo de la ampolleta mandaría sobre la luz del plano
+    for path: String in data.get("hide", []):
+        var node := _room.get_node_or_null(path) as Node3D
+        if node != null and node.visible:
+            node.visible = false
+            _hidden.append(node)
+    for body: Infected in _room.find_children("*", "Infected", true, false):   # los de la sala no se meten en el cuadro
+        if body != _infected and body.visible:
+            body.visible = false
+            _hidden.append(body)
+    for thing: Node in _room.find_children("*", "Interactable", true, false):   # ni el destello de las cosas por recoger
+        var glint := thing.get("_glint") as GeometryInstance3D
+        if glint != null:
+            glint.layers = 0
+            _glints.append(glint)
+
+
+func _find_room() -> Node3D:
+    var node := get_parent()
+    while node != null and not (node is Room):
+        node = node.get_parent()
+    return node as Node3D
+
+
+func _learn(player: AnimationPlayer, clip: String) -> void:
+    var library := player.get_animation_library(&"")
+    if not library.has_animation(clip):
+        library.add_animation(clip, load(folder.path_join(clip + ".res")))
+
+
+func _add_person(who: String, spec: Dictionary) -> void:
+    var model := (load(spec["model"]) as PackedScene).instantiate() as Node3D
+    model.name = who
+    add_child(model)
+    var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+    skeleton.motion_scale = 1.0   # las posiciones ya vienen en metros de la sala
+    if spec.get("close_up", false):
+        IsabellaLook.close_up(model)
+    for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+        mesh.extra_cull_margin = 30.0   # el cuerpo se mueve lejos del origen del modelo
+        mesh.layers = 1 | SCENE_LAYER
+        mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+        if String(mesh.name) in spec.get("without", []):
+            mesh.visible = false
+        for i in mesh.mesh.get_surface_count():
+            var material := mesh.get_active_material(i) as BaseMaterial3D
+            if material != null and spec.get("skins", {}).has(material.resource_name):
+                material = material.duplicate()
+                material.albedo_texture = load(folder.path_join(spec["skins"][material.resource_name]))
+                mesh.set_surface_override_material(i, material)
+    if spec.has("hands"):
+        _fine_hands(model, spec["hands"])
+    var player := AnimationPlayer.new()
+    model.add_child(player)
+    player.root_node = player.get_path_to(skeleton)
+    player.add_animation_library(&"", AnimationLibrary.new())
+    model.visible = false
+    _people[who] = {"node": model, "player": player, "skeleton": skeleton}
+
+
+## Manos con más forma, solo para las tomas de cerca (tools/cinematics/bake_hands.gd): [personaje, variante].
+func _fine_hands(model: Node3D, spec: Array) -> void:
+    var path: String = (HANDS % spec[0]) + String(spec[1])
+    var mesh := model.find_children("SalinasBody" if spec[0] == "salinas" else "Ropa", "MeshInstance3D", true, false)[0] as MeshInstance3D
+    var materials: Array[Material] = []
+    for i in mesh.mesh.get_surface_count():
+        materials.append(mesh.get_active_material(i))
+    mesh.mesh = load(path + "_malla.res")
+    mesh.skin = load(path + "_piel.res")
+    for i in mesh.mesh.get_surface_count():
+        var fine := mesh.mesh.surface_get_material(i) != null and "manos" in mesh.mesh.surface_get_material(i).resource_name
+        mesh.set_surface_override_material(i, load((HANDS % spec[0]) + "piel_manos.tres") if fine else materials[mini(i, materials.size() - 1)])
+
+
+func _add_infected(spec: Dictionary) -> void:
+    _infected = (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
+    _infected.name = "Infectado"
+    _infected.data = load("res://data/enemies/%s.tres" % spec["kind"])
+    add_child(_infected)
+    _infected.remove_from_group("enemies")
+    _infected.process_mode = Node.PROCESS_MODE_DISABLED
+    _infected.collision_layer = 0
+    _infected.collision_mask = 0
+    for modifier: SkeletonModifier3D in _infected.find_children("*", "SkeletonModifier3D", true, false):
+        modifier.active = false
+    for visual: VisualInstance3D in _infected.find_children("*", "VisualInstance3D", true, false):
+        visual.layers = 1 | SCENE_LAYER
+    _infected.model.rotation = Vector3.ZERO
+    _infected_player = _infected.get("_anim")
+    _infected.visible = false
+
+
+## Prepara un plano: quién sale, con qué actuación, qué objetos y qué luces.
+func stage(shot: Dictionary) -> void:
+    _shot = shot
+    for who: String in _people:
+        var on: bool = (shot["people"] as Dictionary).has(who)
+        (_people[who]["node"] as Node3D).visible = on
+        if on:
+            var player: AnimationPlayer = _people[who]["player"]
+            player.play(shot["people"][who])
+            player.pause()
+    for id: String in _props:
+        (_props[id] as Node3D).visible = id in shot.get("show", [])
+    if shot.has("objects"):
+        _object_player.play(shot["objects"])
+        _object_player.pause()
+    if _infected != null:
+        _infected.visible = shot.has("infected")
+        if shot.has("infected"):
+            _infected_player.play(shot["infected"]["clip"])
+            _infected_player.pause()
+    for light in _dimmed:
+        if is_instance_valid(light):
+            light.light_energy = _dimmed[light][0] * float(shot.get("room", 1.0))
+    for light in _lights:
+        light.free()
+    _lights.clear()
+    _light_data = shot.get("lights", [])
+    for spec: Dictionary in _light_data:
+        _lights.append(_make_light(spec))
+
+
+func _make_light(spec: Dictionary) -> Light3D:
+    var light: Light3D
+    if spec.has("d"):
+        var spot := SpotLight3D.new()
+        spot.spot_range = spec.get("r", 10.0)
+        spot.spot_angle = spec.get("ang", 25.0)
+        spot.spot_angle_attenuation = 0.7
+        light = spot
+    else:
+        var omni := OmniLight3D.new()
+        omni.omni_range = spec.get("r", 5.0)
+        omni.omni_attenuation = 1.2
+        light = omni
+    light.light_color = PROP.color(spec["c"])
+    light.light_energy = spec["e"]
+    light.light_specular = spec.get("esp", 0.25)
+    light.shadow_enabled = spec.get("sombra", false)
+    light.light_cull_mask = SCENE_LAYER if spec.get("solo", false) else 0xFFFFF
+    var holder: Node3D = _props[spec["en"]] if spec.has("en") else self   # `en`: la luz va pegada a un objeto (la linterna, el teléfono)
+    holder.add_child(light)
+    light.position = PROP.vector(spec["p"])
+    if spec.has("d"):
+        var aim := PROP.vector(spec["d"]).normalized()
+        light.basis = Basis.looking_at(aim, Vector3.UP if absf(aim.y) < 0.98 else Vector3.RIGHT)
+    return light
+
+
+## El plano en el segundo `t`, contado desde que empezó.
+func pose(t: float) -> void:
+    if _shot.is_empty():
+        return
+    for who: String in _shot["people"]:
+        var player: AnimationPlayer = _people[who]["player"]
+        player.seek(minf(t, player.current_animation_length), true)
+    if _shot.has("objects"):
+        _object_player.seek(minf(t, _object_player.current_animation_length), true)
+    if _shot.has("infected"):
+        var spec: Dictionary = _shot["infected"]
+        var since := t
+        if spec.has("then") and t >= float(spec["then"]["at"]):   # cambia de movimiento a mitad del plano (el disparo)
+            spec = spec["then"]
+            since = t - float(spec["at"])
+        if _infected_player.current_animation != spec["clip"]:
+            _infected_player.play(spec["clip"])
+            _infected_player.pause()
+        var at := float(spec.get("from", 0.0)) + since * float(spec.get("speed", 1.0))
+        var length := _infected_player.current_animation_length
+        _infected_player.seek(fmod(at, length) if spec.get("loop", false) else minf(at, length - 0.01), true)
+    for swap: Array in _shot.get("screens", []):   # [segundo, objeto, imagen]
+        if t >= float(swap[0]):
+            PROP.set_picture(_props[swap[1]], load(folder.path_join(swap[2])))
+    for i in _lights.size():
+        var spec: Dictionary = _light_data[i]
+        if spec.has("curva"):   # [[segundo, energía]…]
+            _lights[i].light_energy = _curve(spec["curva"], t)
+    for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
+        PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
+
+
+func _curve(points: Array, t: float) -> float:
+    var value := float(points[0][1])
+    for i in range(1, points.size()):
+        value = lerpf(value, float(points[i][1]), smoothstep(float(points[i - 1][0]), maxf(float(points[i][0]), float(points[i - 1][0]) + 0.001), t))
+    return value
+
+
+func head_of(who: StringName) -> Vector3:
+    var skeleton: Skeleton3D = _people[String(who)]["skeleton"]
+    for bone: String in HEADS:
+        if skeleton.find_bone(bone) >= 0:
+            return to_local(skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone)).origin)
+    return Vector3.ZERO
+
+
+## Devuelve la sala como estaba y suelta todo lo de la escena.
+func end() -> void:
+    for light in _dimmed:
+        if is_instance_valid(light):
+            light.light_energy = _dimmed[light][0]
+            light.set_process(_dimmed[light][1])
+    _dimmed.clear()
+    for node in _hidden:
+        if is_instance_valid(node):
+            node.visible = true
+    _hidden.clear()
+    for glint in _glints:
+        if is_instance_valid(glint):
+            glint.layers = 1
+    _glints.clear()
+    if is_instance_valid(_player):
+        _player.model.visible = true
+    if is_instance_valid(_leo):
+        _leo.visible = _leo_was_visible
+    for child in get_children():
+        child.queue_free()
+    _people.clear()
+    _props.clear()
+    _lights.clear()
+    _light_data = []
+    _shot = {}
+    _infected = null
+    _infected_player = null
+    _object_player = null

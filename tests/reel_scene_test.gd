@@ -1,0 +1,117 @@
+extends "res://tests/test_case.gd"
+## Escenas hechas de planos del capítulo 1 («¿Quién está contigo?», «Cumplí», «Las manos»), en su sala de verdad: los textos caben y se
+## alcanzan a leer, no falta ningún archivo, no se saltan, y al terminar o cortarse la sala queda como estaba.
+## Uso: godot --headless --path . -s res://tests/reel_scene_test.gd
+
+const REEL := preload("res://levels/kit/live/live_reel.gd")
+const IDS := ["boleteria", "cumpli", "manos"]
+
+var _player: Player
+
+
+func _run() -> void:
+    await _start_game("user://reel_scene_test.json")
+    for id: String in IDS:
+        var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
+        _texts(id, data)
+        _files(id, data)
+        await _plays(id, data)
+    _finish()
+
+
+func _texts(id: String, data: Dictionary) -> void:
+    var length := float(data["length"])
+    _check(length >= 18.0 and length <= 27.0, "%s: dura entre 18 y 27 s (%.1f)" % [id, length])
+    var last := 0.0
+    var slow := PackedStringArray()
+    for line: Dictionary in data["lines"]:
+        var text: String = line["text"]
+        var time := float(line["until"]) - float(line["at"])
+        if text.length() > 70 or "carabinero" in text.to_lower() or time < 1.39 or float(line["at"]) < last - 0.001 or float(line["until"]) > length or not Dialogue.SPEAKERS.has(Dialogue.speaker_of(text)):
+            slow.append("%s (%.2f s)" % [text, time])
+        last = float(line["until"])
+    _check(slow.is_empty(), "%s: los textos caben, se leen y no se pisan %s" % [id, slow])
+
+
+func _files(id: String, data: Dictionary) -> void:
+    var folder := "res://data/live/%s/" % id
+    var missing := PackedStringArray()
+    var last := -1.0
+    for shot: Dictionary in data["shots"]:
+        if float(shot["at"]) <= last:
+            missing.append("plano fuera de orden: %s" % shot["at"])
+        last = float(shot["at"])
+        var clips: Array = (shot["people"] as Dictionary).values()
+        if shot.has("objects"):
+            clips.append(shot["objects"])
+        for clip: String in clips:
+            if not ResourceLoader.exists(folder + clip + ".res"):
+                missing.append(clip)
+        for swap: Array in shot.get("screens", []):
+            if not ResourceLoader.exists(folder + String(swap[2])):
+                missing.append(swap[2])
+        for prop: String in shot.get("show", []):
+            if not (data["props"] as Dictionary).has(prop):
+                missing.append(prop)
+    for cue: Array in data["cues"]:
+        if not cue[1] in ["hush", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]):
+            missing.append("sonido " + String(cue[1]))
+    _check(missing.is_empty(), "%s: no falta ninguna actuación, imagen ni sonido %s" % [id, missing])
+
+
+func _plays(id: String, data: Dictionary) -> void:
+    var room_path: String = data["sala"]
+    GameState.room_path = room_path
+    var packed := (load(room_path) as PackedScene).instantiate()
+    var spawn := String(packed.get_node("Spawns").get_child(0).name)
+    packed.free()
+    SceneLoader.go_to(room_path, spawn)
+    await _seconds(1.3)
+    var room := main.get("room") as Node3D
+    _player = get_first_node_in_group("player") as Player
+    for path: String in data.get("hide", []):
+        _check(room.get_node_or_null(path) != null, "%s: existe lo que se esconde (%s)" % [id, path])
+    var scene := REEL.new()
+    scene.set("id", id)
+    room.add_child(scene)
+    var before := _state(room)
+    scene.call("start", _player)
+    await _frames(3)
+    var hud := get_first_node_in_group("hud") as CanvasLayer
+    _check(bool(scene.get("running")) and _player.controls_locked and not hud.visible and not _player.model.visible, "%s: la escena toma el control" % id)
+    _check(root.get_camera_3d() == scene.get("_camera"), "%s: manda la cámara de la escena" % id)
+    var tap := InputEventMouseButton.new()
+    tap.pressed = true
+    var line: Dictionary = data["lines"][0]
+    scene.set("clock", float(line["at"]) + 0.3)
+    await _frames(2)
+    scene.call("_on_touch", tap)
+    _check(float(scene.get("clock")) < float(line["at"]) + 0.9, "%s: un toque apurado no adelanta" % id)
+    for shot: Dictionary in data["shots"]:
+        scene.set("clock", float(shot["at"]) + 0.2)
+        await _frames(2)
+    _check(bool(scene.get("running")), "%s: pasa por todos sus planos" % id)
+    scene.set("clock", float(data["length"]) - 0.1)
+    await _seconds(0.6)
+    _check(not bool(scene.get("running")) and _state(room) == before and not _player.controls_locked and hud.visible and _player.model.visible and not Dialogue.is_open(), "%s: al terminar queda todo como estaba %s" % [id, _changed(before, _state(room))])
+    scene.call("start", _player)
+    await _frames(3)
+    scene.call("stop", false)
+    await _seconds(0.4)
+    _check(_state(room) == before and not _player.controls_locked and _player.model.visible, "%s: cortada a la mitad, también %s" % [id, _changed(before, _state(room))])
+    scene.queue_free()
+    await _frames(2)
+
+
+## Lo que quedó distinto (para que la falla diga qué es).
+func _changed(before: Array, after: Array) -> Array:
+    return after.filter(func(row: Array) -> bool: return not row in before) + before.filter(func(row: Array) -> bool: return not row in after)
+
+
+## Lo que la escena toca de la sala: qué se ve y qué luces parpadean.
+func _state(room: Node3D) -> Array:
+    var out := []
+    for node: Node3D in room.find_children("*", "Node3D", true, false):
+        if node.find_parent("Elenco") == null and node.name != "Elenco" and node.get_script() != REEL and not String(node.name).begins_with("@"):   # sin los destellos, que laten solos
+            out.append([String(room.get_path_to(node)), node.visible, node.is_processing() if node is Light3D else false])
+    return out

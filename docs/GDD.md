@@ -820,6 +820,16 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Reglas:** 18 a 27 s; cámaras propias; franjas y subtítulos de siempre; no se salta, un toque tras 1 s pasa a la línea siguiente; solo milicia; todo se restaura al terminar o cortar. Motor en `levels/kit/live/`, tubería en `tools/cinematics/README.md`.
 - Pruebas: `tests/live_scene_test.gd`.
 
+## Escenas en vivo del capítulo 1 (2026-12-23, Chris aprobó las fotos fijas: «Graba las escenas»)
+- **Estado: grabadas en su sala de verdad, en rama aparte. Todavía no parten solas al jugar:** falta el visto bueno de los videos y conectarlas (abajo).
+- **«¿Quién está contigo?» (boletería, 27 s):** no hay señal, entra Paz, pregunta por un vagón cerrado y oye respirar a alguien. La manilla baja sola y hay dos pies bajo la puerta de JEFATURA.
+- **«Cumplí» (bodega, 26,4 s):** el cabo Fuentes muestra la mordida, deja el recado para Rojas, entrega la escopeta y deja de respirar.
+- **«Las manos» (andén sur, 27 s):** un infectado se le viene por detrás y lo bota un disparo ajeno; Salinas la encandila, le pide el nombre, lo anota en el 211 y la guía desde la vía.
+- **Regla del teléfono (Chris):** si hay que leer la pantalla, primera persona y de frente; visto desde afuera, mano cerrada y teléfono al oído.
+- **Cómo están hechas:** `tools/cinematics/escenas/<id>.py` escribe planos, actuación, objetos, luces, textos y sonidos en `data/live/<id>/`; las corre `levels/kit/live/live_reel.gd` con su elenco propio y al final la sala queda como estaba. Las manos con más forma solo se usan en primeros planos.
+- **Falta para conectarlas:** boletería después de tomar la pistola (reemplaza StoryPaz1) y el botón de aguantar la respiración; bodega al HABLAR con Fuentes, con el cuerpo nuevo también cuando se levanta; andén sur después de StoryPaz2, que cambia a «NO vengas a Alameda» y «Ya voy caminando, tonta», y el infectado caído queda tendido.
+- Pruebas: `tests/reel_scene_test.gd`.
+
 ## Lógica de los capítulos 1 y 2 (2026-12-22, revisión pedida por Chris: «arregla todo»)
 - **Fin del capítulo 1:** la partida se guarda al llegar a la pantalla final, apuntando al capítulo 2. Cerrar el juego ahí ya no hace perder el capítulo.
 - **No se sale sin pistola:** la barra de la bodega solo se retira después de encontrar la pistola; Leo manda a la boletería. Vale también para partidas ya empezadas.
