@@ -2,6 +2,7 @@
 Uso: python3 tools/cinematics/galpon_salinas_anim.py <carpeta de salida>; después, bake_clips.gd."""
 import sys
 from cast import *
+import articulaciones as art
 
 OUT = sys.argv[1]
 BEAM_TOP = 0.80      # tablón del tope: x 2,12 a 2,38
@@ -53,6 +54,11 @@ def saccades(t, amp, seed):
     return np.stack([np.convolve(np.pad(out[:, i], 1, "edge"), [0.25, 0.5, 0.25], "valid") for i in range(3)], -1)
 
 
+def brazos(p, who, puntos=None):
+    """los dos brazos dentro de lo que puede una persona, sin que las manos suelten lo que tocan."""
+    for side in "LR": art.natural_arm(p, who, side, punto=(puntos or {}).get(side, p.P[:, bone(who, side, "Middle", "Proximal")].copy()))
+
+
 def la_lista():
     t = np.arange(0, 36, 1 / FPS); her_eyes = np.array([HER[0] + 0.05, 1.60, HER[1]]); paper = np.array([2.25, BEAM_TOP, 1.28])
     stand = ease(t, 12.9, 14.6) * (1 - ease(t, 17.0, 18.2)) * 0.62
@@ -80,7 +86,7 @@ def la_lista():
     face(p, t, [(0.7, 2.6, "Doscientos once. Me falta uno."), (4.7, 2.0, "Rojas habló con usted. Se le nota."), (10.3, 3.0, "Al que viene de Paine no lo sacan. Lo cuentan."),
                 (14.6, 2.6, "Yo los llevaba caminando. Creí que era lo mejor."), (21.3, 1.5, "Usted no pasó por aquí.")], blinks=(1.9, 4.05, 6.6, 9.4, 12.4, 14.15, 17.5, 20.25, 23.4, 26.0, 28.8, 31.5, 34.2),
          worry=0.9 * ease(t, 13.4, 14.6) + 0.1, brow=0.25 * ease(t, 4.2, 4.6) * (1 - ease(t, 6.5, 8)), lids=0.38 * (1 - eyes_up) - 0.16 * eyes_up, seed=4)
-    p.save(OUT + "/salinas_lista.bin")
+    brazos(p, A, {"R": pinch(p)}); p.save(OUT + "/salinas_lista.bin")
     # La hoja: parte sobre la libreta y se va con los dedos. El lápiz sigue la punta de la mano.
     fingers = pinch(p); free = ease(t, 18.9, 19.45); q, away = sheet_pose(t, keys(t, [(0, 0.0), (18.95, 0.0), (19.5, 1.0), (20.0, 1.66), (20.8, 1.62), (21.9, 2.55), (36, 2.55)]), ease(t, 19.35, 20.05), 0.10 * np.sin(t * 1.3) * free)
     edge = paper + [-0.076, 0.012, 0.0]   # la toma de arriba, donde está el espiral
@@ -95,7 +101,7 @@ def la_lista():
     his = np.array([2.32, 1.56, 1.25]); look = np.clip(ease(t, 7.25, 7.85) - ease(t, 9.1, 9.7) + ease(t, 18.4, 19.0) - ease(t, 20.8, 21.4), 0, 1)
     aim = his * (1 - look)[:, None] + paper * look[:, None]
     e.look(ELLA.neck, ELLA.head, [], his * (1 - 0.30 * look)[:, None] + paper * 0.30 * look[:, None], 0.95, 0.0, max_head=1.1); e.look(ELLA.neck, ELLA.head, ELLA.eyes, aim + saccades(t, 0.035, 12), 0.0, 1.0)   # baja la vista, no la cabeza
-    e.save(OUT + "/isabella_lista.bin", her_face_salinas(t, [(7.8, 1.6, "¿Para qué anotó mi nombre?")], (1.1, 3.4, 5.6, 7.35, 9.45, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.12 + 0.30 * ease(t, 7.2, 7.8) + 0.10 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
+    brazos(e, ELLA); e.save(OUT + "/isabella_lista.bin", her_face_salinas(t, [(7.8, 1.6, "¿Para qué anotó mi nombre?")], (1.1, 3.4, 5.6, 7.35, 9.45, 11.0, 13.6, 16.4, 19.9, 22.7, 25.6, 29.0, 32.3), fear=0.12 + 0.30 * ease(t, 7.2, 7.8) + 0.10 * ease(t, 10.5, 13.0), cry=0.35 * ease(t, 14.5, 17.0)))
 
 
 HIT, ROLL, BACK, FALL = 7.2, 3.4, 22.7, 23.0   # los mismos segundos de levels/kit/live/salinas_tope.gd
