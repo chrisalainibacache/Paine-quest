@@ -7,6 +7,9 @@ extends Interactable
 @export var survivor_id := ""
 @export var lines: PackedStringArray = []
 @export var death_lines: PackedStringArray = []
+## Si falta esta bandera dice `unknown_lines` en vez de `lines` (p. ej. Rojas pregunta por Fuentes y no se habló con él).
+@export var known_flag := ""
+@export var unknown_lines: PackedStringArray = []
 ## Id de data/items/<id>.tres que entrega al hablar ("" = nada).
 @export var gives_item := ""
 @export var gives_amount := 1
@@ -86,20 +89,21 @@ func interact(player: Player) -> void:
     var item: ItemData = null
     if not gives_item.is_empty() and not GameState.has_flag(_given_flag()):
         item = load("res://data/items/%s.tres" % gives_item) as ItemData
-        # Nunca se pierde lo que entrega: sin lugar en la mochila, primero hay que hacer espacio.
-        if item != null and GameState.inventory.space_for(item) <= 0:
-            await Dialogue.say(["No me cabe nada más en la mochila."])
+        # Nunca se pierde lo que entrega: si no cabe todo, primero hay que hacer espacio.
+        if item != null and GameState.inventory.space_for(item) < gives_amount:
+            await Dialogue.say(["Quiere darme algo y no me cabe. Primero tengo que hacer espacio."])
             _busy = false
             return
-    await Dialogue.say(Array(lines))
+    var known := known_flag.is_empty() or unknown_lines.is_empty() or GameState.has_flag(known_flag)
+    await Dialogue.say(Array(lines if known else unknown_lines))
     if item != null:
         GameState.set_flag(_given_flag())
-        var taken := GameState.inventory.add(item, gives_amount)
+        GameState.inventory.add(item, gives_amount)
         if gives_clip >= 0 and item.kind == ItemData.Kind.WEAPON and item.weapon != null:
             # Cargador con menos balas que el máximo: queda guardado por arma (GameState.equip lo lee al equiparla).
             GameState.clips[item.id] = mini(gives_clip, item.weapon.clip_size)
         Sfx.play("pickup", null, -4.0)
-        var said := ["Recogí: %s." % (item.display_name + (" (%d)" % taken if item.is_stackable() else ""))]
+        var said := ["Recogí: %s." % (item.display_name + (" (%d)" % gives_amount if item.is_stackable() else ""))]
         if item.kind == ItemData.Kind.WEAPON and GameState.equipped == null:
             GameState.equipped = item
             GameState.clip = int(GameState.clips.get(item.id, item.weapon.clip_size))

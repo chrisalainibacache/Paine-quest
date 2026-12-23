@@ -980,7 +980,7 @@ solid = false
 position = Vector3(5.85, 0, 0.15)
 script = ExtResource("31_examine_spot")
 reach = 1
-lines = PackedStringArray("La pluma del paso quedó arriba. Lo que cierra es la reja.", "Abajo, en la vía, siluetas quietas. Todas miran la estación.", "Isabella: «¿Me esperan a mí… o esperan el tren?»")
+lines = PackedStringArray("La pluma del paso quedó arriba. Lo que cierra es la reja.", "Abajo, en la vía, siluetas quietas. Todas miran la estación.", "Isabella: «Los otros saltaron. Si me tuerzo un pie, no corro.»", "Isabella: «¿Me esperan a mí… o esperan el tren?»")
 
 [node name="Cart" type="Node3D" parent="Interactables"]
 position = Vector3(1.6, 0, 2.9)
@@ -1073,6 +1073,14 @@ position = Vector3(4.3, 0, -0.6)
 script = ExtResource("44_leo_hint")
 lines = PackedStringArray("Leo: La reja de la rampa tiene un candado nuevo.", "Leo: Esa cadena es nueva. La llave también tiene que estar cerca.", "Leo: La llave del candado está en el cajón de la mesa de la bodega.")
 hide_if_flag = "unlocked:gate_south"
+hide_if_item = "gate_key"
+
+[node name="LeoGateReady" type="Marker3D" parent="."]
+position = Vector3(4.3, 0, -0.6)
+script = ExtResource("44_leo_hint")
+lines = PackedStringArray("Leo: Ya tienes la llave. Es esa reja.", "Leo: Ya tienes la llave. Es esa reja.", "Leo: Usa la llave en la reja de la rampa.")
+hide_if_flag = "unlocked:gate_south"
+show_if_item = "gate_key"
 
 [node name="LeoTracks" type="Marker3D" parent="."]
 position = Vector3(4.3, 0, -0.75)
@@ -1303,6 +1311,7 @@ scale = Vector3(0.45, 0.45, 0.45)
 position = Vector3(0, 0, 0)
 script = ExtResource("50_story_beat")
 lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»")
+requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
 

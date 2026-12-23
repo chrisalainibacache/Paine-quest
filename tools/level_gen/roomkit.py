@@ -62,9 +62,10 @@ def roof_steps(points, start=0.0, gap=0.62, db=0.0, pitch=1.0):
     return out
 
 
-def add_flag_zone(s, name, center, size, flag):
+def add_flag_zone(s, name, center, size, flag, requires_flag=""):
     """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag`. Sirve con un Scene suelto o con un Kit."""
-    s.node(name, "Area3D", ".", position=v3(center), script=s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag)
+    s.node(name, "Area3D", ".", position=v3(center), script=s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag,
+           **({"requires_flag": '"%s"' % requires_flag} if requires_flag else {}))
     s.node("Zone", "CollisionShape3D", name, shape=s.subres("BoxShape3D", {"size": v3(size)}))
 
 
@@ -272,10 +273,13 @@ class Kit:
         self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/%s.tscn" % ("doc_" + kind if kind else "paper"), "PackedScene"),
                     rotation=v3(paper_rot), **extra)
 
-    def examine(self, name, pos, lines, reach=1.4):
+    def examine(self, name, pos, lines, reach=1.4, known_flag="", unknown_lines=()):
+        """`known_flag` + `unknown_lines`: lo que se dice si esa bandera falta (gente que Isabella no conoció)."""
         self.group("Interactables")
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % t for t in xs)
+        extra = {"known_flag": '"%s"' % known_flag, "unknown_lines": arr(unknown_lines)} if known_flag else {}
         self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res(IA("examine_spot"), "Script"),
-                    reach=fmt(reach), lines="PackedStringArray(%s)" % ", ".join('"%s"' % t for t in lines))
+                    reach=fmt(reach), lines=arr(lines), **extra)
 
     def interact(self, name, script, pos, **props):
         self.group("Interactables")
@@ -423,7 +427,7 @@ class Kit:
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=()):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
         «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
@@ -436,6 +440,7 @@ class Kit:
         if gives_clip >= 0: p["gives_clip"] = str(int(gives_clip))
         if rise_flag: p["rise_flag"] = '"%s"' % rise_flag
         if wound_bones: p["wound_bones"] = arr(wound_bones)
+        if known_flag: p["known_flag"] = '"%s"' % known_flag; p["unknown_lines"] = arr(unknown_lines)
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
 
     # --- Cámaras y apariciones
@@ -537,9 +542,9 @@ class Kit:
         import bags
         bags.add_bag(self.s, name, pos, puzzle, items, counts, kind, yaw)
 
-    def flag_zone(self, name, center, size, flag):
+    def flag_zone(self, name, center, size, flag, requires_flag=""):
         """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag` (dispara infectados con appear_flag)."""
-        add_flag_zone(self.s, name, center, size, flag)
+        add_flag_zone(self.s, name, center, size, flag, requires_flag)
 
     def runner(self, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", **extra):
         """Gente viva que huye (fleeing_survivor.gd): aparece en points[0] al existir `trigger_flag`, cruza corriendo gritando `lines` (subtítulos

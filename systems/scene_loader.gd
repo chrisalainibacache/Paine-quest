@@ -15,12 +15,15 @@ static var intros_enabled := true
 ## Las pruebas y las capturas la apagan (no hay que esperar un video).
 static var cinematics_enabled := true
 const OPENING_VIDEO := "res://assets/video/intro.ogv"
+const REENTRY_GUARD := preload("res://actors/enemies/reentry_guard.gd")
 var room: Room
 var world: Node3D
 var player: Player
 var leo: Node3D
 var fade: ColorRect
 var busy := false
+## La sala que se está cargando ya se había visitado.
+var _returning := false
 ## Al terminar de llegar a una sala, las puertas no se pueden usar durante ARRIVAL_GUARD_MS (dev-7: el toque que quedaba
 ## guardado del cambio de sala, o uno doble, usaba al tiro la puerta de vuelta, a 0,4 m de la llegada, y Isabella rebotaba:
 ## «no se puede entrar a la bodega»).
@@ -131,7 +134,9 @@ func _place_room(room_path: String, spawn_id: String, use_saved_transform: bool)
     GraphicsSettings.apply(room)
     GameState.room_path = room_path
     GameState.spawn_id = spawn_id
-    GameState.set_flag("visited:" + room_path.get_file().get_basename())
+    var visited := "visited:" + room_path.get_file().get_basename()
+    _returning = GameState.has_flag(visited)
+    GameState.set_flag(visited)
 
     var spawn := GameState.spawn_transform if use_saved_transform else room.get_spawn(spawn_id)
     # Los marcadores miran hacia -Z; el modelo de Isabella mira hacia +Z.
@@ -241,6 +246,8 @@ func _play_story_beat() -> void:
 func _settle() -> void:
     await get_tree().physics_frame
     await get_tree().physics_frame
+    if _returning:
+        REENTRY_GUARD.apply(room, player)
     room.pick_camera_for(player)
 
 

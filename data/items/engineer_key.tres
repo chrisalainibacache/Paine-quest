@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" path="res://levels/kit/items/key.tscn" id="2_model"]
 
 [resource]
-lock_ids = PackedStringArray("underpass_gate")
 script = ExtResource("1_data")
+lock_ids = PackedStringArray("shed_gate")
 id = "engineer_key"
 display_name = "Llave del maquinista"
-description = "Llave de servicio de EFE con una etiqueta: «REJA PASO BAJO NIVEL – D-16008»."
+description = "Llave de servicio de EFE con una etiqueta: «GALPÓN DE CARGA – D-16008»."
 kind = 3
 max_stack = 1
 heal_amount = 0

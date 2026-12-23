@@ -25,7 +25,8 @@ for i, (x, z, s) in enumerate([(-3.5, 0.4, 1.8), (1.0, -0.5, 2.2), (4.6, 0.6, 1.
     k.decal("Water%d" % i, "damp_stain", (x, 0.013, z), s, "up", rot=i * 1.3)
 k.decal("Drag", "blood_drag", (2.0, 0.015, 0.2), (3.0, 1.0), "up", rot=3.1)
 # Interactuables.
-k.door("ToConvoy", (-6.6, 0, 0.0), T % "convoy_side", "from_underpass", prompt="SUBIR", reach=1.3)
+k.door("ToConvoy", (-6.6, 0, 0.0), T % "convoy_side", "from_underpass", prompt="SUBIR", reach=1.3,
+       lock_id="underpass_gate", one_way=True, one_way_origin=True, metal_door=True)   # al cruzarla queda abierta de los dos lados
 k.door("ToSwitchHouse", (6.6, 0, 0.0), T % "switch_house", "from_underpass", reach=1.3)
 # Escotilla al cuarto de drenaje: solo se abre desde el otro lado (atajo).
 k.door("ToDrain", (-3.0, 0, 1.4), T % "cuarto_drenaje", "from_underpass", prompt="SUBIR", reach=1.3,

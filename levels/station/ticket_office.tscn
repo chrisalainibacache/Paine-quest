@@ -706,7 +706,7 @@ scale = Vector3(1.6, 1.6, 1.6)
 [node name="LeoSafe" type="Marker3D" parent="."]
 position = Vector3(2.2, 0, -1.6)
 script = ExtResource("27_leo_hint")
-lines = PackedStringArray("Leo: Rosa dejó un papel sobre la caja fuerte. Es para don Héctor.", "Leo: Rosa le dejó la clave a Héctor. Es una hora.", "Leo: La hora del reloj de la sala de espera. Está en el libro.")
+lines = PackedStringArray("Leo: Rosa dejó un papel sobre la caja fuerte. Es para Raúl.", "Leo: Rosa le dejó la clave a Raúl. Es una hora.", "Leo: La hora del reloj de la sala de espera. Está en el libro.")
 hide_if_flag = "puzzle:station_locker_code:code_solved"
 
 [node name="Windows" type="Node3D" parent="Interactables"]

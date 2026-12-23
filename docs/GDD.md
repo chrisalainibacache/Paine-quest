@@ -64,7 +64,7 @@ Isabella llega a la estación vacía buscando un tren a Santiago. La estación e
 Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina cuando Isabella baja a la vía desde el andén sur.
 
 ### Capítulo 2 — Las vías
-Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel por donde llegaron se vino abajo apenas salieron: la boca queda libre y el derrumbe llena el tubo un metro adentro, hasta la bóveda (así se entiende por dónde pasaron y por qué no hay vuelta atrás). La primera vez que se entra, antes de la intro, retumba el derrumbe: golpe grave, polvo que sale por la boca y vibración del teléfono (sin mover la cámara, para no desfasar el fondo prerenderizado); la intro abre con «Detrás, el túnel se vino abajo.». Las vías nunca terminan en una pared.
+Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre el candado del galpón de carga. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel por donde llegaron se vino abajo apenas salieron: la boca queda libre y el derrumbe llena el tubo un metro adentro, hasta la bóveda (así se entiende por dónde pasaron y por qué no hay vuelta atrás). La primera vez que se entra, antes de la intro, retumba el derrumbe: golpe grave, polvo que sale por la boca y vibración del teléfono (sin mover la cámara, para no desfasar el fondo prerenderizado); la intro abre con «Detrás, el túnel se vino abajo.». Las vías nunca terminan en una pared.
 
 **Escalada en tres tiempos**
 - *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
@@ -100,7 +100,7 @@ escribe con ese cariño.
 - **Aspecto y movimiento (S8, pedido de Chris: «que se vea más real»):** modelo en metros reales (antes
   armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris plomo liso (sin rayas, decisión de Chris) procedural con
   pecho y patas blancos (`shaders/leo_fur*.gdshader`) y 4 capas de pelo corto, ojos con iris verde y pupila
-  vertical que se dilata con poca luz o alerta, 3 bigotes por lado. Animaciones propias horneadas con
+  vertical que se dilata con poca luz o alerta, 3 bigotes finos y cortos por lado, que de lejos se desvanecen. Animaciones propias horneadas con
   `tools/bake_leo_animations.gd` (`leo_animations.res`): caminar, trotar, galopar (patas traseras juntas,
   espalda que se estira), sentarse, echarse (tras 25 s quieta), bufido (lomo arqueado, cola erizada) y
   acicalarse (sentada, cada 9–16 s). Velocidades de marcha 0,6 / 1,3 / 3,2 m/s = velocidad natural de cada
@@ -510,14 +510,14 @@ subirlo a 5 vuelve a ofrecer el resto).
 **Cambio de guion (diciembre, revisión de Opus):** el guion ya no es solo papeles. Hay una voz humana viva (Raúl), dos milicianos con nombre (cabo Fuentes y sargento Rojas), mensajes de Paz que cambian el objetivo, Skull visto desde la pasarela y Jorge golpeando tras una puerta. Texto final en `docs/REVISION_CAP1_2_OPUS.md` §3. Cada capítulo tiene tres tiempos: señal, amenaza, estallido, y después una sala segura. Se quitaron todos los baúles de la versión publicada (el código queda sin usarse).
 
 ### Capítulo 2 — Las vías (completo)
-Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre la reja del paso bajo nivel). Sin puzles; el fuego es escenografía.
+Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre el candado del galpón de carga). La reja del paso bajo nivel solo se abre desde abajo: el recorrido es galpón, pasarela, drenaje y paso. Sin puzles; el fuego es escenografía.
 
 | # | Sala (`levels/tracks/`) | Qué pasa |
 | --- | --- | --- |
 | 1 | Vía norte (`track_north`) | Intro con el último mensaje de Paz. Video de Skull, primer infectado rápido. El túnel de regreso está cerrado por escombros y una reja caída. |
 | 2 | Tren descarrilado (`derailed_train`) | Locomotora volcada, vagón fuera de la vía, mapa de la zona en una maleta, rieles sueltos junto al coche. |
 | 3 | Interior del vagón (`wagon_interior`) | El **sargento Rojas** (cadáver sentado), **Mauser** en el portaequipaje, estuche con la llave. **Estallido 1:** al sacar la llave suben 3 infectados por el extremo este; un bolso deja balas. |
-| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Reja del paso bajo nivel (llave del maquinista); atajo al galpón. |
+| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Puerta del galpón con candado (llave del maquinista). La reja del paso bajo nivel se tranca por dentro: se abre desde abajo y queda como atajo. |
 | 5 | Galpón de carga (`galpon_carga`) | Estiba con munición; sube a la pasarela. |
 | 6 | Pasarela del convoy (`pasarela_convoy`) | Sobre el patio: se ve a Skull a lo lejos. **3 infectados sobre la pasarela.** Atajo de regreso al patio. |
 | 7 | Cuarto de drenaje (`cuarto_drenaje`) | Pasillo del atajo; la escotilla baja al paso bajo nivel (una sola vía). |
@@ -678,7 +678,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 9. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 5 implementado (Claude, 2026-11-30):** `docs/zonas/cap5_centro_nos.md` y `cap5_centro_nos_textos.md`. Hub = atrio; tres alas (Investigación, Atención, Contención) con su llave de paso; un solo panel exige las tres (`unlocked:nos_tres_llaves`) y abre el preaislamiento y la sala de aislamiento. Jefe final Rosa-Skull en tres fases (`final_boss.gd`), con respiro de Leo, decisión de cortar el gas y ventaja de Paz si se ayudó a Tomás. El juego termina con la pantalla de fin del capítulo 5.
 
 10. **Puzzles: diseño mínimo (pedido de Chris, 2026-12-08).** «Solo deja una llave que hay que encontrar y unas pistas para sacar la metralleta de un locker y la escopeta en una mesa al lado de un muerto.» El capítulo 1 es la plantilla de todos:
-   - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → reja del paso bajo nivel; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
+   - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → puerta del galpón de carga; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
    - **Un solo candado con clave en todo el juego:** el casillero de don Héctor («H. SOTO», pasillo de servicio) con la metralleta. Clave 0712 = la hora en que volvieron los pasajeros (papel de Rosa sobre la caja fuerte + libro de la boletería + reloj detenido de la sala de espera).
    - **Arma por hallazgo, sin puzle:** la escopeta en la mesa de Raúl del cabo Fuentes moribundo (cap. 1); en los capítulos siguientes, cada arma nueva junto a un muerto (ver §5).
    - **Fuera:** códigos 2100/0427/1708/16008, la caja fuerte con clave, fusibles (estación y taller), válvulas del fuego, palancas del canal y del vagón, batería de la radio, sellos azul/rojo/verde, suero de Tomás, llaves de oficina/rejilla/armero/frío/celda/archivo y las tres llaves de paso. Sus premios quedaron sueltos en los mismos muebles (ver `docs/ECONOMIA.md`). El resto de las puertas están abiertas (los atajos de un solo lado siguen igual).
@@ -819,3 +819,14 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Cuerpo y movimiento:** Microsoft Rocketbox (MIT), captura de movimiento real; encima se calculan mirada, ojos, boca según el texto y manos apoyadas. Isabella usa su modelo nuevo (`docs/ISABELLA.md`), que mueve la boca y la cara.
 - **Reglas:** 18 a 27 s; cámaras propias; franjas y subtítulos de siempre; no se salta, un toque tras 1 s pasa a la línea siguiente; solo milicia; todo se restaura al terminar o cortar. Motor en `levels/kit/live/`, tubería en `tools/cinematics/README.md`.
 - Pruebas: `tests/live_scene_test.gd`.
+
+## Lógica de los capítulos 1 y 2 (2026-12-22, revisión pedida por Chris: «arregla todo»)
+- **Fin del capítulo 1:** la partida se guarda al llegar a la pantalla final, apuntando al capítulo 2. Cerrar el juego ahí ya no hace perder el capítulo.
+- **No se sale sin pistola:** la barra de la bodega solo se retira después de encontrar la pistola; Leo manda a la boletería. Vale también para partidas ya empezadas.
+- **Patio (cap. 2):** el candado de EFE pasó de la reja del paso a la puerta del galpón. La reja se tranca por dentro y se abre desde abajo. Orden único: vagón, llave, galpón, pasarela, drenaje, paso. Las partidas con la reja ya abierta quedan con ambas abiertas.
+- **Volver a una sala con infectados** (`actors/enemies/reentry_guard.gd`): nadie de pie espera a menos de 3 m de la puerta; pasa al punto de llegada más lejano. La primera visita no cambia.
+- **Los infectados conservan su estado al volver:** el muerto queda donde cayó y el herido sigue herido.
+- **Nada se pierde por mochila llena:** un moribundo espera a que haya espacio antes de hablar; un estuche entrega siempre la llave y guarda el resto. El mapa marca la sala pendiente mientras falte recibir el arma.
+- **Los textos respetan lo que Isabella vio:** Hernán, Arturo, Rojas y Raúl tienen una versión para quien no los conoció (`known_flag`, `known_item`). Paz 2 no llega sin Paz 1.
+- **Por qué hace falta la llave de la rampa:** otros saltaron a la vía; Isabella no, porque con un pie torcido no podría correr.
+- Prueba automática: `tests/logic_test.gd`.

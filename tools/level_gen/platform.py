@@ -176,6 +176,9 @@ s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.
        target_room='"res://levels/station/south_platform.tscn"', target_spawn='"from_north_platform"',
        lock_id='"station_shortcut_1"', one_way="true", one_way_origin="false",
        locked_text='"El portón al andén sur. Trancado por el otro lado.\\nAlguien no quería que nada entrara desde allá."', metal_door="true")
+# Por qué Isabella necesita la llave de la rampa si otros (Rosa, Arturo, Hernán) ya bajaron a la vía.
+s.node("EdgeLook", "Node3D", "Interactables", position=v3((-1.4, 0, -0.75)), script=s.res(IA("examine_spot"), "Script"), reach="1.0",
+       lines='PackedStringArray("La baranda. Abajo, la vía y un túnel sin luz.", "Leo: Por ahí saltaron los otros. Huelo su miedo.", "Isabella: «Yo, por la rampa. Si me tuerzo un pie, no corro.»")')
 
 # --- Don Arturo (escena de encuentro E1, docs/PLAN_ENCUENTROS.md): al terminar la intro del andén sale de la sala de espera (puerta detrás
 # de la cámara West: solo se oye), camina hasta Isabella, conversa con franjas de cine y se va por donde vino. Una sola vez (met:arturo);

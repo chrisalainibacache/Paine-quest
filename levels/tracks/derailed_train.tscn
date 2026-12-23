@@ -738,6 +738,8 @@ position = Vector3(-10.5, 0, 3)
 script = ExtResource("25_examine_spot")
 reach = 1.3
 lines = PackedStringArray("El hombre de la oficina de Raúl. Mordido en el cuello.", "En la mano, la foto: él y una mujer de abrigo rojo.", "Leo: La encontró, Isabella.")
+known_flag = "met:hernan"
+unknown_lines = PackedStringArray("Un hombre de overol. Mordido en el cuello.", "En la mano, una foto: él y una mujer de abrigo rojo.", "Leo: La andaba buscando, Isabella.")
 
 [node name="Phone" type="MeshInstance3D" parent="Interactables"]
 position = Vector3(-10, 0.02, 3.2)

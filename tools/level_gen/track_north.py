@@ -126,7 +126,9 @@ with k.untracked():
     k.block("ArturoCase", "Interactables", (-1.75, 0.09, -0.45), (0.42, 0.13, 0.3), "wood", solid=False, rot=(0, 0.5, 0))
     k.examine("ArturoLook", (-2.3, 0, -0.1), ["El caballero del andén. Boca abajo entre los durmientes.",
                                               "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.",
-                                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3)
+                                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3, known_flag="met:arturo",
+              unknown_lines=["Un hombre de terno gris. Boca abajo entre los durmientes.", "Todavía aprieta un maletín.",
+                             "Leo: No lo mires mucho, Isabella. Ya no está aquí."])
 # Cámaras.
 k.camera("West", (-4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (1.6, 3.2, 3.1), (-6.5, 0.3, -1.0), fov=58)
 k.camera("East", (4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (-1.6, 3.2, 3.1), (6.5, 0.5, -0.4), fov=58)

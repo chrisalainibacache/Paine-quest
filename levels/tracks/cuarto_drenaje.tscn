@@ -289,7 +289,8 @@ wound_bones = PackedStringArray("LeftUpperLeg")
 [node name="LeoDrain" type="Marker3D" parent="."]
 position = Vector3(0, 0, -1.2)
 script = ExtResource("14_leo_hint")
-lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla baja al paso. Es de ida, no de vuelta.")
+lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no.")
+hide_if_flag = "one_way_open:tracks_shortcut_drain"
 
 [node name="Detail" type="Node3D" parent="."]
 

@@ -90,7 +90,9 @@ with k.untracked():
     k.infected("Hernan", (-10.9, 0.05, 3.5), yaw=0.6, state="corpse", kind="infected_laborer", cloth={"Orange": (0.28, 0.36, 0.25)})
     k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre de la oficina de Raúl. Mordido en el cuello.",
                                               "En la mano, la foto: él y una mujer de abrigo rojo.",
-                                              "Leo: La encontró, Isabella."], reach=1.3)
+                                              "Leo: La encontró, Isabella."], reach=1.3, known_flag="met:hernan",
+              unknown_lines=["Un hombre de overol. Mordido en el cuello.", "En la mano, una foto: él y una mujer de abrigo rojo.",
+                             "Leo: La andaba buscando, Isabella."])
     k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
     k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.4)   # 1,0 no alcanzaba desde el piso caminable (auditoría)
     k.infected("Esposa", (-8.1, 0.05, 3.9), yaw=-1.2, state="lying", kind="infected_woman", cloth={"Blouse": (0.75, 0.06, 0.06)})

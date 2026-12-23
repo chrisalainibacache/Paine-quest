@@ -5,6 +5,9 @@ extends Interactable
 @export var lines: PackedStringArray = []
 @export var repeat_lines: PackedStringArray = []
 @export var sets_flag: String = ""
+## La primera vez, si Isabella ya lleva este ítem, dice `known_lines` en vez de `lines`.
+@export var known_item: String = ""
+@export var known_lines: PackedStringArray = []
 
 
 func _init() -> void:
@@ -14,6 +17,7 @@ func _init() -> void:
 func interact(_player: Player) -> void:
     Sfx.play("door", global_position, -14.0)
     var first := sets_flag.is_empty() or not GameState.has_flag(sets_flag)
-    await Dialogue.say(Array(lines if first or repeat_lines.is_empty() else repeat_lines))
+    var known := not known_lines.is_empty() and GameState.inventory.has_id(known_item)
+    await Dialogue.say(Array((known_lines if known else lines) if first or repeat_lines.is_empty() else repeat_lines))
     if not sets_flag.is_empty():
         GameState.set_flag(sets_flag)

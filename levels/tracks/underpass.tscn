@@ -382,7 +382,11 @@ script = ExtResource("18_door")
 reach = 1.3
 target_room = "res://levels/tracks/convoy_side.tscn"
 target_spawn = "from_underpass"
+lock_id = "underpass_gate"
 prompt = "SUBIR"
+metal_door = true
+one_way = true
+one_way_origin = true
 
 [node name="ToSwitchHouse" type="Node3D" parent="Interactables"]
 position = Vector3(6.6, 0, 0)
