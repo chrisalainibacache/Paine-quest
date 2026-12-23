@@ -124,6 +124,8 @@ class Reel:
         s.d["lines"].append(dict(at=round(at + s.corre, 3), until=round(until + s.corre, 3), text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
     def cue(s, at, *c): s.d["cues"].append([round(at + s.corre, 3)] + list(c))
     def write(s):
+        usados = {c + ".bin" for d in s.d["shots"] for c in list(d["people"].values()) + ([d["objects"]] if "objects" in d else [])}
+        for viejo in (set(os.listdir(s.bin)) - usados): os.remove(s.bin + "/" + viejo)   # lo de versiones anteriores no se hornea
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])
         json.dump(s.d, open(s.out + "/escena.json", "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); print(s.name, len(s.d["shots"]), "planos", s.d["length"], "s")
 

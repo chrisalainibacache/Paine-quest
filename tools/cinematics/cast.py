@@ -66,6 +66,22 @@ def plant_feet(who, pose, base):
         fwd = pose.forward(who.leg[s][1]); pose.reach(up, lo, foot, spot, fwd, 1.0); pose.orient(foot, q, 1.0)
 
 
+def girar(who, t, layers, at, y0, y1, a, b, pasos=None):
+    """Se da vuelta como una persona: pie, pie, y la cadera va entre los dos (nunca el tronco solo). De `y0` a `y1` grados entre los segundos `a` y `b`.
+    Devuelve (actuación, rumbo del cuerpo por cuadro)."""
+    dy = y1 - y0; N = pasos or max(2, int(np.ceil(abs(dy) / 50.)) + 1); F = len(t); d = (b - a) / (N * .72 + .28); orden = "LR" if dy > 0 else "RL"   # parte el pie del lado hacia el que gira
+    rum = {s: np.full(F, float(y0)) for s in "LR"}; alza = {s: np.zeros(F) for s in "LR"}
+    for k in range(N):
+        s = orden[k % 2]; w = ease(t, a + k * d * .72, a + k * d * .72 + d); meta = y0 + dy * min(1., (k + 1) / (N - 1.)); ant = y0 + dy * min(1., max(0., (k - 1) / (N - 1.))) if k > 1 else y0
+        rum[s] += (meta - ant) * w; alza[s] = np.maximum(alza[s], np.sin(np.pi * w) * .045)
+    cuerpo = gauss(np.pad((rum["L"] + rum["R"]) / 2, 12, "edge"), 2.2)[12:-12]; base = act(who, t, layers, (0, 0), 0.); p = act(who, t, layers, at, cuerpo, False); apoyo = gauss(np.pad(alza["R"] - alza["L"], 12, "edge"), 2.)[12:-12] / .045
+    r = np.radians(cuerpo); p.root = p.root + np.stack([np.cos(r) * apoyo * .022, -.012 * np.abs(apoyo), -np.sin(r) * apoyo * .022], -1); p.fk()
+    for s in "LR":
+        up, lo, ft = who.leg[s]; Y = qaxis((0, 1., 0), np.radians(rum[s])); g = qr(Y, np.broadcast_to(np.median(base.P[:, ft], 0) * v(1, 0, 1), (F, 3))) + v(at[0], 0, at[1]); g[:, 1] = who.b.P0[ft][1] + alza[s]; q = base.G[:, ft]; q = np.where((q * q[:1]).sum(-1, keepdims=True) < 0, -q, q); q = qn(np.median(q, 0))
+        rod = qr(qaxis((0, 1., 0), np.radians(rum[s] * .5 + cuerpo * .5)), np.broadcast_to([0, 0, 1.], (F, 3))); p.reach(up, lo, ft, g, rod, 1.); p.orient(ft, qm(Y, np.broadcast_to(q, (F, 4))), 1.)
+    natural(p, who); return p, cuerpo
+
+
 def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1, pain=0.0, amp=1.0):
     """Cara del teniente: boca según el texto, pestañeo, cejas. brow: baja (−) o sube (+); worry: sube solo el centro; lids: párpados caídos 0..1;
     pain: ceño junto, ojos apretados y labios estirados sobre los dientes."""

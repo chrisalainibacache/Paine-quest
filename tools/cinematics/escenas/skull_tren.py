@@ -13,17 +13,21 @@ E = Reel("skull_tren", 18.2, {"isabella": dict(model=ISA), "cerca": dict(model=I
               **{"Chispa%d" % i: dict(cuadro=[.05 + .11 * ((i * 7) % 11) / 10, .0075 + .004 * (i % 3)], png="chispa.png", col=[1.] * 3, plano=True, suma=True, sombra=False, orden=3) for i in range(N)},
               **{"Raya%d" % i: dict(cuadro=[.115, .021], png="raya.png", alfa=True, col=[1., 1., 1.], rug=.35, met=.2, sombra=False, orden=1) for i in range(M)},
               Estela=dict(cuadro=[.42, .034], png="chispa.png", plano=True, suma=True, sombra=False, orden=2), Fogon=dict(cuadro=[.30, .30], png="fogon.png", plano=True, suma=True, sombra=False, orden=3)),
-         sala="res://levels/tracks/derailed_train.tscn", hide=["Trains/WreckTipped/Wagon/TailLamp1", "Trains/CoachWest/Wagon/TailLamp-1", "Trains/CoachWest/SootUpperS", "Trains/FreightJammed/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp1"], bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"))
+         sala="res://levels/tracks/derailed_train.tscn", hide=["Trains/WreckTipped/Wagon/TailLamp1", "Trains/CoachWest/Wagon/TailLamp-1", "Trains/CoachWest/SootUpperS", "Trains/FreightJammed/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp1"], bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), brazos=True)
 y_, x_ = np.mgrid[-1:1:32j, 0:1:256j]; k_ = np.clip(1 - np.abs(y_) / (.12 + .88 * x_), 0, 1) * x_ ** 1.4 * np.clip((1 - x_) / .05, 0, 1)   # la cabeza de la chispa va adelante y la cola se apaga
 Image.fromarray((np.dstack([np.clip(k_ * 2.2, 0, 1), np.clip(k_ * 1.9 - .22, 0, .92), np.clip(k_ * 2.4 - 1.05, 0, .75), k_ ** .5]) * 255).astype("u1")).save(E.out + "/chispa.png")
 y_, x_ = np.mgrid[-1:1:128j, -1:1:128j]; k_ = np.clip(1 - np.hypot(x_, y_), 0, 1); Image.fromarray((np.dstack([np.clip(k_ ** 2.2 * 1.6, 0, 1), np.clip(k_ ** 3 * 1.5, 0, 1), np.clip(k_ ** 6 * 1.6, 0, 1), np.clip(k_ * 3, 0, 1)]) * 255).astype("u1")).save(E.out + "/fogon.png")
 r_ = np.random.RandomState(9); y_, x_ = np.mgrid[-1:1:48j, 0:1:256j]; w_ = np.convolve(np.pad(r_.rand(256), 12, "wrap"), np.ones(25) / 25, "valid"); b_ = np.clip((.30 + 1.1 * (w_ - .5) - np.abs(y_ - .25 * (w_ - .5))) / .10, 0, 1); g_ = .62 + .30 * r_.rand(48)[:, None] + .08 * r_.rand(48, 256); c_ = np.clip((.72 - np.abs(y_)) / .25, 0, 1)   # metal pelado al centro, pintura levantada en los bordes
 Image.fromarray((np.dstack([b_ * g_ + (1 - b_) * .10, b_ * g_ * .97 + (1 - b_) * .07, b_ * g_ * .92 + (1 - b_) * .05, np.maximum(b_, c_ * .75)]) * 255).astype("u1")).save(E.out + "/raya.png")
 CI = v(IS[0], 1.58, IS[1]); CS = v(SK[0], 2.25, SK[1]); FUE = (1., .46, .18); LUN = (.55, .68, 1.); LAM = (1., .80, .5)
+LLEVA = {"Fierro": ("isabella", "R")}; LLEVA_C = {"Fierro": ("cerca", "R")}
 W = .958   # metros por segundo de su caminar
 
 
 def isa(t, yaw, gaze, clip="f_idle_nervous_01", start=2., at=IS, **k): return look(act(ELLA, t, [(clip, start, .7, None, True)], at, yaw), ELLA, gaze, **k)
+def rumbo_a(t, y0, y1, a, b, h0, h1, d=6.):
+    """la mirada barre de un rumbo a otro por el lado en que gira el cuerpo, nunca por detrás de la cabeza."""
+    w = ease(t, a, b); y = np.radians(y0 + (y1 - y0) * w); return CI + np.stack([np.sin(y) * d, h0 + (h1 - h0) * w, np.cos(y) * d], -1)
 def skull(clip, ruta, desde=0., vel=1., giros=None, brasa=None, lazo=True): return dict(clip=clip, ruta=[list(map(float, r)) for r in ruta], desde=desde, vel=vel, lazo=lazo, giros=giros or {}, **(dict(brasa=brasa) if brasa else {}))
 def fierro(p, at, eje, palma):
     """el fierro empuñado en la mano derecha: `at` el centro del puño, `eje` hacia dónde va la punta."""
@@ -37,8 +41,8 @@ def abajo(p, t, yaw):
 # 1. Recogió el fierro y mira la puerta. Atrás, entre los vagones, se enciende una brasa que ella no ve.
 t = E.time(0, 3.2); F = len(t); yaw = -90; f, l = dir_(yaw); b = ease(t, 1.2, 2.0); sube = v(IS[0], 1.20, IS[1]) + f * .33 - l * .08
 p = isa(t, yaw, mix(many(sube + f * .1, F), PUERTA, b), start=1.); G = fierro(p, mix(many(sube, F), v(IS[0], 1.14, IS[1]) + f * .29 - l * .10, b) + sway(t, .004, 3), mix(many(l * .72 + UP * .66 + f * .10, F), l * .50 + UP * .80 + f * .22, b), f * .5 + l * .8)
-E.shot((-5.55, 1.50, .55), (-2.2, 1.34, 1.32), 42, {"isabella": (p, her_face(t, [], (.9, 2.4), firm=.35))}, {"Fierro": G}, (), 1.0,
-       [light((-4.6, 2.2, .3), LUN, .8, 3.6, solo=True), light((-2.2, 1.8, .2), FUE, .5, 3., solo=True)], to_cam=(-5.3, 1.50, .60), bestia=skull("caminar", [[0, 10.3, .1, -2.0, -62], [3.2, 8.35, .1, -.10, -62, 1]], brasa=[[0, .3], [2.2, 2.4]]))
+E.shot((-5.55, 1.50, .55), (-2.2, 1.34, 1.32), 42, {"isabella": (p, her_face(t, [], (.9, 2.4), firm=.35))}, {"Fierro": G}, tiene=LLEVA, show=(), room=1.0,
+       lights=[light((-4.6, 2.2, .3), LUN, .8, 3.6, solo=True), light((-2.2, 1.8, .2), FUE, .5, 3., solo=True)], to_cam=(-5.3, 1.50, .60), bestia=skull("caminar", [[0, 10.3, .1, -2.0, -62], [3.2, 8.35, .1, -.10, -62, 1]], brasa=[[0, .3], [2.2, 2.4]]))
 
 # 2. El gancho raya el costado del coche y saca chispas.
 t = E.time(3.2, 4.9); F = len(t); x0 = 7.6; RO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skull_roce.json"))); TT = np.arange(19) * .1; r = np.random.RandomState(4); O2 = {}   # skull_roce.gd: el brazo sigue una línea del costado
@@ -54,13 +58,13 @@ E.shot((5.35, 1.22, .95), (6.95, 1.24, 2.45), 44, None, O2, (), 1.0, [light((5.0
        to_cam=(4.25, 1.22, .95), to_aim=(5.75, 1.24, 2.45), bestia=skull("caminar", [[0, x0, .1, 1.05, -90], [1.7, x0 - 1.7 * W, .1, 1.05, -90, 1]], .5, giros=ROCE))
 
 # 3. Lo oye. Da vuelta la cara de a poco.
-t = E.time(4.9, 7.1); F = len(t); w = ease(t, .7, 1.7); y3 = -90 - 95 * w; e = isa(t, y3, mix(many(PUERTA, F), CS, ease(t, .45, 1.35)), start=6., max_head=1.25); G = abajo(e, t, y3)
-E.shot((-2.30, 1.57, .42), (-3.4, 1.55, 1.34), 35, {"cerca": (e, her_face(t, [], (.3,), fear=.35 + .6 * ease(t, 1.0, 1.9), gasp=.45 * ease(t, 1.35, 1.9)))}, {"Fierro": G}, (), 1.0,
-       [light((-3.6, 2.0, .1), LUN, .8, 3.2, solo=True), light((-1.6, 1.7, 1.2), FUE, .9, 3.6, solo=True)], to_fov=31)
+t = E.time(4.9, 7.1); F = len(t); e, y3 = girar(ELLA, t, [("f_idle_nervous_01", 6., .7, None, True)], IS, -90, -185, .75, 1.95); look(e, ELLA, rumbo_a(t, -81, -268, .45, 1.60, -.1, .5), max_head=1.15); G = abajo(e, t, y3)
+E.shot((-2.30, 1.57, .42), (-3.4, 1.55, 1.34), 35, {"cerca": (e, her_face(t, [], (.3,), fear=.35 + .6 * ease(t, 1.0, 1.9), gasp=.45 * ease(t, 1.35, 1.9)))}, {"Fierro": G}, tiene=LLEVA_C, show=(), room=1.0,
+       lights=[light((-3.6, 2.0, .1), LUN, .8, 3.2, solo=True), light((-1.6, 1.7, 1.2), FUE, .9, 3.6, solo=True)], to_fov=31)
 
 # 4. Lo que ella ve: sale entero, con el fuego atrás.
 t = E.time(7.1, 9.6); F = len(t); e = isa(t, 90, CS, start=9.); G = abajo(e, t, 90)
-E.shot((-4.75, 1.60, 1.80), (4.8, 1.38, .93), 27, {"isabella": (e, her_face(t, fear=.8))}, {"Fierro": G}, (), 1.0, [light((7.6, 2.4, .3), FUE, 4.0, 6.), light((3.0, 3.2, 1.8), LUN, 2.6, 6.), light((-2.8, 2.1, .3), FUE, .5, 3., solo=True)], to_fov=24,
+E.shot((-4.75, 1.60, 1.80), (4.8, 1.38, .93), 27, {"isabella": (e, her_face(t, fear=.8))}, {"Fierro": G}, tiene=LLEVA, show=(), room=1.0, lights=[light((7.6, 2.4, .3), FUE, 4.0, 6.), light((3.0, 3.2, 1.8), LUN, 2.6, 6.), light((-2.8, 2.1, .3), FUE, .5, 3., solo=True)], to_fov=24,
        bestia=skull("caminar", [[0, SK[0] + 2.5 * W, .1, SK[1], -90], [2.5, SK[0], .1, SK[1], -90, 1]], .2))
 
 # 5. Levanta la cara y grita.
@@ -69,17 +73,17 @@ E.shot((2.95, .95, .45), (4.72, 2.02, 1.06), 46, None, None, (), 1.0, [light((3.
        bestia=skull("quieto", [[0, SK[0], .1, SK[1], -90]], .4, brasa=[[0, 1.], [.7, 1.], [1.1, 2.6]], giros={"spine_03": [[0, 8, 0, 0], [.5, 8, 0, 0], [1.0, -12, 0, 0]], "head": [[0, 14, 0, 0], [.5, 14, 0, 0], [1.0, -16, 0, 0]], "jaw": [[0, -14, 0, 0], [.6, -14, 0, 0], [1.0, 14, 0, 0]]}))
 
 # 6. Ella: el susto, y los ojos se van a la puerta.
-t = E.time(11.9, 13.8); F = len(t); g = ease(t, 1.05, 1.45); lado = v(-4.6, 1.5, 3.4); e = isa(t, 72, mix(many(CS, F), lado, g), eyes_at=mix(many(CS, F), PUERTA, ease(t, 1.0, 1.15)), start=14., max_head=.9); G = abajo(e, t, 72)
-E.shot((-2.30, 1.60, 2.02), (-3.4, 1.56, 1.36), 36, {"cerca": (e, her_face(t, [], (1.02,), fear=1. - .35 * g, gasp=.7 * (1 - g), firm=.4 * g))}, {"Fierro": G}, (), 1.0,
-       [light((-2.2, 1.9, 1.2), FUE, .9, 3.4, solo=True), light((-4.2, 2.3, .5), LUN, .7, 3.2, solo=True)], to_fov=33)
+t = E.time(11.9, 13.8); F = len(t); g = ease(t, 1.02, 1.68); lado = v(-4.6, 1.5, 3.4); e = isa(t, 72, mix(many(CS, F), lado, g), eyes_at=mix(many(CS, F), PUERTA, ease(t, 1.0, 1.15)), start=14., max_head=.9); G = abajo(e, t, 72)
+E.shot((-2.30, 1.60, 2.02), (-3.4, 1.56, 1.36), 36, {"cerca": (e, her_face(t, [], (1.02,), fear=1. - .35 * g, gasp=.7 * (1 - g), firm=.4 * g))}, {"Fierro": G}, tiene=LLEVA_C, show=(), room=1.0,
+       lights=[light((-2.2, 1.9, 1.2), FUE, .9, 3.4, solo=True), light((-4.2, 2.3, .5), LUN, .7, 3.2, solo=True)], to_fov=33)
 
 # 7. La puerta del vagón, al fondo.
 E.time(13.8, 15.1)
 E.shot((-7.7, 1.56, .10), (-10.15, 1.86, 2.58), 44, None, None, ("Manilla",), 1.0, [light((-9.6, 2.5, 1.3), LAM, 4.0, 3.6)], to_cam=(-8.35, 1.56, .30), to_fov=42, shake=.9)
 
 # 8. Los dos. Él todavía no corre. El control vuelve aquí.
-t = E.time(15.1, 18.2); F = len(t); w = ease(t, .2, 1.0); y8 = 72 - 162 * w; e = isa(t, y8, mix(many(CS, F), PUERTA, ease(t, 0, .5)), start=17.); G = abajo(e, t, y8)
-E.shot((7.7, 1.72, 2.08), (-3.4, 1.22, .55), 31, {"isabella": (e, her_face(t, fear=.8))}, {"Fierro": G}, (), .75, [light((-2.6, 2.6, .6), LUN, 6.0, 4.5), light((6.6, 2.9, .2), FUE, 1.1, 3.4, solo=True), light((-9.7, 2.3, 1.5), LAM, 2.2, 3.4)],
+t = E.time(15.1, 18.2); F = len(t); e, y8 = girar(ELLA, t, [("f_idle_nervous_01", 17., .7, None, True)], IS, 72, -90, .25, 1.75); look(e, ELLA, rumbo_a(t, 92, -81, .10, 1.25, .5, -.1), max_head=1.15); G = abajo(e, t, y8)
+E.shot((7.7, 1.72, 2.08), (-3.4, 1.22, .55), 31, {"isabella": (e, her_face(t, fear=.8))}, {"Fierro": G}, tiene=LLEVA, show=(), room=.75, lights=[light((-2.6, 2.6, .6), LUN, 6.0, 4.5), light((6.6, 2.9, .2), FUE, 1.1, 3.4, solo=True), light((-9.7, 2.3, 1.5), LAM, 2.2, 3.4)],
        bestia=skull("quieto", [[0, SK[0], .1, SK[1], -90]], 2.6, brasa=[[0, 1.4]]))
 
 # Sonido: el fierro contra el coche se oye antes de que ella se dé vuelta; con el grito se corta el ambiente.

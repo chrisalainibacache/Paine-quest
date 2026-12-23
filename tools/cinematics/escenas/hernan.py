@@ -100,7 +100,8 @@ E.say(21, 22.5, "Hernán: Viva.")
 
 # 8. Se va por donde vino; al otro lado del baño, alguien tose.
 t = E.time(22.6, 25.8); F = len(t); yb = 106; p = act(A, t, [("m_walk_bruised", .1, 1.0, None, False)], (0, 0), yb, False); f, l = dir_(yb); p.root += v(-.55, 0, 1.75) - p.root[0] * v(1, 0, 1); p.fk(); look(p, A, PUERTA, w=.4)
-tos = v(-4.95, 1.35, 2.25); e = isa(t, 110, mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.72, 2.5)), eyes_at=mix(many(v(1.5, 1.5, 1.2), F), tos, ease(t, 1.65, 1.85)), start=20., max_head=1.35); f8, l8 = dir_(110); O = v(IS[0], 1.02, IS[1]) + f8 * .30 + sway(t, .003, 9, 1.); G8 = pistol(e, O, f8 + v(0, -.62, 0))
+e, y8 = girar(ELLA, t, [("f_idle_nervous_01", 20., .7, None, True)], IS, 110, 172, 1.95, 3.0); gy = np.radians(98 + 140 * ease(t, 1.72, 2.65)); ge = np.radians(98 + 140 * ease(t, 1.62, 2.30)); mi = lambda g: CI + np.stack([np.sin(g) * 3, g * 0 - .1, np.cos(g) * 3], -1); look(e, ELLA, mi(gy), eyes_at=mi(ge), max_head=1.1)   # tosen a su espalda: primero los ojos, la cabeza, y los pies acompañan
+y8r = np.radians(y8); f8 = np.stack([np.sin(y8r), 0 * y8r, np.cos(y8r)], -1); O = v(IS[0], 1.02, IS[1]) + f8 * .30 + sway(t, .003, 9, 1.); G8 = pistol(e, O, f8 + v(0, -.62, 0))
 E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabella": (e, her_face(t, [], (1.7,), fear=.45 * ease(t, 1.7, 2.1)))}, {"Pistola": G8}, (), R0, [light((-3.3, 2.1, 1.9), CAL, .6, 3.4, solo=True)], to_fov=45, tiene={"Pistola": ("isabella", "RL")})
 for k in range(4): E.cue(22.70 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
 E.cue(24.15, "hurt", -9, [-5., 1.2, 2.3], 1.55); E.cue(25.00, "door_close", -12, [4.6, 1., 0])

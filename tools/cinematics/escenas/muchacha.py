@@ -33,7 +33,7 @@ def se_para(t, yaw, desde=.30, vel=.62):
 
 
 # 1. Isabella entra y la encuentra agachada.
-t = E.time(0, 3.3); F = len(t); p = crouched(t, -55, mix(many(v(1.6, .5, .2), F), v(-2.3, 1.5, .03), ease(t, .9, 1.35)), eyes=mix(many(v(1.6, .5, .2), F), v(-2.3, 1.5, .03), ease(t, .75, .95)), seed=3); face(p, t, [], worry=.8, jaw=.03, amp=.6)
+t = E.time(0, 3.3); F = len(t); p = crouched(t, -55, mix(many(v(1.0, .42, .1), F), v(-2.3, 1.5, .03), ease(t, .9, 1.35)), eyes=mix(many(v(1.0, .42, .1), F), v(-2.3, 1.5, .03), ease(t, .75, .95)), seed=3); face(p, t, [], worry=.8, jaw=.03, amp=.6)
 e = act(ELLA, t, [("f_walk_slow_01", .1, .62, None, False), ("f_idle_nervous_01", 4., .8, ease(t, 1.5, 2.3), True)], (0, .02), 98, False); x = -2.62 + .70 * ease(t, -1.2, 2.2); e.root[:, 0] += x - e.root[:, 0]; e.fk(); look(e, ELLA, mix(many(v(.5, 1.4, .3), F), v(AG[0], .95, AG[1]), ease(t, .8, 1.5)))
 E.shot((2.55, 2.35, 1.95), (-.55, .55, -.75), 58, {"muchacha": (p, None), "isabella": (e, her_face(t, [], (2.1,), fear=.3 * ease(t, .9, 1.3)))}, None, (), R0, [light((.6, 2.0, -.3), CAL, .4, 3.5, solo=True)], to_cam=(2.45, 2.25, 1.80), to_fov=54, toca={("muchacha", "R"): boca(p)}, leo=[[-1.6, 0, -.35], 110])
 E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "door_close", -12, [-3., 1., 0]); E.cue(.45, "step_wood", -11, [-2.5, 0, 0]); E.cue(1.15, "step_wood", -12, [-2.1, 0, 0]); E.cue(1.0, "cloth_move", -13, [.8, .5, -1.5], 1.1)

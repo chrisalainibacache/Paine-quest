@@ -138,8 +138,8 @@ E.shot(pg + nor * .27 + ade * .05, pg - l_ * .02, 38, {"escribe": (p, None)}, ob
 E.say(25.1, 26.5, "Isabella: «Isabella.»"); E.say(27.15, 28.6, "Salinas: Una más."); E.cue(25.0 + W0, "pencil", -5); E.cue(25.0 + W0 + 1.0, "pencil", -6, None, 1.04)
 
 # 9. Ya en la vía, la guía con la linterna.
-t = E.time(28.7, 31.4); F = len(t); AV = (-.75, -2.65); BZ = (-1.75, -.74); go = ease(t, 1.25, 2.5); p = sal(t, -50, v(BZ[0], 1.5, BZ[1]), at=AV, start=9., w=.8); p.root = p.root + v(0, -.95, 0); p.fk(); p.turn(0, qaxis((0, 1., 0), 0 * go))
-q0 = many(v(BZ[0], 1.5, BZ[1]), F); look(p, A, mix(q0, v(4.0, .8, -2.2), go), w=.95, seed=99); p.turn(A.spine, qaxis((0, 1., 0), .55 * go)); wave = np.sin((t - .3) * 6.0) * ease(t, .2, .5) * (1 - ease(t, 1.2, 1.6)); DL = unit(v(.93, -.20, .10) + v(-.10, .10, .25) * wave[:, None]); LM = p.P[:, A.arm["L"][0]] + v(.24, -.24, .20) + v(.02, .03, .05) * wave[:, None]
+t = E.time(28.7, 31.4); F = len(t); AV = (-.75, -2.65); BZ = (-1.75, -.74); p, _ = girar(A, t, [("m_idle_neutral_03", 9., .7, None, True)], AV, -50, 40, 1.35, 2.6); p.root = p.root + v(0, -.95, 0); p.fk()   # se da vuelta con todo el cuerpo hacia la vía
+gy = np.radians(-28 + 123 * ease(t, 1.15, 2.25)); look(p, A, v(AV[0], .75, AV[1]) + np.stack([np.sin(gy) * 3, .5 * np.cos(gy), np.cos(gy) * 3], -1), w=.95, max_head=1.1, seed=99); wave = np.sin((t - .3) * 6.0) * ease(t, .2, .5) * (1 - ease(t, 1.2, 1.6)); DL = unit(v(.93, -.20, .10) + v(-.10, .10, .25) * wave[:, None]); LM = p.P[:, A.arm["L"][0]] + v(.24, -.24, .20) + v(.02, .03, .05) * wave[:, None]
 DS = unit(np.cross(UP, DL)); LM = hold(p, A, "L", LM, DS * -.9 + v(0, .1, 0), v(0, 1, 0) + DL * .1, v(.2, -1, -.2), 1., 58, .016); face(p, t, [(.25, 2.2, "Yo bajo por la vía. Usted salga por la reja.")], worry=.3)
 e = isa(t, 170, v(AV[0], .72, AV[1]), at=BZ, start=30.); f2, l2 = dir_(178)
 for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, v(BZ[0], 1.14, -1.05) + l2 * m * .17, l2 * m * .9 + v(0, -1, .6)); palm(e, ELLA, s, f2 * .8 - l2 * m * .2, v(0, -1, 0)); curl(e, ELLA, s, 35, 15)
