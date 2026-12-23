@@ -508,7 +508,7 @@ func _inventory_rules() -> void:
         "todas las balas del mismo tipo van en una casilla")
     _check(inventory.take(AMMO, 65) == 65 and inventory.count_of(AMMO) == 5, "sacar balas descuenta de la casilla")
     for i in Inventory.SIZE - 1:
-        inventory.add(SUSHI)
+        inventory.add(CRANK)
     _check(inventory.space_for(SUSHI) == 0 and inventory.add(SUSHI) == 1, "con las %d casillas llenas no cabe nada más" % Inventory.SIZE)
     var gate_key: ItemData = load("res://data/items/gate_key.tres") as ItemData
     _check(inventory.add(gate_key) == 0 and inventory.has_id(gate_key.id),

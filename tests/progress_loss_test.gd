@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 ## con dos objetos y una sola casilla libre, y pasar a otra app con un mensaje abierto.
 
 const SESSION_RESUME := preload("res://systems/session_resume.gd")
-const SUSHI := preload("res://data/items/sushi.tres")
+const CRANK := preload("res://data/items/manivela.tres")
 const AMMO_9MM := preload("res://data/items/ammo_9mm.tres")
 const HANDROLL := preload("res://data/items/handroll.tres")
 
@@ -69,9 +69,9 @@ func _container_with_one_free_slot() -> void:
         return
     PuzzleState.reset_puzzle(box.puzzle.id)
     GameState.inventory.clear()
-    # Pistola sin balas y el resto sushi: las balas y el handroll piden una casilla cada uno y queda una sola.
+    # Pistola sin balas y el resto manivelas (una por casilla): las balas y el handroll piden una casilla cada uno y queda una sola.
     GameState.give_pistol(0)
-    GameState.inventory.add(SUSHI, Inventory.SIZE - 2)
+    GameState.inventory.add(CRANK, Inventory.SIZE - 2)
     var free := 0
     for i in GameState.inventory.capacity:
         if GameState.inventory.get_item(i) == null:
@@ -87,7 +87,7 @@ func _container_with_one_free_slot() -> void:
         "Cajón: si no cabe todo, no queda marcado como revisado")
 
     # Con espacio para todo, entrega los dos.
-    GameState.inventory.take(SUSHI, 1)
+    GameState.inventory.take(CRANK, 1)
     box.interact(main.player)
     await _close_dialogues()
     _check(GameState.inventory.count_of(HANDROLL) == 1

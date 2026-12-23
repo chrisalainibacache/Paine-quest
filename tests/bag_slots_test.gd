@@ -1,31 +1,34 @@
 extends "res://tests/test_case.gd"
-## Mochila: cada tipo de munición ocupa una sola casilla, sin tope y sin perder balas (mochila, baúl y partidas viejas).
-## Uso: godot --headless --path . -s res://tests/ammo_slots_test.gd
+## Mochila: cada tipo de munición y cada comida ocupan una sola casilla, sin tope y sin perder nada (mochila, baúl y partidas viejas).
+## Uso: godot --headless --path . -s res://tests/bag_slots_test.gd
 
 const AMMO_9MM := preload("res://data/items/ammo_9mm.tres")
 const SHELLS := preload("res://data/items/ammo_shells.tres")
 const SUSHI := preload("res://data/items/sushi.tres")
+const HANDROLL := preload("res://data/items/handroll.tres")
 const PISTOL := preload("res://data/items/pistol.tres")
+const CRANK := preload("res://data/items/manivela.tres")   # ocupa una casilla por unidad: sirve para llenar la mochila
 const ITEMS_DIR := "res://data/items/"
 
 
 func _run() -> void:
-    _every_ammo_uses_one_slot()
+    _every_supply_uses_one_slot()
     _types_stay_apart()
-    _full_bag_still_takes_known_ammo()
-    _old_save_merges_repeated_ammo()
-    await _start_game("user://test_ammo_slots.json")
+    _full_bag_still_takes_known_supplies()
+    _old_save_merges_repeated()
+    await _start_game("user://test_bag_slots.json")
     await _pickup_with_full_bag()
     await _chest_and_labels()
+    await _eat_from_the_stack()
     _finish()
 
 
-func _all_ammo() -> Array[ItemData]:
+func _all_of(kind: ItemData.Kind) -> Array[ItemData]:
     var found: Array[ItemData] = []
     for file in ResourceLoader.list_directory(ITEMS_DIR):
         if file.ends_with(".tres"):
             var item := load(ITEMS_DIR + file) as ItemData
-            if item != null and item.kind == ItemData.Kind.AMMO:
+            if item != null and item.kind == kind:
                 found.append(item)
     return found
 
@@ -39,10 +42,11 @@ func _slots_of(bag: Inventory, item: ItemData) -> int:
     return used
 
 
-func _every_ammo_uses_one_slot() -> void:
-    var types := _all_ammo()
-    _check(types.size() >= 5, "hay al menos cinco tipos de munición (%d)" % types.size())
-    for item in types:
+func _every_supply_uses_one_slot() -> void:
+    var ammo := _all_of(ItemData.Kind.AMMO)
+    var food := _all_of(ItemData.Kind.HEALING)
+    _check(ammo.size() >= 5 and food.has(SUSHI) and food.has(HANDROLL), "hay cinco tipos de munición, sushi y handroll (%d y %d)" % [ammo.size(), food.size()])
+    for item: ItemData in ammo + food:
         var bag := Inventory.new()
         var left := 0
         for i in 10:
@@ -50,36 +54,38 @@ func _every_ammo_uses_one_slot() -> void:
         _check(left == 0 and bag.count_of(item) == 500 and _slots_of(bag, item) == 1,
             "%s: 500 en una sola casilla (casillas: %d, cantidad: %d)" % [item.id, _slots_of(bag, item), bag.count_of(item)])
         _check(item.is_stackable(), "%s: la casilla muestra la cantidad" % item.id)
-        _check(bag.take(item, 130) == 130 and bag.count_of(item) == 370, "%s: recargar descuenta de esa casilla" % item.id)
+        _check(bag.take(item, 130) == 130 and bag.count_of(item) == 370, "%s: gastar descuenta de esa casilla" % item.id)
 
 
 func _types_stay_apart() -> void:
     var bag := Inventory.new()
-    var types := _all_ammo()
-    for item in types:
+    var types := _all_of(ItemData.Kind.AMMO) + _all_of(ItemData.Kind.HEALING)
+    for item: ItemData in types:
         bag.add(item, 100)
     var used := 0
     for i in bag.capacity:
         if bag.get_item(i) != null:
             used += 1
-    _check(used == types.size(), "cada tipo de munición tiene su propia casilla (%d de %d)" % [used, types.size()])
-    bag.add(SUSHI, 2)
-    _check(_slots_of(bag, SUSHI) == 2, "la comida sigue ocupando una casilla cada una")
+    _check(used == types.size(), "cada munición y cada comida tiene su propia casilla (%d de %d)" % [used, types.size()])
+    bag.add(PISTOL, 2)
+    _check(_slots_of(bag, PISTOL) == 2, "las armas siguen ocupando una casilla cada una")
 
 
-func _full_bag_still_takes_known_ammo() -> void:
+func _full_bag_still_takes_known_supplies() -> void:
     var bag := Inventory.new()
     bag.add(AMMO_9MM, 60)
-    bag.add(SUSHI, Inventory.SIZE)
-    _check(bag.space_for(SUSHI) == 0, "mochila llena: no cabe más comida")
+    bag.add(SUSHI, 1)
+    bag.add(CRANK, Inventory.SIZE)
+    _check(bag.space_for(HANDROLL) == 0 and bag.add(HANDROLL) == 1, "mochila llena: una comida nueva no cabe y no se pierde")
+    _check(bag.add(SUSHI, 3) == 0 and bag.count_of(SUSHI) == 4 and _slots_of(bag, SUSHI) == 1, "mochila llena: el sushi que ya lleva se suma a su casilla")
     _check(bag.space_for(AMMO_9MM) >= 40 and bag.add(AMMO_9MM, 40) == 0 and bag.count_of(AMMO_9MM) == 100,
         "mochila llena: las balas que ya lleva se suman a su casilla")
     _check(bag.space_for(SHELLS) == 0 and bag.add(SHELLS, 6) == 6 and bag.count_of(SHELLS) == 0,
         "mochila llena: una munición nueva no cabe y no se pierde")
 
 
-## Una partida guardada antes del cambio puede traer la misma munición en dos o más casillas.
-func _old_save_merges_repeated_ammo() -> void:
+## Una partida guardada antes del cambio puede traer la misma munición o la misma comida en varias casillas.
+func _old_save_merges_repeated() -> void:
     var data: Array = []
     for i in Inventory.SIZE:
         data.append([])
@@ -91,13 +97,22 @@ func _old_save_merges_repeated_ammo() -> void:
     data[6] = [SUSHI.resource_path, 1]
     data[7] = [AMMO_9MM.resource_path, 17]
     data[8] = [SHELLS.resource_path, 4]
+    data[9] = [HANDROLL.resource_path, 1]
+    data[10] = [HANDROLL.resource_path, 1]
+    data[11] = [SUSHI.resource_path, 1]
+    data[12] = [CRANK.resource_path, 1]
     var bag := Inventory.new()
     bag.from_data(data)
     _check(bag.count_of(AMMO_9MM) == 137 and _slots_of(bag, AMMO_9MM) == 1 and bag.get_count(1) == 137,
         "partida vieja: las 137 balas quedan juntas en la primera casilla (%d en %d)" % [bag.count_of(AMMO_9MM), _slots_of(bag, AMMO_9MM)])
     _check(bag.count_of(SHELLS) == 34 and _slots_of(bag, SHELLS) == 1, "partida vieja: los 34 cartuchos también")
-    _check(bag.get_item(5) == null and bag.get_item(7) == null and bag.get_item(8) == null, "partida vieja: las casillas repetidas quedan libres")
-    _check(bag.get_item(0) == PISTOL and bag.get_item(2) == SUSHI and bag.get_item(6) == SUSHI, "partida vieja: lo demás no se mueve")
+    _check(bag.count_of(SUSHI) == 3 and _slots_of(bag, SUSHI) == 1 and bag.get_count(2) == 3
+        and bag.count_of(HANDROLL) == 2 and _slots_of(bag, HANDROLL) == 1, "partida vieja: los 3 sushi quedan juntos y los 2 handrolls también")
+    var free := true
+    for i: int in [4, 5, 6, 7, 8, 10, 11, 13, 14, 15]:
+        free = free and bag.get_item(i) == null
+    _check(free, "partida vieja: las casillas repetidas quedan libres")
+    _check(bag.get_item(0) == PISTOL and bag.get_item(12) == CRANK, "partida vieja: lo demás no se mueve")
     var again := Inventory.new()
     again.from_data(bag.to_data())
     _check(again.count_of(AMMO_9MM) == 137 and _slots_of(again, AMMO_9MM) == 1, "guardar y volver a abrir no cambia las balas")
@@ -116,7 +131,7 @@ func _old_save_merges_repeated_ammo() -> void:
 func _pickup_with_full_bag() -> void:
     GameState.inventory.clear()
     GameState.give_pistol(60)
-    GameState.inventory.add(SUSHI, Inventory.SIZE)
+    GameState.inventory.add(CRANK, Inventory.SIZE)
     var box: Pickup = main.room.get_node("Interactables/Ammo")
     var amount := box.count
     box.interact(main.player)
@@ -150,4 +165,27 @@ func _chest_and_labels() -> void:
     _check(GameState.inventory.count_of(AMMO_9MM) == 444 and _slots_of(GameState.inventory, AMMO_9MM) == 1 and GameState.chest.count_of(AMMO_9MM) == 0,
         "baúl: RETIRAR devuelve las 444 en una casilla (%d en %d)" % [GameState.inventory.count_of(AMMO_9MM), _slots_of(GameState.inventory, AMMO_9MM)])
     menu.close()
+    await _frames(2)
+
+
+## Comer descuenta uno; con el último, la casilla queda libre. Un solo sushi se recoge con el mismo texto de siempre.
+func _eat_from_the_stack() -> void:
+    GameState.inventory.clear()
+    GameState.give_pistol(20)
+    GameState.inventory.add(SUSHI, 3)
+    var menu: CanvasLayer = main.get_node("InventoryMenu")
+    menu.open(main.player)
+    await _frames(2)
+    menu.select(2)
+    _check(menu._counts[2].text == "3" and menu.use_button.text == "COMER", "la casilla del sushi muestra 3 (%s)" % menu._counts[2].text)
+    for left: int in [2, 1, 0]:
+        main.player.health = 40
+        menu.select(2)
+        menu._use_selected()
+        _check(GameState.inventory.count_of(SUSHI) == left and main.player.health == 40 + SUSHI.heal_amount, "comer un sushi deja %d (hay %d)" % [left, GameState.inventory.count_of(SUSHI)])
+    _check(GameState.inventory.get_item(2) == null and menu._counts[2].text == "", "con el último, la casilla queda libre")
+    menu.close()
+    main.player.health = Player.MAX_HEALTH
+    _check(SUSHI.amount_text(1) == "" and SUSHI.amount_text(2) == " (2)" and AMMO_9MM.amount_text(1) == " (1)" and PISTOL.amount_text(1) == "",
+        "al recoger: un sushi se nombra sin número, dos con (2) y las balas siempre con su cantidad")
     await _frames(2)

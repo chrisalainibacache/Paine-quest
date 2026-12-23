@@ -103,7 +103,7 @@ func interact(player: Player) -> void:
             # Cargador con menos balas que el máximo: queda guardado por arma (GameState.equip lo lee al equiparla).
             GameState.clips[item.id] = mini(gives_clip, item.weapon.clip_size)
         Sfx.play("pickup", null, -4.0)
-        var said := ["Recogí: %s." % (item.display_name + (" (%d)" % gives_amount if item.is_stackable() else ""))]
+        var said := ["Recogí: %s." % (item.display_name + item.amount_text(gives_amount))]
         if item.kind == ItemData.Kind.WEAPON and GameState.equipped == null:
             GameState.equipped = item
             GameState.clip = int(GameState.clips.get(item.id, item.weapon.clip_size))
