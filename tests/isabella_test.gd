@@ -148,6 +148,20 @@ func _check_weapon(player: Player, skeleton: Skeleton3D, id: String) -> void:
             await process_frame
         var later: Array = (await _measure(skeleton, combat, weapon))
         _expect(first[4].distance_to(later[4]) < 0.02, "%s, %s: las manos quietas al seguir apuntando (%.1f cm)" % [id, clip, first[4].distance_to(later[4]) * 100.0])
+        _expect_arms(skeleton, "%s, %s" % [id, clip])
+    for t: float in [0.2, 0.4, 0.6, 0.8]:
+        combat.reloading = true
+        combat._reload_timer = weapon.reload_time * (1.0 - t)
+        player.anim.play("cony/Pistol_Reload", 0.0)
+        player.anim.seek(player.anim.current_animation_length * t, true)
+        player.anim.pause()
+        for i in 25:
+            await process_frame
+        await skeleton.skeleton_updated
+        _expect_arms(skeleton, "%s, recarga al %d %%" % [id, roundi(t * 100.0)])
+    combat._reload_timer = 0.0
+    combat.reloading = false
+    player.anim.play("cony/Pistol_Aim_Neutral", 0.0)
     if weapon.butt != Vector3.ZERO:   # recarga: sale de la madera, y al terminar vuelve
         combat.reloading = true
         combat._reload_timer = weapon.reload_time * 0.8
@@ -164,6 +178,25 @@ func _check_weapon(player: Player, skeleton: Skeleton3D, id: String) -> void:
     player.anim.play("cony/Idle", 0.0)
     for i in 10:
         await process_frame
+
+
+## Las muñecas y los codos no se tuercen como un trapo: el giro va repartido y la mano no dobla más de lo que puede. Antes la muñeca
+## quedaba girada casi 100 grados y la manga se estrujaba.
+func _expect_arms(skeleton: Skeleton3D, label: String) -> void:
+    for side: String in ["Left", "Right"]:
+        var wrist := _joint(skeleton, side + "LowerArm", side + "Hand")
+        var elbow := _joint(skeleton, side + "UpperArm", side + "LowerArm")
+        _expect(wrist.x < 72.0 and wrist.y < 65.0 and elbow.x < 72.0, "%s: brazo %s sin torcer (muñeca gira %.0f y dobla %.0f, codo gira %.0f grados)" % [label, "izquierdo" if side == "Left" else "derecho", wrist.x, wrist.y, elbow.x])
+
+
+## [cuánto gira sobre su largo, cuánto dobla] un hueso respecto de su reposo, en grados.
+func _joint(skeleton: Skeleton3D, parent: String, bone: String) -> Vector2:
+    var i := skeleton.find_bone(bone)
+    var rest := skeleton.get_bone_rest(i)
+    var along := rest.origin.normalized()
+    var now := skeleton.get_bone_global_pose(skeleton.find_bone(parent)).basis.orthonormalized().inverse() * skeleton.get_bone_global_pose(i).basis.orthonormalized()
+    var turn := now.get_rotation_quaternion() * rest.basis.get_rotation_quaternion().inverse()
+    return Vector2(absf(rad_to_deg(wrapf(2.0 * atan2(Vector3(turn.x, turn.y, turn.z).dot(along), turn.w), -PI, PI))), rad_to_deg(along.angle_to(turn * along)))
 
 
 ## [izquierda al punto de apoyo, derecha a la empuñadura, yema al gatillo, culata al hombro, muñeca izquierda], en metros.

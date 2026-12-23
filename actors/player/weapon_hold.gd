@@ -17,6 +17,8 @@ const BLEND := 9.0   # por segundo
 const TWIST := {"Spine": -9.0, "Chest": -12.0, "UpperChest": -12.0, "Neck": 14.0, "Head": 17.0}
 const INWARD := 0.10   # el cañón cruza un poco hacia el centro
 const POCKET := Vector3(-0.035, -0.015, 0.03)   # hueco del hombro respecto de la articulación: hacia adentro, abajo y adelante
+const ROLL := 0.85   # cuánto gira el brazo hacia el plano en que se dobla el codo
+const MAX_BEND := 1.05   # rad: más que esto no dobla una muñeca
 const BELT := Vector3(0.17, 0.04, 0.10)   # respecto de la cadera
 
 var _player: Player
@@ -103,6 +105,8 @@ func _process_modification_with_delta(delta: float) -> void:
         else:
             w *= 1.0 - _reload   # la pistola se recarga con el movimiento de siempre
     _reach("Left", left, w)
+    _share("Right")
+    _share("Left")
     for finger in FINGERS:
         _curl("Left", finger, CURL[weapon.support_kind], w)
     _thumb(weapon.support_kind, w)
@@ -155,7 +159,7 @@ func _reload_hand(support: Transform3D, gun: Transform3D, weapon: WeaponData, t:
     return support
 
 
-## Lleva una mano a su lugar: dobla codo y hombro lo justo, y reparte el giro de la muñeca en el antebrazo.
+## Lleva una mano a su lugar: dobla codo y hombro lo justo. El codo se dobla solo hacia donde puede; el giro que falta lo reparte _share.
 func _reach(side: String, target: Transform3D, weight: float) -> void:
     if weight <= 0.001:
         return
@@ -175,15 +179,38 @@ func _reach(side: String, target: Transform3D, weight: float) -> void:
     var elbow := upper.origin + dir * along + pole * sqrt(maxf(a * a - along * along, 0.0))
     var wrist := upper.origin + dir * d
     _point(side + "UpperArm", upper.basis, elbow - upper.origin)
-    lower = _pose(side + "LowerArm")
-    _point(side + "LowerArm", lower.basis, wrist - lower.origin)
-    lower = _pose(side + "LowerArm")
-    var axis := lower.basis.y.normalized()
-    var swing := Quaternion(target.basis.y.normalized(), axis) if target.basis.y.normalized().dot(axis) > -0.99 else Quaternion.IDENTITY
-    var have := lower.basis.x.normalized()
-    var want := (Basis(swing) * target.basis.x).normalized()
-    _turn(side + "LowerArm", Basis(axis, have.signed_angle_to(want, axis) * 0.85) * lower.basis.orthonormalized())
+    # El brazo gira sobre sí mismo hacia el plano en que se dobla el codo; no del todo, para no achicar el hombro.
+    var arm := _pose(side + "UpperArm").basis.orthonormalized()
+    var hinge := arm * (_skeleton.get_bone_global_rest(_ids[side + "UpperArm"]).basis.orthonormalized().inverse() * (_up if side == "Right" else -_up))
+    var roll := (hinge - arm.y * hinge.dot(arm.y)).signed_angle_to(pole.cross(dir), arm.y)
+    _turn(side + "UpperArm", Basis(arm.y.normalized(), roll * ROLL * weight) * arm)
+    _point(side + "LowerArm", _pose(side + "UpperArm").basis.orthonormalized() * _rest(side + "LowerArm"), wrist - elbow)
+    var along_arm := (wrist - elbow).normalized()
+    var bend := target.basis.y.normalized().angle_to(along_arm)
+    if bend > MAX_BEND:
+        target.basis = Basis(target.basis.y.cross(along_arm).normalized(), bend - MAX_BEND) * target.basis
     _turn(side + "Hand", target.basis)
+
+
+## La muñeca de verdad casi no gira sobre sí misma: lo hacen los huesos del antebrazo. Sin huesos de giro en el modelo, la mitad va al codo.
+func _share(side: String) -> void:
+    var arm := _pose(side + "UpperArm").basis.orthonormalized() * _rest(side + "LowerArm")
+    var lower := _pose(side + "LowerArm").basis.orthonormalized()
+    var hand := _pose(side + "Hand").basis.orthonormalized()
+    var at_wrist := _twist(lower * _rest(side + "Hand"), hand)
+    var at_elbow := _twist(arm, lower)
+    _turn(side + "LowerArm", Basis(lower.y.normalized(), (at_wrist - at_elbow) * 0.5) * lower)
+    _turn(side + "Hand", hand)
+
+
+## Cuánto gira `b` sobre el largo del hueso respecto de `a`, sin contar lo que se dobla (rad).
+static func _twist(a: Basis, b: Basis) -> float:
+    var straight := Basis(Quaternion(b.y.normalized(), a.y.normalized())) if b.y.dot(a.y) > -0.99 else Basis.IDENTITY
+    return a.x.signed_angle_to(straight * b.x, a.y)
+
+
+func _rest(bone: String) -> Basis:
+    return _skeleton.get_bone_rest(_ids[bone]).basis.orthonormalized()
 
 
 ## Gira un hueso lo mínimo para que apunte (su eje Y) hacia `dir`.
