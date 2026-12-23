@@ -84,7 +84,7 @@ E.say(7.25, 9.6, "Salinas: ¡Las manos! ¡Muéstreme las manos!"); E.cue(7.02, "
 for k in range(5): E.cue(7.2 + k * .55, "step_concrete", -9 + k, [1.9 - k * .25, 0, .6], .92)
 
 # 5. Ella muestra las palmas y las da vuelta.
-t = E.time(9.7, 12.4); F = len(t); e = isa(t, 92, v(1.4, 1.60, .5), start=14.); fw, lf = dir_(92); hc = e.P[:, ELLA.head]; up_ = ease(t, -.6, .5); flip = ease(t, .55, 1.35) * (1 - ease(t, 1.70, 2.5))
+t = E.time(9.7, 12.4); F = len(t); e = isa(t, 92, v(1.4, 1.60, .5), start=14.); fw, lf = dir_(92); hc = e.P[:, ELLA.head]; up_ = ease(t, -.6, .5); flip = ease(t, .30, 1.45) * (1 - ease(t, 1.60, 2.75))
 for s, m in (("L", 1), ("R", -1)):
     hand(e, ELLA, s, hc + fw * .24 + lf * m * .27 + v(0, -.16, 0) - UP * (.10 * (1 - up_))[:, None] + sway(t, .004, 70 + m, 1.4), lf * m * .8 + v(0, -1, 0) - fw * .2)
     an = np.pi * flip * m; palm(e, ELLA, s, v(0, 1, 0) + lf * m * .18, fw * np.cos(an)[:, None] - lf * m * np.abs(np.sin(an))[:, None] + v(0, 0, 0)); curl(e, ELLA, s, 10 + 5 * noise(t, .8, 80), 4)
