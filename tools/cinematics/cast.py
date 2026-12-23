@@ -66,11 +66,11 @@ def plant_feet(who, pose, base):
         fwd = pose.forward(who.leg[s][1]); pose.reach(up, lo, foot, spot, fwd, 1.0); pose.orient(foot, q, 1.0)
 
 
-def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1, pain=0.0):
+def face(pose, t, lines=(), blinks=(), brow=0.0, worry=0.0, jaw=0.0, lids=0.0, seed=1, pain=0.0, amp=1.0):
     """Cara del teniente: boca según el texto, pestañeo, cejas. brow: baja (−) o sube (+); worry: sube solo el centro; lids: párpados caídos 0..1;
     pain: ceño junto, ojos apretados y labios estirados sobre los dientes."""
     b = pose.b; F = len(t); one = np.ones(F); I = lambda n: b.i("Bip01 " + n); op, wide, closed = mouth(t, lines)
-    op = op * (1 - closed); pain = pain * one; jaw = np.maximum(jaw * one, .10 * pain); drop = np.radians(13.5) * np.maximum(op * 0.8, jaw * one)
+    op = op * (1 - closed) * amp; pain = pain * one; jaw = np.maximum(jaw * one, .10 * pain); drop = np.radians(13.5) * np.maximum(op * 0.8, jaw * one)
     pose.local(I("MJaw"), (1, 0, 0), drop)
     def mv(name, x=0.0, y=0.0, z=0.0):   # metros en el eje de la cabeza (x: hacia su izquierda, y arriba, z adelante) -> eje del hueso padre
         i = I(name); v = np.stack([x * one, y * one, z * one], -1); p = b.par[i]

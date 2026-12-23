@@ -3,6 +3,7 @@ extends Node3D
 ## Isabella actúa con una copia de su propio modelo (mismo cuerpo y misma ropa); la del juego queda oculta mientras dura la escena.
 
 const ISABELLA := preload("res://assets/characters/isabella/isabella.glb")
+const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")   # sigue la espalda al inclinarse
 const SALINAS := preload("res://assets/characters/salinas/salinas.glb")
 const SALINAS_CORTADO := preload("res://assets/characters/salinas/salinas_cortado.glb")
 const FACE_BLOOD := preload("res://assets/characters/isabella/isabella_cabeza_sangre.jpg")
@@ -25,6 +26,7 @@ func _ready() -> void:
     _add_person(&"salinas", SALINAS)
     _add_person(&"isabella", ISABELLA)
     IsabellaLook.close_up(person(&"isabella"))
+    (person(&"isabella").find_child("Mochila", true, false) as MeshInstance3D).mesh = SOFT_PACK
     _add_half(&"torso", "Piernas")
     _add_half(&"piernas", "Torso")
     _soak.shader = SOAK
