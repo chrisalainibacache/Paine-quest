@@ -13,7 +13,8 @@ python3 - "$1" > "$work/tramos" <<'P'
 import json, sys
 d = json.load(open("data/live/%s/escena.json" % sys.argv[1])); L = d["length"]; at = [s["at"] for s in d["shots"]][1:]
 b = [0.0] + sorted({min(at, key=lambda x: abs(x - L * k / 4)) for k in (1, 2, 3)}) + [L]
-for x, y in zip(b, b[1:]): print(x, y)
+b = [round(x * 30) / 30 for x in b]   # en cuadros enteros, para que los tramos calcen
+for x, y in zip(b, b[1:]): print(round(x, 4), round(y, 4))
 P
 [ -z "$TRAMOS" ] || tr ';' '\n' <<< "$TRAMOS" > "$work/tramos"
 xargs -P 4 -L1 bash -c 'run -s res://tools/capture_reel.gd -- '"$1"' "$work/i" tramo $0 $1 > "$work/log_$0" 2>&1' < "$work/tramos"

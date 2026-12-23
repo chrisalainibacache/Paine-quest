@@ -1,0 +1,4 @@
+arturo.glb: "Male_Adult_03" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Camisa, corbata, pantalón, pelo y lentes hechos por nosotros; texturas reducidas a 1024 px.
+La licencia pide conservar este aviso:
+Copyright (c) Microsoft Corporation. MIT License.
