@@ -829,3 +829,15 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
   cadena nueva y candado (los que ya contaba el texto). Antes desaparecía al usar la llave; ahora la cadena cae, suena y las hojas se abren hacia la vía mientras se lee el mensaje.
 - Es solo la imagen (`levels/kit/ramp_gate.gd`, pieza y mallas de `tools/level_gen/ramp_gate.py`): llave, textos, pregunta y paso siguen en `chapter_exit.gd`. Se dibuja en vivo dentro de
   `Interactables`: los fondos prerenderizados del andén sur no cambian. Mallas propias, con las texturas CC0 del juego.
+
+## Jugador automático (2026-12-23, pedido de Chris: «no puedo estar jugándolo cada rato»)
+- En cada versión la máquina juega sola los capítulos 1 y 2 completos, con los controles del teléfono y sin saberse el camino, de cuatro maneras: **completa** (lo recoge, lee y
+  conversa todo), **apurada** (directo a la salida, sin hablar con nadie y sin pistola mientras se pueda), **mochila** (siempre llena, y cerrando la app en cada sala nueva) y **porfiada**
+  (arranca y vuelve, muere una vez por capítulo y reintenta). Prueba: `tests/playthrough_test.gd`; piezas en `tests/bot/`.
+- Falla, y no sale el APK, si se queda pegada, si pierde avance, balas, llaves o notas, si un infectado la espera pegado a la puerta, o si un texto o una pista de Leo no calza con lo que
+  Isabella tiene, hizo o vio.
+- **Al escribir un texto que afirme algo sobre lo que Isabella tiene, hizo o vio, agrega su regla en `tests/bot/text_rules.gd`.** Sin regla, la máquina no sabe que el texto miente.
+- No mide si algo se ve bien, si asusta, ni la dificultad: pelea mal, y cuando le queda poca vida se la repone y lo cuenta.
+- **Rendijas trampa** (`tests/traps_test.gd`): un hueco de 0,56 m, el ancho justo de Isabella, la deja entrar y no salir. Pasaba entre los asientos del vagón; quedaron cerrados con una colisión
+  invisible. Todo hueco nuevo tiene que ser claramente más angosto o más ancho.
+- El botón AYUDA lee la primera pista activa que tenga explicación, aunque Leo esté mirando otra cosa.

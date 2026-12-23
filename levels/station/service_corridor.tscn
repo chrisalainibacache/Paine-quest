@@ -675,6 +675,13 @@ position = Vector3(4.8, 0, 0)
 script = ExtResource("24_leo_hint")
 lines = PackedStringArray("Leo: Cuidado. No todos los que están en el suelo están muertos.", "Leo: No todos los del suelo están muertos. Yo los huelo.", "Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.")
 show_if_flag = "found:pistol"
+hide_if_flag = "unlocked:station_latch_removed"
+
+[node name="LeoStoreroomOpen" type="Marker3D" parent="."]
+position = Vector3(4.8, 0, 0.1)
+script = ExtResource("24_leo_hint")
+lines = PackedStringArray("Leo: La BODEGA. Despacio.", "Leo: Quédate cerca. Ahí adentro huele a sangre fresca.", "Leo: La barra ya no está. Entra a la BODEGA. Si bufo, dispara.")
+show_if_flag = "unlocked:station_latch_removed"
 hide_if_item = "gate_key"
 
 [node name="LeoBack" type="Marker3D" parent="."]
