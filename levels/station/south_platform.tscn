@@ -1053,7 +1053,7 @@ omni_range = 7
 [node name="StoryPaz2" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("49_story_beat")
-lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»")
+lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»")
 requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"

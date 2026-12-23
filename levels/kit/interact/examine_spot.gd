@@ -5,6 +5,8 @@ extends Interactable
 ## Si falta esta bandera dice `unknown_lines` (p. ej. el cadáver de alguien que Isabella nunca conoció).
 @export var known_flag: String = ""
 @export_multiline var unknown_lines: PackedStringArray = []
+## Bandera que queda al mirarlo (p. ej. Isabella ya sabe que don Arturo murió).
+@export var sets_flag: String = ""
 
 
 func _init() -> void:
@@ -14,4 +16,6 @@ func _init() -> void:
 
 func interact(_player: Player) -> void:
     var known := known_flag.is_empty() or unknown_lines.is_empty() or GameState.has_flag(known_flag)
+    if not sets_flag.is_empty():
+        GameState.set_flag(sets_flag)
     await Dialogue.say(lines if known else unknown_lines)

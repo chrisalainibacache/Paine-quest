@@ -5,7 +5,7 @@ T = "res://levels/tracks/%s.tscn"
 # Vía norte: Isabella y Leo bajaron del andén sur y siguen por la vía. Al fondo,
 # un vagón volcado cruza la vía y hay fuego: el tren de las 6:30.
 # Lo que piensa Isabella al empezar el capítulo 2.
-INTRO = ['Detrás, el túnel se vino abajo.', 'Pasada la medianoche. La vía, hacia el norte.', 'Adelante, humo y un resplandor rojo. El tren de las 6:30.', 'Sin señal. Lo último de Paz: «No vengas a la estación.»', 'Isabella: «Aguanta, Paz. Ya vamos.»', 'Leo: Yo voy adelante. Siempre te he llevado yo.']
+INTRO = ['Detrás, el túnel se vino abajo.', 'Pasada la medianoche. La vía, hacia el norte.', 'Adelante, humo y un resplandor rojo. El tren de las 6:30.', 'Sin señal. Lo último de Paz: «No vengas a Alameda.»', 'Isabella: «Aguanta, Paz. Ya vamos.»', 'Leo: Yo voy adelante. Siempre te he llevado yo.']
 k = Kit("TrackNorth", "Vía norte", intro=INTRO, ambience="tracks_night", cinematic="res://levels/cinematics/creature_door.tscn")
 night(k)
 X0, X1, Z0, Z1 = -9.0, 9.0, -5.2, 3.5   # trinchera más ancha al norte: cabe el ramal con el vagón
@@ -107,9 +107,10 @@ k.decal("Pool", "blood_pool", (4.0, 0.03, 1.2), 1.6, "up")
 k.decal("Footprints", "blood_footprints", (-3.0, 0.03, 1.4), (2.0, 1.0), "up", rot=0.1)
 # Interactuables.
 k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north", prompt="SEGUIR", reach=1.5)
-k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel por donde vinimos. Se vino abajo apenas salimos.", "Mejor así. Allá no queda nadie que me espere."], reach=1.4)
+k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel por donde vinimos. Se vino abajo apenas salimos.", "Don Raúl quedó al otro lado. Con la puerta cerrada."], reach=1.4,
+          known_flag="talked:raul", unknown_lines=["El túnel por donde vinimos. Se vino abajo apenas salimos.", "Mejor así. Allá no queda nadie que me espere."])
 k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana."], reach=1.4)
-k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Lleva así todo el día.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
+k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie vino a cambiarla.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
 k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=1.6, kind="ticket")
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))
 k.pickup("Sushi", (-6.3, 0.0, -3.0), "sushi", rot=(0, 1.2, 0))
@@ -122,11 +123,10 @@ k.infected("Body1", (0.4, 0.05, 1.9), yaw=0.8, state="corpse", kind="infected_bu
 k.infected("Body2", (2.2, 0.05, 2.5), yaw=2.4, state="corpse")
 # Don Arturo, el del andén norte: boca abajo entre los durmientes, con su maletín (el cadáver es del capítulo 2; el grito se oyó en el capítulo 1).
 with k.untracked():
-    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)})
-    k.block("ArturoCase", "Interactables", (-1.75, 0.09, -0.45), (0.42, 0.13, 0.3), "wood", solid=False, rot=(0, 0.5, 0))
+    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True)
     k.examine("ArturoLook", (-2.3, 0, -0.1), ["El caballero del andén. Boca abajo entre los durmientes.",
                                               "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.",
-                                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3, known_flag="met:arturo",
+                                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3, known_flag="met:arturo", sets_flag="seen:arturo_dead",
               unknown_lines=["Un hombre de terno gris. Boca abajo entre los durmientes.", "Todavía aprieta un maletín.",
                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."])
 # Cámaras.

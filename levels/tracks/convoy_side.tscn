@@ -687,7 +687,7 @@ show_if_item = "engineer_key"
 [node name="LeoNoKey" type="Marker3D" parent="."]
 position = Vector3(-5.6, 0, 1)
 script = ExtResource("33_leo_hint")
-lines = PackedStringArray("Leo: El galpón tiene candado. La llave quedó en el vagón.", "Leo: Ese candado pide llave. Y el maquinista dejó la suya en el vagón.", "Leo: Vuelve al vagón y revisa el estuche bajo el asiento.")
+lines = PackedStringArray("Leo: El galpón tiene candado. La llave quedó en el vagón.", "Leo: Ese candado pide llave. El conductor guardó una en el vagón.", "Leo: Vuelve al vagón. El estuche está junto al asiento del conductor.")
 hide_if_flag = "unlocked:shed_gate"
 hide_if_item = "engineer_key"
 

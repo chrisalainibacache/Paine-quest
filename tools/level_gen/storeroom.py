@@ -49,14 +49,14 @@ k.container("TableDrawer", (2.6, 0, 2.05), "station_gate_locker", item_ids=("gat
 _BURST = "puzzle:station_gate_locker:container_searched"
 with k.untracked():
     k.dying("Fuentes", (-3.23, 0.0, -0.9), math.pi / 2, "corpse_carabinero", "sit_wall", "fuentes",
-            ["(Un miliciano joven, sentado contra la pared. Trapo rojo al cuello.)",
-             "Fuentes: No se acerque tanto, señorita. Me mordieron en el andén.",
+            ["(Un miliciano joven, sentado contra la pared. Sangre en el cuello.)",
+             "Fuentes: No me toque, señorita. Me mordieron en el andén.",
              "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.",
              "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.",
              "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.",
              "Isabella: «Se lo digo, cabo.»",
              "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro."],
-            ["Isabella: «¿Cabo? ¿Fuentes?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora."],
+            ["Isabella: «¿Cabo? ¿Me oye?»", "No contesta. El pecho ya no sube.", "Leo: Aléjate de él. Ahora."],
             gives_item="shotgun", gives_amount=1, gives_flag="found:shotgun", gives_clip=5, rise_after_s=25, rise_flag=_BURST)
     k.pickup("TableShells", (3.15, 0.78, 2.5), "ammo_shells", 8, rot=(0, 0.9, 0))
     k.leo_hint("LeoFuentes", (-2.6, 0, -0.9), ["Leo: Huele a sangre fresca. Ese hombre todavía respira.", "Leo: Háblale. Y cuando se calle, aléjate."],

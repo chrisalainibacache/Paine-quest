@@ -564,7 +564,7 @@ position = Vector3(-3.3, 0, -1.64)
 position = Vector3(-3.3, 0, -0.5)
 script = ExtResource("21_examine_spot")
 reach = 1.2
-lines = PackedStringArray("Un estuche metálico junto al asiento del conductor. Candado roto.", "En la tapa, con plumón: «llave galpón de carga».")
+lines = PackedStringArray("Un estuche metálico, corrido de debajo del asiento. Candado roto.", "En la tapa, con plumón: «llave galpón de carga».")
 
 [node name="Furniture" type="Node3D" parent="."]
 
@@ -697,12 +697,12 @@ corpse_pose = "sit_seat"
 [node name="Survivor" type="Node3D" parent="Enemies/Rojas"]
 script = ExtResource("39_dying_surviv")
 survivor_id = "rojas"
-lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra hasta el codo.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Llegó, sargento. Llegó.»", "Rojas: Bien. Era bueno el cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
+lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Llegó, sargento. Me pidió decirle que cumplió.»", "Rojas: Cumplió… Buen cabro ese.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
 death_lines = PackedStringArray("Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido.")
 rise_after_s = 40
 rise_flag = "puzzle:cap2_tool_case:container_searched"
 known_flag = "talked:fuentes"
-unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra hasta el codo.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Bien. Era bueno el cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
+unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Ese es. Entonces llegó. Buen cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
 
 [node name="BurstBagBody" parent="Interactables" instance=ExtResource("40_bag_bolso")]
 position = Vector3(1.1, 0, 1.2)

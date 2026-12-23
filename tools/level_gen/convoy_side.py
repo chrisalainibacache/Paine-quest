@@ -71,7 +71,7 @@ k.spawn("from_underpass", (X1 - 1.4, 0.05, 1.6), (-1, 0))
 k.spawn("from_shed", (3.0, 0.05, 2.3), (0, -1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoShedKey', (3.0, 0, 2.6), ['Leo: El galpón. Esa llave es de EFE, y ese candado también.', 'Leo: Tu llave es de EFE. Y ese candado del galpón, también.', 'Leo: Usa la llave del maquinista en el galpón de carga.'], show_item='engineer_key', hide_if='unlocked:shed_gate')
-k.leo_hint('LeoNoKey', (-5.6, 0, 1.0), ['Leo: El galpón tiene candado. La llave quedó en el vagón.', 'Leo: Ese candado pide llave. Y el maquinista dejó la suya en el vagón.', 'Leo: Vuelve al vagón y revisa el estuche bajo el asiento.'], hide_item='engineer_key', hide_if='unlocked:shed_gate')
+k.leo_hint('LeoNoKey', (-5.6, 0, 1.0), ['Leo: El galpón tiene candado. La llave quedó en el vagón.', 'Leo: Ese candado pide llave. El conductor guardó una en el vagón.', 'Leo: Vuelve al vagón. El estuche está junto al asiento del conductor.'], hide_item='engineer_key', hide_if='unlocked:shed_gate')
 k.leo_hint('LeoGate', (3.0, 0, 2.4), ['Leo: La reja del fondo no se abre desde aquí.', 'Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.', 'Leo: Cruza el galpón y la pasarela. Por el drenaje se baja al paso.'], show_if='unlocked:shed_gate', hide_if='one_way_open:underpass_gate')
 k.door_frame("FrameShed", 3.0, 3.38, "x", width=1.4, wall_side=-1, panel="metal", group="Interactables")
 k.save(REPO + "/levels/tracks/convoy_side.tscn")

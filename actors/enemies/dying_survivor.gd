@@ -20,6 +20,8 @@ extends Interactable
 @export var rise_flag := ""
 ## Huesos donde se ve la mordida (heridas de Z11 que siguen al hueso y se conservan al levantarse).
 @export var wound_bones: PackedStringArray = []
+## Modelo de infectado que mientras habla se ve como persona (piel y ropa limpias); al levantarse recupera su aspecto de infectado.
+@export var civil := false
 
 const BREATH_HZ := 0.35
 ## Cuánto sube y baja el pecho (radianes): sutil.
@@ -29,6 +31,12 @@ const HEAD_FALL_ANGLE := 0.75
 const COUGH_MIN := 6.0
 const COUGH_MAX := 10.0
 const COUGH_PITCH := 1.55
+const LOOK := preload("res://levels/kit/civilian_look.gd")
+const POSE := preload("res://actors/enemies/corpse_pose.gd")
+## Mientras habla levanta la cara hacia Isabella: cuánto puede girar, cuánto tarda y a qué altura están los ojos de ella (agachada).
+const LOOK_MAX := 1.0
+const LOOK_TIME := 0.6
+const LOOK_HEIGHT := 1.05
 
 var _body: Infected
 var _skeleton: Skeleton3D
@@ -36,7 +44,11 @@ var _chest := -1
 var _chest_base := Quaternion.IDENTITY
 var _neck := -1
 var _neck_base := Quaternion.IDENTITY
+var _head := -1
+var _head_base := Quaternion.IDENTITY
 var _neck_axis := Vector3.RIGHT
+var _look := 0.0
+var _listener: Player
 var _time := 0.0
 var _cough := 8.0
 var _fall := -1.0
@@ -45,6 +57,8 @@ var _busy := false
 var _dead := false
 ## Materiales de ojos que se oscurecen mientras es persona (se restauran en finish(): ojos lechosos solo tras turn()).
 var _eyes: Array = []   # [MeshInstance3D, superficie, material original]
+## Brazos al soltar la herida: {hueso: [giro apretando, giro suelto]} (solo la pose sit_leg).
+var _arms: Dictionary = {}
 
 
 func _init() -> void:
@@ -73,10 +87,19 @@ func begin(body: Infected, skeleton: Skeleton3D) -> void:
     if skeleton != null:
         _chest = skeleton.find_bone("Chest")
         _neck = skeleton.find_bone("Neck")
+        _head = skeleton.find_bone("Head")
         if _chest >= 0:
             _chest_base = skeleton.get_bone_pose_rotation(_chest)
         if _neck >= 0:
             _neck_base = skeleton.get_bone_pose_rotation(_neck)
+        if _head >= 0:
+            _head_base = skeleton.get_bone_pose_rotation(_head)
+        if body.corpse_pose == "sit_leg":
+            var loose := POSE.loose_arms(skeleton, body.model)
+            for bone: String in loose:
+                _arms[bone] = [skeleton.get_bone_pose_rotation(skeleton.find_bone(bone)), loose[bone]]
+    if civil:
+        _look_alive()
     _eyes_normal()
     set_process(true)
     _add_wounds.call_deferred()
@@ -95,6 +118,13 @@ func interact(player: Player) -> void:
             _busy = false
             return
     var known := known_flag.is_empty() or unknown_lines.is_empty() or GameState.has_flag(known_flag)
+    # Mientras conversan los dos siguen vivos: él respira y la mira, ella se agacha con el arma abajo (el mensaje pausa todo lo demás).
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    _listener = player
+    if player != null:
+        # Junto a quien está en el suelo se agacha; de pie o agachada, le mira la cara.
+        var face := _skeleton.global_transform * _skeleton.get_bone_global_pose(_head).origin if _head >= 0 else Vector3.INF
+        player.begin_talk(_body.corpse_pose != "sit_seat", face)
     await Dialogue.say(Array(lines if known else unknown_lines))
     if item != null:
         GameState.set_flag(_given_flag())
@@ -114,9 +144,11 @@ func interact(player: Player) -> void:
     if not gives_flag.is_empty():
         GameState.set_flag(gives_flag)
     GameState.set_flag(_talked_flag())
+    # Muere a la vista: la cabeza cae mientras se leen las últimas líneas.
     _dead = true
-    await Dialogue.say(Array(death_lines))
     _fall = 0.0
+    await Dialogue.say(Array(death_lines))
+    process_mode = Node.PROCESS_MODE_INHERIT
     _countdown = rise_after_s
     _busy = false
 
@@ -127,8 +159,10 @@ func _process(delta: float) -> void:
     _time += delta
     if not _dead:
         _breathe()
+        _look = move_toward(_look, 1.0 if _listener != null else 0.0, delta / LOOK_TIME)
+        _pose_head(smoothstep(0.0, 1.0, _look), 0.0)
         _cough -= delta
-        if _cough <= 0.0:
+        if _cough <= 0.0 and not get_tree().paused:
             _cough = randf_range(COUGH_MIN, COUGH_MAX)
             Sfx.play("hurt", _body.global_position + Vector3.UP * 0.8, -9.0, 0.08, COUGH_PITCH)
     elif _fall >= 0.0:
@@ -150,12 +184,45 @@ func _breathe() -> void:
     _skeleton.set_bone_pose_rotation(_chest, _pitch(_chest, angle) * _chest_base)
 
 
-## La cabeza cae hacia adelante en HEAD_FALL_TIME segundos y queda ahí.
+## Cuello y cabeza: `look` = cuánto mira a Isabella (0 a 1, repartido entre los dos huesos); `drop` = cuánto cae hacia adelante.
+func _pose_head(look: float, drop: float) -> void:
+    if _neck < 0:
+        return
+    _skeleton.set_bone_pose_rotation(_neck, _pitch(_neck, HEAD_FALL_ANGLE * drop) * _neck_base)
+    if _head < 0:
+        return
+    _skeleton.set_bone_pose_rotation(_head, _head_base)
+    if look <= 0.001 or not is_instance_valid(_listener):
+        return
+    _aim_face(_neck, 0.55 * look)
+    _aim_face(_head, look)
+
+
+## Gira `bone` para acercar la cara a los ojos de Isabella (`share` = qué parte del ángulo que falta).
+func _aim_face(bone: int, share: float) -> void:
+    var head := _skeleton.get_bone_global_pose(_head)
+    var ahead := (_skeleton.global_basis.inverse() * _body.model.global_basis * Vector3.BACK).normalized()
+    var face := (head.basis * _skeleton.get_bone_global_rest(_head).basis.inverse() * ahead).normalized()
+    var eyes := _skeleton.global_transform.affine_inverse() * (_listener.global_position + Vector3.UP * LOOK_HEIGHT)
+    var goal := (eyes - head.origin).normalized()
+    var angle := minf(face.angle_to(goal), LOOK_MAX) * share
+    var axis := face.cross(goal)
+    if axis.length() < 0.001 or angle < 0.001:
+        return
+    var parent := _skeleton.get_bone_parent(bone)
+    var parent_basis := _skeleton.get_bone_global_pose(parent).basis.orthonormalized() if parent >= 0 else Basis.IDENTITY
+    var local_axis := (parent_basis.inverse() * axis.normalized()).normalized()
+    _skeleton.set_bone_pose_rotation(bone, Quaternion(local_axis, angle) * _skeleton.get_bone_pose_rotation(bone))
+
+
+## La cabeza cae hacia adelante en HEAD_FALL_TIME segundos y queda ahí; las manos sueltan lo que apretaban.
 func _drop_head() -> void:
     if _neck < 0:
         return
     var u := smoothstep(0.0, 1.0, clampf(_fall / HEAD_FALL_TIME, 0.0, 1.0))
-    _skeleton.set_bone_pose_rotation(_neck, _pitch(_neck, HEAD_FALL_ANGLE * u) * _neck_base)
+    _pose_head(smoothstep(0.0, 1.0, _look) * (1.0 - u), u)
+    for bone: String in _arms:
+        _skeleton.set_bone_pose_rotation(_skeleton.find_bone(bone), (_arms[bone][0] as Quaternion).slerp(_arms[bone][1], u))
     if _chest >= 0:
         _skeleton.set_bone_pose_rotation(_chest, _chest_base)   # el pecho deja de moverse
 
@@ -169,6 +236,16 @@ func _pitch(bone: int, angle: float) -> Quaternion:
     return Quaternion((parent_basis.inverse() * axis_skeleton).normalized(), angle)
 
 
+## Piel y ropa de persona sobre un modelo de infectado (civilian_look.gd). Guarda lo que tapa para devolverlo en finish().
+func _look_alive() -> void:
+    for mi: MeshInstance3D in _body.model.find_children("*", "MeshInstance3D", true, false):
+        if mi.mesh != null:
+            for i in mi.mesh.get_surface_count():
+                _eyes.append([mi, i, mi.get_surface_override_material(i)])
+        mi.material_overlay = null   # las manchas de infectado (InfectedGore.dress) vuelven solas en turn()
+    LOOK.dress(_body.model, PackedStringArray(), PackedColorArray())
+
+
 ## Ojos de persona (no lechosos) en los modelos que traen un material «Eye» propio.
 func _eyes_normal() -> void:
     for mi: MeshInstance3D in _body.model.find_children("*", "MeshInstance3D", true, false):
@@ -176,7 +253,7 @@ func _eyes_normal() -> void:
             continue
         for i in mi.mesh.get_surface_count():
             var source := mi.get_active_material(i) as StandardMaterial3D
-            if source != null and source.resource_name == "Eye":
+            if source != null and source.resource_name == "Eye" and not civil:   # con `civil` ya los puso _look_alive()
                 var material := source.duplicate() as StandardMaterial3D
                 material.albedo_color = Color(0.42, 0.34, 0.3)
                 _eyes.append([mi, i, mi.get_surface_override_material(i)])
@@ -199,6 +276,7 @@ func _add_wounds() -> void:
 ## Se levanta como infectado: la pose fija, el equipo en posición de mundo y las manchas de la pose sentada se quitan.
 func finish() -> void:
     set_process(false)
+    process_mode = Node.PROCESS_MODE_INHERIT
     _dead = true
     for entry: Array in _eyes:
         if is_instance_valid(entry[0]):

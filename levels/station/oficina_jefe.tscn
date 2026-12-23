@@ -801,10 +801,10 @@ script = ExtResource("29_voice_door")
 reach = 1.4
 prompt = "LLAMAR"
 sets_flag = "talked:raul"
-lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.", "Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.", "Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
+lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: La llave de la reja está en el cajón de mi mesa. En la bodega.", "Raúl: Con don Héctor adentro. No le mire la cara. Dispárele no más.", "Raúl: A las cuatro pasan los militares por los mordidos. Los espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
 repeat_lines = PackedStringArray("(Nadie contesta. La respiración ya no lleva el ritmo.)")
 known_item = "gate_key"
-known_lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: ¿Encontró la llave de la reja? Entonces ya vio a don Héctor.", "Raúl: Cuarenta años cuidando esa bodega. Perdónelo.", "Raúl: A las cuatro pasa un tren militar por los mordidos. Lo espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
+known_lines = PackedStringArray("(Una respiración al otro lado. Una frente se apoya en la puerta.)", "Raúl: No abra, mijita. Me mordieron en el andén. Ya tengo el frío.", "Raúl: No viene ningún tren. Cerraron la línea en Buin.", "Raúl: ¿Encontró la llave de la reja? Entonces ya vio a don Héctor.", "Raúl: Cuarenta años cuidando esa bodega. Perdónelo.", "Raúl: A las cuatro pasan los militares por los mordidos. Los espero.", "Raúl: Usted váyase por la vía. Y no se dé vuelta.", "Isabella: «Gracias, don Raúl.»")
 
 [node name="LeoRaul" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 2)
@@ -834,11 +834,11 @@ id = "hernan"
 kind = "prisoner"
 entry_path = PackedVector3Array(4.5, 0.05, -0.4, 3.2, 0.05, 0.8, 0.6, 0.05, 2.1, -1.4, 0.05, 1.95)
 isabella_mark = Vector3(-2.9, 0.05, 3)
-lines = PackedStringArray("Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.", "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Hernán: Así que está en la vía.", "Hernán: Viva.")
-seconds = PackedFloat32Array(1.1, 1.9, 2, 1, 0.6)
+lines = PackedStringArray("Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.", "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»", "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.")
+seconds = PackedFloat32Array(1.1, 1.9, 2, 1.1, 1.8, 0.6)
 door_pos = Vector3(4.85, 1, 0)
-actor_cues = PackedStringArray("hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "hand_chest@1;look=player", "look_back@1")
-isabella_cues = PackedStringArray("shrink;look=actor", "look=actor", "look=actor", "", "step_forward")
+actor_cues = PackedStringArray("hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "look=player", "hand_chest@1;look=player", "look_back@1")
+isabella_cues = PackedStringArray("shrink;look=actor", "look=actor", "look=actor", "head_shake;look=actor", "", "step_forward")
 arrive_cue = "hand_chest@1;look_down"
 trigger_flag = "zone:hernan_office"
 requires_flag = "found:pistol"

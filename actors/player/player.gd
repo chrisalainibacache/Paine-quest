@@ -10,6 +10,7 @@ signal health_changed(health: int, max_health: int)
 signal damaged(amount: int)
 signal died
 
+const FACE_LOOK := preload("res://actors/shared/face_look.gd")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const POSTURE := preload("res://actors/player/player_posture.gd")
 const QUICK_TURN := preload("res://actors/player/player_quick_turn.gd")
@@ -63,6 +64,10 @@ var health := MAX_HEALTH
 var controls_locked := false
 ## Verdadero durante una cinemática (ver CinematicGuard): no recibe daño.
 var cinematic_immune := false
+## Conversando con alguien (begin_talk): sin el arma en las manos y sin congelarse aunque el mensaje pause el juego.
+var at_ease := false
+var _talk_clip := "Idle"
+var _gaze: Node
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
 var _reference: Basis = Basis.IDENTITY
@@ -271,6 +276,8 @@ func quick_turn_progress() -> float:
 
 ## Pose de reposo: con una pistola equipada, la pose armada de RE (arma en la mano); si no, Idle.
 func idle_clip() -> String:
+    if at_ease:
+        return _talk_clip
     if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
         return "Pistol_Idle"
     return "Idle"
@@ -279,6 +286,31 @@ func idle_clip() -> String:
 ## Verdadero si la pose actual lleva el arma visible aunque no apunte (pose armada en reposo).
 func shows_idle_weapon() -> bool:
     return _current_anim == "Pistol_Idle"
+
+
+## Va a hablar con una persona: baja el arma y sigue respirando mientras dura el diálogo (que pausa el árbol). `kneel`: se agacha junto a
+## quien está en el suelo o sentado. `eyes`: dónde está la cara del otro (sin él mira como trae la animación). Lo termina PlayerInteraction.
+func begin_talk(kneel := false, eyes := Vector3.INF) -> void:
+    at_ease = true
+    _talk_clip = "Crouch_Idle" if kneel else "Idle"
+    _action_anim = ""
+    if combat.held:
+        combat.held.visible = false
+    anim.process_mode = Node.PROCESS_MODE_ALWAYS
+    _play(_talk_clip, 1.0, 0.35)
+    var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    if skeleton != null and eyes.is_finite():
+        _gaze = FACE_LOOK.of(skeleton, model)
+        _gaze.look_at_point(eyes)
+
+
+func end_talk() -> void:
+    if not at_ease:
+        return
+    at_ease = false
+    anim.process_mode = Node.PROCESS_MODE_INHERIT
+    if is_instance_valid(_gaze):
+        _gaze.release()
 
 
 func _physics_process(delta: float) -> void:

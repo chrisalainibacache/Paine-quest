@@ -112,6 +112,6 @@ detail.against(k, "TravelPoster", "Props", "travel_poster", "-z", 0.0, y=1.6, pl
 # Luz del borde de la vía: solo para la foto del fondo (render_backgrounds.gd la enciende), no gasta luces en el teléfono.
 for i, x in enumerate((-4.5, 4.5)):
     k.light("TrackSpill%d" % i, "RenderLights", (x, 3.0, -4.3), (1.0, 0.72, 0.42), 1.4, 7.0)
-k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a la estación. Prométemelo.»", "Paz: «te quiero hermanita»", "Isabella: «Ya estoy en la estación, tonta. Voy caminando.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
 k.save(REPO + "/levels/station/south_platform.tscn")
 print("south platform ok")

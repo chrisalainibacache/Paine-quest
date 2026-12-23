@@ -170,7 +170,16 @@ func _room() -> Node:
 
 # --- ARMING / ARRIVING -----------------------------------------------------------------------------------------------------
 
+## Elige las líneas según lo que Isabella ya sabe (line_variants).
+func pick_lines() -> void:
+    for flag: String in line_variants:
+        if GameState.has_flag(flag):
+            lines = PackedStringArray(line_variants[flag])
+            return
+
+
 func _arm() -> void:
+    pick_lines()
     if _fmv.wanted() and _fmv.arm():
         return
     _build_actor()   # respaldo: el video falló o no hay (ya armada = no hace nada)
