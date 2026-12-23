@@ -39,7 +39,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="37_infected_wor"]
 [ext_resource type="Resource" path="res://data/enemies/corpse_carabinero.tres" id="38_corpse_carab"]
 [ext_resource type="Script" path="res://actors/enemies/dying_survivor.gd" id="39_dying_surviv"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="40_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="40_bag_bolso"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_wagon_burst.tres" id="41_supply_wagon"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="42_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="43_leo_hint"]
@@ -656,20 +656,8 @@ rise_flag = "puzzle:cap2_tool_case:container_searched"
 known_flag = "talked:fuentes"
 unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. La mano negra hasta el codo.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Bien. Era bueno el cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
 
-[node name="BurstBagBody" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.1, 0.15, 1.2)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("40_seat_fabric")
-solid = false
-rotation = Vector3(0, 0.6, 0)
-
-[node name="BurstBagStrap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.1, 0.32, 1.2)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("7_metal")
-solid = false
+[node name="BurstBagBody" parent="Interactables" instance=ExtResource("40_bag_bolso")]
+position = Vector3(1.1, 0, 1.2)
 rotation = Vector3(0, 0.6, 0)
 
 [node name="BurstBag" type="Node3D" parent="Interactables"]

@@ -26,9 +26,8 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="24_extinguisher"]
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="25_infected_wor"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="26_infected"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="27_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="28_olive"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="29_supply_galpo"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="27_bag_mochila"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="28_supply_galpo"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -956,26 +955,14 @@ rotation = Vector3(0, 1.59, 0)
 data = ExtResource("26_infected")
 start_state = "lying"
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-0.1, 0.21, 0.5)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("27_canvas")
-solid = false
-rotation = Vector3(0, 2.22, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-0.1, 0.44, 0.5)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("28_olive")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("27_bag_mochila")]
+position = Vector3(-0.1, 0, 0.5)
 rotation = Vector3(0, 2.22, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-0.1, 0, 0.5)
 script = ExtResource("12_container")
-puzzle = ExtResource("29_supply_galpo")
+puzzle = ExtResource("28_supply_galpo")
 content_item_ids = PackedStringArray("handroll")
 counts = PackedInt32Array(1)
 reach = 1.3

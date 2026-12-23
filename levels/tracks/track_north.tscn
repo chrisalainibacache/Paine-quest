@@ -40,10 +40,9 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="38_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="39_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="40_infected_fir"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="41_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="42_olive"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="43_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="44_supply_track"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="41_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="42_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="43_supply_track"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1044,26 +1043,14 @@ position = Vector3(-3.4, 0.05, -0.1)
 rotation = Vector3(0, -2.18, 0)
 data = ExtResource("40_infected_fir")
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(0.2, 0.21, -1.9)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("41_canvas")
-solid = false
-rotation = Vector3(0, 1.97, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(0.2, 0.44, -1.9)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("42_olive")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("41_bag_mochila")]
+position = Vector3(0.2, 0, -1.9)
 rotation = Vector3(0, 1.97, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(0.2, 0, -1.9)
-script = ExtResource("43_container")
-puzzle = ExtResource("44_supply_track")
+script = ExtResource("42_container")
+puzzle = ExtResource("43_supply_track")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3

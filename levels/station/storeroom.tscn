@@ -36,7 +36,7 @@
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="34_infected_wor"]
 [ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="35_infected_pol"]
 [ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="36_infected_pal"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="37_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="37_bag_bolso"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_storeroom_burst.tres" id="38_supply_store"]
 [ext_resource type="Resource" path="res://data/documents/carabinero_notebook.tres" id="39_carabinero_n"]
 [ext_resource type="PackedScene" path="res://levels/kit/items/doc_notebook.tscn" id="40_doc_notebook"]
@@ -650,20 +650,8 @@ rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("36_infected_pal")
 appear_flag = "puzzle:station_gate_locker:container_searched"
 
-[node name="BurstBagBody" type="StaticBody3D" parent="Interactables"]
-position = Vector3(2.6, 0.15, -1.1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("37_seat_fabric")
-solid = false
-rotation = Vector3(0, 0.4, 0)
-
-[node name="BurstBagStrap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(2.6, 0.32, -1.1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("6_metal")
-solid = false
+[node name="BurstBagBody" parent="Interactables" instance=ExtResource("37_bag_bolso")]
+position = Vector3(2.6, 0, -1.1)
 rotation = Vector3(0, 0.4, 0)
 
 [node name="BurstBag" type="Node3D" parent="Interactables"]

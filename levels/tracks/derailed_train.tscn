@@ -27,7 +27,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="25_examine_spot"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="26_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="27_ammo_9mm"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="28_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/suitcase.tscn" id="28_suitcase"]
 [ext_resource type="Resource" path="res://data/puzzles/cap2_hub_locker.tres" id="29_cap2_hub_loc"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="30_container"]
 [ext_resource type="Resource" path="res://data/enemies/infected_heavy.tres" id="31_infected_hea"]
@@ -682,19 +682,9 @@ metal_door = true
 one_way = true
 one_way_origin = false
 
-[node name="LostLuggageCase" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2, 0.22, 2.15)
-script = ExtResource("2_kit_block")
-size = Vector3(0.75, 0.44, 0.45)
-surface = ExtResource("28_seat_fabric")
-solid = false
-
-[node name="LostLuggageHandle" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2, 0.47, 2.15)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.05, 0.05)
-surface = ExtResource("6_metal")
-solid = false
+[node name="LostLuggageCase" parent="Interactables" instance=ExtResource("28_suitcase")]
+position = Vector3(-2, 0, 2.15)
+rotation = Vector3(0, 2.7, 0)
 
 [node name="LostLuggage" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, 2.15)

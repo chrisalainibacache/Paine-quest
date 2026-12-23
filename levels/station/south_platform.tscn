@@ -49,7 +49,7 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="47_extinguisher"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="48_travel_poste"]
 [ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="49_story_beat"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="50_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="50_bag_bolso"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="51_container"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_south_platform_0.tres" id="52_supply_south"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_south_platform_1.tres" id="53_supply_south"]
@@ -1114,20 +1114,8 @@ fov = 56
 near = 0.1
 far = 60.0
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.1, 0.15, -0.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("50_seat_fabric")
-solid = false
-rotation = Vector3(0, 2.67, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-3.1, 0.32, -0.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("8_metal")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("50_bag_bolso")]
+position = Vector3(-3.1, 0, -0.4)
 rotation = Vector3(0, 2.67, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
@@ -1139,20 +1127,8 @@ counts = PackedInt32Array(4)
 reach = 1.3
 prompt = "REGISTRAR BOLSO"
 
-[node name="Supply1Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.4, 0.15, -0.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("50_seat_fabric")
-solid = false
-rotation = Vector3(0, 2.76, 0)
-
-[node name="Supply1Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(1.4, 0.32, -0.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("8_metal")
-solid = false
+[node name="Supply1Body" parent="Interactables" instance=ExtResource("50_bag_bolso")]
+position = Vector3(1.4, 0, -0.4)
 rotation = Vector3(0, 2.76, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]

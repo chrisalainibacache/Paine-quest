@@ -837,5 +837,6 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
   muro; **oficina** con un solo escritorio y la sangre de Raúl hasta el baño personal; **bodega** con sacos, el abrigo y la botella que nombra el texto (la mesa ya no tapa la puerta al andén);
   **caseta de combustible** con el estanque y sus válvulas; **cuarto de drenaje** con canaleta, bomba y cañerías; **casa de cambios** con palancas de fierro y cama de campaña; **pasarela** con
   ventanales al patio; **vagón** con el asiento del conductor y el estuche en el piso; **galpón** con carga y la planilla sobre un cajón; **andén sur** con carro de equipaje.
+- Los bolsos y mochilas con balas eran cajas azules: ahora tienen malla propia (`tools/level_gen/cloth_props.py`, con los sacos, el abrigo y la maleta del mapa del tren descarrilado). Se dibujan en vivo.
 - `tests/placement_test.gd` abre las 20 salas antes de cada APK y falla si algo flota, no mide lo real, está al revés, se mete en otra cosa, tapa una puerta o no va en esa sala.
 - Pendiente: el video de la muchacha en la casa de cambios muestra un sillón verde donde hay palancas; se corrige al rehacer esa cinemática.

@@ -22,11 +22,10 @@
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="20_infected"]
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="22_infected_pal"]
-[ext_resource type="Material" path="res://levels/kit/materials/canvas.tres" id="23_canvas"]
-[ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="24_olive"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="25_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_0.tres" id="26_supply_pasar"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_1.tres" id="27_supply_pasar"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="23_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="24_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_0.tres" id="25_supply_pasar"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_1.tres" id="26_supply_pasar"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1154,51 +1153,27 @@ position = Vector3(2.6, 2.65, -1.3)
 rotation = Vector3(0, 0.92, 0)
 data = ExtResource("22_infected_pal")
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-5.8, 2.81, 1.1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("23_canvas")
-solid = false
-rotation = Vector3(0, 1.91, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-5.8, 3.04, 1.1)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("24_olive")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("23_bag_mochila")]
+position = Vector3(-5.8, 2.6, 1.1)
 rotation = Vector3(0, 1.91, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-5.8, 2.6, 1.1)
-script = ExtResource("25_container")
-puzzle = ExtResource("26_supply_pasar")
+script = ExtResource("24_container")
+puzzle = ExtResource("25_supply_pasar")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(8)
 reach = 1.3
 prompt = "REGISTRAR MOCHILA"
 
-[node name="Supply1Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(5.9, 2.81, -1.3)
-script = ExtResource("2_kit_block")
-size = Vector3(0.4, 0.42, 0.28)
-surface = ExtResource("23_canvas")
-solid = false
-rotation = Vector3(0, 2.5, 0)
-
-[node name="Supply1Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(5.9, 3.04, -1.3)
-script = ExtResource("2_kit_block")
-size = Vector3(0.2, 0.04, 0.06)
-surface = ExtResource("24_olive")
-solid = false
+[node name="Supply1Body" parent="Interactables" instance=ExtResource("23_bag_mochila")]
+position = Vector3(5.9, 2.6, -1.3)
 rotation = Vector3(0, 2.5, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(5.9, 2.6, -1.3)
-script = ExtResource("25_container")
-puzzle = ExtResource("27_supply_pasar")
+script = ExtResource("24_container")
+puzzle = ExtResource("26_supply_pasar")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(10)
 reach = 1.3

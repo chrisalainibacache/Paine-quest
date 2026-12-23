@@ -77,8 +77,7 @@ k.door("ToWalkway", (-8.4, 0, -0.3), T % "pasarela_convoy", "from_hub", prompt="
        lock_id="tracks_shortcut_walkway", one_way=True, one_way_origin=False, metal_door=True)
 # El mapa de la zona está en el equipaje del coche, al inicio del recorrido (REGISTRAR), no en el piso.
 # La maleta se ve en vivo (Interactables) aunque el fondo esté prerenderizado.
-k.block("LostLuggageCase", "Interactables", (-2.0, 0.22, 2.15), (0.75, 0.44, 0.45), "seat_fabric", solid=False)
-k.block("LostLuggageHandle", "Interactables", (-2.0, 0.47, 2.15), (0.25, 0.05, 0.05), "metal", solid=False)
+k.prop("LostLuggageCase", "Interactables", "suitcase", (-2.0, 0.0, 2.15), rot=(0, 2.7, 0))
 k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tracks",), counts=(1,), reach=1.4, prompt="ABRIR MALETA")
 # Infectados.
 k.infected("Heavy", (-0.5, 0.05, 1.5), yaw=-math.pi / 2, state="feeding", heavy=True)
