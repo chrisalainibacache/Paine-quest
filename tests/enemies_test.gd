@@ -34,6 +34,7 @@ func _run() -> void:
     await _gait()
     await _dying()
     _safe_rooms()
+    await _library_thread()
     await _skull_boss()
     await _boss_encounter()
     _finish()
@@ -371,6 +372,29 @@ func _ambush() -> void:
 
 
 ## Al caminar, el brazo y el antebrazo apuntan hacia delante (+Z del modelo), no hacia atrás.
+## El hilo que arma las animaciones al abrir el juego solo hace cuentas: los modelos los instancia y los libera el hilo principal. Instanciar la
+## misma escena en dos hilos a la vez (reabrir la app en una sala con infectados) puede cerrar el juego.
+func _library_thread() -> void:
+    var library := load("res://actors/enemies/infected_library.gd")
+    library._cache = {}
+    library._task = -1
+    var nodes := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+    library.precache_async()
+    _check(library._waiting.size() >= 10, "los modelos se instancian antes de partir el hilo (%d)" % library._waiting.size())
+    _check(library._waiting.all(func(entry: Array) -> bool: return entry[1] is Node3D), "el hilo recibe modelos, no escenas")
+    var model := (load("res://assets/characters/infected/vinish/zombie_woman.glb") as PackedScene).instantiate() as Node3D
+    var mine: AnimationLibrary = library.get_for(model, library._find_skeleton(model))   # el principal pide una mientras el hilo trabaja
+    _check(mine != null and mine.has_animation("Zombie_Throw"), "la sala recibe su biblioteca aunque el hilo no haya terminado")
+    for i in 60 * 30:
+        await process_frame
+        if library._waiting.is_empty():
+            break
+    _check(library.get_for(model, library._find_skeleton(model)) == mine, "queda una sola biblioteca por modelo")
+    model.free()
+    await _frames(2)
+    _check(library._waiting.is_empty() and Performance.get_monitor(Performance.OBJECT_NODE_COUNT) <= nodes, "al terminar, los modelos del hilo se liberan")
+
+
 func _arms_forward(type_name: String, modern: bool) -> void:
     var infected := _spawn(type_name)
     infected.set_physics_process(false)

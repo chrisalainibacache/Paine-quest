@@ -51,6 +51,7 @@ const ANIM_BLEND := 0.12
 const MAX_HEALTH := 100
 const HURT_TIME := 0.3
 const INVULNERABLE_TIME := 0.9
+const WEAPON_HOLD := preload("res://actors/player/weapon_hold.gd")
 const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
 const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
@@ -135,6 +136,7 @@ func _attach_posture() -> void:
     var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
     if skeleton != null:
         skeleton.add_child(POSTURE.new().setup(self, skeleton))
+        skeleton.add_child(WEAPON_HOLD.new().setup(self, skeleton))   # al final: las manos mandan sobre postura y culatazo
 
 
 func set_camera(camera: Camera3D) -> void:

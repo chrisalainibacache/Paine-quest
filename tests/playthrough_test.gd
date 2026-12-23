@@ -29,6 +29,7 @@ var _finished := false
 
 
 func _init() -> void:
+    preload("res://tests/mix_wait.gd").every_frame(self)
     _run.call_deferred()
 
 
