@@ -18,6 +18,13 @@ for i, x in enumerate((-5.5, -3.3, -1.1, 1.1, 3.3, 5.5)):
         if (x, side) in ((1.1, "S"), (-3.3, "N")):
             continue  # asientos arrancados: espacio para pelear
         k.prop("Seats%s%d" % (side, i), "Seats", "seat_pair", (x, 0, z))
+# Entre respaldo y respaldo queda justo el ancho de Isabella (0,56 m): entraba y no salía más. Se cierra con una colisión invisible
+# (tests/traps_test.gd).
+with k.untracked():
+    for i in range(5):
+        for side, z in (("N", -1.15), ("S", 1.15)):
+            if (side, i) not in (("S", 2), ("S", 3), ("N", 0), ("N", 1)):   # ahí falta un par: hay espacio de sobra
+                k.block("Gap%s%d" % (side, i), "Seats", (-4.4 + i * 2.2, 0.625, z), (0.58, 1.25, 0.95), "metal", visible=False)
 for side, z in (("N", -1.45), ("S", 1.45)):
     k.block("Rack" + side, "Details", (0, 2.0, z), (13.6, 0.04, 0.35), "metal", solid=False)
 k.door_frame("ToTrain", -7.0, 0.0, "z", width=0.9, wall_side=1, panel="rust")

@@ -1,0 +1,120 @@
+extends RefCounted
+## Árbitro del jugador automático: mira cada cuadro y cada texto, y anota lo que está mal.
+## Mide lógica, no puntería: si a Isabella le queda poca vida la repone y lo cuenta.
+
+const RULES := preload("res://tests/bot/text_rules.gd")
+## Segundos sin control, sin mensaje y sin escena que cuentan como juego trabado.
+const FROZEN_SECONDS := 30.0
+const LOW_HEALTH := 45
+
+var problems: Array[String] = []
+var said: PackedStringArray = []   # lo que se fue diciendo, para leerlo si algo falla
+var rescues := 0
+var hits := 0
+var frozen := false
+var _frozen_frames := 0
+var _health := 100
+var _hint_key := ""
+var once := {}   # frase de una sola vez -> veces que salió
+
+
+func blame(text: String) -> void:
+    if not problems.has(text):
+        problems.append(text)
+        print("    !! ", text)
+
+
+func watch(body: RefCounted) -> void:
+    var isabella: Player = body.player()
+    if isabella == null or body.room() == null:
+        _frozen_frames = 0
+        return
+    if isabella.health < _health:
+        hits += 1
+    _health = isabella.health
+    if isabella.is_alive() and isabella.health < LOW_HEALTH and body.assisted:
+        rescues += 1
+        isabella.heal(Player.MAX_HEALTH)
+        _health = isabella.health
+    # Una escena en curso (franjas o video) también quita el control: hold() la marca.
+    var waiting: bool = isabella.is_alive() and isabella.controls_locked and not Dialogue.is_open() and not SceneLoader.is_busy() \
+            and not isabella.cinematic_immune
+    _frozen_frames = _frozen_frames + 1 if waiting else 0
+    if _frozen_frames > FROZEN_SECONDS * 60.0:
+        frozen = true
+        blame("%s: Isabella quedó sin controles %d segundos" % [body.room_name(), int(FROZEN_SECONDS)])
+    _check_hint(body)
+
+
+func heard(line: String, body: RefCounted) -> void:
+    said.append("%s | %s" % [body.room_name(), line])
+    if OS.has_environment("PASOS"):
+        print("        «%s»" % line)
+    for condition in RULES.broken(line):
+        blame("%s: dice «%s» y no calza con %s" % [body.room_name(), line, condition])
+    for phrase: String in RULES.ONCE:
+        if phrase in line:
+            once[phrase] = int(once.get(phrase, 0)) + 1
+            if once[phrase] > 1:
+                blame("%s: «%s» sale %d veces en la misma partida" % [body.room_name(), phrase, once[phrase]])
+
+
+## La pista de Leo que esté activa tiene que ser verdad y apuntar a algo que todavía sirva.
+func _check_hint(body: RefCounted) -> void:
+    if Dialogue.is_speaking() or SceneLoader.is_busy():
+        return
+    var key := "%s|%d|%d" % [body.room_name(), GameState.flags.size(), GameState.inventory.key_items.size()]
+    if key == _hint_key:
+        return
+    _hint_key = key
+    var leo: Node = body.tree.get_first_node_in_group("leo")
+    var hint: Node3D = leo.active_hint() if leo != null else null
+    if hint == null:
+        return
+    for i in range(1, hint.lines.size()):
+        for condition in RULES.broken(hint.lines[i]):
+            blame("%s: la pista %s de Leo («%s») no calza con %s" % [body.room_name(), hint.name, hint.lines[i].trim_prefix("Leo: "), condition])
+    var nearest: Interactable = null
+    for node in body.tree.get_nodes_in_group("interactables"):
+        var item := node as Interactable
+        if item != null and item.global_position.distance_to(hint.global_position) < 0.8 \
+                and (nearest == null or item.global_position.distance_to(hint.global_position) < nearest.global_position.distance_to(hint.global_position)):
+            nearest = item
+    if nearest is SearchContainer and not (nearest as SearchContainer).has_contents():
+        blame("%s: la pista %s de Leo apunta a %s, que ya está vacío" % [body.room_name(), hint.name, nearest.name])
+
+
+# --- Avance ------------------------------------------------------------------------------------------------------------
+
+## Foto de lo que el jugador lleva ganado.
+func photo() -> Dictionary:
+    var items := {}
+    for slot: Dictionary in GameState.inventory.slots:
+        if not slot.is_empty():
+            var item := slot.item as ItemData
+            items[item.id] = int(items.get(item.id, 0)) + int(slot.count)
+    for slot: Dictionary in GameState.inventory.key_items:
+        items[(slot.item as ItemData).id] = int(slot.count)
+    var flags := {}
+    for flag: String in GameState.flags:
+        flags[flag] = true
+    return {"items": items, "documents": GameState.documents.duplicate(), "flags": flags, "room": GameState.room_path,
+        "equipped": GameState.equipped.id if GameState.equipped != null else "", "clip": GameState.clip}
+
+
+## Nada de lo que había en `before` puede faltar ahora.
+func nothing_lost(before: Dictionary, when: String) -> void:
+    var now := photo()
+    for id: String in before.items:
+        if int(now.items.get(id, 0)) < int(before.items[id]):
+            blame("%s: se perdió %s (%d de %d)" % [when, id, int(before.items[id]) - int(now.items.get(id, 0)), before.items[id]])
+    for path: String in before.documents:
+        if not now.documents.has(path):
+            blame("%s: se perdió la nota %s" % [when, path.get_file()])
+    for flag: String in before.flags:
+        if not now.flags.has(flag) and flag != "cinematic:intro_pending":
+            blame("%s: se olvidó %s" % [when, flag])
+    if now.room != before.room:
+        blame("%s: estaba en %s y aparece en %s" % [when, str(before.room).get_file(), str(now.room).get_file()])
+    if now.equipped != before.equipped or now.clip != before.clip:
+        blame("%s: tenía %s con %d balas y quedó con %s y %d" % [when, before.equipped, before.clip, now.equipped, now.clip])

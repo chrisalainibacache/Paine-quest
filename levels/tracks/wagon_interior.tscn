@@ -285,6 +285,54 @@ position = Vector3(5.5, 0, -1.15)
 [node name="SeatsS5" parent="Seats" instance=ExtResource("6_seat_pair")]
 position = Vector3(5.5, 0, 1.15)
 
+[node name="GapS0" type="StaticBody3D" parent="Seats"]
+position = Vector3(-4.4, 0.625, 1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
+[node name="GapS1" type="StaticBody3D" parent="Seats"]
+position = Vector3(-2.2, 0.625, 1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
+[node name="GapN2" type="StaticBody3D" parent="Seats"]
+position = Vector3(0, 0.625, -1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
+[node name="GapN3" type="StaticBody3D" parent="Seats"]
+position = Vector3(2.2, 0.625, -1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
+[node name="GapN4" type="StaticBody3D" parent="Seats"]
+position = Vector3(4.4, 0.625, -1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
+[node name="GapS4" type="StaticBody3D" parent="Seats"]
+position = Vector3(4.4, 0.625, 1.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.58, 1.25, 0.95)
+surface = ExtResource("7_metal")
+visible = false
+metadata/surface = "metal"
+
 [node name="Details" type="Node3D" parent="."]
 
 [node name="RackN" type="StaticBody3D" parent="Details"]
