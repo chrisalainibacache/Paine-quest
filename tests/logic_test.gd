@@ -165,9 +165,12 @@ func _reentry_keeps_distance() -> void:
             [TR + "wagon_interior.tscn", "from_convoy", WAGON_BURST],
             [ST + "storeroom.tscn", "from_corridor", "puzzle:station_gate_locker:container_searched"],
             [TR + "underpass.tscn", "from_drain", "zone:underpass_mid"],
-            [TR + "convoy_side.tscn", "from_underpass", "chase:muchacha"]]:
+            [TR + "convoy_side.tscn", "from_underpass", "seen:muchacha_runs"]]:
         _reset()
         GameState.set_flag(c[2])
+        if c[2] == "seen:muchacha_runs":
+            GameState.set_flag(Pursuit.MODE, Pursuit.LOST)   # Skull ya se llevó al ferroviario y anda en otra parte
+            GameState.set_flag(Pursuit.WAIT, 60.0)
         GameState.set_flag("visited:" + String(c[0]).get_file().get_basename())
         SceneLoader.go_to(c[0], c[1])
         await _frames(4)
@@ -178,8 +181,8 @@ func _reentry_keeps_distance() -> void:
         var nearest := INF
         var who := ""
         var inside := true
-        for enemy: Infected in get_nodes_in_group("enemies"):
-            if enemy.is_standing():
+        for enemy: Node in get_nodes_in_group("enemies"):
+            if enemy is Infected and enemy.is_standing():
                 var distance: float = enemy.global_position.distance_to(main.player.global_position)
                 if distance < nearest:
                     nearest = distance

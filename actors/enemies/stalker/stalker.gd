@@ -277,7 +277,8 @@ func _tick_hunt(delta: float) -> void:
         Sfx.play("throw_whoosh", global_position + Vector3.UP * 2.0, -4.0, 0.05, 0.55)
         Sfx.play("creature_breath", global_position + Vector3.UP * 2.0, 2.0, 0.06, 0.9)
         return
-    if can_charge and level and _charge_wait <= 0.0 and off < deg_to_rad(16.0) and gap > data.charge_min and gap < data.charge_max \
+    var spent := player.get_condition() == "Peligro"   # en las últimas: él corre menos y no embiste
+    if can_charge and not spent and level and _charge_wait <= 0.0 and off < deg_to_rad(16.0) and gap > data.charge_min and gap < data.charge_max \
             and speed > 2.0 and _may_attack() and _sees_player() and nav.ready and nav.clear_line(global_position, player.global_position, false):
         _enter(Phase.WARN)
         look.play("golpe", 0.42, 0.2, 0.05)
@@ -285,12 +286,13 @@ func _tick_hunt(delta: float) -> void:
         Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 5.0, 0.03, 1.0)
         return
     var top: float = data.run_speed
+    var close := level and gap < 1.6 and _sees_player()
     if player.is_down() or not player.is_alive() or (level and gap < 1.5):
-        top = data.walk_speed if gap > 1.2 else 0.0
-    if player.get_condition() == "Peligro":
+        top = data.walk_speed if gap > 1.2 or not close else 0.0
+    if spent:
         top *= data.mercy_factor
     MOVES.shove(self)
-    _advance(delta, _wish(delta, to), top)
+    _advance(delta, to if close else _wish(delta, to), top)   # encima de ella la mira a ella, no al camino
     look.pose.stoop = 1.0 if nav.ready and nav.headroom(global_position) < 2.62 else 0.0
 
 
@@ -382,9 +384,15 @@ func _may_attack() -> bool:
             and not SceneLoader.is_busy() and not Dialogue.is_open()
 
 
+## Tres líneas (al centro y a cada hombro): un poste delgado entremedio no la esconde ni lo deja parado mirándola.
 func _sees_player() -> bool:
-    var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.3, player.global_position + Vector3.UP * 1.1, 1)
-    return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+    var from := global_position + Vector3.UP * 1.3
+    var to := player.global_position + Vector3.UP * 1.1
+    var side := (to - from).cross(Vector3.UP).normalized() * 0.24
+    for shift: Vector3 in [Vector3.ZERO, side, -side]:
+        if get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from + shift, to + shift, 1)).is_empty():
+            return true
+    return false
 
 
 func _blow_connects(to: Vector3, reach: float, half_angle: float) -> bool:

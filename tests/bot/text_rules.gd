@@ -20,6 +20,13 @@ const RULES := [
     [["El galpón tiene candado", "Tiene un candado de EFE"], ["!flag:unlocked:shed_gate"]],
     [["La reja del fondo no se abre desde aquí", "Se trancó al cerrarse"], ["!flag:one_way_open:underpass_gate"]],
     [["De aquí se abre; de abajo, no"], ["!flag:one_way_open:tracks_shortcut_drain"]],
+    # Skull: el fierro, la puerta del coche y el convoy
+    [["Por fuera no se pasa. Hay que cruzar", "La puerta del coche está trabada"], ["!flag:unlocked:wagon_west"]],
+    [["Espera. La caseta de al lado tiene luz"], ["!flag:visited:sala_locomotora"]],
+    [["¡Al vagón! ¡Al vagón, corre!"], ["flag:train:bar", "!flag:train:barred"]],
+    [["Se calló. Eso es peor"], ["flag:train:barred"]],
+    [["¡Al galpón, Isabella!"], ["item:engineer_key"]],
+    [["Lo perdimos. Por ahora", "¡Nos viene siguiendo!", "¡No se muere!"], ["flag:stalker:mode"]],
     # Gente: nadie habla de quien Isabella no conoció, ni con quien ya se fue
     [["El hombre de la oficina de Raúl", "La encontró, Isabella"], ["flag:met:hernan"]],
     [["La andaba buscando, Isabella"], ["!flag:met:hernan"]],
@@ -40,7 +47,7 @@ const RULES := [
 ]
 ## Lo que se dice una sola vez por partida (también si se cierra el juego).
 const ONCE := ["Paz, 23:52", "Otro mensaje. Paz, 00:31", "Viernes, 23:40", "Detrás, el túnel se vino abajo", "¡No dispare! Estoy vivo",
-    "Desde la pasarela se ve todo el patio", "Arriba, sobre el techo, algo enorme camina", "Lo del techo se detuvo"]
+    "Desde la pasarela se ve todo el patio", "Arriba, sobre el techo, algo enorme camina", "Lo del techo se detuvo", "Espera. La caseta de al lado tiene luz", "Se calló. Eso es peor", "¡Al galpón, Isabella!"]
 
 
 ## Condiciones que no se cumplen para esta frase (vacío = todo calza).

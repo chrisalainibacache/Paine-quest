@@ -37,7 +37,7 @@ var _dropped := false
 
 
 func _ready() -> void:
-    if Pursuit.is_awake() or not GameState.has_flag(requires_flag):
+    if Pursuit.is_awake() or not GameState.has_flag(requires_flag) or SceneLoader._instance == null:
         set_physics_process(false)
         return
     for i in range(1, points.size()):

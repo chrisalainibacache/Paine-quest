@@ -269,18 +269,20 @@ func _tick_arrival(delta: float) -> void:
         gap = player.global_position.distance_to(_drop()[1])
     if gap < DATA.door_clearance and _patience < DATA.door_patience:
         _patience += delta
+        if _door == null:
+            LINES.walk_above(_drop()[0], player.global_position, delta)
+            return
         _bang -= delta
         if _bang <= 0.0:
             _bang = 1.15
-            if _door != null:
-                _door.bang()
+            _door.bang()
         return
     var rest: float = DATA.entry_grace
     if gap < PUSH_RANGE:
-        if player.controls_locked or not player.can_be_hit() or _door == null:
+        if player.controls_locked or not player.can_be_hit():
             return
-        # Lleva cuatro golpes avisando y ella sigue pegada a la hoja: la puerta revienta y la bota sin quitarle vida.
-        player.knock_down(0, player.global_position - _door.inward, 1.45)
+        # Lleva cuatro segundos avisando y ella sigue ahí: la puerta que revienta (o el suelo cuando él cae) la bota sin quitarle vida.
+        player.knock_down(0, player.global_position - _door.inward if _door != null else _drop()[1], 1.45)
         rest = 3.8
     _bring_in(rest)
 

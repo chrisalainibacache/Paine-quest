@@ -17,10 +17,11 @@ func _init(new_body: RefCounted) -> void:
 
 ## Skull en la sala y suelto (null si no está, si se la perdió o si viene en camino).
 static func stalker() -> Stalker:
-    var skull := Pursuit.body()
-    if skull == null or not is_instance_valid(skull) or not skull.visible or skull.phase == Stalker.Phase.WAIT:
-        return null
-    return skull
+    for node in (Engine.get_main_loop() as SceneTree).get_nodes_in_group("enemies"):
+        var skull := node as Stalker
+        if skull != null and skull.visible and not skull.phase in [Stalker.Phase.WAIT, Stalker.Phase.SCENE]:
+            return skull
+    return null
 
 
 static func is_chased() -> bool:

@@ -27,7 +27,7 @@ TEXTOS = {
         "Don Héctor se mueve debajo de la frazada. Le hablo y no contesta; se le oyen los dientes. El miliciano tiene una escopeta: pídasela mientras pueda hablar. [font_size=26]Se está levantando, me voy a la of[/font_size]\n\n[i][lb]La letra se tuerce y se corta. Una raya de lápiz cruza la hoja.[rb][/i]"]),
     "carabinero_notebook": ("Libreta del cabo Fuentes", [
         "Llamado a las 6:50 por el tren de las 6:30: incidente en el coche 3. Salimos de Buin a pie por la vía, mi sargento Rojas y yo. Tren volcado en el desvío, antes de Linderos. Nos quedamos con los heridos y no llegó nadie.",
-        "A las 22:30 mi sargento me manda a Paine a pedir ayuda. Algo me sigue [s]por el andén[/s] por la vía: alto, mucho más alto que un hombre. No corre. Cada vez que me doy vuelta está un poco más cerca.",
+        "A las 22:30 mi sargento me manda a Paine a pedir ayuda. Algo me sigue [s]por el andén[/s] por la vía: alto, mucho más alto que un hombre. Arrastra un fierro. Cada vez que me doy vuelta está un poco más cerca.",
         "En la vía vi un gato durmiendo al lado de uno de ellos, y no lo tocaba. Me mordieron subiendo al andén. [font_size=26]Llegué a la bodega: hay un guardia tapado con una frazada. Me quedan cinco cartuchos.[/font_size]\n\n— Cabo Fuentes, Milicia de Buin. [i]Cumplí.[/i]"]),
     "passenger_ticket": ("Boleto con un mensaje", [
         "Boleto Paine – Alameda, 6:30. Coche 3, asiento 14.",
@@ -36,7 +36,7 @@ TEXTOS = {
         "Servicio 6:30 Paine – Alameda. Tren D-16008, maquinista Jorge Muñoz. Pasajeros a bordo: 212.\n\n6:41 — Incidente en el coche 3: un pasajero muerde a otro. Pido apoyo de la milicia en Buin.\n\n6:44 — Ya son 4. Cierro el coche 3 con llave.",
         "6:45 — Guardo la llave del maquinista en el estuche, bajo mi [s]escritorio[/s] asiento. Abre los candados de EFE de la vía.\n\n6:46 — Golpean la puerta del coche 3. Ya no golpean con las manos.\n\n6:47 — Jorge me dice por radio que va a meter el tren al desvío. Que nos afirmemos.\n\n6:48 — [lb]La letra se corta aquí.[rb]"]),
     "engineer_note": ("Nota del maquinista", [
-        "No vuelvan al [s]vagón[/s] tren: lo metí al desvío a propósito. Con el coche 3 así, en Alameda no lo paraba nadie. Por la vía al norte se llega a Santiago: caminen de día. Hay algo en la vía, más alto que un hombre y con la cara pelada como calavera: no corre, espera.",
+        "No vuelvan al [s]vagón[/s] tren: lo metí al desvío a propósito. Con el coche 3 así, en Alameda no lo paraba nadie. Por la vía al norte se llega a Santiago: caminen de día. Hay algo en la vía, más alto que un hombre, con la cara pelada como calavera y un gancho en vez de mano: espera callado y corre más que uno, pero dobla mal.",
         "Eran 212 y yo elegí por todos. Me mordieron en la mano y ya tengo el frío. Me encierro en el cuarto de relés. Si golpeo, no abran.\n\n— Jorge Muñoz, maquinista del D-16008"]),
     "walkway_note": ("Nota en la pasarela", [
         "Desde aquí arriba se ve el patio entero. Jorge pasó corriendo y me gritó que dejara la vía norte libre, y así la dejé. Hace un rato algo [s]grande[/s] muy alto se quedó parado en el patio, mirando para acá. [font_size=30]Me voy a esconder al drenaje.[/font_size]\n\n— L."]),

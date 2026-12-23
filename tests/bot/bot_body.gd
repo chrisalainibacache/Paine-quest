@@ -242,7 +242,7 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
             if bumps > 5:
                 release_all()
                 if OS.has_environment("PASOS"):
-                    print("      topada en %s hacia %s (meta %s) contra %s, %s" % [at, points[next], goal, hit.get_collider().get_path() if hit != null else "nada", tree.get_nodes_in_group("enemies").map(func(e: Node) -> String: return "%s %s %s" % [e.name, Infected.State.keys()[e.state], e.global_position])])
+                    print("      topada en %s hacia %s (meta %s) contra %s, %s" % [at, points[next], goal, hit.get_collider().get_path() if hit != null else "nada", tree.get_nodes_in_group("enemies").map(func(e: Node) -> String: return "%s %s %s" % [e.name, Infected.State.keys()[e.state] if e is Infected else "", e.global_position])])
                 return false
             var aside := to.normalized().rotated(Vector3.UP, (PI / 2.0) * (1.0 if bumps % 2 == 0 else -1.0))
             for i in 18:

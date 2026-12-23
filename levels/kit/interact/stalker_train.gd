@@ -10,11 +10,13 @@ const NAV := preload("res://actors/enemies/stalker/stalker_nav.gd")
 const STAGE := "stalker:train"
 const CHASE := "chase"
 const DONE := "done"
+const NUDGED := "stalker:nudged"
 const SEEN := "cinematic:skull_tren"
 ## La cinemática (hilo de escenas). Mientras no exista, corre `_stand_in`.
 const VIDEO := "res://assets/video/skull_tren.ogv"
 
-@export var unlocks := ""
+## Puerta que se abre con el fierro (como en bar_latch.gd).
+@export var lock_id := ""
 ## Donde queda cada uno al volver el control, y hacia dónde mira ella.
 @export var isabella_mark := Vector3.ZERO
 @export var skull_mark := Vector3.ZERO
@@ -22,8 +24,12 @@ const VIDEO := "res://assets/video/skull_tren.ogv"
 @export var roof := Vector3.ZERO
 ## Cámara de la sala que muestra el lado de Skull (para el reemplazo de la cinemática).
 @export var skull_camera := ""
+## El cuerpo viene con la sala: así se carga con la pantalla en negro y no se pega un tirón cuando aparece.
 @export var body: PackedScene
 @export var lines: PackedStringArray = []
+## Antes de la caseta (donde se guarda), Leo propone revisarla; la segunda vez Isabella toma el fierro igual.
+@export var visit_first := ""
+@export var visit_lines: PackedStringArray = []
 
 var skull: Stalker
 var _nav: RefCounted
@@ -44,7 +50,7 @@ func _ready() -> void:
         bar.position.y = 0.04
         bar.rotation.y = 0.35
         add_child(bar)
-    if GameState.get_flag(STAGE, "") != DONE:
+    if GameState.get_flag(STAGE, "") != DONE and SceneLoader._instance != null:
         SceneLoader._instance.room_changed.connect(_on_arrived, CONNECT_ONE_SHOT)
 
 
@@ -69,9 +75,13 @@ func _on_arrived(room: Room) -> void:
 
 
 func interact(player: Player) -> void:
+    if not visit_first.is_empty() and not GameState.has_flag(visit_first) and not GameState.has_flag(NUDGED):
+        GameState.set_flag(NUDGED)
+        Dialogue.say(Array(visit_lines))
+        return
     Pursuit.safe_point()
     GameState.set_flag(HELD_BAR.TAKEN)
-    GameState.set_flag("unlocked:" + unlocks)
+    GameState.set_flag("unlocked:" + lock_id)
     GameState.set_flag(STAGE, CHASE)
     get_node("Bar").queue_free()
     Sfx.play("impact_metal", global_position, -3.0, 0.05, 0.8)

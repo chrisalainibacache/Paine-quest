@@ -1132,16 +1132,14 @@ func _muchacha_abort() -> void:
     DIRECTOR.enabled = false
 
 
-## El ferroviario del convoy ya no usa el modelo de la muchacha: es otra persona, en overol naranja, y conserva las banderas del convoy.
+## El ferroviario del convoy ya no usa el modelo de la muchacha: es otra persona, y se lo lleva Skull (stalker_arrival.gd).
 func _convoy_worker() -> void:
     var scene := (load(CONVOY) as PackedScene).instantiate()
-    var worker := scene.get_node("Interactables/Ferroviario")
-    _check(worker.kind == "prisoner" and worker.kind != "woman", "Ferroviario: ya no lleva el modelo de la muchacha (%s)" % worker.kind)
-    var at: int = worker.cloth_names.find("Orange")
-    _check(at >= 0 and worker.cloth_colors[at].r > 0.8 and worker.cloth_colors[at].b < 0.2, "Ferroviario: overol naranja")
-    _check(not "Blouse" in worker.cloth_names and not "Skirt" in worker.cloth_names, "Ferroviario: sin la blusa ni la falda de la muchacha")
-    _check(worker.trigger_flag == "zone:muchacha_convoy" and worker.once_flag == "seen:muchacha_runs" and worker.chaser_flag == "chase:muchacha",
-        "Ferroviario: conserva las banderas del convoy (el rápido sigue saliendo)")
+    var arrival := scene.get_node("Interactables/StalkerArrival")
+    arrival._build_man()
+    _check(arrival._man != null and arrival._skeleton != null, "Ferroviario: tiene cuerpo propio con esqueleto (Skull lo engancha del pie)")
+    _check(arrival.requires_flag == "puzzle:cap2_tool_case:container_searched", "Ferroviario: sale solo si ella ya tiene la llave (%s)" % arrival.requires_flag)
+    _check(scene.get_node_or_null("Interactables/Ferroviario") == null, "Ferroviario: el corredor antiguo ya no está")
     scene.free()
 
 

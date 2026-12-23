@@ -415,8 +415,8 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
 
             for node in room.find_children("*", "Interactable", true, false):
                 var script: Script = node.get_script()
-                # La barra caída se retira sin objetos: libera la puerta de la bodega.
-                if script.resource_path.ends_with("bar_latch.gd"):
+                # La barra caída y el fierro del tren se toman sin objetos: liberan la puerta de la bodega y la del coche.
+                if script.resource_path.get_file() in ["bar_latch.gd", "stalker_train.gd"]:
                     var latch_flag: String = "unlocked:" + str(node.lock_id)
                     if not GameState.has_flag(latch_flag):
                         GameState.set_flag(latch_flag)

@@ -69,10 +69,20 @@ k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
 # La puerta del coche está trabada: se abre haciendo palanca con el fierro. Al tomarlo parte el primer encuentro con Skull (stalker_train.gd).
 k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN",
        lock_id="wagon_west", requires_flag=True, locked_text="La puerta está trabada por el choque.\\nCon un fierro la abro a palanca.")
+# La puerta del coche como pieza viva (el fondo es una imagen): el paño quemado la tapaba y no se entendía que era una puerta. Va con la
+# misma inclinación del coche: hoja roja, marco crema, ventanilla con luz de adentro y manilla.
+k.group("Interactables")
+k.s.node("WagonDoor", "Node3D", "Interactables", position=v3((-4.0, 0.0, 3.95)), rotation=v3((-0.07, math.pi, 0)))
+for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "train_red"), ("JambL", (5.81, 1.98, 1.54), (0.09, 2.04, 0.07), "train_cream"),
+                             ("JambR", (6.69, 1.98, 1.54), (0.09, 2.04, 0.07), "train_cream"), ("Lintel", (6.25, 2.96, 1.54), (0.97, 0.09, 0.07), "train_cream"),
+                             ("Pane", (6.25, 2.42, 1.555), (0.46, 0.56, 0.02), "window_glow"), ("Kick", (6.25, 1.2, 1.555), (0.66, 0.26, 0.015), "metal"),
+                             ("Plate", (5.95, 1.82, 1.56), (0.07, 0.22, 0.02), "metal"), ("Handle", (6.02, 1.85, 1.6), (0.2, 0.03, 0.03), "metal")):
+    k.mesh(name, "Interactables/WagonDoor", size, k.s.res(M(mat), "Material"), pos)
 with k.untracked():
-    k.interact("Bar", "stalker_train", (-3.4, 0.0, 1.95), unlocks='"wagon_west"', isabella_mark=v3((-3.4, 0.05, 1.35)), skull_mark=v3((4.8, 0.05, 1.0)),
+    k.interact("Bar", "stalker_train", (-3.4, 0.0, 1.95), lock_id='"wagon_west"', isabella_mark=v3((-3.4, 0.05, 1.35)), skull_mark=v3((4.8, 0.05, 1.0)),
                roof=v3((5.6, 3.5, -0.9)), skull_camera='"Cam6"', body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
-               lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")')
+               lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")', visit_first='"visited:sala_locomotora"',
+               visit_lines='PackedStringArray("Leo: Espera. La caseta de al lado tiene luz.", "Leo: Mírala primero. Después no sé si se pueda.")')
 k.examine("Cab", (6.6, 0, 0.3), ["La cabina, aplastada contra el suelo. D-16008.", "El asiento del maquinista, vacío. Sangre en el freno.", "Alguien tiró ese freno con todas sus fuerzas."], reach=1.4)
 k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga quedó clavado en el túnel. No se pasa.", "Tendré que cruzar por dentro del coche. La puerta está al oeste."], reach=1.3)
 k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))

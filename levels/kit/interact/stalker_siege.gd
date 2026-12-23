@@ -26,6 +26,7 @@ const CLOSE_LIMIT := 2.3
 @export var key_flag := ""
 ## Bandera de la conversación: los golpes siguen mientras hablan y se cortan cuando termina.
 @export var talk_flag := ""
+## El cuerpo viene con la sala, como en stalker_train.gd.
 @export var body: PackedScene
 @export var quiet_lines: PackedStringArray = []
 
@@ -50,6 +51,9 @@ func _init() -> void:
 
 func _ready() -> void:
     super()
+    if SceneLoader._instance == null:
+        set_physics_process(false)   # la sala sola, sin juego (pruebas y herramientas)
+        return
     SceneLoader._instance.room_changed.connect(_on_arrived, CONNECT_ONE_SHOT)
 
 

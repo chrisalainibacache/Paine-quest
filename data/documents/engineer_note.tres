@@ -6,7 +6,7 @@
 script = ExtResource("1_data")
 id = "engineer_note"
 title = "Nota del maquinista"
-pages = PackedStringArray("No vuelvan al [s]vagón[/s] tren: lo metí al desvío a propósito. Con el coche 3 así, en Alameda no lo paraba nadie. Por la vía al norte se llega a Santiago: caminen de día. Hay algo en la vía, más alto que un hombre y con la cara pelada como calavera: no corre, espera.", "Eran 212 y yo elegí por todos. Me mordieron en la mano y ya tengo el frío. Me encierro en el cuarto de relés. Si golpeo, no abran.\n\n— Jorge Muñoz, maquinista del D-16008")
+pages = PackedStringArray("No vuelvan al [s]vagón[/s] tren: lo metí al desvío a propósito. Con el coche 3 así, en Alameda no lo paraba nadie. Por la vía al norte se llega a Santiago: caminen de día. Hay algo en la vía, más alto que un hombre, con la cara pelada como calavera y un gancho en vez de mano: espera callado y corre más que uno, pero dobla mal.", "Eran 212 y yo elegí por todos. Me mordieron en la mano y ya tengo el frío. Me encierro en el cuarto de relés. Si golpeo, no abran.\n\n— Jorge Muñoz, maquinista del D-16008")
 style = "school"
 hand = "temblorosa"
 dated = false

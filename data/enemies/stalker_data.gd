@@ -12,7 +12,7 @@ extends Resource
 @export var turn_running := 95.0
 @export var turn_standing := 170.0
 ## Isabella en «Peligro» cojea a 0,7×: él afloja lo mismo, para que herida también se pueda escapar.
-@export var mercy_factor := 0.74
+@export var mercy_factor := 0.64
 
 @export_group("Golpe")
 @export var strike_damage := 34

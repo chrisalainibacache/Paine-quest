@@ -3,8 +3,10 @@
 # Uso: GODOT=/ruta/godot ./tools/run_tests.sh
 GODOT="${GODOT:-godot}"
 status=0
-for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares logic traps placement bag_slots people isabella pursuit; do
-    out=$("$GODOT" --headless --path . -s "res://tests/${t}_test.gd" 2>&1)
+for t in smoke systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares logic traps placement bag_slots people isabella pursuit pursuit_escape; do
+    # La persecución dura minutos de juego: va con el reloj acelerado, como el jugador automático.
+    case $t in pursuit*) speed="--fixed-fps 60" ;; *) speed="" ;; esac
+    out=$("$GODOT" --headless $speed --path . -s "res://tests/${t}_test.gd" 2>&1)
     code=$?
     echo "== $t: $(echo "$out" | grep 'RESULTADO' | tail -1)"
     echo "$out" | grep -E "^  XX" | head -20
