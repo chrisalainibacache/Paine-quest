@@ -25,9 +25,11 @@ def up_hands(p, t, w, side):
     f, l = dir_(YH); s = 1 if side == "L" else -1; sh = p.P[:, A.arm[side][0]]
     hand(p, A, side, sh + l * s * .16 + f * .26 + v(0, .10, 0) + sway(t, .008, 5 + s, 1.6), l * s * .8 + v(0, -1, 0), w); palm(p, A, side, v(0, 1, 0) + l * s * .12, f, w); curl(p, A, side, 9, 6, w=w, spread=1.3)
 def photo(p, c, face_, w=1.0):
-    """la muestra tomada de abajo, con la palma hacia quien mira: los dedos por detrás y el pulgar por delante."""
+    """la sujeta por la esquina de abajo: índice y medio por detrás, el pulgar por delante; el anular y el meñique quedan fuera, a la vista."""
     F = len(p.t); U, N = axes(many(face_, F)); X = np.cross(U, N); c = many(c, F)
-    hand(p, A, "R", c - X * .004 - U * .138 - N * .030, X * .5 - U, w); palm(p, A, "R", U - X * .04 + N * .03, N, w); curl(p, A, "R", 4, 0, w=w, spread=.5); thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), w); return pose_of(c, U, N)
+    hand(p, A, "R", c - X * .062 - U * .124 - N * .026, X * .5 - U, w); palm(p, A, "R", unit(U + X * .10), N, w)
+    for f, g, k in (("Index", (-14, 8, 4), 3.), ("Middle", (-12, 8, 6), 0.), ("Ring", (22, 30, 18), -5.), ("Little", (30, 36, 22), -9.)): finger(p, A, "R", f, g, k, w)
+    thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), w); return pose_of(c, U, N)
 def at_chest(p, c, w=1.0):
     """la foto apretada contra el pecho, bajo la mano abierta."""
     F = len(p.t); c = many(c, F); N = many(-fH, F); d = unit(lH * .88 + v(0, .48, 0)); U = many(unit(np.cross(fH, d)), F)
@@ -63,7 +65,7 @@ E.say(7.15, 11.2, "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30."
 
 # 4. La foto, desde los ojos de ella.
 t = E.time(9.5, 11.6); F = len(t); p = he(t, YH, CI, start_ := (("m_idle_nervous_01", 4., .8, None, True),)); c = fin + sway(t, .004, 14, 1.8); eye = v(-2.10, 1.50, 2.44); F4 = photo(p, c, eye - fin, 1.); face(p, t, [(.1, 1.1, "Venía en el 6:30.")], worry=.8)
-E.shot(eye, fin + v(0, .0, 0) - v(0, .012, 0), 27, {"hernan": (p, None)}, {"Foto": F4}, (), R0, [light((-2.2, 1.95, 2.3), CAL, .55, 2.6)], to_fov=24, shake=.6)
+E.shot(eye, fin - v(0, .030, 0) - lH * .022, 30, {"hernan": (p, None)}, {"Foto": F4}, (), R0, [light((-2.2, 1.95, 2.3), CAL, .55, 2.6)], to_fov=27, shake=.6)
 
 # 5. De cerca: lo que vio en Buin.
 t = E.time(11.6, 15.4); F = len(t); lo = v(HE[0], 1.22, HE[1]) + fH * .30; p = he(t, YH, CI, (("m_gestic_talk_sad_01", 1.0, .6, None, True),), eyes=keys(t, [(0, CI), (1.55, CI), (1.85, lo), (2.9, lo), (3.2, CI), (5, CI)]), seed=11)
