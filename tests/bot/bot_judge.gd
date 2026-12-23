@@ -59,7 +59,7 @@ func heard(line: String, body: RefCounted) -> void:
                 blame("%s: «%s» sale %d veces en la misma partida" % [body.room_name(), phrase, once[phrase]])
 
 
-## La pista de Leo que esté activa tiene que ser verdad y apuntar a algo que todavía sirva.
+## Las pistas de Leo activas tienen que ser verdad, y la que esté mostrando, apuntar a algo que todavía sirva.
 func _check_hint(body: RefCounted) -> void:
     if Dialogue.is_speaking() or SceneLoader.is_busy():
         return
@@ -71,9 +71,16 @@ func _check_hint(body: RefCounted) -> void:
     var hint: Node3D = leo.active_hint() if leo != null else null
     if hint == null:
         return
-    for i in range(1, hint.lines.size()):
-        for condition in RULES.broken(hint.lines[i]):
-            blame("%s: la pista %s de Leo («%s») no calza con %s" % [body.room_name(), hint.name, hint.lines[i].trim_prefix("Leo: "), condition])
+    # Una pista corta delante de otra con explicación dejaba al jugador sin el botón AYUDA.
+    var explained: Array = body.tree.get_nodes_in_group("leo_hints").filter(func(h: Node) -> bool: return h.is_active() and not h.was_heard() and h.has_explicit_help())
+    if not explained.is_empty() and not leo.has_news():
+        blame("%s: el botón AYUDA no sale: la pista %s, sin explicación, tapa a %s" % [body.room_name(), hint.name, explained[0].name])
+    for other: Node3D in body.tree.get_nodes_in_group("leo_hints"):
+        if not other.is_active():
+            continue
+        for i in range(1, other.lines.size()):   # la primera línea no se muestra
+            for condition in RULES.broken(other.lines[i]):
+                blame("%s: la pista %s de Leo («%s») no calza con %s" % [body.room_name(), other.name, other.lines[i].trim_prefix("Leo: "), condition])
     var nearest: Interactable = null
     for node in body.tree.get_nodes_in_group("interactables"):
         var item := node as Interactable

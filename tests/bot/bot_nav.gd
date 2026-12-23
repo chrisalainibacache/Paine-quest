@@ -82,3 +82,49 @@ func spots(target: Vector3, radius: float) -> Array[Vector3]:
         elif height >= 1.6 and height < 2.4:
             below.append(p)
     return same if not same.is_empty() else below
+
+
+## Hasta 4 lugares repartidos donde ACCIÓN elegiría este objeto, del más cercano al más lejano.
+func spots_for(target: Interactable, from: Vector3) -> Array[Vector3]:
+    var good: Array[Vector3] = []
+    for margin: float in [0.85, 0.98]:
+        for p in spots(target.global_position, target.reach * margin):
+            if _would_focus(p, target):
+                good.append(p)
+        if not good.is_empty():
+            break
+    good.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(from) < b.distance_squared_to(from))
+    var out: Array[Vector3] = []
+    for p in good:
+        if out.size() >= 4:
+            break
+        if out.all(func(q: Vector3) -> bool: return q.distance_to(p) > 0.35):
+            out.append(p)
+    if out.is_empty() and not good.is_empty():
+        out.append(good[0])
+    return out
+
+
+## Misma cuenta que PlayerInteraction, parada en `p` y mirando el objeto.
+func _would_focus(p: Vector3, target: Interactable) -> bool:
+    var forward := target.global_position - p
+    forward.y = 0.0
+    var best: Interactable = null
+    var best_score := INF
+    for node in target.get_tree().get_nodes_in_group("interactables"):
+        var item := node as Interactable
+        if item == null or not item.can_interact():
+            continue
+        var to := item.global_position - p
+        to.y = 0.0
+        var d := to.length()
+        if d > item.reach:
+            continue
+        var angle := 0.0 if d < PlayerInteraction.CLOSE_DISTANCE or forward.length() < 0.01 else forward.angle_to(to)
+        if angle > PlayerInteraction.FACING_ANGLE:
+            continue
+        var score := d + angle * 0.6 + item.focus_cost()
+        if score < best_score:
+            best_score = score
+            best = item
+    return best == target

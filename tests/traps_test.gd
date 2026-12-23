@@ -15,6 +15,7 @@ const STEP := 0.05
 const THIN := 0.2
 const TRAVEL := 0.2
 const SPEED := 3.0
+const AROUND: Array[Vector3i] = [Vector3i(1, 0, 0), Vector3i(-1, 0, 0), Vector3i(0, 1, 0), Vector3i(0, -1, 0)]
 const AXES: Array[Vector3] = [Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0.7071, 0, 0.7071), Vector3(0.7071, 0, -0.7071)]
 
 var _query: PhysicsShapeQueryParameters3D
@@ -61,6 +62,8 @@ func _check_room(path: String) -> void:
     for spawn: Node3D in spawns.get_children():
         reach.flood(spawn.global_position)
         for cell: Vector3i in reach.cells:
+            if AROUND.all(func(side: Vector3i) -> bool: return reach.cells.has(cell + side)):
+                continue   # en medio del piso no hay hueco
             var stand := Vector3(cell.x * REACH.CELL, reach.cells[cell], cell.y * REACH.CELL)
             for dx in range(-8, 9):
                 for dz in range(-8, 9):

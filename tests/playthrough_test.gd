@@ -7,6 +7,7 @@ extends SceneTree
 ##  - mochila: con la mochila siempre llena, y cerrando la app en cada sala nueva;
 ##  - porfiada: arranca de las emboscadas y vuelve, muere una vez por capítulo y reintenta.
 ## Uso: godot --headless --fixed-fps 60 --path . -s res://tests/playthrough_test.gd -- [manera ...]   (sin nombre: las cuatro)
+## Para mirar qué hizo: PASOS=1 (cada paso), GUION=1 (todo lo que se dijo, en orden) y SEMILLA=n (otra partida).
 
 const BODY := preload("res://tests/bot/bot_body.gd")
 const BRAIN := preload("res://tests/bot/bot_brain.gd")
@@ -88,7 +89,7 @@ func _end_of(chapter: int) -> bool:
         _finished = true
         return true
     if _brain.style.get("back_to_title", false):
-        await _brain.reboot()   # cierra la app en la pantalla de fin, sin tocar CONTINUAR
+        await _brain.tricks.reboot()   # cierra la app en la pantalla de fin, sin tocar CONTINUAR
         await _wait_scene("title_screen.tscn")
         var button := current_scene.get_node("Menu/Continue") as Button
         if button.disabled:

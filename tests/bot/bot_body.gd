@@ -3,13 +3,14 @@ extends RefCounted
 ## mensajes y contesta las preguntas. No decide adónde ir (bot_brain.gd) ni juzga lo que pasa (bot_judge.gd).
 
 const NAV := preload("res://tests/bot/bot_nav.gd")
+const FIGHT := preload("res://tests/bot/bot_fight.gd")
 const MOVES: Array[StringName] = [&"move_left", &"move_right", &"move_forward", &"move_back"]
 ## Cuadros sin avanzar que cuentan como «topada».
 const WEDGED := 45
-const FIGHT_RANGE := 7.5
 
 var tree: SceneTree
 var judge: RefCounted
+var fight: FIGHT
 ## Con false huye en vez de pelear (salvo que la acorralen).
 var fights := true
 ## Con false nadie le repone la vida (para probar la muerte).
@@ -31,6 +32,7 @@ var _said := ""
 func _init(scene_tree: SceneTree, new_judge: RefCounted) -> void:
     tree = scene_tree
     judge = new_judge
+    fight = FIGHT.new(self)
 
 
 ## La partida en curso (null en el título o en el fin de capítulo).
@@ -204,7 +206,7 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
             release_all()
             still = 0
             continue
-        if await _fight():
+        if await fight.run():
             points = _nav.path(player().global_position, goal)
             next = 0
         var at := player().global_position
@@ -222,10 +224,10 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
             still = 0
             bumps += 1
             var hit := player().get_last_slide_collision()
-            barred = not threats(1.5).is_empty() or (hit != null and hit.get_collider() is Infected)
+            barred = not fight.threats(1.5).is_empty() or (hit != null and hit.get_collider() is Infected)
             if barred and not fights:   # arrancaba, pero no hay por dónde: pelea
                 fights = true
-                await _fight()
+                await fight.run()
                 fights = false
             if bumps > 5:
                 release_all()
@@ -256,7 +258,7 @@ func use(target: Interactable) -> bool:
     if not await wait_free() or not is_instance_valid(target) or not _refresh_nav():
         return false
     var here := room()
-    var spots := _spots_for(target)
+    var spots := _nav.spots_for(target, player().global_position)
     if spots.is_empty() and OS.has_environment("PASOS"):
         print("      no: %s, ningún lugar (cerca hay %d)" % [target.name, _nav.spots(target.global_position, target.reach * 0.85).size()])
     for spot in spots:
@@ -287,110 +289,9 @@ func use(target: Interactable) -> bool:
     return false
 
 
-## Hasta 4 lugares repartidos donde ACCIÓN elegiría este objeto, del más cercano al más lejano.
-func _spots_for(target: Interactable) -> Array[Vector3]:
-    var from := player().global_position
-    var good: Array[Vector3] = []
-    for margin: float in [0.85, 0.98]:
-        for p in _nav.spots(target.global_position, target.reach * margin):
-            if _would_focus(p, target):
-                good.append(p)
-        if not good.is_empty():
-            break
-    good.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(from) < b.distance_squared_to(from))
-    var out: Array[Vector3] = []
-    for p in good:
-        if out.size() >= 4:
-            break
-        if out.all(func(q: Vector3) -> bool: return q.distance_to(p) > 0.35):
-            out.append(p)
-    if out.is_empty() and not good.is_empty():
-        out.append(good[0])
-    return out
-
-
-## Misma cuenta que PlayerInteraction, parada en `p` y mirando el objeto.
-func _would_focus(p: Vector3, target: Interactable) -> bool:
-    var forward := target.global_position - p
-    forward.y = 0.0
-    var best: Interactable = null
-    var best_score := INF
-    for node in tree.get_nodes_in_group("interactables"):
-        var item := node as Interactable
-        if item == null or not item.can_interact():
-            continue
-        var to := item.global_position - p
-        to.y = 0.0
-        var d := to.length()
-        if d > item.reach:
-            continue
-        var angle := 0.0 if d < PlayerInteraction.CLOSE_DISTANCE or forward.length() < 0.01 else forward.angle_to(to)
-        if angle > PlayerInteraction.FACING_ANGLE:
-            continue
-        var score := d + angle * 0.6 + item.focus_cost()
-        if score < best_score:
-            best_score = score
-            best = item
-    return best == target
-
-
 func can_reach(target: Interactable) -> bool:
-    return _refresh_nav() and not _spots_for(target).is_empty()
+    return _refresh_nav() and not _nav.spots_for(target, player().global_position).is_empty()
 
 
 func distance_to(target: Node3D) -> float:
     return _nav.distance(player().global_position, target.global_position) if _refresh_nav() else INF
-
-
-# --- Pelear ------------------------------------------------------------------------------------------------------------
-
-## Infectados sueltos a la vista (no los tendidos, ni los que comen, ni los moribundos que hablan).
-func threats(distance: float) -> Array[Infected]:
-    var out: Array[Infected] = []
-    var isabella := player()
-    if isabella == null:
-        return out
-    var eye := isabella.global_position + Vector3.UP * 1.35
-    for enemy: Node in tree.get_nodes_in_group("enemies"):
-        var infected := enemy as Infected
-        if infected == null or not infected.is_alive() or not infected.is_standing():
-            continue
-        if infected.global_position.distance_to(isabella.global_position) <= distance and isabella.combat._has_line_of_sight(eye, infected.get_aim_point()):
-            out.append(infected)
-    return out
-
-
-## Si hay infectados cerca, planta los pies y dispara hasta que no queden. Verdadero si peleó.
-func _fight() -> bool:
-    var reach := FIGHT_RANGE if fights else 0.0
-    if threats(reach).is_empty() or not _arm():
-        return false
-    release_all()
-    var here := room()
-    for i in 60 * 30:
-        if room() != here or player() == null or not player().is_alive() or threats(reach).is_empty() or not _arm():
-            break
-        if is_free():
-            Input.action_press(&"aim")
-            if i % 6 == 0:
-                tap(&"fire")
-        await tick()
-    Input.action_release(&"aim")
-    await tick()
-    return true
-
-
-## Deja equipada un arma con balas (la mejor que tenga). Falso si no le queda ninguna.
-func _arm() -> bool:
-    var combat := player().combat
-    if combat.weapon != null and combat.clip + combat.reserve > 0:
-        return true
-    for slot: Dictionary in GameState.inventory.slots:
-        var item := slot.get("item") as ItemData
-        if item == null or item.weapon == null or item.weapon.explosive_radius > 0.0:
-            continue
-        if GameState.inventory.count_of(item.weapon.ammo_item) + int(GameState.clips.get(item.id, item.weapon.clip_size)) > 0:
-            GameState.equip(item)
-            combat.sync_from_state()
-            return true
-    return false

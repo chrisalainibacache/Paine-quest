@@ -9,7 +9,7 @@ const RULES := [
     [["Sin arma no, Isabella", "manos vacías", "La pistola está en la boletería", "Recoge la pistola", "Rosa dejó un arma", "Rosa la dejó para alguien"], ["!flag:found:pistol"]],
     [["Aparta la barra"], ["!flag:unlocked:station_latch_removed"]],
     # Llave de la rampa
-    [["La llave está en la mesa de Raúl", "El cajón de la mesa. Y habla", "La llave de la reja está en el cajón", "La llave del candado está en el cajón", "La llave también tiene que estar cerca"], ["!item:gate_key"]],
+    [["La llave está en la mesa de Raúl", "El cajón de la mesa", "La llave de la reja está en el cajón", "La llave del candado está en el cajón", "La llave también tiene que estar cerca"], ["!item:gate_key"]],
     [["Ya tienes la llave", "Usa la llave en la reja", "usa la llave en la reja", "¿Encontró la llave de la reja?"], ["item:gate_key"]],
     [["El portón del andén sur. Está trancado", "Ese portón se abre desde el andén sur"], ["!flag:one_way_open:station_shortcut_1"]],
     # Casillero de don Héctor
@@ -26,7 +26,7 @@ const RULES := [
     [["El caballero del andén", "Iba a Buin, a buscar a su hija"], ["flag:met:arturo"]],
     [["Llegó, sargento. Llegó"], ["flag:talked:fuentes"]],
     [["Había un miliciano en la bodega, sargento"], ["!flag:talked:fuentes"]],
-    [["Ese hombre todavía respira", "Háblale. Y cuando se calle"], ["!flag:talked:fuentes"]],
+    [["Ese hombre todavía respira", "Háblale. Y cuando se calle", "habla con el del rincón: respira"], ["!flag:talked:fuentes"]],
     [["El sargento dejó su arma arriba"], ["!flag:found:mauser"]],
     [["Ahí adentro hay alguien vivo"], ["!flag:talked:raul"]],
     # Mensajes de Paz, en orden
