@@ -15,7 +15,8 @@ Elegida por Chris el 22-12-2026. Todo lo que muestre a Isabella (juego, escenas,
   original de Rocketbox, se le doblan mal los codos al apuntar y al trotar.
 - **Dedos:** la última falange se llama «Bip01 R Finger12» y no es hueso humanoide de Godot; `tools/bake_finger_tips.gd` le agrega su movimiento a la
   biblioteca. `tests/isabella_test.gd` falla si un dedo se dobla al revés o si algo del juego vuelve a cargar el modelo anterior.
-- **Mochila:** al jugar se usa `mochila_juego.res` (`tools/bake_backpack.gd`), que se dobla con la espalda; la de `isabella.glb` es rígida.
+- **Mochila:** al jugar se usa `mochila_juego.res` (`tools/bake_backpack.gd`), que va apoyada en la chaqueta y se dobla con ella; la de `isabella.glb` es rígida y queda a casi 5 cm de la espalda. Si cambia el modelo, volver a correr la herramienta.
+- **Arrodillada:** con un herido usa «Kneel_Idle», una rodilla en tierra (`tools/bake_kneel.gd`, lo arma desde «Crouch_Idle»). Si se rehace `cony_animations.res`, volver a correrla.
 - **Armas:** `actors/player/weapon_hold.gd` corre después de la animación y deja cada mano en su lugar. Los puntos van en cada arma (`data/weapons/*.tres`, medidos en la empuñadura, z hacia el cañón): `handle` (centro de la empuñadura, cae en la palma derecha), `trigger` (yema del índice), `butt` (culata, al hombro; cero = arma corta), `support` y `support_kind` (madera por abajo, empuñadura parada o puño de pistola) y `port` (por donde entra la munición). Un arma nueva solo necesita esos puntos.
   `tests/isabella_test.gd` mide las siete apuntando al frente, arriba y abajo, y al recargar: izquierda a menos de 4,5 cm de su apoyo, derecha a menos de 2 y yema a menos de 3. Las fotos de cerca salen con `tools/capture_player.gd`.
 - **Cara:** malla `Cara` con 67 formas (`AK_…` son las 52 de ARKit y `AA_VI_…` las de la boca), para las escenas en vivo.

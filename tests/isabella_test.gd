@@ -4,6 +4,7 @@ extends SceneTree
 ## y que ninguna escena del juego cargue todavía el modelo anterior.
 ## Uso: godot --headless --path . -s res://tests/isabella_test.gd
 const HOLD := preload("res://actors/player/weapon_hold.gd")
+const SKIN := preload("res://tests/skin_points.gd")
 const WEAPONS: PackedStringArray = ["pistol", "mauser", "shotgun", "assault_rifle", "sniper_rifle", "grenade_launcher", "bazooka"]
 const LIBRARY := "res://actors/player/cony_animations.res"
 const OLD_MODEL := "characters/cony/cony.glb"
@@ -30,10 +31,67 @@ func _run() -> void:
         _check_clip(clip, library.get_animation(clip), skeleton)
     for id in WEAPONS:
         await _check_weapon(player, skeleton, id)
+    await _check_backpack(player, skeleton)
+    await _check_kneeling(player, skeleton)
     _expect(_users_of_old(["res://actors", "res://levels", "res://ui", "res://core", "res://game"]).is_empty(), "nadie en el juego carga a la Isabella anterior")
     print("%d movimientos revisados" % library.get_animation_list().size())
     print("RESULTADO: %s (%d fallas)" % ["OK" if _failures == 0 else "FALLA", _failures])
     quit(1 if _failures > 0 else 0)
+
+
+## La mochila va apoyada en la espalda, a toda su altura y en cualquier postura: ni en el aire ni metida en el cuerpo.
+func _check_backpack(player: Player, skeleton: Skeleton3D) -> void:
+    _expect(_open_seam((skeleton.find_child("Mochila", true, false) as MeshInstance3D).mesh) == 0, "la mochila no tiene una rendija en la costura del medio")
+    for clip: String in ["Idle", "Jog", "Sprint", "Pistol_Aim_Neutral", player.KNEEL]:
+        player.anim.play("cony/" + clip, 0.0)
+        for i in 10:
+            await process_frame
+        await skeleton.skeleton_updated
+        var back := SKIN.filled(skeleton, "Chaqueta").filter(func(p: Array) -> bool: return p[0].z < 0.0 and absf(p[0].x) < 0.16)
+        var pack := SKIN.of(skeleton, "Mochila").filter(func(p: Array) -> bool: return absf(p[0].x) < 0.09)
+        var worst := 0.0
+        for y: float in [1.08, 1.14, 1.2, 1.32, 1.37]:
+            var gap := INF
+            for p: Array in pack:
+                if absf(p[0].y - y) < 0.03:
+                    for q: Array in back:
+                        gap = minf(gap, p[1].distance_to(q[1]))
+            worst = maxf(worst, gap)
+        _expect(worst < 0.02, "%s: la mochila toca la espalda de arriba abajo (se separa %.1f cm)" % [clip, worst * 100.0])
+
+
+## Puntos de la costura (x = 0) que una mitad tiene y la otra no: por ahí se abre al doblarse.
+func _open_seam(mesh: Mesh) -> int:
+    var a := mesh.surface_get_arrays(0)
+    var halves := [{}, {}]
+    for t in range(0, a[Mesh.ARRAY_INDEX].size(), 3):
+        var corner: Array[Vector3] = [a[Mesh.ARRAY_VERTEX][a[Mesh.ARRAY_INDEX][t]], a[Mesh.ARRAY_VERTEX][a[Mesh.ARRAY_INDEX][t + 1]], a[Mesh.ARRAY_VERTEX][a[Mesh.ARRAY_INDEX][t + 2]]]
+        var on := corner.filter(func(p: Vector3) -> bool: return absf(p.x) < 0.001)
+        if on.size() == 2:
+            for p: Vector3 in on:
+                halves[0 if corner[0].x + corner[1].x + corner[2].x < 0.0 else 1][p] = true
+    var out := 0
+    for h in 2:
+        for p: Vector3 in halves[h]:
+            if not halves[1 - h].keys().any(func(q: Vector3) -> bool: return q.distance_to(p) < 0.0005):
+                out += 1
+    return out
+
+
+## Con un herido se arrodilla: rodilla derecha y las dos zapatillas en el suelo. Antes la rodilla iba en el aire y el pie, en punta.
+func _check_kneeling(player: Player, skeleton: Skeleton3D) -> void:
+    player.anim.play("cony/" + player.KNEEL, 0.0)
+    for moment: float in [0.0, 1.0, 2.0]:
+        player.anim.seek(moment, true)
+        await skeleton.skeleton_updated
+        var at := func(bone: String) -> Vector3: return skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone)).origin
+        var lows := {"rodilla": INF, "zapatilla izquierda": INF, "zapatilla derecha": INF}
+        for p: Array in SKIN.of(skeleton, "Piernas") + SKIN.of(skeleton, "Ropa") + SKIN.of(skeleton, "Zapatillas"):
+            for spot: Array in [["rodilla", "RightLowerLeg", 0.16], ["zapatilla izquierda", "LeftFoot", 0.24], ["zapatilla derecha", "RightFoot", 0.24]]:
+                if p[1].distance_to(at.call(spot[1])) < spot[2]:
+                    lows[spot[0]] = minf(lows[spot[0]], p[1].y - player.global_position.y)
+        for spot: String in lows:
+            _expect(absf(lows[spot]) < 0.015, "arrodillada, segundo %.0f: %s en el suelo (%.1f cm)" % [moment, spot, lows[spot] * 100.0])
 
 
 ## Apunta, dispara y recarga con el arma, y mide las manos sobre el esqueleto ya resuelto.

@@ -55,6 +55,7 @@ const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
 const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
 ## Mochila de Isabella que sigue la espalda al agacharse (tools/bake_backpack.gd); la del modelo es rígida.
+const KNEEL := "Kneel_Idle"   # junto a un herido
 const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")
 
 @onready var model: Node3D = $Model
@@ -299,7 +300,7 @@ func shows_idle_weapon() -> bool:
 ## quien está en el suelo o sentado. `eyes`: dónde está la cara del otro (sin él mira como trae la animación). Lo termina PlayerInteraction.
 func begin_talk(kneel := false, eyes := Vector3.INF) -> void:
     at_ease = true
-    _talk_clip = "Crouch_Idle" if kneel else "Idle"
+    _talk_clip = KNEEL if kneel else "Idle"
     _action_anim = ""
     if combat.held:
         combat.held.visible = false
