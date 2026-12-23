@@ -1,7 +1,7 @@
 class_name Inventory
 extends RefCounted
 ## Mochila de Isabella: 16 casillas. Cada casilla guarda un ítem y su cantidad
-## (las balas se apilan; la comida y las llaves ocupan una casilla cada una).
+## (cada tipo de munición va entero en una sola; la comida ocupa una casilla cada una).
 
 signal changed
 
@@ -50,13 +50,13 @@ func add(item: ItemData, count: int = 1) -> int:
     var left := count
     # Primero completa las casillas que ya tienen ese ítem.
     for slot in slots:
-        if left > 0 and slot.get("item") == item and slot.count < item.max_stack:
-            var moved := mini(left, item.max_stack - slot.count)
+        if left > 0 and slot.get("item") == item and slot.count < item.stack_limit():
+            var moved := mini(left, item.stack_limit() - slot.count)
             slot.count += moved
             left -= moved
     for i in capacity:
         if left > 0 and slots[i].is_empty():
-            var moved := mini(left, item.max_stack)
+            var moved := mini(left, item.stack_limit())
             slots[i] = {"item": item, "count": moved}
             left -= moved
     if left != count:
@@ -67,13 +67,13 @@ func add(item: ItemData, count: int = 1) -> int:
 ## Cuántas unidades de un ítem se pueden guardar ahora.
 func space_for(item: ItemData) -> int:
     if _is_key_item(item):
-        return 2147483647
+        return ItemData.NO_LIMIT
     var space := 0
     for slot in slots:
         if slot.is_empty():
-            space += item.max_stack
+            space += item.stack_limit()
         elif slot.item == item:
-            space += item.max_stack - slot.count
+            space += item.stack_limit() - slot.count
     return space
 
 
@@ -209,6 +209,9 @@ func from_data(data: Array) -> void:
                 var amount: int = int(raw_entry[1])
                 if _is_key_item(item):
                     _store_key(item, amount)
+                elif item != null and item.kind == ItemData.Kind.AMMO and _join_ammo(item, amount):
+                    # Partida anterior con la misma munición en dos casillas: se junta en la primera.
+                    slots.append({})
                 elif item != null:
                     slots.append({"item": item, "count": amount})
                 else:
@@ -227,6 +230,15 @@ func from_data(data: Array) -> void:
                 if _is_key_item(key_item):
                     _store_key(key_item, int(raw_key[1]))
     changed.emit()
+
+
+## Suma munición a la casilla que ya la tiene. Falso si todavía no hay ninguna.
+func _join_ammo(item: ItemData, amount: int) -> bool:
+    for slot in slots:
+        if slot.get("item") == item:
+            slot.count += amount
+            return true
+    return false
 
 
 func _store_key(item: ItemData, count: int) -> void:

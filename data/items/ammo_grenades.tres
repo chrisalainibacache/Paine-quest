@@ -9,6 +9,5 @@ id = "ammo_grenades"
 display_name = "Granadas 40 mm"
 description = "Granadas para el lanzagranadas. Explotan al impactar."
 kind = 1
-max_stack = 12
 heal_amount = 0
 model = ExtResource("3_model")
