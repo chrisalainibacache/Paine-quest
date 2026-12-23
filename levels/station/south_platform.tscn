@@ -27,7 +27,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/typewriter.gd" id="25_typewriter"]
 [ext_resource type="Resource" path="res://data/items/gate_key.tres" id="26_gate_key"]
 [ext_resource type="Script" path="res://levels/kit/interact/chapter_exit.gd" id="27_chapter_exit"]
-[ext_resource type="Script" path="res://levels/kit/flag_toggle.gd" id="28_flag_toggle"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/ramp_gate.tscn" id="28_ramp_gate"]
 [ext_resource type="Material" path="res://levels/kit/materials/olive.tres" id="29_olive"]
 [ext_resource type="Material" path="res://levels/kit/materials/paint_red.tres" id="30_paint_red"]
 [ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="31_examine_spot"]
@@ -889,53 +889,8 @@ lock_id = "gate_south"
 locked_text = "La reja de la rampa. Cadena nueva, candado nuevo.\nRaúl la cerró hoy. Para que no subieran."
 question = "Al fondo del túnel, un resplandor rojo sobre la vía.\n¿Bajar a la vía? No hay vuelta a la estación."
 
-[node name="RampGateToggle" type="Node3D" parent="Interactables"]
-position = Vector3(0, 0, 0)
-script = ExtResource("28_flag_toggle")
-flag = "unlocked:gate_south"
-visible_when_set = false
-
-[node name="RampGate" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(5, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(1.6, 1.8, 0.06)
-surface = ExtResource("8_metal")
-solid = false
-
-[node name="RampGateBar0" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(4.3, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 1.8, 0.04)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="RampGateBar1" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(4.65, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 1.8, 0.04)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="RampGateBar2" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(5, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 1.8, 0.04)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="RampGateBar3" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(5.35, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 1.8, 0.04)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="RampGateBar4" type="StaticBody3D" parent="Interactables/RampGateToggle"]
-position = Vector3(5.7, 0.9, -0.95)
-script = ExtResource("2_kit_block")
-size = Vector3(0.04, 1.8, 0.04)
-surface = ExtResource("15_rust")
-solid = false
+[node name="RampGate" parent="Interactables" instance=ExtResource("28_ramp_gate")]
+position = Vector3(5.195, 0, -1.06)
 
 [node name="RampBarrier" type="Node3D" parent="Interactables"]
 position = Vector3(5.85, 0, -0.45)
