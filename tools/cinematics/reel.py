@@ -45,10 +45,10 @@ def in_hand(p, c, face, side="R", who=ELLA, pole=None, pulgar=None):
     reach = sum(np.linalg.norm(b.P0[a[i + 1]] - b.P0[a[i]]) for i in (0, 1)) * .965; h = p.P[:, a[0]]
     for _ in range(6): d = c + X * m * W[0] + U * W[1] + N * W[2] - h; n = np.linalg.norm(d, axis=1); k = n.argmax(); c = c - d[k:k + 1] * max(0, 1 - reach / n[k])   # el cuadro en que el hombro queda más lejos manda
     grip(p, who, side, c, U, N, -U + X * m * .55 - N * .1 if pole is None else pole, pulgar=pulgar); return c, U, N
-def to_ear(p, side="R", who=ELLA):
+def to_ear(p, side="R", who=ELLA, fuera=0.):   # `fuera`: metros que se despega, para que el pelo no lo atraviese
     f = p.forward(who.head); h = p.P[:, who.head]; l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); u = np.cross(f, l); s = l * (-1 if side == "R" else 1); U, N = axes(-s * .95 - f * .30, u * .86 - f * .50)   # la pantalla va contra la mejilla: por fuera solo se ve la tapa
     front = qr(p.yawq, np.broadcast_to([0, 0, 1.], f.shape)); out = np.cross(np.broadcast_to(UP, f.shape), front) * (-1 if side == "R" else 1)   # el codo sale del cuerpo, no de la cabeza
-    c = h + u * .028 + f * .050 + s * .084; grip(p, who, side, c, U, N, out * .55 + front * .75 + v(0, -1.0, 0), "oido"); return c, U, N
+    c = h + u * .028 + f * .050 + s * (.084 + fuera); grip(p, who, side, c, U, N, out * .55 + front * .75 + v(0, -1.0, 0), "oido"); return c, U, N
 def hold(p, who, side, at, fingers, normal, pole, w=1.0, g=56, radius=.017, index=None):
     """empuña algo cilíndrico (culata, guardamano, linterna) que pasa por `at`: los dedos salen hacia `fingers`, la palma mira a `normal`
     y se cierran alrededor; el pulgar da la vuelta por el otro lado. `index`: dedo índice estirado junto al gatillo."""
@@ -94,9 +94,10 @@ class Reel:
     def __init__(s, name, length, people, props=None, hide=(), brazos=False, **extra):
         """`brazos`: pasa cada brazo por articulaciones.py. En shot, `tiene` = {objeto: (persona, lado)} para lo que va en la mano y `toca` = {(persona, lado): punto} para lo que no debe soltar;
         `pegado` = [(persona, lado)] si esa mano va fija a la cabeza."""
-        s.name = name; s.brazos = brazos; s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
+        s.name = name; s.brazos = brazos; s.corre = 0.;   # `corre`: segundos que se atrasa todo lo que viene (un plano que se agrega al medio)
+        s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
         s.d = dict(length=length, people=people, props=props or {}, hide=list(hide), shots=[], lines=[], cues=[], **extra)
-    def time(s, a, b): s.at = a; s.dur = b - a; return np.arange(0, s.dur + 2.5 / FPS, 1 / FPS)
+    def time(s, a, b): s.at = a + s.corre; s.dur = b - a; return np.arange(0, s.dur + 2.5 / FPS, 1 / FPS)
     def shot(s, cam, aim, fov, people=None, objects=None, show=(), room=1.0, lights=(), to_cam=None, to_aim=None, to_fov=None, up=None, shake=.35, tiene=None, toca=None, pegado=(), **extra):
         k = len(s.d["shots"]); d = dict(at=round(s.at, 4), pos=quat(cam), look=quat(aim), fov=fov, shake=shake, room=room, people={}, show=list(show) + [o for o in (objects or {}) if o in s.d["props"]], lights=list(lights), **extra)
         for key, val in (("to_pos", to_cam), ("to_look", to_aim), ("up", up)):
@@ -114,8 +115,8 @@ class Reel:
     def say(s, at, until, text, *segun, **cond):
         """`segun`: (bandera, texto) por si la partida va distinta; vale la primera bandera que esté puesta, y si no hay ninguna, `text`. `si=` y `no=` (también en shot): solo con, o sin, esa bandera."""
         for x in (text,) + tuple(b for _, b in segun): assert len(x) <= 70, x
-        s.d["lines"].append(dict(at=at, until=until, text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
-    def cue(s, *c): s.d["cues"].append(list(c))
+        s.d["lines"].append(dict(at=round(at + s.corre, 3), until=round(until + s.corre, 3), text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
+    def cue(s, at, *c): s.d["cues"].append([round(at + s.corre, 3)] + list(c))
     def write(s):
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])
         json.dump(s.d, open(s.out + "/escena.json", "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); print(s.name, len(s.d["shots"]), "planos", s.d["length"], "s")

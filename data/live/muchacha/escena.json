@@ -1,5 +1,5 @@
 {
- "length": 24.4,
+ "length": 26.7,
  "people": {
   "muchacha": {
    "model": "res://assets/characters/muchacha/muchacha.glb"
@@ -31,7 +31,7 @@
  "hide": [],
  "shots": [
   {
-   "at": 0,
+   "at": 0.0,
    "pos": [
     2.55,
     2.35,
@@ -132,6 +132,62 @@
   {
    "at": 6.5,
    "pos": [
+    -1.05,
+    1.22,
+    0.1
+   ],
+   "look": [
+    0.75,
+    0.62,
+    -1.5
+   ],
+   "fov": 46,
+   "shake": 0.5,
+   "room": 0.8,
+   "people": {
+    "muchacha": "muchacha_2"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.2,
+      2.0,
+      -0.4
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.55,
+     "r": 3.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "leo": [
+    [
+     -0.25,
+     0,
+     -1.35
+    ],
+    70
+   ],
+   "to_pos": [
+    -1.1,
+    1.34,
+    0.16
+   ],
+   "to_look": [
+    0.72,
+    1.02,
+    -1.45
+   ]
+  },
+  {
+   "at": 8.8,
+   "pos": [
     -2.18,
     1.62,
     0.52
@@ -145,8 +201,8 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "muchacha": "muchacha_2",
-    "isabella": "isabella_2"
+    "muchacha": "muchacha_3",
+    "isabella": "isabella_3"
    },
    "show": [],
    "lights": [
@@ -170,7 +226,7 @@
    "to_fov": 41
   },
   {
-   "at": 9.5,
+   "at": 11.8,
    "pos": [
     -0.8,
     1.6,
@@ -185,7 +241,7 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "muchacha": "muchacha_3"
+    "muchacha": "muchacha_4"
    },
    "show": [],
    "lights": [
@@ -209,7 +265,7 @@
    "to_fov": 39
   },
   {
-   "at": 12.2,
+   "at": 14.5,
    "pos": [
     -0.68,
     1.55,
@@ -224,7 +280,7 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "cerca": "cerca_4"
+    "cerca": "cerca_5"
    },
    "show": [],
    "lights": [
@@ -249,7 +305,7 @@
    "to_fov": 34
   },
   {
-   "at": 13.25,
+   "at": 15.55,
    "pos": [
     0.0,
     30.0,
@@ -276,7 +332,7 @@
    ]
   },
   {
-   "at": 14.15,
+   "at": 16.45,
    "pos": [
     -0.68,
     1.55,
@@ -288,46 +344,6 @@
     0.05
    ],
    "fov": 33,
-   "shake": 0.35,
-   "room": 0.95,
-   "people": {
-    "cerca": "cerca_6"
-   },
-   "show": [],
-   "lights": [
-    {
-     "p": [
-      -0.7,
-      1.95,
-      -0.3
-     ],
-     "c": [
-      1.0,
-      0.86,
-      0.7
-     ],
-     "e": 0.4,
-     "r": 2.6,
-     "solo": true
-    }
-   ],
-   "sin_sombra": true,
-   "si": "seen:arturo_dead",
-   "to_fov": 32
-  },
-  {
-   "at": 12.21,
-   "pos": [
-    -0.68,
-    1.55,
-    -0.3
-   ],
-   "look": [
-    -1.46,
-    1.53,
-    0.05
-   ],
-   "fov": 35,
    "shake": 0.35,
    "room": 0.95,
    "people": {
@@ -352,11 +368,51 @@
     }
    ],
    "sin_sombra": true,
+   "si": "seen:arturo_dead",
+   "to_fov": 32
+  },
+  {
+   "at": 14.51,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 35,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "cerca": "cerca_8"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
    "no": "seen:arturo_dead",
    "to_fov": 32
   },
   {
-   "at": 15.2,
+   "at": 17.5,
    "pos": [
     -1.75,
     1.63,
@@ -371,8 +427,8 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "muchacha": "muchacha_8",
-    "isabella": "isabella_8"
+    "muchacha": "muchacha_9",
+    "isabella": "isabella_9"
    },
    "show": [],
    "lights": [
@@ -396,7 +452,7 @@
    "to_fov": 28
   },
   {
-   "at": 17.7,
+   "at": 20.0,
    "pos": [
     0.02,
     1.56,
@@ -411,8 +467,8 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "muchacha": "muchacha_9",
-    "cerca": "cerca_9"
+    "muchacha": "muchacha_10",
+    "cerca": "cerca_10"
    },
    "show": [],
    "lights": [
@@ -436,7 +492,7 @@
    "to_fov": 42
   },
   {
-   "at": 20.0,
+   "at": 22.3,
    "pos": [
     0.02,
     1.56,
@@ -451,7 +507,7 @@
    "shake": 0.35,
    "room": 0.95,
    "people": {
-    "cerca": "cerca_10"
+    "cerca": "cerca_11"
    },
    "show": [],
    "lights": [
@@ -493,18 +549,18 @@
    "text": "Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?"
   },
   {
-   "at": 6.6,
-   "until": 9.35,
+   "at": 8.9,
+   "until": 11.65,
    "text": "Muchacha: Vengo de Buin. No bajes allá. Los cuentan."
   },
   {
-   "at": 9.6,
-   "until": 12.05,
+   "at": 11.9,
+   "until": 14.35,
    "text": "Muchacha: ¿Viste a un caballero de terno gris? Con maletín."
   },
   {
-   "at": 12.6,
-   "until": 15.0,
+   "at": 14.9,
+   "until": 17.3,
    "text": "Isabella: «No he visto a nadie así.»",
    "segun": [
     [
@@ -518,8 +574,8 @@
    ]
   },
   {
-   "at": 15.3,
-   "until": 17.55,
+   "at": 17.6,
+   "until": 19.85,
    "text": "Muchacha: Es mi papá. Me debe estar esperando en Paine.",
    "segun": [
     [
@@ -533,17 +589,17 @@
    ]
   },
   {
-   "at": 20.85,
-   "until": 24.1,
+   "at": 23.15,
+   "until": 26.4,
    "text": "Isabella: «Va a pasar al lado de él. No supe decírselo.»",
    "si": "seen:arturo_dead"
   }
  ],
  "cues": [
   [
-   0,
+   0.0,
    "hush",
-   27.4
+   29.7
   ],
   [
    0.05,
@@ -598,7 +654,29 @@
    1.15
   ],
   [
-   15.35,
+   6.85,
+   "cloth_move",
+   -9,
+   [
+    0.7,
+    0.8,
+    -1.5
+   ],
+   1.0
+  ],
+  [
+   8.05,
+   "step_wood",
+   -13,
+   [
+    0.7,
+    0,
+    -1.4
+   ],
+   1.05
+  ],
+  [
+   17.65,
    "cloth_move",
    -16,
    [
@@ -609,7 +687,7 @@
    1.1
   ],
   [
-   17.85,
+   20.15,
    "step_wood",
    -10.0,
    [
@@ -620,7 +698,7 @@
    1.05
   ],
   [
-   18.400000000000002,
+   20.7,
    "step_wood",
    -10.8,
    [
@@ -631,7 +709,7 @@
    1.05
   ],
   [
-   18.950000000000003,
+   21.25,
    "step_wood",
    -11.6,
    [
@@ -642,7 +720,7 @@
    1.05
   ],
   [
-   19.5,
+   21.8,
    "step_wood",
    -12.4,
    [
@@ -653,7 +731,7 @@
    1.05
   ],
   [
-   19.8,
+   22.1,
    "door_close",
    -8,
    [
@@ -663,7 +741,7 @@
    ]
   ],
   [
-   20.9,
+   23.2,
    "hush",
    5
   ]
@@ -672,7 +750,7 @@
  "cortes": [
   [
    "seen:arturo_dead",
-   20.0
+   22.3
   ]
  ],
  "banderas": [

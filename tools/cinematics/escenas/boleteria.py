@@ -43,7 +43,7 @@ def brillo(e, r=1.3): return dict(en="Telefono", p=[0, 0, .10], c=[.95, .80, .58
 def oido(t, yaw, gaze, eyes=None, start=2.0, w=.9, clip="f_idle_nervous_01", **k):
     e = act(ELLA, t, [(clip, start, .8, None, True)], AT, yaw); return look(e, ELLA, gaze, eyes, w, **k)
 
-def oreja(e): h, f = e.P[:, ELLA.head], e.forward(ELLA.head); l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); return h + np.cross(f, l) * .06 + f * .02 + l * .078   # el auricular no se despega de la oreja
+def oreja(e): h, f = e.P[:, ELLA.head], e.forward(ELLA.head); l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); return h + np.cross(f, l) * .06 + f * .02 + l * .090   # el auricular no se despega de la oreja
 def labios(e): return e.P[:, e.b.i("Bip01 MUpperLip")] + e.forward(ELLA.head) * .015
 OI = [[0, "Telefono", "oido.png"]]
 
@@ -57,20 +57,20 @@ E.say(.35, 2.35, "Isabella: «Sale, po. Sale.»")
 E.cue(0, "hush", E.d["length"] + 4); E.cue(.95, "click", -16, None, 1.5); E.cue(1.75, "click", -16, None, 1.5); E.cue(2.62, "phone_buzz", -9); E.cue(2.62, "vibrate", 300); E.cue(3.22, "phone_buzz", -9); E.cue(3.68, "click", -14, None, 1.4)
 
 # 2. En la ventana, con el teléfono al oído.
-t = E.time(3.9, 8.1); gz = keys(t, [(0, v(1.55, 1.75, -3.9)), (1.9, v(1.55, 1.75, -3.9)), (2.6, v(2.1, 1.5, -3.9)), (4.2, v(1.4, 1.6, -3.9))]); e = oido(t, 205, gz, start=3.); c, U, N = to_ear(e, "L")
+t = E.time(3.9, 8.1); gz = keys(t, [(0, v(1.55, 1.75, -3.9)), (1.9, v(1.55, 1.75, -3.9)), (2.6, v(2.1, 1.5, -3.9)), (4.2, v(1.4, 1.6, -3.9))]); e = oido(t, 205, gz, start=3.); c, U, N = to_ear(e, "L", fuera=.012)
 E.shot((.55, 1.55, -1.35), (2.85, 1.38, -2.32), 42, {"isabella": (e, her_face(t, [(1.95, 1.9, "Aquí no hay ningún tren, Paz.")], (1.2, 3.1), firm=.22, cry=.15))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, TIBIA, brillo(.19)], to_cam=(.72, 1.55, -1.45), pack=[.045, .05, 7], to_fov=40, screens=OI, tiene={"Telefono": ("isabella", "L")}, pegado=[("isabella", "L")], toca={("isabella", "L"): oreja(e)})
 E.say(4.05, 5.65, "Paz: ¿Isa? ¿Dónde estái?"); E.say(5.8, 8.0, "Isabella: «Aquí no hay ningún tren, Paz.»")
 E.cue(3.95, "radio_static", -24, None, 1.25)
 
 # 3. De cerca: el vagón que Paz no debía nombrar.
 CA = (1.42, 1.60, -3.12); LC = [light((1.2, 2.1, -3.2), FRI, .25, 2.2, solo=True), light((1.05, 1.72, -3.0), (1., .87, .72), .78, 2.2, solo=True), light((1.6, 1.5, -2.0), CAL, .5, 2.0, solo=True), brillo(.12)]   # la cara la llena una luz tibia de frente; el teléfono solo tiñe
-t = E.time(8.1, 13.3); gz = keys(t, [(0, v(1.35, 1.55, -3.4)), (2.4, v(1.35, 1.55, -3.4)), (2.9, v(1.05, 1.52, -3.0)), (5.2, v(1.15, 1.5, -3.1))]); e = oido(t, 222, gz, start=9.); c, U, N = to_ear(e, "L")
+t = E.time(8.1, 13.3); gz = keys(t, [(0, v(1.35, 1.55, -3.4)), (2.4, v(1.35, 1.55, -3.4)), (2.9, v(1.05, 1.52, -3.0)), (5.2, v(1.15, 1.5, -3.1))]); e = oido(t, 222, gz, start=9.); c, U, N = to_ear(e, "L", fuera=.012)
 E.shot(CA, (2.12, 1.52, -2.62), 38, {"cerca": (e, her_face(t, [(2.75, .9, "¿Qué vagón?")], (.7, 2.3, 4.4), fear=.12, doubt=.15 + .8 * ease(t, 1.7, 2.3) - .35 * ease(t, 4.3, 5.0)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, LC, to_fov=36, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
 E.say(8.8, 10.6, "Paz: ¿Viste un vagón cerrado?"); E.say(10.75, 12.0, "Isabella: «¿Qué vagón?»"); E.d["lines"][-1]["until"] = 12.15; E.say(12.2, 13.6, "Paz: Nada. Olvídalo.")
 
 # 4. Un poco más cerca, quieta: alguien está respirando.
 t = E.time(13.7 - .1, 18.5); turn = ease(t, 3.5, 4.4); gz = mix(many(v(1.30, 1.55, -3.3), len(t)), many(v(1.75, 1.55, -3.9), len(t)), turn); f4 = ease(t, 3.25, 3.65); tq = np.minimum(t, 3.45) + .02 * np.maximum(t - 3.45, 0)   # al oírlo deja de respirar: el cuerpo se detiene
-e = act(ELLA, tq, [("f_idle_nervous_01", 16., .8 * 1., None, True)], AT, 222); look(e, ELLA, gz, None, .9, jitter=.004); e.t = t; c, U, N = to_ear(e, "L")
+e = act(ELLA, tq, [("f_idle_nervous_01", 16., .8 * 1., None, True)], AT, 222); look(e, ELLA, gz, None, .9, jitter=.004); e.t = t; c, U, N = to_ear(e, "L", fuera=.012)
 E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [(1.75, .55, "Nadie.")], (.9,), firm=.65 * ease(t, .9, 1.4) * (1 - f4), fear=f4, gasp=.16 * f4))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .5, LC, to_fov=30.5, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
 E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 18.45, "Paz: Isa. Alguien está respirando.")
 E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 1, [4.2, 1.5, -.6], .80)
@@ -78,7 +78,7 @@ E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 
 # 5. Se tapa la boca y mira la puerta de reojo. La respiración sigue: no es la de ella.
 t = E.time(18.5, 21.4); e = act(ELLA, t, [("f_idle_breathe_01", .5, .25, None, True)], AT, 215); e.look(ELLA.neck, ELLA.head, [], np.array([1.42, 1.6, -3.4]), .6, 0, max_head=1.1); h = e.P[:, ELLA.head]; f = e.forward(ELLA.head); l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); w = ease(t, .55, 1.25)
 e.look(ELLA.neck, ELLA.head, [], h + f + l * (.42 * w)[:, None] + UP * .03, 1., 0, max_head=.55); e.look(ELLA.neck, ELLA.head, ELLA.eyes, h + f * .8 + l * (1.25 * ease(t, .4, .75))[:, None] + UP * .07 + saccades(t, .012, 4), 0, 1, max_eye=.5)
-c, U, N = to_ear(e, "L"); cover_mouth(e, ease(t, -.25, .55), "R", .002)
+c, U, N = to_ear(e, "L", fuera=.012); cover_mouth(e, ease(t, -.25, .55), "R", .008)
 E.shot((1.45, 1.60, -3.10), (2.12, 1.50, -2.62), 34, {"cerca": (e, her_face(t, [], (1.9,), fear=1., cry=.3 * ease(t, .5, 2)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0), **pies(t)}, PUERTA, .4, LC, to_fov=31, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e), ("cerca", "R"): labios(e)})
 E.cue(18.6, "breath_low", 4, [4.1, 1.5, -.6], .78)
 
