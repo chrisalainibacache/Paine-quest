@@ -72,6 +72,8 @@ var cinematic_immune := false
 ## Conversando con alguien (begin_talk): sin el arma en las manos y sin congelarse aunque el mensaje pause el juego.
 var at_ease := false
 var _talk_clip := "Idle"
+## Lleva algo largo en la mano (el fierro del tren): espera con los brazos abajo y no con la pose armada.
+var hands_full := false
 var _gaze: Node
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
@@ -352,6 +354,8 @@ func quick_turn_progress() -> float:
 func idle_clip() -> String:
     if at_ease:
         return _talk_clip
+    if hands_full:
+        return "Idle"
     if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
         return "Pistol_Idle"
     return "Idle"

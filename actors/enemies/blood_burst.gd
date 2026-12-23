@@ -53,6 +53,7 @@ static func spurt(parent: Node, at: Vector3, direction: Vector3, big: bool = fal
 
 
 func _init() -> void:
+    emitting = false   # viene encendido: si no, casi todas las gotas salen en el origen de la sala, antes de ubicarlo
     one_shot = true
     explosiveness = 0.95
     lifetime = 0.7

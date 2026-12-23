@@ -878,7 +878,7 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
 - **La embestida** (convoy y galpón) avisa 0,85 s y va derecho: si se estrella queda aturdido.
 - **No muere.** Un escopetazo a menos de cinco metros, o varios tiros seguidos de pistola, lo dejan de rodillas 5,5 s. Al pararse no vuelve a caer durante 4 s.
-- **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia.
+- **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia. Cae hacia donde haya piso libre y Leo se aparta.
 - **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.
 - **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.
 - La libreta de Fuentes y la nota de Jorge describían a otra criatura («no corre»): ahora calzan con él, y la de Jorge da la pista de que dobla mal.

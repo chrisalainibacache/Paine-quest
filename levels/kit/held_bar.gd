@@ -31,6 +31,7 @@ static func sync(player: Player) -> void:
         return
     var old := skeleton.get_node_or_null("HeldBar")
     var wanted := GameState.has_flag(TAKEN) and not GameState.has_flag(PLACED)
+    player.hands_full = wanted
     if old != null and not wanted:
         old.queue_free()
     elif old == null and wanted:

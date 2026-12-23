@@ -13,6 +13,8 @@ const GET_UP_TIME := 1.53 / GET_UP_RATE
 const AFTER_SAFE := 1.6
 ## En el clip tendido la cadera queda a 6 cm del piso: se sube un poco para que la espalda no se hunda.
 const LIFT := 0.07
+## Piso libre que necesita detrás para caer sin quedar metida en un cajón o en un muro (m).
+const ROOM := 2.3
 
 var _time := -1.0
 var _rises := true
@@ -32,12 +34,30 @@ func start(player: Player, from: Vector3, rises := true, force := 1.0) -> void:
     var away := player.global_position - from
     away.y = 0.0
     away = away.normalized() if away.length() > 0.05 else -player.get_forward()
+    away = _clear_way(player, away)
     player.face_direction(-away, 1.0)
     _slide = away * PUSH * force
     _rises = rises
     _time = 0.0
     player.play_clip("fall/Fall", 1.0, 0.08)
     Sfx.play("fall", player.global_position, 0.0)
+
+
+## Hacia dónde cae: lejos del golpe; si ahí hay un cajón o un muro, lo más parecido que esté libre.
+static func _clear_way(player: Player, away: Vector3) -> Vector3:
+    var space := player.get_world_3d().direct_space_state
+    for turn: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0]:
+        var way := away.rotated(Vector3.UP, deg_to_rad(turn))
+        var side := way.cross(Vector3.UP) * 0.28
+        var free := true
+        for shift: Vector3 in [Vector3.ZERO, side, -side]:
+            var start_at := player.global_position + Vector3.UP * 0.3 + shift
+            if not space.intersect_ray(PhysicsRayQueryParameters3D.create(start_at, start_at + way * ROOM, 1, [player.get_rid()])).is_empty():
+                free = false
+                break
+        if free:
+            return way
+    return away
 
 
 ## Un cuadro en el suelo. Devuelve falso cuando ya se paró.

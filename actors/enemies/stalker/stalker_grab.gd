@@ -131,7 +131,7 @@ func _hook() -> void:
         _chest = _bone(CHEST)
         Sfx.play("bite", _stalker.look.hook(), 2.0, 0.04, 0.7)
         Sfx.play("gate_chain", _stalker.look.hook(), 0.0, 0.05, 1.0)
-        BloodBurst.spurt(_stalker.get_parent(), _stalker.look.hook(), Vector3.UP, true)
+        _spray(_stalker.look.hook())
         Input.vibrate_handheld(140)
     if at >= TURN_AT:
         _step = Step.TURN
@@ -140,6 +140,33 @@ func _hook() -> void:
         var away := _drag_direction if _drag_direction != Vector3.ZERO else _bone(FOOT) - _bone(CHEST)
         _drag_direction = Vector3(away.x, 0.0, away.z).normalized()
         _stalker.look.play("arrastrar", DRAG_RATE, 0.45, 0.0)
+
+
+## Sangre del tobillo. La cámara está encima: gotas chicas y redondas en vez del chorro común, que de cerca se ve en cuadrados.
+func _spray(at: Vector3) -> void:
+    var drop := SphereMesh.new()
+    drop.radius = 0.016
+    drop.height = 0.046
+    drop.radial_segments = 6
+    drop.rings = 3
+    var red := StandardMaterial3D.new()
+    red.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    red.albedo_color = Color(0.4, 0.015, 0.015)
+    drop.material = red
+    var burst := BloodBurst.new()
+    burst.amount = 46
+    burst.mesh = drop
+    burst.direction = Vector3.UP
+    burst.spread = 55.0
+    burst.initial_velocity_min = 0.9
+    burst.initial_velocity_max = 2.8
+    burst.scale_amount_min = 0.5
+    burst.scale_amount_max = 1.5
+    burst.particle_flag_align_y = true
+    _stalker.get_parent().add_child(burst)
+    burst.global_position = at
+    burst.emitting = true
+    burst.finished.connect(burst.queue_free)
 
 
 ## Da media vuelta sin soltar.
