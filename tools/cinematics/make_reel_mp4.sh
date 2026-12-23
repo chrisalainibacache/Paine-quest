@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Graba una escena hecha de planos (live_reel.gd) y arma un MP4 que se ve en cualquier teléfono (H.264 + AAC, 30 cuadros por segundo).
 # Uso: GODOT=<ruta> [SIZE=1600x720] tools/cinematics/make_reel_mp4.sh <id> <salida.mp4> <carpeta de trabajo>
+# TRAMOS="8.3 13;16.2 22.4" regraba solo esos segundos sobre lo ya grabado (y el sonido entero).
 # La imagen va en cuatro tramos a la vez, cortados en cambios de plano; el sonido, aparte.
 cd "$(dirname "$0")/../.."
-size="${SIZE:-1600x720}"; work="$3"; mkdir -p "$work/i"; rm -f "$work"/i/*.jpg "$work"/a*
+size="${SIZE:-1600x720}"; work="$3"; mkdir -p "$work/i"; 
+[ -n "$TRAMOS" ] || rm -f "$work"/i/*.jpg
+rm -f "$work"/a[0-9]*.png
 run() { xvfb-run -a -s "-screen 0 1920x1080x24" "${GODOT:-godot}" --path . --rendering-driver opengl3 --resolution "$size" --fixed-fps 30 "$@"; }
 export -f run; export size GODOT work
 python3 - "$1" > "$work/tramos" <<'P'
@@ -12,6 +15,7 @@ d = json.load(open("data/live/%s/escena.json" % sys.argv[1])); L = d["length"]; 
 b = [0.0] + sorted({min(at, key=lambda x: abs(x - L * k / 4)) for k in (1, 2, 3)}) + [L]
 for x, y in zip(b, b[1:]): print(x, y)
 P
+[ -z "$TRAMOS" ] || tr ';' '\n' <<< "$TRAMOS" > "$work/tramos"
 xargs -P 4 -L1 bash -c 'run -s res://tools/capture_reel.gd -- '"$1"' "$work/i" tramo $0 $1 > "$work/log_$0" 2>&1' < "$work/tramos"
 size=320x144 run --write-movie "$work/a.png" -s res://tools/capture_reel.gd -- "$1" "$work/i" sonido > "$work/log_a" 2>&1; rm -f "$work"/a*.png
 grep -h -A3 "SCRIPT ERROR" "$work"/log_*

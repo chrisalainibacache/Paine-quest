@@ -22,6 +22,7 @@ var _player: Player
 var _leo: Node3D
 var _leo_was_visible := true
 var _room: Node3D
+var _quiet := {}      # cuerpos de la sala en pausa -> cómo procesaban
 var _dimmed := {}     # luz de la sala -> energía propia
 var _hidden: Array[Node3D] = []
 var _glints: Array[GeometryInstance3D] = []
@@ -63,9 +64,12 @@ func begin(player: Player, _acting: Dictionary) -> void:
             node.visible = false
             _hidden.append(node)
     for body: Infected in _room.find_children("*", "Infected", true, false):   # los de la sala no se meten en el cuadro
-        if body != _infected and body.visible:
-            body.visible = false
-            _hidden.append(body)
+        if body != _infected:
+            _quiet[body] = body.process_mode
+            body.process_mode = Node.PROCESS_MODE_DISABLED   # ni se quejan mientras tanto
+            if body.visible:
+                body.visible = false
+                _hidden.append(body)
     for thing: Node in _room.find_children("*", "Interactable", true, false):   # ni el destello de las cosas por recoger
         var glint := thing.get("_glint") as GeometryInstance3D
         if glint != null:
@@ -116,6 +120,23 @@ func _add_person(who: String, spec: Dictionary) -> void:
     _people[who] = {"node": model, "player": player, "skeleton": skeleton}
 
 
+## La mochila es rígida y va colgada del pecho: agachada se le despega de la espalda. Aquí se acomoda para el plano:
+## [metros hacia la espalda, metros hacia abajo, grados que se inclina abajo].
+func _settle_pack(model: Node3D, fit: Array) -> void:
+    var pack := model.find_child("Mochila", true, false) as MeshInstance3D
+    if pack == null:
+        return
+    if not pack.has_meta("skin"):
+        pack.set_meta("skin", pack.skin)
+    var skin := (pack.get_meta("skin") as Skin).duplicate() as Skin
+    var top := Vector3(0.0, 1.39, -0.18)
+    var turn := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-float(fit[2]))), Vector3.ZERO)
+    var settle := Transform3D(Basis.IDENTITY, top + Vector3(0.0, -float(fit[1]), float(fit[0]))) * turn * Transform3D(Basis.IDENTITY, -top)
+    for i in skin.get_bind_count():
+        skin.set_bind_pose(i, skin.get_bind_pose(i) * settle)
+    pack.skin = skin
+
+
 ## Manos con más forma, solo para las tomas de cerca (tools/cinematics/bake_hands.gd): [personaje, variante].
 func _fine_hands(model: Node3D, spec: Array) -> void:
     var path: String = (HANDS % spec[0]) + String(spec[1])
@@ -158,6 +179,7 @@ func stage(shot: Dictionary) -> void:
             var player: AnimationPlayer = _people[who]["player"]
             player.play(shot["people"][who])
             player.pause()
+            _settle_pack(_people[who]["node"], shot.get("pack", [0.0, 0.0, 0.0]))
     for id: String in _props:
         (_props[id] as Node3D).visible = id in shot.get("show", [])
     if shot.has("objects"):
@@ -264,6 +286,10 @@ func end() -> void:
         if is_instance_valid(node):
             node.visible = true
     _hidden.clear()
+    for body in _quiet:
+        if is_instance_valid(body):
+            body.process_mode = _quiet[body]
+    _quiet.clear()
     for glint in _glints:
         if is_instance_valid(glint):
             glint.layers = 1

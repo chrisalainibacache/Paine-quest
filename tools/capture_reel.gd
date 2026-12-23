@@ -28,6 +28,8 @@ func _run() -> void:
     scene.set("id", args[0])
     room.add_child(scene)
     var player := get_first_node_in_group("player") as Player
+    for sound: Node in root.get_node("SfxPlayer").get_children():   # lo que la sala alcanzó a tocar al abrirse no es de la escena
+        sound.call("stop")
     scene.call("start", player)
     if args[2] == "sonido":
         (scene.get("_camera") as Camera3D).cull_mask = 0

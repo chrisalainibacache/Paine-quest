@@ -109,7 +109,7 @@ def at_px(px, py): return lambda PG, ac, dn, nor: PG + ac * ((np.asarray(px) / 1
 t = E.time(15.9, 20.0); F = len(t); g = np.clip(1 - ease(t, 1.9, 2.3) + ease(t, 2.6, 3.0), 0, 1); p, PG, nor, ade, ob = writing(t, at_px(np.full(F, 150.) + 6 * noise(t, .7, 5), np.full(F, Y0 - 20.) + 6 * noise(t, .6, 6)), g * .55, g)
 face(p, t, [(.35, 1.9, "Busco a dos míos. Un cabo y un sargento."), (2.95, .8, "¿Su nombre?")], worry=.4, lids=.12, jaw=.08, blinks=(.6, 1.95, 3.3)); ab = np.clip(ease(t, 1.15, 1.6) - ease(t, 2.9, 3.4), 0, 1); hm = many(v(HM[0], 1.55, HM[1]), F)
 e = isa(t, 96, mix(hm, v(-1.3, .95, 1.6), ab * .6), start=20., eyes_at=mix(hm, v(-1.3, .85, 1.5), ab))   # acaba de dejar al cabo en la bodega
-E.shot((-1.45, 1.52, 2.95), (-1.52, 1.33, .85), 37, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.2, 3.1), fear=.25, cry=.55 * ab))}, ob, (), R0, [light((-1.5, 1.9, 2.3), CAL, 1.0, 4, solo=True)], to_cam=(-1.48, 1.50, 2.70), to_fov=35)
+E.shot((-1.45, 1.52, 2.95), (-1.52, 1.33, .85), 37, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.2, 3.1), fear=.25, cry=.55 * ab))}, ob, (), R0, [light((-1.5, 1.9, 2.3), CAL, 1.0, 4, solo=True)], to_cam=(-1.48, 1.50, 2.70), to_fov=35, pack=[.02, .03, 3])
 E.say(16.1, 18.6, "Salinas: Busco a dos míos. Un cabo y un sargento."); E.say(18.75, 19.95, "Salinas: ¿Su nombre?"); E.d["lines"][-1]["until"] = 20.15; E.cue(16.0, "page", -12, [-1.0, 1.3, .7])
 
 # 8. El lápiz se detiene al oír el nombre; recién después escribe.

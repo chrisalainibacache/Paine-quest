@@ -58,7 +58,7 @@ E.cue(0, "hush", E.d["length"] + 4); E.cue(.95, "click", -16, None, 1.5); E.cue(
 
 # 2. En la ventana, con el teléfono al oído.
 t = E.time(3.9, 8.1); gz = keys(t, [(0, v(1.55, 1.75, -3.9)), (1.9, v(1.55, 1.75, -3.9)), (2.6, v(2.1, 1.5, -3.9)), (4.2, v(1.4, 1.6, -3.9))]); e = oido(t, 205, gz, start=3.); c, U, N = to_ear(e, "L")
-E.shot((.55, 1.55, -1.35), (2.85, 1.38, -2.32), 42, {"isabella": (e, her_face(t, [(1.95, 1.9, "Aquí no hay ningún tren, Paz.")], (1.2, 3.1), fear=.1))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, TIBIA, brillo(.19)], to_cam=(.72, 1.55, -1.45), to_fov=40, screens=OI)
+E.shot((.55, 1.55, -1.35), (2.85, 1.38, -2.32), 42, {"isabella": (e, her_face(t, [(1.95, 1.9, "Aquí no hay ningún tren, Paz.")], (1.2, 3.1), fear=.1))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .55, [VEN, TIBIA, brillo(.19)], to_cam=(.72, 1.55, -1.45), pack=[.045, .05, 7], to_fov=40, screens=OI)
 E.say(4.05, 5.65, "Paz: ¿Isa? ¿Dónde estái?"); E.say(5.8, 8.0, "Isabella: «Aquí no hay ningún tren, Paz.»")
 E.cue(3.95, "radio_static", -24, None, 1.25)
 
