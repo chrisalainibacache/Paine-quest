@@ -272,14 +272,13 @@ func _leo_hints() -> void:
 ## 7. Don Lucho no pierde balas: o caben todas o primero hay que hacer espacio.
 func _lucho_never_loses_ammo() -> void:
     _reset(false)
-    GameState.inventory.add(AMMO, AMMO.max_stack - 5)
-    GameState.inventory.add(SUSHI, Inventory.SIZE * SUSHI.max_stack)
+    GameState.inventory.add(SUSHI, Inventory.SIZE * SUSHI.max_stack)   # sin balas en la mochila: las suyas piden una casilla
     var before := GameState.inventory.count_of(AMMO)
     await _go(TR + "cuarto_drenaje.tscn", "from_walkway")
     _freeze_enemies()
     await _use("Survivor")
     _check(GameState.inventory.count_of(AMMO) == before and not GameState.has_flag("dying_gave:lucho") and not GameState.has_flag("talked:lucho"),
-        "Lucho con espacio para 5: espera a que haya lugar, no se pierde ninguna (%s)" % str(said))
+        "Lucho con la mochila llena: espera a que haya lugar, no se pierde ninguna (%s)" % str(said))
     GameState.inventory.take(SUSHI, 2)
     await _use("Survivor")
     _check(GameState.inventory.count_of(AMMO) == before + 15, "Lucho con espacio: entrega las 15")

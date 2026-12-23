@@ -504,9 +504,9 @@ func _inventory_rules() -> void:
     _check(GameState.inventory.has_id("pistol") and GameState.equipped == PISTOL, "con la pistola, queda equipada")
     _check(GameState.inventory.count_of(AMMO) == 20, "y 20 balas de reserva en la mochila")
     var inventory := Inventory.new()
-    _check(inventory.add(AMMO, 70) == 0 and inventory.get_count(0) == 60 and inventory.get_count(1) == 10,
-        "las balas se apilan hasta 60 por casilla")
-    _check(inventory.take(AMMO, 65) == 65 and inventory.count_of(AMMO) == 5, "sacar balas descuenta de las casillas")
+    _check(inventory.add(AMMO, 70) == 0 and inventory.get_count(0) == 70 and inventory.get_item(1) == null,
+        "todas las balas del mismo tipo van en una casilla")
+    _check(inventory.take(AMMO, 65) == 65 and inventory.count_of(AMMO) == 5, "sacar balas descuenta de la casilla")
     for i in Inventory.SIZE - 1:
         inventory.add(SUSHI)
     _check(inventory.space_for(SUSHI) == 0 and inventory.add(SUSHI) == 1, "con las %d casillas llenas no cabe nada más" % Inventory.SIZE)

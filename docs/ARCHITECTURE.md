@@ -54,7 +54,7 @@ necesitan el árbol registran su instancia al iniciar.
 | `Sfx` (`SfxPlayer`) | autoload + `Sfx.play()` estático | Efectos sintetizados con pool de reproductores. |
 | `GameState` | estático | Mochila, arma equipada, notas, banderas, salud, cargador, sala actual. |
 | `GraphicsSettings` | estático | Modo gráfico Retro/Moderno (`user://ajustes.cfg`). `apply(nodo)` cambia materiales `ps1_surface` ↔ `modern_surface`, filtrado de texturas, ambiente (tonemap, glow), sombra en la luz más fuerte, MSAA y el filtro PS1 (grupo `ps1_filter`). Lo llaman `SceneLoader` al cargar cada sala y el botón `ui/graphics_toggle.gd`. |
-| `Inventory` | clase | 16 casillas con apilado; se serializa a rutas de recursos. |
+| `Inventory` | clase | 16 casillas; la munición de un mismo tipo va en una sola (`ItemData.stack_limit()`); se serializa a rutas de recursos. |
 | `PuzzleState` | helper estático | Guarda progreso de códigos, fusibles, secuencias de palancas y contenedores como banderas `puzzle:<id>:...` dentro de `GameState`; no mantiene una base de datos aparte. |
 | `SaveSystem` | estático | Guarda/carga `GameState` en `user://partida.json` (una ranura manual). |
 | `SessionResume` | helper estático (`systems/session_resume.gd`, no autoload) | Snapshot temporal Android en `user://session_resume.json`; independiente del guardado manual. |

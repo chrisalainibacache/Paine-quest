@@ -9,6 +9,5 @@ id = "ammo_9mm"
 display_name = "Balas 9 mm"
 description = "Balas para la pistola. Cada una cuenta."
 kind = 1
-max_stack = 60
 heal_amount = 0
 model = ExtResource("2_model")
