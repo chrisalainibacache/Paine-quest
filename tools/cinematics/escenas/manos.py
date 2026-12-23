@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 ISA = "res://assets/characters/isabella/isabella.glb"; SAL = "res://assets/characters/salinas/salinas.glb"; A = TENIENTE
 E = Reel("manos", 31.4, {
     "primera": dict(model=ISA, without=["Cara"], hands=["isabella", "primera"]), "isabella": dict(model=ISA, close_up=True), "cerca": dict(model=ISA, close_up=True, hands=["isabella", "cerca"]),
-    "salinas": dict(model=SAL), "escribe": dict(model=SAL, hands=["salinas", "cerca"])}, sala="res://levels/station/south_platform.tscn", infected=dict(kind="infected_laborer"), banderas=["talked:fuentes"], hide=["Interactables/Typewriter", "Walls/EastTunnelPortal/EndGlow"])
+    "salinas": dict(model=SAL), "escribe": dict(model=SAL, hands=["salinas", "cerca"])}, sala="res://levels/station/south_platform.tscn", infected=dict(kind="infected_laborer"), banderas=["talked:fuentes"], hide=["Interactables/Typewriter", "Walls/EastTunnelPortal/EndGlow"], brazos=True)
 P = E.d["props"]; IS = (-2.1, 1.0); R0 = .75; ANT = quat(qaxis(v(1., 0, 0), np.radians(90.)))
 
 # ---- pantalla, linterna, libreta ----
@@ -44,13 +44,13 @@ def sal(t, yaw, gaze, clip="m_idle_neutral_03", start=1.5, at=(1.75, .62), eyes=
 
 # 1. En primera persona: lo que le escribió Paz.
 t = E.time(0, 2.7); e = isa(t, 80, v(-1.6, 1.1, .9), w=.7); vis = v(-.80, .42, .10); c, U, N = in_hand(e, v(-1.70, 1.34, .92) + sway(t, .0035, 3, .35), vis + sway(t, .012, 8, .3)); o = c[0] + N[0] * .35
-E.shot(o, o - N[0], 35, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)}, (), R0, [brillo(.05)], to_fov=32.5, shake=.5, screens=[[0, "Telefono", "paz.png"]])
+E.shot(o, o - N[0], 35, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)}, (), R0, [brillo(.05)], to_fov=32.5, shake=.5, tiene={"Telefono": ("primera", "R")}, screens=[[0, "Telefono", "paz.png"]])
 E.cue(0, "hush", E.d["length"] + 3); E.cue(.25, "phone_buzz", -13); E.cue(.25, "vibrate", 200); E.cue(1.75, "step_concrete", -21, [-4.2, 0, 3.4], .85)
 
 # 2. No ve al que viene detrás.
 def walker(t, p0, p1, yaw): F = len(t); w = np.clip(t / t[-1], 0, 1); return {"Infectado": (mix(many(v(*p0), F), v(*p1), w), np.broadcast_to(qaxis((0, 1., 0), np.radians(yaw)), (F, 4)))}
 t = E.time(2.7, 5.0); down = ease(t, 1.5, 2.1); e = isa(t, 80, v(-1.6, 1.1, .9), start=5., w=.7, eyes_at=mix(many(v(-1.68, 1.24, .96), len(t)), v(-.6, 1.4, 1.0), down)); c, U, N = in_hand(e, v(-1.70, 1.24, .96) + sway(t, .004, 4, .4), v(-.75, .50, 0))
-E.shot((.15, 1.50, .55), (-2.35, 1.22, 1.28), 36, {"isabella": (e, her_face(t, [], (.8,), fear=.1 + .2 * down))}, {"Telefono": pose_of(c, U, N), **walker(t, (-4.15, 0, 2.62), (-3.05, 0, 1.92), 117)}, (), R0, [brillo(.18)], to_cam=(.02, 1.50, .60), to_fov=34, infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": .2}), screens=[[0, "Telefono", "paz.png"]])
+E.shot((.15, 1.50, .55), (-2.35, 1.22, 1.28), 36, {"isabella": (e, her_face(t, [], (.8,), fear=.1 + .2 * down))}, {"Telefono": pose_of(c, U, N), **walker(t, (-4.15, 0, 2.62), (-3.05, 0, 1.92), 117)}, (), R0, [brillo(.18)], to_cam=(.02, 1.50, .60), to_fov=34, infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": .2}), tiene={"Telefono": ("isabella", "R")}, screens=[[0, "Telefono", "paz.png"]])
 E.cue(2.95, "groan_far", -12, [-3.8, 1.5, 2.4]); E.cue(3.35, "step_concrete", -13, [-3.6, 0, 2.3], .85); E.cue(4.0, "step_concrete", -10, [-3.4, 0, 2.1], .8); E.cue(4.6, "groan_short", -5, [-3.1, 1.5, 1.9])
 
 # 3. Un disparo que no es de ella lo bota.
@@ -66,25 +66,25 @@ c, U, N = in_hand(e, c, N_, pole=mix(many(v(0, -1, 0) - lf * .6, F), many(-fw * 
 fall = np.clip((t - SHOT) / .75, 0, 1); b = v(-2.98, 0, 1.88); ax = unit(v(.25, 0, 1.)); push = np.clip((t - SHOT) / .5, 0, 1) ** .6
 near = np.where(t < SHOT, -.12 * (1 - t / SHOT), 0.)
 E.shot((.10, 1.35, .95), (-2.75, 1.08, 1.45), 46, {"isabella": (e, her_face(t, [], (SHOT + .05,), fear=.3 + .7 * hit, gasp=.8 * hit * (1 - ease(t, 1.2, 1.9)), shut=.8 * np.exp(-((t - SHOT - .1) / .12) ** 2)))}, {"Infectado": (b + near[:, None] * v(.89, 0, -.45) + push[:, None] * v(-.42, 0, .20), np.broadcast_to(qaxis((0, 1., 0), np.radians(117.)), (F, 4))), "Chorro": still((-3.42, 1.48, 2.15), F), "Telefono": pose_of(c, U, N)}, (), R0, [light((.2, 1.7, .1), NEU, 1.0, 4.5)], shake=1.2,
-       infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": 1.05}, then=dict(at=SHOT, clip="z/Death01", speed=1.6, brazos=[.45, .95], **{"from": .20})), screens=[[0, "Telefono", "paz.png"]], fades=[["Chorro", [[0, 0], [SHOT, 0], [SHOT + .03, 1], [SHOT + .26, 0]]]])
+       infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": 1.05}, then=dict(at=SHOT, clip="z/Death01", speed=1.6, brazos=[.45, .95], **{"from": .20})), screens=[[0, "Telefono", "paz.png"]], fades=[["Chorro", [[0, 0], [SHOT, 0], [SHOT + .03, 1], [SHOT + .26, 0]]]], tiene={"Telefono": ("isabella", "R")})
 E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + SHOT + .06, "hit_heavy", -3, [-2.9, 1.4, 1.8]); E.cue(5.0 + SHOT + .35, "hurt", -9, [-2.1, 1.5, 1.0], 1.25); E.cue(5.0 + SHOT + .68, "fall", -3, [-3.3, .1, 2.0])
 
 # 4. La linterna la encandila: un hombre armado avanza hacia ella.
 def aiming(p, target, w=1.0):
     F = len(p.t); h = p.P[:, A.head]; f = unit(target - h); d = unit(np.cross(f, UP)); O = p.P[:, A.arm["R"][0]] + f * .30 + v(0, .045, 0) - d * .045
     hold(p, A, "R", O - f * .055 + v(0, -.045, 0), f * .75 + v(0, .05, 0) - d * .2, -d, d * .9 + v(0, -.8, 0), w, 58, .016, (28, 30, 18))
-    hold(p, A, "L", O + f * .30 + v(0, -.020, 0), d * .9 + f * .35, v(0, 1, 0) + d * .2, v(0, -1, 0) - d * .5, w, 50, .022); return O, f
+    hold(p, A, "L", O + f * .30 + v(0, -.020, 0), d * .9 + f * .35, v(0, 1, 0) + d * .2, v(0, -1, 0) - d * .5, w, 50, .022); p.empuna = {"R": O - f * .055 + v(0, -.045, 0), "L": O + f * .30 + v(0, -.020, 0)}; return O, f
 EY = v(IS[0] + .06, 1.58, IS[1])
 t = E.time(7.0, 9.7); F = len(t); p = act(A, t, [("m_walk_bruised", 0., .62, None, True)], (1.45, .60), -94, False); p.look(A.neck, A.head, [], EY, .9, 0, max_head=1.); p.look(A.neck, A.head, A.eyes, EY, 0, 1); O, f = aiming(p, EY + sway(t, .03, 61, .7)); LF = O + f * .52 + v(0, -.015, 0)
 face(p, t, [(.35, 2.1, "¡Las manos! ¡Muéstreme las manos!")], jaw=.1, brow=-.4); e = isa(t, 98, v(1.6, 1.6, .6), start=8.); raise_ = ease(t, 1.5, 2.6); fw, lf = dir_(98); hc = e.P[:, ELLA.head]
 for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, hc + fw * .24 + lf * m * .27 + v(0, -.22, 0), lf * m * .8 + v(0, -1, 0) - fw * .2, raise_)
 E.shot((-2.78, 1.64, 1.38), (1.75, 1.30, .50), 34, {"salinas": (p, None), "isabella": (e, her_face(t, [], (.3,), fear=.8))}, {"Fusil": (O, along(f)), "Linterna": (LF, along(f)), "Brillo": (LF + f * .12, np.broadcast_to([1., 0, 0, 0], (F, 4)))}, (), .32,
-       [dict(en="Linterna", p=[0, 0, .10], d=[0, 0, 1], c=[1., .96, .86], e=9., r=9., ang=16., sombra=True)], shake=.9, to_fov=32)
+       [dict(en="Linterna", p=[0, 0, .10], d=[0, 0, 1], c=[1., .96, .86], e=9., r=9., ang=16., sombra=True)], shake=.9, to_fov=32, toca={("salinas", k): q for k, q in p.empuna.items()})
 E.say(7.25, 9.6, "Salinas: ¡Las manos! ¡Muéstreme las manos!"); E.cue(7.02, "click", -6, [1.6, 1.4, .6], .8)
 for k in range(5): E.cue(7.2 + k * .55, "step_concrete", -9 + k, [1.9 - k * .25, 0, .6], .92)
 
 # 5. Ella muestra las palmas y las da vuelta.
-t = E.time(9.7, 12.4); F = len(t); e = isa(t, 92, v(1.4, 1.60, .5), start=14.); fw, lf = dir_(92); hc = e.P[:, ELLA.head]; up_ = ease(t, -.6, .5); flip = ease(t, .65, 1.15) * (1 - ease(t, 1.75, 2.3))
+t = E.time(9.7, 12.4); F = len(t); e = isa(t, 92, v(1.4, 1.60, .5), start=14.); fw, lf = dir_(92); hc = e.P[:, ELLA.head]; up_ = ease(t, -.6, .5); flip = ease(t, .55, 1.35) * (1 - ease(t, 1.70, 2.5))
 for s, m in (("L", 1), ("R", -1)):
     hand(e, ELLA, s, hc + fw * .24 + lf * m * .27 + v(0, -.16, 0) - UP * (.10 * (1 - up_))[:, None] + sway(t, .004, 70 + m, 1.4), lf * m * .8 + v(0, -1, 0) - fw * .2)
     an = np.pi * flip * m; palm(e, ELLA, s, v(0, 1, 0) + lf * m * .18, fw * np.cos(an)[:, None] - lf * m * np.abs(np.sin(an))[:, None] + v(0, 0, 0)); curl(e, ELLA, s, 10 + 5 * noise(t, .8, 80), 4)
@@ -97,7 +97,7 @@ f_, l_ = dir_(-88); f0 = unit(tg - v(-.35, 1.62, .55)); O0 = p.P[:, A.arm["R"][0
 d_ = unit(np.cross(D, UP)); u_ = np.cross(d_, D)
 hold(p, A, "R", O - D * .055 - u_ * .045, D * .75 - u_ * .1 - d_ * .2, -d_, -l_ + v(0, -.6, 0) - f_ * .3, 1., 58, .016, (28, 30, 18)); hold(p, A, "L", O + D * .28 - u_ * .020, d_ * .9 + D * .35, u_ + d_ * .2, l_ + v(0, -.8, 0), 1., 50, .022)
 face(p, t, [(1.0, 2.2, "Perdone. Teniente Salinas, milicia de Buin.")], worry=.3 + .45 * low, brow=-.3 * (1 - low) + .05, lids=.30 * low, jaw=.10, blinks=(.75, 2.0, 3.2))
-E.shot((-1.38, 1.62, .86), (-.35, 1.60, .50), 37, {"salinas": (p, None)}, {"Fusil": (O, along(D))}, (), R0, [light((-1.2, 2.0, 1.4), CAL, 1.0, 3.2, solo=True)], to_fov=34, sin_sombra=True)
+E.shot((-1.38, 1.62, .86), (-.35, 1.60, .50), 37, {"salinas": (p, None)}, {"Fusil": (O, along(D))}, (), R0, [light((-1.2, 2.0, 1.4), CAL, 1.0, 3.2, solo=True)], to_fov=34, sin_sombra=True, toca={("salinas", "R"): O - D * .055 - u_ * .045, ("salinas", "L"): O + D * .28 - u_ * .020})
 E.say(13.3, 15.8, "Salinas: Perdone. Teniente Salinas, milicia de Buin."); E.cue(12.5, "weapon_equip", -10, [-.6, 1.2, .5], .9); E.cue(12.55, "click", -10, [-.6, 1.2, .5], .8)
 
 # 7. Saca la libreta. Busca a dos: ella baja la vista.
@@ -110,12 +110,12 @@ def writing(t, tip_of, gaze, eyes, w=.55, start=6.0, **k):
     for _ in range(3): hand(p, A, "R", p.P[:, A.arm["R"][2]] + (PT + v(0, .05, 0) - l_ * .02 - pinch(p)), -l_ * .8 + v(0, -1, 0))
     look(p, A, mix(many(PG[0], F), v(IS[0], 1.60, IS[1]), gaze), mix(many(PG[0], F), v(IS[0], 1.60, IS[1]), eyes), w + .35 * gaze, max_eye=.6, **k); qp = frame(many(across, F), many(ade, F)); lap = unit(pinch(p) - PT)
     return p, PG, nor, ade, {"Libreta": (PG, qp), "Hoja": (PG + nor * .0, qp), "Lapiz": (PT, pipe(lap)), "FusilEspalda": on_back(p, A)}
-spot = lambda px, py: (px / 1024 - .5) * .110, 
+def LIB(ob, quien="salinas"): return {(quien, "L"): ob["Libreta"][0], (quien, "R"): ob["Lapiz"][0]}
 def at_px(px, py): return lambda PG, ac, dn, nor: PG + ac * ((np.asarray(px) / 1024 - .5) * .110)[..., None] + dn * ((np.asarray(py) / 1400 - .5) * .152)[..., None] + nor * .0005
 t = E.time(15.9, 18.8); F = len(t); g = np.clip(1 - ease(t, 1.9, 2.3), 0, 1); p, PG, nor, ade, ob = writing(t, at_px(np.full(F, 150.) + 6 * noise(t, .7, 5), np.full(F, Y0 - 20.) + 6 * noise(t, .6, 6)), g * .55, g)
 face(p, t, [(.35, 1.9, "Busco a dos míos. Un cabo y un sargento.")], worry=.4, lids=.12, jaw=.08, blinks=(.6, 1.95)); hm = many(v(HM[0], 1.55, HM[1]), F); ab = ease(t, 2.1, 2.7)
 e = isa(t, 96, mix(hm, v(-1.3, .95, 1.6), ab * .6), start=20., eyes_at=mix(hm, v(-1.3, .85, 1.5), ab))
-E.shot((-1.45, 1.52, 2.95), (-1.52, 1.33, .85), 37, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.2,), fear=.2 * (1 - ab), cry=.4 * ab))}, ob, (), R0, [light((-1.5, 1.9, 2.3), CAL, 1.0, 4, solo=True)], to_cam=(-1.48, 1.50, 2.78), to_fov=36, pack=[.02, .03, 3])
+E.shot((-1.45, 1.52, 2.95), (-1.52, 1.33, .85), 37, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.2,), fear=.2 * (1 - ab), cry=.4 * ab))}, ob, (), R0, [light((-1.5, 1.9, 2.3), CAL, 1.0, 4, solo=True)], to_cam=(-1.48, 1.50, 2.78), to_fov=36, pack=[.02, .03, 3], toca=LIB(ob))
 E.say(16.1, 18.6, "Salinas: Busco a dos míos. Un cabo y un sargento."); E.cue(16.0, "page", -12, [-1.0, 1.3, .7])
 
 # 7b. Le cuesta decírselo: primero mira el suelo, y el segundo se lo dice a los ojos.
@@ -127,14 +127,14 @@ E.say(19.0, 22.05, "Isabella: «En la bodega hay uno de los suyos. Está mordido
 # 7c. Él se traga la noticia un segundo y vuelve a la lista.
 t = E.time(22.2, 25.0); F = len(t); g = np.clip(1 - ease(t, .55, 1.0) + ease(t, 1.15, 1.4), 0, 1); p, PG, nor, ade, ob = writing(t, at_px(np.full(F, 150.) + 3 * noise(t, .7, 5), np.full(F, Y0 - 20.) + 3 * noise(t, .6, 6)), g * .55, g)
 sw = np.exp(-((t - .8) / .22) ** 2); face(p, t, [(1.3, .9, "¿Su nombre?")], worry=.75 - .35 * ease(t, 1.0, 1.4), lids=.16 + .25 * ease(t, .4, .8) * (1 - ease(t, 1.0, 1.3)), jaw=.09 * (1 - sw), blinks=(.45, 1.1, 2.5))
-E.shot((-1.78, 1.58, 1.34), (HM[0] - .10, 1.53, HM[1] - .06), 32, {"salinas": (p, None)}, ob, (), R0, [light((-1.75, 2.0, 1.9), NEU, .30, 3, solo=True)], to_fov=30, shake=.25, sin_sombra=True)
+E.shot((-1.78, 1.58, 1.34), (HM[0] - .10, 1.53, HM[1] - .06), 32, {"salinas": (p, None)}, ob, (), R0, [light((-1.75, 2.0, 1.9), NEU, .30, 3, solo=True)], to_fov=30, shake=.25, sin_sombra=True, toca=LIB(ob))
 E.say(23.4, 24.85, "Salinas: ¿Su nombre?")
 
 # 8. El lápiz se detiene al oír el nombre; recién después escribe.
 t = E.time(25.0, 28.7); F = len(t); W0, W1 = 1.25, 3.05; u = np.clip((t - W0) / (W1 - W0), 0, 1); on = (t > W0) & (t < W1); k = u * 8; i = np.minimum(k.astype(int), 7); px = X0 + np.array(ends)[i] + (np.array(ends)[i + 1] - np.array(ends)[i]) * (k - i)
 px = np.where(t < W0, X0 + 4 + 5 * noise(t, 1.2, 7) * (t < .35), px + 5 * np.sin(k * 2 * np.pi * 1.5) * on); py = Y0 + 46 + on * 15 * np.sin(k * 2 * np.pi * 1.0) - 26 * ease(t, W1, W1 + .4); PXS = gauss(np.stack([px, py], -1), 1.2)
 p, PG, nor, ade, ob = writing(t, at_px(PXS[:, 0], PXS[:, 1]), 0 * t, 0 * t); del ob["FusilEspalda"]; pg = PG[0]
-E.shot(pg + nor * .27 + ade * .05, pg - l_ * .02, 38, {"escribe": (p, None)}, ob, (), R0, [light(pg + nor * .4 + l_ * .25, CAL, .26, 1.6)], up=ade, to_fov=33, shake=.25, screens=[[0, "Hoja", "libreta_0.png"]] + [[W0 + (W1 - W0) * (n - .35) / 8, "Hoja", f"libreta_{n}.png"] for n in range(1, 9)])
+E.shot(pg + nor * .27 + ade * .05, pg - l_ * .02, 38, {"escribe": (p, None)}, ob, (), R0, [light(pg + nor * .4 + l_ * .25, CAL, .26, 1.6)], up=ade, to_fov=33, shake=.25, tiene={"Lapiz": ("escribe", "R")}, toca=LIB(ob, "escribe"), screens=[[0, "Hoja", "libreta_0.png"]] + [[W0 + (W1 - W0) * (n - .35) / 8, "Hoja", f"libreta_{n}.png"] for n in range(1, 9)])
 E.say(25.1, 26.5, "Isabella: «Isabella.»"); E.say(27.15, 28.6, "Salinas: Una más."); E.cue(25.0 + W0, "pencil", -5); E.cue(25.0 + W0 + 1.0, "pencil", -6, None, 1.04)
 
 # 9. Ya en la vía, la guía con la linterna.
@@ -145,6 +145,6 @@ e = isa(t, 170, v(AV[0], .72, AV[1]), at=BZ, start=30.); f2, l2 = dir_(178)
 for s, m in (("L", 1), ("R", -1)): hand(e, ELLA, s, v(BZ[0], 1.14, -1.05) + l2 * m * .17, l2 * m * .9 + v(0, -1, .6)); palm(e, ELLA, s, f2 * .8 - l2 * m * .2, v(0, -1, 0)); curl(e, ELLA, s, 35, 15)
 sf, sl = dir_(-50)
 E.shot((-3.75, 1.95, -.55), (-.95, .73, -1.95), 45, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.5,), fear=.35))}, {"FusilEspalda": on_back(p, A), "Linterna": (LM + DL * .04, along(DL)), "BrilloChico": (LM + DL * .16, np.broadcast_to([1., 0, 0, 0], (F, 4)))}, (), R0,
-       [dict(en="Linterna", p=[0, 0, .10], d=[0, 0, 1], c=[1., .96, .86], e=9., r=11., ang=20., sombra=True), light((-2.3, 1.7, -2.6), CAL, 1.1, 4., solo=True), light((-1.2, 1.2, -1.6), CAL, .5, 2.5, solo=True)], to_fov=42, pack=[.05, .02, 14])
+       [dict(en="Linterna", p=[0, 0, .10], d=[0, 0, 1], c=[1., .96, .86], e=9., r=11., ang=20., sombra=True), light((-2.3, 1.7, -2.6), CAL, 1.1, 4., solo=True), light((-1.2, 1.2, -1.6), CAL, .5, 2.5, solo=True)], to_fov=42, pack=[.05, .02, 14], tiene={}, toca={("salinas", "L"): LM, **{("isabella", s): v(BZ[0], 1.10, -1.05) + l2 * m * .17 + f2 * .08 for s, m in (("L", 1), ("R", -1))}})
 E.say(28.85, 31.3, "Salinas: Yo bajo por la vía. Usted salga por la reja."); E.cue(28.75, "step_gravel", -6, [-.8, -1, -2.6]); E.cue(30.6, "step_gravel", -8, [-.6, -1, -2.6])
 E.write()
