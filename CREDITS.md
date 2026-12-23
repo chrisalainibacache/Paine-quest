@@ -77,6 +77,12 @@ Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.p
 **4 Atmospheric ghostly loops**, **Fireplace Sound loop**, **Ambient Bird Sounds**, **Sea and river wave sounds**,
 **Ghostly Humming**, **Static**.
 
+## Skull, el perseguidor del capítulo 2
+- Diseño y láminas de referencia: Christopher (Doc Games), autor y titular de los derechos.
+- Cuerpo base: **MakeHuman**, exportación CC0 1.0. Escultura, ropa, gancho, cadena y pintura hechas para el juego.
+- Movimientos: **Carnegie Mellon University Motion Capture Database** (http://mocap.cs.cmu.edu), uso libre, también comercial. «The data used in this project was obtained from
+  mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.» Detalle en `assets/characters/maquinista/LICENSE.txt`.
+
 ## Texturas y fondos
 - **ambientCG**, CC0 — https://ambientcg.com
 - Los fondos de las salas son imágenes renderizadas con Godot a partir de modelos y texturas CC0.

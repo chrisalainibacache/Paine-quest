@@ -208,6 +208,7 @@ func _physics_process(delta: float) -> void:
     _hurt = maxf(_hurt - data.damage_decay * delta, 0.0)
     look.heat = move_toward(look.heat, clampf(speed / data.run_speed, 0.3, 1.0), delta)
     look.pose.gaze = player.global_position + Vector3.UP * 1.4 if phase in [Phase.SCAN, Phase.HUNT, Phase.RECOVER, Phase.WARN] else Vector3.INF
+    look.pose.stride = speed if phase in [Phase.STRIKE, Phase.WARN, Phase.RECOVER, Phase.KNEEL, Phase.STUNNED] else 0.0
     match phase:
         Phase.ENTER: _tick_enter(delta)
         Phase.DROP: _tick_drop(delta)

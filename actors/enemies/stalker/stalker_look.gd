@@ -49,7 +49,7 @@ func _ready() -> void:
     anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
     for clip: String in LOOPS:
         anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-    pose = POSE.new().setup(skeleton)
+    pose = POSE.new().setup(skeleton, anim)
     skeleton.add_child(pose)
     for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
         mesh.extra_cull_margin = 1.5
