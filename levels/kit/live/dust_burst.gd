@@ -26,14 +26,13 @@ func build(radius: float) -> void:
         puff.mesh = QuadMesh.new()
         var smoke := StandardMaterial3D.new()
         smoke.albedo_texture = texture
-        smoke.albedo_color = Color(0.46, 0.41, 0.37)
+        smoke.albedo_color = Color(0.66, 0.59, 0.53)
         smoke.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
         smoke.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
         smoke.billboard_keep_scale = true
         smoke.roughness = 1.0
         smoke.metallic_specular = 0.0
         smoke.cull_mode = BaseMaterial3D.CULL_DISABLED
-        smoke.uv1_offset = Vector3(random.randf(), 0.0, 0.0) * 0.0
         puff.material_override = smoke
         puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(puff)

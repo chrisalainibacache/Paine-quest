@@ -24,7 +24,7 @@ LLEVA = {"Fierro": ("isabella", "R")}; LLEVA_C = {"Fierro": ("cerca", "R")}
 W = .6004; CIC = 2.5; PISA = (.04, 1.249)   # su andar lento (clip acechar): metros por segundo, lo que dura el ciclo y cuándo apoya cada pie
 RUGE = 2.65   # segundo del clip gritar en que suelta el rugido
 CAE, DEPIE = .80, 3.70   # segundos del clip caer: toca el suelo, ya está de pie
-LOMO, FILA = 2.96, -2.75   # alto y fila por donde anda sobre el coche volcado
+LOMO, FILA = 2.98, -2.45   # alto y fila por donde anda sobre el coche volcado
 
 
 def isa(t, yaw, gaze, clip="f_idle_nervous_01", start=2., at=IS, **k): return look(act(ELLA, t, [(clip, start, .7, None, True)], at, yaw), ELLA, gaze, **k)
@@ -45,21 +45,21 @@ def abajo(p, t, yaw):
 t = E.time(0, 3.2); F = len(t); yaw = -90; f, l = dir_(yaw); b = ease(t, 1.2, 2.0); sube = v(IS[0], 1.20, IS[1]) + f * .33 - l * .08
 p = isa(t, yaw, mix(many(sube + f * .1, F), PUERTA, b), start=1.); G = fierro(p, mix(many(sube, F), v(IS[0], 1.14, IS[1]) + f * .29 - l * .10, b) + sway(t, .004, 3), mix(many(l * .72 + UP * .66 + f * .10, F), l * .50 + UP * .80 + f * .22, b), f * .5 + l * .8)
 E.shot((-5.55, 1.42, .72), (-2.2, 1.56, 1.22), 44, {"isabella": (p, her_face(t, [], (.9, 2.4), firm=.35))}, {"Fierro": G}, tiene=LLEVA, show=(), room=1.0,
-       lights=[light((-4.6, 2.2, .3), LUN, .8, 3.6, solo=True), light((-2.2, 1.8, .2), FUE, .5, 3., solo=True), light((8.3, 4.6, -1.2), FUE, 1.6, 4.5, solo=True)], to_cam=(-5.3, 1.42, .76), bestia=skull("acechar", [[0, 8.9, LOMO, FILA, -90], [3.2, 8.9 - 3.2 * W, LOMO, FILA, -90, 1]], brasa=[[0, .5], [2.0, 2.6]]))
+       lights=[light((-4.6, 2.2, .3), LUN, .8, 3.6, solo=True), light((-2.2, 1.8, .2), FUE, .5, 3., solo=True), light((8.3, 4.6, -1.2), FUE, 1.6, 4.5, solo=True)], to_cam=(-5.3, 1.42, .76), bestia=skull("acechar", [[0, 8.4, LOMO, -1.55, -90], [3.2, 8.4 - 3.2 * W, LOMO, -1.55, -90, 1]], brasa=[[0, .5], [2.0, 2.6]]))
 
 # 2. Arriba: el gancho raya la lata del coche y saca chispas.
-t = E.time(3.2, 5.6); F = len(t); x0 = 7.75; RO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skull_roce.json"))); TT = np.arange(len(RO["p"])) * .1; r = np.random.RandomState(4); O2 = {}   # skull_roce.gd: el brazo sigue una línea del lomo
+t = E.time(3.2, 5.6); F = len(t); x0 = 6.45; RO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skull_roce.json"))); TT = np.arange(len(RO["p"])) * .1; r = np.random.RandomState(4); O2 = {}   # skull_roce.gd: el brazo sigue una línea del lomo
 TRONCO = {"spine_01": [[0, 27, 0, -16]], "spine_02": [[0, 22, 0, -16]], "head": [[0, -34, 0, 20]]}
 ROCE = {b_: [[round(k * .1, 2)] + [float(a) for a in g[q:q + 3]] + [1, 1] for k, g in enumerate(RO["g"])] for b_, q in (("upperarm_l", 0), ("lowerarm_l", 3))}
-P_ = np.array(RO["p"]); PUN = lambda s: np.stack([np.interp(s, TT, P_[:, i]) if i else np.where(s < 0, P_[0, 0] - s * W, np.interp(s, TT, P_[:, 0])) for i in range(3)], -1); TOPE = 2.905; C2 = v(5.0, 3.35, -.95)
+P_ = np.array(RO["p"]); PUN = lambda s: np.stack([np.interp(s, TT, P_[:, i]) if i else np.where(s < 0, P_[0, 0] - s * W, np.interp(s, TT, P_[:, 0])) for i in range(3)], -1); TOPE = 2.905; C2 = v(3.6, 3.24, -.85)
 for i in range(N):   # cada chispa sale del roce, cae y se renueva
     vida = .16 + r.rand() * .34; fase = r.rand(); k = np.floor(t / vida + fase); s_ = (t / vida + fase - k) * vida; rr = np.array([np.random.RandomState(int(a) * 31 + i).rand(4) for a in k]); fu = 1.2 + 3.0 * rr[:, 3] ** 2
     vel = np.stack([(.75 * rr[:, 0] + .10) * fu, (.25 + .75 * rr[:, 1]) * fu, (.9 * rr[:, 2] - .35) * fu], -1); c = PUN(t - s_); c[:, 1] = TOPE + .012; c = c + vel * s_[:, None] - UP * (4.9 * s_ ** 2)[:, None]; d = unit(vel - UP * (9.8 * s_)[:, None]); n = unit(C2 - c); n = unit(n - d * (n * d).sum(-1, keepdims=True)); O2["Chispa%d" % i] = (c, frame(d, np.cross(n, d)))
 for i in range(M):   # la raya que va quedando: antes de que empiece el plano ya venía rayando
     s0 = -1.05 + i * .117; a, b = PUN(np.array([s0])), PUN(np.array([s0 + .117])); m = ((a + b) / 2)[0]; m[1] = TOPE + .004; d = unit((a - b)[0] * v(1, 0, 1) + v(1e-4, 0, 0)); O2["Raya%d" % i] = (np.where((t > s0 + .06)[:, None], m, v(0, -3, 0)), np.repeat(frame(-d[None], np.cross(UP, -d)[None]), F, 0))
 c = PUN(t); q = PUN(t - .05); d = unit((c - q) * v(1, 0, 1) - v(1e-4, 0, 0)); c[:, 1] = TOPE + .008; O2["Estela"] = (c - d * .20, frame(d, np.cross(np.broadcast_to(UP, d.shape), d))); n = unit(C2 - c); O2["Fogon"] = (c + n * .05 + sway(t, .006, 3, 14), frame(unit(np.cross(np.broadcast_to(UP, n.shape), n)), unit(np.cross(n, np.cross(np.broadcast_to(UP, n.shape), n)))))
-E.shot((5.15, 3.28, -.72), (7.35, 3.30, -2.05), 42, None, O2, (), 1.0, [light((5.2, 4.6, -.6), LUN, 1.8, 5.), light((8.0, 3.9, -.9), FUE, 2.2, 4.), light((7.4, 3.05, -1.55), (1., .62, .28), 1.2, 1.5, curva=[[k * .05, .5 + 1.6 * r.rand()] for k in range(50)])],
-       to_cam=(4.55, 3.26, -.70), to_aim=(6.35, 3.34, -2.05), bestia=skull("acechar", [[0, x0, LOMO, FILA, -90], [2.4, x0 - 2.4 * W, LOMO, FILA, -90, 1]], .5, giros={**TRONCO, **ROCE}))
+E.shot((3.75, 3.24, -.85), (6.05, 3.34, -1.90), 44, None, O2, (), 1.0, [light((4.0, 4.6, -.6), LUN, 2.4, 5.), light((6.9, 3.9, -.9), FUE, 2.4, 4.), light((5.9, 3.05, -1.35), (1., .62, .28), 1.2, 1.5, curva=[[k * .05, .5 + 1.6 * r.rand()] for k in range(50)])],
+       to_cam=(3.35, 3.24, -.85), to_aim=(5.10, 3.36, -1.90), bestia=skull("acechar", [[0, x0, LOMO, FILA, -90], [2.4, x0 - 2.4 * W, LOMO, FILA, -90, 1]], .5, giros={**TRONCO, **ROCE}))
 
 # 3. Lo oye arriba. Se da vuelta y levanta la vista.
 t = E.time(5.6, 7.7); F = len(t); e, y3 = girar(ELLA, t, [("f_idle_nervous_01", 6., .7, None, True)], IS, -90, -185, .75, 1.95); look(e, ELLA, rumbo_a(t, -81, -268, .45, 1.60, -.1, 1.75), max_head=1.15); G = abajo(e, t, y3)
@@ -67,21 +67,21 @@ E.shot((-2.30, 1.57, .42), (-3.4, 1.55, 1.34), 35, {"cerca": (e, her_face(t, [],
        lights=[light((-3.6, 2.0, .1), LUN, .8, 3.2, solo=True), light((-1.6, 1.7, 1.2), FUE, .9, 3.6, solo=True)], to_fov=31)
 
 # 4. Le cae al frente desde el coche: abre los brazos en el aire y se agacha con el golpe. La cámara se le va encima mientras cae.
-t = E.time(7.7, 9.6); F = len(t); y0 = v(5.75, LOMO, -1.55); ty = np.linspace(0, CAE, 11); vy = (.1 - LOMO + 4.9 * CAE ** 2) / CAE   # caída libre de verdad: 2,9 m en 0,8 s
-SALTO = [[a_, y0[0] + (SK[0] - y0[0]) * a_ / CAE, LOMO + vy * a_ - 4.9 * a_ ** 2, y0[2] + (SK[1] - y0[2]) * a_ / CAE, -90 + 38 * (1 - a_ / CAE) ** 2, 1] for a_ in ty] + [[9, SK[0], .1, SK[1], -90, 1]]
+t = E.time(7.7, 9.6); F = len(t); y0 = v(5.15, LOMO, -1.60); ty = np.linspace(0, CAE, 11); vy = (.1 - LOMO + 4.9 * CAE ** 2) / CAE   # caída libre de verdad: 2,9 m en 0,8 s
+SALTO = [[a_, y0[0] + (SK[0] - y0[0]) * a_ / CAE, LOMO + vy * a_ - 4.9 * a_ ** 2, y0[2] + (SK[1] - y0[2]) * a_ / CAE, -90 + 48 * (1 - a_ / CAE) ** 2, 1] for a_ in ty] + [[9, SK[0], .1, SK[1], -90, 1]]
 mira = np.stack([np.interp(t, [r_[0] for r_ in SALTO], [r_[k_] for r_ in SALTO]) for k_ in (1, 2, 3)], -1) + UP * mix(many(v(0, 1.9, 0), F), many(v(0, 1.35, 0), F), ease(t, .7, 1.1))[:, 1:2]
 e = isa(t, 90, mira, start=9.); lean(e, ELLA, -7 * ease(t, .72, .95) + 3 * ease(t, 1.1, 1.8)); G = abajo(e, t, 90)
-E.shot((-6.05, 2.55, 2.05), (2.6, 2.35, .20), 46, {"isabella": (e, her_face(t, fear=.9))}, {"Fierro": G}, tiene=LLEVA, show=("Polvo",), room=1.0, polvo={"Polvo": CAE}, lights=[light((6.9, 2.6, .2), FUE, 4.0, 6.), light((3.0, 3.4, 1.8), LUN, 3.0, 6.), light((-2.8, 2.1, .3), FUE, .5, 3., solo=True)],
-       to_cam=(-4.55, 1.95, 1.98), to_aim=(4.5, 1.05, .70), to_fov=30, bestia=skull("caer", SALTO, lazo=False))
+E.shot((-5.85, 2.02, .62), (2.4, 2.45, .30), 46, {"isabella": (e, her_face(t, fear=.9))}, {"Fierro": G}, tiene=LLEVA, show=("Polvo",), room=1.0, polvo={"Polvo": CAE}, lights=[light((6.9, 2.6, .2), FUE, 4.5, 6.), light((2.6, 2.6, 1.5), LUN, 5.0, 6.), light((3.4, 1.0, .1), FUE, 1.4, 4.), light((-2.8, 2.1, .3), FUE, .5, 3., solo=True)],
+       to_cam=(-5.05, 1.86, .78), to_aim=(4.35, 1.02, .86), to_fov=25, bestia=skull("caer", SALTO, lazo=False))
 
 # 5. Abajo, entre el polvo: se queda un momento agachado y se endereza de a poco, primero las piernas y al final la cara.
 E.time(9.6, 12.1)
-E.shot((2.35, .52, 1.72), (4.75, .95, .72), 47, None, None, ("Polvo",), 1.0, [light((2.8, 2.9, 1.9), LUN, 2.4, 5.), light((6.7, 2.2, .1), FUE, 3.8, 5.5), light((3.3, .8, -.5), FUE, .8, 4.)], to_cam=(2.20, .56, 1.62), to_aim=(4.75, 1.45, .74), polvo={"Polvo": -.80}, shake=.6,
+E.shot((1.70, .62, 1.62), (4.75, 1.12, .72), 50, None, None, ("Polvo",), 1.0, [light((2.8, 2.9, 1.9), LUN, 2.4, 5.), light((6.7, 2.2, .1), FUE, 3.8, 5.5), light((3.3, .8, -.5), FUE, .8, 4.)], to_cam=(1.55, .74, 1.50), to_aim=(4.75, 1.48, .74), polvo={"Polvo": -.80}, shake=.6,
        bestia=skull("caer", [[0, SK[0], .1, SK[1], -90]], 1.40, lazo=False, brasa=[[0, .8], [2.5, 1.2]]))
 
 # 5b. De frente: abre los brazos despacio, se echa atrás y ruge. No avanza.
 E.time(12.1, 16.3); D5 = .55; g5 = RUGE - D5
-E.shot((1.45, .60, 1.02), (4.72, 1.42, .75), 50, None, None, ("Polvo",), 1.0, [light((2.6, 3.1, 1.7), LUN, 2.4, 6.), light((6.8, 2.6, .2), FUE, 3.6, 5.5), light((2.8, .9, -.3), FUE, .9, 4.5)], to_cam=(1.95, .64, .98), to_fov=46, shake=.8, polvo={"Polvo": -3.3},
+E.shot((1.05, .92, 1.00), (4.72, 1.60, .76), 52, None, None, ("Polvo",), 1.0, [light((2.6, 3.1, 1.7), LUN, 2.4, 6.), light((6.8, 2.6, .2), FUE, 3.6, 5.5), light((2.8, .9, -.3), FUE, .9, 4.5)], to_cam=(1.60, .96, .97), to_aim=(4.72, 1.50, .76), to_fov=49, shake=.8, polvo={"Polvo": -3.3},
        bestia=skull("gritar", [[0, SK[0], .1, SK[1], -90]], D5, lazo=False, brasa=[[0, 1.2], [g5 - .5, 1.2], [g5 + .1, 2.8], [4.2, 2.2]]))
 
 # 6. Ella: el susto, y los ojos se van a la puerta.
@@ -106,8 +106,8 @@ def pisadas(desde, hasta, d, db, x, z=1.):
             if 0 <= k < hasta - desde: E.cue(desde + k, "heavy_step", db, [x - k * W, 0, z], .78); E.cue(desde + k + .02, "jolt", .10 if db > -7 else .04)
 E.cue(.25, "cloth_move", -14, [-3.4, 1.2, 1.3], 1.05); E.cue(2.3, "creature_breath", -16, [7.5, 4.4, -2.], .8); pisadas(0, 3.2, 0., -14, 8.9, -2.)
 for q in PISA: E.cue(q + .02, "impact_metal", -18, [8.2, 2.9, -2.], .5); E.cue(q + CIC + .02, "impact_metal", -16, [7., 2.9, -2.], .5) if q + CIC < 3.2 else None
-for k in range(4): E.cue(3.25 + k * .58, "impact_metal", -9 + k, [7.7 - k * .35, 2.9, -1.7], .62 + .05 * (k % 2))
-E.cue(3.3, "gate_chain", -12, [7.2, 3.9, -2.], .8); pisadas(3.2, 5.6, .5, -8, 7.75, -2.); E.cue(5.65, "impact_metal", -5, [6.1, 2.9, -1.7], .55)
+for k in range(4): E.cue(3.25 + k * .58, "impact_metal", -9 + k, [6.4 - k * .35, 2.9, -1.7], .62 + .05 * (k % 2))
+E.cue(3.3, "gate_chain", -12, [7.2, 3.9, -2.], .8); pisadas(3.2, 5.6, .5, -8, 6.45, -2.); E.cue(5.65, "impact_metal", -5, [5., 2.9, -1.7], .55)
 E.cue(6.95, "breath_low", -10, [-3.4, 1.5, 1.3], 1.25); E.cue(7.70, "impact_metal", -4, [5.7, 2.9, -1.6], .48); E.cue(7.85, "gate_chain", -8, [5.2, 2.5, 0], .8)
 s_ = 7.7 + CAE; E.cue(s_, "impact_metal", 1, [4.8, 0, .8], .40); E.cue(s_, "heavy_step", 5, [4.8, 0, .8], .58); E.cue(s_ + .02, "fall", 3, [4.8, 0, .8], .62); E.cue(s_ + .01, "jolt", 1.); E.cue(s_ + .25, "step_gravel", -4, [4.2, 0, 1.4], .7); E.cue(s_ + .55, "step_gravel", -8, [5.3, 0, 1.6], .85)
 E.cue(10.1, "creature_breath", -6, [4.6, 1.3, .8], .66); E.cue(11.2, "gate_chain", -11, [4.8, 1., 1.6], .75); E.cue(12.6, "creature_breath", -4, [4.6, 2.2, .8], .62); E.cue(13.4, "hush", 3.4); E.cue(12.1 + g5 - .08, "creature_roar_far", 4, [4.4, 2.2, .8], 1.0); E.cue(12.1 + g5 + .05, "jolt", .9); E.cue(16.4, "breath_low", -8, [-3.4, 1.5, 1.3], 1.3)
