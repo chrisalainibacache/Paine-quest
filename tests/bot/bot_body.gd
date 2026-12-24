@@ -142,9 +142,10 @@ func wait_free(seconds: float = 45.0) -> bool:
     return false
 
 
+## En el suelo tras un golpe de Skull tampoco: contaba ese rato como «trabada contra algo» y, al pararse, sacaba la pistola en vez de arrancar.
 func is_free() -> bool:
     var isabella := player()
-    return isabella != null and room() != null and isabella.is_alive() and not isabella.controls_locked and not SceneLoader.is_busy() \
+    return isabella != null and room() != null and isabella.is_alive() and not isabella.is_down() and not isabella.controls_locked and not SceneLoader.is_busy() \
             and not Dialogue.is_open() and not isabella.interaction.busy and not tree.paused and main().loader.fade.color.a < 0.3
 
 
@@ -223,7 +224,7 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
         to.y = 0.0
         if EVADE.is_chased():
             if left % 18 == 0:
-                _nav.fear(EVADE.stalker().global_position, EVADE.BERTH if not EVADE.stalker().is_out() else 1.2)
+                _nav.fear(EVADE.stalker().global_position, EVADE.berth())
                 points = _nav.path(at, goal)
                 next = 0
             to = evade.adjust(at, to, _nav.free_run)

@@ -215,8 +215,9 @@ func _refresh() -> void:
         _active = best
         return
     if best == _active:
-        if not camera.current:
+        if not camera.current:   # venía de una vista prestada (stalker_lens.gd): el stick tiene que volver con ella
             camera.make_current()
+            camera_changed.emit(camera)
         return
     _active = best
     camera.make_current()

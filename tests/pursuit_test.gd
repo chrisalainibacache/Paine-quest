@@ -520,6 +520,22 @@ func _never_hides_her() -> void:
     skull.global_position = main.room.to_global(Vector3(fixed.global_position.x - 4.2, 0.0, 1.9))
     await _until(func() -> bool: return root.get_camera_3d() == main.room.get_active_camera(), 3.0)
     _check(root.get_camera_3d() == main.room.get_active_camera(), "Patio: cuando se aparta vuelve la cámara de la sala")
+    await _stick_follows_view()
+
+
+## El stick va con la cámara que se está viendo, también si ella cruza de zona justo cuando él se aparta (la sala ponía su cámara sin avisar).
+func _stick_follows_view() -> void:
+    var fixed: Camera3D = main.room.get_active_camera()
+    skull.global_position = main.room.to_global(Vector3(fixed.global_position.x - 1.2, 0.0, 1.3))
+    _check(await _until(func() -> bool: return root.get_camera_3d() != main.room.get_active_camera(), 3.0), "Patio: vuelve a taparla y la vista cambia")
+    await _seconds(1.5)
+    skull.global_position = main.room.to_global(Vector3(fixed.global_position.x - 4.2, 0.0, 1.9))
+    main.room._on_zone_entered(main.room._active)
+    var wrong := 0
+    for i in 60:
+        await _frames(1)
+        wrong += int(not is_instance_valid(player._camera) or player._camera != root.get_camera_3d())
+    _check(wrong <= 1, "Patio: el stick queda con la cámara que se ve (%d cuadros con otra)" % wrong)
 
 
 func _budget() -> void:

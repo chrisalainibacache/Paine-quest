@@ -24,6 +24,12 @@ static func stalker() -> Stalker:
     return null
 
 
+## A qué distancia pasarle: recién pegó, está en el suelo o aturdido = no puede hacer nada, y una persona aprovecha y pasa por el lado.
+static func berth() -> float:
+    var skull := stalker()
+    return 1.2 if skull.is_out() or skull.phase == Stalker.Phase.RECOVER else BERTH
+
+
 static func is_chased() -> bool:
     return stalker() != null and stalker().phase != Stalker.Phase.GRAB
 
