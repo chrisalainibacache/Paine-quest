@@ -112,8 +112,9 @@ func is_out() -> bool:
     return phase == Phase.KNEEL or phase == Phase.STUNNED
 
 
+## El pecho donde está de verdad (de rodillas queda más abajo): hacia ahí van el arma y la cara de ella.
 func get_aim_point() -> Vector3:
-    return global_position + Vector3.UP * 1.65
+    return Vector3(global_position.x, look.bone_transform("spine_03").origin.y, global_position.z)
 
 
 func facing() -> Vector3:

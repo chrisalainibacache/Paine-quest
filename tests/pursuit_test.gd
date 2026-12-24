@@ -257,6 +257,8 @@ func _what_stops_him() -> void:
     var at := skull.global_position
     await _seconds(3.0)
     _check(skull.phase == Stalker.Phase.KNEEL and skull.global_position.distance_to(at) < 0.05, "De rodillas se queda en el lugar")
+    var chest := skull.get_aim_point().y - skull.global_position.y
+    _check(chest > 0.5 and chest < 1.45, "De rodillas, el arma lo sigue más abajo (%.2f m)" % chest)
     skull.take_hit(50, player.global_position, skull.global_position, 1.0)
     await _until(func() -> bool: return skull.phase != Stalker.Phase.KNEEL, 6.0)
     _check(skull.is_alive() and skull.phase != Stalker.Phase.KNEEL, "Se para solo: no muere aunque le sigan disparando")
