@@ -69,7 +69,8 @@ k.pickup("Ammo", (2.3, 0.49, 3.3), "ammo_9mm", 10, rot=(0, 2.6, 0))
 k.interact("Typewriter", "typewriter", (5.0, 0.8, 4.55), reach="1.4", with_table="true", rotation=v3((0, math.pi, 0)))
 # La salida es la reja de la rampa: un candado; la llave está en la bodega (el único cerrojo con llave del capítulo).
 # «Las manos»: el teniente Salinas la encuentra después del segundo mensaje de Paz. Si llega a la reja sin haberlo visto, la escena parte ahí mismo.
-k.live_cue("SceneManos", "manos", requires=("beat:paz_2",), delay=1.0)
+k.live_cue("SceneManos", "manos", requires=("beat:paz_2",), delay=1.0, reveals=("Enemies/ShotLaborer",))   # el que bota Salinas queda tendido
+k.infected("ShotLaborer", (-3.4, 0.05, 2.08), yaw=math.radians(117), state="corpse", kind="infected_laborer")
 k.interact("TrackExit", "chapter_exit", (5.0, 0, -0.75), reach="1.4", chapter="1", scene='NodePath("../SceneManos")',
            key_item=k.s.res(ITEM("gate_key"), "Resource"), lock_id='"gate_south"',
            locked_text='"La reja de la rampa. Cadena nueva, candado nuevo.\\nRaúl la cerró hoy. Para que no subieran."',

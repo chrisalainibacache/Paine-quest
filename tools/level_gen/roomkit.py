@@ -563,7 +563,7 @@ class Kit:
         self.group("Interactables")
         add_encounter(self.s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra)
 
-    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True):
+    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True, reveals=(), hides=()):
         """Escena hecha de planos que parte sola (levels/kit/live/live_cue.gd). `area`: (x0, z0, x1, z1) donde tiene que estar Isabella."""
         arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
         p = {"script": self.s.res("res://levels/kit/live/live_cue.gd", "Script"), "id": '"%s"' % cue_id}
@@ -576,6 +576,8 @@ class Kit:
         if delay != 0.6: p["delay"] = fmt(float(delay))
         if by_hand: p["by_hand"] = "true"
         if not needs_calm: p["needs_calm"] = "false"
+        for key, nodes in (("reveals", reveals), ("hides", hides)):   # rutas desde la sala
+            if nodes: p[key] = "Array[NodePath]([%s])" % ", ".join('NodePath("../../%s")' % n for n in nodes)
         self.group("Interactables")
         self.s.node(name, "Node3D", "Interactables", **p)
 

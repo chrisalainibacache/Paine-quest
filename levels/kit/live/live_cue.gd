@@ -34,6 +34,10 @@ static var enabled := true
 ## Con infectados vivos en la sala no parte (falso = no importa: la escena los esconde y los congela).
 @export var needs_calm := true
 
+## Lo que queda en la sala después de la escena (el infectado que cayó) y antes no está. `hides`: lo contrario.
+@export var reveals: Array[NodePath] = []
+@export var hides: Array[NodePath] = []
+
 var scene: Node3D
 var _poll := 0.0
 var _ready_for := 0.0
@@ -44,6 +48,7 @@ func _ready() -> void:
         once_flag = "cinematic:" + id
     if was_seen() or by_hand:
         set_process(false)
+    _change_room()
     if not was_seen() and enabled:
         REEL.preload_async(id)
 
@@ -117,10 +122,18 @@ func play() -> bool:
         for flag in sets_flags:
             GameState.set_flag(flag)
         GameState.set_flag(once_flag)
+        _change_room()
     elif not by_hand:
         set_process(true)
     finished.emit(completed)
     return completed
+
+
+func _change_room() -> void:
+    for path in reveals:
+        (get_node(path) as Node3D).visible = was_seen()
+    for path in hides:
+        (get_node(path) as Node3D).visible = not was_seen()
 
 
 func _room() -> Node:
