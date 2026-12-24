@@ -15,7 +15,9 @@ var _feared := {}
 
 ## Arma la grilla desde donde está Isabella. Falso si no cabe en ninguna celda cercana (quedó metida en algo).
 func build(room: Node3D, from: Vector3) -> bool:
-    reach = REACH.new(room.get_world_3d().direct_space_state, REACH.room_bounds(room), 1)
+    # Ella puede haber retrocedido más allá de la última cosa útil de la sala: el rectángulo también la incluye.
+    var bounds: Rect2 = REACH.room_bounds(room).expand(Vector2(from.x, from.z)).grow(0.5)
+    reach = REACH.new(room.get_world_3d().direct_space_state, bounds, 1)
     var started: bool = reach.flood(from)
     for ring: float in [0.12, 0.25, 0.4]:
         for i in 8:

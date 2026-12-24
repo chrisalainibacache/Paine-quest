@@ -39,7 +39,7 @@ E.shot(o, o - N[0] - U[0] * .02, 41, {"primera": (e, None)}, {"Tabla": pose_of(c
 I2 = (1.63, 1.00); MK = v(1.42, 1.42, 1.345); fz = v(0, 0, 1.); lx = v(1., 0, 0)
 def apoya(t, at, w):
     """la derecha abierta sobre el fierro, dedos hacia arriba."""
-    e = isa(t, I2, 2, at, start=5.); g = many(MK - UP * .085 + v(0, 0, -.030), len(t)); lejos = v(1.36, 1.10, 1.06); hand(e, ELLA, "R", mix(many(lejos, len(t)), g, w), -lx * .8 - UP * .9); palm(e, ELLA, "R", unit(UP * 1. + lx * .06 + fz * (.25 * (1 - w) - .16 * w)[:, None]), unit(fz + UP * .16)); curl(e, ELLA, "R", 5 + 16 * (1 - w), 4, spread=1.5); return e
+    e = isa(t, I2, 2, at, start=5.); g = many(MK - UP * .085 + v(0, 0, -.030), len(t)); lejos = v(1.36, 1.14, 1.27); hand(e, ELLA, "R", mix(many(lejos, len(t)), g, w), -lx * .8 - UP * .9); palm(e, ELLA, "R", unit(UP * 1. + lx * .06 + fz * (.25 * (1 - w) - .16 * w)[:, None]), unit(fz + UP * .16)); curl(e, ELLA, "R", 5 + 16 * (1 - w), 4, spread=1.5); return e
 t = E.time(4.4, 6.6); F = len(t); w = ease(t, .55, 1.35); e = apoya(t, MK, w)
 E.shot((.90, 1.50, .70), (1.45, 1.41, 1.34), 40, {"isabella": (e, None)}, None, (), R0, [light((2.1, 1.15, 1.0), LUN, .75, 1.8), light((.8, 1.75, .8), FAR, .45, 2.2)], to_cam=(.98, 1.49, .78), to_fov=36, toca={("isabella", "R"): MK})
 # la marca se dibuja con sus propios dedos: por eso calza

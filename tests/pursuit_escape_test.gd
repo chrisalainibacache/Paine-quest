@@ -30,6 +30,7 @@ func _run() -> void:
     seed(int(OS.get_environment("SEMILLA")) if OS.has_environment("SEMILLA") else 77)
     SceneLoader.intros_enabled = false
     SceneLoader.cinematics_enabled = false
+    LiveCue.enabled = false   # una escena lo hace desaparecer: aquí se mide solo el escape
     SaveSystem.save_path = "user://test_pursuit_escape.json"
     var args := OS.get_cmdline_user_args()
     var games := int(args[0]) if args.size() > 0 else 6

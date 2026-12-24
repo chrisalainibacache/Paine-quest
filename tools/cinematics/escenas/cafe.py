@@ -1,6 +1,7 @@
 """Café (caseta de combustible). La única pausa del capítulo: Salinas comparte el termo del maquinista y habla de su hija. Ella le nombra Alameda y él
 demora en contestar. Uso: python3 tools/cinematics/escenas/cafe.py"""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import articulaciones as art
 from reel import *
 from PIL import Image
 
@@ -90,7 +91,7 @@ E.say(22.4, 24.9, "Salinas: Alameda… Sí. Vamos a ver.")
 t = E.time(25.0, 27.0); F = len(t); p = sal(t, CI, start=20., seed=30, lids=.1); descansa(p, "L"); descansa(p, "R"); e = isa(t, CS, start=20.); T1 = still(v(.06, .456, 2.98), F)
 E.shot((1.25, .46, -.95), (.22, .70, 2.40), 40, {"salinas": (p, None), "isabella": (e, her_face(t))}, {"Taza": T1, "Termo": still(MESA, F)}, (), R0, [LV, light((.4, 1.5, .3), CAL, .7, 3.0)], to_cam=(1.18, .46, -.80), to_fov=38, leo=[[1.30, 0, 1.05], -6])
 # la persona que sigue en la sala usa esta actuación, ida y vuelta
-t = np.arange(0, 6.0, 1 / FPS); p = sal(t, v(-1.0, 1.35, 1.4), start=2., seed=41, lids=.12); descansa(p, "L"); descansa(p, "R"); p.save(E.bin + "/salinas_quieto.bin", None); E.extra = ["salinas_quieto"]
+t = np.arange(0, 6.0, 1 / FPS); p = sal(t, v(-1.0, 1.35, 1.4), start=2., seed=41, lids=.12); descansa(p, "L"); descansa(p, "R"); [art.natural_arm(p, A, s_) for s_ in "LR"]; p.save(E.bin + "/salinas_quieto.bin", None); E.extra = ["salinas_quieto"]
 
 # Sonido: el fuego de afuera, el café, la lata. Sin música: es la única pausa.
 EL = [.8, 1.2, 2.9]; EI = [-.6, 1.4, 1.6]

@@ -91,6 +91,7 @@ func again_with_space(plan: Dictionary, left: Dictionary) -> void:
 
 ## Android cierra la app en segundo plano y el jugador la vuelve a abrir: tiene que estar todo igual.
 func close_and_reopen(when: String) -> void:
+    await body.seconds(1.0)   # si una escena está por partir, que parta antes: la escena sí la mueve
     if not await body.wait_free():
         return
     GameState.room_path = body.room().scene_file_path

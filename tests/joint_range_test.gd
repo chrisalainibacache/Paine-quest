@@ -8,7 +8,8 @@ const BODIES := {
     "vieja": "res://assets/characters/vieja/vieja.glb",
     "salinas": "res://assets/characters/salinas/salinas.glb", "escribe": "res://assets/characters/salinas/salinas.glb", "fuentes": "res://assets/characters/milicia/fuentes.glb",
     "arturo": "res://assets/characters/arturo/arturo.glb", "muchacha": "res://assets/characters/muchacha/muchacha.glb",
-    "hernan": "res://assets/characters/hernan/hernan.glb", "senora": "res://assets/characters/senora/senora.glb"}
+    "hernan": "res://assets/characters/hernan/hernan.glb", "senora": "res://assets/characters/senora/senora.glb",
+    "rojas": "res://assets/characters/milicia/rojas.glb", "muerto": "res://assets/characters/milicia/rojas.glb", "soldado": "res://assets/characters/milicia/soldado.glb"}
 const SKIP: PackedStringArray = ["objetos", "piernas"]
 const APPROVED: PackedStringArray = ["cumpli", "arturo"]   # Chris las aprobó como están (23-12-2026): se miden y se informan, pero no fallan
 ## {medida: [mínimo, máximo, qué es]} en grados.
