@@ -846,6 +846,10 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Capucha de Isabella:** `tools/isabella/capucha.py` quita del modelo las correas y el pelo que la atravesaban por atrás.
 - Skull actúa con sus propios movimientos (`levels/kit/live/live_beast.gd`), no se hornea como las personas.
 
+## «Contesta», tren descarrilado (2026-12-24)
+- **Estado: en ocho fotos fijas, sin grabar.** `contesta`, 20 s, siete planos. A las 00:20 Hernán escribió que la encontró helada y que le dejó su teléfono en el abrigo. Isabella lo llama para ubicarlos: «A ver si suena.» La luz late dentro del abrigo rojo; él está muerto a su lado, con la foto. Ella corta, la luz se apaga, y la mano de la señora se cierra sobre el bolsillo. El control vuelve mientras se levanta.
+- **Al conectarla:** los dos cuerpos pasan al rincón entre el túnel y la locomotora, ella en (-10,5; -0,24) y él en (-10,27; 0,34); se saca el celular botado; la infectada que se levanta tiene que usar este cuerpo (`assets/characters/senora`). Hoy la `Esposa` está en (-8,1; 3,9), dentro del volumen del coche: hay que revisar si se alcanza a ver.
+
 ## Muñecas, caminatas y la muerte nueva de Salinas (2026-12-23, comentarios de Chris a los siete videos)
 - **Aprobadas, no se tocan:** «Cumplí» y don Arturo.
 - **Muñecas y codos «quebrados»:** todo el giro de la mano caía en la muñeca. Ahora se reparte con el antebrazo y el codo acompaña (`tools/cinematics/articulaciones.py`). `tests/joint_range_test.gd` mide muñeca, codo, hombro, pie, tronco y cabeza en cada cuadro, y falla con ángulos que una persona no hace o con saltos.

@@ -1,0 +1,580 @@
+{
+ "length": 20.0,
+ "people": {
+  "hernan": {
+   "model": "res://assets/characters/hernan/hernan.glb"
+  },
+  "senora": {
+   "model": "res://assets/characters/senora/senora.glb"
+  },
+  "isabella": {
+   "model": "res://assets/characters/isabella/isabella.glb"
+  },
+  "cerca": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  },
+  "primera": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  }
+ },
+ "props": {
+  "Telefono": {
+   "telefono": "recado.png"
+  },
+  "Brillo": {
+   "cuadro": [
+    0.125,
+    0.195
+   ],
+   "png": "brillo.png",
+   "suma": true,
+   "plano": true,
+   "col": [
+    0.7,
+    0.3,
+    0.22
+   ],
+   "sombra": false,
+   "orden": 3
+  },
+  "Foto": {
+   "piezas": [
+    {
+     "cuadro": [
+      0.13,
+      0.1
+     ],
+     "png": "foto_senora.jpg",
+     "rug": 0.55,
+     "doble": false
+    },
+    {
+     "caja": [
+      0.13,
+      0.1,
+      0.0008
+     ],
+     "p": [
+      0,
+      0,
+      -0.0008
+     ],
+     "col": [
+      0.8,
+      0.77,
+      0.69
+     ],
+     "rug": 0.9
+    }
+   ]
+  }
+ },
+ "hide": [
+  "Interactables/Phone",
+  "Trains/WreckTipped/Wagon/TailLamp1",
+  "Trains/CoachWest/Wagon/TailLamp-1",
+  "Trains/FreightJammed/Wagon/TailLamp-1",
+  "Trains/FreightJammed/Wagon/TailLamp1"
+ ],
+ "shots": [
+  {
+   "at": 0.0,
+   "pos": [
+    -8.962343238226897,
+    1.520697787711471,
+    1.0907958618990694
+   ],
+   "look": [
+    -8.166943256531038,
+    1.1229977968635418,
+    1.5481508513741877
+   ],
+   "fov": 33,
+   "shake": 0.5,
+   "room": 0.8,
+   "people": {
+    "primera": "primera_0"
+   },
+   "show": [
+    "Telefono"
+   ],
+   "lights": [
+    {
+     "p": [
+      -8.5,
+      2.4,
+      2.1
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 0.8,
+     "r": 3.0
+    },
+    {
+     "en": "Telefono",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "c": [
+      0.95,
+      0.8,
+      0.58
+     ],
+     "e": 0.14,
+     "r": 1.3,
+     "esp": 0.05
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "recado.png"
+    ],
+    [
+     2.25,
+     "Telefono",
+     "llama.png"
+    ]
+   ],
+   "to_fov": 31,
+   "objects": "objetos_0"
+  },
+  {
+   "at": 3.6,
+   "pos": [
+    -10.05,
+    1.47,
+    -0.12
+   ],
+   "look": [
+    -9.05,
+    1.49,
+    1.06
+   ],
+   "fov": 40,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "cerca": "cerca_1"
+   },
+   "show": [
+    "Telefono"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "p": [
+      -9.9,
+      1.9,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.7,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "oido.png"
+    ]
+   ],
+   "to_fov": 36,
+   "objects": "objetos_1"
+  },
+  {
+   "at": 7.2,
+   "pos": [
+    -8.2,
+    1.82,
+    0.9
+   ],
+   "look": [
+    -10.25,
+    0.42,
+    0.22
+   ],
+   "fov": 46,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "hernan": "hernan_2",
+    "senora": "senora_2",
+    "isabella": "isabella_2"
+   },
+   "show": [
+    "Telefono",
+    "Brillo",
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "en": "Brillo",
+     "p": [
+      0,
+      0,
+      0.16
+     ],
+     "c": [
+      1.0,
+      0.52,
+      0.4
+     ],
+     "e": 0.7,
+     "r": 1.5,
+     "esp": 0.05
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "llama.png"
+    ]
+   ],
+   "to_pos": [
+    -8.32,
+    1.76,
+    0.82
+   ],
+   "to_fov": 42,
+   "objects": "objetos_2"
+  },
+  {
+   "at": 10.2,
+   "pos": [
+    -9.85,
+    1.02,
+    0.52
+   ],
+   "look": [
+    -10.5,
+    0.24,
+    0.0
+   ],
+   "fov": 40,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "hernan": "hernan_3",
+    "senora": "senora_3"
+   },
+   "show": [
+    "Brillo",
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "en": "Brillo",
+     "p": [
+      0,
+      0,
+      0.16
+     ],
+     "c": [
+      1.0,
+      0.52,
+      0.4
+     ],
+     "e": 0.45,
+     "r": 1.5,
+     "esp": 0.05
+    }
+   ],
+   "to_pos": [
+    -9.95,
+    0.92,
+    0.47
+   ],
+   "to_fov": 36,
+   "objects": "objetos_3"
+  },
+  {
+   "at": 12.6,
+   "pos": [
+    -10.05,
+    1.2,
+    0.12
+   ],
+   "look": [
+    -9.08,
+    1.42,
+    1.0
+   ],
+   "fov": 40,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "cerca": "cerca_4"
+   },
+   "show": [
+    "Telefono"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "p": [
+      -10.0,
+      1.0,
+      0.3
+     ],
+     "c": [
+      1.0,
+      0.5,
+      0.24
+     ],
+     "e": 0.5,
+     "r": 2.4,
+     "solo": true
+    },
+    {
+     "en": "Telefono",
+     "p": [
+      0,
+      0,
+      0.1
+     ],
+     "c": [
+      0.95,
+      0.8,
+      0.58
+     ],
+     "e": 0.35,
+     "r": 1.3,
+     "esp": 0.05
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "llama.png"
+    ],
+    [
+     1.5,
+     "Telefono",
+     "corta.png"
+    ]
+   ],
+   "to_fov": 36,
+   "objects": "objetos_4"
+  },
+  {
+   "at": 15.0,
+   "pos": [
+    -9.9,
+    0.9,
+    0.5
+   ],
+   "look": [
+    -10.48,
+    0.24,
+    0.0
+   ],
+   "fov": 38,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "hernan": "hernan_5",
+    "senora": "senora_5"
+   },
+   "show": [
+    "Brillo",
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "en": "Brillo",
+     "p": [
+      0,
+      0,
+      0.16
+     ],
+     "c": [
+      1.0,
+      0.52,
+      0.4
+     ],
+     "e": 0.45,
+     "r": 1.5,
+     "esp": 0.05
+    }
+   ],
+   "to_fov": 34,
+   "objects": "objetos_5"
+  },
+  {
+   "at": 17.6,
+   "pos": [
+    -11.62,
+    0.46,
+    -0.78
+   ],
+   "look": [
+    -9.95,
+    0.72,
+    0.45
+   ],
+   "fov": 50,
+   "shake": 0.35,
+   "room": 0.9,
+   "people": {
+    "hernan": "hernan_6",
+    "senora": "senora_6",
+    "isabella": "isabella_6"
+   },
+   "show": [
+    "Telefono",
+    "Foto"
+   ],
+   "lights": [
+    {
+     "p": [
+      -10.8,
+      3.0,
+      1.6
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.5,
+     "r": 5.0
+    },
+    {
+     "p": [
+      -11.5,
+      1.3,
+      -0.7
+     ],
+     "c": [
+      0.62,
+      0.74,
+      1.0
+     ],
+     "e": 1.1,
+     "r": 2.4
+    },
+    {
+     "p": [
+      -8.2,
+      2.0,
+      1.9
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "screens": [
+    [
+     0,
+     "Telefono",
+     "corta.png"
+    ]
+   ],
+   "to_fov": 45,
+   "objects": "objetos_6"
+  }
+ ],
+ "lines": [
+  {
+   "at": 3.9,
+   "until": 5.5,
+   "text": "Isabella: «A ver si suena.»"
+  }
+ ],
+ "cues": [],
+ "sala": "res://levels/tracks/derailed_train.tscn",
+ "banderas": [
+  "met:hernan"
+ ]
+}
