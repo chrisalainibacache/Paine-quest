@@ -1,4 +1,4 @@
-import sys, math, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, math, os, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from roomkit import *
 import detail
@@ -10,6 +10,43 @@ k = Kit("BurstWagon", "Vagón cerrado", ambience="switch_house", intro=["Adentro
 k.env((0.02, 0.024, 0.035), (0.36, 0.42, 0.55), 0.62, (0.05, 0.06, 0.09), 0.03)
 X0, X1, Z0, Z1, H = -4.6, 4.6, -1.4, 1.4, 2.55; P0, P1, PH = 2.0, 3.8, 2.25
 W = "wagon_oxide"
+
+
+def torn_sheet(name, side, high=2.12):
+    """Plancha desgarrada: sale recta del borde y se dobla hacia afuera (+z); el canto libre queda en dientes. Con espesor, para verse por los dos lados."""
+    r = random.Random(7 if side > 0 else 19); NV, NU, TH = 46, 12, 0.012
+    teeth = [r.uniform(0.0, 1.0) for _ in range(12)]
+    def reach(v):   # largo hasta el canto: tres lenguas grandes con dientes chicos encima
+        q = v * 11; i = min(int(q), 10); w = q - i
+        big = 0.30 + 0.13 * math.sin(v * 9.4 + (0.6 if side > 0 else 2.1))
+        return big + 0.11 * (teeth[i] * (1 - w) + teeth[i + 1] * w) - 0.09 * (abs(((v * 17) % 1.0) - 0.5) * 2) ** 2
+    def at(u, v, off):
+        ln = reach(v) * u; bend = 1.15 + 0.55 * math.sin(v * 6.0 + side); k_ = bend / 0.42   # curvatura: cada altura se dobló distinto
+        a = k_ * ln + 0.10; x = (math.sin(a) - math.sin(0.10)) / k_; z = (math.cos(0.10) - math.cos(a)) / k_
+        return (side * (x - math.sin(a) * off), v * high + 0.05 * u * math.sin(v * 13), z + math.cos(a) * off)
+    V, T, F = [], [], []
+    def grid(off, flip):
+        base = len(V) + 1
+        for j in range(NV + 1):
+            for i in range(NU + 1): V.append(at(i / NU, j / NV, off)); T.append((reach(j / NV) * i / NU / 1.5, j / NV * high / 1.5))
+        for j in range(NV):
+            for i in range(NU):
+                a, b, c, d = base + j * (NU + 1) + i, base + j * (NU + 1) + i + 1, base + (j + 1) * (NU + 1) + i + 1, base + (j + 1) * (NU + 1) + i
+                F.append((a, b, c, d) if flip else (d, c, b, a))
+        return base
+    f0, f1 = grid(TH / 2, side > 0), grid(-TH / 2, side < 0)
+    for j in range(NV):   # el canto
+        p, q = j * (NU + 1) + NU, (j + 1) * (NU + 1) + NU; F.append((f0 + p, f1 + p, f1 + q, f0 + q) if side > 0 else (f0 + q, f1 + q, f1 + p, f0 + p))
+    N = []
+    for a, b, c, d in F:
+        p, q, s_ = (V[x - 1] for x in (a, b, c)); u = [q[i] - p[i] for i in range(3)]; w = [s_[i] - p[i] for i in range(3)]
+        n = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]); m = math.sqrt(sum(x * x for x in n)) or 1.0; N.append(tuple(x / m for x in n))
+    path = "levels/kit/props/meshes/%s.obj" % ("vagon_" + name.lower()); os.makedirs(os.path.dirname(os.path.join(REPO, path)), exist_ok=True)
+    out = ["v %.4f %.4f %.4f" % p for p in V] + ["vt %.4f %.4f" % p for p in T] + ["vn %.4f %.4f %.4f" % n for n in N]
+    out += ["f " + " ".join("%d/%d/%d" % (x, x, i + 1) for x in f_) for i, f_ in enumerate(F)]
+    open(os.path.join(REPO, path), "w").write("\n".join(out) + "\n"); return "res://" + path
+
+
 k.bounds = (X0, X1, Z0, Z1)
 k.block("Floor", "Shell", (0, -0.5, 0), (X1 - X0 + 0.6, 1, Z1 - Z0 + 0.6), "planks")
 k.block("Ceiling", "Shell", (0, H + 0.05, 0), (X1 - X0 + 0.6, 0.1, Z1 - Z0 + 0.6), W)
@@ -27,9 +64,9 @@ for i, x in enumerate((-3.6, -2.4, -1.2, 0.0, 1.2, 4.2)):
     k.block("RibT%d" % i, "Details", (x, H - 0.03, 0), (0.07, 0.06, Z1 - Z0), "metal", solid=False)
 # La puerta corredera: media hoja quedó en su riel, por dentro; la otra media salió doblada hacia afuera.
 k.block("LeafIn", "Details", (1.50, 1.12, 1.365), (0.98, 2.20, 0.03), "metal", solid=False)
-k.block("LeafEdge", "Details", (2.02, 1.12, 1.41), (0.10, 2.20, 0.03), "metal", solid=False, rot=(0, -0.75, 0))
-for i, (x, y, w, h, ry, rx) in enumerate(((2.28, 0.62, 0.52, 1.15, -1.05, 0.10), (2.36, 1.72, 0.46, 0.95, -0.85, -0.22), (3.62, 0.70, 0.42, 1.25, 1.20, 0.08), (3.55, 1.75, 0.40, 0.9, 0.95, -0.25))):
-    k.block("Torn%d" % i, "Details", (x, y, 1.62), (w, h, 0.025), "metal", solid=False, rot=(rx, ry, 0.06 * (-1) ** i))
+torn = k.s.subres("StandardMaterial3D", {"albedo_texture": k.s.res("res://assets/environment/textures/metal.png", "Texture2D"), "albedo_color": col((0.52, 0.55, 0.58)), "metallic": "0.45", "roughness": "0.55"})
+for name, x, z, side in (("TornIn", 1.985, 1.365, 1), ("TornOut", P1 - 0.01, 1.42, -1)):
+    k.s.node(name, "MeshInstance3D", "Details", position=v3((x, 0.02, z)), mesh=k.s.res(torn_sheet(name, side), "ArrayMesh"), material_override=torn, cast_shadow="1")
 k.block("DoorRail", "Details", (1.9, PH + 0.06, 1.36), (4.2, 0.07, 0.05), "rust", solid=False)
 # Afuera: el ripio, la vía de al lado y la noche.
 k.block("OutGround", "Details", (2.9, -0.95, 5.0), (14.0, 0.2, 7.0), "gravel", solid=False)

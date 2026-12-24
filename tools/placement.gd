@@ -144,6 +144,8 @@ const TRACKS := ["track_north", "derailed_train", "convoy_side", "wagon_interior
 ## Un objeto que no está aquí no pasa: primero se decide su medida real y su lugar.
 ## Sujeción: "piso", "piso_muro" (en el piso y de espaldas a un muro), "muro", "techo", "encima" (sobre un mueble o el piso), "libre".
 const CATALOG := {
+    "thermos": ["encima", Vector3(0.1, 0.25, 0.1), ["sala_locomotora"]],
+    "tin_cup": ["encima", Vector3(0.1, 0.075, 0.08), ["sala_locomotora"]],
     "bench": ["piso", Vector3(1.6, 1.0, 0.47), ["waiting_room"]],
     "park_bench": ["piso", Vector3(1.6, 0.88, 0.51), ["platform", "south_platform"]],
     "seat_row": ["piso_muro", Vector3(1.5, 0.87, 0.5), ["waiting_room"]],

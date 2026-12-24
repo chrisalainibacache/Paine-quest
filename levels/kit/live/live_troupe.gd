@@ -195,11 +195,16 @@ func stage(shot: Dictionary) -> void:
             _settle_pack(_people[who]["node"], shot.get("pack", [0.0, 0.0, 0.0]))
     for id: String in _props:
         (_props[id] as Node3D).visible = id in shot.get("show", [])
-    if _leo != null:   # `leo`: [lugar, hacia dónde mira en grados]
+    if _leo != null:   # `leo`: [lugar, hacia dónde mira en grados[, animación]]
         _leo.visible = shot.has("leo")
         if shot.has("leo"):
             _leo.global_position = to_global(PROP.vector(shot["leo"][0]))
             _leo.global_rotation = Vector3(0.0, deg_to_rad(float(shot["leo"][1])), 0.0)
+            if (shot["leo"] as Array).size() > 2:
+                for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
+                    if player_.has_animation(shot["leo"][2]):
+                        player_.play(shot["leo"][2], 0.0)
+                        player_.advance(0.0)
     if shot.has("objects"):
         _object_player.play(shot["objects"])
         _object_player.pause()

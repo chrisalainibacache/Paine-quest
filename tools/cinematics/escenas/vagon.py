@@ -62,7 +62,7 @@ t = E.time(9.2, 11.8); F = len(t); e, cu = andar(ELLA, t, [("f_idle_nervous_01",
 E.shot((-2.05, 1.62, -.98), (1.60, 1.02, .55), 50, {"isabella": (e, her_face(t, [], (), fear=1., gasp=.4))}, None, (), 1.1, [LN, light((-1.2, 1.9, .5), FAR, .95, 4.2), light((4.6, 1.3, 3.0), FUE, 0, 5.2, curva=[[0, 0], [.35, .5], [.8, 3.0], [2.6, 1.6]]), light((2.6, 1.2, 2.4), FUE, 0, 5.4, curva=[[0, 0], [.7, .3], [1.5, 4.4], [2.6, 5.0]])], to_cam=(-2.05, 1.40, -.95), to_aim=(1.10, .86, .50), to_fov=48)
 
 # ---- debajo de la camilla ----
-YT = 90; TE = v(-2.58, .150, -.56); fT, lT = dir_(YT); LEO = [[-2.02, 0, -.86], 70]
+YT = 90; TE = v(-2.58, .150, -.56); fT, lT = dir_(YT); LEO = [[-1.98, 0, -.92], -112, "LieIdle"]
 def tendida(t, gaze, eyes=None, tapa=True, start=1., w=.7, seed=5):
     """de guata bajo la camilla, el pecho despegado del suelo: la derecha en la boca, la izquierda rodeando a la gata."""
     F = len(t); p = act(ELLA, t, [("f_idle_breathe_01", start, .6, None, True)], (TE[0], TE[2]), YT, False); p.root = p.root * 0 + TE; p.fk(); p.turn(0, qaxis(tuple(lT), np.radians(86.))); p.turn(ELLA.spine, qaxis_v(np.broadcast_to(lT, (F, 3)).astype(float), np.radians(-20. + .8 * np.sin(t * 2 * np.pi * .75)))); p.turn(ELLA.neck, qaxis(tuple(lT), np.radians(-30.))); p.turn(ELLA.head, qaxis(tuple(lT), np.radians(-22.)))

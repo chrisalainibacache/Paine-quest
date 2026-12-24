@@ -42,16 +42,14 @@
 [ext_resource type="Shader" path="res://shaders/blood_spread.gdshader" id="40_blood_spread"]
 [ext_resource type="Script" path="res://levels/kit/live/blood_spray.gd" id="41_blood_spray"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="42_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/concrete_wall.tres" id="43_concrete_wal"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="44_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="45_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="46_crate"]
-[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="47_stalker_room"]
-[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="48_maquinista"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="49_infected_wor"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="50_infected"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="51_bag_mochila"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="52_supply_galpo"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="43_shelf_unit"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="44_crate"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="45_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="46_maquinista"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="47_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="48_infected"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="49_bag_mochila"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="50_supply_galpo"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -2811,53 +2809,55 @@ omni_range = 6.5
 
 [node name="Cameras" type="Node3D" parent="."]
 
-[node name="Detail" type="Node3D" parent="."]
-
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
-position = Vector3(-5.984, 5.7, -1)
+position = Vector3(-3.96, 5.7, -1)
 light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
 [node name="CeilLight1" type="OmniLight3D" parent="Lights"]
-position = Vector3(-1.716, 5.7, 1)
+position = Vector3(3.96, 5.7, 1)
 light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("44_extinguisher")]
-position = Vector3(-8.2, 0.35, 2.5)
-rotation = Vector3(0, 3.1416, 0)
-
 [node name="Props" type="Node3D" parent="."]
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("45_shelf_unit")]
-position = Vector3(-7.0796, 0, 2.15)
-rotation = Vector3(0, 3.2742, 0)
+[node name="ShelfUnit0" parent="Props" instance=ExtResource("43_shelf_unit")]
+position = Vector3(-7.4197, 0, -2.45)
+rotation = Vector3(0, -0.1298, 0)
 
-[node name="SetCrate0" parent="Props" instance=ExtResource("46_crate")]
+[node name="ShelfUnit1" parent="Props" instance=ExtResource("43_shelf_unit")]
+position = Vector3(-7.4293, 0, 2.45)
+rotation = Vector3(0, 3.1403, 0)
+
+[node name="Crate2" parent="Props" instance=ExtResource("44_crate")]
+position = Vector3(-5.8094, 0, 2.45)
+rotation = Vector3(0, 3.1792, 0)
+
+[node name="SetCrate0" parent="Props" instance=ExtResource("44_crate")]
 position = Vector3(6.4, 0, -2.3)
 rotation = Vector3(0, 0.1, 0)
 
-[node name="SetCrate1" parent="Props" instance=ExtResource("46_crate")]
+[node name="SetCrate1" parent="Props" instance=ExtResource("44_crate")]
 position = Vector3(5.1, 0, -2.45)
 rotation = Vector3(0, -0.2, 0)
 
-[node name="SetCrate2" parent="Props" instance=ExtResource("46_crate")]
+[node name="SetCrate2" parent="Props" instance=ExtResource("44_crate")]
 position = Vector3(3, 0, -2.4)
 rotation = Vector3(0, 0.3, 0)
 
-[node name="SetCrate3" parent="Props" instance=ExtResource("46_crate")]
+[node name="SetCrate3" parent="Props" instance=ExtResource("44_crate")]
 position = Vector3(-3.1, 0, 2.2)
 rotation = Vector3(0, 0.15, 0)
 
-[node name="SetCrate4" parent="Props" instance=ExtResource("46_crate")]
+[node name="SetCrate4" parent="Props" instance=ExtResource("44_crate")]
 position = Vector3(-4.4, 0, 2.3)
 rotation = Vector3(0, -0.1, 0)
 
 [node name="StalkerRoom" type="Node3D" parent="."]
-script = ExtResource("47_stalker_room")
-body = ExtResource("48_maquinista")
+script = ExtResource("45_stalker_room")
+body = ExtResource("46_maquinista")
 keep_infected = "Stowaway"
 can_charge = true
 
@@ -3010,23 +3010,23 @@ far = 60.0
 [node name="Horde0" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(8.2, 0.05, -1.4)
 rotation = Vector3(0, -2.83, 0)
-data = ExtResource("49_infected_wor")
+data = ExtResource("47_infected_wor")
 requires_flag = "salinas:muerto"
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(-7.6, 0.05, 2)
 rotation = Vector3(0, -2.07, 0)
-data = ExtResource("50_infected")
+data = ExtResource("48_infected")
 requires_flag = "salinas:muerto"
 
-[node name="Supply0Body" parent="Interactables" instance=ExtResource("51_bag_mochila")]
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("49_bag_mochila")]
 position = Vector3(1.7, 0, -2.2)
 rotation = Vector3(0, 1.42, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(1.7, 0, -2.2)
 script = ExtResource("15_container")
-puzzle = ExtResource("52_supply_galpo")
+puzzle = ExtResource("50_supply_galpo")
 content_item_ids = PackedStringArray("handroll")
 counts = PackedInt32Array(1)
 reach = 1.3
