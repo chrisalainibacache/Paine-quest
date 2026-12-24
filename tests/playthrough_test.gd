@@ -35,8 +35,6 @@ func _init() -> void:
 
 func _run() -> void:
     seed(int(OS.get_environment("SEMILLA")) if OS.has_environment("SEMILLA") else 212)   # otra semilla = otra partida
-    # Los videos corren en tiempo real y aquí el reloj va acelerado: las escenas usan su versión en vivo (encounters_test prueba los videos).
-    load("res://levels/kit/encounter/encounter_director.gd").video_enabled = false
     var wanted := OS.get_cmdline_user_args()
     for way: String in WAYS:
         if wanted.is_empty() or way in wanted:

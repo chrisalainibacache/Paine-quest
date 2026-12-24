@@ -81,7 +81,7 @@ func _plays(id: String, data: Dictionary) -> void:
         _check(room.get_node_or_null(path) != null, "%s: existe lo que se esconde (%s)" % [id, path])
     var scene := REEL.new()
     scene.set("id", id)
-    room.add_child(scene)
+    room.get_node("Interactables").add_child(scene)   # como en el juego
     var before := _state(room)
     scene.call("start", _player)
     await _frames(3)

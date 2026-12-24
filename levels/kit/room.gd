@@ -17,6 +17,8 @@ signal camera_changed(camera: Camera3D)
 
 var _inside: Array[CameraZone] = []
 var _active: CameraZone
+## Cámara de una escena en curso (live_scene.gd): mientras exista, las zonas anotan cuál les toca pero no la cambian.
+var scene_camera: Camera3D
 
 
 ## Objetos de pared o de techo: no estorban, no se les pone cuerpo sólido.
@@ -208,6 +210,9 @@ func _refresh() -> void:
             best = zone
     var camera := best.get_camera()
     if camera == null:
+        return
+    if is_instance_valid(scene_camera):
+        _active = best
         return
     if best == _active:
         if not camera.current:

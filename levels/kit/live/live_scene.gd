@@ -30,6 +30,7 @@ var _player: Player
 var _lock := SCENE_LOCK.new()
 var _letterbox: CanvasLayer
 var _camera: Camera3D
+var _room: Room
 var _previous: Camera3D
 var _key: OmniLight3D
 var _rim: OmniLight3D
@@ -68,6 +69,12 @@ func play(player: Player, live_cast: Node3D) -> void:
     _camera = Camera3D.new()
     _camera.near = 0.03
     add_child(_camera)
+    var up := get_parent()
+    while up != null and not up is Room:
+        up = up.get_parent()
+    _room = up as Room
+    if _room != null:
+        _room.scene_camera = _camera
     _key = _make_light()
     _rim = _make_light()
     _rim.light_specular = 0.0   # sin brillo: la luz no tiene sombra y se colaba por dentro de la boca
@@ -195,6 +202,9 @@ func stop(completed: bool) -> void:
     _lock.end()
     if is_instance_valid(_letterbox):
         _letterbox.close(0.25)
+    if is_instance_valid(_room):   # la que toca donde quedó Isabella, que pudo cambiar mientras tanto
+        _room.scene_camera = null
+        _previous = _room.get_active_camera() if _room.get_active_camera() != null else _previous
     if is_instance_valid(_previous) and _previous.is_inside_tree():
         _previous.make_current()
     for node: Node in [_camera, _key, _rim]:

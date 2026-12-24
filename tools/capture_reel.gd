@@ -28,7 +28,7 @@ func _run() -> void:
     var room := current_scene.get("room") as Node3D
     var scene := REEL.new()
     scene.set("id", args[0])
-    room.add_child(scene)
+    room.get_node("Interactables").add_child(scene)   # como en el juego
     var player := get_first_node_in_group("player") as Player
     for sound: Node in root.get_node("SfxPlayer").get_children():   # lo que la sala alcanzó a tocar al abrirse no es de la escena
         sound.call("stop")

@@ -10,9 +10,9 @@ const REEL := preload("res://levels/kit/live/live_reel.gd")
 const CASES := [
     ["res://levels/station/platform.tscn", "start", "Arturo", [], "intro:res://levels/station/platform.tscn", ["met:arturo"], null],
     ["res://levels/station/ticket_office.tscn", "", "SceneBoleteria", [], "found:pistol", ["cinematic:boleteria", "beat:paz_1"], null],
-    ["res://levels/station/oficina_jefe.tscn", "", "Hernan", ["found:pistol"], "zone:hernan_office", ["met:hernan"], null],
+    ["res://levels/station/oficina_jefe.tscn", "", "Hernan", ["found:pistol"], "", ["met:hernan"], null],
     ["res://levels/station/south_platform.tscn", "from_storeroom", "SceneManos", ["beat:paz_1"], "beat:paz_2", ["cinematic:manos"], null],
-    ["res://levels/tracks/switch_house.tscn", "from_underpass", "Muchacha", ["found:pistol"], "zone:muchacha_house", ["met:muchacha", "beat:muchacha_gone"], null],
+    ["res://levels/tracks/switch_house.tscn", "from_underpass", "Muchacha", ["found:pistol"], "", ["met:muchacha", "beat:muchacha_gone"], null],
 ]
 
 var _player: Player
@@ -25,6 +25,7 @@ func _run() -> void:
         await _case(case)
     await _fuentes()
     await _gate()
+    await _cut()
     _finish()
 
 
@@ -103,9 +104,10 @@ func _case(case: Array) -> void:
     var label: String = case[2]
     var room: Node3D = await _enter(case[0], case[1], case[3], label != "SceneBoleteria" and label != "Arturo")
     var node := room.get_node("Interactables/" + label)
-    if String(case[4]) not in ["intro:res://levels/station/platform.tscn"]:
+    if String(case[4]) not in ["", "intro:res://levels/station/platform.tscn"]:   # vacía: la llegada ya cae en la zona que la parte
         _check(not await _starts(node, 1.6), "%s: no parte antes de tiempo" % label)
-    GameState.set_flag(case[4])
+    if not String(case[4]).is_empty():
+        GameState.set_flag(case[4])
     _check(await _starts(node, 4.0), "%s: parte sola" % label)
     if not _running(node):
         return
@@ -113,7 +115,7 @@ func _case(case: Array) -> void:
     await _watch(node, label)
     _after(room, label, REEL.read(id), case[5])
     _check(not await _starts(node, 2.0), "%s: no se repite" % label)
-    room = await _enter(case[0], case[1], case[3] + [case[4]] + case[5])
+    room = await _enter(case[0], case[1], case[3] + case[5] + ([case[4]] if case[4] != "" else []))
     _check(not await _starts(room.get_node("Interactables/" + label), 2.5), "%s: tampoco al volver a la sala" % label)
 
 
@@ -141,3 +143,23 @@ func _gate() -> void:
     _check(await _starts(cue, 1.0), "Reja: la escena parte al usar la salida")
     await _watch(cue, "Reja")
     _check(GameState.has_flag("cinematic:manos") and not _player.controls_locked, "Reja: después se puede salir")
+
+
+## Cortada a la mitad (Isabella muere, o se cambia de sala): devuelve todo, no marca nada y vuelve a correr entera.
+func _cut() -> void:
+    var room: Node3D = await _enter("res://levels/station/platform.tscn", "start", ["intro:res://levels/station/platform.tscn"], false)
+    var node := room.get_node("Interactables/Arturo")
+    _check(await _starts(node, 4.0), "Corte: parte")
+    _reel(node).set("clock", 6.0)
+    await _frames(3)
+    _player.health = 0
+    await _seconds(0.5)
+    _check(not _running(node) and _player.model.visible and Dialogue.holds() == 0 and not GameState.has_flag("met:arturo"), "Corte: si muere, la escena suelta todo y no queda vista")
+    room = await _enter("res://levels/station/south_platform.tscn", "from_storeroom", ["beat:paz_1", "beat:paz_2"])
+    node = room.get_node("Interactables/SceneManos")
+    _check(await _starts(node, 4.0), "Corte: «Las manos» parte")
+    _reel(node).set("clock", 8.0)
+    await _frames(3)
+    SceneLoader.go_to("res://levels/station/storeroom.tscn", "from_corridor")
+    await _seconds(1.5)
+    _check(Dialogue.holds() == 0 and not (get_first_node_in_group("player") as Player).controls_locked and not GameState.has_flag("cinematic:manos"), "Corte: al cambiar de sala tampoco queda nada tomado")
