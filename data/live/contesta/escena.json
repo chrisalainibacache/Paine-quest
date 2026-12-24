@@ -576,5 +576,11 @@
  "sala": "res://levels/tracks/derailed_train.tscn",
  "banderas": [
   "met:hernan"
+ ],
+ "fin": [
+  -8.767,
+  0.05,
+  1.29,
+  -126.6
  ]
 }

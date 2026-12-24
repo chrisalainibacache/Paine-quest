@@ -118,6 +118,7 @@ k.encounter(
     walk_speed=1.4, exit_clip="Jog_Fwd", exit_speed=2.4,
     cloth={"Orange": (0.28, 0.36, 0.25)}, photo=True,
     after_sfx="hurt", after_pos=(-5.0, 1.2, 2.3), after_delay=1.2, after_pitch=1.55, after_db=-9.0,
-    requires_flag="found:pistol", trigger_flag="zone:hernan_office", skip_if_flag="seen:hernan_runs", once_flag="met:hernan", delay=1.0)
+    requires_flag="found:pistol", trigger_flag="zone:hernan_office", skip_if_flag="seen:hernan_runs", once_flag="met:hernan", delay=1.0,
+    reel="hernan")   # la escena de verdad: tools/cinematics/escenas/hernan.py
 k.save(REPO + "/levels/station/oficina_jefe.tscn")
 print("oficina_jefe ok")

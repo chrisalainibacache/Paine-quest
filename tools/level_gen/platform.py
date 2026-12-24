@@ -203,13 +203,7 @@ add_encounter(
     cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True,
     trigger_flag="intro:res://levels/station/platform.tscn", forbid_flag="found:pistol", skip_if_flag="seen:arturo_runs",
     once_flag="met:arturo", delay=1.2,
-    # Versión FMV (video de Nano Banana, 10 s, 960x540): REEMPLAZA a la escena viva, que queda de respaldo (si el .ogv falta o no arranca).
-    # Interruptor: video_enabled en encounter_director.gd, o quitar este bloque y regenerar. Cortes del video: 2,0 y 5,96 s (plano cerrado en medio).
-    # Arturo sale del cuadro a ~9,4 s (met:arturo). Audio del video en silencio: suenan la noche del andén, pasos sobre adoquín y una puerta lejana.
-    video_path="res://assets/video/arturo_anden.ogv", video_seconds=10.0, video_flag_at=9.4,
-    video_starts=[1.0, 2.2, 4.1, 6.0, 7.7], video_ends=[2.0, 4.0, 6.0, 7.6, 8.5],
-    video_cues=["0.4:step_gravel:-16", "0.8:step_gravel:-16", "1.2:step_gravel:-16", "1.6:step_gravel:-16",
-                "8.6:step_gravel:-13", "8.85:step_gravel:-13", "9.1:step_gravel:-14", "9.3:step_gravel:-15", "9.75:door_close:-16"])
+    reel="arturo")   # la escena de verdad (tools/cinematics/escenas/arturo.py); lo de arriba es el respaldo
 
 # --- Puntos de aparición -------------------------------------------------
 s.node("Spawns", "Node3D", ".")

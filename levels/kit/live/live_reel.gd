@@ -4,13 +4,41 @@ extends "res://levels/kit/live/live_scene.gd"
 
 const PROP := preload("res://levels/kit/live/live_prop.gd")
 const TROUPE := preload("res://levels/kit/live/live_troupe.gd")
+const FOLDER := "res://data/live/"
 
 @export var id := ""
 
 var _data: Dictionary = {}
+var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
 
-## Parte la escena con su propio elenco.
+static func exists(scene_id: String) -> bool:
+    return FileAccess.file_exists(FOLDER + scene_id + "/escena.json")
+
+
+static func read(scene_id: String) -> Dictionary:
+    return JSON.parse_string(FileAccess.get_file_as_string(FOLDER + scene_id + "/escena.json"))
+
+
+## Pide en segundo plano los modelos y las actuaciones, para que la escena no parta con un tirón.
+static func preload_async(scene_id: String) -> void:
+    for path: String in files_of(read(scene_id), scene_id):
+        if ResourceLoader.exists(path) and not ResourceLoader.has_cached(path):
+            ResourceLoader.load_threaded_request(path)
+
+
+## Archivos que usa una escena.
+static func files_of(data: Dictionary, scene_id: String) -> PackedStringArray:
+    var files := PackedStringArray()
+    for who: String in data["people"]:
+        files.append(data["people"][who]["model"])
+    for shot: Dictionary in data["shots"]:
+        for clip: String in (shot["people"] as Dictionary).values() + ([shot["objects"]] if shot.has("objects") else []):
+            files.append(FOLDER + scene_id + "/" + clip + ".res")
+    return files
+
+
+## Parte la escena con su propio elenco. Isabella espera (oculta) donde la deja el último plano: al volver el control ya está ahí, con su cámara.
 func start(player: Player) -> void:
     if running:
         return
@@ -20,15 +48,28 @@ func start(player: Player) -> void:
         troupe.name = "Elenco"
         add_child(troupe)
     if _data.is_empty():
-        _data = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
-    troupe.set("folder", "res://data/live/" + id)
+        _data = read(id)
+    for path: String in files_of(_data, id):   # lo que se pidió antes (preload_async)
+        if ResourceLoader.load_threaded_get_status(path) in [ResourceLoader.THREAD_LOAD_IN_PROGRESS, ResourceLoader.THREAD_LOAD_LOADED]:
+            _held.append(ResourceLoader.load_threaded_get(path))
+    troupe.set("folder", FOLDER + id)
     troupe.set("data", _data)
+    if _data.has("fin"):
+        _leave(player, _data["fin"])
     play(player, troupe)
+
+
+## `fin`: [x, y, z, hacia dónde mira en grados].
+func _leave(player: Player, mark: Array) -> void:
+    player.global_position = to_global(PROP.vector(mark))
+    player.velocity = Vector3.ZERO
+    player.model.rotation.y = deg_to_rad(float(mark[3]))
+    player.reset_motion()
 
 
 func _write() -> void:
     if _data.is_empty():
-        _data = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
+        _data = read(id)
     length = _data["length"]
     for cut: Array in _data.get("cortes", []):   # [bandera, segundo]: sin esa bandera, la escena termina antes
         if not GameState.has_flag(cut[0]):

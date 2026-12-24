@@ -849,6 +849,7 @@ photo = true
 after_sfx = "hurt"
 after_pos = Vector3(-5, 1.2, 2.3)
 after_pitch = 1.55
+reel = "hernan"
 walk_speed = 1.4
 exit_speed = 2.4
 cloth_names = PackedStringArray("Orange")

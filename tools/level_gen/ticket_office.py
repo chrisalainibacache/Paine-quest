@@ -47,6 +47,8 @@ k.label("CorridorSign", "Office", (3.95, 1.75, -0.6), "JEFATURA", 26, (0.8, 0.75
 k.door("DoorToWaitingRoom", (1.7, 0, 3.1), "res://levels/station/waiting_room.tscn", "from_ticket_office", prompt="VOLVER")
 k.door("DoorToCorridor", (3.6, 0, -0.6), "res://levels/station/oficina_jefe.tscn", "from_ticket_office", marker="JEFATURA")
 k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office")
+# «¿Quién está contigo?»: con la pistola en la mano entra la llamada de Paz. Reemplaza al primer mensaje (StoryPaz1, en el pasillo).
+k.live_cue("SceneBoleteria", "boleteria", requires=("found:pistol",), forbid=("beat:paz_1",), sets=("beat:paz_1",), delay=0.8)
 k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_flag="found:pistol")
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))

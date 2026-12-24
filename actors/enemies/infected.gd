@@ -31,6 +31,7 @@ const GRAVITY := 18.0
 const WALK_ANIM_SPEED := 0.9
 ## Correspondencia entre los nombres UAL de las animaciones y el perfil humanoide
 ## usado por los modelos Mixamo de infectados.
+const BIPED_NAMES := preload("res://actors/shared/biped_names.gd")
 const UAL_TO_HUMANOID_BONES := {
     "pelvis": "Hips",
     "spine_01": "Spine",
@@ -187,6 +188,7 @@ func _ready() -> void:
             looks.append(data.modern_model_scene)
         scene = looks[absi(hash(String(get_path()))) % looks.size()]   # estable: el mismo infectado siempre tiene la misma cara
     model = scene.instantiate() as Node3D
+    BIPED_NAMES.humanize(model)
     model.name = "Model"
     model.scale *= data.body_scale
     # El giro con que se colocó en la sala pasa al modelo: así el cuerpo queda
@@ -199,6 +201,13 @@ func _ready() -> void:
     if modern:
         _enable_specular()
     _vary_look()
+    for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false) if not data.skins.is_empty() else []:
+        for i in mesh.mesh.get_surface_count():
+            var painted := mesh.get_active_material(i) as BaseMaterial3D
+            if painted != null and data.skins.has(painted.resource_name):
+                painted = painted.duplicate()
+                painted.albedo_texture = data.skins[painted.resource_name]
+                mesh.set_surface_override_material(i, painted)
     if not cloth_names.is_empty():
         CLOTH.apply(model, cloth_names, cloth_colors)
     InfectedGore.dress(self)  # GORE: manchas de sangre propias de este infectado

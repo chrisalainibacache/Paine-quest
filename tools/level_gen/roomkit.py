@@ -99,7 +99,7 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
                   arrive_cue="", leave_cue="", cloth=None, briefcase=False, trigger_flag="", requires_flag="", forbid_flag="", skip_if_flag="",
                   once_flag="", delay=1.0, walk_speed=1.0, exit_speed=1.0, exit_clip="Walk", door_sfx="door", close_sfx="door_close",
                   photo=False, backpack=False, after_sfx="", after_pos=(0, 0, 0), after_delay=1.2, after_pitch=1.0, after_db=-9.0,
-                  video_path="", video_starts=(), video_ends=(), video_cues=(), video_flag_at=0.0, video_seconds=10.0, line_variants=None):
+                  line_variants=None, reel="", reel_flags=()):
     """Escena de encuentro con una persona viva (levels/kit/encounter/encounter_director.gd, ver docs/PLAN_ENCUENTROS.md). Coordenadas de la sala.
     `entry_path`: primer punto = donde aparece (fuera de cámara, junto a la puerta), último = donde se detiene. `exit_path`: vacío = el de entrada al revés.
     `line_variants`: {bandera: líneas} con otra versión del diálogo según lo que Isabella ya sabe (manda la primera bandera que exista).
@@ -131,13 +131,8 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
         if after_delay != 1.2: p["after_delay"] = fmt(float(after_delay))
         if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
         if after_db != -9.0: p["after_db"] = fmt(float(after_db))
-    if video_path:   # FMV que reemplaza a la escena viva (que queda de respaldo): encounter_fmv.gd. Tiempos en segundos del video.
-        p["video_path"] = '"%s"' % video_path
-        p["video_starts"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in video_starts)
-        p["video_ends"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in video_ends)
-        if video_cues: p["video_cues"] = arr(video_cues)
-        if video_flag_at: p["video_flag_at"] = fmt(float(video_flag_at))
-        if video_seconds != 10.0: p["video_seconds"] = fmt(float(video_seconds))
+    if reel: p["reel"] = '"%s"' % reel   # escena hecha de planos (data/live/<reel>): corre en lugar de esta, que queda de respaldo
+    if reel_flags: p["reel_flags"] = arr(reel_flags)
     if delay != 1.0: p["delay"] = fmt(float(delay))
     if walk_speed != 1.0: p["walk_speed"] = fmt(float(walk_speed))
     if exit_speed != 1.0: p["exit_speed"] = fmt(float(exit_speed))
@@ -436,7 +431,7 @@ class Kit:
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False, scene=""):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
         «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat | sit_leg. `civil`: piel y ropa de persona hasta que se levanta. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
@@ -451,6 +446,7 @@ class Kit:
         if wound_bones: p["wound_bones"] = arr(wound_bones)
         if civil: p["civil"] = "true"
         if known_flag: p["known_flag"] = '"%s"' % known_flag; p["unknown_lines"] = arr(unknown_lines)
+        if scene: p["scene"] = 'NodePath("%s")' % scene   # LiveCue con la conversación completa
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
 
     # --- Cámaras y apariciones
@@ -566,6 +562,22 @@ class Kit:
         """Escena de encuentro con una persona viva y franjas de cine (add_encounter). Va en Interactables (se dibuja en vivo)."""
         self.group("Interactables")
         add_encounter(self.s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra)
+
+    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True):
+        """Escena hecha de planos que parte sola (levels/kit/live/live_cue.gd). `area`: (x0, z0, x1, z1) donde tiene que estar Isabella."""
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
+        p = {"script": self.s.res("res://levels/kit/live/live_cue.gd", "Script"), "id": '"%s"' % cue_id}
+        if requires: p["requires_flags"] = arr(requires)
+        if item: p["requires_item"] = '"%s"' % item
+        if area: p["area"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in area)
+        if forbid: p["forbid_flags"] = arr(forbid)
+        if once: p["once_flag"] = '"%s"' % once
+        if sets: p["sets_flags"] = arr(sets)
+        if delay != 0.6: p["delay"] = fmt(float(delay))
+        if by_hand: p["by_hand"] = "true"
+        if not needs_calm: p["needs_calm"] = "false"
+        self.group("Interactables")
+        self.s.node(name, "Node3D", "Interactables", **p)
 
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)

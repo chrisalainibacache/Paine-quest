@@ -3398,5 +3398,11 @@
  "sala": "res://levels/tracks/derailed_train.tscn",
  "bestia": {
   "model": "res://assets/characters/maquinista/maquinista.glb"
- }
+ },
+ "fin": [
+  -3.422,
+  0.05,
+  1.366,
+  -80.7
+ ]
 }

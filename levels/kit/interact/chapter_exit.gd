@@ -12,6 +12,8 @@ extends Interactable
 @export_multiline var question: String = "¿Seguir? No podré volver."
 ## Lo que se oye/lee al aceptar, antes de cerrar el capítulo (p. ej. la radio).
 @export var before_lines: PackedStringArray = []
+## Escena que hay que haber visto antes de salir (LiveCue): si falta, parte al usar la salida.
+@export var scene: NodePath
 @export var accept_text: String = "SEGUIR"
 
 
@@ -32,6 +34,10 @@ func requirements_met() -> bool:
 
 
 func interact(_player: Player) -> void:
+    var cue := get_node_or_null(scene) as LiveCue
+    if cue != null and cue.enabled and not cue.was_seen() and not cue.is_running():
+        cue.play()
+        return
     if key_item != null and not lock_id.is_empty() and not GameState.has_flag("unlocked:" + lock_id):
         if not GameState.inventory.has_id(key_item.id):
             await Dialogue.say([locked_text if not locked_text.is_empty() else "Está cerrado con llave."])

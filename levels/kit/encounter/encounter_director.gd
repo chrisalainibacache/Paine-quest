@@ -1,6 +1,6 @@
 extends "res://levels/kit/encounter/encounter_config.gd"
 ## Director de una escena de encuentro con una persona viva (franjas de cine, sin pausa del árbol, cámara fija de la sala).
-## (Con `video_path` y `video_enabled`, ARMING se reemplaza por VIDEO: el FMV de encounter_video.gd corre en lugar de la escena viva, que es el respaldo.)
+## (Con `reel` y `reel_enabled`, ARMING se reemplaza por REEL: la escena hecha de planos corre en lugar de esta, que es el respaldo.)
 ## WAITING -> ARMING -> ARRIVING -> STOPPING -> TALKING -> LEAVING -> CLEANUP -> DONE (ver docs/PLAN_ENCUENTROS.md §B2).
 ##  - Entra por una puerta FUERA de cuadro (solo se oye abrir/cerrar), camina lento (~1 m/s), se detiene frente a Isabella, conversa y sale.
 ##  - Isabella camina sola a su marca (isabella_puppet.gd). La escena NO se salta; los subtítulos avanzan por tiempo.
@@ -11,14 +11,14 @@ extends "res://levels/kit/encounter/encounter_config.gd"
 signal state_changed(state: int)
 signal finished(completed: bool)
 
-enum State { WAITING, ARMING, VIDEO, ARRIVING, STOPPING, TALKING, LEAVING, CLEANUP, DONE }
+enum State { WAITING, ARMING, REEL, ARRIVING, STOPPING, TALKING, LEAVING, CLEANUP, DONE }
 
 const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
 const ACTOR := preload("res://levels/kit/encounter/encounter_actor.gd")
 const CUES := preload("res://levels/kit/encounter/encounter_cues.gd")
 const PUPPET := preload("res://levels/kit/encounter/isabella_puppet.gd")
-const FMV := preload("res://levels/kit/encounter/encounter_fmv.gd")
+const REEL := preload("res://levels/kit/encounter/encounter_reel.gd")
 const POLL := 0.25
 const ARMING_TIME := 0.3
 const ARRIVE_CAP := 15.0
@@ -32,8 +32,8 @@ const AFTER_HOLD := 0.7   # tras el sonido de remate, Isabella sigue mirando ant
 
 ## Las pruebas y capturas lo apagan (como SceneLoader.intros_enabled).
 static var enabled := true
-## INTERRUPTOR del video: false = siempre la escena viva (también se puede quitar `video` en tools/level_gen/switch_house.py y regenerar).
-static var video_enabled := true
+## false = siempre la escena simple (el respaldo). Lo usan las pruebas.
+static var reel_enabled := true
 
 var state := State.WAITING
 var history: Array[int] = [State.WAITING]
@@ -54,11 +54,11 @@ var _bars_closing := false
 var _cleaned := false
 var _after_t := -1.0   # cuenta del remate sonoro (-1 = no empezó)
 var _after_played := false
-var _fmv: RefCounted   # el video (FMV) que reemplaza a la escena viva; ver encounter_fmv.gd
+var _reel: RefCounted   # la escena hecha de planos; ver encounter_reel.gd
 
 
 func _init() -> void:
-    _fmv = FMV.new(self)
+    _reel = REEL.new(self)
 
 
 func _ready() -> void:
@@ -69,12 +69,13 @@ func _ready() -> void:
     if not forbid_flag.is_empty() and GameState.has_flag(forbid_flag):
         _wait(0.0)   # bloqueo permanente desde el inicio: se anota y no se carga el modelo
         return
+    _reel.prepare()
     _build_actor()
 
 
 func _build_actor() -> void:
-    if actor != null or not enabled or entry_path.size() < 2 or _fmv.wanted():
-        return   # con video no se arma la persona viva (solo si el video falla)
+    if actor != null or not enabled or entry_path.size() < 2 or _reel.wanted():
+        return   # con la escena de planos no se arma la persona simple
     actor = ACTOR.new()
     actor.name = "Actor"
     add_child(actor)
@@ -108,14 +109,14 @@ func _physics_process(delta: float) -> void:
             _poll = POLL
             _wait(POLL)
         return
+    if state == State.REEL:
+        return   # avanza sola, con su propio bloqueo; terminar o cortarse llega por señal
     if not is_instance_valid(_player) or not _player.is_alive() or SceneLoader.is_busy():
         abort()
         return
     _lock.reassert()
     _puppet.step(delta)
     match state:
-        State.VIDEO:
-            pass   # el video avanza solo; terminar, fallar o abortar llegan por señal
         State.ARMING:
             if _t >= ARMING_TIME:
                 _arrive()
@@ -147,12 +148,12 @@ func _wait(step: float) -> void:
     _build_actor()
     _player = get_tree().get_first_node_in_group("player") as Player
     _ready_for = _ready_for + step if _guards_ok() else 0.0
-    if (actor != null or _fmv.wanted()) and _ready_for >= delay:
+    if (actor != null or _reel.wanted()) and _ready_for >= delay:
         _arm()
 
 
 func _guards_ok() -> bool:
-    if (actor == null and not _fmv.wanted()) or _player == null or not _player.is_alive() or _player.controls_locked or _player.cinematic_immune or _player.is_hurt():
+    if (actor == null and not _reel.wanted()) or _player == null or not _player.is_alive() or _player.controls_locked or _player.cinematic_immune or _player.is_hurt():
         return false
     if GameState.cooperative or SceneLoader.is_busy() or Dialogue.is_open() or _player.interaction.busy:
         return false
@@ -180,9 +181,9 @@ func pick_lines() -> void:
 
 func _arm() -> void:
     pick_lines()
-    if _fmv.wanted() and _fmv.arm():
+    if _reel.wanted() and _reel.arm():
         return
-    _build_actor()   # respaldo: el video falló o no hay (ya armada = no hace nada)
+    _build_actor()   # respaldo (ya armada = no hace nada)
     _go(State.ARMING)
     camera_at_start = get_viewport().get_camera_3d()
     _lock.begin(get_tree(), _player)
@@ -317,10 +318,10 @@ func _cleanup() -> void:
     if _cleaned:
         return
     _cleaned = true
-    var completed: bool = _fmv.done or (history.has(State.LEAVING) and actor != null and actor.path_done)
+    var completed: bool = _reel.done or (history.has(State.LEAVING) and actor != null and actor.path_done)
     if state != State.CLEANUP:
         _go(State.CLEANUP)
-    _fmv.release()
+    _reel.release()
     _puppet.end()
     _lock.end()
     if is_instance_valid(_letterbox):

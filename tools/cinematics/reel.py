@@ -172,7 +172,7 @@ class Reel:
             if "bestia" in extra:   # Skull: un tronco de 45 cm de radio y brazos que alcanzan 1,6 m al abrirlos
                 R = np.array([x[:4] for x in extra["bestia"]["ruta"]], float); xz = np.stack([np.interp(p1.t, R[:, 0], R[:, 1]), np.interp(p1.t, R[:, 0], R[:, 3])], -1); lejos = np.linalg.norm(p1.P[:, 0][:, [0, 2]] - xz, axis=1); lim = 1.9 if extra["bestia"]["clip"] in ("gritar", "caer", "golpe") else .95
                 if lejos.min() < lim: s.fallas.append("plano %d, %.2f s: Skull queda a %.2f m de %s" % (k + 1, s.at + p1.t[lejos.argmin()], lejos.min(), w1))
-        ALIAS = dict(cerca="isabella", primera="isabella", escribe="salinas"); s.rev.append(dict(ini=(v(*cam), v(*aim), fov), fin=(v(*(cam if to_cam is None else to_cam)), v(*(aim if to_aim is None else to_aim)), to_fov or fov), gente={ALIAS.get(w_, w_): (p.P[0], p.P[int(round(s.dur * FPS)) - 1]) for w_, (p, _) in (people or {}).items()}, si=extra.get("si"), no=extra.get("no"), sale=extra.pop("sale", ()))); d.pop("sale", None)
+        ALIAS = dict(cerca="isabella", primera="isabella", escribe="salinas"); s.rev.append(dict(ini=(v(*cam), v(*aim), fov), fin=(v(*(cam if to_cam is None else to_cam)), v(*(aim if to_aim is None else to_aim)), to_fov or fov), gente={ALIAS.get(w_, w_): (p.P[0], p.P[int(round(s.dur * FPS)) - 1]) for w_, (p, _) in (people or {}).items()}, si=extra.get("si"), no=extra.get("no"), sale=extra.pop("sale", ()), mira={ALIAS.get(w_, w_): p.forward(0)[int(round(s.dur * FPS)) - 1] for w_, (p, _) in (people or {}).items()})); d.pop("sale", None)
         for who, (p, shapes) in (people or {}).items(): clip = f"{who}_{k}"; p.save(f"{s.bin}/{clip}.bin", shapes); d["people"][who] = clip
         if objects: F = len(next(iter(objects.values()))[0]); save_nodes(f"{s.bin}/objetos_{k}.bin", {n: (many(a, F), np.broadcast_to(q, (F, 4))) for n, (a, q) in objects.items()}); d["objects"] = f"objetos_{k}"
         s.d["shots"].append(d)
@@ -191,8 +191,12 @@ class Reel:
                         P = x["gente"][q][1 if x is a else 0]
                         if q not in y["gente"] and q not in b["sale"] and en_cuadro(P[[0, len(P) // 4]], *cam).any(): f = "corte %d a %d: %s %s dentro de cuadro" % (i + 1, j + 1, q, m); s.fallas += [f] if f not in s.fallas else []
         for f in s.fallas: print("  OJO", s.name, f)
+    def final(s):
+        """dónde queda Isabella al volver el control: el último plano en que sale, salvo que la escena traiga `fin`."""
+        for x in reversed(s.rev):
+            if "isabella" in x["gente"]: P = x["gente"]["isabella"][1][0]; m = x["mira"]["isabella"]; return [round(float(P[0]), 3), .05, round(float(P[2]), 3), round(float(np.degrees(np.arctan2(m[0], m[2]))), 1)]
     def write(s):
-        s.revisar()
+        s.revisar(); s.d.setdefault("fin", s.final())
         usados = {c + ".bin" for d in s.d["shots"] for c in list(d["people"].values()) + ([d["objects"]] if "objects" in d else [])}
         for viejo in (set(os.listdir(s.bin)) - usados): os.remove(s.bin + "/" + viejo)   # lo de versiones anteriores no se hornea
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])

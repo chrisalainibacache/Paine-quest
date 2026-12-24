@@ -617,5 +617,11 @@
    ]
   ]
  ],
- "sala": "res://levels/station/oficina_jefe.tscn"
+ "sala": "res://levels/station/oficina_jefe.tscn",
+ "fin": [
+  -2.892,
+  0.05,
+  2.993,
+  172.6
+ ]
 }

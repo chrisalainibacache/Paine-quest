@@ -6,6 +6,7 @@ extends RefCounted
 
 const ANIMATIONS := preload("res://actors/enemies/infected_animations.res")
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
+const BIPED_NAMES := preload("res://actors/shared/biped_names.gd")
 const ENEMY_DIR := "res://data/enemies/"
 
 static var _cache: Dictionary = {}
@@ -38,6 +39,7 @@ static func precache_async() -> void:
             if scene != null and not scene.resource_path.is_empty() and not paths.has(scene.resource_path):
                 paths.append(scene.resource_path)
                 var model := scene.instantiate() as Node3D
+                BIPED_NAMES.humanize(model)
                 _waiting.append([scene.resource_path, model, _find_skeleton(model)])
     _task = WorkerThreadPool.add_task(_build_all.bind(_waiting.duplicate()), false, "infected_library")
 

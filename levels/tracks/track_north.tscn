@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="34_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_fast.tres" id="35_infected_fas"]
 [ext_resource type="Resource" path="res://data/enemies/infected_burnt.tres" id="36_infected_bur"]
-[ext_resource type="Resource" path="res://data/enemies/infected_office.tres" id="37_infected_off"]
+[ext_resource type="Resource" path="res://data/enemies/person_arturo.tres" id="37_person_artur"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="38_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="39_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="40_infected_fir"]
@@ -929,12 +929,10 @@ start_state = "corpse"
 [node name="Arturo" parent="Enemies" instance=ExtResource("34_infected")]
 position = Vector3(-2.4, 0.08, 0.15)
 rotation = Vector3(0, 1.57, 0)
-data = ExtResource("37_infected_off")
+data = ExtResource("37_person_artur")
 start_state = "corpse"
 corpse_pose = "prone"
 corpse_briefcase = true
-cloth_names = PackedStringArray("Suit")
-cloth_colors = PackedColorArray(0.4, 0.4, 0.43, 1)
 
 [node name="ArturoLook" type="Node3D" parent="Interactables"]
 position = Vector3(-2.3, 0, -0.1)

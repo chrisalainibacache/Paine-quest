@@ -123,7 +123,7 @@ k.infected("Body1", (0.4, 0.05, 1.9), yaw=0.8, state="corpse", kind="infected_bu
 k.infected("Body2", (2.2, 0.05, 2.5), yaw=2.4, state="corpse")
 # Don Arturo, el del andén norte: boca abajo entre los durmientes, con su maletín (el cadáver es del capítulo 2; el grito se oyó en el capítulo 1).
 with k.untracked():
-    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True)
+    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="person_arturo", pose="prone", briefcase=True)
     k.examine("ArturoLook", (-2.3, 0, -0.1), ["El caballero del andén. Boca abajo entre los durmientes.",
                                               "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.",
                                               "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3, known_flag="met:arturo", sets_flag="seen:arturo_dead",

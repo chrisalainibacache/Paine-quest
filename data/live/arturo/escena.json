@@ -587,5 +587,11 @@
    0.94
   ]
  ],
- "sala": "res://levels/station/platform.tscn"
+ "sala": "res://levels/station/platform.tscn",
+ "fin": [
+  -4.213,
+  0.05,
+  3.127,
+  72.5
+ ]
 }

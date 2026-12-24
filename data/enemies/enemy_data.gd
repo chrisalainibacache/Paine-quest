@@ -45,3 +45,5 @@ extends Resource
 @export var throw_max_range: float = 8.0
 ## Equipo especial que se arma por código sobre el modelo ("" = ninguno, "skull" = el jefe del capítulo 4).
 @export var kit: String = ""
+## Otra textura para un material del modelo, por nombre del material (la mordida del cabo Fuentes, el abrigo de la señora de Hernán).
+@export var skins: Dictionary[String, Texture2D] = {}

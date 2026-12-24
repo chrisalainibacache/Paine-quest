@@ -548,5 +548,11 @@
    ]
   ]
  ],
- "sala": "res://levels/station/storeroom.tscn"
+ "sala": "res://levels/station/storeroom.tscn",
+ "fin": [
+  -2.2,
+  0.05,
+  -0.35,
+  -120.0
+ ]
 }

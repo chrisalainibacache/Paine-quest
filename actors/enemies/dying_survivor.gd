@@ -22,6 +22,8 @@ extends Interactable
 @export var wound_bones: PackedStringArray = []
 ## Modelo de infectado que mientras habla se ve como persona (piel y ropa limpias); al levantarse recupera su aspecto de infectado.
 @export var civil := false
+## Escena con la conversación completa (LiveCue): reemplaza a `lines` y en ella muere; después solo se dice la última de `death_lines`.
+@export var scene: NodePath
 
 const BREATH_HZ := 0.35
 ## Cuánto sube y baja el pecho (radianes): sutil.
@@ -118,14 +120,24 @@ func interact(player: Player) -> void:
             _busy = false
             return
     var known := known_flag.is_empty() or unknown_lines.is_empty() or GameState.has_flag(known_flag)
+    var cue := get_node_or_null(scene) as LiveCue
+    var filmed := cue != null and cue.enabled and not cue.was_seen()
+    if filmed:
+        if not await cue.play():
+            _busy = false
+            return
+        _dead = true   # ya murió ahí: queda con la cabeza caída
+        _fall = HEAD_FALL_TIME
     # Mientras conversan los dos siguen vivos: él respira y la mira, ella se agacha con el arma abajo (el mensaje pausa todo lo demás).
     process_mode = Node.PROCESS_MODE_ALWAYS
-    _listener = player
-    if player != null:
+    if not filmed:
+        _listener = player
+    if player != null and not filmed:
         # Junto a quien está en el suelo se agacha; de pie o agachada, le mira la cara.
         var face := _skeleton.global_transform * _skeleton.get_bone_global_pose(_head).origin if _head >= 0 else Vector3.INF
         player.begin_talk(_body.corpse_pose != "sit_seat", face)
-    await Dialogue.say(Array(lines if known else unknown_lines))
+    if not filmed:
+        await Dialogue.say(Array(lines if known else unknown_lines))
     if item != null:
         GameState.set_flag(_given_flag())
         GameState.inventory.add(item, gives_amount)
@@ -145,9 +157,10 @@ func interact(player: Player) -> void:
         GameState.set_flag(gives_flag)
     GameState.set_flag(_talked_flag())
     # Muere a la vista: la cabeza cae mientras se leen las últimas líneas.
-    _dead = true
-    _fall = 0.0
-    await Dialogue.say(Array(death_lines))
+    if not filmed:
+        _dead = true
+        _fall = 0.0
+    await Dialogue.say(Array(death_lines.slice(-1) if filmed else death_lines))
     process_mode = Node.PROCESS_MODE_INHERIT
     _countdown = rise_after_s
     _busy = false
@@ -243,7 +256,8 @@ func _look_alive() -> void:
             for i in mi.mesh.get_surface_count():
                 _eyes.append([mi, i, mi.get_surface_override_material(i)])
         mi.material_overlay = null   # las manchas de infectado (InfectedGore.dress) vuelven solas en turn()
-    LOOK.dress(_body.model, PackedStringArray(), PackedColorArray())
+    if not _skeleton.has_meta("biped"):   # las personas de las escenas ya tienen piel y ropa de persona
+        LOOK.dress(_body.model, PackedStringArray(), PackedColorArray())
 
 
 ## Ojos de persona (no lechosos) en los modelos que traen un material «Eye» propio.

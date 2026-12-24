@@ -1162,5 +1162,11 @@
    -13
   ]
  ],
- "sala": "res://levels/station/ticket_office.tscn"
+ "sala": "res://levels/station/ticket_office.tscn",
+ "fin": [
+  1.955,
+  0.05,
+  -2.353,
+  66.3
+ ]
 }
