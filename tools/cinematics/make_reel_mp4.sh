@@ -2,6 +2,7 @@
 # Graba una escena hecha de planos (live_reel.gd) y arma un MP4 que se ve en cualquier teléfono (H.264 + AAC, 30 cuadros por segundo).
 # Uso: GODOT=<ruta> [SIZE=1600x720] tools/cinematics/make_reel_mp4.sh <id> <salida.mp4> <carpeta de trabajo>
 # TRAMOS="8.3 13;16.2 22.4" regraba solo esos segundos sobre lo ya grabado (y el sonido entero).
+# LIMPIO=1 saca las franjas y los subtítulos (con SIZE=1280x720 queda una copia para otro programa).
 # La imagen va en cuatro tramos a la vez, cortados en cambios de plano; el sonido, aparte.
 cd "$(dirname "$0")/../.."
 size="${SIZE:-1600x720}"; work="$3"; mkdir -p "$work/i"; 

@@ -46,6 +46,8 @@ func _run() -> void:
     else:   # el remezón de cámara también viene en los avisos: solo se sacan los que ya pasaron
         scene.set("cues", (scene.get("cues") as Array).filter(func(cue: Array) -> bool: return float(cue[0]) >= from))
     (scene.get("_letterbox") as Node).call("_process", 1.0)
+    if OS.has_environment("LIMPIO"):   # copia sin franjas ni subtítulos, para trabajarla en otro programa
+        (scene.get("_letterbox") as CanvasLayer).visible = false
     if args[2] == "fotos":
         scene.set_process(false)
         for text in args[3].split(","):

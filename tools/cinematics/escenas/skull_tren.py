@@ -76,12 +76,12 @@ E.shot((-5.85, 2.02, .62), (2.4, 2.45, .30), 46, {"isabella": (e, her_face(t, fe
 
 # 5. Abajo, entre el polvo: se queda un momento agachado y se endereza de a poco, primero las piernas y al final la cara.
 E.time(9.6, 12.1)
-E.shot((1.70, .62, 1.62), (4.75, 1.12, .72), 50, None, None, ("Polvo",), 1.0, [light((2.8, 2.9, 1.9), LUN, 2.4, 5.), light((6.7, 2.2, .1), FUE, 3.8, 5.5), light((3.3, .8, -.5), FUE, .8, 4.)], to_cam=(1.55, .74, 1.50), to_aim=(4.75, 1.48, .74), polvo={"Polvo": -.80}, shake=.6,
+E.shot((1.70, .62, 1.62), (4.75, 1.12, .72), 50, None, None, ("Polvo",), 1.0, [light((2.8, 2.9, 1.9), LUN, 2.4, 5.), light((6.7, 2.2, .1), FUE, 3.8, 5.5), light((3.3, .8, -.5), FUE, .8, 4.)], to_cam=(1.45, .74, 1.50), to_aim=(4.75, 1.54, .74), polvo={"Polvo": -.80}, shake=.6,
        bestia=skull("caer", [[0, SK[0], .1, SK[1], -90]], 1.40, lazo=False, brasa=[[0, .8], [2.5, 1.2]]))
 
 # 5b. De frente: abre los brazos despacio, se echa atrás y ruge. No avanza.
 E.time(12.1, 16.3); D5 = .55; g5 = RUGE - D5
-E.shot((1.05, .92, 1.00), (4.72, 1.60, .76), 52, None, None, ("Polvo",), 1.0, [light((2.6, 3.1, 1.7), LUN, 2.4, 6.), light((6.8, 2.6, .2), FUE, 3.6, 5.5), light((2.8, .9, -.3), FUE, .9, 4.5)], to_cam=(1.60, .96, .97), to_aim=(4.72, 1.50, .76), to_fov=49, shake=.8, polvo={"Polvo": -3.3},
+E.shot((1.30, .92, .99), (4.72, 1.52, .76), 51, None, None, ("Polvo",), 1.0, [light((2.6, 3.1, 1.7), LUN, 2.4, 6.), light((6.8, 2.6, .2), FUE, 3.6, 5.5), light((2.8, .9, -.3), FUE, .9, 4.5)], to_cam=(2.05, 1.05, .93), to_aim=(4.72, 1.72, .76), to_fov=50, shake=.8, polvo={"Polvo": -3.3},
        bestia=skull("gritar", [[0, SK[0], .1, SK[1], -90]], D5, lazo=False, brasa=[[0, 1.2], [g5 - .5, 1.2], [g5 + .1, 2.8], [4.2, 2.2]]))
 
 # 6. Ella: el susto, y los ojos se van a la puerta.
