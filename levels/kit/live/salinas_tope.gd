@@ -85,6 +85,16 @@ func _write() -> void:
     ]
 
 
+## El último cuadro, sin escena: al volver a la sala.
+func show_end(live_cast: Node3D) -> void:
+    cast = live_cast
+    _write()
+    cast.call("show_bodies", acting, length)
+    _stage(length)
+    get_parent().get_node("Spray").call("splash", -1.0)
+    cast.call("head_shadow", true)
+
+
 func _sound(sound: String, at: Vector3, db: float) -> void:
     Sfx.play(sound, to_global(at), db, 0.02)
 

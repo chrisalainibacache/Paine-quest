@@ -3,7 +3,7 @@ extends SceneTree
 ##   imagen: … --resolution 1600x720 --fixed-fps 30 -s res://tools/record_live_scene.gd -- <lista|tope> <carpeta> <desde> <hasta>   (un JPG por cuadro)
 ##   sonido: … --fixed-fps 30 --write-movie <carpeta/a.png> -s … -- <lista|tope> sonido   (no dibuja la sala; imprime en qué cuadro empieza)
 
-const ROOM := "res://levels/test/galpon_salinas.tscn"
+const ROOM := "res://levels/tracks/galpon_carga.tscn"
 
 
 func _init() -> void:
@@ -18,6 +18,7 @@ func _run() -> void:
     SaveSystem.save_path = "user://grabacion_%s.json" % args[0]
     GameState.new_game()
     GameState.room_path = ROOM
+    GameState.spawn_id = "from_convoy"
     GameState.set_flag("talked:rojas")   # el video cuenta la partida en que Isabella encontró al sargento
     change_scene_to_file("res://main.tscn")
     for i in 24:   # la sala termina de aparecer (fundido de entrada)

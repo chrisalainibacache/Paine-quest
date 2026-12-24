@@ -13,11 +13,16 @@ const KNOCK_WINDOW := 2.0 / 3.0
 const SPASM_ANGLE := 4.0
 const SPASM_TIME := 0.22
 const ANIM := "z/LayToIdle"
+## Tendido, la cadera queda por lo menos a esta altura del piso: el clip hunde a los cuerpos más altos que el infectado común.
+const HIP_FLOOR := 0.13
 
 var delay := 1.0
 var _body: Node3D
 var _skeleton: Skeleton3D
 var _hips := -1
+## Hueso del pie → altura en reposo, solo en los cuerpos de las escenas: con los pasos del infectado común andaban a 9 cm del piso.
+var _soles: Dictionary[int, float] = {}
+var _sink := 0.0
 var _base := Quaternion.IDENTITY
 var _anim: AnimationPlayer
 var _time := 0.0
@@ -31,6 +36,10 @@ func setup(body: Node3D, skeleton: Skeleton3D) -> void:
     _skeleton = skeleton
     if skeleton != null:
         _hips = skeleton.find_bone("Hips")
+        if skeleton.has_meta("biped"):
+            for bone in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+                if skeleton.find_bone(bone) >= 0:
+                    _soles[skeleton.find_bone(bone)] = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).origin.y
     set_physics_process(false)
 
 
@@ -75,6 +84,30 @@ func can_knock_down() -> bool:
     if not _rising:
         return true
     return _time - delay < _anim.get_animation(ANIM).length / RISE_SPEED * KNOCK_WINDOW
+
+
+## Sube el cuerpo lo que el clip lo hunde en el piso; al levantarse, la cadera sube sola y esto llega a cero.
+func keep_on_floor(down: bool) -> void:
+    var model: Node3D = _body.get("model")
+    if _hips < 0 or model == null:
+        return
+    var height := (_skeleton.global_transform * _skeleton.get_bone_global_pose(_hips)).origin.y - _body.global_position.y - model.position.y
+    if down:
+        _sink = 0.0
+        model.position.y = clampf(HIP_FLOOR - height, 0.0, 0.2)
+        return
+    model.position.y = 0.0
+
+
+## De pie: baja hasta que el pie de apoyo toca el piso.
+func plant_feet(delta: float) -> void:
+    if _soles.is_empty():
+        return
+    var gap := 0.12
+    for bone in _soles:
+        gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - _soles[bone])
+    _sink = maxf(gap, 0.0) if gap < _sink else move_toward(_sink, gap, delta * 0.3)
+    (_body.get("model") as Node3D).position.y = -_sink
 
 
 ## Duración total de la levantada actual (tirado + clip lento).

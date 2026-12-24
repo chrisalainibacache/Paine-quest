@@ -101,6 +101,15 @@ static func hold(who: String) -> void:
         _instance._lose(12.0)
 
 
+## Algo grande cambió de lugar en la sala (el vagón de Salinas): por dónde puede caminar se calcula de nuevo.
+static func room_changed_shape() -> void:
+    NAV.forget()
+    if _instance == null or _instance._room == null or not is_instance_valid(_instance.stalker):
+        return
+    _instance.nav = NAV.of(_instance._room)
+    _instance.stalker.nav = _instance.nav
+
+
 static func release(who: String) -> void:
     _holds.erase(who)
 

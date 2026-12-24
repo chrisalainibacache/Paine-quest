@@ -55,7 +55,8 @@ func _go(room: String, spawn: String, flags := {}) -> void:
         await _restart()
     while SceneLoader.is_busy():
         await _frames(1)
-    GameState.flags = {"visited:sala_locomotora": true, "unlocked:shed_gate": true}
+    GameState.flags = {"visited:sala_locomotora": true, "unlocked:shed_gate": true,
+        "salinas:muerto": true}   # mientras él vive, en el galpón Skull no entra (salinas_flow.gd)
     GameState.flags.merge(flags, true)
     player.health = 100
     GameState.health = 100

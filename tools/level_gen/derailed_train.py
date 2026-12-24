@@ -80,7 +80,7 @@ for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "tra
 # y nunca se cruzan. Las dos marcas son las de la cinemática «Skull en el tren»: si cambia una, cambia la otra.
 ISABELLA_MARK, SKULL_MARK = (-3.4, 0.05, 1.35), (4.8, 0.05, 0.75)
 with k.untracked():
-    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', starts_at_x="-4.4",
+    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', scene='NodePath("../SceneSkull")', starts_at_x="-4.4",
                isabella_mark=v3(ISABELLA_MARK), skull_mark=v3(SKULL_MARK),
                body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
                lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")', visit_first='"visited:sala_locomotora"',
@@ -101,18 +101,18 @@ k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tr
 k.infected("Heavy", (-0.5, 0.05, 1.5), yaw=-math.pi / 2, state="feeding", heavy=True)
 k.infected("Lying", (-4.6, 0.05, 0.4), yaw=1.0, state="lying", kind="infected_pale")
 k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_worker")
-# Escena de Hernán junto a la puerta del coche: su cadáver (mismo overol que cuando huyó) con una foto en la mano, el celular con la pantalla
-# trizada entre los dos y, a 2 m, su esposa de abrigo rojo, infectada, fingiéndose muerta: se levanta cuando Isabella se acerca a leer el celular.
+k.live_cue("SceneSkull", "skull_tren", by_hand=True)   # la pide FirstEncounter
+# «Contesta»: Hernán encontró a su señora. Los dos en el ripio, junto a la entrada; ella, de abrigo rojo y con el teléfono de él en el bolsillo,
+# se levanta cuando Isabella se acerca. Si lo conoció en la oficina, antes lo llama y suena ahí mismo (tools/cinematics/escenas/contesta.py:
+# mismas posiciones). Los infectados de la sala no salen en la escena.
 with k.untracked():
-    k.infected("Hernan", (-10.9, 0.05, 3.5), yaw=0.6, state="corpse", kind="infected_laborer", cloth={"Orange": (0.28, 0.36, 0.25)})
-    k.examine("HernanLook", (-10.5, 0, 3.0), ["El hombre de la oficina de Raúl. Mordido en el cuello.",
-                                              "En la mano, la foto: él y una mujer de abrigo rojo.",
+    k.infected("Hernan", (-10.27, 0.05, 0.34), yaw=math.radians(-100), state="corpse", kind="person_hernan", pose="prone")
+    k.examine("HernanLook", (-9.6, 0, 0.75), ["El hombre de la oficina de Raúl. Mordido en el cuello.", "Sobre el abrigo rojo, la foto que me mostró.",
                                               "Leo: La encontró, Isabella."], reach=1.3, known_flag="met:hernan",
-              unknown_lines=["Un hombre de overol. Mordido en el cuello.", "En la mano, una foto: él y una mujer de abrigo rojo.",
+              unknown_lines=["Un hombre de overol. Mordido en el cuello.", "Al lado, una mujer de abrigo rojo. Murió tomándola.",
                              "Leo: La andaba buscando, Isabella."])
-    k.mesh("Phone", "Interactables", (0.07, 0.012, 0.14), k.emissive((0.55, 0.75, 1.0), 1.4), (-10.0, 0.02, 3.2), rot=(0, 0.4, 0))
-    k.examine("PhoneLook", (-10.0, 0, 3.2), ["Un celular con la pantalla trizada. 37 llamadas perdidas: HERNÁN."], reach=1.4)   # 1,0 no alcanzaba desde el piso caminable (auditoría)
-    k.infected("Esposa", (-8.1, 0.05, 3.9), yaw=-1.2, state="lying", kind="infected_woman", cloth={"Blouse": (0.75, 0.06, 0.06)})
+    k.infected("Esposa", (-10.5, 0.05, -0.24), yaw=math.pi / 2, state="lying", kind="person_senora")
+    k.live_cue("SceneContesta", "contesta", requires=("met:hernan",), area=(-12.7, -1.2, -7.4, 3.05), forbid=("stalker:train",), delay=0.2, needs_calm=False)
 # Cámaras (tres franjas; el plan definitivo lo calcula tools/plan_cameras.gd).
 k.camera("West", (-8.6, 1.5, 0.4), (8.8, 3.0, 11.2), (-12.0, 4.8, 3.6), (-6.0, 0.4, 0.8), fov=58)
 k.camera("Mid", (0.0, 1.5, 0.4), (8.8, 3.0, 11.2), (-4.0, 4.8, 3.6), (3.0, 0.4, 0.8), fov=58)

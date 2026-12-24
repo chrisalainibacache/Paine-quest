@@ -13,6 +13,9 @@ const CASES := [
     ["res://levels/station/oficina_jefe.tscn", "", "Hernan", ["found:pistol"], "", ["met:hernan"], null],
     ["res://levels/station/south_platform.tscn", "from_storeroom", "SceneManos", ["beat:paz_1"], "beat:paz_2", ["cinematic:manos"], null],
     ["res://levels/tracks/switch_house.tscn", "from_underpass", "Muchacha", ["found:pistol"], "", ["met:muchacha", "beat:muchacha_gone"], null],
+    ["res://levels/tracks/derailed_train.tscn", "from_track_north", "SceneContesta", ["met:hernan"], "at:-11.6,0.05,2.4", ["cinematic:contesta"], null],
+    ["res://levels/tracks/sala_locomotora.tscn", "from_hub", "SceneCafe", [], "at:-2.6,0.05,0.2", ["cinematic:cafe"], null],
+    ["res://levels/tracks/pasarela_convoy.tscn", "from_shed", "SceneNoMires", ["salinas:muerto"], "", ["cinematic:no_mires"], null],
 ]
 
 var _player: Player
@@ -25,6 +28,9 @@ func _run() -> void:
         await _case(case)
     await _fuentes()
     await _gate()
+    await _skull()
+    await _rojas()
+    await _wagon()
     await _cut()
     _finish()
 
@@ -45,7 +51,7 @@ func _enter(room: String, spawn: String, flags: Array, armed := true) -> Node3D:
     _player = get_first_node_in_group("player") as Player
     var here := main.get("room") as Node3D
     for foe: Node in get_nodes_in_group("enemies"):
-        if here.is_ancestor_of(foe) and foe.get("start_state") != "dying":
+        if foe is Infected and here.is_ancestor_of(foe) and foe.start_state != "dying":
             foe.queue_free()
     await _frames(2)
     return here
@@ -106,7 +112,10 @@ func _case(case: Array) -> void:
     var node := room.get_node("Interactables/" + label)
     if String(case[4]) not in ["", "intro:res://levels/station/platform.tscn"]:   # vacía: la llegada ya cae en la zona que la parte
         _check(not await _starts(node, 1.6), "%s: no parte antes de tiempo" % label)
-    if not String(case[4]).is_empty():
+    if String(case[4]).begins_with("at:"):
+        var at := String(case[4]).substr(3).split_floats(",")
+        _player.global_position = room.to_global(Vector3(at[0], at[1], at[2]))
+    elif not String(case[4]).is_empty():
         GameState.set_flag(case[4])
     _check(await _starts(node, 4.0), "%s: parte sola" % label)
     if not _running(node):
@@ -115,7 +124,7 @@ func _case(case: Array) -> void:
     await _watch(node, label)
     _after(room, label, REEL.read(id), case[5])
     _check(not await _starts(node, 2.0), "%s: no se repite" % label)
-    room = await _enter(case[0], case[1], case[3] + case[5] + ([case[4]] if case[4] != "" else []))
+    room = await _enter(case[0], case[1], case[3] + case[5] + ([case[4]] if case[4] != "" and not String(case[4]).begins_with("at:") else []))
     _check(not await _starts(room.get_node("Interactables/" + label), 2.5), "%s: tampoco al volver a la sala" % label)
 
 
@@ -144,6 +153,52 @@ func _gate() -> void:
     await _watch(cue, "Reja")
     await _seconds(0.3)
     _check(GameState.has_flag("cinematic:manos") and not _player.controls_locked, "Reja: después se puede salir")
+
+
+## El primer encuentro: volviendo de la caseta parte la escena, y al terminar Skull está parado en su marca y ella puede correr.
+func _skull() -> void:
+    SceneLoader.cinematics_enabled = true
+    var room: Node3D = await _enter("res://levels/tracks/derailed_train.tscn", "from_locomotive", ["visited:sala_locomotora"])
+    var cue := room.get_node("Interactables/SceneSkull")
+    var first := room.get_node("Interactables/FirstEncounter")
+    _check(not await _starts(cue, 1.5), "Skull: al salir de la caseta todavía no parte")
+    _player.global_position = room.to_global(Vector3(-4.9, 0.05, 1.3))
+    _check(await _starts(cue, 2.0), "Skull: caminando hacia el vagón parte la escena")
+    await _watch(cue, "Skull")
+    _after(room, "Skull", REEL.read("skull_tren"), ["cinematic:skull_tren", "stalker:train"])
+    var skull: Node3D = first.get("skull")
+    _check(is_instance_valid(skull) and skull.visible and skull.global_position.distance_to(_player.global_position) > 6.0, "Skull: queda en la sala, lejos de ella")
+    _check(room.get_node("Interactables/ToWagon").is_in_group("interactables"), "Skull: la puerta del vagón se puede usar")
+    SceneLoader.cinematics_enabled = false
+
+
+## El sargento Rojas: parte al hablarle y después queda anotado que hablaron.
+func _rojas() -> void:
+    var room: Node3D = await _enter("res://levels/tracks/wagon_interior.tscn", "from_convoy", ["talked:fuentes", "train:barred", "train:bar_out"])
+    var cue := room.get_node("Interactables/SceneBorrese")
+    room.get_node("Enemies/Rojas/Survivor").call("interact", _player)
+    _check(await _starts(cue, 1.0), "Rojas: al hablarle parte la escena")
+    await _watch(cue, "Rojas")
+    await _close_dialogues()
+    await _seconds(0.3)
+    _check(GameState.has_flag("cinematic:borrese") and GameState.has_flag("talked:rojas"), "Rojas: queda anotado")
+    _check(not _player.controls_locked and _player.model.visible, "Rojas: Isabella recupera el control")
+
+
+## La lista del vagón: parte al tomarla, termina en negro y de ahí al fin del capítulo.
+func _wagon() -> void:
+    var room: Node3D = await _enter("res://levels/tracks/vagon_reventado.tscn", "from_house", [])
+    var cue := room.get_node("Interactables/SceneVagon")
+    _check(not await _starts(cue, 1.5), "Vagón: sola no parte")
+    _player.interaction.use(room.get_node("Interactables/TrackExit"))
+    _check(await _starts(cue, 1.0), "Vagón: parte al tomar la lista")
+    _reel(cue).set("clock", 33.7)
+    await _frames(3)
+    _check(cue.get_node_or_null("Negro") != null, "Vagón: termina en negro")
+    await _seconds(2.0)
+    _check(GameState.has_flag("chapter_done:2") and current_scene != null and current_scene.scene_file_path.ends_with("chapter_end.tscn"), "Vagón: después viene el fin del capítulo 2")
+    if current_scene != null and current_scene.scene_file_path.ends_with("chapter_end.tscn"):
+        current_scene.free()
 
 
 ## Cortada a la mitad (Isabella muere, o se cambia de sala): devuelve todo, no marca nada y vuelve a correr entera.

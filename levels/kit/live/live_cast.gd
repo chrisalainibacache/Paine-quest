@@ -132,6 +132,17 @@ func rest(clip: StringName, props: StringName, t: float) -> void:
     pose(t)
 
 
+## Todos en el segundo `t`, sin jugador ni escena; Isabella y la mano no se ven.
+func show_bodies(acting: Dictionary, t: float) -> void:
+    _playing = acting
+    for who: StringName in acting:
+        _players[who].play(acting[who])
+        _players[who].pause()
+    pose(t)
+    person(&"isabella").visible = false
+    person(&"vieja").visible = false
+
+
 ## Sangre que sube por la ropa del teniente hasta la altura `level` (0 = limpio; la capa ni se dibuja).
 ## `upright_at`: segundo de la actuación en que estaba de pie (menos de 0 = ahora): la mancha sigue a la ropa desde ahí.
 func soak(level: float, center: Vector3, upright_at := -1.0) -> void:

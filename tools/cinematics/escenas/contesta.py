@@ -7,7 +7,7 @@ from PIL import Image
 
 ISA = "res://assets/characters/isabella/isabella.glb"; IS = (-9.05, 1.05); SE = v(-10.50, .150, -.24); HE = v(-10.27, .165, .34)
 E = Reel("contesta", 20.0, {"hernan": dict(model="res://assets/characters/hernan/hernan.glb"), "senora": dict(model="res://assets/characters/senora/senora.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True), "primera": dict(model=ISA, close_up=True)},
-         {}, sala="res://levels/tracks/derailed_train.tscn", hide=["Interactables/Phone", "Trains/WreckTipped/Wagon/TailLamp1", "Trains/CoachWest/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp1"], brazos=True, banderas=["met:hernan"])
+         {}, sala="res://levels/tracks/derailed_train.tscn", hide=["Trains/WreckTipped/Wagon/TailLamp1", "Trains/CoachWest/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp-1", "Trains/FreightJammed/Wagon/TailLamp1"], brazos=True, banderas=["met:hernan"])
 P = E.d["props"]; NIDO = v(-10.60, .25, .0); CA = v(IS[0], 1.56, IS[1])
 tl.llamada("Hernán", "Llamando…", "00:41", 5).save(E.out + "/llama.png"); tl.mensajes("00:41", 5, "1 raya", "última vez 00:20", [("h", "00:20"), ("<", "La encontré, señorita."), ("<", "Está helada."), ("<", "Le dejé mi teléfono\nen el abrigo.")], btn="LLAMAR A HERNÁN", pie=" ", quien="Hernán").save(E.out + "/recado.png"); tl.llamada("Hernán", "Llamada terminada", "00:41", 5).save(E.out + "/corta.png"); Image.new("RGB", (64, 128), (3, 3, 4)).save(E.out + "/oido.png")
 P["Telefono"] = dict(telefono="recado.png")

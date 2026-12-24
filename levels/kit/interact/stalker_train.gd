@@ -13,8 +13,6 @@ const CHASE := "chase"
 const DONE := "done"
 const NUDGED := "stalker:nudged"
 const SEEN := "cinematic:skull_tren"
-## La aparición como archivo de video. Si está, se usa sola; si no, corre `_scene` con el juego. Termina con Skull parado en `skull_mark`.
-const VIDEO := "res://assets/video/skull_tren.ogv"
 ## Segundo de «caida» en que vuelve el control: él todavía tiene los brazos abiertos y no parte hasta bajarlos. Es la ventaja de ella.
 const GIVE_BACK := 3.4
 ## Cámara que lo muestra de frente, respecto de donde cae (X va hacia donde está ella): de dónde a dónde se acerca, y a qué altura mira al
@@ -25,6 +23,8 @@ const LOW := Vector3(0.0, 0.75, 0.0)
 const HIGH := Vector3(0.0, 1.5, 0.0)
 
 @export var door_path: NodePath
+## La aparición (live_cue.gd, «skull_tren»): termina con los dos parados en sus marcas. Sin ella, o apagada, corre `_scene`.
+@export var scene: NodePath
 ## Bandera de haber pasado por la caseta: con ella la escena parte sola al caminar hacia el vagón.
 @export var visit_first := ""
 @export var visit_lines: PackedStringArray = []
@@ -119,21 +119,26 @@ func _start() -> void:
     Pursuit.safe_point()
     GameState.set_flag(STAGE, CHASE)
     get_node(door_path).add_to_group("interactables")
-    CinematicGuard.begin(get_tree(), _player)
     Pursuit.thin_out(_room, "")
+    var cue := get_node_or_null(scene) as LiveCue
+    if cue != null and not cue.was_seen() and SceneLoader.cinematics_enabled and await cue.play():
+        skull.appear_at(_room.to_global(skull_mark), 1.0)
+        _place_her()
+        _give_back()
+        return
+    CinematicGuard.begin(get_tree(), _player)
     _player.reset_motion()
     _player.combat.aiming = false
     _player.face_direction(_room.to_global(skull_mark) - _player.global_position, 1.0)
     Dialogue.hold()
-    if not GameState.has_flag(SEEN) and SceneLoader.cinematics_enabled and ResourceLoader.exists(VIDEO):
-        await VideoCinematic.play(self, VIDEO)
-        skull.appear_at(_room.to_global(skull_mark), 1.0)
-        _place_her()
-    else:
-        await _scene()
+    await _scene()
     GameState.set_flag(SEEN)
     Dialogue.release()
     CinematicGuard.end(get_tree(), _player)
+    _give_back()
+
+
+func _give_back() -> void:
     skull.process_mode = Node.PROCESS_MODE_INHERIT
     _player.controls_locked = false
     if not lines.is_empty():

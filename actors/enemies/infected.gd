@@ -437,6 +437,9 @@ func _physics_process(delta: float) -> void:
 
     if _hearing.tick(delta):
         _wake_by_noise()
+    _rise.keep_on_floor(state in [State.LYING, State.RISING])
+    if state in [State.IDLE, State.CHASE, State.ATTACK, State.STAGGER, State.SCREAM]:
+        _rise.plant_feet(delta)
 
     var move := Vector3.ZERO
     match state:

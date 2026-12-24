@@ -1,10 +1,10 @@
 extends "res://tests/test_case.gd"
-## Escena en vivo del teniente Salinas («La lista» y «El tope») en su sala de prueba: parte sola al acercarse, bloquea y restaura todo,
+## Escena en vivo del teniente Salinas («La lista» y «El tope») en el galpón de carga: parte sola al acercarse, bloquea y restaura todo,
 ## no se salta, sigue sola si nadie toma la hoja, y los cuerpos no patinan ni saltan.
 ## Uso: godot --headless --path . -s res://tests/live_scene_test.gd
 
-const ROOM := "res://levels/test/galpon_salinas.tscn"
-const GALPON := "res://levels/tracks/galpon_carga.tscn"
+const ROOM := "res://levels/tracks/galpon_carga.tscn"
+const GALPON := "res://levels/tracks/convoy_side.tscn"
 
 var _flow: Node3D
 var _player: Player
@@ -12,6 +12,7 @@ var _player: Player
 
 func _run() -> void:
     await _start_game("user://live_scene_test.json")
+    LiveCue.enabled = true
     await _load_room()
     _script_rules()
     _bodies()
@@ -25,7 +26,7 @@ func _run() -> void:
 
 
 func _load_room() -> void:
-    SceneLoader.go_to(ROOM, "start")
+    SceneLoader.go_to(ROOM, "from_convoy")
     await _seconds(1.2)
     _flow = (main.get("room") as Node).get_node("SalinasFlow")
     _player = get_first_node_in_group("player") as Player
@@ -137,12 +138,12 @@ func _finish_tope() -> void:
 
 ## Cambiar de sala a mitad de la escena restaura todo.
 func _abort() -> void:
-    SceneLoader.go_to(GALPON, "from_convoy")
+    SceneLoader.go_to(GALPON, "from_shed")
     await _seconds(1.2)
     await _load_room()
     _flow.call("start_lista", _player)
     await _seconds(0.3)
-    SceneLoader.go_to(GALPON, "from_convoy")
+    SceneLoader.go_to(GALPON, "from_shed")
     await _seconds(1.4)
     var hud := get_first_node_in_group("hud") as CanvasLayer
     _check(not _player.controls_locked and hud.visible and _player.model.visible and not Dialogue.is_open() and not _player.cinematic_immune,

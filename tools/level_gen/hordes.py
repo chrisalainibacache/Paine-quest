@@ -29,7 +29,7 @@ PLAN = {
     "derailed_train": ([(BURNT, "idle")], []),     # franja angosta entre el tren y el muro: cabe uno
     "sala_locomotora": ([(FIRE, "idle"), (WORK, "lying"), (BURNT, "feeding")], [("sushi", 1)]),
     "convoy_side": ([(WORK, "idle"), (FIRE, "idle"), (FAST, "idle"), (PALE, "idle")], [("ammo_shells", 6), ("ammo_9mm", 10)]),
-    "galpon_carga": ([(WORK, "idle"), (WORK, "feeding"), (I, "lying"), (I, "lying")], [("handroll", 1)]),
+    "galpon_carga": ([(WORK, "idle"), (I, "idle")], [("handroll", 1)]),
     "pasarela_convoy": ([(I, "idle"), (PALE, "idle"), (PALE, "idle")], [("ammo_9mm", 8), ("ammo_9mm", 10)]),
     "cuarto_drenaje": ([(PALE, "lying"), (I, "idle")], []),
     "underpass": ([(FAST, "idle")], [("ammo_shells", 6)]),
@@ -76,7 +76,7 @@ BAGS = {"platform": "bolso", "waiting_room": "bolso", "south_platform": "bolso",
         "pasarela_convoy": "mochila", "underpass": "mochila"}
 
 # Salas que empiezan tranquilas: la horda llega con la misma bandera que los infectados de la sala.
-GATE = {"platform": "found:pistol"}
+GATE = {"platform": "found:pistol", "galpon_carga": "salinas:muerto"}   # en el galpón los atrae el choque: antes, el teniente está solo
 
 
 def _alive(scene):

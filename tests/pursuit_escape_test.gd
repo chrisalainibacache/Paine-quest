@@ -71,6 +71,7 @@ func _all(games: int, health: int, cornered: bool) -> void:
 
 func _restart() -> void:
     GameState.new_game()
+    GameState.set_flag("salinas:muerto")   # mientras vive, en el galpón Skull no entra (salinas_flow.gd)
     GameState.set_flag("unlocked:shed_gate")
     change_scene_to_file("res://main.tscn")
     await physics_frame

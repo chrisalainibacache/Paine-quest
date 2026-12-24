@@ -114,7 +114,7 @@ D = 2.25   # los segundos de aquí van corridos: 0 aquí es el 2,25 de la escena
 HIT, ROLL, FALL = 7.2, 2.62, 23.0   # más D, los mismos de levels/kit/live/salinas_tope.gd
 LARGO = 30.6
 WAIST = (2.33, 0.88)   # dónde queda parado el torso sobre la viga
-LEVER = (10.90, 0.06, -0.55, 1.02)   # eje de la palanca (x, y, z) y alto del mango; ver Brake en galpon_salinas.py
+LEVER = (10.90, 0.06, -0.55, 1.02)   # eje de la palanca (x, y, z) y alto del mango; ver Brake en galpon_carga.py
 
 
 def endereza(p, who, w=1.0):

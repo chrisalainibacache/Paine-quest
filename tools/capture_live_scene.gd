@@ -2,7 +2,7 @@ extends SceneTree
 ## Revisa una escena en vivo cuadro a cuadro: la congela en cada segundo pedido y guarda la imagen.
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 --resolution 1600x720 -s res://tools/capture_live_scene.gd -- <carpeta> <lista|tope|juego> 0,1.5,3…
 
-const ROOM := "res://levels/test/galpon_salinas.tscn"
+const ROOM := "res://levels/tracks/galpon_carga.tscn"
 
 
 func _init() -> void:
@@ -17,6 +17,7 @@ func _run() -> void:
     SaveSystem.save_path = "user://captura_viva_%s.json" % args[1]
     GameState.new_game()
     GameState.room_path = ROOM
+    GameState.spawn_id = "from_convoy"
     change_scene_to_file("res://main.tscn")
     await create_timer(1.0).timeout
     var flow := (current_scene.get("room") as Node).get_node("SalinasFlow")

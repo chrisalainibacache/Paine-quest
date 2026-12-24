@@ -1188,10 +1188,8 @@ func _chapter_two() -> void:
     _check(main.room.scene_file_path == "res://levels/tracks/vagon_reventado.tscn", "de la casa de cambios se sale al vagón cerrado")
     # La lista del vagón: sin pregunta. La escena entera la mide reel_scene_test; aquí solo el paso al final.
     var exit: Interactable = main.room.get_node("Interactables/TrackExit")
-    LiveCue.enabled = false
     player.interaction.use(exit)
     await _seconds(1.2)
-    LiveCue.enabled = true
     _check(current_scene != null and current_scene.scene_file_path == "res://ui/chapter_end/chapter_end.tscn"
         and GameState.has_flag("chapter_done:2"), "tomar la lista del vagón termina el capítulo 2")
     if current_scene and current_scene.has_node("Title"):

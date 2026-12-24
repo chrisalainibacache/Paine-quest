@@ -41,8 +41,9 @@ const DOOR_WEIGHT := 0.06
 const STABLE_ROOMS := {
     # Tren descarrilado: mira al oeste (hacia la entrada y las puertas); el recodo de la puerta de servicio se ve mirando al sur.
     "derailed_train": [Vector2(-1.0, 0.0), Vector2(0.0, 1.0)],
-    # Galpón de carga: piso y pasarelas miran al oeste, hacia la puerta del convoy.
-    "galpon_carga": [Vector2(-1.0, 0.0), Vector2.ZERO],
+    # Galpón de carga: piso y pasarelas miran al este, hacia el tope, el vagón y el portón: el vagón tapa cualquier cámara del otro lado.
+    # Se planifica con el vagón contra el tope (bandera salinas:muerto), que es como queda la sala.
+    "galpon_carga": [Vector2(1.0, 0.0), Vector2.ZERO],
     # Paso bajo nivel: NO. Túnel de 3 m de ancho con techo a 2,8 m: la cámara del extremo no cabe detrás de su zona y la única
     # forma de ver ese tramo es mirando al revés (probado el 21-12: el tramo del fondo queda 0 % visible).
 }
@@ -123,6 +124,7 @@ func _plan_room(path: String) -> Array:
     _stable_min_height = float(dirs[2]) if dirs.size() > 2 else STABLE_MIN_HEIGHT
     _stable_min_pitch = float(dirs[3]) if dirs.size() > 3 else STABLE_MIN_PITCH
     _reverse_patch = STABLE_REVERSE_PATCH_ROOMS.has(path.get_file().get_basename())
+    GameState.set_flag("salinas:muerto")
     var room := (load(path) as PackedScene).instantiate() as Room
     root.add_child(room)
     for i in 4:

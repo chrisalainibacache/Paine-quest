@@ -108,12 +108,14 @@ func play() -> bool:
     if player == null:
         return false
     set_process(false)
+    Pursuit.hold("escena")   # nadie entra persiguiéndola mientras corre
     scene = REEL.new()
     scene.set("id", id)
     scene.name = "Planos"
     add_child(scene)
     scene.call("start", player)
     var completed: bool = await scene.finished
+    Pursuit.release("escena")
     if not is_inside_tree():
         return false
     scene.queue_free()

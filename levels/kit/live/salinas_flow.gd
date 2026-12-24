@@ -7,6 +7,8 @@ signal scene_done(scene: StringName)
 enum Step { WAITING, LISTA, SHEET, TOPE, DONE }
 
 const TRIGGER := 3.0
+## Subiendo la escalera también parte: por arriba se pasaba de largo.
+const STAIRS_Y := 0.35
 const SHEET_WAIT := 8.0
 const WAGON_X := 6.82   # frente del bastidor, detenido
 const ROLL_M := 4.4     # hasta la viga del tope (2,42)
@@ -34,9 +36,32 @@ func _ready() -> void:
     tope.finished.connect(_on_tope)
     sheet.set("used", _on_take)
     sheet.set("available", false)
+    _spare_shadows.call_deferred()
+    if GameState.has_flag(END_FLAG):   # volvió a la sala: todo como quedó
+        step = Step.DONE
+        tope.call("show_end", cast)
+        _work_lights(true)
+        return
     cast.call("rest", &"salinas_lista", &"objetos_lista", 0.0)
     set_stage(0.0, 0.0, 0.0)
-    _spare_shadows.call_deferred()
+
+
+## Mientras el teniente está vivo, nadie entra persiguiéndola.
+func _hold_pursuit() -> void:
+    if step != Step.DONE:
+        Pursuit.hold("salinas")
+    else:
+        Pursuit.release("salinas")
+
+
+func _exit_tree() -> void:
+    Pursuit.release("salinas")
+
+
+func _work_lights(on: bool) -> void:
+    var lights := get_parent().get_node_or_null("Lights/Work") as Node3D
+    if lights != null:
+        lights.visible = on
 
 
 ## GraphicsSettings le da sombra (seis pasadas) a la luz redonda más fuerte de cada sala; aquí ya la dan la lámpara y la luna.
@@ -51,7 +76,9 @@ func _physics_process(delta: float) -> void:
         return
     match step:
         Step.WAITING:
-            if auto_start and to_local(player.global_position).distance_to(Vector3(2.3, 0.0, 1.25)) < TRIGGER:
+            _hold_pursuit()
+            var at := to_local(player.global_position)
+            if auto_start and LiveCue.enabled and LiveCue.is_free(player) and (at.distance_to(Vector3(2.3, 0.0, 1.25)) < TRIGGER or at.y > STAIRS_Y):
                 start_lista(player)
         Step.SHEET:   # él sigue con la hoja en la mano; si nadie la toma, la historia avanza igual
             _wait += delta
@@ -90,6 +117,9 @@ func _on_tope(completed: bool) -> void:
     if completed:
         GameState.set_flag(END_FLAG)
         _place_player()
+        _work_lights(true)
+        Pursuit.room_changed_shape()
+        _hold_pursuit()
     scene_done.emit(&"tope")
 
 
