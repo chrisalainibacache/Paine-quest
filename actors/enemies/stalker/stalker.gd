@@ -160,7 +160,8 @@ func enter_by_door(points: Array[Vector3], rest: float) -> void:
 
 ## Llega caminando desde un punto fuera de la vista hasta `goal`; ahí se detiene y grita.
 func walk_in(from: Vector3, goal: Vector3) -> void:
-    entrance.by_door([from, goal], data.entry_grace)
+    var points: Array[Vector3] = [from, goal]
+    entrance.by_door(points, data.entry_grace)
     look.pose.stoop = 0.0
 
 

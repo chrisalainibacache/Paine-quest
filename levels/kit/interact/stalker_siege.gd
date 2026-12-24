@@ -22,7 +22,8 @@ const BANG_EVERY := 1.5
 ## Cámara de la puerta, con Rojas en su asiento: la misma desde que ella entra hasta que él se calla.
 const CLOSE_FROM := Vector3(3.05, 1.66, 0.12)
 const CLOSE_TO := Vector3(0.0, 1.0, -0.12)
-const CLOSE_LIMIT := 2.9
+## Más adentro del coche que esto, ella le taparía el lente: sigue la cámara de la sala.
+const CLOSE_LIMIT := 1.75
 ## Skull afuera, respecto de la puerta: de dónde viene, dónde se planta a golpear y cuánto más abajo está el suelo.
 const FAR := 4.6
 const NEAR := 0.86
@@ -180,7 +181,8 @@ func _physics_process(delta: float) -> void:
 
 ## Desde que él aparece hasta que se calla, una sola cámara: la puerta nunca cambia de imagen.
 func _tick_camera(player: Player) -> void:
-    var near := player.global_position.distance_to(global_position) < CLOSE_LIMIT
+    var showing := _camera != null and _camera.current
+    var near := player.global_position.x - _wall().x < CLOSE_LIMIT + (0.2 if showing else 0.0)
     if near and step not in [Step.OFF, Step.QUIET, Step.TAKING_OUT]:
         if _camera == null:
             _camera = Camera3D.new()
@@ -400,7 +402,7 @@ func _leave() -> void:
 
 ## Salió por el otro lado sin esperar a que se callara: él da la vuelta igual.
 func _exit_tree() -> void:
-    if step in [Step.OPEN, Step.HOOK, Step.BARRED]:
+    if step in [Step.SHUT, Step.OPEN, Step.PLACING, Step.HOOK, Step.BARRED]:
         GameState.set_flag(TRAIN.STAGE, TRAIN.DONE)
         if not GameState.has_flag(BARRED):
             GameState.set_flag(BARRED)

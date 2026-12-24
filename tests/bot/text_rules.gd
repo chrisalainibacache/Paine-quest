@@ -20,10 +20,9 @@ const RULES := [
     [["El galpón tiene candado", "Tiene un candado de EFE"], ["!flag:unlocked:shed_gate"]],
     [["La reja del fondo no se abre desde aquí", "Se trancó al cerrarse"], ["!flag:one_way_open:underpass_gate"]],
     [["De aquí se abre; de abajo, no"], ["!flag:one_way_open:tracks_shortcut_drain"]],
-    # Skull: el fierro, la puerta del coche y el convoy
-    [["Por fuera no se pasa. Hay que cruzar", "La puerta del coche está trabada"], ["!flag:unlocked:wagon_west"]],
+    # Skull: la caseta, el coche y el convoy
     [["Espera. La caseta de al lado tiene luz"], ["!flag:visited:sala_locomotora"]],
-    [["¡Al vagón! ¡Al vagón, corre!"], ["flag:train:bar", "!flag:train:barred"]],
+    [["¡Al vagón! ¡Al vagón, corre!"], ["flag:stalker:train", "!flag:train:barred"]],
     [["Se calló. Eso es peor"], ["flag:train:barred"]],
     [["¡Al galpón, Isabella!"], ["item:engineer_key"]],
     [["Lo perdimos. Por ahora", "¡Nos viene siguiendo!", "¡No se muere!"], ["flag:stalker:mode"]],

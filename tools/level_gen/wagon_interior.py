@@ -65,8 +65,8 @@ k.block("OutStep", "Outside", (-7.6, -0.28, 0.0), (0.5, 0.08, 1.1), "metal", sol
 k.block("OutLoco", "Outside", (-11.6, 1.1, -3.4), (6.0, 3.4, 1.6), "train_red", solid=False, rot=(0, 0.12, 0))
 k.block("OutWall", "Outside", (-12.0, 1.3, 4.1), (7.0, 3.6, 0.4), "concrete_wall", solid=False)
 k.mesh("OutNight", "Outside", (0.05, 9.0, 14.0), k.emissive((0.075, 0.095, 0.18), 0.8), (-15.0, 3.2, 0.0))
-k.light("OutMoon", "Outside", (-9.4, 2.7, -1.0), (0.42, 0.52, 1.0), 2.2, 6.5)
-k.light("OutFire", "Outside", (-10.6, 0.6, 2.2), (1.0, 0.45, 0.16), 1.4, 5.0, flicker=True)
+k.light("OutMoon", "Outside", (-10.4, 2.5, -0.8), (0.42, 0.52, 1.0), 2.6, 4.4)
+k.light("OutFire", "Outside", (-10.8, 0.6, 2.0), (1.0, 0.45, 0.16), 1.6, 3.8, flicker=True)
 k.door_frame("ToConvoy", 7.0, 0.0, "z", width=0.9, wall_side=-1, panel="rust")
 lamp = k.emissive((1.0, 0.92, 0.75), 1.0)
 # Lado de la puerta del oeste, el que más se mira: foco encima, rayas de luz que entran por la ventana y el aviso del coche.

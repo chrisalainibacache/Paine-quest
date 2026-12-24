@@ -7,7 +7,7 @@
 render_priority = 0
 shader = ExtResource("1_shader")
 shader_parameter/albedo_tex = ExtResource("2_tex")
-shader_parameter/tint = Color(0.62, 0.57, 0.45, 1)
+shader_parameter/tint = Color(1.0, 0.92, 0.74, 1)
 shader_parameter/tile_meters = 1.6
 shader_parameter/grime_strength = 0.75
 shader_parameter/macro_strength = 0.55

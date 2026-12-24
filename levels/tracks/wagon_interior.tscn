@@ -792,16 +792,16 @@ mesh = SubResource("BoxMesh_18")
 material_override = SubResource("StandardMaterial3D_17")
 
 [node name="OutMoon" type="OmniLight3D" parent="Outside"]
-position = Vector3(-9.4, 2.7, -1)
+position = Vector3(-10.4, 2.5, -0.8)
 light_color = Color(0.42, 0.52, 1, 1)
-light_energy = 2.2
-omni_range = 6.5
+light_energy = 2.6
+omni_range = 4.4
 
 [node name="OutFire" type="OmniLight3D" parent="Outside"]
-position = Vector3(-10.6, 0.6, 2.2)
+position = Vector3(-10.8, 0.6, 2)
 light_color = Color(1, 0.45, 0.16, 1)
-light_energy = 1.4
-omni_range = 5
+light_energy = 1.6
+omni_range = 3.8
 script = ExtResource("13_flicker_ligh")
 
 [node name="ToConvoyPanel" type="StaticBody3D" parent="Doors"]
