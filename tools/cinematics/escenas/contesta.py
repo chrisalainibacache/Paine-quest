@@ -80,4 +80,11 @@ E.shot((-9.90, .90, .50), (-10.48, .24, .00), 38, d, {**brillo(late(t, 0, .12)),
 t = E.time(17.6, 20.0); F = len(t); d = cuerpos(t, cierra=np.ones(F), sube=ease(t, .5, 1.6)); d = cara(d, t, lids=.1 + .9 * (1 - ease(t, .4, .6)), jaw=.5)
 e = isa(t, -128, NIDO, start=8.); step(e, ELLA, (.36, .30), .9); hand(e, ELLA, "R", v(IS[0] + .06, 1.16, IS[1] + .02) + v(.30, 0, .24) * ease(t, .95, 1.7)[:, None] + v(-.2, 0, -.18), v(.5, -1, .5)); hh = e.P[:, ELLA.arm["R"][2]]; c, U, N = in_hand(e, hh + v(-.05, .06, -.05), unit(v(.45, .9, .55)))
 E.shot((-11.62, .46, -.78), (-9.95, .72, .45), 50, {**d, "isabella": (e, her_face(t, [], (), fear=1., gasp=.4))}, {"Telefono": pose_of(c, U, N), **foto(F)}, (), .9, [LUN, light((-11.5, 1.3, -.7), FRI, 1.1, 2.4), light((-8.2, 2.0, 1.9), CAL, .6, 3., solo=True)], to_fov=45, tiene={"Telefono": ("isabella", "R")}, screens=[[0, "Telefono", "corta.png"]])
+# Sonido: el tono en el oído, el teléfono dentro del abrigo y, cuando corta, el silencio.
+NID = [-10.4, .25, .1]; TEL = [-9.0, 1.5, 1.0]
+E.cue(0, "hush", E.d["length"] + 4); E.cue(.05, "shed_wind", -16); E.cue(2.18, "click", -8, TEL); E.cue(2.9, "phone_wait", -16, TEL); E.cue(4.6, "phone_wait", -19, TEL)
+for a, db in ((5.10, -13), (7.15, -7), (9.20, -6), (11.25, -3)): E.cue(a, "phone_coat", db, NID)
+E.cue(13.30, "phone_coat_cut", -8, NID); E.cue(14.02, "click", -10, TEL); E.cue(12.9, "breath_low", -9, [-9.05, 1.4, 1.05], 1.25); E.cue(6.1, "step_gravel", -14, [-9.05, .1, 1.05])
+E.cue(16.05, "cloth_move", -1, NID); E.cue(16.5, "impact_wood", -22, NID, 1.6); E.cue(18.05, "groan_short", -3, [-10.5, .3, -.2], 1.35); E.cue(18.0, "jolt", .25)
+E.cue(18.55, "step_gravel", -8, [-8.9, .1, 1.1]); E.cue(18.95, "step_gravel", -8, [-8.7, .1, 1.3])
 E.write()

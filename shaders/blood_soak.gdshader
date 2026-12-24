@@ -4,6 +4,8 @@ render_mode blend_mix, depth_draw_never;
 
 uniform float level_y = 0.0;
 uniform vec3 center = vec3(0.0);
+// Del cuerpo como está ahora a como estaba de pie: así la mancha se queda en la ropa cuando cae.
+uniform mat4 upright = mat4(1.0);
 varying vec3 world;
 
 float hash(vec2 p) {
@@ -18,7 +20,7 @@ float value_noise(vec2 p) {
 }
 
 void vertex() {
-    world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    world = (upright * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {

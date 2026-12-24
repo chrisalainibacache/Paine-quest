@@ -188,16 +188,18 @@ def el_tope():
     e, ce = andar(B, t, [("f_gestic_listen_nervous_01", 14.0, 0.8, None, True), ("f_gestic_talk_femalestressed_01", 3.0 - 4.6, 1.0, 0.7 * ease(t, 3.7, 4.2) * (1 - ease(t, 6.8, 7.4)), False)],
                   [(HER[0], HER[1], 90), (5.7, 6.5, 1.00, 1.28, 96, 2, "R"), (7.28, 8.45, 0.50, 1.46, 34, 4, "L"), (18.1, 19.5, 1.36, 1.20, 96, 4, "R"), (FALL + 0.12, FALL + 1.25, 0.42, 1.44, 84, 4, "L")])
     scared = ease(t, 3.5, 3.9); hold_ = ease(t, 18.6, 19.9) * (1 - ease(t, FALL, FALL + 0.95)); flinch = ease(t, HIT + 0.02, HIT + 0.2); fast = scared * breath(t, 1.15, 0.022) * (1 - 0.4 * hold_)
-    inclina(e, B, sp, np.degrees(0.16 * scared * (1 - flinch) * ease(t, 5.6, 6.4) + 0.04 - 0.20 * flinch * (1 - ease(t, 8.6, 11)) + 0.14 * hold_ - 0.12 * ease(t, FALL, FALL + 0.5) + fast))
+    inclina(e, B, sp, np.degrees(0.40 * scared * (1 - flinch) * ease(t, 5.6, 6.4) + 0.04 - 0.20 * flinch * (1 - ease(t, 8.6, 11)) + 0.14 * hold_ - 0.12 * ease(t, FALL, FALL + 0.5) + fast))
     away_w = np.clip(ease(t, 8.2, 8.9) * (1 - ease(t, 10.9, 11.4)) + ease(t, 16.7, 17.2) * (1 - ease(t, 18.0, 18.8)) + ease(t, FALL + 1.2, FALL + 1.9), 0, 1)
     his = V(2.28, 1.56, 0.92); antes = V(2.70, 1.58, 1.25); wag = V(5.2, 1.3, 1.0); low = V(2.45, 0.55, 0.92); tendido = V(1.4, 0.85, 1.0)
     aim = keys(t, [(-D, antes), (3.2, antes), (3.65, wag), (4.5, wag), (4.8, antes), (5.7, antes), (6.0, V(2.7, 1.5, 0.9)), (6.7, V(2.7, 1.5, 0.9)), (HIT, his), (8.6, his), (9.2, low), (9.9, low), (11.4, his), (14.2, his), (15.0, low), (16.7, low), (18.2, his), (FALL, his), (FALL + 0.6, tendido), (28.5, tendido)])
     lado = e.P[:, B.head] + np.stack([np.sin(np.radians(ce[:, 2] + 2)), -0.12 * one, np.cos(np.radians(ce[:, 2] + 2))], -1); aim = aim * (1 - away_w)[:, None] + lado * away_w[:, None]
     e.look(B.neck, B.head, [], aim, 0.95, 0.0, max_head=1.05); e.look(B.neck, B.head, B.eyes, aim + saccades(t + D, 0.045, 31), 0.0, 1.0)
-    reach = ease(t, 3.8, 4.6) * (1 - ease(t, HIT, HIT + 0.50)); up_, lo_, ha_ = B.arm["R"]; e.reach(up_, lo_, ha_, keys(t, [(-D, V(1.36, 1.36, 1.44)), (5.6, V(1.36, 1.36, 1.44)), (6.6, V(1.56, 1.32, 1.08)), (28.5, V(1.56, 1.32, 1.08))]), np.array([0.0, -1.0, 0.4]), reach)
+    tiembla = np.stack([0.008 * noise(t, 2.6, 41), 0.010 * noise(t, 2.2, 42), 0.006 * noise(t, 2.4, 43)], -1)
+    reach = ease(t, 3.8, 4.6) * (1 - ease(t, HIT, HIT + 0.50)); up_, lo_, ha_ = B.arm["R"]; e.reach(up_, lo_, ha_, keys(t, [(-D, V(1.36, 1.36, 1.44)), (5.6, V(1.30, 1.34, 1.44)), (6.5, V(1.54, 1.27, 1.12)), (6.75, V(1.47, 1.30, 1.12)), (7.05, V(1.56, 1.25, 1.10)), (28.5, V(1.56, 1.25, 1.10))]) + tiembla, np.array([0.0, -1.0, 0.75]), reach)
+    ul, ll, hl = B.arm["L"]; e.reach(ul, ll, hl, e.P[:, ul] + V(.16, -.40, .10), np.array([-0.7, -0.6, 0.4]), 0.85 * ease(t, 5.7, 6.4) * (1 - ease(t, HIT, HIT + 0.45)))   # la otra, abierta, para no irse de punta
     palm(e, B, "R", (0.92, 0.12, -0.30), (0.1, -0.75, -0.62), ease(t, 3.2, 5.0) * (1 - ease(t, HIT, HIT + 0.6)))
     up_, lo_, ha_ = B.arm["L"]; e.reach(up_, lo_, ha_, ellas[np.minimum(np.arange(len(t)), np.searchsorted(t, FALL + 0.05))] + np.array([-0.055, 0.050, 0.0]), np.array([0.0, -1.0, -0.3]), hold_); palm(e, B, "L", (0.90, -0.22, 0.28), (0.05, -0.95, -0.2), hold_)
-    curl(e, B, "L", 34, 24, hold_); curl(e, B, "R", 10, 4, reach)
+    curl(e, B, "L", 34, 24, hold_); curl(e, B, "R", 14 + 26 * np.clip(np.sin((t - 5.9) * 9.0), 0, 1) * ease(t, 5.7, 6.0), 6, reach)   # «venga»: cierra y abre los dedos
     on_strap(e, B, "R", ease(t, 17.0, 18.2) * (1 - ease(t, FALL + 0.30, FALL + 1.0)))   # la otra mano, a la correa
     cover = np.clip(ease(t, 8.45, 9.05) * (1 - ease(t, 15.4, 16.2)) + ease(t, FALL + 0.40, FALL + 1.30), 0, 1); cover_mouth(e, cover, "R")
     shut = np.clip(ease(t, HIT, HIT + 0.08) * (1 - ease(t, 7.75, 8.1)) + ease(t, 9.3, 9.6) * (1 - ease(t, 11.1, 11.4)) + ease(t, 16.75, 17.1) * (1 - ease(t, 18.0, 18.4)) * 0.95 + ease(t, FALL + 1.0, FALL + 1.4), 0, 1)

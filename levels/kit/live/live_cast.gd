@@ -133,7 +133,16 @@ func rest(clip: StringName, props: StringName, t: float) -> void:
 
 
 ## Sangre que sube por la ropa del teniente hasta la altura `level` (0 = limpio; la capa ni se dibuja).
-func soak(level: float, center: Vector3) -> void:
+## `upright_at`: segundo de la actuación en que estaba de pie (menos de 0 = ahora): la mancha sigue a la ropa desde ahí.
+func soak(level: float, center: Vector3, upright_at := -1.0) -> void:
+    var turn := Projection(Transform3D.IDENTITY)
+    if upright_at >= 0.0:
+        var body: Skeleton3D = _skeletons[&"torso"]
+        var clip: Animation = clips[_playing[&"torso"]]
+        var path := NodePath(".:" + body.get_bone_name(0))
+        var stood := Transform3D(Basis(clip.rotation_track_interpolate(clip.find_track(path, Animation.TYPE_ROTATION_3D), upright_at)), clip.position_track_interpolate(clip.find_track(path, Animation.TYPE_POSITION_3D), upright_at))
+        turn = Projection(body.global_transform * stood * (body.global_transform * body.get_bone_global_pose(0)).affine_inverse())
+    _soak.set_shader_parameter("upright", turn)
     _soak.set_shader_parameter("level_y", level)
     _soak.set_shader_parameter("center", to_global(center))
     for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false).filter(func(m: Node) -> bool: return person(&"salinas").is_ancestor_of(m) or person(&"torso").is_ancestor_of(m)):

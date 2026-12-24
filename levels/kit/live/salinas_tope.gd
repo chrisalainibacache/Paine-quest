@@ -113,8 +113,8 @@ func _stage(t: float) -> void:
         roll -= 0.105 * (1.0 - exp(-maxf(t - HIT - 0.06, 0.0) * 2.6))
     var blood := clampf((t - HIT) / 9.0, 0.0, 1.0)
     get_parent().call("set_stage", roll, swing, blood, smoothstep(PULL, PULL + 0.64, t), smoothstep(3.37, 3.55, t) * (1.0 - smoothstep(4.2, 4.35, t)), smoothstep(OPEN, OPEN + 0.32, t))
-    if t > FALL:   # tendido, la altura ya no dice hasta dónde se empapó
-        cast.call("soak", lerpf(1.32, 0.5, smoothstep(FALL, FALL + 0.7, t)) if t < FALL + 0.7 else 0.0, Vector3(2.4, 0.0, 0.88))
+    if t > FALL:   # la sangre se queda en la ropa cuando cae
+        cast.call("soak", 1.32, Vector3(2.4, 0.0, 0.88), FALL)
     get_parent().get_node("Spray").call("splash", t - HIT)
     cast.call("split", t >= HIT)
     cast.call("head_shadow", t < 7.1 or t > 24.6)

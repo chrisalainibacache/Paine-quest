@@ -18,3 +18,16 @@ save("rifle_far_1", room(x, 2.4, .75, 110, 2100), .95)
 # Ropa que se mueve: dos roces suaves de tela gruesa.
 d = .8; t = T(d); x = np.zeros(int(1.0 * SR)); put(x, noise(d, 350, 3600) * (np.exp(-((t - .18) / .09) ** 2) + .6 * np.exp(-((t - .50) / .11) ** 2)) * (.5 + .5 * lfo(d, 40, 9)), .02)
 save("cloth_move_1", room(x, .4, .12, 250, 4200), .5)
+# El tono de espera, por el parlante chico del teléfono.
+t = T(1.0); x = np.zeros(int(1.1 * SR)); put(x, (np.sin(2 * np.pi * 400 * t) + .25 * np.sin(2 * np.pi * 800 * t)) * np.clip(t / .015, 0, 1) * np.clip((1.0 - t) / .02, 0, 1), .02)
+save("phone_wait_1", band(x, 330, 2600), .4)
+# Un celular que suena dentro de un abrigo: cuatro notas apagadas por la tela y el zumbido contra el ripio. `_cut`: se corta a la mitad.
+def campana(f, d): t = T(d); return (np.sin(2 * np.pi * f * t) + .45 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 16)) * np.exp(-t * 7) * np.clip(t / .004, 0, 1)
+def abrigo(d, corta=None):
+    x = np.zeros(int(2.0 * SR))
+    for a, f in ((0, 587.3), (.18, 740.0), (.36, 880.0), (.72, 659.3), (.90, 880.0), (1.08, 987.8)): put(x, campana(f, .8), .03 + a)
+    t = T(1.35); z = np.sign(np.sin(2 * np.pi * 158 * t)) * (np.sin(2 * np.pi * 1.4 * t - .5) > -.2); put(x, band(z * 1.0, 120, 700) * .22, .02)
+    if corta: x[int(corta * SR):] = 0
+    return x
+save("phone_coat_1", room(band(abrigo(2.0), 110, 1150), .5, .16, 150, 1500), .6)
+save("phone_coat_cut_1", room(band(abrigo(2.0, .70), 110, 1150), .5, .16, 150, 1500), .6)
