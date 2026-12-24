@@ -65,10 +65,11 @@ def postura(k):
     if k == 0: up_hands(q, t, 1., "R")
     if k in (1, 4): hand(q, A, "R", BOCA + fH * .030 - DB * (.080 if k == 1 else .215) + (fH * .02 if k == 4 else 0), -lH * .9 + v(0, .05, 0) + fH * .45); palm(q, A, "R", DB, -fH - lH * .25)
     if k == 2: d = unit(UP * .72 + lH * .42 + fH * .30); hand(q, A, "R", v(HE[0], 1.27, HE[1]) + fH * .27 - lH * .02, v(0, -1, 0) - lH * .4); palm(q, A, "R", d, unit(lH - fH * .25))
+    if k == 5: d = unit(UP * .72 + lH * .50 + fH * .42); hand(q, A, "R", v(HE[0], 1.37, HE[1]) + fH * .30 - lH * .13, v(0, -.8, 0) - lH * .7); palm(q, A, "R", d, unit(lH * .95 - fH * .10 - UP * .3))   # de camino: la palma mira al costado, para que la muñeca no dé la vuelta de golpe
     if k == 3: o = photo(q, c, fH + v(0, .10, 0)); 
     return q.P[:, h], q.G[:, h], o
-K = [postura(k) for k in range(5)]; c = many(fin, F) + sway(t, .003, 4, 1.4); K[3] = postura(3); W, G = K[0][:2]
-for k, x, y in ((4, .05, .50), (1, .42, .78), (4, 1.02, 1.42), (2, 1.32, 1.80), (3, 1.62, 2.25)): w = ease(t, x, y); W = mix(W, K[k][0], w); G = qmix(G, np.where((G * K[k][1]).sum(-1, keepdims=True) < 0, -K[k][1], K[k][1]), w)
+K = [postura(k) for k in range(6)]; c = many(fin, F) + sway(t, .003, 4, 1.4); K[3] = postura(3); W, G = K[0][:2]
+for k, x, y in ((5, .0, .36), (4, .22, .56), (1, .42, .78), (4, 1.02, 1.42), (2, 1.32, 1.80), (3, 1.62, 2.25)): w = ease(t, x, y); W = mix(W, K[k][0], w); G = qmix(G, K[k][1] * (-1. if (G[int((x + y) * 15)] * K[k][1][int((x + y) * 15)]).sum() < 0 else 1.), w)
 a_ = A.arm["R"]; p.reach(a_[0], a_[1], a_[2], W, None, 1.); p.orient(a_[2], G, 1.); W, G = p.P[:, a_[2]], p.G[:, a_[2]]; go = ease(t, .74, .98)
 for f, g, k in (("Index", (-14, 8, 4), 3.), ("Middle", (-12, 8, 6), 0.), ("Ring", (22, 30, 18), -5.), ("Little", (30, 36, 22), -9.)): finger(p, A, "R", f, [x * go + 8 * (1 - go) for x in g], k)
 thumb(p, A, "R", (-12, 6.5, -17.5, 43, 23), go); c4, q4 = K[3][2]; q4 = np.broadcast_to(q4, (F, 4)); F3 = (W + qr(G, qr(qc(K[3][1]), c4 - K[3][0] - np.cross(*axes(many(fH + v(0, .10, 0), F))) * (.050 * (1 - ease(t, 1.40, 2.05)))[:, None])) - UP * (6. * (t < .90))[:, None], qm(G, qm(qc(K[3][1]), q4)))
