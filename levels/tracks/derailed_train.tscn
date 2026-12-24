@@ -667,11 +667,8 @@ script = ExtResource("24_door")
 reach = 1.3
 target_room = "res://levels/tracks/wagon_interior.tscn"
 target_spawn = "from_derailed"
-lock_id = "wagon_west"
-locked_text = "La puerta está trabada por el choque.\nCon un fierro la abro a palanca."
 prompt = "ENTRAR"
 marker_text = "SUBIR AL VAGÓN"
-requires_flag = true
 
 [node name="WagonDoor" type="Node3D" parent="Interactables"]
 position = Vector3(-4, 0, 3.95)
@@ -717,14 +714,13 @@ position = Vector3(6.02, 1.85, 1.6)
 mesh = SubResource("BoxMesh_11")
 material_override = ExtResource("6_metal")
 
-[node name="Bar" type="Node3D" parent="Interactables"]
-position = Vector3(-3.4, 0, 1.95)
+[node name="FirstEncounter" type="Node3D" parent="Interactables"]
+position = Vector3(-9.6, 0, 1.9)
 script = ExtResource("28_stalker_trai")
-lock_id = "wagon_west"
-isabella_mark = Vector3(-3.4, 0.05, 1.35)
-skull_mark = Vector3(4.8, 0.05, 1)
-roof = Vector3(5.6, 3.5, -0.9)
-skull_camera = "Cam6"
+door_path = NodePath("../ToWagon")
+starts_at_x = -5.3
+isabella_mark = Vector3(-6.4, 0.05, 1.2)
+skull_mark = Vector3(-11.5, 0.05, 1)
 body = ExtResource("27_maquinista")
 lines = PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")
 visit_first = "visited:sala_locomotora"
@@ -863,13 +859,6 @@ rotation = Vector3(0, -1.5708, 0)
 position = Vector3(-8.4, 0, 1.3)
 script = ExtResource("42_leo_hint")
 lines = PackedStringArray("Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.", "Leo: Se cruza por dentro del coche. La puerta está aquí.")
-show_if_flag = "unlocked:wagon_west"
-
-[node name="LeoBar" type="Marker3D" parent="."]
-position = Vector3(-4.2, 0, 1.5)
-script = ExtResource("42_leo_hint")
-lines = PackedStringArray("Leo: Por fuera no se pasa. Hay que cruzar por dentro del coche.", "Leo: La puerta del coche está trabada. Ese fierro del suelo sirve.")
-hide_if_flag = "unlocked:wagon_west"
 
 [node name="HatchPlate" type="StaticBody3D" parent="Interactables"]
 position = Vector3(-3.2, 1.1, -0.46)

@@ -1,5 +1,6 @@
 extends RefCounted
-## Cómo camina y corre Skull: sigue el camino de la grilla, gira con límite (corriendo dobla mal) y sale si queda trabado contra algo.
+## Cómo camina Skull: sigue el camino de la grilla, gira con límite y sale si queda trabado contra algo. El cuerpo avanza a tirones, como
+## el paso (stalker_look.pace): carga el peso en cada pisada y después empuja.
 
 const MOVES := preload("res://actors/enemies/stalker/stalker_moves.gd")
 const REPATH := 0.28
@@ -10,6 +11,8 @@ var _path := PackedVector3Array()
 var _index := 0
 var _repath := 0.0
 var _stuck := 0.0
+## Lo que de verdad avanza (m/s, sin el vaivén del paso): los pies van a ese ritmo.
+var _rate := 0.0
 
 
 func _init(stalker: Stalker) -> void:
@@ -49,21 +52,20 @@ func turn_to(direction: Vector3, degrees_per_second: float, delta: float) -> flo
     return absf(angle_difference(look.rotation.y, target))
 
 
-## Avanza hacia donde mira el cuerpo y gira con límite: rápido en línea recta, torpe en las curvas.
+## Avanza hacia donde mira el cuerpo y gira con límite: para darse vuelta da pasos cortos en arco, no gira en el sitio.
 func advance(delta: float, direction: Vector3, top: float) -> void:
     var data := _stalker.data
-    var turn := lerpf(data.turn_standing, data.turn_running, clampf(_stalker.speed / data.run_speed, 0.0, 1.0))
+    var turn := lerpf(data.turn_standing, data.turn_walking, clampf(_stalker.speed / data.walk_speed, 0.0, 1.0))
     var off := turn_to(direction, turn, delta)
-    var goal := top * clampf(1.0 - (off - 0.12) / deg_to_rad(70.0), 0.0, 1.0)
+    var goal := top * clampf(1.0 - (off - 0.2) / deg_to_rad(80.0), 0.3, 1.0)
     _stalker.speed = move_toward(_stalker.speed, goal, (data.acceleration if goal > _stalker.speed else data.brake) * delta)
     var before := _stalker.global_position
+    var pace: float = _stalker.look.pace()
     slide(delta)
     var after := _stalker.global_position
-    var gone := Vector2(after.x - before.x, after.z - before.z).length() / delta
-    if gone < 0.25 and off > 0.25:
-        _stalker.look.play("caminar", 1.2)   # gira en el sitio dando pasos
-    else:
-        _stalker.look.move(minf(gone, _stalker.speed + 0.05))
+    var gone := Vector2(after.x - before.x, after.z - before.z).length() / delta / maxf(pace, 0.1)
+    _rate = lerpf(_rate, minf(gone, _stalker.speed), 1.0 - exp(-8.0 * delta))
+    _stalker.look.move(_rate)
     # Trabado contra algo: camino nuevo y vuelta a partir.
     _stuck = _stuck + delta if top > 1.0 and gone < 0.3 and off < 0.4 else 0.0
     if _stuck > 0.7:
@@ -76,7 +78,8 @@ func advance(delta: float, direction: Vector3, top: float) -> void:
 func slide(delta: float) -> void:
     var forward := _stalker.facing()
     var fall := 0.0 if _stalker.is_on_floor() else _stalker.velocity.y - Stalker.GRAVITY * delta
-    _stalker.velocity = Vector3(forward.x * _stalker.speed, fall, forward.z * _stalker.speed)
+    var speed: float = _stalker.speed * _stalker.look.pace()
+    _stalker.velocity = Vector3(forward.x * speed, fall, forward.z * speed)
     _stalker.move_and_slide()
 
 

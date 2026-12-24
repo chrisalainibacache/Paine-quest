@@ -1,5 +1,6 @@
 extends RefCounted
-## Con qué hace daño Skull y qué lo bota: el golpe de gancho, la embestida con su aviso y quedar de rodillas o aturdido.
+## Con qué hace daño Skull y qué lo bota: el golpe de gancho, la embestida (antes se para, abre los brazos y grita) y quedar de rodillas
+## o aturdido.
 
 const MOVES := preload("res://actors/enemies/stalker/stalker_moves.gd")
 
@@ -43,18 +44,16 @@ func try_start(to: Vector3, gap: float, spent: bool) -> bool:
     var off := absf(angle_difference(look.rotation.y, atan2(to.x, to.z)))
     if absf(to.y) >= Stalker.LEVEL:
         return false
-    if gap < data.strike_start + _stalker.speed * 0.1 and off < deg_to_rad(38.0) and may_attack() and sees_player():
+    if gap < data.strike_start and off < deg_to_rad(38.0) and may_attack() and sees_player():
         _stalker._enter(Stalker.Phase.STRIKE)
         look.play("golpe", 1.15, 0.1, 0.0)
         Sfx.play("throw_whoosh", at + Vector3.UP * 2.0, -4.0, 0.05, 0.55)
         Sfx.play("creature_breath", at + Vector3.UP * 2.0, 2.0, 0.06, 0.9)
         return true
     if _stalker.can_charge and not spent and charge_wait <= 0.0 and off < deg_to_rad(16.0) and gap > data.charge_min and gap < data.charge_max \
-            and _stalker.speed > 2.0 and may_attack() and sees_player() and _stalker.nav.ready and _stalker.nav.clear_line(at, _stalker.player.global_position, false):
+            and may_attack() and sees_player() and _stalker.nav.ready and _stalker.nav.clear_line(at, _stalker.player.global_position, false):
         _stalker._enter(Stalker.Phase.WARN)
-        look.play("golpe", 0.42, 0.2, 0.05)
-        look.pose.mouth = 1.0
-        Sfx.play("creature_roar_far", at + Vector3.UP * 2.0, 5.0, 0.03, 1.0)
+        look.roar(1.45)
         return true
     return false
 
@@ -64,7 +63,7 @@ func tick_strike(delta: float) -> void:
     var to := _stalker.player.global_position - _stalker.global_position
     if _stalker.phase_time < data.strike_windup:
         _stalker.walk.turn_to(to, 70.0, delta)
-        _stalker.speed = move_toward(minf(_stalker.speed, 3.0), 0.7, 3.4 * delta)
+        _stalker.speed = move_toward(_stalker.speed, 0.6, 3.4 * delta)
         _stalker.walk.slide(delta)
         return
     _stalker.speed = move_toward(_stalker.speed, 0.0, 10.0 * delta)
@@ -90,12 +89,12 @@ func tick_warn(delta: float) -> void:
     if _stalker.phase_time >= data.charge_warning:
         _heading = _stalker.facing()
         _stalker._enter(Stalker.Phase.CHARGE)
-        _stalker.speed = 2.5
+        _stalker.speed = 0.8
 
 
 func tick_charge(delta: float) -> void:
     var data := _stalker.data
-    _stalker.speed = move_toward(_stalker.speed, data.charge_speed, 9.0 * delta)
+    _stalker.speed = move_toward(_stalker.speed, data.charge_speed, 4.5 * delta)
     var speed := _stalker.speed
     var before := _stalker.global_position
     _stalker.velocity = Vector3(_heading.x * speed, _stalker.velocity.y - Stalker.GRAVITY * delta, _heading.z * speed)
@@ -113,7 +112,7 @@ func tick_charge(delta: float) -> void:
         charge_wait = data.charge_cooldown
         _stalker.speed = 0.0
         _stalker.stun()
-    elif _stalker.phase_time > 2.4 or to.dot(_heading) < -2.5:
+    elif _stalker.phase_time > data.charge_time or to.dot(_heading) < -1.5:
         charge_wait = data.charge_cooldown
         _stalker._enter(Stalker.Phase.HUNT)
 

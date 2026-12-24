@@ -55,6 +55,8 @@ const WEAPON_HOLD := preload("res://actors/player/weapon_hold.gd")
 const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
 const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
+## Capa física de lo que ocupa el cuerpo de un enemigo enorme (Skull): solo ella choca ahí.
+const BIG_BODIES := 16
 ## Mochila de Isabella que sigue la espalda al agacharse (tools/bake_backpack.gd); la del modelo es rígida.
 const KNEEL := "Kneel_Idle"   # junto a un herido
 const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")
@@ -124,7 +126,7 @@ func _ready() -> void:
     add_to_group("player")
     add_child(FOOTSTEPS.new().setup(self, -9.0))  # pasos según el piso
     collision_layer = 2
-    collision_mask = 1 | 8
+    collision_mask = 1 | 8 | BIG_BODIES
     anim.add_animation_library(&"cony", ANIMATIONS)
     knockdown.setup(anim)
     var pack := model.find_child("Mochila", true, false) as MeshInstance3D

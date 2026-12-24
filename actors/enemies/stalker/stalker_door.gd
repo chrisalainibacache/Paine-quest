@@ -12,9 +12,9 @@ const WALL_SEARCH := 1.6
 ## Hacia adentro de la sala (local -Z del marcador de llegada).
 var inward := Vector3.FORWARD
 var _size := DEFAULT_SIZE
-## Piezas de la puerta de la sala (hoja, tableros, manija): se esconden mientras la hoja está abierta.
+## Piezas de la puerta de la sala (hoja, ventanilla, manija; el marco no): se esconden mientras la hoja está abierta.
 var _parts: Array[Node3D] = []
-var _surface: Material
+var _stays := false
 var _hinge: Node3D
 var _gap: MeshInstance3D
 var _next_step := 0.0
@@ -46,13 +46,12 @@ func _match_panel(room: Node3D, from: Vector3, wall: Vector3) -> Vector3:
         if absf(to.y - 1.05) > 0.5 or to.dot(inward) > 0.0 or Vector2(to.x, to.z).length() > 2.0 or absf(to.dot(Vector3.UP.cross(inward))) > 0.6:
             continue
         var prefix := String(panel.name).trim_suffix("Panel")
-        for part in ["Panel", "InsetTop", "InsetLow", "Handle"]:
-            var node := panel.get_parent().get_node_or_null(prefix + part) as Node3D
-            if node != null:
+        for node: Node3D in panel.get_parent().get_children():
+            var part := String(node.name).trim_prefix(prefix)
+            if part != String(node.name) and node.visible and not (part.begins_with("Frame") or part in ["Lintel", "Sill"]):
                 _parts.append(node)
         var size: Vector3 = panel.get("size")
         _size = Vector2(maxf(size.x, size.z), size.y)
-        _surface = panel.get("surface")
         return Vector3(panel.global_position.x, wall.y, panel.global_position.z)
     return wall
 
@@ -61,25 +60,55 @@ func _build() -> void:
     var dark := StandardMaterial3D.new()
     dark.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     dark.albedo_color = Color(0.012, 0.01, 0.009)
-    _gap = _panel(Vector3(_size.x, _size.y, 0.02), dark)
-    _gap.position = Vector3(0, _size.y * 0.5, 0.06)
-    add_child(_gap)
-    _hinge = Node3D.new()
-    _hinge.position = Vector3(-_size.x * 0.5, 0, 0.09)
-    add_child(_hinge)
     var metal := StandardMaterial3D.new()
     metal.albedo_color = Color(0.2, 0.17, 0.15)
     metal.metallic = 0.4
     metal.roughness = 0.75
-    var leaf := _panel(Vector3(_size.x, _size.y, 0.05), _surface if _surface != null else metal)
-    leaf.position = Vector3(_size.x * 0.5, _size.y * 0.5, 0)
-    _hinge.add_child(leaf)
-    for y: float in [0.45, 1.15, 1.85]:
-        var rib := _panel(Vector3(_size.x - 0.12, 0.07, 0.03), metal)
-        rib.position = Vector3(_size.x * 0.5, y, 0.035)
-        _hinge.add_child(rib)
+    _gap = _panel(Vector3(_size.x, _size.y, 0.02), dark)
+    _gap.position = Vector3(0, _size.y * 0.5, 0.06 if _parts.is_empty() else -0.025)
+    add_child(_gap)
+    _hinge = Node3D.new()
+    _hinge.position = Vector3(-_size.x * 0.5, 0, 0.09 if _parts.is_empty() else 0.0)
+    add_child(_hinge)
+    if _parts.is_empty():
+        var leaf := _panel(Vector3(_size.x, _size.y, 0.05), metal)
+        leaf.position = Vector3(_size.x * 0.5, _size.y * 0.5, 0)
+        _hinge.add_child(leaf)
+        for y: float in [0.45, 1.15, 1.85]:
+            var rib := _panel(Vector3(_size.x - 0.12, 0.07, 0.03), metal)
+            rib.position = Vector3(_size.x * 0.5, y, 0.035)
+            _hinge.add_child(rib)
+    # La hoja es la misma puerta de la sala (tablero, molduras y manilla) puesta en la bisagra: al cambiar una por otra no se nota.
+    for part in _parts:
+        var copy := _panel(part.get("size"), part.get("surface"))
+        _hinge.add_child(copy)
+        copy.global_transform = part.global_transform
     _gap.visible = false
     _hinge.visible = false
+
+
+## La hoja queda en la bisagra mientras viva la sala (asedio del vagón): es siempre la misma, nada aparece ni desaparece. El hueco se ve de
+## verdad, sin el paño negro.
+func stay(angle := 0.0) -> void:
+    _show_open(true)
+    _stays = true
+    _gap.visible = false
+    open_to(angle)
+
+
+## Cuánto está abierta (radianes).
+func open_to(angle: float) -> void:
+    _hinge.rotation.y = -angle
+
+
+## Un punto de la hoja, esté como esté: `along` desde la bisagra (0 a 1), `height` en metros, `out` hacia adentro de la sala.
+func on_leaf(along: float, height: float, out := 0.0) -> Vector3:
+    return _hinge.global_transform * Vector3(_size.x * along, height, out)
+
+
+## Hacia dónde mira la cara de adentro de la hoja.
+func leaf_normal() -> Vector3:
+    return _hinge.global_basis.z
 
 
 func _panel(size: Vector3, material: Material) -> MeshInstance3D:
@@ -169,6 +198,8 @@ func burst() -> void:
 
 
 func _show_open(open: bool) -> void:
+    if _stays:
+        return
     _gap.visible = open
     _hinge.visible = open
     for part in _parts:

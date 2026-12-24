@@ -108,8 +108,8 @@ func _reach(delta: float) -> void:
     var spot := foot - Basis(Vector3.UP, yaw) * HOOK_SPOT
     spot.y = _floor
     var gap := spot - _stalker.global_position
-    var step: float = _stalker.data.walk_speed * 1.25 * delta
-    _stalker.look.play("caminar", 1.6, 0.2)
+    var step: float = _stalker.data.walk_speed * _stalker.look.pace() * delta
+    _stalker.look.move(_stalker.data.walk_speed)
     if gap.length() > step and _time < _wait + 2.0:
         _stalker.global_position += gap.normalized() * step
         return

@@ -12,8 +12,6 @@ extends Node3D
 @export var can_charge := false
 ## Infectado que se queda en la sala mientras él la persigue (los otros no aparecen en esa visita). Vacío = ninguno.
 @export var keep_infected := ""
-## Llegadas sin puerta por donde quepa: ahí cae desde un techo. Marcador -> [desde, hasta].
-@export var drops: Dictionary = {}
 ## La intro de la sala no se dice con él detrás (la silueta a lo lejos, los pasos en el techo): queda para otra entrada.
 @export var hold_intro := false
 

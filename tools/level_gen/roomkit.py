@@ -308,9 +308,8 @@ class Kit:
         self.s.node(name, "OmniLight3D", parent, position=v3(pos), light_color=col(color), light_energy=fmt(energy), omni_range=fmt(rng),
                     script=self.s.res("res://levels/kit/flag_light.gd", "Script"), required_flag='"%s"' % flag, on_energy=fmt(energy))
 
-    def stalker_room(self, keep="", delay=0.0, overhead=False, charge=False, drops=None, hold_intro=False):
-        """Sala donde Skull puede perseguir a Isabella (levels/kit/stalker_room.gd). `keep`: infectado que se queda con él cerca.
-        `drops`: {marcador: (desde, hasta)} para las llegadas sin una puerta por donde quepa."""
+    def stalker_room(self, keep="", delay=0.0, overhead=False, charge=False, hold_intro=False):
+        """Sala donde Skull puede perseguir a Isabella (levels/kit/stalker_room.gd). `keep`: infectado que se queda con él cerca."""
         p = {"script": self.s.res("res://levels/kit/stalker_room.gd", "Script"),
              "body": self.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene")}
         if keep: p["keep_infected"] = '"%s"' % keep
@@ -318,8 +317,6 @@ class Kit:
         if overhead: p["overhead"] = "true"
         if charge: p["can_charge"] = "true"
         if hold_intro: p["hold_intro"] = "true"
-        if drops:
-            p["drops"] = "{%s}" % ", ".join('"%s": [%s, %s]' % (m, v3(a), v3(b)) for m, (a, b) in drops.items())
         self.s.node("StalkerRoom", "Node3D", ".", **p)
 
     def storage_chest(self, name, pos, reach=1.3):

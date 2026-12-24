@@ -6,17 +6,24 @@ const SCENE_PATH := "res://assets/characters/maquinista/maquinista.glb"
 const POSE := preload("res://actors/enemies/stalker/stalker_pose.gd")
 const SHADOW := preload("res://shaders/blob_shadow.gdshader")
 ## Metros por segundo que cubre cada clip a ritmo normal, medidos con el pie apoyado.
-const NATURAL := {"caminar": 0.958, "correr": 3.195, "arrastrar": 0.776}
+const NATURAL := {"andar": 1.21, "correr": 3.195, "arrastrar": 0.776}
 ## Segundos del clip en que cada bota toca el piso.
-const STEPS := {"caminar": [0.078, 0.862], "correr": [0.02, 0.48], "arrastrar": [0.048, 0.9]}
-const LOOPS := ["quieto", "caminar", "correr", "arrastrar"]
+const STEPS := {"andar": [0.03, 0.8], "correr": [0.02, 0.48], "arrastrar": [0.048, 0.9]}
+const LOOPS := ["quieto", "correr", "arrastrar"]
+## El paso lento y el grito: capturas aparte del modelo (tools/bake_skull_moves.gd).
+const MOVES := preload("res://assets/characters/maquinista/skull_moves.res")
 ## Bajo este ritmo camina; sobre él, corre.
-const RUN_FROM := 1.95
+const RUN_FROM := 2.5
 ## Punta del gancho y brasa, en el espacio del hueso en reposo.
 const HOOK_TIP := Vector3(0.787, 0.456, 0.028)
 const EMBER := Vector3(0.039, 1.60, 0.42)
 const HALO := Vector3(0.039, 1.60, 0.74)
 const HALL_SHAKE_RANGE := 9.0
+## Segundos en que grita y en que ya bajó los brazos, en cada clip que ruge. «caida» trae el salto, el golpe contra el suelo y el grito.
+const SCREAM_AT := {"grito": 0.62, "caida": 1.74}
+const ROAR_END := {"grito": 3.35, "caida": 4.45}
+## En «caida» las botas tocan el suelo aquí.
+const LANDS_AT := 0.58
 
 static var _scene: PackedScene
 
@@ -31,6 +38,7 @@ var _materials: Array[BaseMaterial3D] = []
 var _halo: OmniLight3D
 var _glow: MeshInstance3D
 var _time := randf() * 10.0
+var _scream_at := INF
 ## 0..1: la brasa se aviva al correr y al gritar.
 var heat := 0.4
 
@@ -47,6 +55,10 @@ func _ready() -> void:
     skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
     anim = _model.find_children("*", "AnimationPlayer", true, false)[0]
     anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+    var library := anim.get_animation_library(&"")
+    for clip: String in MOVES.get_animation_list():
+        if not library.has_animation(clip):
+            library.add_animation(clip, MOVES.get_animation(clip))
     for clip: String in LOOPS:
         anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
     pose = POSE.new().setup(skeleton, anim)
@@ -118,8 +130,45 @@ func move(speed: float) -> void:
         play("quieto", 1.0, 0.25)
         return
     var running := speed > (RUN_FROM - 0.25 if _clip == "correr" else RUN_FROM)
-    var clip := "correr" if running else "caminar"
-    play(clip, speed / float(NATURAL[clip]), 0.22)
+    var clip := "correr" if running else "andar"
+    play(clip, speed / float(NATURAL[clip]), 0.3)
+
+
+## Cuánto avanza ahora respecto de la velocidad media: el paso lento carga el peso y después empuja. Así la bota apoyada no se mueve.
+func pace() -> float:
+    if _clip != "andar" or anim.current_animation != "andar":
+        return 1.0
+    var steps: PackedFloat32Array = anim.get_animation("andar").get_meta("pace")
+    var at := anim.current_animation_position / anim.current_animation_length * steps.size()
+    var i := int(at) % steps.size()
+    return lerpf(steps[i], steps[(i + 1) % steps.size()], at - floorf(at))
+
+
+## Se encoge, abre los brazos y grita. El rugido parte cuando abre, no antes.
+func roar(rate: float) -> void:
+    play("grito", rate, 0.3, 0.0)
+    _scream_at = SCREAM_AT["grito"]
+
+
+## Cae de arriba, aterriza agachado, se endereza y grita.
+func fall() -> void:
+    play("caida", 1.0, 0.0, 0.0)
+    _scream_at = SCREAM_AT["caida"]
+
+
+func roar_over() -> bool:
+    return not ROAR_END.has(_clip) or clip_time() >= ROAR_END[_clip]
+
+
+## Lo muestra la cámara (con margen, por los brazos).
+func on_screen() -> bool:
+    var camera := get_viewport().get_camera_3d()
+    if camera == null or not is_visible_in_tree():
+        return false
+    for height: float in [0.3, 1.3, 2.3]:
+        if camera.is_position_in_frustum(global_position + Vector3.UP * height):
+            return true
+    return camera.global_position.distance_to(global_position) < 2.5
 
 
 func clip() -> String:
@@ -147,6 +196,11 @@ func _physics_process(delta: float) -> void:
     _time += delta
     _update_ember(delta)
     _update_steps()
+    if SCREAM_AT.has(_clip) and clip_time() >= _scream_at:
+        _scream_at = INF
+        Sfx.play("creature_scream_far", global_position + Vector3.UP * 2.2, 6.0, 0.02, 0.8)
+        Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 5.0, 0.02, 0.85)
+        Input.vibrate_handheld(400)
 
 
 func _update_ember(_delta: float) -> void:

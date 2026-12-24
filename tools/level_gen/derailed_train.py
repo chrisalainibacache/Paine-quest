@@ -66,9 +66,7 @@ k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxSha
 # Interactuables.
 k.door("ToTrackNorth", (-12.5, 0, SDZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
-# La puerta del coche está trabada: se abre haciendo palanca con el fierro. Al tomarlo parte el primer encuentro con Skull (stalker_train.gd).
-k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN",
-       lock_id="wagon_west", requires_flag=True, locked_text="La puerta está trabada por el choque.\\nCon un fierro la abro a palanca.")
+k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
 # La puerta del coche como pieza viva (el fondo es una imagen): el paño quemado la tapaba y no se entendía que era una puerta. Va con la
 # misma inclinación del coche: hoja roja, marco crema, ventanilla con luz de adentro y manilla.
 k.group("Interactables")
@@ -78,9 +76,11 @@ for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "tra
                              ("Pane", (6.25, 2.42, 1.555), (0.46, 0.56, 0.02), "window_glow"), ("Kick", (6.25, 1.2, 1.555), (0.66, 0.26, 0.015), "metal"),
                              ("Plate", (5.95, 1.82, 1.56), (0.07, 0.22, 0.02), "metal"), ("Handle", (6.02, 1.85, 1.6), (0.2, 0.03, 0.03), "metal")):
     k.mesh(name, "Interactables/WagonDoor", size, k.s.res(M(mat), "Material"), pos)
+# Primer encuentro con Skull (stalker_train.gd): cae más allá de la puerta, delante de la boca del túnel; ella viene de la caseta.
 with k.untracked():
-    k.interact("Bar", "stalker_train", (-3.4, 0.0, 1.95), lock_id='"wagon_west"', isabella_mark=v3((-3.4, 0.05, 1.35)), skull_mark=v3((4.8, 0.05, 1.0)),
-               roof=v3((5.6, 3.5, -0.9)), skull_camera='"Cam6"', body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
+    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', starts_at_x="-5.3",
+               isabella_mark=v3((-6.4, 0.05, 1.2)), skull_mark=v3((-11.5, 0.05, 1.0)),
+               body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
                lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")', visit_first='"visited:sala_locomotora"',
                visit_lines='PackedStringArray("Leo: Espera. La caseta de al lado tiene luz.", "Leo: Mírala primero. Después no sé si se pueda.")')
 k.examine("Cab", (6.6, 0, 0.3), ["La cabina, aplastada contra el suelo. D-16008.", "El asiento del maquinista, vacío. Sangre en el freno.", "Alguien tiró ese freno con todas sus fuerzas."], reach=1.4)
@@ -120,8 +120,7 @@ k.spawn("from_wagon", (-9.6, 0.05, 1.4), (0, -1))
 k.spawn("from_locomotive", (-3.2, 0.05, 0.3), (0, 1))
 k.spawn("from_walkway", (-7.6, 0.05, 0.6), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoWagon', (-8.4, 0, 1.3), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.', 'Leo: Se cruza por dentro del coche. La puerta está aquí.'], show_if="unlocked:wagon_west")
-k.leo_hint('LeoBar', (-4.2, 0, 1.5), ['Leo: Por fuera no se pasa. Hay que cruzar por dentro del coche.', 'Leo: La puerta del coche está trabada. Ese fierro del suelo sirve.'], hide_if="unlocked:wagon_west")
+k.leo_hint('LeoWagon', (-8.4, 0, 1.3), ['Leo: Por fuera no se pasa: el vagón de carga cerró el túnel del este.', 'Leo: Se cruza por dentro del coche. La puerta está aquí.'])
 # La locomotora está volcada: en su costado (el vientre) no cabe una puerta de casa. Se entra por una escotilla de mantención
 # y se sube por una escalera fija al convoy (antes eran marcos de puerta sueltos delante del casco).
 HZ = -0.46

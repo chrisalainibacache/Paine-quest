@@ -67,6 +67,39 @@ static func dust(parent: Node, at: Vector3, size: float) -> void:
     puff.get_tree().create_timer(1.6).timeout.connect(puff.queue_free)
 
 
+## Piedras que saltan cuando cae con todo el peso.
+static func rocks(parent: Node, at: Vector3) -> void:
+    var burst := CPUParticles3D.new()
+    burst.emitting = false
+    burst.amount = 22
+    burst.lifetime = 0.95
+    burst.one_shot = true
+    burst.explosiveness = 1.0
+    burst.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+    burst.emission_sphere_radius = 0.45
+    burst.direction = Vector3.UP
+    burst.spread = 62.0
+    burst.gravity = Vector3(0, -9.8, 0)
+    burst.initial_velocity_min = 1.8
+    burst.initial_velocity_max = 4.6
+    burst.angular_velocity_min = -540.0
+    burst.angular_velocity_max = 540.0
+    burst.angle_max = 180.0
+    burst.scale_amount_min = 0.35
+    burst.scale_amount_max = 1.0
+    var stone := BoxMesh.new()
+    stone.size = Vector3(0.10, 0.075, 0.085)
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.3, 0.28, 0.26)
+    material.roughness = 1.0
+    stone.material = material
+    burst.mesh = stone
+    parent.add_child(burst)
+    burst.global_position = at
+    burst.emitting = true
+    burst.get_tree().create_timer(1.4).timeout.connect(burst.queue_free)
+
+
 static var _dot: Texture2D
 
 

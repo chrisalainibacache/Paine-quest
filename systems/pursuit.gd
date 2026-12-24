@@ -168,7 +168,7 @@ func _travel_time() -> float:
         return 2.0
     if stalker.phase == Stalker.Phase.SCENE:
         return 6.0
-    return stalker.path_left / DATA.run_speed + stalker.grab.seconds_left()
+    return stalker.path_left / DATA.travel_speed + stalker.grab.seconds_left()
 
 
 ## Con él detrás cabe un infectado más, no tres: los otros no aparecen en esta visita (no cuentan como muertos).
@@ -253,25 +253,20 @@ func _standing_infected() -> int:
 func _tick_arrival(delta: float) -> void:
     if pending < 0.0:
         pending = 4.0
-    if _drop().is_empty() and _door == null:
+    if _door == null:
         _door = DOOR.at_marker(_room, _marker())
     pending = maxf(pending - delta, 0.0)
     if pending > 0.0:
-        if _door == null or (config.overhead and pending > 3.0):
+        if config.overhead and pending > 3.0:
             LINES.walk_above(_marker().origin, player.global_position, delta)
-        elif _door != null and pending < 6.0:
+        elif pending < 6.0:
             _door.approach(pending, delta)
         return
     if not nav.ready:
         return
     var gap := player.global_position.distance_to(_marker().origin)
-    if not _drop().is_empty():
-        gap = player.global_position.distance_to(_drop()[1])
     if gap < DATA.door_clearance and _patience < DATA.door_patience:
         _patience += delta
-        if _door == null:
-            LINES.walk_above(_drop()[0], player.global_position, delta)
-            return
         _bang -= delta
         if _bang <= 0.0:
             _bang = 1.15
@@ -281,8 +276,8 @@ func _tick_arrival(delta: float) -> void:
     if gap < PUSH_RANGE:
         if player.controls_locked or not player.can_be_hit():
             return
-        # Lleva cuatro segundos avisando y ella sigue ahí: la puerta que revienta (o el suelo cuando él cae) la bota sin quitarle vida.
-        player.knock_down(0, player.global_position - _door.inward if _door != null else _drop()[1], 1.45)
+        # Lleva cuatro segundos avisando y ella sigue ahí: la puerta que revienta la bota sin quitarle vida.
+        player.knock_down(0, player.global_position - _door.inward, 1.45)
         rest = 3.8
     _bring_in(rest)
 
@@ -290,12 +285,9 @@ func _tick_arrival(delta: float) -> void:
 func _bring_in(rest: float) -> void:
     pending = -1.0
     _patience = 0.0
-    if not _drop().is_empty():
-        stalker.drop_from(_drop()[0], _drop()[1], player.global_position - _drop()[1])
-    else:
-        _door.burst()
-        stalker.enter_by_door(_door.entry_points(_marker().origin), rest)
-        _door = null
+    _door.burst()
+    stalker.enter_by_door(_door.entry_points(_marker().origin), rest)
+    _door = null
     LINES.arrived()
 
 
@@ -306,6 +298,3 @@ func _marker() -> Transform3D:
         marker = spawns.get_child(0) as Node3D
     return marker.global_transform
 
-
-func _drop() -> Array:
-    return config.drops.get(_spawn, [])

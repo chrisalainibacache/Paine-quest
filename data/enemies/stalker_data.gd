@@ -2,23 +2,22 @@ extends Resource
 ## Números de Skull, el perseguidor del capítulo 2 (actors/enemies/stalker/, systems/pursuit.gd). Se ajustan en stalker.tres.
 
 @export_group("Movimiento")
-## Corriendo en línea recta (m/s). Isabella trota a 3,8: en un tramo largo la alcanza.
-@export var run_speed := 4.3
-## Caminando: al entrar a la sala y cuando ya la tiene cerca.
-@export var walk_speed := 1.25
-@export var acceleration := 3.6
-@export var brake := 9.0
-## Giro (grados por segundo) corriendo y casi parado. Corriendo dobla mal: por ahí se le arranca.
-@export var turn_running := 95.0
-@export var turn_standing := 170.0
-## Isabella en «Peligro» cojea a 0,7×: él afloja lo mismo, para que herida también se pueda escapar.
-@export var mercy_factor := 0.64
+## Siempre camina, lento y sin parar (m/s). Isabella trota a 3,8: se le arranca fácil, pero no la suelta.
+@export var walk_speed := 1.45
+## Lejos y sin que lo muestre la cámara acorta camino: así siempre anda cerca, pero nunca se lo ve apurado.
+@export var unseen_speed := 2.5
+@export var unseen_from := 5.0
+@export var acceleration := 1.8
+@export var brake := 5.0
+## Giro (grados por segundo) andando y casi parado.
+@export var turn_walking := 70.0
+@export var turn_standing := 95.0
 
 @export_group("Golpe")
 @export var strike_damage := 34
 ## Empieza a levantar el gancho a esta distancia; pega si al bajarlo sigue dentro del alcance y al frente.
-@export var strike_start := 1.9
-@export var strike_reach := 2.0
+@export var strike_start := 1.95
+@export var strike_reach := 2.1
 @export var strike_half_angle := 62.0
 ## Aviso: segundos entre que levanta el gancho y pega.
 @export var strike_windup := 0.72
@@ -27,11 +26,13 @@ extends Resource
 @export var recover_hit := 3.0
 
 @export_group("Embestida")
-@export var charge_speed := 6.0
-@export var charge_warning := 0.85
-@export var charge_min := 4.5
-@export var charge_max := 11.0
-@export var charge_cooldown := 9.0
+## Lo único que hace rápido, y nunca más que ella: primero se para, abre los brazos y grita (`charge_warning` segundos).
+@export var charge_speed := 3.5
+@export var charge_warning := 2.05
+@export var charge_time := 2.3
+@export var charge_min := 3.4
+@export var charge_max := 8.5
+@export var charge_cooldown := 14.0
 ## Aturdido tras estrellarse contra un muro.
 @export var stun_time := 2.8
 
@@ -46,6 +47,8 @@ extends Resource
 @export var kneel_immunity := 4.0
 
 @export_group("Entre salas")
+## Mientras nadie lo ve, entre una sala y otra, avanza a este paso.
+@export var travel_speed := 4.0
 ## Lo que se demora en cruzar una puerta, además del camino hasta ella.
 @export var door_time := 1.6
 @export var arrival_min := 2.8

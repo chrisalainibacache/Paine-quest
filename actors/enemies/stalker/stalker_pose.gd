@@ -9,7 +9,7 @@ const STOOP_ANGLE := deg_to_rad(38.0)
 const EASE := 5.0
 const LEGS := ["pelvis", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r", "foot_r", "ball_r"]
 ## Metros que avanza en un ciclo completo de cada clip.
-const WALK_METERS := 1.5
+const WALK_METERS := 2.0
 const RUN_METERS := 2.97
 
 ## 0 = derecho, 1 = doblado.
@@ -38,7 +38,7 @@ func setup(skeleton: Skeleton3D, anim: AnimationPlayer) -> SkeletonModifier3D:
     for bone in ["spine_01", "spine_03", "neck_01", "head", "jaw"]:
         _bones[bone] = skeleton.find_bone(bone)
     _anim = anim
-    _clips = [anim.get_animation("caminar"), anim.get_animation("correr")]
+    _clips = [anim.get_animation("andar"), anim.get_animation("correr")]
     for which in 2:
         for i in _clips[which].get_track_count():
             var bone := String(_clips[which].track_get_path(i).get_concatenated_subnames())
@@ -86,14 +86,14 @@ func _process_modification_with_delta(delta: float) -> void:
 
 ## De la cadera para abajo sigue andando, con el paso y el pie en que venía: así pega en carrera sin resbalar.
 func _step_along(skeleton: Skeleton3D, delta: float) -> void:
-    if _anim.current_animation in ["caminar", "correr"]:
+    if _anim.current_animation in ["andar", "correr"]:
         _phase = _anim.current_animation_position / _anim.current_animation_length
         _walking = 1.0
         return
     _walking = move_toward(_walking, clampf(stride / 0.5, 0.0, 1.0), delta * 5.0)
     if _walking <= 0.0:
         return
-    var run := smoothstep(1.85, 2.15, stride)
+    var run := smoothstep(2.3, 2.7, stride)
     _phase = fposmod(_phase + delta * stride / lerpf(WALK_METERS, RUN_METERS, run), 1.0)
     var at := [_phase * _clips[0].length, _phase * _clips[1].length]
     for bone: int in _tracks:
