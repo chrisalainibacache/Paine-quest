@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvlmd042o57w7"
-path="res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.ctex"
+path.bptc="res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.bptc.ctex"
+path.astc="res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b400d5f572fa2338cd57539dc09eafe3"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/salinas/salinas_salinas_head_n.jpg"
-dest_files=["res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.ctex"]
+dest_files=["res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.bptc.ctex", "res://.godot/imported/salinas_salinas_head_n.jpg-106bb8aafb42a56e0a9354b84d60d605.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boooml8o41sxl"
-path="res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.ctex"
+path.bptc="res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.bptc.ctex"
+path.astc="res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b85a1cfa0de9c3b313c72fd71fb3a10b"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/milicia/rojas_rojas_head.jpg"
-dest_files=["res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.ctex"]
+dest_files=["res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.bptc.ctex", "res://.godot/imported/rojas_rojas_head.jpg-1b7b0d9fbdc538e6537eef620ed9e82c.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

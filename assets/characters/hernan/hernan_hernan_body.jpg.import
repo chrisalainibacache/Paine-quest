@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6yy0x1xp2mvk"
-path="res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.ctex"
+path.bptc="res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.bptc.ctex"
+path.astc="res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "18420bc79b7fdcd61e7987c696f023c1"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/hernan/hernan_hernan_body.jpg"
-dest_files=["res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.ctex"]
+dest_files=["res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.bptc.ctex", "res://.godot/imported/hernan_hernan_body.jpg-f122df6000f0a144246fc2b5f5421ecc.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

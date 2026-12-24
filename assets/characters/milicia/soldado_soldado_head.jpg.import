@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5d28t0o587ax"
-path="res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.ctex"
+path.bptc="res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.bptc.ctex"
+path.astc="res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1f0b6eb0632de90995ffe55d379aa44c"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/milicia/soldado_soldado_head.jpg"
-dest_files=["res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.ctex"]
+dest_files=["res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.bptc.ctex", "res://.godot/imported/soldado_soldado_head.jpg-5674b7b9c22300816c6a9e31de40526a.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

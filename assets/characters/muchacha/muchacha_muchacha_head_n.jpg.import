@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwftkd4fvntjm"
-path="res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.ctex"
+path.bptc="res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.bptc.ctex"
+path.astc="res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "531e6c4c0800e7c6ce7916cfb2292d4f"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/muchacha/muchacha_muchacha_head_n.jpg"
-dest_files=["res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.ctex"]
+dest_files=["res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.bptc.ctex", "res://.godot/imported/muchacha_muchacha_head_n.jpg-6b2ff26074388d3b365d896f6f433e94.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drfukkk6ch4mo"
-path="res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.ctex"
+path.bptc="res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.bptc.ctex"
+path.astc="res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "33ab7a93ee736eaf1427d8b9798ed0bb"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/vieja/vieja_vieja_mano_n.jpg"
-dest_files=["res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.ctex"]
+dest_files=["res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.bptc.ctex", "res://.godot/imported/vieja_vieja_mano_n.jpg-326d7b6766f88e3310fb5a137b936d5c.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
