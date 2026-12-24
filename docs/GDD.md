@@ -838,12 +838,20 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Hernán (oficina del jefe, 25,8 s):** antes salía de espaldas; ahora se le ve la cara y muestra la foto de su señora de abrigo rojo. En fotos fijas; grabarla espera el sí de Chris. Al conectarla, su cadáver del tren descarrilado tiene que usar este mismo cuerpo.
 
 ## Primer encuentro con Skull, tren descarrilado (2026-12-23, Chris: «Sí, ármala así»)
-- **Estado: en fotos fijas, sin grabar ni conectar.** `skull_tren`, 18,2 s, sin texto. Archivo previsto: `skull_tren.ogv`, bandera `cinematic:skull_tren`.
-- **Parte** al recoger el fierro en (-3,4; 2,0), de vuelta de la caseta, para que no quede pegada a «Contesta». **Termina** con Isabella en (-3,4; 1,35) mirando la puerta con el fierro en la mano derecha y Skull de pie en (4,8; 1,0). Correr y trabar la puerta lo hace el jugador.
+- **Estado: grabada, sin conectar.** `skull_tren`, 22,3 s, sin texto; sigue el video que mandó Chris (2026-12-23: caída con peso, polvo, grito de frente con los brazos abiertos).
+- **Qué pasa:** Skull anda arriba del coche volcado rayando la lata con el gancho; Isabella levanta la vista; él le cae al frente, se agacha con el golpe, se endereza despacio entre el polvo, abre los brazos y ruge sin avanzar. Siempre lento (0,6 m/s): «no da miedo, es como si llegara volando». Archivo previsto: `skull_tren.ogv`, bandera `cinematic:skull_tren`.
+- **Parte** al recoger el fierro en (-3,4; 2,0), de vuelta de la caseta, para que no quede pegada a «Contesta». **Termina** con Isabella en (-3,4; 1,35) mirando la puerta con el fierro en la mano derecha y Skull de pie en (4,8; 0,75). Correr y trabar la puerta lo hace el jugador.
 - En el túnel sigue apareciendo solo la sombra: aquí se le ve entero por primera vez. Nadie explica quién es.
 - **Trenes:** pintura remachada con óxido y fierro de bogie (`tools/make_train_textures.py`, a partir de las texturas CC0 del juego); cambia `train_blue`, `train_red` y suma `train_iron`. La forma y los recorridos no cambian.
 - **Capucha de Isabella:** `tools/isabella/capucha.py` quita del modelo las correas y el pelo que la atravesaban por atrás.
 - Skull actúa con sus propios movimientos (`levels/kit/live/live_beast.gd`), no se hornea como las personas.
+
+## Muñecas, caminatas y la muerte nueva de Salinas (2026-12-23, comentarios de Chris a los siete videos)
+- **Aprobadas, no se tocan:** «Cumplí» y don Arturo.
+- **Muñecas y codos «quebrados»:** todo el giro de la mano caía en la muñeca. Ahora se reparte con el antebrazo y el codo acompaña (`tools/cinematics/articulaciones.py`). `tests/joint_range_test.gd` mide muñeca, codo, hombro, pie, tronco y cabeza en cada cuadro, y falla con ángulos que una persona no hace o con saltos.
+- **Nadie gira con la cadera quieta ni aparece parado:** se dan pasos para darse vuelta (`girar`), se camina con un ciclo completo (`camina`) y la muchacha se levanta con una captura real.
+- **«El tope», idea de Chris:** una mano de vieja tira la palanca del freno, afuera del portón. No se le ve la cara, Isabella no la ve y nadie explica quién es. El tope es de acero, con dos postes y una viga a la cintura; Salinas intenta salirse y el corte va justo en la viga. **En catorce fotos fijas: no se graba sin el sí de Chris.**
+- **La herramienta avisa sola** (`Reel.revisar()` en `tools/cinematics/reel.py`): persona que aparece o desaparece en cámara, objeto en la mano a más de 2 cm de los dedos, cuerpos que se atraviesan.
 
 ## Segunda revisión de las escenas (2026-12-23, Chris: «Decide tú los arreglos de lo que encuentres»)
 - **Textos según la partida:** en `escena.json` una línea puede traer `segun` (bandera → texto) y un plano o línea `si`/`no` (solo con, o sin, esa bandera). `banderas` dice con cuáles se graba el video. «La lista»: «Rojas habló con usted» solo con `talked:rojas`.

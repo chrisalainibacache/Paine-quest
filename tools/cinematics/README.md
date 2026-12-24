@@ -26,6 +26,14 @@ Escenas dentro del juego (no videos) con personas y movimientos descargados. Pri
 6. Fusil terciado con correa: `correa.py` (escribe `correa.json`). El recuerdo de don Arturo en la escena de la muchacha: `escenas/recuerdo.py`, se fotografía una vez y su carpeta `zz_recuerdo` no va al repositorio.
 7. Texto o plano según la partida: `E.say(…, (bandera, texto))`, `si=` y `no=`; `banderas=[…]` son las del video.
 
+8. Al escribir la escena, `Reel.revisar()` imprime «OJO …» si alguien aparece o desaparece en cámara, si un objeto se despega de los dedos o si dos cuerpos se atraviesan. `sale=("quien",)` es para quien sale a propósito.
+9. Caminar: `camina(quién, t, clip, desde, velocidad, …)`; darse vuelta con pasos: `girar`. Capturas de la CMU: `cmu_clip.py`.
+10. Polvo de un golpe contra el suelo: `levels/kit/live/dust_burst.gd` (`polvo={"Polvo": segundo}` en el plano).
+11. Copia sin franjas ni textos, para trabajarla en otro programa: `LIMPIO=1 SIZE=1280x720 make_reel_mp4.sh <id> …`.
+
+## Muñecas y codos
+- `articulaciones.py` reparte el giro de la mano con el antebrazo y corre el codo. La prueba es `tests/joint_range_test.gd`.
+
 ## Dedos
 - Cada falange parte del giro de la anterior (`choreo.py`, `Body.align` con base) y la última conserva su nombre de origen (`Bip01 X FingerN2`): si se pierde ese nombre, el dedo se quiebra hacia atrás.
 - `cast.natural()` limita toda actuación a lo que dobla una mano; `finger`, `curl` y `thumb` ponen ángulos absolutos, no se suman a la captura.
