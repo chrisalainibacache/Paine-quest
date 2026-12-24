@@ -155,33 +155,68 @@ func _hit_reaction() -> void:
     await _seconds(1.0)
 
 
-# M6: apuntar a un infectado tendido -> Aim_Down; de pie y a la altura del pecho -> Neutral.
+# M6: el cañón y la cara van al blanco, esté tendido lejos, tendido cerca, de pie o en alto, y no se van a otra parte al disparar.
+# Antes apuntaba siempre al techo o a sus propios pies, y en cada tiro se enderezaba de golpe.
 func _aim_poses(room: Room) -> void:
+    for weapon: String in ["pistol", "shotgun"]:
+        var item := load("res://data/items/%s.tres" % weapon) as ItemData
+        GameState.inventory.add(item)
+        GameState.inventory.add(item.weapon.ammo_item, 6)
+        GameState.equip(item)
+        player.combat.sync_from_state()
+        for place: Array in [["tendido a 4 m", 4.0, 0.0, true], ["tendido a 1,5 m", 1.5, 0.0, true], ["de pie a 3 m", 3.0, 0.0, false], ["en alto a 3 m", 3.0, 1.75, false]]:
+            await _aim_at(room, "%s, %s" % [weapon, place[0]], place[1], place[2], place[3])
+    GameState.equip(load("res://data/items/pistol.tres"))
+    player.combat.sync_from_state()
+
+
+func _aim_at(room: Room, label: String, distance: float, height: float, lying: bool) -> void:
     _release_all()
     player.global_position = Vector3(-4.0, 0.05, 2.5)   # el mismo lugar del combate de smoke_test
     player.reset_motion()
     player.model.rotation.y = PI / 2.0
+    player.combat.clip = player.combat.weapon.clip_size
     await _frames(3)
     var infected: Infected = (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate()
-    infected.start_state = "lying"
+    if lying:
+        infected.start_state = "lying"
     room.add_child(infected)
-    infected.global_position = player.global_position + Vector3(2.5, 0.0, 0.0)
+    infected.global_position = player.global_position + Vector3(distance, height, 0.0)
     infected._lie_hold = 999.0   # que no se levante durante la prueba (antes del primer cuadro de física)
+    infected.health = 9999
     await _frames(2)
+    infected.process_mode = Node.PROCESS_MODE_DISABLED
     Input.action_press(&"aim")
-    await _seconds(0.5)
-    _check(player.combat.target == infected, "apunta al infectado tendido")
-    _check(player.get_current_animation() == "Pistol_Aim_Down", "M6: blanco tendido -> Pistol_Aim_Down (está: %s)" % player.get_current_animation())
-    Input.action_release(&"aim")
-    await _seconds(0.2)
-    infected._enter(Infected.State.IDLE)
-    await _frames(3)
-    Input.action_press(&"aim")
-    await _seconds(0.5)
-    _check(player.get_current_animation() == "Pistol_Aim_Neutral", "M6: blanco de pie -> Pistol_Aim_Neutral (está: %s)" % player.get_current_animation())
+    await _seconds(0.7)
+    _check(player.combat.target == infected, label + ": lo apunta")
+    var off := await _off_target(infected)
+    _check(off.x < 5.0, "M6 %s: el cañón va al blanco (se desvía %.0f grados)" % [label, off.x])
+    _check(off.y < 25.0, "M6 %s: lo mira (la cara se desvía %.0f grados)" % [label, off.y])
+    Input.action_press(&"fire")
+    await _frames(2)
+    Input.action_release(&"fire")
+    var worst := 0.0
+    var until := Time.get_ticks_msec() + 900
+    while Time.get_ticks_msec() < until:
+        worst = maxf(worst, (await _off_target(infected)).x)
+    _check(worst > 1.5 and worst < 36.0, "M6 %s: al disparar el arma da el culatazo sin dejar de apuntarle (%.0f grados)" % [label, worst])
     Input.action_release(&"aim")
     infected.free()
     await _seconds(0.3)
+
+
+## Cuántos grados se desvían del blanco [el cañón, la cara].
+func _off_target(infected: Infected) -> Vector2:
+    var skeleton := player.model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    await skeleton.skeleton_updated
+    var at := infected.get_aim_point()
+    var hand := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("RightHand"))
+    var grip := hand.orthonormalized() * (player.combat.held.get_node("Grip") as Node3D).transform
+    var head := skeleton.find_bone("Head")
+    var turned := skeleton.global_basis.orthonormalized() * skeleton.get_bone_global_pose(head).basis.orthonormalized() * skeleton.get_bone_global_rest(head).basis.orthonormalized().inverse()
+    var face := turned * (skeleton.global_basis.orthonormalized().inverse() * player.model.global_basis.z.normalized())
+    var eyes := skeleton.global_transform * skeleton.get_bone_global_pose(head).origin
+    return Vector2(rad_to_deg(grip.basis.z.normalized().angle_to(at - grip.origin)), rad_to_deg(face.angle_to(at - eyes)))
 
 
 # Postura: Precaución encorvada, Peligro con cojera al caminar; los brazos se sueltan al apuntar.
