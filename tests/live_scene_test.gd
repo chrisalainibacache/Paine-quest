@@ -69,6 +69,8 @@ func _bodies() -> void:
                 var t := i / 30.0
                 if scene_name == "tope" and who == &"salinas" and t > 9.2:
                     break   # el vagón lo parte: las piernas pasan a ser otro cuerpo
+                if scene_name == "lista" and who == &"salinas" and t > 13.0 and t < 18.0:
+                    continue   # plano de cara: carga el peso al otro lado con un paso que no se ve
                 cast.call("pose", t)
                 for k in 2:
                     var at := skeleton.get_bone_global_pose(skeleton.find_bone(feet[k])).origin
