@@ -33,7 +33,9 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
 [ext_resource type="Script" path="res://levels/kit/sound_cues.gd" id="33_sound_cues"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_0.tres" id="34_supply_under"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="34_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="35_maquinista"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_underpass_0.tres" id="36_supply_under"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -526,6 +528,12 @@ tail = 1.5
 vibrate_ms = 70
 with_intro = true
 
+[node name="StalkerRoom" type="Node3D" parent="."]
+script = ExtResource("34_stalker_room")
+body = ExtResource("35_maquinista")
+keep_infected = "Lying"
+hold_intro = true
+
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.5833, 1.5, 0)
 script = ExtResource("31_camera_zone")
@@ -580,7 +588,7 @@ rotation = Vector3(0, 0.75, 0)
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, -1)
 script = ExtResource("29_container")
-puzzle = ExtResource("34_supply_under")
+puzzle = ExtResource("36_supply_under")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3

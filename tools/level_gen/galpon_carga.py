@@ -6,7 +6,7 @@ import vertical
 T = "res://levels/tracks/%s.tscn"
 # Galpón de carga junto a la vía (cap. 2): sala de recursos; la estiba alta guarda munición. Une el costado del convoy con la pasarela.
 k = Kit("CargoShed", "Galpón de carga", ambience="barn")
-k.env((0.05, 0.05, 0.065), (0.5, 0.52, 0.6), 1.2, (0.09, 0.095, 0.11), 0.02)
+k.env((0.05, 0.05, 0.065), (0.52, 0.54, 0.62), 1.75, (0.09, 0.095, 0.11), 0.02)
 H = 6.2
 k.shell(-9.0, 9.0, -3.0, 3.0, H, floor="gravel", wall="rust", ceiling="concrete_wall", wainscot="planks")
 k.door_frame("ToConvoy", -9.0, 0.0, "z", width=1.4, wall_side=1, panel="metal")
@@ -26,6 +26,12 @@ k.camera("East", (4.5, 3.0, 0.0), (9.0, 6.0, 5.8), (1.0, 5.2, 2.7), (5.0, 0.8, -
 k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
     "Leo: Lo pesado se guarda alto.",
     "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben."])
+# Focos de faena en el muro sur: sin ellos Skull entraba a oscuras y no se distinguía ni a Isabella.
+work = k.emissive((1.0, 0.86, 0.62), 1.6)
+for name, x, y, z in (("WorkWest", -6.4, 3.3, 2.94), ("WorkMid", 0.2, 3.3, 2.94), ("WorkEast", 6.2, 3.3, 2.94)):
+    k.mesh(name + "Lens", "Lights", (0.34, 0.16, 0.05), work, (x, y, z))
+    k.mesh(name + "Hood", "Lights", (0.42, 0.05, 0.2), k.s.res(M("metal"), "Material"), (x, y + 0.11, z - 0.06))
+    k.light(name, "Lights", (x, y - 0.1, z - 0.75), (1.0, 0.82, 0.58), 1.7, 6.5)
 # Carga contra el muro sur. La planilla va sobre un cajón (antes flotaba a 0,9 m del piso).
 detail.dress(k, -9.0, 9.0, -3.0, 3.0, H, theme="storage", seed=602, windows=False, furniture=False, extinguisher=False, dado=False)
 detail.against(k, "ManifestCrate", "Props", "crate", "-z", -3.6, wainscot=0.04)
@@ -35,5 +41,6 @@ detail.against(k, "SackPallet", "Props", "sack_pallet", "-z", -4.9, wainscot=0.0
 detail.against(k, "ShelfA", "Props", "shelf_unit", "-z", 0.2, wainscot=0.04)
 detail.against(k, "ShelfB", "Props", "shelf_unit", "-z", 1.45, wainscot=0.04)
 detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.3, y=0.1, wainscot=0.04)
+k.stalker_room(keep="Stowaway", charge=True)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

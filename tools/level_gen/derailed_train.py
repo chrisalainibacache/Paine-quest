@@ -67,6 +67,24 @@ k.s.node("Shape", "CollisionShape3D", "NorthWestBlock", shape=k.s.subres("BoxSha
 k.door("ToTrackNorth", (-12.5, 0, SDZ), T % "track_north", "from_derailed", prompt="VOLVER", reach=1.4)
 k.block("BoardingStep", "Props", (5.4, 0.2, 2.0), (1.0, 0.4, 0.6), "metal")
 k.door("ToWagon", (-9.6, 0, 1.9), T % "wagon_interior", "from_derailed", prompt="ENTRAR", reach=1.3, marker="SUBIR AL VAGÓN")
+# La puerta del coche como pieza viva (el fondo es una imagen): el paño quemado la tapaba y no se entendía que era una puerta. Va con la
+# misma inclinación del coche: hoja roja, marco crema, ventanilla con luz de adentro y manilla.
+k.group("Interactables")
+k.s.node("WagonDoor", "Node3D", "Interactables", position=v3((-4.0, 0.0, 3.95)), rotation=v3((-0.07, math.pi, 0)))
+for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "train_red"), ("JambL", (5.81, 1.98, 1.54), (0.09, 2.04, 0.07), "train_cream"),
+                             ("JambR", (6.69, 1.98, 1.54), (0.09, 2.04, 0.07), "train_cream"), ("Lintel", (6.25, 2.96, 1.54), (0.97, 0.09, 0.07), "train_cream"),
+                             ("Pane", (6.25, 2.42, 1.555), (0.46, 0.56, 0.02), "window_glow"), ("Kick", (6.25, 1.2, 1.555), (0.66, 0.26, 0.015), "metal"),
+                             ("Plate", (5.95, 1.82, 1.56), (0.07, 0.22, 0.02), "metal"), ("Handle", (6.02, 1.85, 1.6), (0.2, 0.03, 0.03), "metal")):
+    k.mesh(name, "Interactables/WagonDoor", size, k.s.res(M(mat), "Material"), pos)
+# Primer encuentro con Skull (stalker_train.gd): ella sale de la caseta hacia el vagón y él cae a su espalda, al este; corre alejándose de él
+# y nunca se cruzan. Las dos marcas son las de la cinemática «Skull en el tren»: si cambia una, cambia la otra.
+ISABELLA_MARK, SKULL_MARK = (-3.4, 0.05, 1.35), (4.8, 0.05, 0.75)
+with k.untracked():
+    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', starts_at_x="-4.4",
+               isabella_mark=v3(ISABELLA_MARK), skull_mark=v3(SKULL_MARK),
+               body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
+               lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")', visit_first='"visited:sala_locomotora"',
+               visit_lines='PackedStringArray("Leo: Espera. La caseta de al lado tiene luz.", "Leo: Mírala primero. Después no sé si se pueda.")')
 k.examine("Cab", (6.6, 0, 0.3), ["La cabina, aplastada contra el suelo. D-16008.", "El asiento del maquinista, vacío. Sangre en el freno.", "Alguien tiró ese freno con todas sus fuerzas."], reach=1.4)
 k.examine("Jackknife", (6.9, 0, 1.3), ["Un vagón de carga quedó clavado en el túnel. No se pasa.", "Tendré que cruzar por dentro del coche. La puerta está al oeste."], reach=1.3)
 k.pickup("RifleAmmo", (-6.4, 0.0, -0.3), "ammo_9mm", 10, rot=(0, 0.6, 0))

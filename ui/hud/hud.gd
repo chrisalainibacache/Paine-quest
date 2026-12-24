@@ -31,7 +31,6 @@ var _reward_continue_used := false
 
 func _ready() -> void:
     add_to_group("hud")
-    add_to_group("hud")
     fire_button.visible = false
     action_button.visible = false
     damage_flash.color.a = 0.0
@@ -167,7 +166,10 @@ func _on_damaged(_amount: int) -> void:
 
 
 func _on_died() -> void:
-    await get_tree().create_timer(1.8).timeout
+    if player.seized:   # se la llevan: la escena se mira sin botones encima
+        for control: Control in [$VirtualStick, aim_button, fire_button, action_button, $BagButton, ammo_label, condition_label, _help_button]:
+            control.modulate.a = 0.0
+    await get_tree().create_timer(player.death_delay).timeout
     death_screen.visible = true
     reward_continue_button.visible = not _reward_continue_used and Ads.available()
     reward_continue_button.disabled = false

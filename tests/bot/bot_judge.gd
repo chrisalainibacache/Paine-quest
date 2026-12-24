@@ -12,6 +12,10 @@ var said: PackedStringArray = []   # lo que se fue diciendo, para leerlo si algo
 var rescues := 0
 var hits := 0
 var frozen := false
+## Skull: golpes que alcanzó a dar, salas en que entró y cuánto lleva en esta.
+var skull_hits := 0
+var skull_visits := 0
+var _skull_frames := 0
 var _frozen_frames := 0
 var _health := 100
 var _hint_key := ""
@@ -29,6 +33,7 @@ func watch(body: RefCounted) -> void:
     if isabella == null or body.room() == null:
         _frozen_frames = 0
         return
+    _watch_skull(isabella, body)
     if isabella.health < _health:
         hits += 1
     _health = isabella.health
@@ -44,6 +49,24 @@ func watch(body: RefCounted) -> void:
         frozen = true
         blame("%s: Isabella quedó sin controles %d segundos" % [body.room_name(), int(FROZEN_SECONDS)])
     _check_hint(body)
+
+
+## Tiene que avisar: nunca entra encima de ella ni pega apenas llega, y no la puede bajar de un golpe si no está en las últimas.
+func _watch_skull(isabella: Player, body: RefCounted) -> void:
+    var skull: Stalker = body.evade.stalker()
+    if skull == null:
+        _skull_frames = 0
+        return
+    if _skull_frames == 0:
+        skull_visits += 1
+        var gap := skull.global_position.distance_to(isabella.global_position)
+        if gap < 2.2:
+            blame("%s: Skull aparece a %.1f m de ella" % [body.room_name(), gap])
+    _skull_frames += 1
+    if isabella.health < _health and isabella.is_down():
+        skull_hits += 1
+        if _skull_frames < 90:
+            blame("%s: Skull pega a los %.1f s de aparecer" % [body.room_name(), _skull_frames / 60.0])
 
 
 func heard(line: String, body: RefCounted) -> void:

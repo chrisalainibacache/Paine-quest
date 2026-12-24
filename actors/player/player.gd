@@ -14,6 +14,7 @@ const FACE_LOOK := preload("res://actors/shared/face_look.gd")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const POSTURE := preload("res://actors/player/player_posture.gd")
 const QUICK_TURN := preload("res://actors/player/player_quick_turn.gd")
+const KNOCKDOWN := preload("res://actors/player/player_knockdown.gd")
 const WALK_SPEED := 1.5
 const JOG_SPEED := 3.8
 ## Clip de carrera (UAL Sprint, cadencia ~170 pasos/min). Su velocidad natural se mide con el PIE APOYADO
@@ -54,6 +55,8 @@ const WEAPON_HOLD := preload("res://actors/player/weapon_hold.gd")
 const ANIMATIONS := preload("res://actors/player/cony_animations.res")
 ## Modelo de Ignacia (misma biblioteca de animaciones: ambos esqueletos son humanoides de Godot).
 const IGNACIA_MODEL := preload("res://assets/characters/ignacia/ignacia.glb")
+## Capa física de lo que ocupa el cuerpo de un enemigo enorme (Skull): solo ella choca ahí.
+const BIG_BODIES := 16
 ## Mochila de Isabella que sigue la espalda al agacharse (tools/bake_backpack.gd); la del modelo es rígida.
 const KNEEL := "Kneel_Idle"   # junto a un herido
 const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")
@@ -71,6 +74,8 @@ var cinematic_immune := false
 ## Conversando con alguien (begin_talk): sin el arma en las manos y sin congelarse aunque el mensaje pause el juego.
 var at_ease := false
 var _talk_clip := "Idle"
+## Lleva algo largo en la mano (el fierro del tren): espera con los brazos abajo y no con la pose armada.
+var hands_full := false
 var _gaze: Node
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
@@ -95,6 +100,12 @@ var _wants_jog := false
 var quick_turn = QUICK_TURN.new()
 ## Hacia dónde se gira tras un golpe (cero = nada).
 var _hit_face := Vector3.ZERO
+## Botada por Skull (player_knockdown.gd).
+var knockdown = KNOCKDOWN.new()
+## Segundos entre morir y la pantalla de muerte: más largo si la muerte se tiene que ver (Skull se la lleva).
+var death_delay := 1.8
+## En manos de Skull: él mueve su cuerpo (actors/enemies/stalker/stalker_grab.gd).
+var seized := false
 
 
 func _enter_tree() -> void:
@@ -115,8 +126,9 @@ func _ready() -> void:
     add_to_group("player")
     add_child(FOOTSTEPS.new().setup(self, -9.0))  # pasos según el piso
     collision_layer = 2
-    collision_mask = 1 | 8
+    collision_mask = 1 | 8 | BIG_BODIES
     anim.add_animation_library(&"cony", ANIMATIONS)
+    knockdown.setup(anim)
     var pack := model.find_child("Mochila", true, false) as MeshInstance3D
     if pack != null:
         pack.mesh = SOFT_PACK
@@ -172,7 +184,65 @@ func is_alive() -> bool:
 
 
 func is_hurt() -> bool:
-    return _hurt_time > 0.0
+    return _hurt_time > 0.0 or knockdown.active()
+
+
+## En el suelo tras un golpe de Skull.
+func is_down() -> bool:
+    return knockdown.active()
+
+
+## ¿Le entraría un golpe ahora?
+func can_be_hit() -> bool:
+    return is_alive() and _invulnerable_time <= 0.0 and not cinematic_immune and not knockdown.active()
+
+
+## Golpe que la bota: pierde vida (0 = solo el empujón, la puerta que revienta), sale despedida hacia atrás y se para sola.
+func knock_down(amount: int, from_position: Vector3, force := 1.0) -> void:
+    if not can_be_hit():
+        return
+    combat.cancel_actions()
+    quick_turn.cancel()
+    if amount > 0:
+        _lose_health(amount)
+    _speed = 0.0
+    _hit_face = Vector3.ZERO
+    _action_anim = ""
+    _invulnerable_time = KNOCKDOWN.FALL_TIME + KNOCKDOWN.LIE_TIME + KNOCKDOWN.GET_UP_TIME + KNOCKDOWN.AFTER_SAFE
+    knockdown.start(self, from_position, true, force)
+
+
+## Con poca vida, Skull la bota y se la lleva: muere, y la pantalla de muerte espera a que se vea.
+func seize(from_position: Vector3, seconds: float) -> void:
+    if not is_alive():
+        return
+    combat.cancel_actions()
+    quick_turn.cancel()
+    death_delay = seconds
+    seized = true
+    _action_anim = ""
+    _lose_health(health)
+    knockdown.start(self, from_position, false)
+    Sfx.play("isabella_death", null, -4.0)
+    died.emit()
+
+
+func _lose_health(amount: int) -> void:
+    health = maxi(health - amount, 0)
+    GameState.health = health
+    _play_hurt_sound()
+    if get_condition() == "Peligro":
+        _danger_breath_timer = 2.5
+    Input.vibrate_handheld(180)
+    health_changed.emit(health, MAX_HEALTH)
+    damaged.emit(amount)
+
+
+## Pose de una biblioteca que no es la suya (caída, levantada).
+func play_clip(clip: String, rate: float, blend: float) -> void:
+    _current_anim = clip
+    anim.speed_scale = rate
+    anim.play(clip, blend)
 
 
 ## "Bien", "Precaución" o "Peligro" (como el electrocardiograma de RE).
@@ -286,6 +356,8 @@ func quick_turn_progress() -> float:
 func idle_clip() -> String:
     if at_ease:
         return _talk_clip
+    if hands_full:
+        return "Idle"
     if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
         return "Pistol_Idle"
     return "Idle"
@@ -326,6 +398,9 @@ func _physics_process(delta: float) -> void:
     _invulnerable_time = maxf(_invulnerable_time - delta, 0.0)
     _action_time = maxf(_action_time - delta, 0.0)
     _update_danger_breath(delta)
+    if knockdown.active():
+        knockdown.step(self, delta)
+        return
     if _action_time <= 0.0:
         _action_anim = ""
     if _hit_face != Vector3.ZERO:

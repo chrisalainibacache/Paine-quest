@@ -4,6 +4,7 @@ extends RefCounted
 
 const NAV := preload("res://tests/bot/bot_nav.gd")
 const FIGHT := preload("res://tests/bot/bot_fight.gd")
+const EVADE := preload("res://tests/bot/bot_evade.gd")
 const MOVES: Array[StringName] = [&"move_left", &"move_right", &"move_forward", &"move_back"]
 ## Cuadros sin avanzar que cuentan como «topada».
 const WEDGED := 45
@@ -11,6 +12,7 @@ const WEDGED := 45
 var tree: SceneTree
 var judge: RefCounted
 var fight: FIGHT
+var evade: EVADE
 ## Con false huye en vez de pelear (salvo que la acorralen).
 var fights := true
 ## Con false nadie le repone la vida (para probar la muerte).
@@ -33,6 +35,7 @@ func _init(scene_tree: SceneTree, new_judge: RefCounted) -> void:
     tree = scene_tree
     judge = new_judge
     fight = FIGHT.new(self)
+    evade = EVADE.new(self)
 
 
 ## La partida en curso (null en el título o en el fin de capítulo).
@@ -75,6 +78,7 @@ func tick() -> void:
         if frames % 30 == 0:
             _skip_video()
             _close_bag()
+    evade.watch()
     judge.watch(self)
 
 
@@ -217,6 +221,12 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
             return not points.is_empty()
         var to := points[next] - at
         to.y = 0.0
+        if EVADE.is_chased():
+            if left % 18 == 0:
+                _nav.fear(EVADE.stalker().global_position, EVADE.BERTH if not EVADE.stalker().is_out() else 1.2)
+                points = _nav.path(at, goal)
+                next = 0
+            to = evade.adjust(at, to, _nav.free_run)
         steer(to.normalized(), 1.0 if _flat(at, points[-1]) > 0.8 else 0.5)
         still = still + 1 if _flat(at, last) < 0.004 else 0
         last = at
@@ -232,7 +242,7 @@ func walk_to(goal: Vector3, limit: float = 40.0) -> bool:
             if bumps > 5:
                 release_all()
                 if OS.has_environment("PASOS"):
-                    print("      topada en %s hacia %s (meta %s) contra %s, %s" % [at, points[next], goal, hit.get_collider().get_path() if hit != null else "nada", tree.get_nodes_in_group("enemies").map(func(e: Node) -> String: return "%s %s %s" % [e.name, Infected.State.keys()[e.state], e.global_position])])
+                    print("      topada en %s hacia %s (meta %s) contra %s, %s" % [at, points[next], goal, hit.get_collider().get_path() if hit != null else "nada", tree.get_nodes_in_group("enemies").map(func(e: Node) -> String: return "%s %s %s" % [e.name, Infected.State.keys()[e.state] if e is Infected else "", e.global_position])])
                 return false
             var aside := to.normalized().rotated(Vector3.UP, (PI / 2.0) * (1.0 if bumps % 2 == 0 else -1.0))
             for i in 18:

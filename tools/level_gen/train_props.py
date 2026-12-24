@@ -56,7 +56,7 @@ for NAME, LEN in (("train_wagon", 14.0), ("train_wagon_half", 7.5)):
     L, W = LEN, 2.9
     blk(s, "Chassis", ".", (0, 0.55, 0), (L - 2, 0.5, W - 0.6), "rust")
     for i, x in enumerate((-L / 2 + 2.2, L / 2 - 2.2)):
-        blk(s, "Bogie%d" % i, ".", (x, 0.38, 0), (2.6, 0.62, W - 0.3), "metal")
+        blk(s, "Bogie%d" % i, ".", (x, 0.38, 0), (2.6, 0.5, W - 0.5), "rust")   # oxidado y detrás de las ruedas: de «metal» se veía como un cajón gris
         for j, z in enumerate((-W / 2 + 0.2, W / 2 - 0.2)):
             for k, dx in enumerate((-0.8, 0.8)):
                 s.node("Wheel%d_%d_%d" % (i, j, k), "MeshInstance3D", ".", position=v3((x + dx, 0.4, z)), rotation=v3((math.pi / 2, 0, 0)),

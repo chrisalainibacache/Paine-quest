@@ -206,7 +206,8 @@ const CATALOG := {
     "ramp_gate": ["piso", Vector3(1.67, 2.3, 0.23), ["south_platform"]],
     "fire": ["piso", Vector3(1.23, 0.3, 1.13), ["track_north", "derailed_train", "convoy_side"]],
     "locomotive": ["libre", Vector3(12.3, 3.85, 3.1), ["derailed_train"]],
-    "train_wagon_half": ["libre", Vector3(7.78, 3.7, 3.0), ["derailed_train"]],
+    "train_wagon": ["libre", Vector3(14.28, 3.85, 3.0), ["convoy_side"]],
+    "train_wagon_half": ["libre", Vector3(7.78, 3.7, 3.0), ["derailed_train", "convoy_side"]],
     "train_wagon_half_wrecked": ["libre", Vector3(8.58, 3.84, 3.56), ["derailed_train", "track_north"]],
     "train_wagon_wrecked": ["libre", Vector3(15.08, 3.84, 3.56), ["derailed_train"]],
 }

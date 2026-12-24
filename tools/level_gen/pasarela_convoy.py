@@ -7,7 +7,7 @@ T = "res://levels/tracks/%s.tscn"
 # Pasarela elevada sobre el convoy (cap. 2): une el galpón de carga con el cuarto de drenaje y abre un retorno al patio.
 INTRO = ['Desde la pasarela se ve todo el patio del desvío.']
 k = Kit("ConvoyWalkway", "Pasarela del convoy", intro=INTRO, ambience="tracks_night")
-k.env((0.04, 0.045, 0.06), (0.38, 0.42, 0.5), 0.7, (0.07, 0.08, 0.1), 0.02)
+k.env((0.04, 0.045, 0.06), (0.38, 0.42, 0.5), 1.0, (0.07, 0.08, 0.1), 0.02)
 H = 5.6
 k.shell(-10.0, 10.0, -2.0, 2.0, H, floor="gravel", wall="old_bricks_wall", ceiling="concrete_wall", wainscot="rust")
 vertical.balcony(k, "Walkway", -9.6, 9.6, -1.6, 1.6, y=2.6, rail_sides="NS", columns=True)
@@ -37,5 +37,11 @@ k.door_frame("FrameHub", 0.0, 1.62, "x", width=1.2, wall_side=-1, panel="metal",
 # «No mires»: recién muerto Salinas, le escriben y algo se da vuelta al fondo. Los infectados de la sala no salen en la escena.
 k.live_cue("SceneNoMires", "no_mires", requires=("salinas:muerto",), area=(-9.6, -1.7, -4.8, 1.7), delay=0.2, needs_calm=False)
 k.story_beat("StoryNoMires", ["Leo: No lo mires, Isabella. Está esperando que lo mires.", "Isabella: «No miro. No miro.»"], requires_flag="cinematic:no_mires", once_flag="beat:no_mires")
+k.stalker_room(keep="Horde0", hold_intro=True)
+# Tubos del techo entre los dos focos: con la cámara arriba, el piso de los extremos y del medio quedaba negro y Skull se perdía.
+tube = k.emissive((1.0, 0.88, 0.66), 1.4)
+for name, x in (("TubeWest", -9.4), ("TubeMid", 0.0), ("TubeEast", 9.4)):
+    k.mesh(name, "Lights", (0.7, 0.05, 0.1), tube, (x, 5.56, 0.0))
+    k.light(name + "Glow", "Lights", (x, 4.9, 0.0), (1.0, 0.85, 0.62), 0.9, 5.5)
 k.save(REPO + "/levels/tracks/pasarela_convoy.tscn")
 print("pasarela_convoy ok")

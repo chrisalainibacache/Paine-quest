@@ -6,8 +6,8 @@ extends RefCounted
 const BODY := preload("res://tests/bot/bot_body.gd")
 const TRICKS := preload("res://tests/bot/bot_tricks.gd")
 ## Orden en que le interesan las cosas (menos = antes). `hurried` = el que va corriendo a la salida.
-const CURIOUS := {"typewriter": 4.0, "talk": 8.0, "loot": 10.0, "read": 12.0, "voice": 14.0, "look": 20.0, "code": 30.0, "bar": 40.0, "door": 50.0, "exit": 90.0}
-const HURRIED := {"exit": 0.0, "bar": 20.0, "door": 30.0, "search": 60.0, "loot": 75.0, "pistol": 85.0, "talk": 95.0}
+const CURIOUS := {"urgent": -50.0, "typewriter": 4.0, "talk": 8.0, "loot": 10.0, "read": 12.0, "voice": 14.0, "look": 20.0, "code": 30.0, "bar": 40.0, "door": 50.0, "exit": 90.0}
+const HURRIED := {"urgent": -50.0, "exit": 0.0, "bar": 20.0, "door": 30.0, "search": 60.0, "loot": 75.0, "pistol": 85.0, "talk": 95.0}
 
 var body: BODY
 var judge: RefCounted
@@ -67,7 +67,7 @@ func play_chapter(minutes: float) -> bool:
 func state() -> String:
     var parts := PackedStringArray()
     for flag: String in GameState.flags:
-        for prefix: String in ["unlocked:", "one_way_open:", "found:", "talked:"]:
+        for prefix: String in ["unlocked:", "one_way_open:", "found:", "talked:", "train:", "stalker:nudged"]:
             if flag.begins_with(prefix) or flag.ends_with(":code_solved"):
                 parts.append(flag)
                 break
@@ -98,6 +98,10 @@ func _kind(item: Interactable) -> String:
             return "voice" if not GameState.has_flag(item.sets_flag) else ""
         "bar_latch":
             return "bar" if not GameState.has_flag("unlocked:" + item.lock_id) else ""
+        "stalker_train":
+            return "bar"
+        "stalker_siege":   # Skull empujando la puerta: trabarla es lo primero; sacar el fierro después, cuando le toque
+            return "urgent" if not GameState.has_flag("train:barred") else "bar"
         "chapter_exit":
             return "exit"
         "typewriter":

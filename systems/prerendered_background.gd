@@ -167,6 +167,15 @@ func _project_geometry(node: Node) -> void:
         _project_geometry(node.get_child(i, true))
 
 
+## Muestra solo un pedazo de la imagen, para acercarse a algo (levels/kit/camera_push.gd). Entero: centro (0,5; 0,5) y tamaño 1.
+func crop(center: Vector2, amount: float) -> void:
+    _material.set_shader_parameter("crop_center", center)
+    _material.set_shader_parameter("crop", amount)
+    var size := get_viewport().get_visible_rect().size
+    _backdrop.scale = Vector2.ONE / amount
+    _backdrop.position = size * 0.5 - center * size / amount
+
+
 func _update_aspect() -> void:
     var size := get_viewport().get_visible_rect().size
     if size.y > 0.0:

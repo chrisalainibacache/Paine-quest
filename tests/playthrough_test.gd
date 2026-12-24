@@ -65,8 +65,8 @@ func _play(way: String) -> void:
         var start := _body.frames
         if not await _brain.play_chapter(LIMIT):
             break
-        print("  capítulo %d terminado: %.1f min de juego, %d salas, %d golpes, %d rescates" % [
-            chapter, (_body.frames - start) / 3600.0, _brain.visits.size(), _judge.hits, _judge.rescues])
+        print("  capítulo %d terminado: %.1f min de juego, %d salas, %d golpes, %d rescates; Skull: %d apariciones, %d golpes" % [
+            chapter, (_body.frames - start) / 3600.0, _brain.visits.size(), _judge.hits, _judge.rescues, _judge.skull_visits, _judge.skull_hits])
         if not await _end_of(chapter):
             break
     for problem in _judge.problems:

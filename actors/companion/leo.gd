@@ -7,6 +7,7 @@ extends CharacterBody3D
 ## tras 40 s sin progreso; la explicación explícita solo sale con el botón AYUDA.
 
 const FOLLOW_DISTANCE := 1.3
+const FLEE_DISTANCE := 3.6
 ## Velocidades naturales de cada marcha (m/s): salen de medir los pies apoyados en
 ## tools/bake_leo_animations.gd, así el speed_scale queda cerca de 1 y los pies no patinan.
 const WALK_SPEED := 0.6
@@ -92,7 +93,10 @@ func _physics_process(delta: float) -> void:
         var to_target := target.global_position - global_position
         to_target.y = 0.0
         var distance := to_target.length()
-        if distance > FOLLOW_DISTANCE:
+        if target is Player and (target as Player).seized:   # Skull la tiene: Leo se aparta, no se queda al lado
+            _speed = move_toward(_speed, RUN_SPEED if distance < FLEE_DISTANCE else 0.0, 9.0 * delta)
+            move = -to_target / maxf(distance, 0.01) * _speed
+        elif distance > FOLLOW_DISTANCE:
             var speed := WALK_SPEED
             if distance > FOLLOW_DISTANCE + 1.6:
                 speed = RUN_SPEED

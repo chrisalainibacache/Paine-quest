@@ -217,7 +217,7 @@ func _play_intro() -> void:
     if not intros_enabled:
         return
     var flag := "intro:" + GameState.room_path
-    if not room.intro_lines.is_empty() and not GameState.has_flag(flag):
+    if not room.intro_lines.is_empty() and not GameState.has_flag(flag) and not Pursuit.holds_intro(room):
         GameState.set_flag(flag)
         await _play_intro_rumbles()
         await Dialogue.say(Array(room.intro_lines))

@@ -47,5 +47,7 @@ for i, x in enumerate((-0.18, 2.5)):
     detail.against(k, "PumpPipe%d" % i, "Props", "wall_pipe", "-z", x, y=2.88)
 for i, (x, z, sz, rot) in enumerate([(-0.4, 0.9, 1.9, 0.3), (1.1, -0.9, 1.6, 2.1), (-1.7, 1.7, 1.3, 1.2)]):
     k.decal("Puddle%d" % i, "damp_stain", (x, 0.014, z), sz, "up", rot=rot)
+# Aquí camina por arriba («arriba camina algo grande») y baja solo si Isabella se queda.
+k.stalker_room(delay=12.0, overhead=True)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")
 print("cuarto_drenaje ok")

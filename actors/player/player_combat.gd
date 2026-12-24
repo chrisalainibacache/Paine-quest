@@ -130,7 +130,7 @@ func reload_progress() -> float:
 
 func _physics_process(delta: float) -> void:
     _fire_timer = maxf(_fire_timer - delta, 0.0)
-    var can_act := weapon != null and player.is_alive() and not player.controls_locked
+    var can_act := weapon != null and player.is_alive() and not player.controls_locked and not player.is_down()
 
     if reloading:
         if not can_act:

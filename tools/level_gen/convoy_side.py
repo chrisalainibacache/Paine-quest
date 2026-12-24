@@ -18,9 +18,22 @@ carve(k.block, k.prop, +1, X1, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", pref
 fence_top(k, X0, X1, 3.42, 0.0)
 # Coche de pasajeros (24 x 4,2 x 3,0) y vagón de carga (16,5 x 4,2 x 3,3): solo choque y oclusión.
 k.block("Coach", "Props", (-4.0, 2.2, TZ), (24.0, 4.2, 3.2), "train_blue")
+k.s.nodes[-1][1]["visible"] = "false"
+# Lo que se ve en vivo (la cámara de la muerte no tiene fondo): el coche del kit, con la puerta justo sobre el estribo.
+k.group("Trains")
+k.prop("CoachMain", "Trains", "train_wagon", (0.25, 0.0, TZ))
+k.prop("CoachTail", "Trains", "train_wagon_half", (-10.72, 0.0, TZ))
 k.block("Freight", "Props", (16.7, 2.2, TZ), (16.5, 4.2, 3.2), "rust")
 k.block("Coupler", "Props", (8.2, 0.8, TZ), (0.6, 0.35, 0.4), "rust")
 k.block("BoardingStep", "Props", (-6.0, 0.2, -0.15), (1.0, 0.4, 0.6), "metal")
+k.s.nodes[-1][1]["visible"] = "false"
+# Estribo de tablas: se dibuja en vivo y tapa el cubo liso que quedó pintado en los fondos.
+step = k.live_group("BoardingStepWood")
+k.block("StepSide", step, (-6.0, 0.17, -0.15), (1.02, 0.34, 0.6), "wood", solid=False)
+for j in range(3):
+    k.block("StepPlank%d" % j, step, (-6.0, 0.385, -0.36 + j * 0.21), (1.12, 0.05, 0.2), "planks", solid=False)
+for j, x in enumerate((-6.44, -5.56)):
+    k.block("StepPost%d" % j, step, (x, 0.18, 0.17), (0.1, 0.36, 0.05), "planks", solid=False)
 k.prop("Fire", "Props", "fire", (3.8, 0, 1.0))
 # Reja del paso bajo nivel (este, al sur de la vía) con letrero.
 GX = X1 - 0.02
@@ -49,15 +62,13 @@ k.block("ShedChain", _lock, (3.0, 1.12, 3.27), (0.62, 0.05, 0.04), "rust", solid
 k.block("ShedLock", _lock, (3.0, 1.0, 3.25), (0.14, 0.18, 0.07), "metal", solid=False)
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
-# Un ferroviario anónimo en overol naranja (gente viva que huye; antes «la muchacha»: ella ahora tiene su escena en la casa de cambios, con otro modelo): a la mitad
-# de la sala sale corriendo desde el este hacia Paine, en sentido contrario a Isabella, y se mete al coche por la puerta del estribo (suena la puerta).
-# Avisa del rápido: 2 s después de salir pasa por el mismo camino un infectado rápido (appear_flag) que va por Isabella. Banderas y ruta sin cambios.
-k.flag_zone("ZoneFerroviario", (0.0, 1.0, 1.4), (2.0, 2.0, 3.2), "zone:muchacha_convoy")
-k.runner("Ferroviario", "prisoner", [(12.2, 0.05, 2.0), (9.0, 0.05, 2.0), (6.5, 0.05, 0.5), (-5.5, 0.05, 0.5), (-5.9, 0.05, 0.5)],
-         ["¡Corra, señorita! ¡Ese no camina, ese corre!"],
-         "zone:muchacha_convoy", "seen:muchacha_runs", after_lines=["Leo: Detrás viene uno rápido. Prepárate."],
-         chaser_flag="chase:muchacha", entry_sfx="door_metal", exit_sfx="door", cloth={"Orange": (0.9, 0.38, 0.08)})
-k.infected("Chaser", (12.2, 0.05, 1.8), yaw=-math.pi / 2, kind="infected_fast", appear_flag="chase:muchacha")
+# Aparición de Skull (levels/kit/stalker_arrival.gd): con la llave del galpón en la mano, un ferroviario llega corriendo por la reja del este, se
+# cae y detrás sale Skull caminando. La reja se tranca al cerrarse (por eso después no abre). Lo muestra de frente la cámara que mira al este.
+k.s.node("StalkerArrival", "Node3D", "Interactables", script=k.s.res("res://levels/kit/stalker_arrival.gd", "Script"),
+         requires_flag='"puzzle:cap2_tool_case:container_searched"', keep_infected='"Lying"', seen_from_x="-3.6",
+         points="PackedVector3Array(13.5, 0.05, 1.6, 9.5, 0.05, 1.2)", gate_spawn='"from_underpass"', skull_from=v3((13.9, 0.05, 1.5)), skull_mark=v3((10.3, 0.05, 1.0)),
+         front_camera='"Cam4"', lines='PackedStringArray("¡Corra, señorita! ¡A ese no lo para nadie!")',
+         after_lines='PackedStringArray("Leo: ¡Al galpón, Isabella! ¡Corre!")')
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Feeding", (9.6, 0.05, 0.4), yaw=-2.0, state="feeding", kind="infected_worker")
@@ -74,5 +85,6 @@ k.leo_hint('LeoShedKey', (3.0, 0, 2.6), ['Leo: El galpón. Esa llave es de EFE, 
 k.leo_hint('LeoNoKey', (-5.6, 0, 1.0), ['Leo: El galpón tiene candado. La llave quedó en el vagón.', 'Leo: Ese candado pide llave. El conductor guardó una en el vagón.', 'Leo: Vuelve al vagón. El estuche está junto al asiento del conductor.'], hide_item='engineer_key', hide_if='unlocked:shed_gate')
 k.leo_hint('LeoGate', (3.0, 0, 2.4), ['Leo: La reja del fondo no se abre desde aquí.', 'Leo: Abajo está oscuro. No importa: yo veo en la oscuridad.', 'Leo: Cruza el galpón y la pasarela. Por el drenaje se baja al paso.'], show_if='unlocked:shed_gate', hide_if='one_way_open:underpass_gate')
 k.door_frame("FrameShed", 3.0, 3.38, "x", width=1.4, wall_side=-1, panel="metal", group="Interactables")
+k.stalker_room(keep="Lying", charge=True)
 k.save(REPO + "/levels/tracks/convoy_side.tscn")
 print("convoy ok")
