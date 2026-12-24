@@ -455,14 +455,25 @@ func _update_reference(input: Vector2, strength: float) -> void:
     if strength < 0.15:
         _reference_locked = false
         _cut_pending = false
-    elif not _reference_locked and _camera:
-        _reference = _flat_basis(_camera.global_basis)
-        _reference_locked = true
+        _use_seen_camera()
+    elif not _reference_locked:
+        _use_seen_camera()
+        if _camera:
+            _reference = _flat_basis(_camera.global_basis)
+            _reference_locked = true
     elif _cut_pending and absf(input.angle_to(_input_at_cut)) > RELOCK_ANGLE:
         # El jugador corrigió el stick: ahora manda la cámara nueva.
+        _use_seen_camera()
         _reference = _flat_basis(_camera.global_basis)
         _cut_pending = false
     _last_input = input
+
+
+## El stick va con la cámara que se está viendo: una escena o una vista prestada pueden devolver otra sin avisar con set_camera().
+func _use_seen_camera() -> void:
+    var seen := get_viewport().get_camera_3d()
+    if seen != null:
+        _camera = seen
 
 
 func _update_animation(speed: float, aiming: bool) -> void:

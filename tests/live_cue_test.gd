@@ -104,6 +104,15 @@ func _after(room: Node3D, label: String, data: Dictionary, flags: Array) -> void
     _check(camera != null and room.is_ancestor_of(camera) and String(camera.get_parent().get_parent().name) == "Cameras", "%s: vuelve una cámara de la sala" % label)
     var chest := _player.global_position + Vector3.UP
     _check(camera != null and not camera.is_position_behind(chest) and root.get_visible_rect().has_point(camera.unproject_position(chest)), "%s: y esa cámara la muestra" % label)
+    Input.action_press(&"move_forward")
+    await _frames(3)
+    if not is_instance_valid(_player):
+        return
+    Input.action_release(&"move_forward")
+    var ahead: Vector3 = -_player._reference.z
+    var off := rad_to_deg(ahead.angle_to(-Player._flat_basis(root.get_camera_3d().global_basis).z))
+    _check(off < 5.0, "%s: arriba en el stick es hacia el fondo de lo que se ve (girado %.0f grados)" % [label, off])
+    await _frames(3)
 
 
 func _case(case: Array) -> void:
@@ -122,7 +131,7 @@ func _case(case: Array) -> void:
         return
     var id: String = _reel(node).get("id")
     await _watch(node, label)
-    _after(room, label, REEL.read(id), case[5])
+    await _after(room, label, REEL.read(id), case[5])
     _check(not await _starts(node, 2.0), "%s: no se repite" % label)
     room = await _enter(case[0], case[1], case[3] + case[5] + ([case[4]] if case[4] != "" and not String(case[4]).begins_with("at:") else []))
     _check(not await _starts(room.get_node("Interactables/" + label), 2.5), "%s: tampoco al volver a la sala" % label)
@@ -139,7 +148,7 @@ func _fuentes() -> void:
     await _watch(cue, "Fuentes")
     await _close_dialogues()
     await _seconds(0.3)
-    _after(room, "Fuentes", REEL.read("cumpli"), ["cinematic:cumpli", "found:shotgun", "talked:fuentes", "dying_gave:fuentes"])
+    await _after(room, "Fuentes", REEL.read("cumpli"), ["cinematic:cumpli", "found:shotgun", "talked:fuentes", "dying_gave:fuentes"])
     _check(GameState.inventory.count_of(load("res://data/items/shotgun.tres")) == 1 if GameState.inventory.has_method("count_of") else GameState.inventory.has_id("shotgun"), "Fuentes: entrega la escopeta")
     _check(not survivor.call("can_interact"), "Fuentes: ya no contesta")
 
@@ -165,7 +174,7 @@ func _skull() -> void:
     _player.global_position = room.to_global(Vector3(-4.9, 0.05, 1.3))
     _check(await _starts(cue, 2.0), "Skull: caminando hacia el vagón parte la escena")
     await _watch(cue, "Skull")
-    _after(room, "Skull", REEL.read("skull_tren"), ["cinematic:skull_tren", "stalker:train"])
+    await _after(room, "Skull", REEL.read("skull_tren"), ["cinematic:skull_tren", "stalker:train"])
     var skull: Node3D = first.get("skull")
     _check(is_instance_valid(skull) and skull.visible and skull.global_position.distance_to(_player.global_position) > 6.0, "Skull: queda en la sala, lejos de ella")
     _check(room.get_node("Interactables/ToWagon").is_in_group("interactables"), "Skull: la puerta del vagón se puede usar")
