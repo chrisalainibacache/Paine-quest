@@ -360,7 +360,12 @@ func is_alive() -> bool:
 
 ## Punto al que apunta Isabella (pecho).
 func get_aim_point() -> Vector3:
-    return global_position + Vector3(0, 1.25 if state != State.LYING else 0.3, 0)
+    var height := 1.25
+    if state == State.LYING:
+        height = 0.3
+    elif state == State.RISING:   # sube con el cuerpo: tarda varios segundos en quedar de pie
+        height = clampf(_rise.chest_height(height) * 1.2, 0.3, height)   # se para encorvado
+    return global_position + Vector3(0, height, 0)
 
 
 ## `pellets` > 1: descarga de escopeta, cuántos perdigones le dieron en este disparo (todos juntos, en el mismo cuadro).
