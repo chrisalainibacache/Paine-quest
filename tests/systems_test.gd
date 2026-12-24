@@ -192,8 +192,8 @@ func _script_text_rules() -> void:
     var chapter_end: Node = (load("res://ui/chapter_end/chapter_end.tscn") as PackedScene).instantiate()
     var texts: Dictionary = (load("res://ui/chapter_end/chapter_end.gd") as GDScript).get_script_constant_map()["TEXTS"]
     _check(chapter_end.get_node("Story").text == texts[1][2], "guion: el fin del capítulo 1 coincide en chapter_end.py y chapter_end.gd")
-    _check(not str(texts[2][2]).to_lower().contains("carabinero") and str(texts[2][2]).contains("Ya los vimos"),
-        "guion: la radio del fin del capítulo 2 suma «Ya los vimos»")
+    _check(str(texts[2][2]).is_empty() and texts[2][0] == "FIN DEL CAPÍTULO 2",
+        "guion: el capítulo 2 termina en negro; después del vagón no se cuenta nada más")
     chapter_end.free()
 
 
@@ -1180,18 +1180,24 @@ func _chapter_two() -> void:
 
     SceneLoader.go_to("res://levels/tracks/switch_house.tscn", "from_underpass")
     await _seconds(1.4)
+    var to_wagon: Door = main.room.get_node("Interactables/ToWagon")
+    _check(not to_wagon.is_locked(), "capítulo 2: la salida no exige puzles (la única llave fue la del galpón)")
+    player.interaction.use(to_wagon)
+    await _close_dialogues()
+    await _seconds(1.4)
+    _check(main.room.scene_file_path == "res://levels/tracks/vagon_reventado.tscn", "de la casa de cambios se sale al vagón cerrado")
+    # La lista del vagón: sin pregunta. La escena entera la mide reel_scene_test; aquí solo el paso al final.
     var exit: Interactable = main.room.get_node("Interactables/TrackExit")
-    _check(exit.call("requirements_met"), "capítulo 2: la salida no exige puzles (la única llave fue la del galpón)")
+    LiveCue.enabled = false
     player.interaction.use(exit)
-    await _frames(4)
-    Dialogue.choose(0)
     await _seconds(1.2)
+    LiveCue.enabled = true
     _check(current_scene != null and current_scene.scene_file_path == "res://ui/chapter_end/chapter_end.tscn"
-        and GameState.has_flag("chapter_done:2"), "salir de la casa de cambios termina el capítulo 2")
+        and GameState.has_flag("chapter_done:2"), "tomar la lista del vagón termina el capítulo 2")
     if current_scene and current_scene.has_node("Title"):
-        _check(current_scene.get_node("Title").text == "FIN DEL CAPÍTULO 2" and not current_scene.get_node("Buttons/Continue").visible
+        _check(current_scene.get_node("Title").text == "FIN DEL CAPÍTULO 2" and current_scene.get_node("Buttons/Continue").text == "CRÉDITOS"
             and current_scene.get_node("Next").text == "CONTINUARÁ…",
-            "fin del capítulo 2 (versión publicada): final en suspenso, sin seguir al capítulo 3")
+            "fin del capítulo 2 (versión publicada): CONTINUARÁ y créditos, sin seguir al capítulo 3")
         # Con el límite de publicación levantado, el capítulo 3 sigue accesible.
         current_scene.release_last_chapter = 5
         current_scene.continue_to_next_chapter()

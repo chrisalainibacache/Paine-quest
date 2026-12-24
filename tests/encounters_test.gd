@@ -1096,7 +1096,7 @@ func _muchacha() -> void:
     _check(not player.controls_locked and not player.cinematic_immune and _hud().visible and Dialogue.holds() == 0 and not Dialogue.is_open(),
         "Muchacha: al terminar vuelven controles, HUD y diálogo")
     # La salida de capítulo sigue a mano después de la escena.
-    _check(main.room.get_node_or_null("Interactables/TrackExit") != null, "Muchacha: la salida de capítulo sigue en la sala")
+    _check(main.room.get_node_or_null("Interactables/ToWagon") != null, "Muchacha: la salida al vagón sigue en la sala")
     # Una sola vez: al volver a la casa de cambios no se arma.
     SceneLoader.go_to("res://levels/tracks/underpass.tscn", "from_switch")
     await _seconds(1.0)

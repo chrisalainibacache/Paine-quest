@@ -3,14 +3,11 @@ extends Control
 ## comienzo apenas se abre: volver al título o cerrar la app aquí no pierde el capítulo terminado.
 
 const TITLE_SCENE := "res://ui/title/title_screen.tscn"
+const CREDITS_AFTER := 9.0
 const GAME_SCENE := "res://main.tscn"
 ## Último capítulo jugable en la versión publicada (Google Play: capítulos 1 y 2).
 ## Subir a 5 para volver a ofrecer el resto.
 const RELEASE_LAST_CHAPTER := 2
-## Finales en suspenso: fondo de estación y cartel con el nombre del lugar.
-const SUSPENSE := {
-    2: {"background": "res://assets/backgrounds/platform/Cam1.png", "sign": "BUIN"},
-}
 ## Primera sala de cada capítulo (desde el 2).
 const CHAPTER_STARTS := {
     2: "res://levels/tracks/track_north.tscn",
@@ -24,7 +21,7 @@ const TEXTS := {
         "Isabella baja a la vía. Leo va adelante, como si conociera el camino.\nLas siluetas de la vía se dan vuelta. Ya no miran la estación.",
         "Continuará en el Capítulo 2: Las vías"],
     2: ["FIN DEL CAPÍTULO 2", "Las vías",
-        "Amanece. Al otro lado del río, el letrero dice BUIN. Nada se mueve.\nLa radio de Jorge se enciende sola. Una voz de hombre, muy cerca:\n«No bajen en Buin.»\n(Estática.) «…Ya los vimos.»",
+        "",
         "CONTINUARÁ…"],
     3: ["FIN DEL CAPÍTULO 3", "Buin",
         "Rosa se quedó en la oficina del galpón, del otro lado de la puerta. Isabella ya no está segura de lo que había detrás.\nPor la radio, la voz de Paz: está en la Maestranza de San Bernardo. Isabella y Leo vuelven a la vía.",
@@ -60,65 +57,22 @@ func _ready() -> void:
     $Buttons/Continue.visible = _has_next_chapter()
     if _save_next_chapter():
         $Summary.text += "     Partida guardada"
-    if SUSPENSE.has(chapter):
-        _build_suspense(SUSPENSE[chapter])
     $Buttons/Continue.pressed.connect(continue_to_next_chapter)
-    if chapter == 5:
-        # Fin del juego: el botón lleva a los créditos.
+    if chapter == 5 or chapter == release_last_chapter:
+        # Último capítulo que se juega: después vienen los créditos, solos o con el botón.
         $Buttons/Continue.visible = true
         $Buttons/Continue.text = "CRÉDITOS"
         $Buttons/Continue.pressed.disconnect(continue_to_next_chapter)
-        $Buttons/Continue.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://ui/title/credits_screen.tscn"))
+        $Buttons/Continue.pressed.connect(_credits)
+        get_tree().create_timer(CREDITS_AFTER).timeout.connect(_credits)
     $Buttons/Back.pressed.connect(func() -> void: get_tree().change_scene_to_file(TITLE_SCENE))
     modulate.a = 0.0
     create_tween().tween_property(self, "modulate:a", 1.0, 1.5)
 
 
-## Final en suspenso: foto de la estación oscurecida, cartel con el nombre y texto inquietante.
-func _build_suspense(cfg: Dictionary) -> void:
-    var photo := TextureRect.new()
-    photo.texture = load(cfg["background"])
-    photo.set_anchors_preset(Control.PRESET_FULL_RECT)
-    photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-    photo.modulate = Color(0.38, 0.4, 0.5)
-    add_child(photo)
-    move_child(photo, 1)
-    var shade := ColorRect.new()
-    shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-    shade.color = Color(0, 0, 0, 0.45)
-    add_child(shade)
-    move_child(shade, 2)
-    # Cartel de andén: placa azul oscura con borde claro.
-    var plate := PanelContainer.new()
-    var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.05, 0.09, 0.17)
-    style.border_color = Color(0.88, 0.86, 0.8)
-    style.set_border_width_all(6)
-    style.set_corner_radius_all(6)
-    style.content_margin_left = 70
-    style.content_margin_right = 70
-    style.content_margin_top = 14
-    style.content_margin_bottom = 14
-    plate.add_theme_stylebox_override("panel", style)
-    plate.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    plate.offset_left = -190
-    plate.offset_right = 190
-    plate.offset_top = 215
-    plate.offset_bottom = 355
-    var name_label := Label.new()
-    name_label.text = cfg["sign"]
-    name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    name_label.add_theme_font_size_override("font_size", 96)
-    name_label.add_theme_color_override("font_color", Color(0.93, 0.92, 0.88))
-    plate.add_child(name_label)
-    add_child(plate)
-    $Subtitle.visible = false
-    $Summary.visible = false
-    $Story.offset_top = 385
-    $Story.offset_bottom = 500
-    $Next.offset_top = 515
-    $Next.offset_bottom = 560
+func _credits() -> void:
+    if is_inside_tree():
+        get_tree().change_scene_to_file("res://ui/title/credits_screen.tscn")
 
 
 func _has_next_chapter() -> bool:

@@ -4,7 +4,7 @@ from roomkit import *
 import detail
 T = "res://levels/tracks/%s.tscn"
 # Casa de cambios: sala segura con máquina de escribir, la nota del
-# maquinista y la salida a la vía hacia Santiago (fin del capítulo 2).
+# maquinista y la salida al vagón cerrado de la vía (fin del capítulo 2: vagon_reventado.py).
 k = Kit("SwitchHouse", "Casa de cambios", ambience="switch_house")
 k.env((0.03, 0.03, 0.035), (0.4, 0.38, 0.35), 0.8, (0.06, 0.055, 0.05), 0.04)
 X0, X1, Z0, Z1, H = -3.0, 3.0, -2.5, 2.5, 2.8
@@ -31,8 +31,8 @@ k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
 k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
 k.examine("CotLook", (-2.0, 0, 0.95), ["Una cama de campaña. En la almohada, la forma de una cabeza.", "Todavía tibia."], reach=1.0)   # F10
 k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de cambios, trabado en «vía libre al norte».", "Alguien dejó abierto el camino. Para quien viniera."], reach=1.4)
-k.interact("TrackExit", "chapter_exit", (2.6, 0, 0.6), reach="1.3", chapter="2",
-           question='"Afuera aclara. La vía sigue al norte.\\n¿Seguir caminando con Leo?"')
+k.door("ToWagon", (2.6, 0, 0.6), T % "vagon_reventado", "from_house", prompt="SALIR A LA VÍA", reach=1.3, marker="VAGÓN CERRADO")   # el capítulo termina en el vagón
+k.spawn("from_wagon", (1.9, 0.05, 0.6), (-1, 0))
 # Jorge, el maquinista, está encerrado en el cuarto de relés y golpea (ya no hay cadáver a la vista). Marco en vivo: no toca el fondo.
 JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es el maquinista. El que no dejó llegar al tren.', 'Isabella: «Gracias, Jorge.»', 'Leo: Déjalo descansar.']
 JORGE_REPEAT = ['(Silencio. Después, un solo golpe. Como si contestara.)']
@@ -42,9 +42,6 @@ with k.untracked():
     k.interact("JorgeDoor", "voice_door", (0.6, 0, 2.1), reach="1.4", prompt='"ESCUCHAR"', sets_flag='"heard:jorge"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")
-    # Su radio portátil sobre la cama, junto a la nota (objeto de historia, no abre nada).
-    k.pickup("JorgeRadio", (-2.0, 0.6, 2.05), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
-    k.s.nodes[-1][1]["scale"] = v3((0.6, 0.6, 0.6))   # tamaño real de una radio portátil (la misma de la cabina de señales)
 # La muchacha (hija de Arturo): escena de encuentro E3 (docs/PLAN_ENCUENTROS.md, GUION_MEJORADO §E3). Isabella llega del paso bajo nivel; la muchacha entra por la
 # puerta de la vía (x=3, detrás de las cámaras Cam1/Cam3: solo se oye), se detiene a 1,8 m, habla y vuelve por donde vino. Disparo, marca de Isabella y parada caen en la
 # franja donde se solapan Cam1 y Cam3 (|z| < 0,5, x < 0,5): no hay corte de cámara. Una sola vez (met:muchacha). Sin infectados en la sala (sala segura).
@@ -78,7 +75,7 @@ k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4,
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)
 k.spawn("from_underpass", (-2.1, 0.05, 0.0), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Ya casi amanece, Isabella.', 'Leo: Después de esa reja no hay vuelta atrás.', 'Leo: Guarda en la máquina de escribir antes de salir.'])
+k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Afuera hay un vagón cerrado. No huele a carga.', 'Leo: Guarda en la máquina de escribir antes de salir.'])
 detail.dress(k, -3.0, 3.0, -2.5, 2.5, H, theme="storage", seed=620, windows=False, furniture=False, extinguisher=False, dado=False)
 detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.05, y=0.1, wainscot=0.04)
 k.save(REPO + "/levels/tracks/switch_house.tscn")

@@ -336,6 +336,7 @@ func _hide_blocker() -> void:
 ## arriba y en su color (colores apagados, a tono con la gráfica oscura).
 const SPEAKERS := {
     "Leo": Color(0.72, 0.93, 0.6),
+    "Miliciano": Color(0.66, 0.7, 0.5),   # oliva
     "Rosa": Color(0.95, 0.78, 0.6),
     "Paz": Color(0.65, 0.8, 1.0),
     "Isabella": Color(0.86, 0.74, 0.54),   # arena cálido

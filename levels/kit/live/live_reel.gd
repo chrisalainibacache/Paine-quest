@@ -9,6 +9,7 @@ const FOLDER := "res://data/live/"
 @export var id := ""
 
 var _data: Dictionary = {}
+var _black: CanvasLayer
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
 
@@ -125,3 +126,25 @@ func _show(t: float) -> void:
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
     _frame(shots[index], t, cut)
+    if _data.has("negro") and t >= float(_data["negro"]):
+        _black_out()
+
+
+## Desde el segundo `negro` la pantalla queda negra, y sigue así al terminar: después viene el fin del capítulo. Cuelga de la sala, no de la escena.
+func _black_out() -> void:
+    if is_instance_valid(_black):
+        return
+    _black = CanvasLayer.new()
+    _black.name = "Negro"
+    _black.layer = 60
+    var cover := ColorRect.new()
+    cover.color = Color.BLACK
+    cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _black.add_child(cover)
+    get_parent().add_child(_black)
+
+
+func stop(completed: bool) -> void:
+    if not completed and is_instance_valid(_black):
+        _black.queue_free()
+    super(completed)

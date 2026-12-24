@@ -5,7 +5,7 @@ extends "res://tests/test_case.gd"
 
 const DIR := "res://levels/tracks/"
 const ROOMS := ["track_north", "derailed_train", "sala_locomotora", "wagon_interior", "convoy_side", "galpon_carga",
-    "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house"]
+    "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house", "vagon_reventado"]
 
 
 func _run() -> void:
@@ -101,7 +101,7 @@ func _reachability() -> void:
     for name: String in ROOMS:
         _check(reached.has(name), "alcanzable desde el inicio sin objetos previos: %s" % name)
     var without_key := _reach("engineer_key")
-    for name: String in ["galpon_carga", "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house"]:
+    for name: String in ["galpon_carga", "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house", "vagon_reventado"]:
         _check(not without_key.has(name), "sin la llave del maquinista no se llega a: %s" % name)
 
 
@@ -141,9 +141,9 @@ func _reach(missing: String) -> Dictionary:
     return reached
 
 
-## La salida de la casa de cambios no exige banderas.
+## La lista del vagón (fin del capítulo 2) no exige banderas.
 func _exit_is_free() -> void:
-    var house := _room("switch_house")
+    var house := _room("vagon_reventado")
     root.add_child(house)
     var exit: Interactable = house.get_node("Interactables/TrackExit")
     _check(exit.required_flags.is_empty() and exit.call("requirements_met"), "la salida del capítulo 2 está libre")

@@ -138,7 +138,7 @@ static func floating(all: Array[Dictionary]) -> Array[Dictionary]:
 
 # ------------------------------------------------------------------ Reglas
 const STATION := ["platform", "south_platform", "waiting_room", "ticket_office", "cabina_senales", "oficina_jefe", "banos", "service_corridor", "sala_maquinas", "storeroom"]
-const TRACKS := ["track_north", "derailed_train", "convoy_side", "wagon_interior", "underpass", "switch_house", "sala_locomotora", "galpon_carga", "pasarela_convoy", "cuarto_drenaje"]
+const TRACKS := ["track_north", "derailed_train", "convoy_side", "wagon_interior", "underpass", "switch_house", "sala_locomotora", "galpon_carga", "pasarela_convoy", "cuarto_drenaje", "vagon_reventado"]
 
 ## Qué es cada objeto: dónde va sujeto, cuánto mide de verdad (ancho, alto, fondo en metros) y en qué salas tiene sentido.
 ## Un objeto que no está aquí no pasa: primero se decide su medida real y su lugar.

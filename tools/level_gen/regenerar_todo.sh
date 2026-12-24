@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/../.."
 for s in train_props station_props props props2 props3 office_props service_props cloth_props ramp_gate items food ammo_items buin_props tunnels \
          platform waiting_room ticket_office service_corridor storeroom south_platform oficina_jefe banos sala_maquinas cabina_senales \
-         track_north derailed_train wagon_interior convoy_side underpass switch_house sala_locomotora galpon_carga pasarela_convoy cuarto_drenaje \
+         track_north derailed_train wagon_interior convoy_side underpass switch_house vagon_reventado sala_locomotora galpon_carga pasarela_convoy cuarto_drenaje \
          buin_bridge buin_checkpoint buin_field buin_station buin_warehouse buin_vineyard buin_shed canal_riego caseta_bomba patio_cosecha pasarela_vina zone_buin \
          data_maestranza maestranza_acceso maestranza_guardia patio_herramientas maestranza_oficina maestranza_enfermeria maestranza_vestuario maestranza_pasillo_cuarentena maestranza_cuarentena_tomas \
          maestranza_taller maestranza_cuarto_herramientas maestranza_fosa maestranza_puesto_sanitario patio_maniobras zone_maestranza \

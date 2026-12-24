@@ -31,3 +31,5 @@ def abrigo(d, corta=None):
     return x
 save("phone_coat_1", room(band(abrigo(2.0), 110, 1150), .5, .16, 150, 1500), .6)
 save("phone_coat_cut_1", room(band(abrigo(2.0, .70), 110, 1150), .5, .16, 150, 1500), .6)
+# El mismo timbre al descubierto, dentro de un vagón de fierro: fuerte y con rebote de lata.
+save("phone_ring_1", room(band(abrigo(2.0), 160, 7000), .9, .34, 200, 5200), .85)
