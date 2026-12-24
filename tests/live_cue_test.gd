@@ -139,9 +139,10 @@ func _fuentes() -> void:
 func _gate() -> void:
     var room: Node3D = await _enter("res://levels/station/south_platform.tscn", "from_storeroom", [])
     var cue := room.get_node("Interactables/SceneManos")
-    room.get_node("Interactables/TrackExit").call("interact", _player)
+    _player.interaction.use(room.get_node("Interactables/TrackExit"))   # como el botón: la interacción también toma los controles
     _check(await _starts(cue, 1.0), "Reja: la escena parte al usar la salida")
     await _watch(cue, "Reja")
+    await _seconds(0.3)
     _check(GameState.has_flag("cinematic:manos") and not _player.controls_locked, "Reja: después se puede salir")
 
 

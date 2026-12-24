@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/enemies/enemy_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/characters/milicia/rojas.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://data/live/borrese/rojas_muerto.jpg" id="t_rojas_muerto"]
 
 [resource]
 script = ExtResource("1_data")
@@ -15,3 +16,6 @@ attack_damage = 20
 attack_cooldown = 1.4
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("2_model")
+turned_skins = Dictionary[String, Texture2D]({
+"rojas_head": ExtResource("t_rojas_muerto")
+})

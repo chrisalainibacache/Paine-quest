@@ -71,13 +71,13 @@ for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infec
 # Sargento Rojas (milicia), moribundo, sentado en su asiento (el este del par SeatsS0, de espaldas al respaldo, mirando al oeste).
 # No entrega nada: el Mauser sigue en el portaequipaje. Se levanta junto con los de las ventanas (estallido 1) o 40 s después de hablar.
 with k.untracked():
-    k.dying("Rojas", (-4.95, 0.05, 1.15), -math.pi / 2, "corpse_carabinero", "sit_seat", "rojas",
+    k.dying("Rojas", (-4.95, 0.05, 1.15), -math.pi / 2, "person_rojas", "sit_seat", "rojas",
             ["(Un sargento de la milicia, sentado. Ya no mueve una mano.)",
              "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?",
              "Isabella: «Llegó, sargento. Me pidió decirle que cumplió.»",
              "Rojas: Cumplió… Buen cabro ese.",
              "Rojas: Mi Mauser está arriba. Lléveselo.",
-             "Rojas: Lo alto anda por el patio. No le dispare. Corra."],
+             "Rojas: ¿Salinas la anotó? Bórrese de esa lista. Bórre…"],
             ["Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido."],
             rise_after_s=40, rise_flag=_BURST, known_flag="talked:fuentes",
             unknown_lines=["(Un sargento de la milicia, sentado. Ya no mueve una mano.)",
@@ -85,7 +85,9 @@ with k.untracked():
                            "Isabella: «Había un miliciano en la bodega, sargento.»",
                            "Rojas: Ese es. Entonces llegó. Buen cabro.",
                            "Rojas: Mi Mauser está arriba. Lléveselo.",
-                           "Rojas: Lo alto anda por el patio. No le dispare. Corra."])
+                           "Rojas: ¿Salinas la anotó? Bórrese de esa lista. Bórre…"],
+            civil=True, scene="../../../Interactables/SceneBorrese", scene_rises=True)
+k.live_cue("SceneBorrese", "borrese", by_hand=True)   # «Bórrese»: parte al HABLAR; las líneas de arriba son el respaldo
 # O9: bolso junto al estallido (en el hueco de los asientos arrancados), con balas para lo que se gastó.
 k.bag("BurstBag", (1.1, 0.0, 1.2), "supply_wagon_burst", ["ammo_9mm"], [15], "bolso", yaw=0.6)
 # Cámaras: tres tramos del pasillo.

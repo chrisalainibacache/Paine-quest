@@ -14,6 +14,7 @@ func _run() -> void:
     var args := OS.get_cmdline_user_args()
     var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % args[0]))
     DirAccess.make_dir_recursive_absolute(args[1])
+    LiveCue.enabled = false   # la sala no parte la suya encima
     SceneLoader.intros_enabled = false
     SceneLoader.cinematics_enabled = false
     SaveSystem.save_path = "user://planos_%s_%d.json" % [args[0], OS.get_process_id()]

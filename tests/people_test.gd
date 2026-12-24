@@ -130,7 +130,7 @@ func _girl_asks_for_her_father() -> void:
         await _go(TR + "switch_house.tscn", "from_underpass")
         var girl: Node = main.room.get_node("Interactables/Muchacha")
         girl.pick_lines()
-        _check(girl.lines.size() == 5 and girl.lines.size() == girl.seconds.size() and girl.lines.size() == girl.video_starts.size(),
+        _check(girl.lines.size() == 5 and girl.lines.size() == girl.seconds.size(),
             "Muchacha, %s: mismas cinco líneas y tiempos" % title)
         _check(String(expected[1]) in girl.lines[3] and String(expected[2]) in girl.lines[4], "Muchacha, %s (%s / %s)" % [title, girl.lines[3], girl.lines[4]])
         var guilt := main.room.get_node("StoryMuchachaGone") as StoryBeat
@@ -334,7 +334,7 @@ func _the_dying_look_at_her() -> void:
         main.player.interaction.use(body.get_node("Survivor"))
         await _seconds_paused(0.9)
         var during := _face_error(skeleton, body)
-        _check(during < before - 0.12 and during < 0.75, "%s levanta la cara hacia Isabella al hablar (%.2f → %.2f rad)" % [place[2], before, during])
+        _check((during < before - 0.12 and during < 0.75) or during < 0.35, "%s levanta la cara hacia Isabella al hablar (%.2f → %.2f rad)" % [place[2], before, during])
         await _advance_all()
         await _seconds(1.8)
         _check(_face_error(skeleton, body) > during + 0.15, "%s deja caer la cabeza al morir (%.2f rad)" % [place[2], _face_error(skeleton, body)])

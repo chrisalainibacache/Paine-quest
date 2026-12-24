@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.055, 0.12, 0.085, 1)
+roughness = 0.42
+metallic = 0.35
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.5, 0.5, 0.48, 1)
+roughness = 0.35
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+roughness = 0.6
+metallic = 0
+
+[sub_resource type="CylinderMesh" id="c1"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.205
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="c2"]
+top_radius = 0.0415
+bottom_radius = 0.0415
+height = 0.01
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="c3"]
+top_radius = 0.026
+bottom_radius = 0.036
+height = 0.03
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="c4"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.022
+radial_segments = 20
+rings = 1
+
+[node name="Termo" type="Node3D"]
+
+[node name="Cuerpo" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1075, 0)
+mesh = SubResource("c1")
+material_override = SubResource("m1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 0)
+mesh = SubResource("c2")
+material_override = SubResource("m2")
+
+[node name="Aro" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.213, 0)
+mesh = SubResource("c2")
+material_override = SubResource("m2")
+
+[node name="Cuello" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.232, 0)
+mesh = SubResource("c3")
+material_override = SubResource("m2")
+
+[node name="Tapon" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.256, 0)
+mesh = SubResource("c4")
+material_override = SubResource("m3")
+

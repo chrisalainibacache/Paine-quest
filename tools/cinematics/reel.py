@@ -7,7 +7,7 @@ from cast import *
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WORK = "/home/user/cine/planos"
 def _cuerpo(quien, sexo): return Actor(Body("%s/sk_%s.json" % (DATA, quien), "%s/rest_%s.npz" % (DATA, sexo), {n: n for n in np.load("%s/rest_%s.npz" % (DATA, sexo))["names"]}), True)
-FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA = _cuerpo("fuentes", "m"), _cuerpo("arturo", "m"), _cuerpo("muchacha", "f"), _cuerpo("hernan", "m"), _cuerpo("senora", "f")
+FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA, ROJAS = _cuerpo("fuentes", "m"), _cuerpo("arturo", "m"), _cuerpo("muchacha", "f"), _cuerpo("hernan", "m"), _cuerpo("senora", "f"), _cuerpo("rojas", "m")
 UP = np.array([0, 1.0, 0]); CAL = (1., .86, .70); FRI = (.62, .74, 1.); NEU = (1., .95, .9)
 
 
@@ -151,7 +151,7 @@ class Reel:
         if to_fov: d["to_fov"] = to_fov
         for who, (p, _) in (people or {}).items() if s.brazos else ():
             import articulaciones as art
-            quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA) if a.b is p.b][0]
+            quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA, ROJAS) if a.b is p.b][0]
             F = len(p.t); dos = {n: s_ for n, (w_, s_) in (tiene or {}).items() if w_ == who and len(s_) == 2}   # a dos manos: manda la primera y la otra acompaña al objeto
             for side in ([x[0] for x in dos.values()] + [x[1] for x in dos.values()] if dos else "LR"):
                 pun = (toca or {}).get((who, side)); lleva = [n for n, (w_, s_) in (tiene or {}).items() if w_ == who and s_[0] == side]
@@ -162,9 +162,9 @@ class Reel:
                         c0, q0 = many(objects[n][0], F), np.broadcast_to(objects[n][1], (F, 4)); D = qm(x[1], qc(q0)); a = quien.arm[dos[n][1]]; W = p.P[:, a[2]].copy(); g = qm(D, p.G[:, a[2]]); p.reach(a[0], a[1], a[2], x[0] + qr(D, W - c0), None, 1.); p.orient(a[2], g, 1.)
                     objects[n] = x
         for n, (w_, lados) in (tiene or {}).items():   # lo que va en la mano no se despega de los dedos
-            p = people[w_][0]; quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA) if a.b is p.b][0]; g = suelto(p, quien, lados[0], s.d["props"][n], *objects[n])
+            p = people[w_][0]; quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA, ROJAS) if a.b is p.b][0]; g = suelto(p, quien, lados[0], s.d["props"][n], *objects[n])
             if g is not None and g.max() > .020: s.fallas.append("plano %d, %.2f s: %s queda a %.1f cm de los dedos de %s (%d cuadros)" % (k + 1, s.at + p.t[g.argmax()], n, g.max() * 100, w_, (g > .020).sum()))
-        gente = [(w_, p, [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA) if a.b is p.b][0]) for w_, (p, _) in (people or {}).items()]
+        gente = [(w_, p, [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA, ROJAS) if a.b is p.b][0]) for w_, (p, _) in (people or {}).items()]
         for i, (w1, p1, a1) in enumerate(gente):   # dos cuerpos nunca se atraviesan
             for w2, p2, a2 in gente[i + 1:]:
                 m = se_meten(p1, a1, p2, a2)
@@ -172,7 +172,7 @@ class Reel:
             if "bestia" in extra:   # Skull: un tronco de 45 cm de radio y brazos que alcanzan 1,6 m al abrirlos
                 R = np.array([x[:4] for x in extra["bestia"]["ruta"]], float); xz = np.stack([np.interp(p1.t, R[:, 0], R[:, 1]), np.interp(p1.t, R[:, 0], R[:, 3])], -1); lejos = np.linalg.norm(p1.P[:, 0][:, [0, 2]] - xz, axis=1); lim = 1.9 if extra["bestia"]["clip"] in ("gritar", "caer", "golpe") else .95
                 if lejos.min() < lim: s.fallas.append("plano %d, %.2f s: Skull queda a %.2f m de %s" % (k + 1, s.at + p1.t[lejos.argmin()], lejos.min(), w1))
-        ALIAS = dict(cerca="isabella", primera="isabella", escribe="salinas"); s.rev.append(dict(ini=(v(*cam), v(*aim), fov), fin=(v(*(cam if to_cam is None else to_cam)), v(*(aim if to_aim is None else to_aim)), to_fov or fov), gente={ALIAS.get(w_, w_): (p.P[0], p.P[int(round(s.dur * FPS)) - 1]) for w_, (p, _) in (people or {}).items()}, si=extra.get("si"), no=extra.get("no"), sale=extra.pop("sale", ()), mira={ALIAS.get(w_, w_): p.forward(0)[int(round(s.dur * FPS)) - 1] for w_, (p, _) in (people or {}).items()})); d.pop("sale", None)
+        ALIAS = dict(cerca="isabella", primera="isabella", escribe="salinas", muerto="rojas"); s.rev.append(dict(ini=(v(*cam), v(*aim), fov), fin=(v(*(cam if to_cam is None else to_cam)), v(*(aim if to_aim is None else to_aim)), to_fov or fov), gente={ALIAS.get(w_, w_): (p.P[0], p.P[int(round(s.dur * FPS)) - 1]) for w_, (p, _) in (people or {}).items()}, si=extra.get("si"), no=extra.get("no"), sale=extra.pop("sale", ()), mira={ALIAS.get(w_, w_): p.forward(0)[int(round(s.dur * FPS)) - 1] for w_, (p, _) in (people or {}).items()})); d.pop("sale", None)
         for who, (p, shapes) in (people or {}).items(): clip = f"{who}_{k}"; p.save(f"{s.bin}/{clip}.bin", shapes); d["people"][who] = clip
         if objects: F = len(next(iter(objects.values()))[0]); save_nodes(f"{s.bin}/objetos_{k}.bin", {n: (many(a, F), np.broadcast_to(q, (F, 4))) for n, (a, q) in objects.items()}); d["objects"] = f"objetos_{k}"
         s.d["shots"].append(d)
@@ -197,7 +197,7 @@ class Reel:
             if "isabella" in x["gente"]: P = x["gente"]["isabella"][1][0]; m = x["mira"]["isabella"]; return [round(float(P[0]), 3), .05, round(float(P[2]), 3), round(float(np.degrees(np.arctan2(m[0], m[2]))), 1)]
     def write(s):
         s.revisar(); s.d.setdefault("fin", s.final())
-        usados = {c + ".bin" for d in s.d["shots"] for c in list(d["people"].values()) + ([d["objects"]] if "objects" in d else [])}
+        usados = {c + ".bin" for d in s.d["shots"] for c in list(d["people"].values()) + ([d["objects"]] if "objects" in d else [])} | {x + ".bin" for x in getattr(s, "extra", [])}   # `extra`: actuaciones que usa la sala después de la escena
         for viejo in (set(os.listdir(s.bin)) - usados): os.remove(s.bin + "/" + viejo)   # lo de versiones anteriores no se hornea
         s.d["cues"].sort(key=lambda c: c[0]); s.d["lines"].sort(key=lambda c: c["at"])
         json.dump(s.d, open(s.out + "/escena.json", "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); print(s.name, len(s.d["shots"]), "planos", s.d["length"], "s")

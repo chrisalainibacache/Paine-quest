@@ -24,6 +24,8 @@ extends Interactable
 @export var civil := false
 ## Escena con la conversación completa (LiveCue): reemplaza a `lines` y en ella muere; después solo se dice la última de `death_lines`.
 @export var scene: NodePath
+## La escena termina con él levantando la cabeza: se pone de pie apenas vuelve el control, sin esperar `rise_after_s`.
+@export var scene_rises := false
 
 const BREATH_HZ := 0.35
 ## Cuánto sube y baja el pecho (radianes): sutil.
@@ -156,6 +158,11 @@ func interact(player: Player) -> void:
     if not gives_flag.is_empty():
         GameState.set_flag(gives_flag)
     GameState.set_flag(_talked_flag())
+    if filmed and scene_rises:
+        process_mode = Node.PROCESS_MODE_INHERIT
+        _busy = false
+        _body.turn()
+        return
     # Muere a la vista: la cabeza cae mientras se leen las últimas líneas.
     if not filmed:
         _dead = true
@@ -296,6 +303,14 @@ func finish() -> void:
         if is_instance_valid(entry[0]):
             (entry[0] as MeshInstance3D).set_surface_override_material(entry[1], entry[2])
     _eyes.clear()
+    for mesh: MeshInstance3D in _body.model.find_children("*", "MeshInstance3D", true, false) if not _body.data.turned_skins.is_empty() else []:
+        for i in mesh.mesh.get_surface_count():
+            var material := mesh.get_active_material(i) as BaseMaterial3D
+            if material != null and _body.data.turned_skins.has(material.resource_name):
+                var name_ := material.resource_name
+                material = material.duplicate()
+                material.albedo_texture = _body.data.turned_skins[name_]
+                mesh.set_surface_override_material(i, material)
     if _skeleton != null:
         _skeleton.reset_bone_poses()
     for child in _body.get_children():

@@ -36,7 +36,7 @@ func requirements_met() -> bool:
 func interact(_player: Player) -> void:
     var cue := get_node_or_null(scene) as LiveCue
     if cue != null and cue.enabled and not cue.was_seen() and not cue.is_running():
-        cue.play()
+        await cue.play()   # hasta el final: la interacción tiene tomados los controles y es ella la que los devuelve
         return
     if key_item != null and not lock_id.is_empty() and not GameState.has_flag("unlocked:" + lock_id):
         if not GameState.inventory.has_id(key_item.id):

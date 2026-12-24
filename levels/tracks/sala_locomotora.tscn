@@ -19,15 +19,17 @@
 [ext_resource type="Material" path="res://levels/kit/materials/soot.tres" id="17_soot"]
 [ext_resource type="Resource" path="res://data/puzzles/cap2_loco_cache.tres" id="18_cap2_loco_ca"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="19_container"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="20_infected_wor"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="22_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="23_leo_hint"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="24_oil_barrel"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="25_extinguisher"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="26_window_glow"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="27_bag_mochila"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_sala_locomotora_0.tres" id="28_supply_sala_"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/thermos.tscn" id="20_thermos"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/tin_cup.tscn" id="21_tin_cup"]
+[ext_resource type="Script" path="res://levels/kit/live/live_cue.gd" id="22_live_cue"]
+[ext_resource type="Script" path="res://levels/kit/live/live_person.gd" id="23_live_person"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="24_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="25_leo_hint"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="26_oil_barrel"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="27_extinguisher"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_glow.tres" id="28_window_glow"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="29_bag_mochila"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_sala_locomotora_0.tres" id="30_supply_sala_"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -625,13 +627,73 @@ content_item_ids = PackedStringArray("ammo_9mm", "handroll")
 counts = PackedInt32Array(15, 1)
 reach = 1.3
 
-[node name="Enemies" type="Node3D" parent="."]
+[node name="BenchTop" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.9, 0.455, 3.02)
+script = ExtResource("2_kit_block")
+size = Vector3(1.3, 0.045, 0.34)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="BenchLeg0" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.38, 0.215, 3.02)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 0.43, 0.3)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="BenchLeg1" type="StaticBody3D" parent="Furniture"]
+position = Vector3(1.42, 0.215, 3.02)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 0.43, 0.3)
+surface = ExtResource("8_wood")
+solid = false
+
+[node name="BenchCol" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.9, 0.24, 3.02)
+script = ExtResource("2_kit_block")
+size = Vector3(1.3, 0.48, 0.34)
+surface = ExtResource("8_wood")
+visible = false
+metadata/surface = "wood"
+
+[node name="CoffeeBox" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-0.02, 0.21, 3.05)
+script = ExtResource("2_kit_block")
+size = Vector3(0.42, 0.42, 0.36)
+surface = ExtResource("10_planks")
+metadata/surface = "wood"
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Termo" parent="Props" instance=ExtResource("20_thermos")]
+position = Vector3(-0.1, 0.42, 3.1)
+
+[node name="Taza" parent="Props" instance=ExtResource("21_tin_cup")]
+position = Vector3(0.06, 0.42, 2.98)
+rotation = Vector3(0, 0.8, 0)
+
+[node name="SceneCafe" type="Node3D" parent="Interactables"]
+script = ExtResource("22_live_cue")
+id = "cafe"
+area = PackedFloat32Array(-3.2, -1.2, 2.6, 2.6)
+delay = 0.3
+reveals = Array[NodePath]([NodePath("../../Interactables/SalinasSentado")])
+
+[node name="SalinasSentado" type="Node3D" parent="Interactables"]
+position = Vector3(0.86, 0, 2.95)
+script = ExtResource("23_live_person")
+prompt = "HABLAR"
+reach = 1.7
+clip = "res://data/live/cafe/salinas_quieto.res"
+model = "res://assets/characters/salinas/salinas.glb"
+gone_flag = "cinematic:cafe"
+talks = Array[PackedStringArray]([PackedStringArray("Salinas: La mía tiene siete. Duerme con la luz prendida.", "Isabella: «Paz igual, cuando chica.»"), PackedStringArray("Salinas: La llave del galpón quedó en el vagón, con Rojas.", "Salinas: Yo doy la vuelta por afuera. Nos vemos allá.")])
 
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="LeoCatwalk" type="Marker3D" parent="."]
 position = Vector3(-2.6, 0, -1.2)
-script = ExtResource("23_leo_hint")
+script = ExtResource("25_leo_hint")
 lines = PackedStringArray("Leo: Arriba, en la pasarela, hay un compartimento de herramientas.", "Leo: Arriba hay un compartimento. Huele a grasa y a pólvora.")
 hide_if_flag = "puzzle:cap2_loco_cache:container_searched"
 
@@ -649,21 +711,19 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Props" type="Node3D" parent="."]
-
-[node name="OilBarrel0" parent="Props" instance=ExtResource("24_oil_barrel")]
+[node name="OilBarrel0" parent="Props" instance=ExtResource("26_oil_barrel")]
 position = Vector3(-3.9, 0, 3)
 rotation = Vector3(0, 0, 0)
 
-[node name="OilBarrel1" parent="Props" instance=ExtResource("24_oil_barrel")]
+[node name="OilBarrel1" parent="Props" instance=ExtResource("26_oil_barrel")]
 position = Vector3(-3.2, 0, 3.05)
 rotation = Vector3(0, 1.1, 0)
 
-[node name="OilBarrel2" parent="Props" instance=ExtResource("24_oil_barrel")]
+[node name="OilBarrel2" parent="Props" instance=ExtResource("26_oil_barrel")]
 position = Vector3(-4.05, 0, 2.3)
 rotation = Vector3(0, 2.2, 0)
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("25_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("27_extinguisher")]
 position = Vector3(-4.413, 0.1, 1.1)
 rotation = Vector3(0, 1.5708, 0)
 
@@ -672,7 +732,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="FireWindow" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.2, 2.4, 3.48)
 mesh = SubResource("BoxMesh_7")
-material_override = ExtResource("26_window_glow")
+material_override = ExtResource("28_window_glow")
 
 [node name="FireWindowSill" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.2, 1.86, 3.42)
@@ -745,7 +805,7 @@ omni_range = 4.5
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2.9167, 1.35, 0)
-script = ExtResource("22_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_6")
@@ -759,7 +819,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(0, 1.35, 0)
-script = ExtResource("22_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_7")
@@ -773,7 +833,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(2.9167, 1.35, 0)
-script = ExtResource("22_camera_zone")
+script = ExtResource("24_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_8")
@@ -787,7 +847,7 @@ far = 60.0
 
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-1.375, 3.0424, -2.5)
-script = ExtResource("22_camera_zone")
+script = ExtResource("24_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
@@ -800,14 +860,14 @@ fov = 62
 near = 0.1
 far = 60.0
 
-[node name="Supply0Body" parent="Interactables" instance=ExtResource("27_bag_mochila")]
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("29_bag_mochila")]
 position = Vector3(-0.4, 0, -1.3)
 rotation = Vector3(0, 1.78, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-0.4, 0, -1.3)
 script = ExtResource("19_container")
-puzzle = ExtResource("28_supply_sala_")
+puzzle = ExtResource("30_supply_sala_")
 content_item_ids = PackedStringArray("sushi")
 counts = PackedInt32Array(1)
 reach = 1.3

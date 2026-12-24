@@ -37,12 +37,13 @@
 [ext_resource type="Script" path="res://levels/kit/sound_cues.gd" id="35_sound_cues"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="36_infected"]
 [ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="37_infected_wor"]
-[ext_resource type="Resource" path="res://data/enemies/corpse_carabinero.tres" id="38_corpse_carab"]
+[ext_resource type="Resource" path="res://data/enemies/person_rojas.tres" id="38_person_rojas"]
 [ext_resource type="Script" path="res://actors/enemies/dying_survivor.gd" id="39_dying_surviv"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="40_bag_bolso"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_wagon_burst.tres" id="41_supply_wagon"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="42_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="43_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/live/live_cue.gd" id="40_live_cue"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="41_bag_bolso"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_wagon_burst.tres" id="42_supply_wagon"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="43_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="44_leo_hint"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -690,28 +691,36 @@ appear_flag = "puzzle:cap2_tool_case:container_searched"
 [node name="Rojas" parent="Enemies" instance=ExtResource("32_infected")]
 position = Vector3(-4.95, 0.05, 1.15)
 rotation = Vector3(0, -1.5708, 0)
-data = ExtResource("38_corpse_carab")
+data = ExtResource("38_person_rojas")
 start_state = "dying"
 corpse_pose = "sit_seat"
 
 [node name="Survivor" type="Node3D" parent="Enemies/Rojas"]
 script = ExtResource("39_dying_surviv")
 survivor_id = "rojas"
-lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Llegó, sargento. Me pidió decirle que cumplió.»", "Rojas: Cumplió… Buen cabro ese.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
+lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Llegó, sargento. Me pidió decirle que cumplió.»", "Rojas: Cumplió… Buen cabro ese.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: ¿Salinas la anotó? Bórrese de esa lista. Bórre…")
 death_lines = PackedStringArray("Rojas cierra los ojos. Parece que duerme. No duerme.", "Isabella: «Descanse, sargento.»", "Leo: Toma el arma. Rápido.")
 rise_after_s = 40
 rise_flag = "puzzle:cap2_tool_case:container_searched"
+civil = true
 known_flag = "talked:fuentes"
-unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Ese es. Entonces llegó. Buen cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: Lo alto anda por el patio. No le dispare. Corra.")
+unknown_lines = PackedStringArray("(Un sargento de la milicia, sentado. Ya no mueve una mano.)", "Rojas: ¿Viene de Paine? ¿Llegó el cabro Fuentes?", "Isabella: «Había un miliciano en la bodega, sargento.»", "Rojas: Ese es. Entonces llegó. Buen cabro.", "Rojas: Mi Mauser está arriba. Lléveselo.", "Rojas: ¿Salinas la anotó? Bórrese de esa lista. Bórre…")
+scene = NodePath("../../../Interactables/SceneBorrese")
+scene_rises = true
 
-[node name="BurstBagBody" parent="Interactables" instance=ExtResource("40_bag_bolso")]
+[node name="SceneBorrese" type="Node3D" parent="Interactables"]
+script = ExtResource("40_live_cue")
+id = "borrese"
+by_hand = true
+
+[node name="BurstBagBody" parent="Interactables" instance=ExtResource("41_bag_bolso")]
 position = Vector3(1.1, 0, 1.2)
 rotation = Vector3(0, 0.6, 0)
 
 [node name="BurstBag" type="Node3D" parent="Interactables"]
 position = Vector3(1.1, 0, 1.2)
 script = ExtResource("24_container")
-puzzle = ExtResource("41_supply_wagon")
+puzzle = ExtResource("42_supply_wagon")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(15)
 reach = 1.3
@@ -731,27 +740,27 @@ rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoKey" type="Marker3D" parent="."]
 position = Vector3(-3.3, 0, -0.3)
-script = ExtResource("43_leo_hint")
+script = ExtResource("44_leo_hint")
 lines = PackedStringArray("Leo: El estuche del conductor, junto a su asiento.", "Leo: Ahí está la llave del galpón de carga.")
 hide_if_flag = "puzzle:cap2_tool_case:container_searched"
 hide_if_item = "engineer_key"
 
 [node name="LeoMauser" type="Marker3D" parent="."]
 position = Vector3(-4.2, 0, 0.6)
-script = ExtResource("43_leo_hint")
+script = ExtResource("44_leo_hint")
 lines = PackedStringArray("Leo: El sargento dejó su arma arriba, en el portaequipaje.", "Leo: El sargento dejó su arma arriba. Pega fuerte.")
 hide_if_flag = "found:mauser"
 
 [node name="LeoExit" type="Marker3D" parent="."]
 position = Vector3(6, 0, 0)
-script = ExtResource("43_leo_hint")
+script = ExtResource("44_leo_hint")
 lines = PackedStringArray("Leo: Ya la tienes. Salgamos por el otro lado.", "Leo: Ya la tienes. Salgamos por el otro extremo.")
 hide_if_flag = "unlocked:shed_gate"
 show_if_item = "engineer_key"
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3.5, 1.5, 0)
-script = ExtResource("42_camera_zone")
+script = ExtResource("43_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_19")
@@ -765,7 +774,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(3.5, 1.5, 0)
-script = ExtResource("42_camera_zone")
+script = ExtResource("43_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_20")

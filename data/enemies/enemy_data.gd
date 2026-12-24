@@ -47,3 +47,5 @@ extends Resource
 @export var kit: String = ""
 ## Otra textura para un material del modelo, por nombre del material (la mordida del cabo Fuentes, el abrigo de la señora de Hernán).
 @export var skins: Dictionary[String, Texture2D] = {}
+## Lo mismo, pero recién cuando el moribundo se levanta (dying_survivor.gd).
+@export var turned_skins: Dictionary[String, Texture2D] = {}

@@ -431,7 +431,7 @@ class Kit:
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False, scene=""):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False, scene="", scene_rises=False):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
         «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat | sit_leg. `civil`: piel y ropa de persona hasta que se levanta. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
@@ -447,6 +447,7 @@ class Kit:
         if civil: p["civil"] = "true"
         if known_flag: p["known_flag"] = '"%s"' % known_flag; p["unknown_lines"] = arr(unknown_lines)
         if scene: p["scene"] = 'NodePath("%s")' % scene   # LiveCue con la conversación completa
+        if scene_rises: p["scene_rises"] = "true"
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
 
     # --- Cámaras y apariciones
@@ -580,6 +581,15 @@ class Kit:
             if nodes: p[key] = "Array[NodePath]([%s])" % ", ".join('NodePath("../../%s")' % n for n in nodes)
         self.group("Interactables")
         self.s.node(name, "Node3D", "Interactables", **p)
+
+    def live_person(self, name, folder, clip, model, pos, talks, seen=""):
+        """Persona que sigue en la sala después de su escena (levels/kit/live/live_person.gd): repite `clip` de data/live/<folder>/ y conversa.
+        `talks`: una lista de líneas por cada vez que se le habla. Va oculta en `reveals` de la escena; al volver a la sala ya se fue."""
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
+        self.group("Interactables")
+        self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res("res://levels/kit/live/live_person.gd", "Script"), prompt='"HABLAR"', reach="1.7",
+                    clip='"res://data/live/%s/%s.res"' % (folder, clip), model='"%s"' % model, gone_flag='"%s"' % (seen or "cinematic:" + folder),
+                    talks="Array[PackedStringArray]([%s])" % ", ".join(arr(t) for t in talks))
 
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)

@@ -19,13 +19,15 @@
 [ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="17_window_night"]
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="18_wood"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="19_concrete_flo"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="20_infected"]
-[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="21_infected"]
-[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="22_infected_pal"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="23_bag_mochila"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="24_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_0.tres" id="25_supply_pasar"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_1.tres" id="26_supply_pasar"]
+[ext_resource type="Script" path="res://levels/kit/live/live_cue.gd" id="20_live_cue"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="21_story_beat"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
+[ext_resource type="PackedScene" path="res://actors/enemies/infected.tscn" id="23_infected"]
+[ext_resource type="Resource" path="res://data/enemies/infected_pale.tres" id="24_infected_pal"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="25_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="26_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_0.tres" id="27_supply_pasar"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_pasarela_convoy_1.tres" id="28_supply_pasar"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -71,7 +73,7 @@ size = Vector3(6.25, 3.15, 4.5)
 script = ExtResource("1_room")
 room_name = "Pasarela del convoy"
 ambience = &"tracks_night"
-intro_lines = PackedStringArray("Desde la pasarela se ve todo el patio del desvío.", "Al fondo, entre los durmientes, alguien parado. Muy alto.", "Demasiado alto.", "Parpadeo. Ya no está.", "Leo: No lo mires, Isabella. Está esperando que lo mires.", "Isabella: «No miro. No miro.»")
+intro_lines = PackedStringArray("Desde la pasarela se ve todo el patio del desvío.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -1076,6 +1078,21 @@ size = Vector3(1.44, 0.06, 0.26)
 surface = ExtResource("19_concrete_flo")
 solid = false
 
+[node name="SceneNoMires" type="Node3D" parent="Interactables"]
+script = ExtResource("20_live_cue")
+id = "no_mires"
+requires_flags = PackedStringArray("salinas:muerto")
+area = PackedFloat32Array(-9.6, -1.7, -4.8, 1.7)
+delay = 0.2
+needs_calm = false
+
+[node name="StoryNoMires" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("21_story_beat")
+lines = PackedStringArray("Leo: No lo mires, Isabella. Está esperando que lo mires.", "Isabella: «No miro. No miro.»")
+requires_flag = "cinematic:no_mires"
+once_flag = "beat:no_mires"
+
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-7.375, 3.325, 0)
 script = ExtResource("15_camera_zone")
@@ -1138,42 +1155,42 @@ far = 60.0
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Horde0" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Horde0" parent="Enemies" instance=ExtResource("23_infected")]
 position = Vector3(-4.3, 2.65, -1.3)
 rotation = Vector3(0, -1.94, 0)
-data = ExtResource("20_infected")
+data = ExtResource("22_infected")
 
-[node name="Horde1" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Horde1" parent="Enemies" instance=ExtResource("23_infected")]
 position = Vector3(4.4, 2.65, 1.1)
 rotation = Vector3(0, 1.57, 0)
-data = ExtResource("22_infected_pal")
+data = ExtResource("24_infected_pal")
 
-[node name="Horde2" parent="Enemies" instance=ExtResource("21_infected")]
+[node name="Horde2" parent="Enemies" instance=ExtResource("23_infected")]
 position = Vector3(2.6, 2.65, -1.3)
 rotation = Vector3(0, 0.92, 0)
-data = ExtResource("22_infected_pal")
+data = ExtResource("24_infected_pal")
 
-[node name="Supply0Body" parent="Interactables" instance=ExtResource("23_bag_mochila")]
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("25_bag_mochila")]
 position = Vector3(-5.8, 2.6, 1.1)
 rotation = Vector3(0, 1.91, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(-5.8, 2.6, 1.1)
-script = ExtResource("24_container")
-puzzle = ExtResource("25_supply_pasar")
+script = ExtResource("26_container")
+puzzle = ExtResource("27_supply_pasar")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(8)
 reach = 1.3
 prompt = "REGISTRAR MOCHILA"
 
-[node name="Supply1Body" parent="Interactables" instance=ExtResource("23_bag_mochila")]
+[node name="Supply1Body" parent="Interactables" instance=ExtResource("25_bag_mochila")]
 position = Vector3(5.9, 2.6, -1.3)
 rotation = Vector3(0, 2.5, 0)
 
 [node name="Supply1" type="Node3D" parent="Interactables"]
 position = Vector3(5.9, 2.6, -1.3)
-script = ExtResource("24_container")
-puzzle = ExtResource("26_supply_pasar")
+script = ExtResource("26_container")
+puzzle = ExtResource("28_supply_pasar")
 content_item_ids = PackedStringArray("ammo_9mm")
 counts = PackedInt32Array(10)
 reach = 1.3

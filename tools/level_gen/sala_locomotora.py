@@ -23,7 +23,18 @@ k.interact("Typewriter", "typewriter", (-1.6, 0.8, 3.15), reach="1.4", with_tabl
 k.note("MaintenanceNote", (2.9, 2.1, -2.6), "loco_driver_report", paper_rot=(0, 0.3, 0), reach=1.4, kind="form", paper_scale=0.8)   # papel visible sobre la pasarela
 k.container("ToolCompartment", (2.6, 2.1, -2.7), "cap2_loco_cache", kind="locker", w=0.8, h=1.0, mat="metal", item_ids=("ammo_9mm", "handroll"), counts=(15, 1),
             reach=1.3)
-k.infected("Stoker", (2.4, 0.05, 1.0), yaw=-2.0, kind="infected_worker")
+# «Café»: el teniente Salinas descansa aquí con el termo del maquinista. Es la única pausa del capítulo: la sala no trae infectados.
+k.block("BenchTop", "Furniture", (0.9, 0.455, 3.02), (1.3, 0.045, 0.34), "wood", solid=False)
+for _i, _x in enumerate((0.38, 1.42)):
+    k.block("BenchLeg%d" % _i, "Furniture", (_x, 0.215, 3.02), (0.06, 0.43, 0.30), "wood", solid=False)
+k.block("BenchCol", "Furniture", (0.9, 0.24, 3.02), (1.3, 0.48, 0.34), "wood", visible=False)
+k.block("CoffeeBox", "Furniture", (-0.02, 0.21, 3.05), (0.42, 0.42, 0.36), "planks")
+k.prop("Termo", "Props", "thermos", (-0.10, 0.42, 3.10))
+k.prop("Taza", "Props", "tin_cup", (0.06, 0.42, 2.98), rot=(0, 0.8, 0))
+k.live_cue("SceneCafe", "cafe", area=(-3.2, -1.2, 2.6, 2.6), delay=0.3, reveals=("Interactables/SalinasSentado",))
+k.live_person("SalinasSentado", "cafe", "salinas_quieto", "res://assets/characters/salinas/salinas.glb", (0.86, 0.0, 2.95), [
+    ["Salinas: La mía tiene siete. Duerme con la luz prendida.", "Isabella: «Paz igual, cuando chica.»"],
+    ["Salinas: La llave del galpón quedó en el vagón, con Rojas.", "Salinas: Yo doy la vuelta por afuera. Nos vemos allá."]])
 k.camera("West", (-1.8, 1.5, 0.0), (4.6, 3.0, 6.8), (1.6, 3.0, 3.2), (-2.6, 0.5, -0.4), fov=64)
 k.camera("East", (2.2, 1.5, 0.0), (4.6, 3.0, 6.8), (-1.8, 3.0, -3.0), (2.6, 0.5, 0.6), fov=64)
 k.leo_hint("LeoCatwalk", (-2.6, 0, -1.2), [
