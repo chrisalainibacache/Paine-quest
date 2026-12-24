@@ -395,7 +395,7 @@ func _first_encounter(first: Node3D, from: String) -> void:
     var hunter: Stalker = first.skull
     var door: Vector3 = main.room.get_node("Interactables/ToWagon").global_position
     _check(hunter.visible and _gap_to(hunter) > 4.0, "Tren, %s: él queda lejos (%.1f m)" % [from, _gap_to(hunter)])
-    _check((player.global_position.x - door.x) > 0.0 and (hunter.global_position.x - door.x) < -1.0, "Tren, %s: la puerta queda entre los dos" % from)
+    _check(player.global_position.distance_to(door) + 2.0 < hunter.global_position.distance_to(door), "Tren, %s: ella queda más cerca de la puerta que él" % from)
     _check(hunter.phase == Stalker.Phase.FALL and hunter.global_position.y < 0.2, "Tren, %s: él sigue con los brazos abiertos cuando ella ya puede correr" % from)
 
 

@@ -1,6 +1,6 @@
 extends Interactable
-## Primer encuentro con Skull (tren descarrilado). Volviendo de la caseta hacia el vagón, él cae de arriba más allá de la puerta, se endereza,
-## abre los brazos y grita. Queda ella más cerca de la puerta que él: corre, sube y adentro la traba (stalker_siege.gd). Si no pasó por la
+## Primer encuentro con Skull (tren descarrilado). Volviendo de la caseta hacia el vagón, él cae de arriba a su espalda, se endereza, abre los
+## brazos y grita. Queda ella más cerca de la puerta que él: corre, sube y adentro la traba (stalker_siege.gd). Si no pasó por la
 ## caseta, la escena parte al intentar subir. Si se mete a la caseta, ahí está a salvo; al volver, él cae otra vez.
 ## Vive sobre la puerta del vagón: mientras no haya pasado la escena, el toque de «ENTRAR» lo atiende este nodo y no la puerta.
 
@@ -17,7 +17,8 @@ const SEEN := "cinematic:skull_tren"
 const VIDEO := "res://assets/video/skull_tren.ogv"
 ## Segundo de «caida» en que vuelve el control: él todavía tiene los brazos abiertos y no parte hasta bajarlos. Es la ventaja de ella.
 const GIVE_BACK := 3.4
-## Cámara que lo muestra de frente, respecto de donde cae: desde dónde, hacia dónde mira al aterrizar y al gritar.
+## Cámara que lo muestra de frente, respecto de donde cae (X va hacia donde está ella): de dónde a dónde se acerca, y a qué altura mira al
+## aterrizar y al gritar.
 const LENS_FROM := Vector3(3.3, 0.8, -0.25)
 const LENS_TO := Vector3(2.55, 0.72, -0.2)
 const LOW := Vector3(0.0, 0.75, 0.0)
@@ -29,7 +30,7 @@ const HIGH := Vector3(0.0, 1.5, 0.0)
 @export var visit_lines: PackedStringArray = []
 ## Isabella tiene que venir de más allá de esta x hacia el vagón.
 @export var starts_at_x := 0.0
-## Dónde queda ella si la escena la pilló pegada a la puerta, y dónde cae él.
+## Dónde cae él, detrás de ella; y dónde queda ella si la escena la pilló más cerca de él que eso. Son las marcas de la cinemática.
 @export var isabella_mark := Vector3.ZERO
 @export var skull_mark := Vector3.ZERO
 ## El cuerpo viene con la sala: así se carga con la pantalla en negro y no se pega un tirón cuando aparece.
@@ -139,17 +140,19 @@ func _start() -> void:
         Dialogue.shout(Array(lines))
 
 
-## Nunca queda pegada a él: si lo gatilló tocando la puerta, la escena la deja más atrás.
+## Nunca queda pegada a él, y termina mirando hacia el vagón: el control vuelve listo para correr.
 func _place_her() -> void:
-    if _player.global_position.x < isabella_mark.x:
+    var him := _room.to_global(skull_mark)
+    if _player.global_position.distance_to(him) < isabella_mark.distance_to(skull_mark):
         _player.global_position = _room.to_global(isabella_mark)
     _player.velocity = Vector3.ZERO
-    _player.face_direction(_room.to_global(skull_mark) - _player.global_position, 1.0)
+    _player.face_direction(_player.global_position - him, 1.0)
     _player.reset_motion()
     _room.pick_camera_for(_player)
 
 
-## Suena arriba, cae a la vista desde la cámara de siempre y, con el golpe, el lente pasa a mirarlo de frente mientras se endereza y grita.
+## Suena arriba, cae y se lo mira de frente mientras se endereza y grita. Si la cámara de la sala alcanza a ver dónde cae, el lente recién
+## cambia con el golpe.
 func _scene() -> void:
     var spot := _room.to_global(skull_mark)
     var there := get_viewport().get_camera_3d()
@@ -162,7 +165,7 @@ func _scene() -> void:
     skull.process_mode = Node.PROCESS_MODE_ALWAYS
     skull.fall_in(spot)
     var lens := _build_lens(spot)
-    var far := there == null or _player.global_position.x < isabella_mark.x
+    var far := there == null or not there.is_position_in_frustum(spot + Vector3.UP * 1.2)
     if far:
         lens.make_current()
     while skull.phase == Stalker.Phase.FALL and skull.look.clip_time() < GIVE_BACK:
@@ -192,7 +195,7 @@ func _build_lens(spot: Vector3) -> Camera3D:
     warm.light_energy = 1.7
     warm.omni_range = 5.0
     lens.add_child(warm)
-    warm.global_position = spot + Vector3(1.6, 1.0, -1.3)
+    warm.global_position = spot + _facing_her() * Vector3(1.6, 1.0, -1.3)
     warm.top_level = true
     _aim_lens(lens, spot, 0.0)
     return lens
@@ -204,4 +207,10 @@ func _aim_lens(lens: Camera3D, spot: Vector3, since: float) -> void:
     var up := smoothstep(0.45, 1.35, since)
     var shake := 0.07 * exp(-since * 5.0) + 0.012 * smoothstep(1.1, 1.25, since)
     var jitter := Vector3(0.0, sin(since * 71.0), sin(since * 57.0 + 1.0)) * shake
-    lens.look_at_from_position(spot + LENS_FROM.lerp(LENS_TO, near) + jitter, spot + LOW.lerp(HIGH, up) + jitter * 0.5)
+    lens.look_at_from_position(spot + _facing_her() * LENS_FROM.lerp(LENS_TO, near) + jitter, spot + LOW.lerp(HIGH, up) + jitter * 0.5)
+
+
+## Giro que lleva el eje X hacia donde está ella, visto desde él.
+func _facing_her() -> Basis:
+    var way := (isabella_mark - skull_mark).slide(Vector3.UP)
+    return Basis(Vector3.UP, atan2(-way.z, way.x))

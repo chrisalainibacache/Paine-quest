@@ -867,8 +867,8 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 ## La persecución de Skull, capítulo 2 (2026-12-23, diseño aprobado por Chris: «Estoy de acuerdo en todo» y «Sí, ármala así»)
 En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. Reglas:
 - **Primer encuentro (tren descarrilado), según el video de Chris (23-12).** Parte solo cuando ella vuelve de la caseta, camino al coche (o al tocar la puerta por segunda vez), con punto de
-  reintento (60 de vida como mínimo). Skull **cae de arriba con todo el peso**, levanta polvo y piedras, se endereza, abre los brazos y grita de frente. Cae **más allá de la puerta** para que ella
-  corra hacia él y suba antes de cruzárselo. La cámara tiene el control 3,4 s. Si existe `assets/video/skull_tren.ogv` corre ese video en vez de la escena, sin tocar nada más
+  reintento (60 de vida como mínimo). Skull **cae de arriba con todo el peso**, levanta polvo y piedras, se endereza, abre los brazos y grita de frente. Cae **a su espalda**, al este,
+  y ella arranca hacia el vagón: nunca se cruzan. Los dos quedan donde los deja la cinemática (`ISABELLA_MARK` y `SKULL_MARK` en `tools/level_gen/derailed_train.py`). La cámara tiene el control 3,4 s. Si existe `assets/video/skull_tren.ogv` corre ese video en vez de la escena, sin tocar nada más
   (`levels/kit/interact/stalker_train.gd`).
 - **Asedio del vagón** (`stalker_siege.gd`). Se la ve entrar, darse vuelta, cerrar la puerta y, con el botón, tomar el fierro apoyado al lado y calzarlo en los soportes: una sola hoja con bisagra y
   un solo fierro de principio a fin (`wagon_door_scene.gd`), una sola cámara, y él afuera por la ventanilla. Hay 6 s para trabarla; si no, la hoja cede y el gancho pega un golpe si ella está cerca; no

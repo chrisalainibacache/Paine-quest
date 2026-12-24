@@ -76,10 +76,12 @@ for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "tra
                              ("Pane", (6.25, 2.42, 1.555), (0.46, 0.56, 0.02), "window_glow"), ("Kick", (6.25, 1.2, 1.555), (0.66, 0.26, 0.015), "metal"),
                              ("Plate", (5.95, 1.82, 1.56), (0.07, 0.22, 0.02), "metal"), ("Handle", (6.02, 1.85, 1.6), (0.2, 0.03, 0.03), "metal")):
     k.mesh(name, "Interactables/WagonDoor", size, k.s.res(M(mat), "Material"), pos)
-# Primer encuentro con Skull (stalker_train.gd): cae más allá de la puerta, delante de la boca del túnel; ella viene de la caseta.
+# Primer encuentro con Skull (stalker_train.gd): ella sale de la caseta hacia el vagón y él cae a su espalda, al este; corre alejándose de él
+# y nunca se cruzan. Las dos marcas son las de la cinemática «Skull en el tren»: si cambia una, cambia la otra.
+ISABELLA_MARK, SKULL_MARK = (-3.4, 0.05, 1.35), (4.8, 0.05, 0.75)
 with k.untracked():
-    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', starts_at_x="-5.3",
-               isabella_mark=v3((-6.4, 0.05, 1.2)), skull_mark=v3((-11.5, 0.05, 1.0)),
+    k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', starts_at_x="-4.4",
+               isabella_mark=v3(ISABELLA_MARK), skull_mark=v3(SKULL_MARK),
                body=k.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene"),
                lines='PackedStringArray("Leo: ¡Al vagón! ¡Al vagón, corre!")', visit_first='"visited:sala_locomotora"',
                visit_lines='PackedStringArray("Leo: Espera. La caseta de al lado tiene luz.", "Leo: Mírala primero. Después no sé si se pueda.")')
