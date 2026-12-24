@@ -866,21 +866,26 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 
 ## La persecución de Skull, capítulo 2 (2026-12-23, diseño aprobado por Chris: «Estoy de acuerdo en todo» y «Sí, ármala así»)
 En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. Reglas:
-- **Primer encuentro (tren descarrilado).** La puerta del coche está trabada y se abre a palanca con un fierro que hay en el suelo. Al tomarlo se fija un punto de reintento (con 60 de vida como
-  mínimo), corre la cinemática y él queda de frente. El jugador corre al coche. Antes de la caseta, Leo propone mirarla; si el jugador insiste, toma el fierro igual. Mientras no exista
-  `assets/video/skull_tren.ogv` corre un reemplazo de tres segundos (`levels/kit/interact/stalker_train.gd`).
-- **Asedio del vagón** (`stalker_siege.gd`). Hay unos 5,6 s para trabar la puerta con el fierro. Si no, la hoja cede y el gancho pega un golpe si ella está cerca; no entra. Trabada, golpea mientras
-  Rojas habla y se calla de golpe (al terminar la charla, al sacar la llave o a los 15 s). Los pasos cruzan el techo. El fierro se saca desde adentro: nadie queda encerrado.
-- **Patio (costado del convoy).** Con la llave ya en la mano, cae sobre un ferroviario que venía corriendo, lo engancha del pie y se lo lleva. Isabella no pierde el control: ese rato es su ventaja.
+- **Primer encuentro (tren descarrilado), según el video de Chris (23-12).** Parte solo cuando ella vuelve de la caseta, camino al coche (o al tocar la puerta por segunda vez), con punto de
+  reintento (60 de vida como mínimo). Skull **cae de arriba con todo el peso**, levanta polvo y piedras, se endereza, abre los brazos y grita de frente. Cae **más allá de la puerta** para que ella
+  corra hacia él y suba antes de cruzárselo. La cámara tiene el control 3,4 s. Si existe `assets/video/skull_tren.ogv` corre ese video en vez de la escena, sin tocar nada más
+  (`levels/kit/interact/stalker_train.gd`).
+- **Asedio del vagón** (`stalker_siege.gd`). Se la ve entrar, darse vuelta, cerrar la puerta y, con el botón, tomar el fierro apoyado al lado y calzarlo en los soportes: una sola hoja con bisagra y
+  un solo fierro de principio a fin (`wagon_door_scene.gd`), una sola cámara, y él afuera por la ventanilla. Hay 6 s para trabarla; si no, la hoja cede y el gancho pega un golpe si ella está cerca; no
+  entra. Trabada, la embiste mientras Rojas habla y se calla de golpe (al terminar la charla, al sacar la llave o a los 15 s). El fierro se saca desde adentro: nadie queda encerrado.
+- **Patio (costado del convoy).** Con la llave ya en la mano, un ferroviario llega corriendo y se cae; Skull **sale caminando** de entre el humo, se planta, abre los brazos y grita, y se lo lleva
+  enganchado del pie. La cámara lo toma de frente y se le acerca; el control vuelve cuando grita.
 - **Persigue por** convoy, galpón, pasarela, drenaje y paso bajo nivel. **No entra** a la caseta, el vagón, la vía norte ni la casa de cambios.
-- **Entra por la misma puerta que ella**, entre 3 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
-- **Corre a 4,3 m/s contra 3,8** y dobla mal (95° por segundo). En «Peligro», cuando ella cojea, él corre a 0,64 de eso y no embiste.
+- **Entra por la misma puerta que ella**, entre 2,8 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
+- **No corre, salvo en la embestida** (Chris: «debe ser más lento y pausado»). Camina a 1,45 m/s, y a 2,5 cuando ella no lo ve y está lejos; la velocidad sale de la pisada, así no patina. Gira a 70° por segundo. Da miedo
+  porque no se cansa y entra detrás: ella trota a 3,8, así que lo que la mata es quedarse encerrada o parada.
 - **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
-- **La embestida** (convoy y galpón) avisa 0,85 s y va derecho: si se estrella queda aturdido.
+- **La embestida** (convoy y galpón): abre los brazos y grita 2 s antes, y se tira a 3,5 m/s, derecho; si se estrella queda aturdido 2,8 s. Es lo que avisa la libreta de Jorge.
+- **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Que por eso nunca quede encerrada lo prueba `tests/pursuit_escape_test.gd`.
 - **No muere.** Un escopetazo a menos de cinco metros, o varios tiros seguidos de pistola, lo dejan de rodillas 5,5 s. Al pararse no vuelve a caer durante 4 s.
 - **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia. Cae hacia donde haya piso libre y Leo se aparta.
 - **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.
 - **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.
-- La libreta de Fuentes y la nota de Jorge describían a otra criatura («no corre»): ahora calzan con él, y la de Jorge da la pista de que dobla mal.
+- La libreta de Fuentes y la nota de Jorge calzan con él: camina lento y no se cansa, y cuando abre los brazos y grita hay que hacerse a un lado.
 - Números en `data/enemies/stalker.tres`; quién entra y cuándo, `systems/pursuit.gd`; cómo se mueve y pega, `actors/enemies/stalker/`; qué salas y con qué infectado, `k.stalker_room(...)`.
 - Pruebas: `tests/pursuit_test.gd` (reglas) y `tests/pursuit_escape_test.gd` (arrancar sin disparar desde puntos al azar). El jugador automático también le arranca (`tests/bot/bot_evade.gd`).

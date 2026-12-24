@@ -7,12 +7,16 @@ const DROP_HEIGHT := 5.6
 const PULL := 9.8
 ## Sin grito: segundo del clip en que deja de levantarse y se pone a mirar.
 const RISEN := 1.55
+## Al entrar por una puerta: cuánto más camina antes de gritar, y desde qué distancia de ella.
+const CLEAR_STEP := 0.9
+const CLEAR_FROM := 3.5
 
 var _s: Stalker
 var _points: Array[Vector3] = []
 var _spot := Vector3.ZERO
 var _roars := true
 var _down := false
+var _cleared := false
 
 
 func _init(stalker: Stalker) -> void:
@@ -21,6 +25,7 @@ func _init(stalker: Stalker) -> void:
 
 func by_door(points: Array[Vector3], rest: float) -> void:
     _points = points
+    _cleared = false
     _s.global_position = points[0]
     _s.face(points[1] - points[0])
     _s.look.pose.stoop = 1.0
@@ -39,13 +44,32 @@ func tick_walk(delta: float) -> void:
     if to.length() > step:
         _s.global_position += to.normalized() * step
         return
+    var roars: bool = _s._roar_wait <= 0.0 and _s.grace <= _s.data.entry_grace
+    if roars and not _cleared:
+        _cleared = true
+        if _clear_the_door():
+            return
     _s.global_position = _points[1]
     pose.stoop = 0.0
     _s._set_solid(true)
-    if _s._roar_wait <= 0.0 and _s.grace <= _s.data.entry_grace:
+    if roars:
         _s.roar()
     else:
         _s.scan(maxf(_s.grace, 0.6))
+
+
+## Antes de abrir los brazos sale del hueco de la puerta: con casi tres metros de punta a punta, los metía en el muro.
+func _clear_the_door() -> bool:
+    var way := (_points[1] - _points[0]).slide(Vector3.UP).normalized()
+    var at := _points[1]
+    if way == Vector3.ZERO or (_s.player.global_position - at).slide(Vector3.UP).length() < CLEAR_FROM:
+        return false
+    var chest := Vector3.UP * 1.0
+    var ray := PhysicsRayQueryParameters3D.create(at + chest, at + chest + way * (CLEAR_STEP + 0.6), 1)
+    if not _s.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+        return false
+    _points[1] = at + way * CLEAR_STEP
+    return true
 
 
 func from_above(spot: Vector3, roars: bool) -> void:

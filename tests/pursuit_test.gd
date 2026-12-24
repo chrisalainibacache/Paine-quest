@@ -413,7 +413,7 @@ func _siege_open() -> void:
     await _seconds(4.0)
     _check(player.health == 100, "Vagón: hay cuatro segundos para trabar antes de que entre el gancho")
     _check(await _until(func() -> bool: return player.health < 100, 5.0), "Vagón: si no la traba, el gancho le pega")
-    _check(player.health == 100 - int(siege._skull.data.strike_damage), "Vagón: un golpe, no la muerte")
+    _check(player.health == 100 - int(preload("res://data/enemies/stalker.tres").strike_damage), "Vagón: un golpe, no la muerte")
     player.global_position = main.room.to_global(Vector3(2.0, 0.05, 0.0))
     player.health = 100
     _check(await _until(func() -> bool: return siege.step == SIEGE.Step.QUIET, 60.0), "Vagón: si se aleja, él termina dándose por vencido")

@@ -36,3 +36,10 @@ static func _iron() -> StandardMaterial3D:
     iron.metallic = 0.55
     iron.roughness = 0.42
     return iron
+
+
+## Aguanta el golpe: salta en los soportes y vuelve.
+static func shake(bar: Node3D, rest: Vector3) -> void:
+    var tween := bar.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+    tween.tween_property(bar, "global_position", rest + Vector3(0.02, 0.012, 0.0), 0.05)
+    tween.tween_property(bar, "global_position", rest, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)

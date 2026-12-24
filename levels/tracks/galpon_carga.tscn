@@ -35,8 +35,8 @@
 background_mode = 1
 background_color = Color(0.05, 0.05, 0.065, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.5, 0.52, 0.6, 1)
-ambient_light_energy = 1.2
+ambient_light_color = Color(0.52, 0.54, 0.62, 1)
+ambient_light_energy = 1.75
 fog_enabled = true
 fog_light_color = Color(0.09, 0.095, 0.11, 1)
 fog_density = 0.02
@@ -65,28 +65,52 @@ size = Vector3(0.9, 1.63, 1.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_9"]
 size = Vector3(0.9, 2.17, 1.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(5.75, 3.3, 7)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(1, 0.86, 0.62, 1)
+emission_enabled = true
+emission = Color(1, 0.86, 0.62, 1)
+emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
-size = Vector3(5.25, 3.3, 7)
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.34, 0.16, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
-size = Vector3(5.25, 3.3, 7)
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.42, 0.05, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
-size = Vector3(5.75, 3.3, 7)
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.34, 0.16, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
-size = Vector3(3, 3.3, 2.75)
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.42, 0.05, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
-size = Vector3(6.3333, 3.25, 3.25)
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.34, 0.16, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
-size = Vector3(5.8333, 3.25, 3.25)
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.42, 0.05, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(5.75, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(5.25, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(5.25, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
+size = Vector3(5.75, 3.3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+size = Vector3(3, 3.3, 2.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+size = Vector3(6.3333, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
+size = Vector3(5.8333, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
 size = Vector3(6.3333, 3.25, 3.25)
 
 [node name="CargoShed" type="Node3D"]
@@ -776,6 +800,54 @@ lines = PackedStringArray("Leo: Lo pesado se guarda alto.", "Leo: Lo pesado se g
 
 [node name="Lights" type="Node3D" parent="."]
 
+[node name="WorkWestLens" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-6.4, 3.3, 2.94)
+mesh = SubResource("BoxMesh_13")
+material_override = SubResource("StandardMaterial3D_12")
+
+[node name="WorkWestHood" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-6.4, 3.41, 2.88)
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("7_metal")
+
+[node name="WorkWest" type="OmniLight3D" parent="Lights"]
+position = Vector3(-6.4, 3.2, 2.19)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 1.7
+omni_range = 6.5
+
+[node name="WorkMidLens" type="MeshInstance3D" parent="Lights"]
+position = Vector3(0.2, 3.3, 2.94)
+mesh = SubResource("BoxMesh_15")
+material_override = SubResource("StandardMaterial3D_12")
+
+[node name="WorkMidHood" type="MeshInstance3D" parent="Lights"]
+position = Vector3(0.2, 3.41, 2.88)
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("7_metal")
+
+[node name="WorkMid" type="OmniLight3D" parent="Lights"]
+position = Vector3(0.2, 3.2, 2.19)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 1.7
+omni_range = 6.5
+
+[node name="WorkEastLens" type="MeshInstance3D" parent="Lights"]
+position = Vector3(6.2, 3.3, 2.94)
+mesh = SubResource("BoxMesh_17")
+material_override = SubResource("StandardMaterial3D_12")
+
+[node name="WorkEastHood" type="MeshInstance3D" parent="Lights"]
+position = Vector3(6.2, 3.41, 2.88)
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("7_metal")
+
+[node name="WorkEast" type="OmniLight3D" parent="Lights"]
+position = Vector3(6.2, 3.2, 2.19)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 1.7
+omni_range = 6.5
+
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
 position = Vector3(-3.96, 5.7, -1)
 light_color = Color(1, 0.84, 0.6, 1)
@@ -829,7 +901,7 @@ position = Vector3(-6.625, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_17")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(4.925, 3.55, -1.7)
@@ -843,7 +915,7 @@ position = Vector3(-2.125, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_18")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(5.425, 2.95, 2.3)
@@ -857,7 +929,7 @@ position = Vector3(2.125, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
-shape = SubResource("BoxShape3D_12")
+shape = SubResource("BoxShape3D_19")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
 position = Vector3(6.175, 2.35, 1.3)
@@ -871,7 +943,7 @@ position = Vector3(6.625, 1.35, 0)
 script = ExtResource("19_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
-shape = SubResource("BoxShape3D_13")
+shape = SubResource("BoxShape3D_20")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
 position = Vector3(1.675, 2.35, 2.3)
@@ -886,7 +958,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 2
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
-shape = SubResource("BoxShape3D_14")
+shape = SubResource("BoxShape3D_21")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
 position = Vector3(0.8, 2.95, -2.325)
@@ -901,7 +973,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_15")
+shape = SubResource("BoxShape3D_22")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
 position = Vector3(4.6333, 2.225, 0.175)
@@ -916,7 +988,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_16")
+shape = SubResource("BoxShape3D_23")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
 position = Vector3(4.55, 2.225, 1.175)
@@ -931,7 +1003,7 @@ script = ExtResource("19_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
-shape = SubResource("BoxShape3D_17")
+shape = SubResource("BoxShape3D_24")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
 position = Vector3(2.4667, 2.225, 1.175)

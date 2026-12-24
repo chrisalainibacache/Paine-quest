@@ -18,9 +18,22 @@ carve(k.block, k.prop, +1, X1, TZ, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", pref
 fence_top(k, X0, X1, 3.42, 0.0)
 # Coche de pasajeros (24 x 4,2 x 3,0) y vagón de carga (16,5 x 4,2 x 3,3): solo choque y oclusión.
 k.block("Coach", "Props", (-4.0, 2.2, TZ), (24.0, 4.2, 3.2), "train_blue")
+k.s.nodes[-1][1]["visible"] = "false"
+# Lo que se ve en vivo (la cámara de la muerte no tiene fondo): el coche del kit, con la puerta justo sobre el estribo.
+k.group("Trains")
+k.prop("CoachMain", "Trains", "train_wagon", (0.25, 0.0, TZ))
+k.prop("CoachTail", "Trains", "train_wagon_half", (-10.72, 0.0, TZ))
 k.block("Freight", "Props", (16.7, 2.2, TZ), (16.5, 4.2, 3.2), "rust")
 k.block("Coupler", "Props", (8.2, 0.8, TZ), (0.6, 0.35, 0.4), "rust")
 k.block("BoardingStep", "Props", (-6.0, 0.2, -0.15), (1.0, 0.4, 0.6), "metal")
+k.s.nodes[-1][1]["visible"] = "false"
+# Estribo de tablas: se dibuja en vivo y tapa el cubo liso que quedó pintado en los fondos.
+step = k.live_group("BoardingStepWood")
+k.block("StepSide", step, (-6.0, 0.17, -0.15), (1.02, 0.34, 0.6), "wood", solid=False)
+for j in range(3):
+    k.block("StepPlank%d" % j, step, (-6.0, 0.385, -0.36 + j * 0.21), (1.12, 0.05, 0.2), "planks", solid=False)
+for j, x in enumerate((-6.44, -5.56)):
+    k.block("StepPost%d" % j, step, (x, 0.18, 0.17), (0.1, 0.36, 0.05), "planks", solid=False)
 k.prop("Fire", "Props", "fire", (3.8, 0, 1.0))
 # Reja del paso bajo nivel (este, al sur de la vía) con letrero.
 GX = X1 - 0.02

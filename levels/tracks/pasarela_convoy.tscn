@@ -34,7 +34,7 @@ background_mode = 1
 background_color = Color(0.04, 0.045, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.38, 0.42, 0.5, 1)
-ambient_light_energy = 0.7
+ambient_light_energy = 1
 fog_enabled = true
 fog_light_color = Color(0.07, 0.08, 0.1, 1)
 fog_density = 0.02
@@ -57,16 +57,31 @@ size = Vector3(2.6, 1.5, 0.03)
 [sub_resource type="BoxMesh" id="BoxMesh_9"]
 size = Vector3(2.6, 1.5, 0.03)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(1, 0.88, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.88, 0.66, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.7, 0.05, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.7, 0.05, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.7, 0.05, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
 size = Vector3(6.25, 3.15, 4.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
 size = Vector3(5.75, 3.15, 4.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
 size = Vector3(5.75, 3.15, 4.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
 size = Vector3(6.25, 3.15, 4.5)
 
 [node name="ConvoyWalkway" type="Node3D"]
@@ -1084,17 +1099,50 @@ body = ExtResource("21_maquinista")
 keep_infected = "Horde0"
 hold_intro = true
 
+[node name="TubeWest" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-9.4, 5.56, 0)
+mesh = SubResource("BoxMesh_11")
+material_override = SubResource("StandardMaterial3D_10")
+
+[node name="TubeWestGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(-9.4, 4.9, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 5.5
+
+[node name="TubeMid" type="MeshInstance3D" parent="Lights"]
+position = Vector3(0, 5.56, 0)
+mesh = SubResource("BoxMesh_12")
+material_override = SubResource("StandardMaterial3D_10")
+
+[node name="TubeMidGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 4.9, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 5.5
+
+[node name="TubeEast" type="MeshInstance3D" parent="Lights"]
+position = Vector3(9.4, 5.56, 0)
+mesh = SubResource("BoxMesh_13")
+material_override = SubResource("StandardMaterial3D_10")
+
+[node name="TubeEastGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(9.4, 4.9, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 5.5
+
 [node name="Hi1" type="Area3D" parent="Cameras"]
 position = Vector3(-7.375, 3.325, 0)
 script = ExtResource("15_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_8")
+shape = SubResource("BoxShape3D_12")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
-position = Vector3(5.675, 0.975, 0.55)
-rotation = Vector3(-0.2079, 1.4649, 0)
+position = Vector3(4.775, 1.825, 1.25)
+rotation = Vector3(-0.419, 1.2731, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -1105,11 +1153,11 @@ script = ExtResource("15_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_9")
+shape = SubResource("BoxShape3D_13")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
-position = Vector3(6.675, 1.575, -0.45)
-rotation = Vector3(-0.2484, 1.6381, 0)
+position = Vector3(5.175, 1.825, 1.25)
+rotation = Vector3(-0.3653, 1.3258, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -1120,11 +1168,11 @@ script = ExtResource("15_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_14")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
-position = Vector3(-7.075, 0.975, -0.45)
-rotation = Vector3(-0.1536, -1.6343, 0)
+position = Vector3(5.425, 1.825, 1.25)
+rotation = Vector3(-0.3536, 1.3346, 0)
 fov = 56
 near = 0.1
 far = 60.0
@@ -1135,12 +1183,12 @@ script = ExtResource("15_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi4"]
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_15")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi4"]
-position = Vector3(-6.075, 0.975, -0.45)
-rotation = Vector3(-0.1938, -1.6513, 0)
-fov = 56
+position = Vector3(2.025, 1.875, -1.5)
+rotation = Vector3(-0.6107, 2.2143, 0)
+fov = 70
 near = 0.1
 far = 60.0
 
