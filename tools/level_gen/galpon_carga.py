@@ -60,7 +60,7 @@ vertical.stairs(k, "LoftStairs", -6.5, -1.9, "+x", width=1.3, rise=2.7, fill=Tru
 k.door("ToWalkway", (7.4, 2.7, -1.9), T % "pasarela_convoy", "from_shed", prompt="SUBIR", reach=1.3, marker="PASARELA")
 k.container("CargoStock", (5.4, 2.7, -2.5), "cap2_cargo_stock", kind="chest", w=1.1, h=0.8, item_ids=("ammo_shells", "ammo_9mm"), counts=(6, 10), reach=1.3)
 k.note("Manifest", (-3.1, 0.91, 2.2), "cargo_manifest", paper_scale=0.8, reach=1.4, kind="form")
-k.pickup("ShedShells", (5.6, 0.0, -1.2), "ammo_shells", 4)
+k.pickup("ShedShells", (2.2, 2.7, -2.4), "ammo_shells", 4)
 k.infected("Stowaway", (7.0, 0.05, -1.3), yaw=-math.pi / 2, appear_flag="salinas:muerto")   # lo atrajo el choque: antes, Salinas está solo
 k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
     "Leo: Lo pesado se guarda alto.",

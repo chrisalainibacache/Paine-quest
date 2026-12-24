@@ -6,7 +6,7 @@ import telefono as tl
 
 ISA = "res://assets/characters/isabella/isabella.glb"; PY = 2.6; IS = (-6.35, .10); YI = 84; SK = 5.6
 E = Reel("no_mires", 23.0, {"isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True), "primera": dict(model=ISA, without=["Cara"], hands=["isabella", "primera"])}, {"Telefono": dict(telefono="mira.png")},
-         sala="res://levels/tracks/pasarela_convoy.tscn", hide=["Interactables/WalkwayNote"], brazos=True, bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), fin=[IS[0], PY + .05, IS[1], YI])
+         sala="res://levels/tracks/pasarela_convoy.tscn", hide=["Interactables/WalkwayNote", "Lights/TubeWest", "Lights/TubeMid", "Lights/TubeEast"], brazos=True, bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), fin=[IS[0], PY + .05, IS[1], YI])
 tl.mensajes("00:54", 3, "1 raya", "en línea", [("h", "00:54"), ("<", "Isa"), ("<", "No mires")]).save(E.out + "/mira.png"); Image = tl.Image; Image.new("RGB", (64, 128), (2, 2, 3)).save(E.out + "/apagado.png")
 fI, lI = dir_(YI); CI = v(IS[0], PY + 1.58, IS[1]); CS = v(SK, PY + 2.02, 0); LUN = (.50, .64, 1.); FUE = (1., .46, .18); LAM = (1., .84, .6); OSC = .05
 

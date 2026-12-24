@@ -25,7 +25,10 @@
   }
  },
  "hide": [
-  "Interactables/WalkwayNote"
+  "Interactables/WalkwayNote",
+  "Lights/TubeWest",
+  "Lights/TubeMid",
+  "Lights/TubeEast"
  ],
  "shots": [
   {

@@ -28,6 +28,7 @@
 - **Don Arturo** («Male_Adult_03»), **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12») y **Hernán** («Construction_Male_05»; su señora, en la foto y en la vía, es «Female_Adult_09»): **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft (ropa, pelo y accesorios cambiados por nosotros).
 - **Skull**, el maquinista mutado: cuerpo base de **MakeHuman** (CC0), modelado y pintado con las imágenes de Chris; movimientos de la **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu, uso libre).
+- **El miliciano del vagón** («Military_Male_03»): **Microsoft Rocketbox**, licencia MIT, Copyright (c) 2020 Microsoft (uniforme repintado por nosotros).
 - **Teniente Salinas** (modelo «Military_Male_05») y la captura de movimiento de sus escenas: **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft — https://github.com/microsoft/Microsoft-Rocketbox (uniforme repintado por nosotros).
 - **Ignacia** (modelo base, pelo y esqueleto, «Universal Base Characters»), Leo, animaciones de infectados (UAL), escopeta, fusil y rifle: **Quaternius**, CC0 —

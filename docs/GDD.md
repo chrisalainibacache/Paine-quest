@@ -46,7 +46,7 @@ Te espero en Alameda.» El juego empieza con esa intro (se muestra una vez, al l
 | Tarde | Aviso oficial: «un tren de evacuación pasará esta noche». | Aviso de la estación |
 | 23:00 | Rosa escribe abajo: el tren no vendrá, cerraron la línea en Buin. | Aviso (2ª página) |
 | 23:40 | **Llega Isabella** con Leo. Capítulo 1. | Intro del andén norte |
-| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios. Final en suspenso: la radio de Jorge, «No bajen en Buin». | Intro de la vía norte, finales |
+| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios y el vagón reventado. Termina en negro: CONTINUARÁ. | Intro de la vía norte, finales |
 
 Geografía (Línea Sur, de sur a norte): Hospital – **Paine** – Linderos – Buin – … – Alameda.
 Santiago queda al **norte**; todo el viaje es hacia el norte por la vía.
@@ -67,10 +67,10 @@ Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El 
 Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre el candado del galpón de carga. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel por donde llegaron se vino abajo apenas salieron: la boca queda libre y el derrumbe llena el tubo un metro adentro, hasta la bóveda (así se entiende por dónde pasaron y por qué no hay vuelta atrás). La primera vez que se entra, antes de la intro, retumba el derrumbe: golpe grave, polvo que sale por la boca y vibración del teléfono (sin mover la cámara, para no desfasar el fondo prerenderizado); la intro abre con «Detrás, el túnel se vino abajo.». Las vías nunca terminan en una pared.
 
 **Escalada en tres tiempos**
-- *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
-- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, la pasarela: se ve a Skull a lo lejos y hay 3 infectados sobre ella.
+- *Señal:* intro con el último mensaje de Paz; junto a la entrada, Hernán y su señora («Contesta»); en la caseta, un café con el teniente Salinas («Café»); Skull cae en el tren; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
+- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, el galpón: Salinas la borra de su lista y el vagón lo parte contra el tope («La lista» y «El tope»); recién ahí Skull puede entrar. En la pasarela, Paz le escribe «No mires» y Skull está al fondo.
 - *Estallido 2:* paso bajo nivel en apagón: algo enorme camina sobre el techo; al cruzar la mitad aparecen 2 infectados más a la espalda.
-- *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.»); su radio portátil, sobre la cama, se enciende sola en el final: **«No bajen en Buin.»** El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
+- *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.») (su radio salió de la sala). Afuera hay un vagón cerrado, reventado desde adentro: la lista tachada, su nombre al final y una mano hundida en el fierro que calza con la suya («El vagón»). Skull entra, no la ve, y se lleva arrastrando a un miliciano vivo; el teléfono suena y la pantalla queda negra. El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
 
 ### Moribundos que hablan, gente que huye y la milicia (S5, diciembre)
 - **No hay «carabineros»: es la milicia** (parche MILICIA). Nombres internos (`corpse_carabinero`, `carabinero_notebook`) se mantienen; el texto visible dice milicia / miliciano.
@@ -83,7 +83,6 @@ Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tr
 - **Sin humor negro.** Isabella puede soltar un chiste nervioso corto, nunca burlándose de muertos. Groserías moderadas en español de Chile («mierda», «chucha», «puta»; «conchetumadre» solo en un pico de terror): jamás insultos a grupos, sexuales ni en Leo. Se declaran en el cuestionario de clasificación de Play.
 - **Isabella habla más** (unas 25 líneas en dos capítulos, cortas). **Paz** usa estilo chat solo en su último mensaje («te quiero hermanita»).
 - **La muchacha es la hija de Arturo** (sale de la lista del tren sanitario del cap. 3). Mientras no exista la escena de la casa de cambios, el corredor del costado del convoy es un **ferroviario anónimo** que avisa del rápido.
-- Final del cap. 2: la radio de Jorge suma «…Ya los vimos.» tras «No bajen en Buin.».
 - **Caja de diálogo:** cada hablante sale con su nombre y su color (`Dialogue.SPEAKERS`): Isabella arena cálido, Raúl ocre, Fuentes y Rojas verde militar apagado, Jorge celeste frío, Lucho gris cálido, Arturo/Hernán/muchacha crema; Leo, Paz y Rosa como antes. Solo cambia el color del nombre (Leo, Paz y Rosa siguen tiñendo también el texto).
 - Límites: cada línea de diálogo ≤ 70 caracteres (con prefijo) y cada nota ≤ 4 frases; `tests/systems_test.gd` revisa el largo y que no aparezca «carabinero».
 
@@ -814,7 +813,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - Pruebas: `tests/scares_test.gd`.
 
 ## Escenas en vivo con personas descargadas: el teniente Salinas (2026-12-22, pedido de Chris: «movimientos reales, no inventarlos»)
-- **Estado: prueba en rama aparte, falta que Chris apruebe los cuerpos.** Viven en una sala de prueba (`levels/test/galpon_salinas.tscn`, botón ESCENA · PRUEBA del título); el galpón del juego no cambia.
+- **Estado: en el juego** (24-12-2026), en `levels/tracks/galpon_carga.tscn`. La sala de prueba y su botón del título ya no existen.
 - **«La lista» (23,6 s):** el teniente cuenta gente apoyado en el tope de la vía y arranca la hoja con el nombre de Isabella. **«El tope» (26,5 s, once planos):** se suelta el vagón, lo aprieta contra el tope y lo parte por la cintura, a la vista. Él no se da cuenta; Isabella sí: grita, retrocede, se tapa la boca, no puede mirar y le miente. Se tiene que entender sin leer (pedido de Chris: «la muerte no se entiende»). Entre las dos, TOMAR LA HOJA (o esperar 8 s).
 - **Cuerpo y movimiento:** Microsoft Rocketbox (MIT), captura de movimiento real; encima se calculan mirada, ojos, boca según el texto y manos apoyadas. Isabella usa su modelo nuevo (`docs/ISABELLA.md`), que mueve la boca y la cara.
 - **Reglas:** 18 a 27 s; cámaras propias; franjas y subtítulos de siempre; no se salta, un toque tras 1 s pasa a la línea siguiente; solo milicia; todo se restaura al terminar o cortar. Motor en `levels/kit/live/`, tubería en `tools/cinematics/README.md`.
@@ -941,3 +940,21 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - La libreta de Fuentes y la nota de Jorge calzan con él: camina lento y no se cansa, y cuando abre los brazos y grita hay que hacerse a un lado.
 - Números en `data/enemies/stalker.tres`; quién entra y cuándo, `systems/pursuit.gd`; cómo se mueve y pega, `actors/enemies/stalker/`; qué salas y con qué infectado, `k.stalker_room(...)`.
 - Pruebas: `tests/pursuit_test.gd` (reglas) y `tests/pursuit_escape_test.gd` (arrancar sin disparar desde puntos al azar). El jugador automático también le arranca (`tests/bot/bot_evade.gd`).
+
+## Escenas en vivo del capítulo 2 (2026-12-24, Chris: «Dale no más, tienes mi aprobación»)
+| Escena | Sala | Cuándo parte |
+|---|---|---|
+| Contesta | `derailed_train` | Al entrar, si conoció a Hernán en la oficina. Después su señora se levanta |
+| Café | `sala_locomotora` | Al acercarse a Salinas, que queda sentado y conversa (`live_person.gd`) |
+| Skull en el tren | `derailed_train` | Volviendo de la caseta hacia el vagón (`stalker_train.gd`); al terminar hay que correr |
+| Bórrese | `wagon_interior` | Al hablarle a Rojas; muere en la escena y se levanta |
+| La lista y El tope | `galpon_carga` | A 3 m de Salinas o al subir la escalera; entre las dos se toma la hoja (o sigue sola a los 8 s) |
+| No mires | `pasarela_convoy` | Al entrar, muerto Salinas |
+| El vagón | `vagon_reventado` | Al TOMAR LA LISTA. Termina en negro (`negro` en la escena) y pasa al fin del capítulo |
+
+- **Persecución:** durante una escena Skull no aparece (`Pursuit.hold`). En el galpón no entra mientras Salinas está vivo; con el vagón contra el tope se
+  recalcula por dónde camina (`Pursuit.room_changed_shape`).
+- **Galpón:** es la misma sala de la escena. Queda con el vagón cerrando el piso del este; las cámaras miran al este y se planifican así. Los infectados llegan con el choque.
+- **Cuerpos de las escenas como infectados:** `infected_rise.gd` les apoya los pies y la cadera en el piso.
+- **Salida de capítulo con escena** (`chapter_exit.gd`, `scene`): sin `question` no pregunta. Después del capítulo 2 van los créditos.
+- La mano de vieja de «El tope», quién estuvo en el vagón y qué es Skull **no se explican**.
