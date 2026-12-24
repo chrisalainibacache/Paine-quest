@@ -38,11 +38,11 @@ func _run() -> void:
     # Lugar despejado del andén (sin bancas ni columnas cerca): la prueba mide la
     # dirección elegida, no choques con muebles.
     player.global_position = Vector3(1.0, 0.05, 2.2)
-    player.set_camera(cameras[0].get_camera())
+    _look_from(cameras[0])
     Input.action_press(&"move_right", 1.0)
     await _seconds(0.3)
     var before := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
-    player.set_camera(cameras[1].get_camera())
+    _look_from(cameras[1])
     await _seconds(0.2)
     var after := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
     _check(before.dot(after) > 0.95, "tras el corte, la dirección se mantiene con el stick quieto")
@@ -67,7 +67,7 @@ func _run() -> void:
     player.global_position = Vector3(1.0, 0.05, 2.2)
     player.reset_motion()
     player.model.rotation.y = 0.0
-    player.set_camera(cameras[0].get_camera())
+    _look_from(cameras[0])
     await _seconds(0.2)
     var side_start := player.global_position
     Input.action_press(&"move_right", 1.0)
@@ -292,3 +292,9 @@ func _combat_tests(player: Player, room: Room) -> void:
     _check(not player.is_alive(), "Isabella muere con daño suficiente")
     await _seconds(2.8)
     _check(main.get_node("HUD/DeathScreen").visible, "aparece la pantalla de muerte")
+
+
+## Como en el juego: la cámara que se ve es la que manda en el stick.
+func _look_from(zone: CameraZone) -> void:
+    zone.get_camera().make_current()
+    (main.player as Player).set_camera(zone.get_camera())

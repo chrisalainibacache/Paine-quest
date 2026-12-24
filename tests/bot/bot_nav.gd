@@ -18,11 +18,11 @@ func build(room: Node3D, from: Vector3) -> bool:
     # Ella puede haber retrocedido más allá de la última cosa útil de la sala: el rectángulo también la incluye.
     var bounds: Rect2 = REACH.room_bounds(room).expand(Vector2(from.x, from.z)).grow(0.5)
     reach = REACH.new(room.get_world_3d().direct_space_state, bounds, 1)
-    var started: bool = reach.flood(from)
+    var started: bool = _flood(from)
     for ring: float in [0.12, 0.25, 0.4]:
         for i in 8:
             if not started:
-                started = reach.flood(from + Vector3(ring, 0.0, 0.0).rotated(Vector3.UP, TAU * i / 8.0))
+                started = _flood(from + Vector3(ring, 0.0, 0.0).rotated(Vector3.UP, TAU * i / 8.0))
     _astar.clear()
     _ids.clear()
     _feared.clear()
@@ -45,6 +45,12 @@ func build(room: Node3D, from: Vector3) -> bool:
                 continue   # no corta esquinas
             _astar.connect_points(_ids[cell], _ids[other])
     return true
+
+
+## Con ella apretada en una esquina cabe justo donde está, pero no en el centro de la celda de al lado: una inundación de un par de celdas
+## no es la sala, se prueba un poco más allá.
+func _flood(from: Vector3) -> bool:
+    return reach.flood(from) and reach.cells.size() > 30
 
 
 ## Celda vecina transitable (el nivel puede cambiar en una escalera), o Vector3i.MAX.
