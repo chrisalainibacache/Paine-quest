@@ -23,6 +23,7 @@ var _hips := -1
 ## Hueso del pie → altura en reposo, solo en los cuerpos de las escenas: con los pasos del infectado común andaban a 9 cm del piso.
 var _soles: Dictionary[int, float] = {}
 var _sink := 0.0
+var _chest := -1
 var _base := Quaternion.IDENTITY
 var _anim: AnimationPlayer
 var _time := 0.0
@@ -40,6 +41,7 @@ func setup(body: Node3D, skeleton: Skeleton3D) -> void:
             for bone in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
                 if skeleton.find_bone(bone) >= 0:
                     _soles[skeleton.find_bone(bone)] = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).origin.y
+        _chest = skeleton.find_bone("Chest")
     set_physics_process(false)
 
 
@@ -108,6 +110,13 @@ func plant_feet(delta: float) -> void:
         gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - _soles[bone])
     _sink = maxf(gap, 0.0) if gap < _sink else move_toward(_sink, gap, delta * 0.3)
     (_body.get("model") as Node3D).position.y = -_sink
+
+
+## A qué altura del suelo va el pecho mientras se levanta; de pie si el modelo no trae ese hueso.
+func chest_height(standing: float) -> float:
+    if _chest < 0:
+        return standing
+    return (_skeleton.global_transform * _skeleton.get_bone_global_pose(_chest)).origin.y - _body.global_position.y
 
 
 ## Duración total de la levantada actual (tirado + clip lento).

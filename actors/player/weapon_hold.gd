@@ -3,7 +3,8 @@ extends SkeletonModifier3D
 ## sujetaba la madera de adelante. Este modificador corre al final (después de postura y culatazo) y, con el arma a la vista:
 ## - apoya la culata en el hombro derecho (armas con `butt`), con la mano derecha en la empuñadura y el índice en el gatillo;
 ## - lleva la mano izquierda a `support`: la madera por abajo, una empuñadura parada o el puño de la pistola;
-## - al recargar un arma larga, la izquierda va al cinturón y vuelve a la recámara.
+## - al recargar un arma larga, la izquierda va al cinturón y vuelve a la recámara;
+## - apunta de verdad: el cañón y la cara van al blanco, esté parado, tendido o arriba, también mientras dispara.
 ## Los puntos viven en WeaponData, medidos en el espacio de la empuñadura (z hacia el cañón, y hacia arriba).
 
 const PALM_RIGHT := Vector3(-0.010, 0.074, 0.028)   # centro del puño cerrado, en el espacio de la mano (y dedos, z palma)
@@ -16,6 +17,14 @@ const BLEND := 9.0   # por segundo
 ## Con culata, el torso se perfila (grados): el hombro derecho atrás, la cara al frente. Así la izquierda alcanza la madera.
 const TWIST := {"Spine": -9.0, "Chest": -12.0, "UpperChest": -12.0, "Neck": 14.0, "Head": 17.0}
 const INWARD := 0.10   # el cañón cruza un poco hacia el centro
+## Al subir o bajar el arma, qué parte pone la espalda; el resto lo ponen los hombros. Cuello y cabeza siguen la mirada aparte.
+const LEAN := {"Spine": 0.10, "Chest": 0.12, "UpperChest": 0.13}
+const LEAN_ALL := 0.35
+const LOOK := {"Neck": 0.25, "Head": 0.75}
+const MAX_PITCH := 0.95   # rad
+const MAX_YAW := 0.45     # rad que corrige la muñeca hacia el blanco; más que eso lo gira el cuerpo
+const FACE_REST := 0.17   # rad: al apuntar de frente ya mira por la mira, un poco hacia abajo
+const FOLLOW := 13.0      # qué tan rápido sigue al blanco (resorte sin rebote)
 const POCKET := Vector3(-0.035, -0.015, 0.03)   # hueco del hombro respecto de la articulación: hacia adentro, abajo y adelante
 const ROLL := 0.85   # cuánto gira el brazo hacia el plano en que se dobla el codo
 const MAX_BEND := 1.05   # rad: más que esto no dobla una muñeca
@@ -29,6 +38,10 @@ var _front: Vector3
 var _unit := 1.0
 var _weight := 0.0
 var _reload := 0.0
+var _pitch := Vector2.ZERO   # [ángulo del arma sobre la horizontal, velocidad]
+var _look := Vector2.ZERO    # [lo que suman cuello y cabeza, velocidad]
+var _grip := Vector3.INF     # dónde quedó la empuñadura en el cuadro anterior: desde ahí se mide la altura del blanco
+var _sight := 0.0            # cuánto manda el blanco sobre la dirección del cañón
 var _ids := {}
 
 
@@ -72,6 +85,10 @@ func _process_modification_with_delta(delta: float) -> void:
     if not _holding():
         _weight = 0.0
         _reload = 0.0
+        _pitch = Vector2.ZERO
+        _look = Vector2.ZERO
+        _grip = Vector3.INF
+        _sight = 0.0
         return
     var weapon := combat.weapon
     if weapon == null:
@@ -82,16 +99,23 @@ func _process_modification_with_delta(delta: float) -> void:
     _reload = move_toward(_reload, 1.0 if combat.reloading else 0.0, 5.0 * minf(delta, 0.05))
     var grip := combat.held.get_node("Grip") as Node3D
     var hold := grip.transform   # arma respecto de la mano derecha
-    var hand := _pose("RightHand")
-    hand.basis = hand.basis.orthonormalized()
     if long:
         for bone: String in TWIST:
             var b := _pose(bone).basis.orthonormalized()
             _turn(bone, Basis(_up.normalized(), deg_to_rad(TWIST[bone]) * _weight) * b)
+    _follow_target(minf(delta, 0.05))
+    var hand := _pose("RightHand")
+    hand.basis = hand.basis.orthonormalized()
+    if long:
         hand = _shoulder_hand(hand, hold, weapon)
         _reach("Right", hand, _weight)
+    elif _sight > 0.0:   # el movimiento de pistola apunta unos 12 grados hacia un lado: lo endereza la muñeca
+        var barrel := hand.basis * hold.basis.orthonormalized().z
+        var off := (barrel - _up * barrel.dot(_up)).signed_angle_to(_heading(hand.origin), _up)
+        _turn("RightHand", Basis(_up.normalized(), clampf(off, -MAX_YAW, MAX_YAW) * _sight * _weight) * hand.basis)
     hand = _pose("RightHand")
     var gun := Transform3D(hand.basis.orthonormalized() * hold.basis, hand.origin + hand.basis.orthonormalized() * hold.origin * _unit)
+    _grip = gun.origin
     var has_trigger := weapon.trigger != Vector3.ZERO
     for finger in FINGERS:
         _curl("Right", finger, CURL["trigger" if finger == "Index" and has_trigger else "grip"], _weight)
@@ -112,17 +136,78 @@ func _process_modification_with_delta(delta: float) -> void:
     _thumb(weapon.support_kind, w)
 
 
+## Sube o baja el arma hacia el blanco. Se inclina un poco la espalda y los dos brazos giran juntos desde los hombros, así las manos no se separan; por eso sirve
+## igual al apuntar, al disparar y con el culatazo encima.
+func _follow_target(dt: float) -> void:
+    var combat := _player.combat
+    var at := _target_point()
+    var pitch := 0.0
+    var look := 0.0
+    if at.is_finite():
+        pitch = clampf(_height_angle(at - (_grip if _grip.is_finite() else _pose("RightUpperArm").origin)), -MAX_PITCH, MAX_PITCH)
+        look = clampf(_height_angle(at - _pose("Head").origin) + FACE_REST - pitch * LEAN_ALL, -0.6, 0.75)
+    _pitch = _spring(_pitch, pitch, dt)
+    _look = _spring(_look, look, dt)
+    _sight = move_toward(_sight, 1.0 if combat.aiming and not combat.reloading else 0.0, 6.0 * dt)
+    if is_zero_approx(_pitch.x) and is_zero_approx(_look.x):
+        return
+    var arms := {}
+    for bone: String in ["LeftUpperArm", "RightUpperArm"]:
+        arms[bone] = _pose(bone).basis.orthonormalized()
+    for bone: String in LEAN:
+        _turn(bone, Basis(_right.normalized(), _pitch.x * LEAN[bone] * _weight) * _pose(bone).basis.orthonormalized())
+    for bone: String in LOOK:
+        _turn(bone, Basis(_right.normalized(), _look.x * LOOK[bone] * _weight) * _pose(bone).basis.orthonormalized())
+    # En este esqueleto las clavículas cuelgan del cuello: los brazos se fijan al final, para que la mirada no mueva el arma.
+    for bone: String in arms:
+        _turn(bone, Basis(_right.normalized(), _pitch.x * _weight) * arms[bone])
+
+
+## El blanco en el espacio del esqueleto; infinito si no apunta a nadie.
+func _target_point() -> Vector3:
+    var combat := _player.combat
+    if not combat.aiming or combat.reloading or not is_instance_valid(combat.target):
+        return Vector3.INF
+    return _skeleton.global_transform.affine_inverse() * (combat.target.get_aim_point() as Vector3)
+
+
+## Hacia dónde queda el blanco en el plano, visto desde `from`; al frente si no hay.
+func _heading(from: Vector3) -> Vector3:
+    var at := _target_point()
+    if not at.is_finite():
+        return _front
+    var flat := at - from
+    flat -= _up * flat.dot(_up)
+    return flat.normalized() if flat.length() > 0.2 * _unit and flat.dot(_front) > 0.0 else _front
+
+
+func _height_angle(to: Vector3) -> float:
+    var rise := to.dot(_up)
+    return atan2(rise, (to - _up * rise).length())
+
+
+## Resorte con amortiguación crítica: parte y llega suave, sin pasarse, a cualquier velocidad de cuadros.
+static func _spring(now: Vector2, goal: float, dt: float) -> Vector2:
+    var x := now.x - goal
+    var t := (now.y + FOLLOW * x) * dt
+    var decay := exp(-FOLLOW * dt)
+    return Vector2(goal + (x + t) * decay, (now.y - FOLLOW * t) * decay)
+
+
 ## Muñeca derecha para que la culata caiga en el hombro; al recargar, el arma baja y levanta el cañón.
 func _shoulder_hand(hand: Transform3D, hold: Transform3D, weapon: WeaponData) -> Transform3D:
     var gun := (hand.basis * hold.basis).orthonormalized()
-    var aim := (_front - _right * INWARD + _up * clampf(gun.z.dot(_up), -0.6, 0.6)).normalized()   # del movimiento solo queda la altura
+    var pocket := _pose("RightUpperArm").origin + (-_right * -POCKET.x + _up * POCKET.y + _front * POCKET.z) * _unit
+    var flat := (_front - _right * INWARD).normalized().slerp(_heading(pocket), _sight)
+    var kick := clampf(asin(clampf(gun.z.dot(_up), -1.0, 1.0)) - _pitch.x * _weight, -0.5, 0.5)   # del movimiento queda solo cuánto se levanta
+    var rise := _pitch.x * _weight + kick
+    var aim := flat * cos(rise) + _up * sin(rise)
     var side := _up.cross(aim).normalized()
     gun = Basis(side, aim.cross(side), aim)
     if _reload > 0.0:
         var z := (_front + _up * 0.38 - _right * 0.32).normalized()
         var x := _up.cross(z).normalized()
         gun = gun.slerp(Basis(x, z.cross(x), z), smoothstep(0.0, 1.0, _reload))
-    var pocket := _pose("RightUpperArm").origin + (-_right * -POCKET.x + _up * POCKET.y + _front * POCKET.z) * _unit
     pocket -= _up * 0.10 * _unit * smoothstep(0.0, 1.0, _reload)
     var basis := gun * hold.basis.inverse()
     return Transform3D(basis, pocket - (gun * weapon.butt + basis * hold.origin) * _unit)

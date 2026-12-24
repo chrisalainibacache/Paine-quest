@@ -11,7 +11,17 @@ const OLD_MODEL := "characters/cony/cony.glb"
 const FINGERS := {"Thumb": ["Metacarpal", "Proximal"], "Index": ["Proximal", "Intermediate"], "Middle": ["Proximal", "Intermediate"], "Ring": ["Proximal", "Intermediate"], "Little": ["Proximal", "Intermediate"]}
 const BACK := {"nudillo": -30.0, "media": -12.0, "punta": -12.0}   # lo más hacia atrás que llega cada una
 const SHUT := {"nudillo": 115.0, "media": 118.0, "punta": 92.0}
+const AIM_AT := {"de pie": Vector2(3.0, 1.25), "en alto": Vector2(2.5, 3.0), "tendido cerca": Vector2(1.2, 0.3)}   # [distancia, altura] del blanco
 var _failures := 0
+
+
+## Un blanco de prueba.
+class Mark extends Node3D:
+    func is_alive() -> bool:
+        return true
+
+    func get_aim_point() -> Vector3:
+        return global_position
 
 
 func _init() -> void:
@@ -133,10 +143,13 @@ func _check_weapon(player: Player, skeleton: Skeleton3D, id: String) -> void:
     combat.sync_from_state()
     combat.aiming = true
     combat.held.visible = true
-    for clip: String in ["Pistol_Aim_Neutral", "Pistol_Aim_Up", "Pistol_Aim_Down"]:
-        player.anim.play("cony/" + clip, 0.0)
-        for i in 40:
-            await process_frame
+    var mark := Mark.new()
+    root.add_child(mark)
+    combat.target = mark
+    player.anim.play("cony/Pistol_Aim_Neutral", 0.0)
+    for clip: String in AIM_AT:
+        mark.global_position = player.global_position + player.get_forward() * AIM_AT[clip].x + Vector3.UP * AIM_AT[clip].y
+        await create_timer(0.7).timeout   # lo que tarda en llevar el arma al blanco
         var first: Array = (await _measure(skeleton, combat, weapon))
         _expect(first[0] < 0.045, "%s, %s: la izquierda sujeta el arma (%.1f cm)" % [id, clip, first[0] * 100.0])
         _expect(first[1] < 0.02, "%s, %s: la derecha en la empuñadura (%.1f cm)" % [id, clip, first[1] * 100.0])
@@ -161,6 +174,8 @@ func _check_weapon(player: Player, skeleton: Skeleton3D, id: String) -> void:
         _expect_arms(skeleton, "%s, recarga al %d %%" % [id, roundi(t * 100.0)])
     combat._reload_timer = 0.0
     combat.reloading = false
+    combat.target = null
+    mark.free()
     player.anim.play("cony/Pistol_Aim_Neutral", 0.0)
     if weapon.butt != Vector3.ZERO:   # recarga: sale de la madera, y al terminar vuelve
         combat.reloading = true

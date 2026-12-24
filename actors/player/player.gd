@@ -42,10 +42,6 @@ const TURN_SPEED := 10.0
 const AIM_STICK_TURN_SPEED := 3.5
 ## Al recibir un golpe se gira hacia el atacante rápido, pero no de golpe en un cuadro.
 const HIT_TURN_SPEED := 18.0
-## Apuntar arriba o abajo según la altura del blanco respecto al pecho (m).
-const AIM_UP_HEIGHT := 0.9
-const AIM_DOWN_HEIGHT := -0.6
-const CHEST_HEIGHT := 1.35
 const GRAVITY := 18.0
 const ANIM_BLEND := 0.12
 const MAX_HEALTH := 100
@@ -473,7 +469,7 @@ func _update_animation(speed: float, aiming: bool) -> void:
     if not is_alive() or _action_anim != "":
         return
     if aiming:
-        _play(_aim_clip(), 1.0, 0.12)
+        _play("Pistol_Aim_Neutral", 1.0, 0.12)   # hacia arriba o abajo la lleva weapon_hold.gd
     elif speed < 0.05 or quick_turn.active():
         _play(idle_clip(), 1.0, 0.2 if _current_anim in ["Idle", "Pistol_Idle"] else ANIM_BLEND)
     elif _wants_jog and speed > WALK_SPEED * 0.9:
@@ -481,21 +477,6 @@ func _update_animation(speed: float, aiming: bool) -> void:
     else:
         # La velocidad de la animación sigue a la velocidad real: los pies no patinan.
         _play("Walk", maxf(speed / WALK_NATURAL_SPEED, 0.5))
-
-
-## Pose de apuntar según la altura del blanco: arriba, al frente o abajo (blanco tendido o bajo el pecho).
-func _aim_clip() -> String:
-    var target: Node3D = combat.target
-    if target == null or not is_instance_valid(target):
-        return "Pistol_Aim_Neutral"
-    if target is Infected and (target as Infected).state == Infected.State.LYING:
-        return "Pistol_Aim_Down"
-    var height: float = target.get_aim_point().y - (global_position.y + CHEST_HEIGHT)
-    if height > AIM_UP_HEIGHT:
-        return "Pistol_Aim_Up"
-    if height < AIM_DOWN_HEIGHT:
-        return "Pistol_Aim_Down"
-    return "Pistol_Aim_Neutral"
 
 
 func get_current_animation() -> String:
