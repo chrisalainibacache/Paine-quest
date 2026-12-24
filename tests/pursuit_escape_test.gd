@@ -89,8 +89,8 @@ func _escape(room: String, spawn: String, health: int, cornered := false) -> Dic
     SceneLoader._instance._place_room("res://levels/tracks/%s.tscn" % room, spawn, false)
     for i in 4:
         await physics_frame
-    for enemy in get_nodes_in_group("enemies"):
-        if enemy is Infected:
+    for enemy: Node in body.room().find_children("*", "CharacterBody3D", true, false):
+        if enemy is Infected:   # también los de emboscada, que todavía no están en el grupo: aquí ella no puede disparar
             enemy.free()
     var isabella := body.player()
     var pursuit: Pursuit = current_scene.get_node("Pursuit")
