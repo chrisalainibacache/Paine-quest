@@ -56,8 +56,8 @@ near = np.clip(ease(t, 1.5, 1.95) * (1 - ease(t, 2.5, 3.0)), 0, 1); c, U, N = in
 E.shot(o, o - N0[0], 33, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)}, (), .8, [light((-8.5, 2.4, 2.1), FRI, .8, 3.), pantalla(.14)], to_fov=31, shake=.5, screens=[[0, "Telefono", "recado.png"], [2.25, "Telefono", "llama.png"]], tiene={"Telefono": ("primera", "R")})
 
 # 2. Con el teléfono al oído. Algo suena cerca: primero los ojos, después la cabeza.
-t = E.time(3.6, 7.2); F = len(t); lejos = v(-8.6, 1.55, -3.); g = ease(t, 1.9, 2.6); g2 = ease(t, 1.55, 1.8); e = isa(t, 196, mix(many(lejos, F), many(v(-10.4, .9, .3), F), g), mix(many(lejos, F), many(NIDO, F), g2), max_head=1.0); c, U, N = to_ear(e, "R", fuera=.030)
-E.shot((-10.05, 1.47, -.12), (-9.05, 1.49, 1.06), 40, {"cerca": (e, her_face(t, [(.35, .9, "A ver si suena.")], (1.4, 2.9), fear=.55 * g2, doubt=.3 * (1 - g2)))}, {"Telefono": pose_of(c, U, N)}, (), .9, [LUN, light((-9.9, 1.9, -.3), CAL, .7, 2.6, solo=True)], to_fov=36, screens=OI, tiene={"Telefono": ("cerca", "R")}, pegado=[("cerca", "R")])
+t = E.time(3.6, 7.2); F = len(t); lejos = v(-10.1, 1.6, -3.); g = ease(t, 1.9, 2.6); g2 = ease(t, 1.55, 1.8); e = isa(t, 216, mix(many(lejos, F), many(v(-10.4, 1.05, .3), F), g), mix(many(lejos, F), many(NIDO, F), g2), max_head=.9, start=3.); c, U, N = to_ear(e, "L", fuera=.012)
+E.shot((-10.05, 1.47, -.12), (-9.05, 1.49, 1.06), 40, {"cerca": (e, her_face(t, [(.35, .9, "A ver si suena.")], (1.4, 2.9), fear=.55 * g2, doubt=.3 * (1 - g2)))}, {"Telefono": pose_of(c, U, N)}, (), .9, [LUN, light((-9.9, 1.9, -.3), CAL, .7, 2.6, solo=True)], to_fov=36, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
 E.say(3.9, 5.5, "Isabella: «A ver si suena.»")
 
 # 3. Por sobre su hombro: el abrigo rojo y la luz que late adentro del bolsillo.
