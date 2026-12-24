@@ -26,7 +26,7 @@ E.shot((-5.02, PY + 1.46, -.98), (-6.24, PY + 1.42, .06), 42, {"cerca": (e, her_
 
 # 2. En primera persona. Detrás del teléfono, muy al fondo, hay una brasa.
 t = E.time(3.4, 6.6); F = len(t); vis = unit(-fI * .92 + UP * .30); e = isa(t, C0, start=6.); b = ease(t, 1.9, 2.7); c, U, N = tel(e, many(CI + fI * .54 - UP * .15 + lI * .02, F) + sway(t, .003, 4, .35) - UP * (.045 * b)[:, None], many(vis, F) + sway(t, .010, 8, .3)); o = c[0] + N[0] * .35
-E.shot(o, o - N[0], 29, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)}, (), OSC, VEN + [pantalla(.05)], to_aim=o + unit(CS - UP * .8 - o), to_fov=34, shake=.5, tiene={"Telefono": ("primera", "R")}, screens=[[0, "Telefono", "mira.png"]], luna=.2,
+E.shot(o, o - N[0] * .35 + U[0] * .036, 19, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)}, (), OSC, VEN + [pantalla(.05)], to_aim=o + unit(CS - UP * .8 - o), to_fov=34, shake=.5, tiene={"Telefono": ("primera", "R")}, screens=[[0, "Telefono", "mira.png"]], luna=.2,
        bestia=skull("quieto", [[0, SK, PY, 0, 90]], .4, brasa=[[0, .7]]))
 
 # 3. Mira igual. Primero los ojos.
