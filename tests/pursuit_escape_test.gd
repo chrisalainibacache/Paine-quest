@@ -1,7 +1,8 @@
 extends SceneTree
 ## ¿Se alcanza a arrancar de Skull sin balas? El jugador automático parte en un punto al azar de cada sala, sin disparar y con reacción de
 ## persona (tests/bot/bot_evade.gd), y tiene que llegar a una puerta. Nunca puede quedar arrinconado ni morir partiendo sano.
-## Uso: godot --headless --fixed-fps 60 --path . -s res://tests/pursuit_escape_test.gd [-- partidas vida]   (SEMILLA=n cambia los puntos)
+## Después lo repite partiendo arrinconada, con él encima tapándole todas las salidas: basta con que salga del rincón («rincon»: solo eso).
+## Uso: godot --headless --fixed-fps 60 --path . -s res://tests/pursuit_escape_test.gd [-- partidas vida rincon]   (SEMILLA=n cambia los puntos)
 
 const BODY := preload("res://tests/bot/bot_body.gd")
 const JUDGE := preload("res://tests/bot/bot_judge.gd")
@@ -36,6 +37,16 @@ func _run() -> void:
     body = BODY.new(self, JUDGE.new())
     body.fights = false
     body.assisted = false
+    if args.size() < 3:
+        await _all(games, health, false)
+    if args.size() != 2:
+        await _all(games, health, true)
+    SaveSystem.delete_save()
+    print("RESULTADO: %s (%d fallas)" % ["OK" if failures.is_empty() else "ERROR", failures.size()])
+    quit(0 if failures.is_empty() else 1)
+
+
+func _all(games: int, health: int, cornered: bool) -> void:
     var clean := 0
     var total := 0
     for entry: Array in ENTRIES:
@@ -44,7 +55,7 @@ func _run() -> void:
         var here := 0
         var worst := ""
         for i in games:
-            var result := await _escape(entry[0], entry[1], health)
+            var result := await _escape(entry[0], entry[1], health, cornered)
             total += 1
             hits += result.hits
             here += int(result.out and result.hits == 0)
@@ -53,11 +64,9 @@ func _run() -> void:
             if result.dead:
                 await _restart()
         clean += here
-        _check(worst.is_empty(), "%s %s: sale siempre (%d de %d sin que la toque, %.1f golpes por vez)%s" % [entry[0], entry[1], here, games, float(hits) / games, worst])
-    _check(clean >= total * 0.75, "Tres de cada cuatro veces se arranca sin un rasguño (%d de %d)" % [clean, total])
-    SaveSystem.delete_save()
-    print("RESULTADO: %s (%d fallas)" % ["OK" if failures.is_empty() else "ERROR", failures.size()])
-    quit(0 if failures.is_empty() else 1)
+        _check(worst.is_empty(), "%s %s: %s siempre (%d de %d sin que la toque, %.1f golpes por vez)%s" % [entry[0], entry[1], "arrinconada, se zafa" if cornered else "sale", here, games, float(hits) / games, worst])
+    if not cornered:
+        _check(clean >= total * 0.75, "Tres de cada cuatro veces se arranca sin un rasguño (%d de %d)" % [clean, total])
 
 
 func _restart() -> void:
@@ -71,7 +80,7 @@ func _restart() -> void:
         await physics_frame
 
 
-func _escape(room: String, spawn: String, health: int) -> Dictionary:
+func _escape(room: String, spawn: String, health: int, cornered := false) -> Dictionary:
     for flag in [Pursuit.MODE, Pursuit.WAIT]:
         GameState.flags.erase(flag)
     SceneLoader._instance.busy = false
@@ -99,6 +108,8 @@ func _escape(room: String, spawn: String, health: int) -> Dictionary:
     while EVADE.stalker() == null:
         await body.tick()
     await body.seconds(0.4)
+    if cornered:
+        from = await _corner(isabella)
     var exits: Array[Door] = []
     for door: Door in body.room().find_children("*", "Door", true, false):
         if not door.is_locked() or (door.one_way and door.one_way_origin):
@@ -110,10 +121,16 @@ func _escape(room: String, spawn: String, health: int) -> Dictionary:
         var door := _best(exits)
         if door == null:
             break
+        if OS.has_environment("TRAZA"):
+            var s := EVADE.stalker()
+            print("    %.1f isa %s vida %d -> %s | skull %s %s cede %s" % [(body.frames - start) / 60.0, isabella.global_position.snapped(Vector3.ONE * 0.01), isabella.health, door.name, Stalker.Phase.keys()[s.phase] if s else "no", s.global_position.snapped(Vector3.ONE * 0.01) if s else Vector3.ZERO, s.way_out.goal if s else Vector3.ZERO])
         var arrived := await body.walk_to(body._nav.spots_for(door, isabella.global_position)[0], 1.5)
         if isabella.health < left:
             out.hits += 1
             left = isabella.health
+        if cornered and isabella.is_alive() and body.is_free() and _is_clear(isabella):
+            out.out = true   # salió del rincón: el resto del escape lo mide la otra manera
+            continue
         if arrived or (isabella.interaction.focus is Door and isabella.interaction.focus in exits and body.is_free()):
             var held := true
             for i in 12:   # lo que demora en tocar el botón
@@ -123,6 +140,29 @@ func _escape(room: String, spawn: String, health: int) -> Dictionary:
     body.release_all()
     out.dead = not isabella.is_alive()
     return out
+
+
+func _is_clear(isabella: Player) -> bool:
+    var skull := EVADE.stalker()
+    return skull == null or (skull.global_position.distance_to(isabella.global_position) > 3.0 and skull.way_out.leaves_way(skull.global_position))
+
+
+## Lo peor que puede pasar: ella contra un muro o entre las cosas, y Skull encima cortándole el paso a todas las puertas.
+func _corner(isabella: Player) -> Vector3:
+    var skull := EVADE.stalker()
+    while skull.phase != Stalker.Phase.HUNT:
+        await body.tick()
+    var cells: Array = body._nav._ids.values()
+    cells.shuffle()
+    for id: int in cells:
+        var spot: Vector3 = body._nav._astar.get_point_position(id)
+        isabella.global_position = spot + Vector3.UP * 0.05
+        for at: Vector3 in skull.nav.around(spot, 1.2):
+            if at.distance_to(spot) > 0.95 and skull.nav.clear_line(at, skull.nav.astar.get_point_position(skull.nav.nearest(spot)), false) and not skull.way_out.leaves_way(at):
+                skull.global_position = at
+                skull.face(spot - at)
+                return spot
+    return isabella.global_position
 
 
 ## La salida más conveniente: cerca de ella y sin pasar al lado de él.

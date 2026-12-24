@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Skull, el perseguidor del capítulo 2. Camina detrás de Isabella, lento y sin parar; pega con el gancho, donde hay espacio se detiene,
 ## abre los brazos, grita y se le va encima, y cae de rodillas si recibe mucho daño seguido, pero no muere. De entrar y salir de las salas se encarga
 ## systems/pursuit.gd; de cómo llega, stalker_entrance.gd; de lo que se ve y se oye, stalker_look.gd; de caminar, stalker_walk.gd; de pegar,
-## stalker_attacks.gd; de los cuerpos que engancha, stalker_grab.gd.
+## stalker_attacks.gd; de los cuerpos que engancha, stalker_grab.gd; de no dejarla encerrada, stalker_way_out.gd.
 
 signal fell_to_knees
 signal roared
@@ -18,6 +18,7 @@ const MOVES := preload("res://actors/enemies/stalker/stalker_moves.gd")
 const WALK := preload("res://actors/enemies/stalker/stalker_walk.gd")
 const ATTACKS := preload("res://actors/enemies/stalker/stalker_attacks.gd")
 const ENTRANCE := preload("res://actors/enemies/stalker/stalker_entrance.gd")
+const WAY_OUT := preload("res://actors/enemies/stalker/stalker_way_out.gd")
 const DATA := preload("res://data/enemies/stalker.tres")
 const GRAVITY := 18.0
 const RADIUS := 0.45
@@ -35,6 +36,7 @@ var grab: RefCounted
 var walk: RefCounted
 var attacks: RefCounted
 var entrance: RefCounted
+var way_out: RefCounted
 var phase := Phase.WAIT
 var speed := 0.0
 ## Puede embestir en esta sala (hay largo y ancho).
@@ -84,6 +86,7 @@ func _ready() -> void:
     walk = WALK.new(self)
     attacks = ATTACKS.new(self)
     entrance = ENTRANCE.new(self)
+    way_out = WAY_OUT.new(self)
     floor_max_angle = deg_to_rad(50.0)
     floor_snap_length = 0.35
     _set_solid(false)
@@ -135,6 +138,7 @@ func take_hit(damage: int, from: Vector3, point: Vector3, _stagger: float, _pell
 func kneel() -> void:
     _hurt = 0.0
     _enter(Phase.KNEEL)
+    way_out.plan()
     look.play("enganchar", 2.2, 0.15, 0.0)
     look.pose.mouth = 1.0
     Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 2.0, 0.04, 0.85)
@@ -282,7 +286,10 @@ func _tick_hunt(delta: float) -> void:
 
 
 func _tick_recover(delta: float) -> void:
-    walk.settle(delta)
+    if phase_time > 0.45:
+        way_out.step(delta)
+    else:
+        walk.settle(delta)
     if phase_time > 0.75:
         walk.turn_to(player.global_position - global_position, data.turn_standing * 0.45, delta)
         look.play("quieto", 1.4, 0.35)

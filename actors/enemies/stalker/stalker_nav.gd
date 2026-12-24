@@ -27,6 +27,9 @@ var astar := AStar3D.new()
 var _columns: Dictionary = {}
 ## Altura libre sobre cada punto (para agacharse bajo el altillo).
 var _headroom: Dictionary = {}
+## Punto del mapa frente a cada puerta.
+var exits: Array[int] = []
+var _doors: Array[Vector3] = []
 var _open: Array[Vector3] = []
 var _space: PhysicsDirectSpaceState3D
 var _probe := PhysicsShapeQueryParameters3D.new()
@@ -68,6 +71,7 @@ func _start(room: Node3D) -> void:
         _lenses.append(camera.global_position)
     for marker: Node3D in room.get_node("Spawns").get_children():
         _visit(marker.global_position)
+        _doors.append(marker.global_position)
 
 
 ## Avanza el cálculo dentro del presupuesto. `all`: de una vez (pruebas).
@@ -91,6 +95,8 @@ func build(all := false) -> void:
                 _visit(at + Vector3(d.x * CELL, 0.0, d.y * CELL))
         else:
             if _next >= _ids.size():
+                for door in _doors:
+                    exits.append(nearest(door))
                 ready = true
                 _space = null
                 return
@@ -237,6 +243,24 @@ func free_run(from: Vector3, direction: Vector3, limit: float) -> float:
             return gone
         y = astar.get_point_position(id).y
     return limit
+
+
+## Puntos del mismo nivel a menos de `radius` metros.
+func ids_around(at: Vector3, radius: float) -> Array:
+    var out := []
+    var cell := _cell(at)
+    var ring := ceili(radius / CELL) + 1
+    for dx in range(-ring, ring + 1):
+        for dz in range(-ring, ring + 1):
+            for id: int in _columns.get(cell + Vector2i(dx, dz), []):
+                var p := astar.get_point_position(id)
+                if absf(p.y - at.y) < 0.9 and Vector2(p.x - at.x, p.z - at.z).length() < radius:
+                    out.append(id)
+    return out
+
+
+func around(at: Vector3, radius: float) -> Array:
+    return ids_around(at, radius).map(func(id: int) -> Vector3: return astar.get_point_position(id))
 
 
 func headroom(at: Vector3) -> float:

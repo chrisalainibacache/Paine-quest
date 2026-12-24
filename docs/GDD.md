@@ -881,7 +881,8 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
   porque no se cansa y entra detrás: ella trota a 3,8, así que lo que la mata es quedarse encerrada o parada.
 - **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
 - **La embestida** (convoy y galpón): abre los brazos y grita 2 s antes, y se tira a 3,5 m/s, derecho; si se estrella queda aturdido 2,8 s. Es lo que avisa la libreta de Jorge.
-- **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Que por eso nunca quede encerrada lo prueba `tests/pursuit_escape_test.gd`.
+- **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Para que nunca quede encerrada, después de pegarle (y al caer de rodillas) **retrocede**
+  de frente a ella hasta donde le deja libre el camino a una puerta (`stalker_way_out.gd`). `tests/pursuit_escape_test.gd` lo prueba partiendo arrinconada en las cinco salas.
 - **No muere.** Un escopetazo a menos de cinco metros, o varios tiros seguidos de pistola, lo dejan de rodillas 5,5 s. Al pararse no vuelve a caer durante 4 s.
 - **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia. Cae hacia donde haya piso libre y Leo se aparta.
 - **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.

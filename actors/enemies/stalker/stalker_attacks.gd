@@ -4,6 +4,9 @@ extends RefCounted
 
 const MOVES := preload("res://actors/enemies/stalker/stalker_moves.gd")
 
+## Desde aquí ya no avanza al pegar: se le metería encima.
+const TOUCH := 1.05
+
 ## Segundos para poder embestir de nuevo.
 var charge_wait := 0.0
 var _stalker: Stalker
@@ -63,7 +66,7 @@ func tick_strike(delta: float) -> void:
     var to := _stalker.player.global_position - _stalker.global_position
     if _stalker.phase_time < data.strike_windup:
         _stalker.walk.turn_to(to, 70.0, delta)
-        _stalker.speed = move_toward(_stalker.speed, 0.6, 3.4 * delta)
+        _stalker.speed = move_toward(_stalker.speed, 0.6 if Vector2(to.x, to.z).length() > TOUCH else 0.0, 3.4 * delta)
         _stalker.walk.slide(delta)
         return
     _stalker.speed = move_toward(_stalker.speed, 0.0, 10.0 * delta)
@@ -120,7 +123,10 @@ func tick_charge(delta: float) -> void:
 ## De rodillas o aturdido: baja, se queda resollando y se para. Verdadero cuando ya está de pie.
 func tick_down(delta: float, seconds: float) -> bool:
     var look := _stalker.look
-    _stalker.walk.settle(delta)
+    if _stalker.phase_time < 1.6:
+        _stalker.way_out.step(delta)   # el escopetazo lo manda hacia atrás antes de hincarse
+    else:
+        _stalker.walk.settle(delta)
     var at: float = look.clip_time()
     if _stalker.phase_time < seconds:
         if at >= 1.45:

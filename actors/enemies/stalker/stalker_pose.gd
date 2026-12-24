@@ -18,7 +18,7 @@ var stoop := 0.0
 var gaze := Vector3.INF
 ## 0..1
 var mouth := 0.0
-## Metros por segundo que lleva con un clip de parado (el golpe): las piernas caminan a ese ritmo.
+## Metros por segundo que lleva con un clip de parado (el golpe): las piernas caminan a ese ritmo. Negativo: retrocede.
 var stride := 0.0
 var _tracks := {}   # hueso -> [giro caminando, giro corriendo]
 var _hips := [-1, -1]   # pistas de posición de la cadera
@@ -90,7 +90,7 @@ func _step_along(skeleton: Skeleton3D, delta: float) -> void:
         _phase = _anim.current_animation_position / _anim.current_animation_length
         _walking = 1.0
         return
-    _walking = move_toward(_walking, clampf(stride / 0.5, 0.0, 1.0), delta * 5.0)
+    _walking = move_toward(_walking, clampf(absf(stride) / 0.5, 0.0, 1.0), delta * 5.0)
     if _walking <= 0.0:
         return
     var run := smoothstep(2.3, 2.7, stride)
