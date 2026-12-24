@@ -162,6 +162,7 @@ func _scene() -> void:
         Sfx.play("heavy_step", spot + Vector3.UP * 4.0, 3.0, 0.03, 0.72)
         Sfx.play("impact_metal", spot + Vector3.UP * 4.0, -4.0, 0.03, 0.5)
         await get_tree().create_timer(0.42).timeout
+    await get_tree().physics_frame   # el fondo pintado cambia en _process: si la cámara cambia después, sale un cuadro cruzado
     skull.process_mode = Node.PROCESS_MODE_ALWAYS
     skull.fall_in(spot)
     var lens := _build_lens(spot)
@@ -205,7 +206,7 @@ func _build_lens(spot: Vector3) -> Camera3D:
 func _aim_lens(lens: Camera3D, spot: Vector3, since: float) -> void:
     var near := smoothstep(0.0, GIVE_BACK - 0.5, since)
     var up := smoothstep(0.45, 1.35, since)
-    var shake := 0.07 * exp(-since * 5.0) + 0.012 * smoothstep(1.1, 1.25, since)
+    var shake := 0.07 * exp(-since * 5.0) * float(since >= 0.0) + 0.012 * smoothstep(1.1, 1.25, since)
     var jitter := Vector3(0.0, sin(since * 71.0), sin(since * 57.0 + 1.0)) * shake
     lens.look_at_from_position(spot + _facing_her() * LENS_FROM.lerp(LENS_TO, near) + jitter, spot + LOW.lerp(HIGH, up) + jitter * 0.5)
 
