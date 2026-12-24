@@ -10,7 +10,7 @@ run -s res://tools/record_live_scene.gd -- "$1" "$work/i" 0 "$4" > "$work/log_1"
 run -s res://tools/record_live_scene.gd -- "$1" "$work/i" "$4" "$5" > "$work/log_2" 2>&1 &
 wait
 grep -h -A3 "SCRIPT ERROR" "$work"/log_*
-a=$(grep -oP '^INICIO \K\d+' "$work/log_a"); n=$(ls "$work/i" | wc -l)
+rm -f "$work/i/$(printf %05d $(python3 -c "print(round($5*30))")).jpg"; a=$(grep -oP '^INICIO \K\d+' "$work/log_a"); n=$(ls "$work/i" | wc -l)
 s=$(python3 -c "print($a/30)"); d=$(python3 -c "print($n/30)"); o=$(python3 -c "print($n/30-0.35)")
 ffmpeg -y -loglevel error -framerate 30 -pattern_type glob -i "$work/i/*.jpg" -ss "$s" -i "$work/a.wav" -t "$d" \
     -vf "fade=in:st=0:d=0.3,fade=out:st=$o:d=0.35,scale=out_range=tv:in_range=pc,format=yuv420p" -af "afade=in:d=0.1,afade=out:st=$o:d=0.35" \

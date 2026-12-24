@@ -21,6 +21,7 @@ P
 xargs -P 4 -L1 bash -c 'run -s res://tools/capture_reel.gd -- '"$1"' "$work/i" tramo $0 $1 > "$work/log_$0" 2>&1' < "$work/tramos"
 size=320x144 run --write-movie "$work/a.png" -s res://tools/capture_reel.gd -- "$1" "$work/i" sonido > "$work/log_a" 2>&1; rm -f "$work"/a*.png
 grep -h -A3 "SCRIPT ERROR" "$work"/log_*
+fin=$(python3 -c "import json; print('%05d' % round(json.load(open('data/live/$1/escena.json'))['length'] * 30))"); rm -f "$work/i/$fin.jpg"   # ese cuadro ya es el juego de vuelta
 a=$(grep -oP '^INICIO \K\d+' "$work/log_a"); n=$(ls "$work/i" | wc -l)
 s=$(python3 -c "print($a/30)"); d=$(python3 -c "print($n/30)"); o=$(python3 -c "print($n/30-0.35)")
 ffmpeg -y -loglevel error -framerate 30 -pattern_type glob -i "$work/i/*.jpg" -ss "$s" -i "$work/a.wav" -t "$d" \
