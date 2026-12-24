@@ -2855,6 +2855,10 @@ rotation = Vector3(0, 0.15, 0)
 position = Vector3(-4.4, 0, 2.3)
 rotation = Vector3(0, -0.1, 0)
 
+[node name="SetCrate5" parent="Props" instance=ExtResource("44_crate")]
+position = Vector3(-8.3, 0, -2.5)
+rotation = Vector3(0, 0.06, 0)
+
 [node name="StalkerRoom" type="Node3D" parent="."]
 script = ExtResource("45_stalker_room")
 body = ExtResource("46_maquinista")

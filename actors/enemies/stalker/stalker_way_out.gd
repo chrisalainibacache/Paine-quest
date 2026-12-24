@@ -4,17 +4,26 @@ extends RefCounted
 
 ## Lo que ocupan los dos cuerpos, con un poco de aire.
 const BLOCKS := 0.98
-## Hasta dónde se corre, a qué paso y cuántos lugares prueba.
-const REACH := 2.8
+## Lo que tiene que dejarle si puede: por una rendija justa ella se queda empujando contra el muro.
+const COMFORT := 1.3
+## Hasta dónde se corre, a qué paso y cuántos lugares prueba: todos los de al lado y después uno cada medio metro. En un pasillo angosto
+## (el que deja el vagón caído en el galpón) tiene que salir entero de él, y eso queda lejos.
+const REACH := 3.6
 const PACE := 1.05
-const TRIES := 48
+const TRIES := 28
+const SPARSE := 0.5
+## Cuántas veces elige otro lugar si topa.
+const RETRIES := 4
 ## Hasta dónde se busca su primer paso, y lo que ocupa ella.
 const NEAR_HER := 0.9
-const HER_RADIUS := 0.29
+## Un poco menos que su cápsula (0,28): si la prueba parte tocando el muro donde ella está apoyada, Godot no cuenta ese muro.
+const HER_RADIUS := 0.25
 ## Más cerca que esto, los cuerpos se están tocando (0,62 + 0,28 y un poco).
 const TOUCHING := 0.97
 
 var goal := Vector3.INF
+## Los que eligió y no pudo alcanzar en este retroceso: chocó con ella o con algo.
+var _blocked: Array[Vector3] = []
 var _s: Stalker
 
 
@@ -24,40 +33,60 @@ func _init(stalker: Stalker) -> void:
 
 ## Elige a dónde correrse. Si ella ya tiene por dónde salir, no se mueve.
 func plan() -> void:
+    _blocked.clear()
+    _choose()
+
+
+func _choose() -> void:
     goal = Vector3.INF
     if not _s.nav.ready:
         return
-    var at := _s.global_position
     var starts := first_steps()
     var doors := open_doors()
-    if leaves_way(at, starts, doors):
-        return
+    goal = _spot_for(COMFORT, starts, doors)
+    if not goal.is_finite() and not leaves_way(_s.global_position, starts, doors, COMFORT):
+        goal = _spot_for(BLOCKS, starts, doors)
+
+
+## El lugar más cercano desde donde le deja ese espacio; INF si ya se lo deja, o si no hay ninguno.
+func _spot_for(room: float, starts: Array, doors: Array) -> Vector3:
+    var at := _s.global_position
+    if leaves_way(at, starts, doors, room):
+        return Vector3.INF
     var spots: Array[Vector3] = []
     for spot: Vector3 in _s.nav.around(at, REACH):
+        if _blocked.any(func(b: Vector3) -> bool: return b.distance_to(spot) < SPARSE):
+            continue
         if spot.distance_to(_s.player.global_position) > BLOCKS and _s.nav.clear_line(at, spot, false):
             spots.append(spot)
     spots.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(at) < b.distance_squared_to(at))
-    for i in mini(spots.size(), TRIES):
-        if leaves_way(spots[i], starts, doors):
-            goal = spots[i]
-            return
+    for i in spots.size():
+        if (i < TRIES or _on_sparse_grid(spots[i])) and leaves_way(spots[i], starts, doors, room):
+            return spots[i]
+    return Vector3.INF
+
+
+func _on_sparse_grid(spot: Vector3) -> bool:
+    return fposmod(spot.x, SPARSE) < SPARSE * 0.5 and fposmod(spot.z, SPARSE) < SPARSE * 0.5
 
 
 ## Con él parado en `spot`, ¿llega Isabella caminando a alguna puerta?
-func leaves_way(spot: Vector3, starts: Array = first_steps(), doors: Array = open_doors()) -> bool:
+func leaves_way(spot: Vector3, starts: Array = first_steps(), doors: Array = open_doors(), room := BLOCKS) -> bool:
     var map: AStar3D = _s.nav.astar
     var her := _s.player.global_position
-    var shut: Array = _s.nav.ids_around(spot, BLOCKS)
+    var shut: Array = _s.nav.ids_around(spot, room)
     for id: int in shut:
         map.set_point_disabled(id, true)
-    var out := false
+    # Un solo punto de partida unido a todos sus primeros pasos: así cada puerta se busca una vez y no una por paso.
+    var foot := map.get_available_point_id()
+    map.add_point(foot, her)
     for start: int in starts:
-        if map.is_point_disabled(start) or not _passes(her, map.get_point_position(start), spot):
-            continue
-        for exit: int in doors:
-            out = out or (not map.is_point_disabled(exit) and not map.get_id_path(start, exit).is_empty())
-        if out:
-            break
+        if not map.is_point_disabled(start) and _passes(her, map.get_point_position(start), spot):
+            map.connect_points(foot, start, false)
+    var out := false
+    for exit: int in doors:
+        out = out or (not map.is_point_disabled(exit) and not map.get_id_path(foot, exit).is_empty())
+    map.remove_point(foot)
     for id: int in shut:
         map.set_point_disabled(id, false)
     return out
@@ -114,5 +143,8 @@ func step(delta: float) -> void:
     var before := _s.global_position
     _s.move_and_slide()
     if _s.global_position.distance_to(before) < PACE * delta * 0.15:
-        goal = Vector3.INF   # topó con algo: hasta ahí no más
+        _blocked.append(goal)   # topó con algo: prueba hacia otro lado
+        goal = Vector3.INF
+        if _blocked.size() <= RETRIES:
+            _choose()
     _s.look.pose.stride = -PACE if way.dot(_s.facing()) < 0.0 else PACE
