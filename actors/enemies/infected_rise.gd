@@ -18,6 +18,7 @@ var delay := 1.0
 var _body: Node3D
 var _skeleton: Skeleton3D
 var _hips := -1
+var _chest := -1
 var _base := Quaternion.IDENTITY
 var _anim: AnimationPlayer
 var _time := 0.0
@@ -31,6 +32,7 @@ func setup(body: Node3D, skeleton: Skeleton3D) -> void:
     _skeleton = skeleton
     if skeleton != null:
         _hips = skeleton.find_bone("Hips")
+        _chest = skeleton.find_bone("Chest")
     set_physics_process(false)
 
 
@@ -75,6 +77,13 @@ func can_knock_down() -> bool:
     if not _rising:
         return true
     return _time - delay < _anim.get_animation(ANIM).length / RISE_SPEED * KNOCK_WINDOW
+
+
+## A qué altura del suelo va el pecho mientras se levanta; de pie si el modelo no trae ese hueso.
+func chest_height(standing: float) -> float:
+    if _chest < 0:
+        return standing
+    return (_skeleton.global_transform * _skeleton.get_bone_global_pose(_chest)).origin.y - _body.global_position.y
 
 
 ## Duración total de la levantada actual (tirado + clip lento).

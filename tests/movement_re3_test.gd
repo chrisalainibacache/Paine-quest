@@ -168,6 +168,43 @@ func _aim_poses(room: Room) -> void:
             await _aim_at(room, "%s, %s" % [weapon, place[0]], place[1], place[2], place[3])
     GameState.equip(load("res://data/items/pistol.tres"))
     player.combat.sync_from_state()
+    await _aim_at_rising(room)
+
+
+## Mientras se levanta, el arma sube con él: ni al aire por encima del que sigue tirado, ni al suelo cuando ya está de pie.
+func _aim_at_rising(room: Room) -> void:
+    _release_all()
+    player.global_position = Vector3(-4.0, 0.05, 2.5)
+    player.reset_motion()
+    player.model.rotation.y = PI / 2.0
+    var infected: Infected = (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate()
+    infected.start_state = "lying"
+    room.add_child(infected)
+    infected.global_position = player.global_position + Vector3(3.0, 0.0, 0.0)
+    await _frames(2)
+    infected._enter(Infected.State.RISING)
+    var body := infected.model.find_child("GeneralSkeleton", true, false) as Skeleton3D
+    var chest := body.find_bone("Chest")
+    Input.action_press(&"aim")
+    var low := INF
+    var worst := 0.0
+    var last := infected.get_aim_point().y
+    var jump := 0.0
+    var until := Time.get_ticks_msec() + 9000
+    while infected.state == Infected.State.RISING and Time.get_ticks_msec() < until:
+        await physics_frame
+        var at := infected.get_aim_point().y
+        low = minf(low, at - infected.global_position.y)
+        worst = maxf(worst, absf(at - (body.global_transform * body.get_bone_global_pose(chest)).origin.y))
+        jump = maxf(jump, absf(at - last))
+        last = at
+    _check(infected.state == Infected.State.CHASE, "M6: el tendido se levanta")
+    _check(low < 0.45, "M6: mientras sigue tirado le apunta al suelo (lo más bajo, %.2f m)" % low)
+    _check(worst < 0.3, "M6: al levantarse le apunta al cuerpo (se aparta %.2f m del pecho)" % worst)
+    _check(jump < 0.2, "M6: el blanco sube de a poco (salto de %.2f m)" % jump)
+    Input.action_release(&"aim")
+    infected.free()
+    await _seconds(0.3)
 
 
 func _aim_at(room: Room, label: String, distance: float, height: float, lying: bool) -> void:
