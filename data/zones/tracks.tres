@@ -453,7 +453,7 @@ rooms = Array[Dictionary]([{
 "one_way": false,
 "target": "switch_house"
 }]),
-"grid_position": Vector2i(0, 0),
+"grid_position": Vector2i(1, 2),
 "id": "vagon_reventado",
 "map_doors": [{
 "dir": Vector2(0, 1),
