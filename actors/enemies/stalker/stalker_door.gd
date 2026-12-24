@@ -8,6 +8,8 @@ const OPEN_TIME := 0.16
 const CLOSE_AFTER := 2.6
 ## Hasta dónde se busca el muro detrás del punto de llegada.
 const WALL_SEARCH := 1.6
+## Lo que sobresalen del muro los barrotes de un portón dibujado.
+const BARS := 0.12
 
 ## Hacia adentro de la sala (local -Z del marcador de llegada).
 var inward := Vector3.FORWARD
@@ -21,8 +23,9 @@ var _next_step := 0.0
 var _side := 1.0
 
 
-## Se ubica en el muro que hay detrás del marcador por el que llegó Isabella.
-static func at_marker(room: Node3D, marker: Transform3D) -> Node3D:
+## Se ubica en el muro que hay detrás del marcador por el que llegó Isabella. Con `size`, tapa un portón de ese tamaño que está dibujado en el
+## fondo (la reja del patio): el hueco y la hoja van delante de sus barrotes, y el fondo toma el color del humo (`haze`).
+static func at_marker(room: Node3D, marker: Transform3D, size := Vector2.ZERO, haze := Color.BLACK) -> Node3D:
     var door: Node3D = load("res://actors/enemies/stalker/stalker_door.gd").new()
     room.get_node("Interactables").add_child(door)
     var into := -marker.basis.z
@@ -33,9 +36,16 @@ static func at_marker(room: Node3D, marker: Transform3D) -> Node3D:
     var hit := room.get_world_3d().direct_space_state.intersect_ray(query)
     var wall: Vector3 = marker.origin - into * 0.9 if hit.is_empty() else (hit.position as Vector3) - Vector3.UP * 1.0
     door.inward = into
-    wall = door._match_panel(room, marker.origin, wall)
+    if size == Vector2.ZERO:
+        wall = door._match_panel(room, marker.origin, wall)
+    else:
+        door._size = size
+        wall += into * BARS
     door.global_transform = Transform3D(Basis(Vector3.UP.cross(into), Vector3.UP, into), Vector3(wall.x, marker.origin.y - 0.05, wall.z))
-    door._build()
+    if size == Vector2.ZERO:
+        door._build()
+    else:
+        door._build(haze)
     return door
 
 
@@ -56,12 +66,12 @@ func _match_panel(room: Node3D, from: Vector3, wall: Vector3) -> Vector3:
     return wall
 
 
-func _build() -> void:
+func _build(depth := Color(0.012, 0.01, 0.009)) -> void:
     var dark := StandardMaterial3D.new()
     dark.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    dark.albedo_color = Color(0.012, 0.01, 0.009)
+    dark.albedo_color = depth
     var metal := StandardMaterial3D.new()
-    metal.albedo_color = Color(0.2, 0.17, 0.15)
+    metal.albedo_color = Color(0.2, 0.17, 0.15).lerp(depth, 0.0 if _size == DEFAULT_SIZE else 0.5)
     metal.metallic = 0.4
     metal.roughness = 0.75
     _gap = _panel(Vector3(_size.x, _size.y, 0.02), dark)

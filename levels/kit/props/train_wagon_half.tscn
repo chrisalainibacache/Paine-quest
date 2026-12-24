@@ -222,8 +222,8 @@ surface = ExtResource("2_rust")
 [node name="Bogie0" type="StaticBody3D" parent="."]
 position = Vector3(-1.55, 0.38, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(2.6, 0.62, 2.6)
-surface = ExtResource("3_metal")
+size = Vector3(2.6, 0.5, 2.4)
+surface = ExtResource("2_rust")
 
 [node name="Wheel0_0_0" type="MeshInstance3D" parent="."]
 position = Vector3(-2.35, 0.4, -1.25)
@@ -252,8 +252,8 @@ material_override = ExtResource("3_metal")
 [node name="Bogie1" type="StaticBody3D" parent="."]
 position = Vector3(1.55, 0.38, 0)
 script = ExtResource("1_kit_block")
-size = Vector3(2.6, 0.62, 2.6)
-surface = ExtResource("3_metal")
+size = Vector3(2.6, 0.5, 2.4)
+surface = ExtResource("2_rust")
 
 [node name="Wheel1_0_0" type="MeshInstance3D" parent="."]
 position = Vector3(0.75, 0.4, -1.25)

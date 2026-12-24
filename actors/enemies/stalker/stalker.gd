@@ -3,7 +3,8 @@ extends CharacterBody3D
 ## Skull, el perseguidor del capítulo 2. Camina detrás de Isabella, lento y sin parar; pega con el gancho, donde hay espacio se detiene,
 ## abre los brazos, grita y se le va encima, y cae de rodillas si recibe mucho daño seguido, pero no muere. De entrar y salir de las salas se encarga
 ## systems/pursuit.gd; de cómo llega, stalker_entrance.gd; de lo que se ve y se oye, stalker_look.gd; de caminar, stalker_walk.gd; de pegar,
-## stalker_attacks.gd; de los cuerpos que engancha, stalker_grab.gd; de no dejarla encerrada, stalker_way_out.gd.
+## stalker_attacks.gd; de los cuerpos que engancha, stalker_grab.gd; de no dejarla encerrada, stalker_way_out.gd; de no
+## taparla en pantalla, stalker_lens.gd.
 
 signal fell_to_knees
 signal roared
@@ -19,6 +20,7 @@ const WALK := preload("res://actors/enemies/stalker/stalker_walk.gd")
 const ATTACKS := preload("res://actors/enemies/stalker/stalker_attacks.gd")
 const ENTRANCE := preload("res://actors/enemies/stalker/stalker_entrance.gd")
 const WAY_OUT := preload("res://actors/enemies/stalker/stalker_way_out.gd")
+const LENS := preload("res://actors/enemies/stalker/stalker_lens.gd")
 const DATA := preload("res://data/enemies/stalker.tres")
 const GRAVITY := 18.0
 const RADIUS := 0.45
@@ -37,6 +39,7 @@ var walk: RefCounted
 var attacks: RefCounted
 var entrance: RefCounted
 var way_out: RefCounted
+var lens: RefCounted
 var phase := Phase.WAIT
 var speed := 0.0
 ## Puede embestir en esta sala (hay largo y ancho).
@@ -87,6 +90,7 @@ func _ready() -> void:
     attacks = ATTACKS.new(self)
     entrance = ENTRANCE.new(self)
     way_out = WAY_OUT.new(self)
+    lens = LENS.new(self)
     floor_max_angle = deg_to_rad(50.0)
     floor_snap_length = 0.35
     _set_solid(false)
@@ -223,8 +227,11 @@ func _set_solid(on: bool) -> void:
 
 func _physics_process(delta: float) -> void:
     if phase in [Phase.WAIT, Phase.SCENE] or player == null:
+        lens.back()
         return
     phase_time += delta
+    if phase != Phase.GRAB:
+        lens.tick(delta)
     grace = maxf(grace - delta, 0.0)
     _immune = maxf(_immune - delta, 0.0)
     cooldown = maxf(cooldown - delta, 0.0)
@@ -262,6 +269,7 @@ func _tick_roar(delta: float) -> void:
         walk.turn_to(player.global_position - global_position, data.turn_standing * 0.5, delta)
     walk.settle(delta)
     if look.roar_over():
+        attacks.charge_wait = maxf(attacks.charge_wait, data.charge_cooldown * 0.4)   # recién gritó: no vuelve a gritar pegado para embestir
         roared.emit()
         if phase == Phase.ROAR:
             _enter(Phase.HUNT)

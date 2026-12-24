@@ -62,11 +62,11 @@ k.block("ShedChain", _lock, (3.0, 1.12, 3.27), (0.62, 0.05, 0.04), "rust", solid
 k.block("ShedLock", _lock, (3.0, 1.0, 3.25), (0.14, 0.18, 0.07), "metal", solid=False)
 k.pickup("Grenades", (0.5, 0.0, 3.0), "ammo_shells", 4, rot=(0, 0.3, 0))
 k.pickup("Sushi", (11.2, 0.0, 2.9), "sushi", rot=(0, 2.0, 0))
-# Aparición de Skull (levels/kit/stalker_arrival.gd): con la llave del galpón en la mano, un ferroviario llega corriendo desde el este, se cae y
-# detrás viene Skull caminando entre el humo. Lo muestra de frente la cámara que mira al este.
+# Aparición de Skull (levels/kit/stalker_arrival.gd): con la llave del galpón en la mano, un ferroviario llega corriendo por la reja del este, se
+# cae y detrás sale Skull caminando. La reja se tranca al cerrarse (por eso después no abre). Lo muestra de frente la cámara que mira al este.
 k.s.node("StalkerArrival", "Node3D", "Interactables", script=k.s.res("res://levels/kit/stalker_arrival.gd", "Script"),
          requires_flag='"puzzle:cap2_tool_case:container_searched"', keep_infected='"Lying"', seen_from_x="-3.6",
-         points="PackedVector3Array(12.2, 0.05, 1.6, 9.6, 0.05, 1.2)", skull_from=v3((12.7, 0.05, 1.5)), skull_mark=v3((10.3, 0.05, 1.0)),
+         points="PackedVector3Array(13.5, 0.05, 1.6, 9.5, 0.05, 1.2)", gate_spawn='"from_underpass"', skull_from=v3((13.9, 0.05, 1.5)), skull_mark=v3((10.3, 0.05, 1.0)),
          front_camera='"Cam4"', lines='PackedStringArray("¡Corra, señorita! ¡A ese no lo para nadie!")',
          after_lines='PackedStringArray("Leo: ¡Al galpón, Isabella! ¡Corre!")')
 # Infectados.

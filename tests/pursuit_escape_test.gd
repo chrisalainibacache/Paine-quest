@@ -179,7 +179,12 @@ func _best(exits: Array[Door]) -> Door:
         var points := body._nav.path(body.player().global_position, spots[0])
         var sum := 0.0
         for i in range(1, points.size()):
-            sum += points[i - 1].distance_to(points[i]) * (4.0 if points[i].distance_to(him) < 2.4 else 1.0)
+            var near := points[i].distance_to(him)
+            sum += points[i - 1].distance_to(points[i]) * (4.0 if near < 2.4 else 1.0)
+            if near < 0.95:
+                sum += 20.0   # por ahí no se pasa: está él, y su cuerpo choca
+        if spots[0].distance_to(him) < 1.3:
+            sum += 20.0   # está parado en esa puerta
         if sum < cost:
             cost = sum
             best = door

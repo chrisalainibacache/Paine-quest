@@ -27,9 +27,6 @@ var astar := AStar3D.new()
 var _columns: Dictionary = {}
 ## Altura libre sobre cada punto (para agacharse bajo el altillo).
 var _headroom: Dictionary = {}
-## Punto del mapa frente a cada puerta.
-var exits: Array[int] = []
-var _doors: Array[Vector3] = []
 var _open: Array[Vector3] = []
 var _space: PhysicsDirectSpaceState3D
 var _probe := PhysicsShapeQueryParameters3D.new()
@@ -71,7 +68,6 @@ func _start(room: Node3D) -> void:
         _lenses.append(camera.global_position)
     for marker: Node3D in room.get_node("Spawns").get_children():
         _visit(marker.global_position)
-        _doors.append(marker.global_position)
 
 
 ## Avanza el cálculo dentro del presupuesto. `all`: de una vez (pruebas).
@@ -95,8 +91,6 @@ func build(all := false) -> void:
                 _visit(at + Vector3(d.x * CELL, 0.0, d.y * CELL))
         else:
             if _next >= _ids.size():
-                for door in _doors:
-                    exits.append(nearest(door))
                 ready = true
                 _space = null
                 return

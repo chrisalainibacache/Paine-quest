@@ -1,11 +1,12 @@
 extends Node3D
 ## Skull aparece por primera vez en el patio (costado del convoy). Un ferroviario llega corriendo, se da vuelta a mirar y se cae; detrás, de
-## entre el humo, viene Skull caminando sin apuro. Se planta sobre él, abre los brazos y le grita a Isabella. Esos segundos los muestra la cámara
+## lo oscuro de la misma reja, sale Skull caminando sin apuro. Se planta sobre él, abre los brazos y le grita a Isabella. Esos segundos los muestra la cámara
 ## del otro lado y ella no se puede mover; después recupera el control mientras él engancha al hombre y se lo lleva: ese rato es su ventaja
 ## para llegar al galpón. Parte solo si ya tiene la llave.
 
 const LOOK := preload("res://levels/kit/civilian_look.gd")
 const PUSH := preload("res://levels/kit/camera_push.gd")
+const DOOR := preload("res://actors/enemies/stalker/stalker_door.gd")
 const RUN_SPEED := 3.1
 const LOOK_BACK := 0.4
 ## Segundos que Skull viene atrás del hombre.
@@ -22,6 +23,10 @@ const FALL_BACK := 1.1
 ## De dónde sale Skull y dónde se planta.
 @export var skull_from := Vector3.ZERO
 @export var skull_mark := Vector3.ZERO
+## Reja por la que salen los dos (nombre del marcador de llegada) y su tamaño: queda abierta mientras dura la escena y se tranca al cerrarse.
+@export var gate_spawn := ""
+@export var gate_size := Vector2(2.2, 2.6)
+@export var gate_haze := Color(0.21, 0.045, 0.045)
 ## Cámara de la sala que los muestra de frente.
 @export var front_camera := ""
 @export var drag_meters := 2.2
@@ -43,6 +48,7 @@ var _before: Camera3D
 var _front: Camera3D
 var _close := 1.0
 var _walking := false
+var _gate: Node3D
 
 
 func _init() -> void:
@@ -106,6 +112,9 @@ func _wait() -> void:
     _go(Step.RUN)
     _clock = 0.0
     _take_control()
+    # El corte de cámara tapa el cambio de la reja dibujada por esta: nadie la ve abrirse sola.
+    _gate = DOOR.at_marker(SceneLoader._instance.room, (SceneLoader._instance.room.get_node("Spawns/" + gate_spawn) as Node3D).global_transform, gate_size, gate_haze)
+    _gate.swing(true, 0.0)
     _man.position = points[0]
     _man.visible = true
     _anim.play("z/Sprint")
@@ -138,6 +147,8 @@ func _give_back() -> void:
     CinematicGuard.end(get_tree(), _player)
     PUSH.reset(SceneLoader._instance.room, _front)
     _stalker.process_mode = Node.PROCESS_MODE_INHERIT
+    _gate.swing(false, 0.7)
+    Sfx.play("door_metal", _gate.global_position + Vector3.UP, 0.0, 0.03, 0.8)
     get_tree().call_group("hud", "show")
     if is_instance_valid(_before):
         _before.make_current()

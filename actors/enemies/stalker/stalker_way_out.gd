@@ -10,7 +10,9 @@ const PACE := 1.05
 const TRIES := 48
 ## Hasta dónde se busca su primer paso, y lo que ocupa ella.
 const NEAR_HER := 0.9
-const HER_RADIUS := 0.27
+const HER_RADIUS := 0.29
+## Más cerca que esto, los cuerpos se están tocando (0,62 + 0,28 y un poco).
+const TOUCHING := 0.97
 
 var goal := Vector3.INF
 var _s: Stalker
@@ -27,7 +29,8 @@ func plan() -> void:
         return
     var at := _s.global_position
     var starts := first_steps()
-    if leaves_way(at, starts):
+    var doors := open_doors()
+    if leaves_way(at, starts, doors):
         return
     var spots: Array[Vector3] = []
     for spot: Vector3 in _s.nav.around(at, REACH):
@@ -35,13 +38,13 @@ func plan() -> void:
             spots.append(spot)
     spots.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(at) < b.distance_squared_to(at))
     for i in mini(spots.size(), TRIES):
-        if leaves_way(spots[i], starts):
+        if leaves_way(spots[i], starts, doors):
             goal = spots[i]
             return
 
 
 ## Con él parado en `spot`, ¿llega Isabella caminando a alguna puerta?
-func leaves_way(spot: Vector3, starts: Array = first_steps()) -> bool:
+func leaves_way(spot: Vector3, starts: Array = first_steps(), doors: Array = open_doors()) -> bool:
     var map: AStar3D = _s.nav.astar
     var her := _s.player.global_position
     var shut: Array = _s.nav.ids_around(spot, BLOCKS)
@@ -51,12 +54,21 @@ func leaves_way(spot: Vector3, starts: Array = first_steps()) -> bool:
     for start: int in starts:
         if map.is_point_disabled(start) or not _passes(her, map.get_point_position(start), spot):
             continue
-        for exit: int in _s.nav.exits:
+        for exit: int in doors:
             out = out or (not map.is_point_disabled(exit) and not map.get_id_path(start, exit).is_empty())
         if out:
             break
     for id: int in shut:
         map.set_point_disabled(id, false)
+    return out
+
+
+## Punto del mapa frente a cada puerta que ella puede usar ahora: una reja con llave no es salida.
+func open_doors() -> Array:
+    var out := []
+    for door: Door in SceneLoader._instance.room.find_children("*", "Door", true, false):
+        if not door.is_locked() or (door.one_way and door.one_way_origin):
+            out.append(_s.nav.nearest(door.global_position))
     return out
 
 
@@ -77,12 +89,14 @@ func first_steps() -> Array:
     return out
 
 
-## ¿Cabe entre él y lo que haya, yendo derecho a esa celda?
+## ¿Cabe entre él y lo que haya, yendo derecho a esa celda? Pegada a él solo cuenta si se le aleja: de lado, por un centímetro se traba.
 func _passes(her: Vector3, goal_at: Vector3, him: Vector3) -> bool:
     var from := Vector2(her.x, her.z)
+    var to := Vector2(goal_at.x, goal_at.z)
     var center := Vector2(him.x, him.z)
-    var gap := Geometry2D.get_closest_point_to_segment(center, from, Vector2(goal_at.x, goal_at.z)).distance_to(center)
-    return gap > minf(Stalker.BODY_RADIUS + HER_RADIUS, from.distance_to(center) - 0.02)
+    if from.distance_to(center) < TOUCHING:
+        return (to - from).normalized().dot((from - center).normalized()) > 0.3
+    return Geometry2D.get_closest_point_to_segment(center, from, to).distance_to(center) > TOUCHING - 0.03
 
 
 ## Un cuadro del retroceso, sin dejar de mirarla. Las piernas van hacia atrás (stalker_pose.gd).

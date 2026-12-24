@@ -873,7 +873,7 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Asedio del vagón** (`stalker_siege.gd`). Se la ve entrar, darse vuelta, cerrar la puerta y, con el botón, tomar el fierro apoyado al lado y calzarlo en los soportes: una sola hoja con bisagra y
   un solo fierro de principio a fin (`wagon_door_scene.gd`), una sola cámara, y él afuera por la ventanilla. Hay 6 s para trabarla; si no, la hoja cede y el gancho pega un golpe si ella está cerca; no
   entra. Trabada, la embiste mientras Rojas habla y se calla de golpe (al terminar la charla, al sacar la llave o a los 15 s). El fierro se saca desde adentro: nadie queda encerrado.
-- **Patio (costado del convoy).** Con la llave ya en la mano, un ferroviario llega corriendo y se cae; Skull **sale caminando** de entre el humo, se planta, abre los brazos y grita, y se lo lleva
+- **Patio (costado del convoy).** Con la llave ya en la mano, un ferroviario llega corriendo por la reja del este y se cae; Skull **sale caminando** de lo oscuro de la misma reja, se planta, abre los brazos y grita, y se lo lleva
   enganchado del pie. La cámara lo toma de frente y se le acerca; el control vuelve cuando grita.
 - **Persigue por** convoy, galpón, pasarela, drenaje y paso bajo nivel. **No entra** a la caseta, el vagón, la vía norte ni la casa de cambios.
 - **Entra por la misma puerta que ella**, entre 2,8 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
@@ -885,6 +885,7 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
   de frente a ella hasta donde le deja libre el camino a una puerta (`stalker_way_out.gd`). `tests/pursuit_escape_test.gd` lo prueba partiendo arrinconada en las cinco salas.
 - **No muere.** Un escopetazo a menos de cinco metros, o varios tiros seguidos de pistola, lo dejan de rodillas 5,5 s. Al pararse no vuelve a caer durante 4 s.
 - **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia. Cae hacia donde haya piso libre y Leo se aparta.
+- **Nunca la tapa en pantalla:** donde las cámaras están bajas (patio y paso bajo nivel), si se pega al lente la vista pasa al lado de Isabella y se lo ve venir por detrás (`stalker_lens.gd`).
 - **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.
 - **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.
 - La libreta de Fuentes y la nota de Jorge calzan con él: camina lento y no se cansa, y cuando abre los brazos y grita hay que hacerse a un lado.

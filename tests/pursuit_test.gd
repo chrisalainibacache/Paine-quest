@@ -35,6 +35,7 @@ func _run() -> void:
     await _siege_open()
     await _siege_barred()
     await _railwayman()
+    await _never_hides_her()
     _budget()
     _finish()
 
@@ -498,6 +499,25 @@ func _railwayman() -> void:
 
 
 # --- Cuánto pesa -------------------------------------------------------------------------------------------------------------
+
+## Con él pegado a una cámara baja del patio, la vista pasa al lado de ella: se los ve a los dos. Cuando se aparta, vuelve la de la sala.
+func _never_hides_her() -> void:
+    await _go("convoy_side", "from_shed")
+    player.global_position = main.room.to_global(Vector3(-4.4, 0.05, 1.3))
+    await _frames(5)
+    Pursuit.start(0.1)
+    await _until(func() -> bool: skull = Pursuit.body(); return _out() and skull.phase == Stalker.Phase.HUNT, 20.0)
+    var fixed: Camera3D = main.room.get_active_camera()
+    skull.global_position = main.room.to_global(Vector3(fixed.global_position.x - 1.2, 0.0, 1.3))
+    await _frames(4)
+    var now := root.get_camera_3d()
+    var both := now.is_position_in_frustum(player.global_position + Vector3.UP * 1.3) and now.is_position_in_frustum(skull.get_aim_point())
+    _check(now != fixed and both, "Patio: si tapa la cámara, la vista cambia y se los ve a los dos")
+    _check(now.global_position.distance_to(player.global_position) < now.global_position.distance_to(skull.global_position), "Patio: y ella queda más cerca que él")
+    skull.global_position = main.room.to_global(Vector3(fixed.global_position.x - 4.2, 0.0, 1.9))
+    await _until(func() -> bool: return root.get_camera_3d() == main.room.get_active_camera(), 3.0)
+    _check(root.get_camera_3d() == main.room.get_active_camera(), "Patio: cuando se aparta vuelve la cámara de la sala")
+
 
 func _budget() -> void:
     var model := (load("res://assets/characters/maquinista/maquinista.glb") as PackedScene).instantiate()

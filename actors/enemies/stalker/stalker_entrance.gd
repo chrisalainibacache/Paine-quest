@@ -9,7 +9,7 @@ const PULL := 9.8
 const RISEN := 1.55
 ## Al entrar por una puerta: cuánto más camina antes de gritar, y desde qué distancia de ella.
 const CLEAR_STEP := 0.9
-const CLEAR_FROM := 3.5
+const CLEAR_FROM := 2.8
 
 var _s: Stalker
 var _points: Array[Vector3] = []
