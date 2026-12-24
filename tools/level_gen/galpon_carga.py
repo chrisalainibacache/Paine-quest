@@ -184,7 +184,7 @@ detail.dress(k, -9.0, 9.0, -3.0, 3.0, H, theme="storage", seed=602, extinguisher
 for i, (x, z, r) in enumerate(((6.4, -2.3, 0.1), (5.1, -2.45, -0.2), (3.0, -2.4, 0.3), (-3.1, 2.2, 0.15), (-4.4, 2.3, -0.1))): k.prop("SetCrate%d" % i, "Props", "crate", (x, 0, z), rot=(0, r, 0))
 k.s.nodes = [(h, p) for h, p in k.s.nodes if not ('parent="Detail"' in h and any('name="%s' % n in h for n in ("Dado", "Base")))]   # el zócalo del kit no va en un galpón de plancha
 for h, p in k.s.nodes:   # los estantes, pegados al muro
-    if 'name="ShelfUnit' in h: x, y, z = map(float, p["position"][8:-1].split(",")); p["position"] = v3((x, y, math.copysign(2.66, z)))
+    if 'name="ShelfUnit' in h: x, y, z = map(float, p["position"][8:-1].split(",")); p["position"] = v3((x + (.4 if z < 0 else 0), y, math.copysign(2.66, z)))   # el del norte, hasta la escalera: la rendija entre ambos era una ratonera
 k.stalker_room(keep="Stowaway", charge=True)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

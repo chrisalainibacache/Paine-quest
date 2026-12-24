@@ -2824,7 +2824,7 @@ omni_range = 6.5
 [node name="Props" type="Node3D" parent="."]
 
 [node name="ShelfUnit0" parent="Props" instance=ExtResource("43_shelf_unit")]
-position = Vector3(-7.4197, 0, -2.66)
+position = Vector3(-7.0197, 0, -2.66)
 rotation = Vector3(0, -0.1298, 0)
 
 [node name="ShelfUnit1" parent="Props" instance=ExtResource("43_shelf_unit")]
@@ -3014,7 +3014,7 @@ data = ExtResource("47_infected_wor")
 requires_flag = "salinas:muerto"
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("21_infected")]
-position = Vector3(-7.6, 0.05, 2)
+position = Vector3(-1.2, 0.05, 1)
 rotation = Vector3(0, -2.07, 0)
 data = ExtResource("48_infected")
 requires_flag = "salinas:muerto"
