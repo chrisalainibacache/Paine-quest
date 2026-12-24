@@ -183,6 +183,8 @@ k.camera("Loft", (3.0, 4.3, -1.6), (10.5, 2.6, 2.6), (-1.6, 5.4, 2.2), (3.6, 2.8
 detail.dress(k, -9.0, 9.0, -3.0, 3.0, H, theme="storage", seed=602, extinguisher=False, dado=False, avoid_rects=[(-6.9, 8.3, -3.2, -0.5), (0.0, 9.0, -0.5, 3.0), (-6.4, 2.0, -0.4, 1.7), (-2.6, 3.0, 1.5, 3.2)], extra=8, windows=False)
 for i, (x, z, r) in enumerate(((6.4, -2.3, 0.1), (5.1, -2.45, -0.2), (3.0, -2.4, 0.3), (-3.1, 2.2, 0.15), (-4.4, 2.3, -0.1))): k.prop("SetCrate%d" % i, "Props", "crate", (x, 0, z), rot=(0, r, 0))
 k.s.nodes = [(h, p) for h, p in k.s.nodes if not ('parent="Detail"' in h and any('name="%s' % n in h for n in ("Dado", "Base")))]   # el zócalo del kit no va en un galpón de plancha
+for h, p in k.s.nodes:   # los estantes, pegados al muro
+    if 'name="ShelfUnit' in h: x, y, z = map(float, p["position"][8:-1].split(",")); p["position"] = v3((x, y, math.copysign(2.66, z)))
 k.stalker_room(keep="Stowaway", charge=True)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

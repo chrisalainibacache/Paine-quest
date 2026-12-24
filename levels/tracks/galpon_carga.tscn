@@ -2824,11 +2824,11 @@ omni_range = 6.5
 [node name="Props" type="Node3D" parent="."]
 
 [node name="ShelfUnit0" parent="Props" instance=ExtResource("43_shelf_unit")]
-position = Vector3(-7.4197, 0, -2.45)
+position = Vector3(-7.4197, 0, -2.66)
 rotation = Vector3(0, -0.1298, 0)
 
 [node name="ShelfUnit1" parent="Props" instance=ExtResource("43_shelf_unit")]
-position = Vector3(-7.4293, 0, 2.45)
+position = Vector3(-7.4293, 0, 2.66)
 rotation = Vector3(0, 3.1403, 0)
 
 [node name="Crate2" parent="Props" instance=ExtResource("44_crate")]
