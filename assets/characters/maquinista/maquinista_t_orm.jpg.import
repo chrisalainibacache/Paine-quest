@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o5cdw6f6ngyf"
-path="res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.ctex"
+path.s3tc="res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.s3tc.ctex"
+path.etc2="res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1857c98f67a977af805a8a8c45e27c90"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/maquinista/maquinista_t_orm.jpg"
-dest_files=["res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.ctex"]
+dest_files=["res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.s3tc.ctex", "res://.godot/imported/maquinista_t_orm.jpg-bcf67c4d593cce2658e8b4fd3c8ee7a8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

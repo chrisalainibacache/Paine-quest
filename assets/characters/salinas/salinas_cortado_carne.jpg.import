@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7abfa0x74245"
-path="res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.ctex"
+path.s3tc="res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.s3tc.ctex"
+path.etc2="res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3b415336f8bbcc1d50341332a2ce483c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/salinas/salinas_cortado_carne.jpg"
-dest_files=["res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.ctex"]
+dest_files=["res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.s3tc.ctex", "res://.godot/imported/salinas_cortado_carne.jpg-fa1690316b38a556c1bfb2d156d62ae9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

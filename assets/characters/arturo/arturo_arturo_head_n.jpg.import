@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8xa8kkp50mve"
-path="res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.ctex"
+path.bptc="res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.bptc.ctex"
+path.astc="res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1929dc168e3db75f849436b53a3a9526"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/arturo/arturo_arturo_head_n.jpg"
-dest_files=["res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.ctex"]
+dest_files=["res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.bptc.ctex", "res://.godot/imported/arturo_arturo_head_n.jpg-51cbc489739520d794b970b74bc1057d.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

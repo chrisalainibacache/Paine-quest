@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck3b6pbit67be"
-path="res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.ctex"
+path.bptc="res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.bptc.ctex"
+path.astc="res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "db06233f2a8e9df7ed13f10dd4b4aee5"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/milicia/fuentes_fuentes_head.jpg"
-dest_files=["res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.ctex"]
+dest_files=["res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.bptc.ctex", "res://.godot/imported/fuentes_fuentes_head.jpg-8014d9290f5a8b0a6f3300748d658be9.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh1rjdnad4y3l"
-path="res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.ctex"
+path.s3tc="res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.s3tc.ctex"
+path.etc2="res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a2b01ff48e45b71bd4a8c1cb28ed069"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/muchacha/muchacha_muchacha_mochila.jpg"
-dest_files=["res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.ctex"]
+dest_files=["res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.s3tc.ctex", "res://.godot/imported/muchacha_muchacha_mochila.jpg-8eb2635a8047964683480eee4f1b77ec.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

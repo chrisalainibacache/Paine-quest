@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyu1qes45o6b2"
-path="res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.ctex"
+path.bptc="res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.bptc.ctex"
+path.astc="res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a960cc5fbb6f6a5fad65362fc03eb759"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/milicia/fuentes_sm024_head_normal.jpg"
-dest_files=["res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.ctex"]
+dest_files=["res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.bptc.ctex", "res://.godot/imported/fuentes_sm024_head_normal.jpg-e5eb052b354ec819dac0e5a74c85adec.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

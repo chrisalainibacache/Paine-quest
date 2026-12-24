@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bormfcxulpthp"
-path="res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.ctex"
+path.s3tc="res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.s3tc.ctex"
+path.etc2="res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "275044ed32b892d03b1292ddd3e15e02"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/arturo/arturo_arturo_body_n.jpg"
-dest_files=["res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.ctex"]
+dest_files=["res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.s3tc.ctex", "res://.godot/imported/arturo_arturo_body_n.jpg-071d71e155ff058f56e85156b89a268d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

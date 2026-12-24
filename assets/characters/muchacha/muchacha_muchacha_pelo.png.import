@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5r7sda6y5alw"
-path="res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.ctex"
+path.bptc="res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.bptc.ctex"
+path.astc="res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6dcb91008bb3fdd5ac5c562649595266"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/muchacha/muchacha_muchacha_pelo.png"
-dest_files=["res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.ctex"]
+dest_files=["res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.bptc.ctex", "res://.godot/imported/muchacha_muchacha_pelo.png-628634d1d14de3a01d73d52102469cc0.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

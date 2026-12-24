@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlvrxpmhju35q"
-path="res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.ctex"
+path.bptc="res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.bptc.ctex"
+path.astc="res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d15a34b9dc4111236834de57f7091305"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/senora/senora_senora_head.jpg"
-dest_files=["res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.ctex"]
+dest_files=["res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.bptc.ctex", "res://.godot/imported/senora_senora_head.jpg-d1d744576a6ec8afefc91f257a349b36.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

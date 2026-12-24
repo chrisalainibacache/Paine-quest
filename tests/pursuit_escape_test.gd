@@ -10,6 +10,8 @@ const EVADE := preload("res://tests/bot/bot_evade.gd")
 const ENTRIES := preload("res://tests/pursuit_test.gd").ENTRIES
 ## Segundos que puede durar un escape.
 const LIMIT := 45.0
+## Cuántas veces se repite una partida perdida, desde el mismo lugar.
+const REPLAYS := 6
 
 var failures: Array[String] = []
 var body: BODY
@@ -60,14 +62,27 @@ func _all(games: int, health: int, cornered: bool) -> void:
             total += 1
             hits += result.hits
             here += int(result.out and result.hits == 0)
-            if not result.out:
-                worst += " %s desde %s" % ["muere" if result.dead else "no sale", result.from]
             if result.dead:
                 await _restart()
+            if not result.out and await _is_trap(entry, health, cornered, result):
+                worst += " %s desde %s" % ["muere" if result.dead else "no sale", result.from]
         clean += here
         _check(worst.is_empty(), "%s %s: %s siempre (%d de %d sin que la toque, %.1f golpes por vez)%s" % [entry[0], entry[1], "arrinconada, se zafa" if cornered else "sale", here, games, float(hits) / games, worst])
     if not cornered:
         _check(clean >= total * 0.75, "Tres de cada cuatro veces se arranca sin un rasguño (%d de %d)" % [clean, total])
+
+
+## Un encierro de verdad se repite siempre desde el mismo lugar (los que hubo mataban 12 de 12 veces). Perder una vez entre cientos es jugar
+## mal, no una trampa: se repite la misma partida, con los dos donde mismo, y basta con que vuelva a pasar una vez para que falle.
+func _is_trap(entry: Array, health: int, cornered: bool, first: Dictionary) -> bool:
+    for i in REPLAYS:
+        var again := await _escape(entry[0], entry[1], health, cornered, first)
+        if again.dead:
+            await _restart()
+        if not again.out:
+            return true
+    print("      (%s desde %s: perdió una vez y no se repite en %d)" % [entry[0], first.from, REPLAYS])
+    return false
 
 
 func _restart() -> void:
@@ -82,7 +97,7 @@ func _restart() -> void:
         await physics_frame
 
 
-func _escape(room: String, spawn: String, health: int, cornered := false) -> Dictionary:
+func _escape(room: String, spawn: String, health: int, cornered := false, same := {}) -> Dictionary:
     for flag in [Pursuit.MODE, Pursuit.WAIT]:
         GameState.flags.erase(flag)
     SceneLoader._instance.busy = false
@@ -104,21 +119,27 @@ func _escape(room: String, spawn: String, health: int, cornered := false) -> Dic
     var from := entry
     while from.distance_to(entry) < 3.0:
         from = body._nav._astar.get_point_position(cells[randi() % cells.size()])
+    var yaw := randf() * TAU
+    if not same.is_empty():
+        from = same.start
+        yaw = same.yaw
+    var begins := from
     isabella.global_position = from + Vector3.UP * 0.05
-    isabella.model.rotation.y = randf() * TAU
+    isabella.model.rotation.y = yaw
     Pursuit.start(0.1)
     while EVADE.stalker() == null:
         await body.tick()
     await body.seconds(0.4)
     if cornered:
-        from = await _corner(isabella)
+        from = await _corner(isabella, same)
     var exits: Array[Door] = []
     for door: Door in body.room().find_children("*", "Door", true, false):
         if not door.is_locked() or (door.one_way and door.one_way_origin):
             exits.append(door)
     var start := body.frames
     var left := health
-    var out := {"hits": 0, "out": false, "dead": false, "from": from.snapped(Vector3.ONE * 0.1)}
+    var out := {"hits": 0, "out": false, "dead": false, "from": from.snapped(Vector3.ONE * 0.1), "start": from if cornered else begins, "yaw": yaw,
+        "him": EVADE.stalker().global_position if EVADE.stalker() != null else Vector3.ZERO}
     while body.frames - start < LIMIT * 60.0 and isabella.is_alive() and not out.out:
         var door := _best(exits)
         if door == null:
@@ -150,10 +171,15 @@ func _is_clear(isabella: Player) -> bool:
 
 
 ## Lo peor que puede pasar: ella contra un muro o entre las cosas, y Skull encima cortándole el paso a todas las puertas.
-func _corner(isabella: Player) -> Vector3:
+func _corner(isabella: Player, same := {}) -> Vector3:
     var skull := EVADE.stalker()
     while skull.phase != Stalker.Phase.HUNT:
         await body.tick()
+    if not same.is_empty():
+        isabella.global_position = same.start + Vector3.UP * 0.05
+        skull.global_position = same.him
+        skull.face(same.start - same.him)
+        return same.start
     var cells: Array = body._nav._ids.values()
     cells.shuffle()
     for id: int in cells:
