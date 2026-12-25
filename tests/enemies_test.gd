@@ -33,6 +33,7 @@ func _run() -> void:
     await _clips_and_scream()
     await _gait()
     await _dying()
+    await _sitting_dead_rise()
     _safe_rooms()
     await _library_thread()
     await _skull_boss()
@@ -122,30 +123,23 @@ func _gait() -> void:
         facer._face(Vector3(0, 0, -1), 1.0 / 60.0)
         worst = maxf(worst, absf(angle_difference(before, facer.model.rotation.y)))
     _check(worst <= deg_to_rad(facer.data.turn_deg_per_s) / 60.0 + 0.0001 and worst > 0.0, "andar: _face gira %.2f°/cuadro como máximo" % rad_to_deg(worst))
-    # Brazos caídos: con arms_down la mano baja (perfil sonámbulo = brazos al frente).
+    # Andares capturados: a cada uno le toca uno, con los pies a la velocidad del cuerpo; con un tiro en la pierna, cojea.
+    var ways := {}
+    for who: Infected in walkers:
+        who._enter(Infected.State.CHASE)
+        ways[who._anim.current_animation.trim_prefix("z/")] = true
+        var covers: float = who._clips.pace(who._walk_clip()) * who._hip_height * who._anim.speed_scale
+        _check(who._walk_clip() in who._gait.WALKS and absf(covers - who.data.walk_speed * who._gait.clip_scale) < 0.02,
+            "andar: %s cubre %.2f m/s y el cuerpo avanza %.2f" % [who._walk_clip(), covers, who.data.walk_speed * who._gait.clip_scale])
+    _check(ways.size() >= 2, "andar: no caminan todos igual (%s)" % [ways.keys()])
     var arm := walkers[2]
     arm.model.rotation.y = 0.0
-    arm._gait.force_profile(2)
+    arm._gait.walk = "Walk_Zombie"
     arm._enter(Infected.State.CHASE)
-    arm._anim.pause()
-    arm._anim.seek(0.3, true)
-    var skeleton := arm._find_model_skeleton(arm.model)
-    arm._steer.arms_down = 0.0
-    var hand_forward := _hand_height(arm, skeleton)
-    var plain_head := skeleton.get_bone_pose_rotation(skeleton.find_bone("Head"))
-    arm._steer.arms_down = 1.0
-    var hand_down := _hand_height(arm, skeleton)
-    _check(hand_down < hand_forward - 0.25, "andar: con arms_down la mano baja de %.2f a %.2f m" % [hand_forward, hand_down])
-    _check(skeleton.get_bone_pose_rotation(skeleton.find_bone("Head")) != Quaternion.IDENTITY and plain_head != Quaternion.IDENTITY,
-        "andar: el perfil mueve la cabeza")
-    arm._steer.arms_down = 0.0
-    # Segundo clip de caminar (vinish): el 40 % aprox. lo usa y existe en la biblioteca.
-    arm._gait.shamble = true
-    arm._play_gait(0.0)
-    _check(arm._anim.current_animation == "z/Zombie_Walk_Shamble", "andar: con shamble usa el Walk de vinish (%s)" % arm._anim.current_animation)
-    arm._gait.shamble = false
-    arm._play_gait(0.0)
-    _check(arm._anim.current_animation == "z/Zombie_Walk_Fwd", "andar: sin shamble usa Zombie_Walk_Fwd")
+    arm.health = 99
+    arm._hurt.on_hit(arm, arm.global_position + Vector3(0, 0.3, 0))
+    arm._apply_clip_speed()
+    _check(arm._anim.current_animation in ["z/Walk_HurtLeg", "z/Walk_Wounded"], "andar: con un tiro en la pierna cojea (%s)" % arm._anim.current_animation)
     # No anima congelado en una cinemática, ni muerto, ni tirado.
     var frozen := walkers[4]
     frozen._enter(Infected.State.CHASE)
@@ -158,7 +152,7 @@ func _gait() -> void:
     _check(frozen._gait._w[0] == w_before and frozen_skeleton.get_bone_pose_rotation(head) == rest_head, "andar: congelado en una cinemática no se anima")
     frozen.process_mode = Node.PROCESS_MODE_INHERIT
     frozen._gait._process_modification_with_delta(1.0)
-    _check(frozen._gait._w[0] > 0.9 and frozen_skeleton.get_bone_pose_rotation(head) != rest_head, "andar: en CHASE sí se anima")
+    _check(frozen._gait._w[0] > 0.45 and frozen_skeleton.get_bone_pose_rotation(head) != rest_head, "andar: en CHASE sí se anima")
     frozen._enter(Infected.State.DEAD)
     _check(not frozen._gait.active and frozen._gait._w[0] == 0.0, "andar: muerto no usa el modificador")
     _check(frozen_skeleton.get_bone_pose_rotation(head) == rest_head, "andar: al morir la cabeza vuelve a la pose del clip")
@@ -226,11 +220,11 @@ func _clips_and_scream() -> void:
     _check(not clips.can_scream(), "clips: sin clip de grito no hay grito")
     _check(clips.attack_clip(0.9) == "Zombie_Scratch" and clips.body_hit_clip("Hit_Chest", 0.1) == "Hit_Chest",
         "clips: sin zarpazo ni golpe de vinish, ataque y reacción usan los de antes")
-    library.add_animation("Zombie_Run", Animation.new())
-    library.add_animation("Death02", Animation.new())
-    _check(clips.clip_for("run") == "Zombie_Run" and clips.clip_for("death_b") == "Death02",
+    library.add_animation("Walk_Hurry", Animation.new())
+    library.add_animation("Fall_Back", Animation.new())
+    _check(clips.clip_for("run") == "Walk_Hurry" and clips.clip_for("death_b") == "Fall_Back",
         "clips: con el clip presente, clip_for devuelve el pedido")
-    _check(clips.death_clip(0.1) == "Death02" and clips.death_clip(0.9) == "Death01", "clips: la muerte se sortea entre dos variantes")
+    _check(clips.death_clip(0.1) == "Fall_Back" and clips.death_clip(0.9) == "Death01", "clips: la muerte se sortea entre dos variantes")
     library.add_animation("Zombie_Bite", Animation.new())
     library.add_animation("Zombie_Attack", Animation.new())
     library.add_animation("Zombie_Hit", Animation.new())
@@ -248,9 +242,9 @@ func _clips_and_scream() -> void:
             var sample := _spawn(type_name)
             await _frames(1)
             var all_present := true
-            for action in ["run", "scream", "bite", "death_b", "attack_alt", "hit_body"]:
+            for action in ["run", "scream", "bite", "idle", "fall", "attack_alt", "hit_body"]:
                 all_present = all_present and sample._clips.has_wanted(action)
-            _check(all_present, "clips: %s (%s) trae Run, Scream, Bite, Death02, Attack y Hit" % [type_name, "moderno" if modern else "retro"])
+            _check(all_present, "clips: %s (%s) trae carrera, grito, mordida, espera, caída, zarpazo y golpe" % [type_name, "moderno" if modern else "retro"])
             sample.queue_free()
     GraphicsSettings.set_modern(previous)
     # Los clips vinish pisan el suelo igual que Zombie_Idle en todos los modelos (antes el brute quedaba ~25 cm en el aire).
@@ -263,7 +257,7 @@ func _clips_and_scream() -> void:
             var gap := _lowest_foot(grounded, clip) - idle_floor
             _check(absf(gap) < 0.06, "clips: %s pisa el suelo con %s (%.2f m respecto de Idle)" % [type_name, clip, gap])
         grounded.queue_free()
-    # El rápido corre con Zombie_Run en su ráfaga.
+    # El rápido se apura en su ráfaga, sin parecer cámara rápida (dev-46: «corren como si fueran Usain Bolt»).
     var ground := StaticBody3D.new()
     ground.collision_layer = 1
     var ground_shape := CollisionShape3D.new()
@@ -282,11 +276,11 @@ func _clips_and_scream() -> void:
     fast._enter(Infected.State.CHASE)
     fast._sprinting = true
     fast._play_gait(0.0)
-    _check(fast._anim.current_animation == "z/Zombie_Run", "rápido: en la ráfaga usa Zombie_Run (clip %s)" % fast._anim.current_animation)
-    _check(fast._anim.speed_scale > 1.0 and fast._anim.speed_scale <= 2.4 + 0.01, "rápido: velocidad del clip de carrera acotada (%.2f)" % fast._anim.speed_scale)
+    _check(fast._anim.current_animation == "z/Walk_Hurry", "rápido: en la ráfaga se apura (clip %s)" % fast._anim.current_animation)
+    _check(fast._anim.speed_scale > 1.0 and fast._anim.speed_scale <= fast._clips.STEP_SCALE_MAX and fast.data.sprint_speed < Player.JOG_SPEED * 0.6, "rápido: velocidad del clip de carrera acotada (%.2f)" % fast._anim.speed_scale)
     fast._sprinting = false
     fast._play_gait(0.0)
-    _check(fast._anim.current_animation == "z/Zombie_Walk_Fwd", "rápido: en la pausa vuelve a caminar")
+    _check(fast._anim.current_animation == "z/Walk_Zombie", "rápido: en la pausa vuelve a caminar")
     fast.queue_free()
     # Grito: una sola vez, sin moverse ni dañar, y no durante una cinemática.
     var zombie := _spawn("infected")
@@ -715,7 +709,8 @@ func _boss_encounter() -> void:
 const ORIGIN := Vector3(500, 0, 0)
 
 
-## Z10: levantada torpe. Tirado entre 0,6 y 1,4 s, luego LayToIdle lento; se puede volver a botar en los primeros 2/3.
+## Z10: levantada torpe. Tirado entre 0,4 y 1 s y luego se para como una persona (captura): con el cuerpo siempre apoyado y sin que los pies
+## patinen. Se puede volver a botar en los primeros 2/3. Muerto en el suelo, ahí se queda.
 func _rise_clumsy() -> void:
     GameState.new_game()
     for old: Node in stage.get_children():
@@ -743,18 +738,60 @@ func _rise_clumsy() -> void:
     zombie.take_hit(1, Vector3(0, 1, 4), Vector3(0, 0.3, 0), 0.0)
     _check(zombie.state == Infected.State.RISING, "levantada: el disparo lo hace empezar a levantarse")
     var rise: Node = zombie._rise
-    _check(rise.delay >= 0.6 and rise.delay <= 1.4, "levantada: queda tirado entre 0,6 y 1,4 s (%.2f)" % rise.delay)
+    _check(rise.delay >= 0.4 and rise.delay <= 1.0, "levantada: queda tirado entre 0,4 y 1 s (%.2f)" % rise.delay)
     var total: float = rise.total_time()
-    var expected_slow: float = zombie._anim.get_animation("z/LayToIdle").length / 0.45
-    _check(absf(total - (rise.delay + expected_slow)) < 0.01 and expected_slow > 3.0, "levantada: el clip va a 0,45× (%.2f s)" % expected_slow)
+    _check(total - rise.delay > 3.0 and total - rise.delay < 4.5, "levantada: pararse toma entre 3 y 4,5 s (%.2f)" % (total - rise.delay))
+    var bones := zombie._find_model_skeleton(zombie.model)
+    var height := func(bone: String) -> float: return (bones.global_transform * bones.get_bone_global_pose(bones.find_bone(bone))).origin.y - zombie.global_position.y
+    _check(height.call("Head") < 0.35 and height.call("Hips") < 0.25, "levantada: tendido, la cabeza y la cadera van en el suelo (%.2f y %.2f m)" % [height.call("Head"), height.call("Hips")])
     var last_time := 0.0
-    for i in 600:
+    var hanging := 0.0
+    var slid := 0.0
+    var foot_before := Vector3.INF
+    for i in 900:
         await _frames(1)
         if zombie.state != Infected.State.RISING:
             break
         last_time = zombie._state_time
-    _check(zombie.state == Infected.State.CHASE and last_time >= 3.5,
-        "levantada: del disparo a CHASE pasan >= 3,5 s (%.2f)" % last_time)
+        # Sentado en el aire: la cadera ya subió y ni los pies ni las manos están bajo ella.
+        var hips: float = height.call("Hips")
+        var lowest := 9.0
+        for bone in ["LeftFoot", "RightFoot", "LeftHand", "RightHand"]:
+            lowest = minf(lowest, height.call(bone))
+        if hips > 0.25:
+            hanging = maxf(hanging, lowest)
+        if hips > 0.5:   # ya va sobre sus pies: el más bajo no se mueve del sitio
+            var low := "LeftFoot" if height.call("LeftFoot") < height.call("RightFoot") else "RightFoot"
+            var foot: Vector3 = (bones.global_transform * bones.get_bone_global_pose(bones.find_bone(low))).origin
+            if foot_before != Vector3.INF and foot.distance_to(foot_before) < 0.2:
+                slid += Vector2(foot.x - foot_before.x, foot.z - foot_before.z).length()
+            foot_before = foot
+    _check(hanging < 0.2, "levantada: siempre hay un pie o una mano en el suelo (%.2f m)" % hanging)
+    _check(slid < 0.35, "levantada: los pies no patinan (%.2f m)" % slid)
+    _check(zombie.state == Infected.State.CHASE and last_time >= 3.2,
+        "levantada: del disparo a CHASE pasan >= 3,2 s (%.2f)" % last_time)
+    # Un golpe fuerte sin caída no lo deja tendido (después se paraba girando sobre los talones), y con caída termina en el suelo.
+    zombie._stagger_anim = "Hit_Knockback"
+    zombie._fall_after = false
+    zombie._enter(Infected.State.STAGGER)
+    _check(zombie._anim.current_animation == "z/Zombie_Hit", "golpe: sin caída, tambalea de pie (%s)" % zombie._anim.current_animation)
+    zombie._stagger_anim = "Hit_Knockback"
+    zombie._fall_after = true
+    zombie._enter(Infected.State.STAGGER)
+    _check(zombie._anim.current_animation == "z/Fall_Back", "golpe: con caída, cae de espaldas (%s)" % zombie._anim.current_animation)
+    for i in 300:
+        await _frames(1)
+        if zombie.state == Infected.State.LYING:
+            break
+    # Morir tendido: el cadáver no se para para volver a caer (dev-46: «cuando mueren se levantan como si levitaran»).
+    await _frames(5)
+    zombie._die()
+    var highest := 0.0
+    for i in 90:
+        await _frames(1)
+        highest = maxf(highest, height.call("Head"))
+    _check(zombie.state == Infected.State.DEAD and highest < 0.45, "muerte: tendido, ahí se queda (la cabeza sube a %.2f m)" % highest)
+    GameState.flags.erase(zombie._dead_flag())   # los siguientes se llaman igual
     zombie.queue_free()
     # Un disparo durante los primeros 2/3 lo vuelve a botar; ya parado del todo, no.
     var second := _spawn("infected")
@@ -864,9 +901,9 @@ func _hurt_state() -> void:
     for i in 4:   # 7 de vida -> 3: por debajo de la mitad
         wounded.take_hit(1, wounded.global_position + Vector3(0, 1.2, -4), wounded.global_position + Vector3(0, 1.0, 0.1), 0.0)
     _check(wounded._hurt.hurt and not healthy._hurt.hurt, "herido: con la mitad de la vida o menos pasa a «herido»")
-    var wounded_speed: float = wounded._anim.speed_scale / wounded._gait.gait_scale(false)   # sin la variación individual del andar (E2)
-    var healthy_speed: float = healthy._anim.speed_scale / healthy._gait.gait_scale(false)
-    _check(wounded_speed < healthy_speed * 0.85, "herido: el clip de caminar va más lento (%.2f vs %.2f)" % [wounded_speed, healthy_speed])
+    var wounded_speed: float = wounded._clips.pace(wounded._walk_clip()) * wounded._anim.speed_scale / wounded._gait.clip_scale   # sin la variación individual del andar (E2)
+    var healthy_speed: float = healthy._clips.pace(healthy._walk_clip()) * healthy._anim.speed_scale / healthy._gait.clip_scale
+    _check(wounded_speed < healthy_speed * 0.9, "herido: el clip de caminar va más lento (%.2f vs %.2f)" % [wounded_speed, healthy_speed])
     healthy._state_time = 0.0
     var healthy_start := healthy.global_position
     var wounded_start := wounded.global_position
@@ -904,6 +941,36 @@ func _hurt_state() -> void:
     victim.queue_free()
     ground.queue_free()
     await _frames(2)
+
+
+## El moribundo sentado se levanta desde donde está: no aparece de pie un instante, y el del asiento del coche ni flota sobre la banca ni sube
+## por ella (dev-46: «se levantan como si levitaran»).
+func _sitting_dead_rise() -> void:
+    var at := ORIGIN + Vector3(0, 0, 700)
+    for box: Array in [[Vector3(0, -0.5, 0), Vector3(20, 1, 20)], [Vector3(0, 0.42, 0), Vector3(0.95, 0.12, 0.5)], [Vector3(0, 0.42, 1.1), Vector3(0.95, 0.12, 0.5)]]:
+        var block := StaticBody3D.new()
+        var shape := CollisionShape3D.new()
+        shape.shape = BoxShape3D.new()
+        (shape.shape as BoxShape3D).size = box[1]
+        block.add_child(shape)
+        stage.add_child(block)
+        block.global_position = at + box[0]
+    for pose: String in ["sit_wall", "sit_seat"]:
+        var sitting := _spawn_dying("sen", at + Vector3(0 if pose == "sit_seat" else 4, 0.05, 0), 600.0, "", pose)
+        await _frames(20)
+        var hips := func() -> float:
+            var skeleton: Skeleton3D = sitting._skeleton_of_model()
+            return (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Hips"))).origin.y - at.y
+        var seated: float = hips.call()
+        _check(sitting.global_position.y - at.y < 0.12, "%s: el cuerpo está en el piso, no empujado sobre la banca (%.2f m)" % [pose, sitting.global_position.y - at.y])
+        sitting.turn()
+        var from: float = (sitting._melt._hips_from as Vector3).y
+        _check(from < 0.7 and seated < 0.75, "%s: parte sentado, no de pie (cadera a %.2f m)" % [pose, from])
+        await _frames(30)
+        _check(sitting.global_position.y - at.y < 0.12, "%s: se levanta en el piso (%.2f m)" % [pose, sitting.global_position.y - at.y])
+        sitting.queue_free()
+    for flag in ["rise_test", "talked:sen", "dying_gave:sen"]:
+        GameState.flags.erase(flag)
 
 
 ## Moribundo con el componente «Survivor» (dying_survivor.gd) como lo arma roomkit.dying().

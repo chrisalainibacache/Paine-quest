@@ -1,19 +1,19 @@
 extends SceneTree
 ## Biblioteca de animaciones de los infectados: zombi (Quaternius UAL2) más
-## reacciones y muerte (UAL1), más carrera, grito, mordida, muerte B (Z4) y el andar arrastrado `Zombie_Walk_Shamble` (E2), y el segundo ataque `Zombie_Attack` y el golpe recibido `Zombie_Hit` de los modelos vinish.
+## reacciones y muerte (UAL1), más grito, mordida (Z4), el segundo ataque `Zombie_Attack` y el golpe recibido `Zombie_Hit` de los modelos vinish.
+## Caminar, apurarse, caer y levantarse los pone después tools/bake_infected_mocap.gd (capturas de personas).
 ## Todo ya reasignado al esqueleto humanoide. Los clips vinish se reorientan en ejecución (infected_retarget.gd).
 ## Uso: godot --headless --path . -s res://tools/bake_infected_animations.gd
 
 const SOURCES := {
     "res://assets/characters/animations/ual2_zombie.glb": ["Zombie_Idle", "Zombie_Walk_Fwd", "Zombie_Scratch", "Hit_Knockback", "LayToIdle", "Consume"],
     "res://assets/characters/animations/ual_humanoid.glb": ["Hit_Chest", "Hit_Head", "Death01"],
-    "res://assets/characters/infected/vinish/zombie_woman.glb": ["Run", "Scream", "Bite", "Death", "Walk", "Attack", "Hit"],
+    "res://assets/characters/infected/vinish/zombie_woman.glb": ["Scream", "Bite", "Attack", "Hit"],
 }
 ## Nombre del clip en el archivo fuente -> nombre en la biblioteca.
-const RENAMES := {"Run": "Zombie_Run", "Scream": "Zombie_Scream", "Bite": "Zombie_Bite", "Death": "Death02", "Walk": "Zombie_Walk_Shamble",
-    "Attack": "Zombie_Attack", "Hit": "Zombie_Hit"}
+const RENAMES := {"Scream": "Zombie_Scream", "Bite": "Zombie_Bite", "Attack": "Zombie_Attack", "Hit": "Zombie_Hit"}
 const TARGET := "res://actors/enemies/infected_animations.res"
-const LOOPING := ["Zombie_Idle", "Zombie_Walk_Fwd", "Consume", "Zombie_Run", "Zombie_Walk_Shamble"]
+const LOOPING := ["Zombie_Idle", "Zombie_Walk_Fwd", "Consume"]
 
 
 func _init() -> void:

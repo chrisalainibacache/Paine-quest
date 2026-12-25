@@ -52,8 +52,8 @@ func _process(delta: float) -> void:
         GameState.play_time += delta
 
 
-## Tras morir: vuelve al último punto de ESTA partida (máquina de escribir o inicio),
-## nunca a un guardado viejo de otra partida.
+## Tras morir: vuelve al último punto de ESTA partida (la entrada de la sala, o la máquina de escribir si es más nueva), nunca a un
+## guardado viejo de otra partida.
 func retry() -> void:
     SESSION_RESUME.clear_session()
     if not GameState.restore_checkpoint():

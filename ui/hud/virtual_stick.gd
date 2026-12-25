@@ -51,6 +51,10 @@ func _input(event: InputEvent) -> void:
             _release()
     elif event is InputEventScreenDrag:
         var drag := event as InputEventScreenDrag
+        if _touch_index == -1 and not get_tree().paused and drag.position.x < get_viewport_rect().size.x * 0.5:
+            # El dedo ya estaba apoyado cuando volvió el control (fin de una escena o de un mensaje): también vale, sin levantarlo.
+            _touch_index = drag.index
+            _center = drag.position
         if drag.index == _touch_index:
             _set_knob(drag.position)
 

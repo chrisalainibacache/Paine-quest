@@ -68,7 +68,7 @@ k.s.node("StalkerArrival", "Node3D", "Interactables", script=k.s.res("res://leve
          requires_flag='"puzzle:cap2_tool_case:container_searched"', keep_infected='"Lying"', seen_from_x="-3.6",
          points="PackedVector3Array(13.5, 0.05, 1.6, 9.5, 0.05, 1.2)", gate_spawn='"from_underpass"', skull_from=v3((13.9, 0.05, 1.5)), skull_mark=v3((10.3, 0.05, 1.0)),
          front_camera='"Cam4"', lines='PackedStringArray("¡Corra, señorita! ¡A ese no lo para nadie!")',
-         after_lines='PackedStringArray("Leo: ¡Al galpón, Isabella! ¡Corre!")')
+         after_lines='PackedStringArray("Mierda. Debo correr.", "Leo: ¡Al galpón, Isabella! ¡Corre!")')
 # Infectados.
 k.infected("Runner", (4.5, 0.05, 1.6), yaw=-math.pi / 2, kind="infected_fast")
 k.infected("Feeding", (9.6, 0.05, 0.4), yaw=-2.0, state="feeding", kind="infected_worker")

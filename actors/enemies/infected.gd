@@ -27,7 +27,8 @@ const STEERING := preload("res://actors/enemies/infected_steering.gd")
 const GAIT := preload("res://actors/enemies/infected_gait.gd")
 const LIBRARY := preload("res://actors/enemies/infected_library.gd")
 const GRAVITY := 18.0
-## Velocidad a la que avanza la animación de caminar a ritmo normal.
+const MELT := preload("res://actors/enemies/infected_melt.gd")
+## Velocidad a la que avanza un clip de caminar que no trae la suya.
 const WALK_ANIM_SPEED := 0.9
 ## Correspondencia entre los nombres UAL de las animaciones y el perfil humanoide
 ## usado por los modelos Mixamo de infectados.
@@ -141,6 +142,15 @@ var _fall_after := false
 var _force_rise := false
 var _rapid_hits := 0
 var last_blast := {}
+const FALL_SPEED := 1.25
+## Del asiento del coche al pasillo: adelante y hacia el lado libre. Entre los dos asientos el cuerpo no cabe y salía por arriba, flotando.
+const SEAT_AHEAD := 0.45
+const SEAT_ASIDE := 0.85
+const SEAT_TIME := 1.1
+## Vida del infectado en segundos, si estaba sentado antes de levantarse y con qué clip cayó muerto.
+var _state_time_total := 0.0
+var _rise_from := ""   # pose de moribundo de la que se levanta
+var _fell_with := "Death01"
 ## Lanzador de objetos (botellas, ladrillos); null si este tipo no lanza.
 var _thrower: Node
 var _thrown := false
@@ -159,6 +169,8 @@ var _steer: Node
 var _hearing: RefCounted = preload("res://actors/enemies/infected_hearing.gd").new()
 ## Andar propio de cada infectado (E2, infected_gait.gd): perfil, giro con pausa y clip de caminar; es hijo del esqueleto.
 var _gait: SkeletonModifier3D
+var _melt: SkeletonModifier3D
+var _hip_height := 0.92
 var _attack_length := 1.0
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
 var _lie_hold := 0.0
@@ -256,6 +268,12 @@ func _ready() -> void:
     _gait = GAIT.new()
     (skeleton if profiled else self).add_child(_gait)
     _gait.setup(self, skeleton, profiled)
+    if skeleton != null:
+        _melt = MELT.new()
+        skeleton.add_child(_melt)
+        var hips := skeleton.find_bone("Hips")
+        if hips >= 0:
+            _hip_height = maxf((skeleton.global_transform * skeleton.get_bone_global_rest(hips)).origin.y - global_position.y, 0.5)
     _groan_timer = randf_range(2.0, 6.0)
     if start_state == "corpse" or GameState.has_flag(_dead_flag()):
         _lie_dead()
@@ -425,6 +443,7 @@ func _physics_process(delta: float) -> void:
     if target == null:
         target = get_tree().get_first_node_in_group("player") as Node3D
     _state_time += delta
+    _state_time_total += delta
     _tick_blast(delta)
     _hurt.tick(delta, self)
     _cooldown = maxf(_cooldown - delta, 0.0)
@@ -461,7 +480,10 @@ func _physics_process(delta: float) -> void:
                 move = _knock   # derribado por la escopeta: todavía se desliza un poco
                 _knock = _knock.move_toward(Vector3.ZERO, 6.0 * delta)
         State.RISING:
-            if _rise.tick(delta):
+            var done: bool = _rise.tick(delta)
+            var gone: Vector2 = _rise.advance(delta, _hip_height)
+            move = Vector3(gone.x, 0.0, gone.y).rotated(Vector3.UP, model.rotation.y) / maxf(delta, 0.0001)
+            if done:
                 _enter(State.CHASE)
         State.SCREAM:
             # Grita de frente a Isabella: no avanza ni muerde hasta terminar.
@@ -483,7 +505,7 @@ func _physics_process(delta: float) -> void:
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
                 elif distance > data.attack_range * 0.8 or not same_level:
-                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * _gait.advance_factor()
+                    move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * _gait.advance_factor() * _gait.clip_scale
                     move = _steer.adjust(move, delta, same_level, distance)
         State.ATTACK:
             _face(to_target, delta * 0.5)
@@ -563,36 +585,40 @@ func _chase_speed(delta: float) -> float:
     if _sprint_timer <= 0.0:
         _sprinting = not _sprinting
         _sprint_timer = data.sprint_time if _sprinting else data.rest_time * randf_range(0.7, 1.3)
-        _play_gait(0.2)   # Zombie_Run en la ráfaga, caminar en la pausa
+        _play_gait(0.35)   # se apura en la ráfaga, camina en la pausa
         if _sprinting:
             _play_chase_sound()
     return data.sprint_speed if _sprinting else data.walk_speed
 
 
-## Velocidad de la animación de caminar para un avance dado (herido: −20 %).
-func _clip_speed(speed: float) -> float:
-    return speed / WALK_ANIM_SPEED * _hurt.clip_factor() * _gait.gait_scale(false)
+## Velocidad del clip `clip` para avanzar a `speed` m/s sin que patinen los pies.
+func _clip_speed(speed: float, clip: String) -> float:
+    var pace: float = _clips.pace(clip) * _hip_height
+    return minf(speed / (pace if pace > 0.0 else WALK_ANIM_SPEED) * _hurt.clip_factor() * _gait.clip_scale, _clips.STEP_SCALE_MAX)
 
 
 func _apply_clip_speed() -> void:
+    if _walk_clip() != _anim.current_animation.trim_prefix("z/"):
+        _play_gait(0.35)   # recién herido: pasa a cojear
     _anim.speed_scale = _gait_scale()
 
 
-## ¿El paso actual es carrera (ráfaga de un rápido con clip de carrera)?
+## ¿El paso actual es carrera (ráfaga de un rápido con su clip)?
 func _running() -> bool:
     return _sprinting and data.sprint_speed > 0.0 and _clips.has_wanted("run")
 
 
+func _walk_clip() -> String:
+    return _clips.clip_for("run") if _running() else _gait.walk_clip(_clips)
+
+
 func _gait_scale() -> float:
-    var speed := data.sprint_speed if _sprinting else data.walk_speed
-    if _running():
-        return minf(_clips.run_scale(speed) * _hurt.clip_factor() * _gait.gait_scale(true), _clips.RUN_SCALE_MAX)
-    return _clip_speed(speed)
+    return _clip_speed(data.sprint_speed if _running() else data.walk_speed, _walk_clip())
 
 
 ## Reproduce el clip de avance (carrera o caminar) a la velocidad que corresponde.
 func _play_gait(blend: float, new_stride := false) -> void:
-    _play(_clips.clip_for("run") if _running() else _gait.walk_clip(_clips), blend, _gait_scale())
+    _play(_walk_clip(), blend, _gait_scale())
     if new_stride:
         _gait.start_phase(_anim)   # cada uno arranca en otro punto del paso (Z3)
 
@@ -652,7 +678,7 @@ func _tick_blast(delta: float) -> void:
     _daze_hold = 0.0
     _stun_extra = 0.0
     _enter(State.STAGGER)
-    _anim.speed_scale = plan.clip_scale
+    _anim.speed_scale *= plan.clip_scale
 
 
 func _enter(new_state: State) -> void:
@@ -660,23 +686,23 @@ func _enter(new_state: State) -> void:
         _steer.reset()
     if _gait != null:
         _gait.on_state(new_state)
+    var was_down := _is_down()
     state = new_state
     _state_time = 0.0
     match new_state:
         State.IDLE:
-            _play("Zombie_Idle", 0.3)
+            _play(_clips.clip_for("idle"), 0.4, _gait.clip_scale)
         State.FEEDING:
             _play("Consume", 0.3)
         State.LYING:
-            # Tirado en el suelo: primer cuadro de "levantarse", detenido.
-            _anim.speed_scale = 1.0
-            _anim.play("z/LayToIdle")
-            _anim.seek(0.0, true)
-            _anim.pause()
+            _soften(0.45)
+            _rise.lay(_anim)
         State.RISING:
             _lie_hold = 0.0
             _force_rise = false
-            _rise.begin(_anim)  # tirado con espasmos y luego LayToIdle a 0,45×
+            _soften(0.6)
+            _rise.begin(_anim, _rise_from)   # tirado con espasmos y luego se levanta
+            _rise_from = ""
         State.CHASE:
             _play_gait(0.35, true)
             if randf() < 0.5:
@@ -696,12 +722,40 @@ func _enter(new_state: State) -> void:
             _play("Zombie_Idle", 0.15, 1.8)
             Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 4.0, 0.0)
         State.STAGGER:
-            _play(_stagger_anim, 0.1)
+            # Hit_Knockback deja al cuerpo tendido: quien no iba a caer quedaba de espaldas y volvía a pararse girando sobre los talones (dev-46).
+            if _stagger_anim == "Hit_Knockback":
+                _stagger_anim = _clips.clip_for("fall" if _fall_after else "hit_body")
+            _play(_stagger_anim, 0.1, FALL_SPEED if _fall_after else 1.0)
         State.SCREAM:
             _play(_clips.clip_for("scream"), 0.15, _clips.begin_scream())
             Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 0.0, 0.1)
         State.DEAD:
-            _play(_clips.death_clip(randf()), 0.15)
+            # Ya estaba en el suelo: se queda ahí. Antes la muerte partía de pie y el cadáver se paraba solo para volver a caer.
+            if was_down:
+                _soften(0.5)
+                _rise.lay(_anim)
+                _fell_with = _rise.clip
+            else:
+                _fell_with = _clips.death_clip(randf())
+                _play(_fell_with, 0.15)
+
+
+## En el suelo: tendido, a medio levantar o terminando de caer.
+func _is_down() -> bool:
+    match state:
+        State.LYING, State.DYING:
+            return true
+        State.RISING:
+            return _rise.can_knock_down()
+        State.STAGGER:
+            return _fall_after and _state_time > 0.5
+    return false
+
+
+## Funde la postura de ahora con la que viene, cuando no son del mismo clip.
+func _soften(seconds: float) -> void:
+    if _melt != null and is_inside_tree() and _state_time_total > 0.1:   # recién creado no hay de qué venir
+        _melt.start(seconds)
 
 
 ## Embestida de Skull: pega a Isabella si la alcanza; si choca con el entorno queda aturdido (doble daño).
@@ -738,6 +792,8 @@ func _enter_dying() -> void:
         CORPSE_POSE.dress_sitting.call_deferred(self, posed, true)
     elif posed != null and corpse_pose == "sit_seat":
         CORPSE_POSE.sit_seat(posed, model)
+        collision_mask = 0   # la banca lo empujaba hacia arriba: moría sentado en el aire, a 40 cm del asiento
+        axis_lock_linear_y = true
     elif posed != null and corpse_pose == "sit_leg":
         CORPSE_POSE.sit_leg(posed, model)
     else:
@@ -751,13 +807,30 @@ func _enter_dying() -> void:
 func turn() -> void:
     if state != State.DYING:
         return
+    _state_time_total = 1.0
+    _soften(0.6)   # antes de finish(), que deja el cuerpo en reposo: si no, el moribundo aparecía de pie un instante y se volvía a sentar
     _survivor.finish()
-    add_to_group("enemies")
     collision_layer = 8
     collision_mask = 1 | 2
+    _rise_from = corpse_pose
+    if corpse_pose == "sit_seat":
+        axis_lock_linear_y = false
+        _leave_seat()
+    add_to_group("enemies")
     InfectedGore.dress(self)   # quita las manchas de la pose sentada
     Sfx.play("groan", global_position + Vector3.UP * 1.0, -2.0, 0.1)
     _enter(State.RISING)
+
+
+## Se para del asiento hacia el pasillo; el cuerpo que se ve llega de a poco (infected_melt.gd).
+func _leave_seat() -> void:
+    for side: float in [1.0, -1.0]:
+        var step := _forward() * SEAT_AHEAD + _forward().rotated(Vector3.UP, PI * 0.5) * SEAT_ASIDE * side
+        if not test_move(global_transform.translated(step + Vector3.UP * 0.02), Vector3.UP * 0.05):
+            global_position += step
+            if _melt != null:
+                _melt.carry(-step, SEAT_TIME)
+            return
 
 
 func _die() -> void:
@@ -766,8 +839,10 @@ func _die() -> void:
     remove_from_group("enemies")
     collision_layer = 0
     collision_mask = 1  # muerto: solo choca con el piso; Isabella ya no lo empuja ni lo arrastra
-    # La bandera guarda dónde cayó (números sueltos: la partida se guarda en JSON).
-    GameState.set_flag(_dead_flag(), [global_position.x, global_position.y, global_position.z, model.rotation.y])
+    # La bandera guarda dónde cayó (números sueltos: la partida se guarda en JSON). Al volver queda en la última pose de Death01, que termina
+    # con la cadera más atrás que las otras caídas.
+    var at := global_position + (Vector3.ZERO if _fell_with == "Death01" else _forward() * 0.6 * _hip_height)
+    GameState.set_flag(_dead_flag(), [at.x, at.y, at.z, model.rotation.y])
     GameState.flags.erase(_wound_flag())
     _play_death_sound()
     died.emit(self)

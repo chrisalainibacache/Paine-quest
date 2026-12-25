@@ -8,9 +8,10 @@ extends RefCounted
 const SOURCE_SCENE := "res://assets/characters/animations/ual2_zombie.glb"
 ## Clips de los modelos vinish (Z4): su esqueleto de origen es el de los vinish, no el de UAL.
 const VINISH_SCENE := "res://assets/characters/infected/vinish/zombie_woman.glb"
-const VINISH_CLIPS: Array[String] = ["Zombie_Run", "Zombie_Scream", "Zombie_Bite", "Death02", "Zombie_Walk_Shamble",
-    "Zombie_Attack", "Zombie_Hit"]
+const VINISH_CLIPS: Array[String] = ["Zombie_Scream", "Zombie_Bite", "Zombie_Attack", "Zombie_Hit"]
 const FPS := 30.0
+## Las capturas van a menos cuadros: son lentas, y armar la biblioteca de cada modelo cuesta según los cuadros.
+const MOCAP_FPS := 18.0
 ## Animaciones en las que los brazos del clip original cuelgan hacia ATRÁS (se ven "con las manos cruzadas atrás").
 ## Se les adelanta el brazo: dirección del brazo (x se invierte en el lado derecho) y cuánto del vaivén original se conserva.
 const ARM_FIX_ANIMS: Array[String] = ["Zombie_Walk_Fwd", "Zombie_Idle", "Zombie_Scratch"]
@@ -22,6 +23,9 @@ const THROW_LENGTH := 1.0
 ## el encorvado original los dobla hasta tapar la cara; así quedan inclinados pero se les ve.
 const STOOP_BONES: Array[String] = ["Spine", "Chest", "UpperChest", "Neck", "Head"]
 const STOOP_KEEP := 0.5
+## Clips en que el cuerpo va por el suelo: ahí el tronco se endereza respecto a la CADERA y no al piso. Contra el piso, un cuerpo tendido
+## quedaba con el torso y la cabeza a medio levantar, sin apoyarse en nada (dev-46: «se levantan como si levitaran»).
+const FLOOR_ANIMS: Array[String] = ["Death01", "Hit_Knockback", "LayToIdle", "Consume"]
 ## Teclas del brazo derecho al lanzar: [segundo, dirección del brazo, dirección del antebrazo] (x<0 = lado derecho).
 const THROW_KEYS := [
     [0.0, Vector3(-0.30, -0.45, 0.84), Vector3(-0.05, -0.10, 0.99)],
@@ -30,6 +34,11 @@ const THROW_KEYS := [
     [0.55, Vector3(-0.10, 0.05, 0.99), Vector3(-0.05, 0.05, 0.99)],
     [1.00, Vector3(-0.25, -0.55, 0.80), Vector3(-0.05, -0.30, 0.95)],
 ]
+
+## Brazos y piernas -> hueso que les sigue: se copia hacia dónde APUNTA el hueso y no solo cuánto giró. Los modelos que descansan con los brazos
+## caídos (la señora del abrigo rojo) quedaban con los codos echados hacia atrás.
+const NEXT := {"LeftUpperArm": "LeftLowerArm", "LeftLowerArm": "LeftHand", "RightUpperArm": "RightLowerArm", "RightLowerArm": "RightHand",
+    "LeftUpperLeg": "LeftLowerLeg", "LeftLowerLeg": "LeftFoot", "RightUpperLeg": "RightLowerLeg", "RightLowerLeg": "RightFoot"}
 
 ## Reposo de cada esqueleto fuente (por escena): {bones: nombre -> {parent, local, global}, order, frame}.
 static var _sources: Dictionary = {}
@@ -52,9 +61,19 @@ static func _load_source(path: String) -> Dictionary:
             "global": skeleton.get_bone_global_rest(i).basis.orthonormalized().get_rotation_quaternion(),
         }
         order.append(bone_name)
+        bones[bone_name]["axis"] = _axis(skeleton, bone_name)
     scene.free()
     _sources[path] = info
     return info
+
+
+## Hacia dónde apunta un hueso en reposo, en el espacio del esqueleto (cero si no es de brazo ni de pierna).
+static func _axis(skeleton: Skeleton3D, bone_name: String) -> Vector3:
+    var here := skeleton.find_bone(bone_name)
+    var next := skeleton.find_bone(NEXT.get(bone_name, ""))
+    if here < 0 or next < 0:
+        return Vector3.ZERO
+    return (skeleton.get_bone_global_rest(next).origin - skeleton.get_bone_global_rest(here).origin).normalized()
 
 
 ## Giro del nodo esqueleto respecto a la raíz del modelo (los FBX traen armaduras giradas).
@@ -94,6 +113,7 @@ static func apply(library: AnimationLibrary, skeleton: Skeleton3D, model: Node3D
 static func _convert(animation_name: StringName, animation: Animation, skeleton: Skeleton3D, target_index: Dictionary, to_target: Quaternion, skeleton_path: String, src: Dictionary) -> void:
     var source: Dictionary = src["bones"]
     var order: Array = src["order"]
+    var mocap := animation.has_meta("root") or animation.has_meta("speed")
     # Pista de rotación de cada hueso fuente.
     var tracks: Dictionary = {}
     for t in animation.get_track_count():
@@ -105,10 +125,17 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
         tracks[String(path.get_subname(0))] = t
     if tracks.is_empty():
         return
-    var steps := maxi(int(ceil(animation.length * FPS)), 1)
+    var fps := MOCAP_FPS if mocap else FPS
+    var steps := maxi(int(ceil(animation.length * fps)), 1)
     var times: Array[float] = []
     for s in steps + 1:
-        times.append(minf(float(s) / FPS, animation.length))
+        times.append(minf(float(s) / fps, animation.length))
+    # Lo que hay que girar cada hueso del destino para que en reposo apunte como el de la fuente.
+    var aligned: Dictionary = {}
+    for bone_name: String in NEXT:
+        var own := _axis(skeleton, bone_name)
+        if own != Vector3.ZERO and source.has(bone_name) and source[bone_name]["axis"] != Vector3.ZERO:
+            aligned[bone_name] = Quaternion(own, (to_target * (source[bone_name]["axis"] as Vector3)).normalized())
     # Rotación local de salida por hueso destino y por instante.
     var output: Dictionary = {}
     var frames: Array[Array] = []
@@ -131,6 +158,9 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
             var rest_global: Quaternion = info["global"]
             var sk_delta: Quaternion = (source_global[bone_name] as Quaternion) * rest_global.inverse()
             delta[bone_name] = to_target * sk_delta * to_target.inverse()
+        var hips := Quaternion.IDENTITY   # las capturas van tal cual: ya son el cuerpo de una persona
+        if String(animation_name) in FLOOR_ANIMS:
+            hips = delta.get("Hips", hips)
         # Orientación global animada del destino, recorriendo la jerarquía destino.
         var target_global: Array[Quaternion] = []
         target_global.resize(skeleton.get_bone_count())
@@ -147,9 +177,9 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
                     p = skeleton.get_bone_parent(p)
                 if p >= 0:
                     d = delta[skeleton.get_bone_name(p)]
-            if bone_name in STOOP_BONES:
-                d = Quaternion.IDENTITY.slerp(d, STOOP_KEEP)
-            target_global[i] = d * rest_global
+            if bone_name in STOOP_BONES and not mocap:
+                d = hips.slerp(d, STOOP_KEEP)
+            target_global[i] = d * (aligned.get(bone_name, Quaternion.IDENTITY) as Quaternion) * rest_global
         frames.append(target_global)
     if String(animation_name) == "Zombie_Throw":
         _reach_arm(skeleton, frames, "Left")

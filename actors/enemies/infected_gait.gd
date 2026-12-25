@@ -33,8 +33,12 @@ const FOREARM_BEND := 0.3
 const HEAD_NECK_SHARE := 0.6   # del ladeo de la cabeza, parte va al cuello
 const SWAY := 0.04   # balanceo lateral del cuerpo (m)
 const CLIP_VARIATION := 0.12   # ±12 % de velocidad de clip (Z3)
-const SHAMBLE_CHANCE := 0.4   # parte que usa el segundo clip de caminar (vinish)
-const SHAMBLE_SCALE := 1.19   # el clip dura 1,9 s y Zombie_Walk_Fwd a ritmo normal 1,6 s: mismo compás
+## Andares capturados de personas (tools/bake_infected_mocap.gd) y cuánto toca cada uno. Los dos últimos cojean: son también los de un herido.
+const WALKS: Array[String] = ["Walk_Zombie", "Walk_Drunk", "Walk_HurtLeg", "Walk_Wounded"]
+const WALK_WEIGHTS: Array[float] = [0.35, 0.2, 0.25, 0.2]
+const WALK_FALLBACK := "Zombie_Walk_Fwd"
+## Las capturas ya traen el cuerpo entero: el perfil solo le suma un poco de torso y de cabeza, y nada a brazos ni piernas.
+const WALK_BODY := 0.5
 const BLEND_RATE := 5.0
 const TURN_PAUSE_ANGLE := deg_to_rad(60.0)
 const PAUSE_MIN := 0.2
@@ -44,7 +48,7 @@ const TURN_DONE := 0.14
 var profile := 0   # índice en PROFILES.TABLE
 var clip_scale := 1.0   # multiplica la velocidad del clip de caminar
 var phase := 0.0   # fase inicial (0..1) en el ciclo del clip
-var shamble := false
+var walk := WALKS[0]
 var limp_side := 1.0   # +1 izquierda, −1 derecha
 var pause_left := 0.0
 var _body: Infected
@@ -91,10 +95,17 @@ func _pick_profile() -> void:
     profile = PROFILES.roll(_rng, _body.data.gait_weights)
     clip_scale = 1.0 + _rng.randf_range(-CLIP_VARIATION, CLIP_VARIATION)
     phase = _rng.randf()
-    shamble = _rng.randf() < SHAMBLE_CHANCE and _body.data.sprint_speed <= 0.0   # el que corre en ráfagas no arrastra
+    var pick := _rng.randf()
     limp_side = 1.0 if _rng.randf() < 0.5 else -1.0
     _head_side = 1.0 if _rng.randf() < 0.5 else -1.0
     _mag = _rng.randf_range(0.8, 1.2)
+    walk = WALKS[0]
+    if _body.data.sprint_speed <= 0.0:   # el que se apura no cojea
+        for i in WALKS.size():
+            pick -= WALK_WEIGHTS[i]
+            if pick <= 0.0:
+                walk = WALKS[i]
+                break
     force_profile(profile)
 
 
@@ -134,7 +145,7 @@ func on_state(state: int) -> void:
         Infected.State.IDLE:
             _set_goal(0.7, 0.0, 0.0)
         Infected.State.CHASE:
-            _set_goal(1.0, 1.0, 1.0)
+            _set_goal(WALK_BODY, 0.0, 0.0)
         Infected.State.SCREAM, Infected.State.ATTACK:
             _set_goal(0.4, 0.0, 0.0)
         Infected.State.STAGGER, Infected.State.THROW, Infected.State.CHARGE, Infected.State.FEEDING:
@@ -263,20 +274,18 @@ func _restore() -> void:
         _body.model.position.z = _model_base.z
 
 
-## Velocidad de clip de este individuo respecto al clip de caminar normal (variación ±12 % y, si usa el otro clip, su compás).
-func gait_scale(running: bool) -> float:
-    return clip_scale * (SHAMBLE_SCALE if shamble and not running else 1.0)
-
-
 ## Pone el clip recién iniciado en el punto del paso de este individuo.
 func start_phase(anim: AnimationPlayer) -> void:
     if anim.current_animation_length > 0.0:
         anim.seek(phase * anim.current_animation_length, true)
 
 
-## Nombre del clip de caminar de este individuo (el de vinish si existe en la biblioteca).
+## Clip de caminar de este individuo; herido o con un tiro en la pierna, cojea de verdad.
 func walk_clip(clips: RefCounted) -> String:
-    return clips.clip_for("walk_alt") if shamble else "Zombie_Walk_Fwd"
+    var wanted := walk
+    if _body._hurt.limp and not walk in WALKS.slice(2):
+        wanted = WALKS[2 if limp_side > 0.0 else 3]
+    return wanted if clips.has_clip(wanted) else WALK_FALLBACK
 
 
 ## ¿Está parado girando? Solo durante la pausa (0,2–0,5 s). Antes también se quedaba quieto mientras le faltaran más de 60°:

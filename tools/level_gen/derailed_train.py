@@ -78,7 +78,7 @@ for name, pos, size, mat in (("Leaf", (6.25, 1.95, 1.53), (0.8, 1.9, 0.04), "tra
     k.mesh(name, "Interactables/WagonDoor", size, k.s.res(M(mat), "Material"), pos)
 # Primer encuentro con Skull (stalker_train.gd): ella sale de la caseta hacia el vagón y él cae a su espalda, al este; corre alejándose de él
 # y nunca se cruzan. Las dos marcas son las de la cinemática «Skull en el tren»: si cambia una, cambia la otra.
-ISABELLA_MARK, SKULL_MARK = (-3.4, 0.05, 1.35), (4.8, 0.05, 0.75)
+ISABELLA_MARK, SKULL_MARK = (-3.4, 0.05, 1.0), (4.8, 0.05, 1.0)
 with k.untracked():
     k.interact("FirstEncounter", "stalker_train", (-9.6, 0.0, 1.9), door_path='NodePath("../ToWagon")', scene='NodePath("../SceneSkull")', starts_at_x="-4.4",
                isabella_mark=v3(ISABELLA_MARK), skull_mark=v3(SKULL_MARK),

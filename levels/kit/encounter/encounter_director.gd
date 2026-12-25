@@ -63,6 +63,7 @@ func _init() -> void:
 
 func _ready() -> void:
     process_physics_priority = 10   # después de Isabella: el títere camina sobre lo que ella ya calculó
+    add_to_group("encounters")
     if (not once_flag.is_empty() and GameState.has_flag(once_flag)) or (not skip_if_flag.is_empty() and GameState.has_flag(skip_if_flag)):
         _go(State.DONE)   # ya se vio (también al cargar una partida): no se arma ni el modelo
         return
@@ -150,6 +151,20 @@ func _wait(step: float) -> void:
     _ready_for = _ready_for + step if _guards_ok() else 0.0
     if (actor != null or _reel.wanted()) and _ready_for >= delay:
         _arm()
+
+
+## ¿Es la escena que sigue a la intro de la sala? SceneLoader la parte apenas terminan las líneas, sin devolver los controles entremedio.
+func follows_intro() -> bool:
+    return enabled and state == State.WAITING and trigger_flag.begins_with("intro:") and GameState.has_flag(trigger_flag) and _reel.wanted()
+
+
+## Parte ahora mismo, sin esperar `delay`. Falso si algo lo impide (queda esperando como siempre).
+func start_now() -> bool:
+    _player = get_tree().get_first_node_in_group("player") as Player
+    if not _guards_ok():
+        return false
+    _arm()
+    return true
 
 
 func _guards_ok() -> bool:

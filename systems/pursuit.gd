@@ -22,7 +22,6 @@ const RETURN_DISTANCE := 5.0
 const MAX_STANDING := 1
 ## Más cerca que esto de la puerta, no cabe para entrar sin aplastarla.
 const PUSH_RANGE := 2.6
-const SAFE_HEALTH := 60
 
 static var _instance: Pursuit
 ## Quiénes piden que no aparezca (una conversación, una escena).
@@ -85,8 +84,7 @@ static func start_with_scene() -> void:
 ## Punto de reintento justo antes de Skull: morir no devuelve hasta la última máquina de escribir. Con un mínimo de vida, para que
 ## reintentar valga la pena.
 static func safe_point() -> void:
-    GameState.mark_checkpoint()
-    GameState.run_checkpoint["health"] = maxi(GameState.health, SAFE_HEALTH)
+    SaveSystem.autosave()
 
 
 ## Cuerpo listo para esta sala, todavía sin aparecer.

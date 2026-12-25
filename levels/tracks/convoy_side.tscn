@@ -680,7 +680,7 @@ skull_from = Vector3(13.9, 0.05, 1.5)
 skull_mark = Vector3(10.3, 0.05, 1)
 front_camera = "Cam4"
 lines = PackedStringArray("¡Corra, señorita! ¡A ese no lo para nadie!")
-after_lines = PackedStringArray("Leo: ¡Al galpón, Isabella! ¡Corre!")
+after_lines = PackedStringArray("Mierda. Debo correr.", "Leo: ¡Al galpón, Isabella! ¡Corre!")
 
 [node name="Enemies" type="Node3D" parent="."]
 

@@ -36,7 +36,7 @@ static var use_spawn_transform := false
 static var play_time := 0.0
 ## Cambia cuando Isabella recoge, lee, abre o resuelve algo relevante.
 static var progress_revision := 0
-## Punto de reintento de ESTA partida: inicio, última máquina de escribir o inicio de capítulo.
+## Punto de reintento de ESTA partida: inicio, entrada de la última sala o última máquina de escribir.
 ## Evita que morir cargue un guardado viejo de otra partida.
 static var run_checkpoint: Dictionary = {}
 

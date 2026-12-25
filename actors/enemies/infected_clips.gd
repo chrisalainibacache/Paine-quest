@@ -4,12 +4,13 @@ extends RefCounted
 
 ## Acción -> clip pedido.
 const WANTED := {
-    "run": "Zombie_Run",
+    "run": "Walk_Hurry",
     "scream": "Zombie_Scream",
     "bite": "Zombie_Bite",
-    "walk_alt": "Zombie_Walk_Shamble",
+    "idle": "Idle_Sway",
+    "fall": "Fall_Back",
     "death_a": "Death01",
-    "death_b": "Death02",
+    "death_b": "Fall_Back",
     "attack_alt": "Zombie_Attack",
     "hit_body": "Zombie_Hit",
 }
@@ -18,16 +19,15 @@ const FALLBACK := {
     "run": "Zombie_Walk_Fwd",
     "scream": "Zombie_Idle",
     "bite": "Zombie_Scratch",
-    "walk_alt": "Zombie_Walk_Fwd",
+    "idle": "Zombie_Idle",
+    "fall": "Hit_Knockback",
     "death_a": "Death01",
     "death_b": "Death01",
     "attack_alt": "Zombie_Scratch",
     "hit_body": "Hit_Chest",
 }
-## Metros por segundo que cubre Zombie_Run a velocidad 1 (tools/measure_stride.gd: vinish 1,17 a 1,42).
-const RUN_NATURAL_SPEED := 1.2
-## Tope de la velocidad del clip de carrera: más rápido se ve como temblor (los pies patinan un poco).
-const RUN_SCALE_MAX := 2.4
+## Tope de la velocidad de cualquier paso: más rápido se ve como cámara rápida (dev-46: «corren como si fueran Usain Bolt»).
+const STEP_SCALE_MAX := 2.2
 ## Duración del grito en segundos (el clip dura 2,6 s y se acelera para que sea ≈1 s).
 const SCREAM_TIME := 1.0
 
@@ -66,9 +66,9 @@ func speed_to_last(clip: String, seconds: float) -> float:
     return _anim.get_animation("z/" + clip).length / seconds
 
 
-## Velocidad del clip de carrera para avanzar a `move_speed` m/s (si cae al respaldo, la fórmula de caminar la pone el infectado).
-func run_scale(move_speed: float) -> float:
-    return clampf(move_speed / RUN_NATURAL_SPEED, 1.0, RUN_SCALE_MAX)
+## Alturas de cadera por segundo que avanza un clip de caminar a velocidad 1 (lo trae la captura); 0 = clip sin ese dato.
+func pace(clip: String) -> float:
+    return float(_anim.get_animation("z/" + clip).get_meta("speed", 0.0)) if has_clip(clip) else 0.0
 
 
 ## ¿Corresponde gritar ahora? Solo la primera vez, y solo si el clip de grito existe.

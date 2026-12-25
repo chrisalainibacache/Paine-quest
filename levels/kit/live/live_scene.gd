@@ -9,6 +9,8 @@ signal finished(completed: bool)
 const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
 const MIN_READ := 1.0
+## Si el teléfono se queda pegado cargando, la escena espera: no se come un pedazo de golpe.
+const MAX_STEP := 0.1
 
 ## {at, pos, look, fov[, to_pos, to_look, to_fov, up, follow: &"salinas"|&"isabella", shake, key: [pos, color, energía], rim: [pos, color, energía]]}
 var shots: Array[Dictionary] = []
@@ -103,7 +105,7 @@ func _process(delta: float) -> void:
         _camera.make_current()
     if Dialogue.is_speaking():
         return
-    clock += delta
+    clock += minf(delta, MAX_STEP)
     _jolt = maxf(_jolt - delta * 1.6, 0.0)
     while _cue < cues.size() and clock >= float(cues[_cue][0]):
         (cues[_cue][1] as Callable).call()

@@ -1136,7 +1136,7 @@ func _weapons(player: Player) -> void:
         var speed := runner._chase_speed(0.02)
         fastest = maxf(fastest, speed)
         slowest = minf(slowest, speed)
-    _check(fastest >= 3.0 and slowest < 1.0, "el infectado rápido corre a ráfagas (%.1f / %.1f m/s)" % [fastest, slowest])
+    _check(fastest >= 1.7 and fastest <= Player.JOG_SPEED * 0.6 and slowest < 1.0, "el infectado rápido se apura a ráfagas, sin correr como atleta (%.1f / %.1f m/s)" % [fastest, slowest])
     runner.free()
 
 
@@ -1554,9 +1554,11 @@ func _p15_station_puzzles() -> void:
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
     var locker: Node = corridor.get_node("Interactables/HectorLocker")
-    _check("assault_rifle" in locker.content_item_ids and "ammo_rifle" in locker.content_item_ids
-        and locker.required_flag == "puzzle:station_locker_code:code_solved",
-        "P15: el casillero de Héctor guarda el fusil con sus balas y 9 mm, tras la clave")
+    _check("ammo_rifle" in locker.content_item_ids and locker.required_flag == "puzzle:station_locker_code:code_solved",
+        "P15: el casillero de Héctor guarda más balas del fusil y 9 mm, tras la clave")
+    var long_gun: Node = corridor.get_node("Interactables/LongGun")
+    _check(long_gun.item.id == "assault_rifle" and corridor.get_node("Interactables/LongGunAmmo").item.id == "ammo_rifle",
+        "el fusil está a la vista sobre la banca del pasillo, con balas al lado (dev-46: no lo encontró)")
     _check(corridor.get_node("Interactables/LockerCode").puzzle == locker_code, "P15: el candado del casillero usa la clave 0712")
     corridor.free()
     var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()

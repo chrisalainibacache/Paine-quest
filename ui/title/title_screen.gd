@@ -1,5 +1,5 @@
 extends Control
-## Pantalla de título: nueva partida o continuar desde la última máquina de escribir.
+## Pantalla de título: nueva partida o continuar la última que se jugó (systems/save_system.gd).
 
 const GAME_SCENE := "res://main.tscn"
 const CREDITS_SCENE := "res://ui/title/credits_screen.tscn"

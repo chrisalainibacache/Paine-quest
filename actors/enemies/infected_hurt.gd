@@ -9,8 +9,8 @@ enum Zone { NONE, LEG, HEAD }
 const HURT_FRACTION := 0.5
 const CLIP_FACTOR := 0.8
 const LIMP_ADVANCE := 0.85
-const STUMBLE_HURT := 0.4
-const STUMBLE_LEG := 0.45
+const STUMBLE_HURT := 0.15   # poco: el clip de cojera ya trae el trompicón, y más hacía patinar los pies
+const STUMBLE_LEG := 0.2
 ## Un impacto a menos de esta altura sobre los pies es «en la pierna».
 const LEG_HEIGHT := 0.6
 ## Un impacto a más de esta altura sobre los pies es «en la cabeza» (igual que InfectedGore.reaction).

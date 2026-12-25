@@ -52,7 +52,7 @@ k.live_cue("SceneBoleteria", "boleteria", requires=("found:pistol",), forbid=("b
 k.pickup("GuardPistol", (-3.25, 0.78, -0.3), "pistol", rot=(0, 0.5, 0), sets_flag="found:pistol")
 k.pickup("GuardAmmo", (-3.2, 0.77, -0.65), "ammo_9mm", 12, rot=(0, 0.5, 0))
 k.pickup("Ammo", (-3.25, 0.77, -0.05), "ammo_9mm", 15, rot=(0, 1.2, 0))
-# El fusil de don Héctor ya no está aquí: quedó en su casillero del pasillo (service_corridor.py, código 0712).
+# El fusil de don Héctor ya no está aquí: quedó en la banca del pasillo, y sus balas en el casillero (service_corridor.py, código 0712).
 k.note("Log", (-1.3, 1.05, 2.55), "ticket_log", paper_rot=(0, 0.2, 0), kind="ledger", paper_scale=0.9)
 # Caja fuerte (frente en z=-2.87, espalda al muro): quedó abierta (sin puzle). Encima, el papel de Rosa: la pista del casillero de don Héctor (código 0712).
 k.container("SafeContents", (2.55, 0, -3.0), "station_safe",

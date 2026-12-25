@@ -34,7 +34,8 @@ func _texts(id: String, data: Dictionary) -> void:
             if String(option[1]).length() > text.length():
                 text = option[1]   # la más larga manda
         var time := float(line["until"]) - float(line["at"])
-        if text.length() > 70 or "carabinero" in text.to_lower() or time < 1.39 or float(line["at"]) < last - 0.001 or float(line["until"]) > length or not Dialogue.SPEAKERS.has(Dialogue.speaker_of(text)):
+        if text.length() > 70 or "carabinero" in text.to_lower() or time < 1.39 or float(line["at"]) < last - 0.001 or float(line["until"]) > length \
+                or (":" in text and Dialogue.speaker_of(text).is_empty()):   # sin nombre = lo que piensa Isabella
             slow.append("%s (%.2f s)" % [text, time])
         last = float(line["until"])
     _check(slow.is_empty(), "%s: los textos caben, se leen y no se pisan %s" % [id, slow])

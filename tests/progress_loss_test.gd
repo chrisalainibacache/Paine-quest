@@ -13,6 +13,7 @@ func _run() -> void:
     await _retry_after_cold_resume()
     await _container_with_one_free_slot()
     await _pause_with_dialogue_open()
+    await _continue_is_this_game()
     SESSION_RESUME.clear_session()
     _finish()
 
@@ -111,3 +112,38 @@ func _pause_with_dialogue_open() -> void:
         "Mensaje: con un mensaje abierto también se guarda la sesión")
     await _close_dialogues()
     SESSION_RESUME.clear_session()
+
+
+## Dev-46: con una partida vieja guardada al comienzo del capítulo 2, morir en el capítulo 1 y tocar CONTINUAR saltaba al capítulo 2.
+func _continue_is_this_game() -> void:
+    const HALL := "res://levels/station/waiting_room.tscn"
+    main.queue_free()
+    await _frames(3)
+    SaveSystem.delete_save()
+    GameState.new_game()
+    GameState.room_path = "res://levels/tracks/track_north.tscn"
+    var old := FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)   # como la dejaba el fin del capítulo 1 en las versiones anteriores
+    old.store_string(JSON.stringify(GameState.to_data()))
+    old.close()
+    _check(SaveSystem.has_save() and SaveSystem.read_data().get("room_path") == "res://levels/tracks/track_north.tscn",
+        "Continuar: sin punto automático, sirve la partida vieja")
+
+    GameState.new_game()
+    main = (load("res://main.tscn") as PackedScene).instantiate()
+    root.add_child(main)
+    await _frames(20)
+    _check(SaveSystem.read_data().get("room_path") == GameState.START_ROOM, "Continuar: apenas parte la partida nueva, CONTINUAR abre esa")
+    GameState.set_flag("found:algo_del_anden")
+    SceneLoader.go_to(HALL, "from_platform")
+    await create_timer(1.6).timeout
+    main.player.health = 9
+    GameState.health = 9
+    SceneLoader.go_to(GameState.START_ROOM, "from_waiting_room")
+    await create_timer(1.6).timeout
+    main.player.take_damage(50, Vector3.ZERO)
+    await _frames(5)
+    _check(not main.player.is_alive(), "Continuar: murió en el andén")
+    _check(SaveSystem.load_game() and GameState.room_path == GameState.START_ROOM and GameState.spawn_id == "from_waiting_room",
+        "Continuar: vuelve a la entrada de la sala donde murió (%s)" % GameState.room_path)
+    _check(GameState.has_flag("found:algo_del_anden") and GameState.health >= SaveSystem.RETRY_HEALTH,
+        "Continuar: con lo que llevaba y vida para seguir (%d)" % GameState.health)

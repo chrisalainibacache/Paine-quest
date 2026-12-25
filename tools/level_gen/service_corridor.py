@@ -45,23 +45,27 @@ k.block("BarricadeB", _bar, (5.40, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=
 # Sin la pistola la barra no se mueve: al otro lado está la bodega, y sin pasar por la boletería el capítulo se terminaba con las manos vacías.
 k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
            blocked_lines='PackedStringArray("Al otro lado, algo arrastra los pies. Es pesado.", "Isabella: «Con las manos vacías, no.»", "Leo: Rosa dejó un arma en la boletería.")')
-k.pickup("Handroll", (-1.7, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
+k.pickup("Handroll", (-2.48, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
+# El fusil de don Héctor, sobre la banca: se ve desde las dos cámaras del pasillo. Dentro del casillero, detrás de una clave, no lo encontraba nadie (dev-46).
+k.pickup("LongGun", (-1.68, 0.46, -0.36), "assault_rifle", rot=(0, 1.45, 0), sets_flag="seen:long_gun")
+k.pickup("LongGunAmmo", (-2.22, 0.45, -0.36), "ammo_rifle", 30, rot=(0, 0.4, 0))
+k.story_beat("LongGunBeat", ["Leo: ¡En la banca, Isabella! El arma larga de don Héctor."], requires_flag="found:pistol", once_flag="seen:long_gun", play_now=True, shout_only=True)
 # Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
 k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
 k.pickup("Ammo", (3.9, 0.5, -0.62), "ammo_9mm", 10, rot=(0, 2.0, 0))
 k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables, arrancados a tirones.", "Hay pelos enredados en el cobre."], reach=1.1)
-# El casillero de don Héctor (el segundo) guarda su fusil y todas las balas: es el premio por leer. Candado de cuatro números = la hora en que volvieron los pasajeros (7:12 → 0712).
+# El casillero de don Héctor (el segundo) guarda las demás balas de su fusil: es el premio por leer. Candado de cuatro números = la hora en que volvieron los pasajeros (7:12 → 0712).
 # Pistas: el papel de Rosa sobre la caja fuerte, el libro de la boletería y el reloj detenido de la sala de espera.
 k.code_lock("LockerCode", (-2.4, 0, -0.3), "station_locker_code", reach=1.0,
             failed_text="El candado no cede. Son cuatro números: una hora.",
             solved_text="Clic. El casillero de don Héctor se abre.")
 with k.untracked():
-    k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("assault_rifle", "ammo_rifle", "ammo_9mm"), counts=(1, 75, 20),
+    k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("ammo_rifle", "ammo_9mm"), counts=(60, 20),
                 required_flag="puzzle:station_locker_code:code_solved", reach=1.1,
                 locked_text="Casillero «H. SOTO». Candado de cuatro números.")
     k.label("HectorTag", "Interactables", (-2.72, 1.62, -0.52), "H. SOTO", 14, (0.92, 0.85, 0.6))
 k.leo_hint("LeoLocker", (-2.0, 0, 0.3), [
-    "Leo: Ese casillero dice H. SOTO. Rosa guardó ahí el arma larga.",
+    "Leo: Casillero H. SOTO. Rosa guardó ahí las balas del arma larga.",
     "Leo: Rosa dejó la clave en un papel, en la boletería.",
     "Leo: Es la hora en que volvieron los pasajeros: 7:12. Prueba 0712."], show_if="found:pistol", hide_if="puzzle:station_locker:container_searched")
 # Hernán ya no cruza este pasillo: su escena de encuentro está en la oficina del jefe (oficina_jefe.py, E2).

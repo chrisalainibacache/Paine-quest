@@ -321,6 +321,13 @@ func _raul_knows_you_have_the_key() -> void:
 
 # --- Estado de las salas ---------------------------------------------------------------------------------------------------
 
+## Dónde se ve el cuerpo en el piso: la cadera, porque cada caída termina con el cuerpo a distinta distancia de su punto.
+func _hips_of(body: Infected) -> Vector3:
+    var skeleton: Skeleton3D = body._skeleton_of_model()
+    var at := (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Hips"))).origin
+    return Vector3(at.x, 0.0, at.z)
+
+
 ## 10. Un muerto queda donde cayó y un herido sigue herido al volver.
 func _bodies_and_wounds_stay() -> void:
     _reset()
@@ -330,7 +337,8 @@ func _bodies_and_wounds_stay() -> void:
     body.global_position = spot
     body.model.rotation.y = 0.7
     body.take_hit(999, spot + Vector3(0, 1.3, 2), spot + Vector3(0, 1.0, 0), 0.0)
-    await _frames(10)
+    await _frames(90)
+    var seen := _hips_of(body)
     await _go(ST + "platform.tscn", "from_service_corridor")
     _freeze_enemies()
     var hurt: Infected = main.room.get_node("Enemies/Horde1")
@@ -340,8 +348,8 @@ func _bodies_and_wounds_stay() -> void:
     GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
     await _go(ST + "service_corridor.tscn", "from_platform")
     body = main.room.get_node("Enemies/Lying")
-    _check(not body.is_alive() and body.global_position.distance_to(spot) < 0.3 and absf(body.model.rotation.y - 0.7) < 0.1,
-        "el muerto del pasillo sigue donde cayó (%s)" % body.global_position)
+    _check(not body.is_alive() and _hips_of(body).distance_to(seen) < 0.4 and absf(body.model.rotation.y - 0.7) < 0.1,
+        "el muerto del pasillo sigue donde cayó (la cadera, a %.2f m)" % _hips_of(body).distance_to(seen))
     await _go(ST + "platform.tscn", "from_service_corridor")
     _freeze_enemies()
     hurt = main.room.get_node("Enemies/Horde1")
@@ -355,14 +363,15 @@ func _bodies_and_wounds_stay() -> void:
     spot = Vector3(1.2, 0.05, 1.6)
     fuentes.global_position = spot
     fuentes.take_hit(999, spot + Vector3(0, 1.3, 2), spot + Vector3(0, 1.0, 0), 0.0)
-    await _frames(10)
+    await _frames(90)
+    seen = _hips_of(fuentes)
     await _go(ST + "service_corridor.tscn", "from_storeroom")
     await _go(ST + "storeroom.tscn", "from_corridor")
     _freeze_enemies()
     fuentes = main.room.get_node("Enemies/Fuentes")
     var anim: AnimationPlayer = fuentes.get_node("AnimationPlayer")
-    _check(not fuentes.is_alive() and fuentes.global_position.distance_to(spot) < 0.3 and anim.assigned_animation == "z/Death01",
-        "Fuentes muerto en medio de la bodega queda tendido ahí (%s)" % fuentes.global_position)
+    _check(not fuentes.is_alive() and _hips_of(fuentes).distance_to(seen) < 0.4 and anim.assigned_animation == "z/Death01",
+        "Fuentes muerto en medio de la bodega queda tendido ahí (la cadera, a %.2f m)" % _hips_of(fuentes).distance_to(seen))
 
 
 ## 11. El mapa no da por terminada la bodega si Fuentes todavía tiene la escopeta.

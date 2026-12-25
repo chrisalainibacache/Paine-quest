@@ -13,7 +13,7 @@ const RULES := [
     [["Ya tienes la llave", "Usa la llave en la reja", "usa la llave en la reja", "¿Encontró la llave de la reja?"], ["item:gate_key"]],
     [["El portón del andén sur. Está trancado", "Ese portón se abre desde el andén sur"], ["!flag:one_way_open:station_shortcut_1"]],
     # Casillero de don Héctor
-    [["Rosa guardó ahí el arma larga", "Prueba 0712"], ["!flag:puzzle:station_locker:container_searched"]],
+    [["Rosa guardó ahí las balas del arma larga", "Prueba 0712"], ["!flag:puzzle:station_locker:container_searched"]],
     # Llave del maquinista y galpón
     [["Ahí está la llave del galpón", "La llave quedó en el vagón", "El conductor guardó una en el vagón", "Vuelve al vagón. El estuche"], ["!item:engineer_key", "!flag:unlocked:shed_gate"]],
     [["Tu llave es de EFE", "Usa la llave del maquinista"], ["item:engineer_key"]],

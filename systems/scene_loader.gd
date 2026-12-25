@@ -75,10 +75,29 @@ func enter_first_room() -> void:
     fade.color.a = 1.0
     _place_room(GameState.room_path, GameState.spawn_id, GameState.use_spawn_transform)
     GameState.use_spawn_transform = false
+    if GameState.has_flag("cinematic:intro_pending"):   # partida nueva: desde ya CONTINUAR abre esta y no una vieja
+        _autosave()
+    _show_hud(false)   # los botones aparecen cuando de verdad sirven: después del video, las líneas y la primera escena
     await _settle()
     await _play_opening()
     await _fade_to(0.0)
     await _play_intro()
+    _show_hud(true)
+
+
+## Morir devuelve a la entrada de la última sala. Con Skull detrás no: vale el punto de justo antes de él (Pursuit.safe_point).
+func _autosave() -> void:
+    if GameState.cooperative or Pursuit.is_hunting() or room.scene_file_path.begins_with("res://levels/test/") or not player.is_alive():
+        return
+    GameState.health = player.health
+    GameState.clip = player.combat.clip
+    SaveSystem.autosave()
+
+
+func _show_hud(on: bool) -> void:
+    var hud := get_tree().get_first_node_in_group("hud") as CanvasLayer
+    if hud:
+        hud.visible = on
 
 
 ## Cinemática de apertura: solo en una partida nueva y una sola vez.
@@ -101,6 +120,7 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     await _fade_to(1.0)
     _place_room(room_path, spawn_id, false)
     await _settle()
+    _autosave()
     Sfx.play("door_close", null, -8.0)
     player.controls_locked = false
     await _fade_to(0.0)
@@ -221,7 +241,26 @@ func _play_intro() -> void:
         GameState.set_flag(flag)
         await _play_intro_rumbles()
         await Dialogue.say(Array(room.intro_lines))
+        await _play_intro_scene()
     await _play_story_beat()
+
+
+## La escena que espera a la intro (don Arturo en el andén) parte pegada a ella, y carga en negro. Partiendo por su cuenta, Isabella recibía
+## los controles un segundo, los volvía a perder y la pantalla quedaba quieta mientras cargaba (dev-46: «cuando el juego parte, pierdes los controles»).
+func _play_intro_scene() -> void:
+    for node in get_tree().get_nodes_in_group("encounters"):
+        if not room.is_ancestor_of(node) or not node.follows_intro():
+            continue
+        player.controls_locked = true
+        await _fade_to(1.0)
+        player.controls_locked = false
+        var started: bool = node.start_now()
+        for i in 4:
+            await get_tree().process_frame
+        await _fade_to(0.0)
+        if started and is_instance_valid(node) and node.state != node.State.DONE:
+            await node.finished
+        return
 
 
 ## Retumbos de la sala (levels/kit/intro_rumble.gd): suenan antes de la primera intro, una sola vez.
