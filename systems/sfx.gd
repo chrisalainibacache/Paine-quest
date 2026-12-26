@@ -27,8 +27,12 @@ const SYNTHETIC_ALIASES := {
     "head_pistol": "hit", "head_light": "hit", "head_heavy": "hit",
 }
 
+const GAIN := preload("res://systems/sound_gain.gd")
+
 static var _instance: Sfx
 static var _play_counts: Dictionary = {}
+## Bus con el eco de la sala actual (lo fija AudioDirector al cambiar de sala; ver room_acoustics.gd).
+static var _room_bus := "Sfx"
 
 var _streams: Dictionary = {}
 var _real_streams: Dictionary = {}
@@ -38,6 +42,9 @@ var _next_3d := 0
 var _next_2d := 0
 ## Última variante usada por sonido: nunca suena la misma muestra dos veces seguidas.
 var _last_variant: Dictionary = {}
+## Nombre de archivo de cada muestra (para buscar su corrección de volumen) y corrección de la última elegida.
+var _variant_names: Dictionary = {}
+var _picked_gain := 0.0
 
 
 func _ready() -> void:
@@ -96,6 +103,15 @@ static func play_varied(sound: String, at: Variant = null, volume_db: float = 0.
 
 
 ## Espía determinista para pruebas: cuenta solicitudes aunque falte el reproductor.
+## Sala con eco: los efectos en 3D y planos (no los del menú) pasan por este bus.
+static func set_room_bus(bus: String) -> void:
+    _room_bus = bus if AudioServer.get_bus_index(bus) >= 0 else "Sfx"
+
+
+static func room_bus() -> String:
+    return _room_bus
+
+
 static func play_count(sound: String) -> int:
     return int(_play_counts.get(sound, 0))
 
@@ -105,11 +121,13 @@ static func reset_play_counts() -> void:
 
 
 func _play(sound: String, at: Variant, volume_db: float, pitch_jitter: float, pitch_mul: float = 1.0) -> void:
+    _picked_gain = 0.0
     var stream := _stream_for(sound)
     if stream == null:
         return
+    volume_db += _picked_gain
     var pitch := (1.0 + randf_range(-pitch_jitter, pitch_jitter)) * pitch_mul
-    var bus := "Ui" if sound in ["menu", "page", "typewriter"] else "Sfx"
+    var bus := "Ui" if sound in ["menu", "page", "typewriter"] else _room_bus
     if at is Vector3:
         var p3 := _players_3d[_next_3d]
         _next_3d = (_next_3d + 1) % POOL_SIZE
@@ -135,6 +153,7 @@ func _stream_for(sound: String) -> AudioStream:
     if _real_streams.has(sound):
         return _choose_stream(sound, _real_streams[sound])
     var variants: Array[AudioStream] = []
+    var names: Array[String] = []
     for index in 9:
         var suffix := "" if index == 0 else "_" + str(index)
         var path := "res://assets/audio/sfx/%s%s.ogg" % [sound, suffix]
@@ -142,7 +161,9 @@ func _stream_for(sound: String) -> AudioStream:
             var audio := load(path) as AudioStream
             if audio:
                 variants.append(audio)
+                names.append(sound + suffix)
     _real_streams[sound] = variants
+    _variant_names[sound] = names
     return _choose_stream(sound, variants)
 
 
@@ -153,6 +174,9 @@ func _choose_stream(sound: String, variants: Array) -> AudioStream:
         if variants.size() > 1 and pick == int(_last_variant.get(sound, -1)):
             pick = (pick + randi_range(1, variants.size() - 1)) % variants.size()
         _last_variant[sound] = pick
+        var names: Array = _variant_names.get(sound, [])
+        if pick < names.size():
+            _picked_gain = float(GAIN.SFX.get(names[pick], 0.0))
         return variants[pick] as AudioStream
     return _fallback_stream(sound)
 
