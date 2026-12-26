@@ -6,7 +6,7 @@ import telefono as tl
 from PIL import Image, ImageDraw, ImageFilter
 
 ISA = "res://assets/characters/isabella/isabella.glb"
-E = Reel("boleteria", 27.0, {
+E = Reel("boleteria", 24.1, {
     "primera": dict(model=ISA, without=["Cara"], hands=["isabella", "primera"]),
     "isabella": dict(model=ISA, close_up=True),
     "cerca": dict(model=ISA, close_up=True, hands=["isabella", "cerca"])},
@@ -44,7 +44,6 @@ def oido(t, yaw, gaze, eyes=None, start=2.0, w=.9, clip="f_idle_nervous_01", **k
     e = act(ELLA, t, [(clip, start, .8, None, True)], AT, yaw); return look(e, ELLA, gaze, eyes, w, **k)
 
 def oreja(e): h, f = e.P[:, ELLA.head], e.forward(ELLA.head); l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); return h + np.cross(f, l) * .06 + f * .02 + l * .090   # el auricular no se despega de la oreja
-def labios(e): return e.P[:, e.b.i("Bip01 MUpperLip")] + e.forward(ELLA.head) * .015
 OI = [[0, "Telefono", "oido.png"]]
 
 # 1. En primera persona: aprieta LLAMAR, no hay señal; en eso entra Paz.
@@ -75,12 +74,8 @@ E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [
 E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 18.45, "Paz: Isa. Alguien está respirando.")
 E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 1, [4.2, 1.5, -.6], .80)
 
-# 5. Se tapa la boca y mira la puerta de reojo. La respiración sigue: no es la de ella.
-t = E.time(18.5, 21.4); e = act(ELLA, t, [("f_idle_breathe_01", .5, .25, None, True)], AT, 215); e.look(ELLA.neck, ELLA.head, [], np.array([1.42, 1.6, -3.4]), .6, 0, max_head=1.1); h = e.P[:, ELLA.head]; f = e.forward(ELLA.head); l = unit(np.cross(np.broadcast_to(UP, f.shape), f)); w = ease(t, .55, 1.25)
-e.look(ELLA.neck, ELLA.head, [], h + f + l * (.42 * w)[:, None] + UP * .03, 1., 0, max_head=.55); e.look(ELLA.neck, ELLA.head, ELLA.eyes, h + f * .8 + l * (1.25 * ease(t, .4, .75))[:, None] + UP * .07 + saccades(t, .012, 4), 0, 1, max_eye=.5)
-c, U, N = to_ear(e, "L", fuera=.012); cover_mouth(e, ease(t, -.25, .55), "R", .008)
-E.shot((1.45, 1.60, -3.10), (2.12, 1.50, -2.62), 34, {"cerca": (e, her_face(t, [], (1.9,), fear=1., cry=.3 * ease(t, .5, 2)))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0), **pies(t)}, PUERTA, .4, LC, to_fov=31, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e), ("cerca", "R"): labios(e)})
-E.cue(18.6, "breath_low", 4, [4.1, 1.5, -.6], .78)
+# (Aquí se tapaba la boca, 2,9 s. Recortado el 26-12: de tan cerca, los dedos se veían larguísimos.)
+E.corre = -2.9
 
 # 6. La manilla baja sola.
 t = E.time(21.4, 23.5); g = 38 * ease(t, .35, 1.65) - 3 * np.exp(-((t - 1.75) / .12) ** 2)

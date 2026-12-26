@@ -33,7 +33,7 @@ k.light("BulbEast", "Lights", (3.0, H - 0.3, 0.0), (1.0, 0.78, 0.5), 0.85, 4.8, 
 k.door("DoorToTicketOffice", (-5.6, 0, 0.0), "res://levels/station/platform.tscn", "from_service_corridor", prompt="VOLVER")
 k.door("DoorToStoreroom", (5.6, 0, 0.0), "res://levels/station/storeroom.tscn", "from_service_corridor",
        lock_id="station_latch_removed", requires_flag=True,
-       locked_text="Trancada con una barra. Desde este lado.\nAl otro lado, algo arrastra los pies. Sin apuro.")
+       locked_text="Trancada con un fusil atravesado y dos tablas. Desde este lado.\nAl otro lado, algo arrastra los pies. Sin apuro.")
 k.door("door_pasillo_banos", (-4.0, 0, 1.0), "res://levels/station/banos.tscn", "from_service_corridor")
 k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maquinas.tscn", "from_service_corridor",
        lock_id="station_atajo_maquinas", one_way=True, one_way_origin=False,
@@ -42,17 +42,22 @@ k.door("door_pasillo_maquinas", (0.5, 0, -0.8), "res://levels/station/sala_maqui
 _bar = k.flag_toggle("BarricadeToggle", "unlocked:station_latch_removed", visible_when_set=False)
 k.block("BarricadeA", _bar, (5.42, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(0.5, 0, 0))
 k.block("BarricadeB", _bar, (5.40, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=False, rot=(-0.5, 0, 0))
+# El fusil de don Héctor es lo que atranca la bodega: Rosa lo atravesó en la puerta. Sacar la barra es obligatorio y entrega el fusil.
+# Antes estaba en un casillero con clave (dev-46) y sobre la banca (dev-47): en los dos sitios se podía pasar de largo, y pasó.
+k.pickup("LongGun", (5.3, 1.02, 0.0), "assault_rifle", rot=(0, 0, 0), sets_flag="seen:long_gun",
+         held_by="station_latch_removed", loose_position=(3.62, 0.5, -0.62))
 # Sin la pistola la barra no se mueve: al otro lado está la bodega, y sin pasar por la boletería el capítulo se terminaba con las manos vacías.
-k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
-           blocked_lines='PackedStringArray("Al otro lado, algo arrastra los pies. Es pesado.", "Isabella: «Con las manos vacías, no.»", "Leo: Rosa dejó un arma en la boletería.")')
+k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), prompt='"SACAR FUSIL"', lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
+           blocked_lines='PackedStringArray("El arma larga de don Héctor y dos tablas trancan la puerta. Al otro lado, algo arrastra los pies.", "Isabella: «No sé si está cargada. Y si la saco, eso sale.»", "Leo: Rosa dejó un arma en la boletería.")',
+           holds='NodePath("../LongGun")', view_from="Vector3(3.5, 1.45, -0.35)",
+           held_line='"El arma larga de don Héctor. Rosa la atravesó en la puerta."',
+           took_line='"Aparté las tablas. El fusil está cargado: lo equipo en la MOCHILA."', clear_line='"Aparté las tablas. La bodega queda abierta."')
 k.pickup("Handroll", (-2.48, 0.45, -0.4), "handroll", rot=(0, 0.8, 0))
-# El fusil de don Héctor, sobre la banca: se ve desde las dos cámaras del pasillo. Dentro del casillero, detrás de una clave, no lo encontraba nadie (dev-46).
-k.pickup("LongGun", (-1.68, 0.46, -0.36), "assault_rifle", rot=(0, 1.45, 0), sets_flag="seen:long_gun")
-k.pickup("LongGunAmmo", (-2.22, 0.45, -0.36), "ammo_rifle", 30, rot=(0, 0.4, 0))
-k.story_beat("LongGunBeat", ["Leo: ¡En la banca, Isabella! El arma larga de don Héctor."], requires_flag="found:pistol", once_flag="seen:long_gun", play_now=True, shout_only=True)
+k.story_beat("LongGunBeat", ["Leo: ¡El arma larga de don Héctor! Está en la puerta de la bodega."], requires_flag="found:pistol", once_flag="seen:long_gun", play_now=True, shout_only=True)
 # Caja de madera contra el muro norte (visible desde la cámara este) con las balas encima: nada chico en el piso.
 k.block("AmmoCrate", "Details", (3.9, 0.25, -0.62), (0.8, 0.5, 0.5), "planks")
 k.pickup("Ammo", (3.9, 0.5, -0.62), "ammo_9mm", 10, rot=(0, 2.0, 0))
+k.pickup("LongGunAmmo", (4.16, 0.5, -0.6), "ammo_rifle", 30, rot=(0, 0.4, 0))
 k.examine("FuseBox", (2.0, 0, 0.55), ["Una caja de empalmes. Los cables, arrancados a tirones.", "Hay pelos enredados en el cobre."], reach=1.1)
 # El casillero de don Héctor (el segundo) guarda las demás balas de su fusil: es el premio por leer. Candado de cuatro números = la hora en que volvieron los pasajeros (7:12 → 0712).
 # Pistas: el papel de Rosa sobre la caja fuerte, el libro de la boletería y el reloj detenido de la sala de espera.
@@ -91,8 +96,8 @@ k.spawn("from_banos", (-4.0, 0.05, 0.5), (0, -1))
 k.spawn("from_machine_room", (0.5, 0.05, -0.5), (0, 1))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 k.leo_hint('LeoUnarmed', (-4.6, 0, 0.0), ['Leo: Sin arma no, Isabella.', 'Leo: Con las manos vacías, no. Rosa dejó algo en la boletería.', 'Leo: La pistola está en la boletería. Se entra por la sala de espera.'], hide_if='found:pistol')
-k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Aparta la barra y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_if='unlocked:station_latch_removed')
-k.leo_hint('LeoStoreroomOpen', (4.8, 0, 0.1), ['Leo: La BODEGA. Despacio.', 'Leo: Quédate cerca. Ahí adentro huele a sangre fresca.', 'Leo: La barra ya no está. Entra a la BODEGA. Si bufo, dispara.'], show_if='unlocked:station_latch_removed', hide_item='gate_key')
+k.leo_hint('LeoStoreroom', (4.8, 0, 0.0), ['Leo: Cuidado. No todos los que están en el suelo están muertos.', 'Leo: No todos los del suelo están muertos. Yo los huelo.', 'Leo: Saca el fusil de la puerta y entra a la BODEGA. Si bufo, dispara.'], show_if='found:pistol', hide_if='unlocked:station_latch_removed')
+k.leo_hint('LeoStoreroomOpen', (4.8, 0, 0.1), ['Leo: La BODEGA. Despacio.', 'Leo: Quédate cerca. Ahí adentro huele a sangre fresca.', 'Leo: La puerta quedó libre. Entra a la BODEGA. Si bufo, dispara.'], show_if='unlocked:station_latch_removed', hide_item='gate_key')
 k.leo_hint('LeoBack', (4.8, 0, -0.3), ['Leo: Ya tienes la llave. Volvamos a la bodega.', 'Leo: El candado no está aquí. Está donde termina el andén.', 'Leo: Sal por el andén sur y usa la llave en la reja de la rampa.'], show_item='gate_key', hide_if='unlocked:gate_south')
 # Zócalo rojo de muro a muro (antes se cortaba medio metro antes de las puertas) y un extintor junto a la bodega.
 detail.dress(k, -6.0, 6.0, -1.0, 1.0, H, theme="corridor", seed=505, windows=False, furniture=False, extinguisher=False)

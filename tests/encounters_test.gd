@@ -206,6 +206,23 @@ func _lock() -> void:
     _check(stick.get_vector().x > 0.5, "restaura: el stick vuelve a leer (%s)" % stick.get_vector())
     touch.pressed = false
     stick._input(touch)
+    # Un dedo apoyado durante la escena vale al volver el control; el dedo de APUNTAR, que el stick nunca vio apoyarse, no la hace caminar.
+    stick.set_enabled(false)
+    touch.pressed = true
+    stick._input(touch)
+    stick.set_enabled(true)
+    stick._input(drag)
+    drag.position = Vector2(420, 300)
+    stick._input(drag)
+    _check(stick.get_vector().x > 0.5, "restaura: el dedo que ya estaba apoyado mueve el stick sin levantarlo")
+    touch.pressed = false
+    stick._input(touch)
+    drag.index = 3
+    drag.position = Vector2(180, 390)
+    stick._input(drag)
+    drag.position = Vector2(300, 390)
+    stick._input(drag)
+    _check(stick.get_vector() == Vector2.ZERO, "el dedo de APUNTAR no mueve el stick")
     player.controls_locked = false
 
 

@@ -240,11 +240,13 @@ class Kit:
         if requires_flag: p["requires_flag"] = "true"
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def pickup(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None):
+    def pickup(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, held_by=None, loose_position=None):
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("pickup"), "Script"), "item": self.s.res(ITEM(item), "Resource"),
              "count": str(count), "model_rotation": v3(rot)}
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
+        if held_by: p["held_by"] = '"%s"' % held_by
+        if loose_position: p["loose_position"] = v3(loose_position)
         self.s.node(name, "Node3D", "Interactables", **p)
 
     def corpse_loot(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, look_text="", reach=1.3, closeup_from=None, closeup_distance=None, closeup_height=None, closeup_look_up=None):

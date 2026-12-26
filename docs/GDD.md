@@ -412,7 +412,7 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 - Sin salto, sin cuerpo a cuerpo.
 - **Movimiento estilo RE3 (pedido de Chris, 2026-12-22, rama `feature/isabella-movimiento-re3`):** stick hacia
   atrás (más de 135° del cuerpo), quieta o caminando = **giro rápido de 180°** en 0,22 s sin avanzar; trotando
-  frena y gira como antes. Con pistola y quieta usa la **pose armada** (`Pistol_Idle`, arma en la mano).
+  frena y gira como antes. Quieta espera con los brazos abajo, con o sin arma: la pose armada (`Pistol_Idle`) se quitó el 2026-12-26 porque parecía que apuntaba siempre (Chris).
   Apuntando, el arma y la cara **van al blanco**, a la altura en que esté (`weapon_hold.gd`), también con el culatazo.
   **Precaución:** encorvada, brazo izquierdo al costado. **Peligro:** más encorvada, brazo al estómago y **cojera
   de la pierna derecha** al caminar o trotar (`player_posture.gd`, sin clips nuevos). Un golpe alto (corredor,
@@ -426,7 +426,7 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 |---|---|---|---|
 | 1 Estación | Pistola 9 mm | Mesón de la boletería | Ninguno |
 | 1 Estación | Escopeta (+8 cartuchos) | Mesa de Raúl en la bodega, junto al miliciano moribundo (cabo Fuentes) | Ninguno |
-| 1 Estación | Metralleta (fusil de asalto, +30) | Sobre la banca del pasillo de servicio, a la vista (2026-12-25: en el casillero no la encontró) | Ninguno. El casillero «H. SOTO», al lado, guarda +60 balas: candado 0712 (papel de Rosa, libro de la boletería, reloj de la sala de espera) |
+| 1 Estación | Metralleta (fusil de asalto, +30) | Atravesada en la puerta de la bodega, al fondo del pasillo de servicio: la entrega «SACAR FUSIL», que es paso obligatorio (2026-12-26: ni en el casillero ni en la banca la encontró) | Tener la pistola. El casillero «H. SOTO», al lado, guarda +60 balas: candado 0712 (papel de Rosa, libro de la boletería, reloj de la sala de espera) |
 | 2 Las vías | Mauser C96 (+20 de 9 mm) | Portaequipaje del vagón, junto al sargento Rojas, moribundo | Ninguno |
 | 3 Buin | Rifle de francotirador (+30) | Armero abierto del control militar, junto a un soldado muerto | Ninguno |
 | 4 Maestranza | Lanzagranadas (+6 granadas) | Taller, junto a un soldado muerto | Ninguno |

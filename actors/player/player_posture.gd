@@ -107,9 +107,8 @@ func _process_modification_with_delta(delta: float) -> void:
     var condition := _player.get_condition() if alive else "Bien"
     _caution = move_toward(_caution, 1.0 if condition == "Precaución" else 0.0, BLEND_RATE * dt)
     _danger = move_toward(_danger, 1.0 if condition == "Peligro" else 0.0, BLEND_RATE * dt)
-    # Con el arma en las manos (apuntar, recargar, acción o pose armada) el brazo izquierdo sigue al clip.
-    var busy: bool = _player.combat.aiming or _player.combat.reloading or _player.is_in_action() \
-            or _player.shows_idle_weapon()
+    # Con el arma en las manos (apuntar, recargar o una acción) el brazo izquierdo sigue al clip.
+    var busy: bool = _player.combat.aiming or _player.combat.reloading or _player.is_in_action()
     _arms = move_toward(_arms, 0.0 if busy else 1.0, ARM_RATE * dt)
     var moving: bool = _player.get_speed() > 0.2 and not busy
     _limp = move_toward(_limp, _danger * (_right_foot_planted() if moving else 0.0), ARM_RATE * dt)

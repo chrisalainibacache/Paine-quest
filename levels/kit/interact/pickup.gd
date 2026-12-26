@@ -10,6 +10,10 @@ extends Interactable
 @export var model_rotation: Vector3 = Vector3.ZERO
 ## Bandera que se anota al recogerlo (p. ej. "found:pistol" hace aparecer infectados).
 @export var sets_flag: String = ""
+## Amarrado a una barra (`lock_id` de su BarLatch): se ve, pero se toma recién al retirarla. Vacío = suelto.
+@export var held_by: String = ""
+## Dónde queda si al soltarse no cupo en la mochila.
+@export var loose_position: Vector3 = Vector3.ZERO
 
 var _glint: MeshInstance3D
 ## Cada cuántos segundos destella el ítem y cuánto dura el destello.
@@ -30,12 +34,25 @@ func _ready() -> void:
         queue_free()
         return
     count = left
+    if not held_by.is_empty() and can_interact():
+        let_loose()
     if item and item.model:
         var model := item.model.instantiate() as Node3D
         model.rotation = model_rotation
         add_child(model)
     _glint = _make_glint()
     add_child(_glint)
+
+
+func can_interact() -> bool:
+    return held_by.is_empty() or GameState.has_flag("unlocked:" + held_by)
+
+
+## Ya no cuelga de la barra: lo que no quepa en la mochila espera en `loose_position`.
+func let_loose() -> void:
+    if loose_position != Vector3.ZERO:
+        position = loose_position
+        rotation = Vector3.ZERO
 
 
 func _process(delta: float) -> void:

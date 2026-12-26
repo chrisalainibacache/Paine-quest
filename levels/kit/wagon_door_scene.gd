@@ -52,7 +52,6 @@ func start(step: String) -> void:
     _step = step
     _time = 0.0
     _player.controls_locked = true
-    _player.hands_full = true   # sin el arma en la mano
     _player.get_tree().call_group("hud", "hide")
     _player.reset_motion()
 
@@ -80,7 +79,6 @@ func tick(delta: float) -> bool:
 
 func finish() -> void:
     _work.drop()
-    _player.hands_full = false
     _player.get_tree().call_group("hud", "show")
     _player.velocity = Vector3.ZERO
     _player.reset_motion()

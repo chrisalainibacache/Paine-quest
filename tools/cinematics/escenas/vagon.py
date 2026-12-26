@@ -63,19 +63,19 @@ E.shot((-2.05, 1.62, -.98), (1.60, 1.02, .55), 50, {"isabella": (e, her_face(t, 
 
 # ---- debajo de la camilla ----
 YT = 90; TE = v(-2.58, .150, -.56); fT, lT = dir_(YT); LEO = [[-1.98, 0, -.92], -112, "LieIdle"]
-def tendida(t, gaze, eyes=None, tapa=True, start=1., w=.7, seed=5):
-    """de guata bajo la camilla, el pecho despegado del suelo: la derecha en la boca, la izquierda rodeando a la gata."""
+def tendida(t, gaze, eyes=None, start=1., w=.7, seed=5):
+    """de guata bajo la camilla, el pecho despegado del suelo: la izquierda rodeando a la gata y la derecha en el suelo (en la boca, de cerca, los
+    dedos se veían larguísimos)."""
     F = len(t); p = act(ELLA, t, [("f_idle_breathe_01", start, .6, None, True)], (TE[0], TE[2]), YT, False); p.root = p.root * 0 + TE; p.fk(); p.turn(0, qaxis(tuple(lT), np.radians(86.))); p.turn(ELLA.spine, qaxis_v(np.broadcast_to(lT, (F, 3)).astype(float), np.radians(-20. + .8 * np.sin(t * 2 * np.pi * .75)))); p.turn(ELLA.neck, qaxis(tuple(lT), np.radians(-30.))); p.turn(ELLA.head, qaxis(tuple(lT), np.radians(-22.)))
     for sd, m, k in (("L", 1, .84), ("R", -1, .80)): a = ELLA.leg[sd]; ft = TE - fT * k + lT * m * .11 + v(0, -.045, 0); p.reach(a[0], a[1], a[2], many(ft, F), many(v(0, -1, 0) + lT * m * .5, F), 1.); p.orient(a[2], qm(np.broadcast_to(qaxis(tuple(lT), np.radians(150.)), (F, 4)), np.broadcast_to(qm(qaxis((0, 1., 0), np.radians(float(YT))), ELLA.b.R[a[2]]), (F, 4))), 1.)
     look(p, ELLA, gaze, eyes, w, max_head=.7, seed=seed, jitter=.012); hand(p, ELLA, "L", v(-2.10, .175, -.84), lT * .9 + v(0, -.4, 0) - fT * .3); palm(p, ELLA, "L", unit(fT * .92 + lT * .10 + UP * .10), unit(-lT * .45 - UP * .9)); curl(p, ELLA, "L", 24, 10)
-    if tapa: cover_mouth(p, np.ones(F), low=.020)
-    else: hand(p, ELLA, "R", v(-1.86, .05, -.36), -lT * .8 + UP * .5); palm(p, ELLA, "R", unit(fT + lT * .15), v(0, -1, 0)); curl(p, ELLA, "R", 14, 8)
+    hand(p, ELLA, "R", v(-1.86, .05, -.36), -lT * .8 + UP * .5); palm(p, ELLA, "R", unit(fT + lT * .15), v(0, -1, 0)); curl(p, ELLA, "R", 14, 8)
     return p
 OJ = v(-1.90, .27, -.55)
-# 5. Leo apretada contra el pecho, y la mano en la boca.
+# 5. Leo apretada contra el pecho.
 t = E.time(11.8, 14.0); F = len(t); e = tendida(t, v(2.6, .55, .9), start=2.)
 CU = lambda e, d=0.: np.mean(e.P[:, ELLA.head], 0) + fT * .06 + UP * (.045 + d)
-E.shot((-.98, .30, -.24), CU(e, -.03) - v(0, 0, .05), 38, {"cerca": (e, her_face(t, [], (.9,), fear=1.))}, None, (), .55, [light((-1.15, .70, .05), LUN, .60, 1.9, solo=True), light((.2, .5, .6), FUE, 0, 3., curva=[[0, .15], [2.2, .55]])], to_fov=34, pegado=[("cerca", "R")], leo=LEO)
+E.shot((-.98, .30, -.24), CU(e, -.03) - v(0, 0, .05), 38, {"cerca": (e, her_face(t, [], (.9,), fear=1.))}, None, (), .55, [light((-1.15, .70, .05), LUN, .60, 1.9, solo=True), light((.2, .5, .6), FUE, 0, 3., curva=[[0, .15], [2.2, .55]])], to_fov=34, leo=LEO)
 
 # 6. A ras de suelo, con ella: las botas y el gancho. Pasan de largo.
 W_ = .6004; VEL = 1.75; t = E.time(14.0, 18.8)
@@ -108,15 +108,15 @@ E.say(20.8, 23.7, "Miliciano: Señorita… ayúdeme.")
 
 # 8. No puede hacer nada. Lo oye todo.
 t = E.time(24.0, 27.6); F = len(t); aq = v(2.9, .6, 1.8); r2 = np.random.RandomState(6); e = tendida(t, aq, start=6., seed=11); cr = ease(t, 1.5, 2.6)
-E.shot((-1.10, .34, -.36), CU(e), 29, {"cerca": (e, her_face(t, [], (), fear=1. - .5 * cr, cry=.85 * cr, shut=.9 * ease(t, 1.55, 1.75) * (1 - ease(t, 2.7, 2.95))))}, None, (), .45, [light((-1.15, .70, .05), LUN, .55, 1.9, solo=True), light((-.4, .45, .3), FUE, 0, 2.4, curva=[[k * .12, .25 + .75 * r2.rand()] for k in range(31)])], to_fov=26, pegado=[("cerca", "R")], leo=LEO)
+E.shot((-1.10, .34, -.36), CU(e), 29, {"cerca": (e, her_face(t, [], (), fear=1. - .5 * cr, cry=.55 * cr, shut=.9 * ease(t, 1.55, 1.75) * (1 - ease(t, 2.7, 2.95))))}, None, (), .45, [light((-1.15, .70, .05), LUN, .55, 1.9, solo=True), light((-.4, .45, .3), FUE, 0, 2.4, curva=[[k * .12, .25 + .75 * r2.rand()] for k in range(31)])], to_fov=26, leo=LEO)
 
 # 9. El teléfono.
 t = E.time(27.6, 30.2); F = len(t); TP = v(-1.60, .012, -.56); vi = unit(v(-.42, .90, .02)); U, N = axes(many(vi, F), v(1, .2, 0)); tib = many(TP, F) + v(0, .001, 0) * 1. + np.stack([.0016 * np.sin(t * 160), 0 * t, .0012 * np.sin(t * 143)], -1) * (t < 1.95)[:, None]; ob = TP + N[0] * .31 + U[0] * .022
-e = tendida(t, v(-1.2, .0, -.55), start=9., tapa=False); w = ease(t, 1.55, 1.95); hand(e, ELLA, "R", mix(many(v(-1.80, .10, -.30), F), many(TP + v(-.10, .050, .015), F), w) + UP * (.05 * np.sin(np.pi * w))[:, None], -lT * .8 + UP * .6); palm(e, ELLA, "R", unit(fT * .98 + lT * .12), v(0, -1, 0)); curl(e, ELLA, "R", 14, 10, spread=.7)
+e = tendida(t, v(-1.2, .0, -.55), start=9.); w = ease(t, 1.55, 1.95); hand(e, ELLA, "R", mix(many(v(-1.80, .10, -.30), F), many(TP + v(-.10, .050, .015), F), w) + UP * (.05 * np.sin(np.pi * w))[:, None], -lT * .8 + UP * .6); palm(e, ELLA, "R", unit(fT * .98 + lT * .12), v(0, -1, 0)); curl(e, ELLA, "R", 14, 10, spread=.7)
 E.shot(ob, ob - N[0], 34, {"primera": (e, None)}, {"Telefono": pose_of(tib, U, N)}, (), .45, [dict(en="Telefono", p=[0, 0, .10], c=[.95, .85, .70], e=.10, r=1.2, esp=.05, curva=[[0, .10], [1.75, .10], [1.95, .02], [9, .02]]), light((-1.0, .6, 0.), LUN, .22, 1.6)], up=U[0], to_fov=30, shake=.7)
 
 # 10. Los gritos ya no están. Los pasos vuelven, y la luz le sube por la cara.
-t = E.time(30.2, 34.0); F = len(t); e = tendida(t, mix(many(v(2.6, .4, 1.0), F), many(v(.4, 1.1, .3), F), ease(t, 1.0, 2.8)), start=12., tapa=False, seed=17, w=.7)
+t = E.time(30.2, 34.0); F = len(t); e = tendida(t, mix(many(v(2.6, .4, 1.0), F), many(v(.4, 1.1, .3), F), ease(t, 1.0, 2.8)), start=12., seed=17, w=.7)
 E.shot((-1.08, .32, -.38), CU(e, -.01), 30, {"cerca": (e, her_face(t, [], (.5,), fear=1., gasp=.35, cry=.25))}, None, (), .40, [light((-1.15, .70, .05), LUN, .45, 1.9, solo=True), light((-.75, .20, .05), FUE, 0, 2.2, curva=[[0, 0], [.9, .05], [1.7, .35], [2.3, .75], [3.2, 1.9], [3.36, 2.2], [3.42, 0], [9, 0]])], to_fov=26, leo=LEO)
 
 # Sonido

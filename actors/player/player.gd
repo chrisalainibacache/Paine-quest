@@ -70,8 +70,6 @@ var cinematic_immune := false
 ## Conversando con alguien (begin_talk): sin el arma en las manos y sin congelarse aunque el mensaje pause el juego.
 var at_ease := false
 var _talk_clip := "Idle"
-## Lleva algo largo en la mano (el fierro del tren): espera con los brazos abajo y no con la pose armada.
-var hands_full := false
 var _gaze: Node
 var _camera: Camera3D
 ## Base de referencia congelada mientras el stick está empujado.
@@ -348,20 +346,10 @@ func quick_turn_progress() -> float:
     return quick_turn.progress()
 
 
-## Pose de reposo: con una pistola equipada, la pose armada de RE (arma en la mano); si no, Idle.
+## Pose de reposo, con o sin arma: los brazos abajo. La «pose armada» (Pistol_Idle) llevaba la pistola al frente con las dos manos, igual que
+## al apuntar: quieta parecía que apuntaba siempre (Christopher, dev-47). El arma se ve solo al apuntar, disparar o recargar.
 func idle_clip() -> String:
-    if at_ease:
-        return _talk_clip
-    if hands_full:
-        return "Idle"
-    if combat != null and combat.has_weapon() and combat.weapon.impact == "pistol":
-        return "Pistol_Idle"
-    return "Idle"
-
-
-## Verdadero si la pose actual lleva el arma visible aunque no apunte (pose armada en reposo).
-func shows_idle_weapon() -> bool:
-    return _current_anim == "Pistol_Idle"
+    return _talk_clip if at_ease else "Idle"
 
 
 ## Va a hablar con una persona: baja el arma y sigue respirando mientras dura el diálogo (que pausa el árbol). `kneel`: se agacha junto a
@@ -482,7 +470,7 @@ func _update_animation(speed: float, aiming: bool) -> void:
     if aiming:
         _play("Pistol_Aim_Neutral", 1.0, 0.12)   # hacia arriba o abajo la lleva weapon_hold.gd
     elif speed < 0.05 or quick_turn.active():
-        _play(idle_clip(), 1.0, 0.2 if _current_anim in ["Idle", "Pistol_Idle"] else ANIM_BLEND)
+        _play(idle_clip(), 1.0, 0.2 if _current_anim == "Idle" else ANIM_BLEND)
     elif _wants_jog and speed > WALK_SPEED * 0.9:
         _play(JOG_CLIP, maxf(speed / JOG_NATURAL_SPEED, JOG_MIN_SCALE))
     else:

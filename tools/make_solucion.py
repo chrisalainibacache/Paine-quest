@@ -95,7 +95,8 @@ for zone, _ in CHAPTERS:
             if kind == "pickup":
                 it = ref("item")
                 n = props.get("count", "1")
-                lines.append("• [b]%s[/b]: recoge %s%s" % (name, item_name(it), " x" + n if n != "1" else ""))
+                held = " (atranca una puerta: SACAR FUSIL, con la pistola en la mochila)" if "held_by" in props else ""
+                lines.append("• [b]%s[/b]: recoge %s%s%s" % (name, item_name(it), " x" + n if n != "1" else "", held))
             elif kind == "container":
                 got = ", ".join(item_name(i) for i in arr(props.get("content_item_ids", "")))
                 extra = " · necesita la llave «%s»" % item_name(key) if key else ""

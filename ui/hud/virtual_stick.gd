@@ -9,6 +9,9 @@ const RING_COLOR := Color(0.85, 0.82, 0.75, 0.35)
 const KNOB_COLOR := Color(0.9, 0.86, 0.78, 0.55)
 
 var _touch_index := -1
+## Dedos que se apoyaron en su mitad mientras no podía tomarlos (una escena, un mensaje): valen sin levantarlos cuando vuelve el control.
+## Solo esos: tomando cualquier dedo que se moviera, el de APUNTAR también la hacía caminar.
+var _resting := {}
 ## Apagado durante las escenas con franjas: no lee toques y suelta lo que tuviera pulsado.
 var enabled := true
 var _center := Vector2.ZERO
@@ -25,6 +28,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
     if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT,
             NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        _resting.clear()
         _release()
 
 
@@ -35,24 +39,30 @@ func _exit_tree() -> void:
 func set_enabled(on: bool) -> void:
     enabled = on
     if not on:
+        if _touch_index != -1:
+            _resting[_touch_index] = true
         _release()
 
 
 func _input(event: InputEvent) -> void:
-    if not enabled:
-        return
+    var can_take: bool = enabled and _touch_index == -1 and not get_tree().paused
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
-        if touch.pressed and _touch_index == -1 and not get_tree().paused and touch.position.x < get_viewport_rect().size.x * 0.5:
-            _touch_index = touch.index
-            _center = touch.position
-            _set_knob(touch.position)
-        elif not touch.pressed and touch.index == _touch_index:
-            _release()
+        if not touch.pressed:
+            _resting.erase(touch.index)
+            if touch.index == _touch_index:
+                _release()
+        elif touch.position.x < get_viewport_rect().size.x * 0.5:
+            if can_take:
+                _touch_index = touch.index
+                _center = touch.position
+                _set_knob(touch.position)
+            elif _touch_index == -1:
+                _resting[touch.index] = true
     elif event is InputEventScreenDrag:
         var drag := event as InputEventScreenDrag
-        if _touch_index == -1 and not get_tree().paused and drag.position.x < get_viewport_rect().size.x * 0.5:
-            # El dedo ya estaba apoyado cuando volvió el control (fin de una escena o de un mensaje): también vale, sin levantarlo.
+        if can_take and _resting.has(drag.index):
+            _resting.erase(drag.index)
             _touch_index = drag.index
             _center = drag.position
         if drag.index == _touch_index:

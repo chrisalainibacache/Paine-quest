@@ -135,12 +135,22 @@ func _bar_needs_pistol() -> void:
     _freeze_enemies()
     var hints := _active_hints()
     _check(hints.size() > 0 and "boletería" in hints[0].to_lower(), "pasillo sin pistola: Leo manda a la boletería (%s)" % str(hints))
+    _check(not (main.room.find_child("LongGun", true, false) as Interactable).can_interact(), "pasillo: el fusil atrancando la puerta no se recoge suelto")
     await _use("FallenBar")
     _check(not GameState.has_flag("unlocked:station_latch_removed") and said.size() > 0,
         "pasillo sin pistola: la barra no se mueve y se dice por qué (%s)" % str(said))
     GameState.give_pistol()
     await _use("FallenBar")
     _check(GameState.has_flag("unlocked:station_latch_removed"), "pasillo con pistola: la barra se retira")
+    _check(GameState.inventory.has_id("assault_rifle") and main.room.find_child("LongGun", true, false) == null,
+        "pasillo: al retirar la barra Isabella se queda con el fusil que la atrancaba (%s)" % str(said))
+    # Partida guardada de antes: la barra ya no está y el fusil quedó sin recoger. Espera suelto junto a la puerta.
+    _reset(true)
+    GameState.set_flag("unlocked:station_latch_removed")
+    await _go(ST + "service_corridor.tscn", "from_platform")
+    _freeze_enemies()
+    await _use("LongGun")
+    _check(GameState.inventory.has_id("assault_rifle"), "pasillo con la barra ya retirada: el fusil se recoge suelto")
 
 
 # --- Historia en orden -----------------------------------------------------------------------------------------------------

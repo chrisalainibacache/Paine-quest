@@ -275,18 +275,17 @@ func _paz_names_one_place() -> void:
 
 # --- Cómo se ve mientras conversa ----------------------------------------------------------------------------------------------
 
-## Conversar con un herido: baja el arma, respira aunque el mensaje pause el juego, y al terminar la vuelve a tomar.
+## Conversar con un herido: sin el arma en la mano, y respira aunque el mensaje pause el juego.
 func _isabella_lowers_the_gun_to_talk() -> void:
     _reset()
     await _go(ST + "storeroom.tscn", "from_corridor")
     var player: Player = main.player
     await _seconds(0.4)
-    _check(player.shows_idle_weapon() and player.combat.held.visible, "antes de hablar lleva la pistola en las manos")
     var fuentes := main.room.get_node("Enemies/Fuentes/Survivor") as Interactable
     player.interaction.use(fuentes)
     await _frames(20)
     _check(Dialogue.is_speaking() and paused, "el mensaje abierto pausa el juego")
-    _check(not player.shows_idle_weapon() and not player.combat.held.visible, "habla con el herido sin la pistola en alto")
+    _check(not player.combat.held.visible, "habla con el herido sin la pistola en alto")
     var at: float = player.anim.current_animation_position
     var chest: Skeleton3D = main.room.get_node("Enemies/Fuentes").model.find_child("*Skeleton*", true, false)
     var breath := chest.get_bone_pose_rotation(chest.find_bone("Chest"))
@@ -298,7 +297,7 @@ func _isabella_lowers_the_gun_to_talk() -> void:
     _check(away < 0.35, "agachada, Isabella le mira la cara al herido y no el suelo (%.2f rad)" % away)
     await _advance_all()
     await _seconds(0.5)
-    _check(not paused and player.shows_idle_weapon() and player.combat.held.visible, "al terminar vuelve a tomar la pistola")
+    _check(not paused and player.get_current_animation() == "Idle", "al terminar vuelve a su reposo")
     _check(player.anim.process_mode == Node.PROCESS_MODE_INHERIT and not player.at_ease, "al terminar, la animación vuelve a parar con la pausa")
 
 
@@ -307,7 +306,7 @@ func _raul_door_too() -> void:
     await _go(ST + "oficina_jefe.tscn", "from_ticket_office")
     main.player.interaction.use(main.room.get_node("Interactables/RaulDoor"))
     await _frames(20)
-    _check(Dialogue.is_speaking() and not main.player.shows_idle_weapon(), "a Raúl tampoco le habla con la pistola en alto")
+    _check(Dialogue.is_speaking() and not main.player.combat.held.visible, "a Raúl tampoco le habla con la pistola en alto")
     await _advance_all()
     _check(not main.player.at_ease, "tras hablar con Raúl vuelve a la normalidad")
 

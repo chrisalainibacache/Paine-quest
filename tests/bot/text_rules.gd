@@ -7,7 +7,7 @@ extends RefCounted
 const RULES := [
     # Pistola y barra de la bodega
     [["Sin arma no, Isabella", "manos vacías", "La pistola está en la boletería", "Recoge la pistola", "Rosa dejó un arma", "Ahí quedó su pistola", "Esa pistola era de don Héctor"], ["!flag:found:pistol"]],
-    [["Aparta la barra"], ["!flag:unlocked:station_latch_removed"]],
+    [["Saca el fusil de la puerta", "Está en la puerta de la bodega"], ["!flag:unlocked:station_latch_removed"]],
     # Llave de la rampa
     [["La llave está en la mesa de Raúl", "Abre el cajón de la mesa", "La llave de la reja está en el cajón", "La llave del candado está en el cajón", "La llave también tiene que estar cerca"], ["!item:gate_key"]],
     [["Ya tienes la llave", "Usa la llave en la reja", "usa la llave en la reja", "¿Encontró la llave de la reja?"], ["item:gate_key"]],

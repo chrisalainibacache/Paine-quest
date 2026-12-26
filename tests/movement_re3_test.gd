@@ -56,12 +56,18 @@ func _stick_toward(world_dir: Vector3) -> Vector2:
     return Vector2(basis.x.dot(world_dir), basis.z.dot(world_dir)).normalized()
 
 
-# M4: con pistola y quieta, pose armada con el arma en la mano; sin arma, Idle.
+# M4: quieta, con pistola o sin ella, espera con los brazos abajo; el arma se ve solo al apuntar (dev-47: «Isabella siempre está apuntando»).
 func _armed_idle() -> void:
     _place(0.0)
     await _seconds(0.5)
-    _check(player.get_current_animation() == "Pistol_Idle", "M4: con pistola y quieta usa Pistol_Idle (está: %s)" % player.get_current_animation())
-    _check(player.combat.held != null and player.combat.held.visible, "M4: en la pose armada la pistola se ve en la mano")
+    _check(player.get_current_animation() == "Idle" and not player.combat.aiming, "M4: con pistola y quieta no parece que apunta (está: %s)" % player.get_current_animation())
+    _check(player.combat.held != null and not player.combat.held.visible, "M4: sin apuntar, la pistola no está en la mano")
+    Input.action_press(&"aim")
+    await _seconds(0.3)
+    _check(player.combat.aiming and player.combat.held.visible and player.get_current_animation() == "Pistol_Aim_Neutral", "M4: con APUNTAR apretado, apunta")
+    Input.action_release(&"aim")
+    await _seconds(0.4)
+    _check(not player.combat.aiming and not player.combat.held.visible and player.get_current_animation() == "Idle", "M4: al soltar APUNTAR baja el arma")
     var item := GameState.equipped
     GameState.equipped = null
     player.combat.sync_from_state()
