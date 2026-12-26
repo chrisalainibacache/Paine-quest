@@ -107,3 +107,9 @@ Un nodo en `main.tscn` (o clase con estado estático, como `Sfx`) que:
   `explore_day` y `tension`. **Faltan por conectar:** `title` (pantalla de título), `safe` (sala de la máquina de
   escribir) y `leo` (epílogo). La música de Kevin MacLeod exige **crédito en el juego** (ticket T10).
 - Total de audio hoy: ≈ 6,8 MB (tope: 10 MB). Falta la tanda de animales (Leo, Kiara y Nala).
+
+## 10. Mezcla (26-12-2026)
+- **Volumen parejo:** `tools/audio/measure_gain.py` mide cada efecto (nivel activo, sin la cola en silencio) y cada ambiente (EBU R128) y escribe `systems/sound_gain.gd`. `Sfx` suma la corrección de la muestra elegida; `AudioDirector` la de cada ambiente (objetivo −26 LUFS). Los archivos no se recomprimen. Volver a correr la herramienta cada vez que se cambie o agregue un sonido (la prueba `systems` falla si falta uno).
+- **Eco por sala:** cinco buses fijos con reverberación (`SfxSalaChica`, `SfxSalaMediana`, `SfxTunel`, `SfxGalpon`, `SfxAfuera`) que van a `Sfx`. `systems/room_acoustics.gd` elige el bus según `Room.ambience` (con excepciones por escena) y `AudioDirector` lo fija al cambiar de sala. Los buses nunca se crean ni se tocan en juego (falla de AudioServer en Godot 4.7.2, ver `tests/mix_wait.gd`).
+- **Salida:** compresor en `Sfx` (umbral −12 dB, 3:1) y limitador en `Master` (techo −1 dB), para que los disparos no tapen todo ni saturen el parlante del teléfono.
+- Pendiente (necesita las fuentes originales, no los .ogg): 44,1 kHz, más calidad de Vorbis y ambientes en estéreo.

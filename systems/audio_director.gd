@@ -10,6 +10,8 @@ const MUSIC_DIR := "res://assets/audio/music/"
 const AMBIENCE_DIR := "res://assets/audio/ambience/"
 const MUSIC_DB := -8.0
 const AMBIENCE_DB := -10.0
+const GAIN := preload("res://systems/sound_gain.gd")
+const ACOUSTICS := preload("res://systems/room_acoustics.gd")
 
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
@@ -111,7 +113,9 @@ func _on_room_changed(room: Room) -> void:
     var has_typewriter := room.find_child("Typewriter", true, false) != null
     _chapter_track = "safe" if has_typewriter else ("explore_day" if "/buin/" in path or "/maestranza/" in path else "explore_night")
     _set_music(_chapter_track)
-    _set_ambience(_room_ambience(room))
+    var ambience := _room_ambience(room)
+    _set_ambience(ambience)
+    Sfx.set_room_bus(ACOUSTICS.bus_for(path, ambience))
 
 
 ## T8 añade esta propiedad exportada a Room; T7 ya entiende el contrato.
@@ -171,7 +175,7 @@ func _set_ambience(track: String) -> void:
     _ambience.stream = stream
     _ambience.volume_db = -60.0
     _ambience.play()
-    _ambience.create_tween().tween_property(_ambience, "volume_db", AMBIENCE_DB, 1.5)
+    _ambience.create_tween().tween_property(_ambience, "volume_db", AMBIENCE_DB + float(GAIN.AMBIENCE.get(track, 0.0)), 1.5)
 
 
 func _start_hush(seconds: float) -> void:

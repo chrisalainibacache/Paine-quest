@@ -396,6 +396,7 @@ func _audio_systems() -> void:
     _check(AudioServer.get_bus_index("Master") == 0 and AudioServer.get_bus_index("Sfx") >= 0
         and AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("Ambience") >= 0
         and AudioServer.get_bus_index("Ui") >= 0, "audio: existen los cinco buses")
+    _audio_mix()
     for sound in ["shot", "shotgun", "assault", "bazooka", "mauser"]:
         _check(Sfx._instance._stream_for(sound) is AudioStreamOggVorbis, "audio: carga muestra OGG para %s" % sound)
     _check(Sfx._instance._choose_stream("assault", []) == Sfx._instance._streams["rifle"],
@@ -1791,3 +1792,38 @@ func _fleeing_survivors(player: Player) -> void:
         shy.queue_free()
     for flag in ["test:run_go", "test:run_done", "test:run_chaser"]:
         GameState.flags.erase(flag)
+
+
+## Mezcla: eco por sala, compresor y limitador fijos en el layout, y volumen parejo por archivo.
+func _audio_mix() -> void:
+    var master_fx := AudioServer.get_bus_effect(0, 0) if AudioServer.get_bus_effect_count(0) > 0 else null
+    _check(master_fx is AudioEffectHardLimiter, "mezcla: Master termina en un limitador")
+    var sfx := AudioServer.get_bus_index("Sfx")
+    _check(AudioServer.get_bus_effect_count(sfx) > 0 and AudioServer.get_bus_effect(sfx, 0) is AudioEffectCompressor,
+        "mezcla: Sfx pasa por un compresor")
+    var acoustics := preload("res://systems/room_acoustics.gd")
+    for bus: String in [acoustics.SMALL, acoustics.MEDIUM, acoustics.TUNNEL, acoustics.HALL, acoustics.OUTSIDE]:
+        var index := AudioServer.get_bus_index(bus)
+        _check(index > sfx and AudioServer.get_bus_send(index) == &"Sfx"
+            and AudioServer.get_bus_effect(index, 0) is AudioEffectReverb, "mezcla: %s tiene eco y va a Sfx" % bus)
+    for path: String in DirAccess.get_files_at("res://levels/station") + DirAccess.get_files_at("res://levels/tracks"):
+        if not path.ends_with(".tscn"):
+            continue
+        var room := (load(("res://levels/station/" if FileAccess.file_exists("res://levels/station/" + path) else "res://levels/tracks/") + path) as PackedScene)
+        var state := room.get_state()
+        var ambience := ""
+        for p in state.get_node_property_count(0):
+            if state.get_node_property_name(0, p) == &"ambience":
+                ambience = String(state.get_node_property_value(0, p))
+        _check(acoustics.bus_for(path, ambience) != "Sfx", "mezcla: la sala %s tiene eco asignado" % path)
+    Sfx.set_room_bus("NoExiste")
+    _check(Sfx.room_bus() == "Sfx", "mezcla: un bus que no existe vuelve a Sfx")
+    var gain := preload("res://systems/sound_gain.gd")
+    var missing := 0
+    for file: String in DirAccess.get_files_at("res://assets/audio/sfx"):
+        if file.ends_with(".ogg") and not gain.SFX.has(file.get_basename()):
+            missing += 1
+    _check(missing == 0, "mezcla: cada efecto tiene su corrección de volumen (correr tools/audio/measure_gain.py)")
+    Sfx._instance._stream_for("step_concrete")
+    Sfx._instance._choose_stream("step_concrete", Sfx._instance._real_streams["step_concrete"])
+    _check(Sfx._instance._picked_gain > 0.0, "mezcla: las pisadas, que estaban muy bajas, suben de volumen")
