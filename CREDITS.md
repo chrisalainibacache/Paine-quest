@@ -74,6 +74,16 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   /item-pickup-key · /typewriter-sounds · /book-flip-sounds · /10-book-page-flips · /chain-winch-sounds · /7-eating-crunches ·
   /10-clicks-and-switches · /static
 
+- Golpes de bala, Skull, latido, zombies y disparos (versión del 27-12-2026, todo **CC0**, OpenGameArt, armados con
+  `tools/audio/build_pro.py`): **37 hits/punches** y **2 wooden squish/splatter sequences** (Independent.nu),
+  **40 wet towel club/pound/hit/attack sounds** y **Metal interactions** (qubodup), **Monster Sound Effects Pack** y
+  **Monster Sound Effects 2** (Ogrebane), **Silent beast growls** (pauliuw), **Heartbeat sounds** (bart),
+  **Zombies Sound Pack** (artisticdude), **The Free Firearm Sound Library** (bart) —
+  https://opengameart.org/content/37-hitspunches · /2-wooden-squish-splatter-sequences · /40-wet-towel-clubpoundhitattack-sounds ·
+  /metal-interactions · /monster-sound-effects-pack · /monster-sound-effects-2 · /silent-beast-growls4 · /heartbeat-sounds ·
+  /zombies-sound-pack · /the-free-firearm-sound-library
+- Tema de persecución de Skull: **«Chase»** de **Adiutorium**, **CC0** — https://opengameart.org/content/chase-2
+
 ## Música (licencia CC BY 4.0: el crédito es obligatorio)
 Música de **Kevin MacLeod** (https://incompetech.com), licencia Creative Commons: Attribution 4.0
 (http://creativecommons.org/licenses/by/4.0/). Se recortan y vuelven bucle con `tools/audio/build_music.py`.
