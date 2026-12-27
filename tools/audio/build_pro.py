@@ -181,7 +181,11 @@ def heartbeat():
         on = np.nonzero(e > e.max() * 0.2)[0]
         a = on[0]
         b = a + int(R * (0.75 if i == 1 else 0.45))
-        save(f"heartbeat_{i}", band(x[max(0, a - 200):b], 30, 2500), -3.0, 0.08)
+        beat = band(x[max(0, a - 200):b], 40, 2500)
+        # Parlante de teléfono: casi no da bajo 150 Hz. Saturación suave para que el golpe tenga armónicos
+        # en 150-600 Hz, y un toque de golpe húmedo encima, sin perder el grave en audífonos.
+        drive = np.tanh(6.0 * beat / (np.max(np.abs(beat)) or 1.0))
+        save(f"heartbeat_{i}", mix([(beat, 0.0, 0.35), (band(drive, 140, 1200), 0.0, 1.0)]), -2.0, 0.08)
 
 
 # --- Zombies (un solo paquete) ------------------------------------------------------------------------
