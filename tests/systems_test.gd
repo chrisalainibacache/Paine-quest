@@ -93,7 +93,7 @@ func _run() -> void:
     for ammo_id in ["ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_grenades", "ammo_rockets"]:
         _check(not GameState.inventory.has_id(ammo_id), "P11: no se regala munición inicial (%s)" % ammo_id)
     await _start_game("user://test_sistemas.json")
-    _audio_systems()
+    await _audio_systems()
     _ads_systems()
     _ads_inventory_offers(main.player)
     await _opening_cinematic()
@@ -397,7 +397,7 @@ func _audio_systems() -> void:
         and AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("Ambience") >= 0
         and AudioServer.get_bus_index("Ui") >= 0, "audio: existen los cinco buses")
     _audio_mix()
-    _audio_pro()
+    await _audio_pro()
     for sound in ["shot", "shotgun", "assault", "bazooka", "mauser"]:
         _check(Sfx._instance._stream_for(sound) is AudioStreamOggVorbis, "audio: carga muestra OGG para %s" % sound)
     _check(Sfx._instance._choose_stream("assault", []) == Sfx._instance._streams["rifle"],
@@ -1832,5 +1832,13 @@ func _audio_mix() -> void:
 
 ## Sonido profesional (versión corta): latido grabado y tema propio de Skull.
 func _audio_pro() -> void:
-    _check(Sfx._instance._stream_for("heartbeat") is AudioStreamOggVorbis, "sonido: el latido es una grabación, no una receta")
+    _check(Sfx._instance._stream_for("heartbeat_slow") is AudioStreamOggVorbis
+        and Sfx._instance._stream_for("heartbeat_fast") is AudioStreamOggVorbis, "sonido: el latido es una grabación, no una receta")
+    var before := Sfx.heartbeat_pulses
+    Sfx.heartbeat(-8.0, false)
+    await main.get_tree().create_timer(0.4).timeout
+    _check(Sfx.heartbeat_pulses - before == 2, "sonido: cada latido vibra dos veces, con cada golpe")
+    before = Sfx.heartbeat_pulses
+    Sfx.play("creature_door_smash", Vector3.ZERO)
+    _check(Sfx.heartbeat_pulses - before == 1, "sonido: la puerta que revienta Skull hace vibrar el teléfono")
     _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")
