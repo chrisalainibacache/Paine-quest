@@ -175,8 +175,12 @@ def skull():
 def heartbeat():
     slow = load(files("heartbeat-sounds/heartbeat_slow_0.wav")[0])
     fast = load(files("heartbeat-sounds/heartbeat_fast_0.wav")[0])
-    # un «lub-dub» de cada uno (el juego lo repite al ritmo que corresponde)
-    for i, x in enumerate((slow, fast), 1):
+    # un «lub-dub» de cada uno (el juego lo repite al ritmo que corresponde). El segundo golpe cae a 0,30 s
+    # (lento) y 0,19 s (rápido): Sfx.heartbeat() vibra el teléfono en esos mismos momentos.
+    for f in glob.glob(os.path.join(SFX, "heartbeat_[0-9].ogg*")):
+        os.remove(f)
+    for name, x in (("heartbeat_slow_1", slow), ("heartbeat_fast_1", fast)):
+        i = 1 if "slow" in name else 2
         e = env(x, 20)
         on = np.nonzero(e > e.max() * 0.2)[0]
         a = on[0]
@@ -185,7 +189,7 @@ def heartbeat():
         # Parlante de teléfono: casi no da bajo 150 Hz. Saturación suave para que el golpe tenga armónicos
         # en 150-600 Hz, y un toque de golpe húmedo encima, sin perder el grave en audífonos.
         drive = np.tanh(6.0 * beat / (np.max(np.abs(beat)) or 1.0))
-        save(f"heartbeat_{i}", mix([(beat, 0.0, 0.35), (band(drive, 140, 1200), 0.0, 1.0)]), -2.0, 0.08)
+        save(name, mix([(beat, 0.0, 0.35), (band(drive, 140, 1200), 0.0, 1.0)]), -2.0, 0.08)
 
 
 # --- Zombies (un solo paquete) ------------------------------------------------------------------------

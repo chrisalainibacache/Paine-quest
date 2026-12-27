@@ -58,4 +58,4 @@ func _play_cue(cue: String) -> void:
     Sfx.play(cue.get_slice(":", 1), room.to_global(at) if room != null else to_global(at),
             float(cue.get_slice(":", 2)), 0.05, float(cue.get_slice(":", 3)))
     if vibrate_ms > 0:
-        Input.vibrate_handheld(vibrate_ms)
+        Sfx.vibrate(vibrate_ms)

@@ -132,7 +132,7 @@ func _hook() -> void:
         Sfx.play("bite", _stalker.look.hook(), 2.0, 0.04, 0.7)
         Sfx.play("gate_chain", _stalker.look.hook(), 0.0, 0.05, 1.0)
         _spray(_stalker.look.hook())
-        Input.vibrate_handheld(140)
+        Sfx.vibrate(140)
     if at >= TURN_AT:
         _step = Step.TURN
         _time = 0.0

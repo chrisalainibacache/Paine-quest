@@ -227,7 +227,7 @@ func _lose_health(amount: int) -> void:
     _play_hurt_sound()
     if get_condition() == "Peligro":
         _danger_breath_timer = 2.5
-    Input.vibrate_handheld(180)
+    Sfx.vibrate(180)
     health_changed.emit(health, MAX_HEALTH)
     damaged.emit(amount)
 
@@ -258,7 +258,7 @@ func take_damage(amount: int, from_position: Vector3, high: bool = false) -> voi
     _play_hurt_sound()
     if get_condition() == "Peligro":
         _danger_breath_timer = 2.5
-    Input.vibrate_handheld(180)
+    Sfx.vibrate(180)
     if not combat.aiming and not combat.reloading:
         quick_turn.cancel()
         if health <= 0:

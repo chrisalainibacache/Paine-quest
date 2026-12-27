@@ -108,9 +108,9 @@ func _cue_call(cue: Array) -> void:
             AudioDirector.hush(float(cue[2]))
         "jolt":
             jolt(float(cue[2]))
-            Input.vibrate_handheld(int(float(cue[2]) * 220.0))
+            Sfx.vibrate(int(float(cue[2]) * 220.0))
         "vibrate":
-            Input.vibrate_handheld(int(cue[2]))
+            Sfx.vibrate(int(cue[2]))
         _:   # [segundo, sonido, decibeles, lugar o null, tono]
             Sfx.play(cue[1], to_global(PROP.vector(cue[3])) if cue.size() > 3 and cue[3] != null else null, float(cue[2]), 0.0, float(cue[4]) if cue.size() > 4 else 1.0)
 

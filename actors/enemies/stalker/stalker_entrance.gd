@@ -117,5 +117,5 @@ func _land() -> void:
     Sfx.play("heavy_step", _spot, 7.0, 0.02, 0.55)
     Sfx.play("impact_metal", _spot, 2.0, 0.03, 0.45)
     Sfx.play("gate_chain", _spot + Vector3.UP, -2.0, 0.05, 0.9)
-    Input.vibrate_handheld(260)
+    Sfx.vibrate(260)
     _s.landed.emit()

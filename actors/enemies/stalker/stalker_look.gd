@@ -200,7 +200,7 @@ func _physics_process(delta: float) -> void:
         _scream_at = INF
         Sfx.play("creature_scream_far", global_position + Vector3.UP * 2.2, 6.0, 0.02, 0.8)
         Sfx.play("creature_roar_far", global_position + Vector3.UP * 2.0, 5.0, 0.02, 0.85)
-        Input.vibrate_handheld(400)
+        Sfx.vibrate(400)
 
 
 func _update_ember(_delta: float) -> void:
@@ -235,7 +235,7 @@ func _step() -> void:
     Sfx.play("gate_chain", global_position + Vector3.UP, loud - 15.0, 0.15, 1.15)
     var camera := get_viewport().get_camera_3d()
     if camera != null and camera.global_position.distance_to(global_position) < HALL_SHAKE_RANGE and is_visible_in_tree():
-        Input.vibrate_handheld(25 if _clip == "correr" else 12)
+        Sfx.vibrate(25 if _clip == "correr" else 12)
 
 
 ## Triángulos del cuerpo (lo vigila la prueba de la persecución).
