@@ -317,6 +317,11 @@ func _moved(sk: Skeleton3D) -> bool:
         return false
     var body := at as CharacterBody3D
     var id := body.get_instance_id()
+    # Isabella, Skull y los infectados que se levantan a pelear terminan donde los deje la pelea: siempre cuentan como de los que caminan.
+    # Solo lo puesto quieto (muertos, tendidos, sentados) sale igual en cada partida.
+    if body is Player or body.is_in_group("stalker") or ("phase" in body) \
+            or ("start_state" in body and not (String(body.get("start_state")) in ["corpse", "lying", "dead", "sit", "sitting"])):
+        return true
     if not _start.has(id):
         _start[id] = body.global_position
     if body.global_position.distance_to(_start[id]) > 0.5:
