@@ -125,12 +125,48 @@ func _add_person(who: String, spec: Dictionary) -> void:
                 mesh.set_surface_override_material(i, material)
     if spec.has("hands"):
         _fine_hands(model, spec["hands"])
+    if spec.has("dedos"):
+        _shorten_fingers(model, float(spec["dedos"]))
     var player := AnimationPlayer.new()
     model.add_child(player)
     player.root_node = player.get_path_to(skeleton)
     player.add_animation_library(&"", AnimationLibrary.new())
     model.visible = false
     _people[who] = {"node": model, "player": player, "skeleton": skeleton}
+
+
+## Dedos más cortos, menos el pulgar: cada falange se acorta a lo largo de su hueso, malla y esqueleto por igual (reel.py, dedos_cortos).
+func _shorten_fingers(model: Node3D, amount: float) -> void:
+    var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+    var squash := {}
+    for side: String in ["Left", "Right"]:
+        for finger: int in 4:
+            var stem: String = side + String(["Index", "Middle", "Ring", "Little"][finger])
+            var chain: Array[int] = [skeleton.find_bone(stem + "Proximal"), skeleton.find_bone(stem + "Intermediate"),
+                skeleton.find_bone("Bip01 %s Finger%d2" % [side[0], finger + 1])]
+            for k in 3:
+                var along := skeleton.get_bone_rest(chain[k + 1]).origin.normalized() if k < 2 else Vector3.RIGHT   # la última falange apunta a su X
+                squash[skeleton.get_bone_name(chain[k])] = _along(along, amount)
+            for k: int in [1, 2]:
+                var rest := skeleton.get_bone_rest(chain[k])
+                rest.origin *= amount
+                skeleton.set_bone_rest(chain[k], rest)
+                skeleton.set_bone_pose_position(chain[k], rest.origin)
+    for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+        if mesh.skin == null:
+            continue
+        var skin := mesh.skin.duplicate() as Skin
+        for i in skin.get_bind_count():
+            var bone := String(skin.get_bind_name(i)) if skin.get_bind_name(i) != &"" else skeleton.get_bone_name(skin.get_bind_bone(i))
+            if squash.has(bone):
+                skin.set_bind_pose(i, squash[bone] * skin.get_bind_pose(i))
+        mesh.skin = skin
+
+
+## Achica `amount` veces en la dirección `axis`; lo demás queda igual.
+func _along(axis: Vector3, amount: float) -> Transform3D:
+    var k := amount - 1.0
+    return Transform3D(Basis(Vector3.RIGHT + axis * axis.x * k, Vector3.UP + axis * axis.y * k, Vector3.BACK + axis * axis.z * k), Vector3.ZERO)
 
 
 ## La mochila es rígida y va colgada del pecho: agachada se le despega de la espalda. Aquí se acomoda para el plano:

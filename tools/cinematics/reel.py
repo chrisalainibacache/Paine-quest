@@ -94,6 +94,23 @@ def camina(who, t, clip_, desde, vel, at, yaw):
     """camina sin parar: repite la captura y junta los metros de cada vuelta. `at`: dónde está la cadera en t = 0."""
     q = clip(clip_); ciclo = (len(q.q if hasattr(q, "q") else np.load("/home/user/cine/clips/%s.npz" % clip_)["q"]) - 1) / 30.; p = act(who, (desde + t * vel) % ciclo, [(clip_, 0., 1., None, False)], (0, 0), yaw, False); p.t = t; d = np.diff(p.root, axis=0); f = dir_(float(np.ravel(yaw)[0]))[0]; av = d @ f; salta = np.abs(av - np.median(av)) > .10; d[salta] = f * np.median(av); r = np.concatenate([[[0, 0, 0.]], np.cumsum(d, axis=0)])
     p.root[:, 0] = at[0] + r[:, 0]; p.root[:, 2] = at[1] + r[:, 2]; p.fk(); return p
+def dedos_cortos(who, s):
+    """dedos `s` veces más cortos (menos el pulgar). En la escena, la persona lleva `dedos=s` para que el juego acorte la malla igual (live_troupe.gd)."""
+    for side in "LR":
+        for f in ("Index", "Middle", "Ring", "Little"):
+            for j in FINGERS[f][2:]: who.b.off[bone(who, side, f, j)] *= s
+    for i in range(who.b.n):
+        if who.b.par[i] >= 0: who.b.P0[i] = who.b.P0[who.b.par[i]] + qr(who.b.R[who.b.par[i]], who.b.off[i])
+def corre(who, t, at, yaw, desde=0., vel=1.):
+    """parte a correr desde quieta y sigue corriendo: la partida y la carrera son capturas de una persona (Rocketbox f_run_start y f_run_slow_01), unidas en el
+    mismo punto del paso. Los metros salen de la captura, así que ningún pie resbala. `at`: dónde está la cadera en t = 0; `desde`: segundo de la partida."""
+    a, b = clip("f_run_start"), clip("f_run_slow_01"); u = desde + t * vel; fin = (a.n - 1) / FPS; ciclo = (b.n - 1) / FPS; F = len(t)
+    fase = u - fin; vuelta = np.floor(fase / ciclo); w = ease(u, fin - .20, fin); D1, P1 = a.at(u, 0.); D2, P2 = b.at(fase - vuelta * ciclo, 0.); D = qmix(D1, D2, np.repeat(w[:, None], D1.shape[1], 1))
+    for i, j in FINGER_PARENTS(who.b.sn): own = qmix(qm(qc(D1[:, j]), D1[:, i]), qm(qc(D2[:, j]), D2[:, i]), w); D[:, i] = qm(D[:, j], own)
+    z1 = np.interp(u, np.arange(a.n) / FPS, a.p[:, 0, 2]); z1 = z1 + np.maximum(0, u - fin) * 2.27; z2 = P2[:, 0, 2] + vuelta * (b.p[-1, 0, 2] - b.p[0, 0, 2])
+    av = np.concatenate([[0], np.cumsum(np.diff(z1) * (1 - w[1:]) + np.diff(z2) * w[1:])]) * who.scale; f, l = dir_(yaw); lado = (P1[:, 0, 0] * (1 - w) + P2[:, 0, 0] * w) * who.scale
+    root = v(at[0], 0, at[1]) + f * av[:, None] + l * lado[:, None]; root[:, 1] = who.b.P0[0][1] + (P1[:, 0, 1] * (1 - w) + P2[:, 0, 1] * w - (.919 if who is ELLA else .895)) * who.scale
+    p = Pose(who.b, t, D, root, np.full(F, np.radians(yaw))); natural(p, who); return p
 def _capsulas(p, who):
     """el cuerpo en tramos (inicio, fin, radio): tronco y cabeza primero."""
     n = {x: i for i, x in enumerate(who.b.names)}; P = p.P; c = [(P[:, 0], P[:, who.neck], .125), (P[:, who.head], P[:, who.head] + p.forward(who.head) * .03 + UP * .08, .085)]
@@ -139,17 +156,18 @@ def suelto(p, who, side, spec, pos, giro):
 class Reel:
     def __init__(s, name, length, people, props=None, hide=(), brazos=False, **extra):
         """`brazos`: pasa cada brazo por articulaciones.py. En shot, `tiene` = {objeto: (persona, lado)} para lo que va en la mano (lado "RL": a dos manos) y `toca` = {(persona, lado): punto} para lo que no debe soltar;
-        `pegado` = [(persona, lado)] si esa mano va fija a la cabeza."""
+        `pegado` = [(persona, lado)] si esa mano va fija a la cabeza; `captura` = (persona,) si sus brazos van tal como los trae la captura."""
         s.name = name; s.brazos = brazos; s.corre = 0.; s.rev = []; s.fallas = [];   # `corre`: segundos que se atrasa todo lo que viene (un plano que se agrega al medio)
         s.out = REPO + "/data/live/" + name; s.bin = WORK + "/" + name; os.makedirs(s.out, exist_ok=True); os.makedirs(s.bin, exist_ok=True)
         s.d = dict(length=length, people=people, props=props or {}, hide=list(hide), shots=[], lines=[], cues=[], **extra)
     def time(s, a, b): s.at = a + s.corre; s.dur = b - a; return np.arange(0, s.dur + 2.5 / FPS, 1 / FPS)
-    def shot(s, cam, aim, fov, people=None, objects=None, show=(), room=1.0, lights=(), to_cam=None, to_aim=None, to_fov=None, up=None, shake=.35, tiene=None, toca=None, pegado=(), **extra):
+    def shot(s, cam, aim, fov, people=None, objects=None, show=(), room=1.0, lights=(), to_cam=None, to_aim=None, to_fov=None, up=None, shake=.35, tiene=None, toca=None, pegado=(), captura=(), **extra):
         k = len(s.d["shots"]); d = dict(at=round(s.at, 4), pos=quat(cam), look=quat(aim), fov=fov, shake=shake, room=room, people={}, show=list(show) + [o for o in (objects or {}) if o in s.d["props"]], lights=list(lights), **extra)
         for key, val in (("to_pos", to_cam), ("to_look", to_aim), ("up", up)):
             if val is not None: d[key] = quat(val)
         if to_fov: d["to_fov"] = to_fov
         for who, (p, _) in (people or {}).items() if s.brazos else ():
+            if who in captura: continue   # la captura ya trae los brazos de una persona: corregirlos le mete un tirón
             import articulaciones as art
             quien = [a for a in (ELLA, TENIENTE, FUENTES, ARTURO, MUCHACHA, HERNAN, SENORA, ROJAS, SOLDADO) if a.b is p.b][0]
             F = len(p.t); dos = {n: s_ for n, (w_, s_) in (tiene or {}).items() if w_ == who and len(s_) == 2}   # a dos manos: manda la primera y la otra acompaña al objeto
