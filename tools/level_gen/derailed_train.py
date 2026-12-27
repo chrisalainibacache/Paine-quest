@@ -100,7 +100,7 @@ k.container("LostLuggage", (-2.0, 0, 2.15), "cap2_hub_locker", item_ids=("map_tr
 # Infectados.
 k.infected("Heavy", (-0.5, 0.05, 1.5), yaw=-math.pi / 2, state="feeding", heavy=True)
 k.infected("Lying", (-4.6, 0.05, 0.4), yaw=1.0, state="lying", kind="infected_pale")
-k.infected("Body", (2.2, 0.05, 1.9), yaw=2.0, state="corpse", kind="infected_worker")
+k.infected("Body", (2.8, 0.05, 1.15), yaw=2.0, state="corpse", kind="infected_worker")   # sobre la poza, no bajo la maleta Luggage2
 k.live_cue("SceneSkull", "skull_tren", by_hand=True)   # la pide FirstEncounter
 # «Contesta»: Hernán encontró a su señora. Los dos en el ripio, junto a la entrada; ella, de abrigo rojo y con el teléfono de él en el bolsillo,
 # se levanta cuando Isabella se acerca. Si lo conoció en la oficina, antes lo llama y suena ahí mismo (tools/cinematics/escenas/contesta.py:

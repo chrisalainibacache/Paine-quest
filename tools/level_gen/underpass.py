@@ -40,7 +40,7 @@ k.infected("Lying", (-2.6, 0.05, -0.6), yaw=0.2, state="lying", kind="infected_p
 k.flag_zone("MidZone", (0.0, 1.0, 0.0), (0.6, 2.0, 3.6), "zone:underpass_mid")
 k.infected("Ambush0", (-4.8, 0.05, -0.6), yaw=-math.pi / 2, kind="infected_fast", appear_flag="zone:underpass_mid")
 k.infected("Ambush1", (-4.8, 0.05, 0.7), yaw=-math.pi / 2, kind="infected_pale", appear_flag="zone:underpass_mid")
-k.infected("Body", (4.3, 0.05, 1.2), yaw=2.6, state="corpse", kind="infected_burnt")
+k.infected("Body", (4.3, 0.05, 0.5), yaw=2.6, state="corpse", kind="infected_burnt")   # más lejos del muro: el hombro quedaba adentro
 # O9: mochila junto al estallido, hacia la salida, con balas para lo que se gastó.
 k.bag("BurstBag", (5.9, 0.0, -1.35), "supply_underpass_burst", ["ammo_9mm", "ammo_shells"], [10, 4], "mochila", yaw=0.3)
 # Cámaras: tres tramos del túnel.

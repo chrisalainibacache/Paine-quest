@@ -426,7 +426,7 @@ data = ExtResource("26_infected_pal")
 appear_flag = "zone:underpass_mid"
 
 [node name="Body" parent="Enemies" instance=ExtResource("23_infected")]
-position = Vector3(4.3, 0.05, 1.2)
+position = Vector3(4.3, 0.05, 0.5)
 rotation = Vector3(0, 2.6, 0)
 data = ExtResource("27_infected_bur")
 start_state = "corpse"

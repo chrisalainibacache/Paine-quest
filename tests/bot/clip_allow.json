@@ -1,0 +1,117 @@
+[
+  {
+    "sala": "galpon_carga",
+    "quien": "SalinasFlow",
+    "razon": "El tope: el vagón aplasta a Salinas contra el tope (escena aprobada)."
+  },
+  {
+    "sala": "storeroom",
+    "quien": "Fuentes",
+    "razon": "Cumplí: aprobada por Chris, no se toca."
+  },
+  {
+    "sala": "convoy_side",
+    "quien": "Stalker",
+    "objeto": "EastTunnelWallS",
+    "razon": "Skull sale por la reja pintada del muro: el fondo lo tapa hasta que cruza."
+  },
+  {
+    "sala": "convoy_side",
+    "quien": "Interactables",
+    "objeto": "EastTunnelWallS",
+    "razon": "El ferroviario sale por la misma reja."
+  },
+  {
+    "sala": "convoy_side",
+    "objeto": "GateFrame",
+    "razon": "Marco de la reja por donde salen: roce de 4 cm."
+  },
+  {
+    "sala": "pasarela_convoy",
+    "quien": "Stalker",
+    "objeto": "WestWall",
+    "razon": "Skull entra reventando la puerta (stalker_door)."
+  },
+  {
+    "quien": "Stalker",
+    "objeto": "Underframe",
+    "razon": "El zarpazo de Skull pasa por el bastidor del vagón volcado (medio segundo)."
+  },
+  {
+    "sala": "derailed_train",
+    "objeto": "WreckTipped",
+    "razon": "Brazo contra el vagón volcado al pasar pegado (medio segundo)."
+  },
+  {
+    "quien": "Stalker",
+    "objeto": "Supply",
+    "razon": "Skull pisa un bolso del suelo."
+  },
+  {
+    "quien": "Player",
+    "objeto": "Stairs",
+    "razon": "Al subir escaleras Isabella va por una rampa invisible: la punta del pie entra en el peldaño (de lejos no se ve)."
+  },
+  {
+    "quien": "Player",
+    "objeto": "Supply",
+    "razon": "Isabella pisa un bolso del suelo: los bolsos no tienen choque a propósito (se registran de cerca)."
+  },
+  {
+    "sala": "service_corridor",
+    "quien": "Player",
+    "objeto": "SouthWall",
+    "razon": "Punta del pie contra el muro del pasillo angosto."
+  },
+  {
+    "sala": "storeroom",
+    "quien": "Guard",
+    "objeto": "Floor",
+    "razon": "PENDIENTE: el infectado gordo muerto deja los brazos 12 cm bajo el piso (animación de muerte)."
+  },
+  {
+    "sala": "derailed_train",
+    "quien": "Heavy",
+    "objeto": "Ground",
+    "razon": "PENDIENTE: el gordo que come mete las manos 11 cm en el ripio."
+  },
+  {
+    "sala": "derailed_train",
+    "quien": "Esposa",
+    "razon": "La señora de la escena «Contesta»: su lugar va con la escena."
+  },
+  {
+    "sala": "switch_house",
+    "quien": "Interactables",
+    "objeto": "WestWall",
+    "razon": "PENDIENTE: un pie de la muchacha entra 10 cm al muro al irse."
+  },
+  {
+    "sala": "vagon_reventado",
+    "objeto": "SouthWall",
+    "razon": "Mano del miliciano arrastrado contra el muro (4 cm)."
+  },
+  {
+    "sala": "wagon_interior",
+    "quien": "Rojas",
+    "razon": "Rojas sentado: la punta del pie en el asiento."
+  },
+  {
+    "objeto": "Luggage",
+    "razon": "PENDIENTE: las maletas de la vía no tienen choque y se pisan por dentro. Darles choque traba al jugador automático; moverlas obliga a repintar el fondo."
+  },
+  {
+    "sala": "track_north",
+    "objeto": "Buffer",
+    "razon": "PENDIENTE: la horda pasa por el tope de la vía (mismo caso que las maletas)."
+  },
+  {
+    "sala": "track_north",
+    "objeto": "FallenDoor",
+    "razon": "Plancha tirada en el suelo (7 cm): los pies la rozan."
+  },
+  {
+    "objeto": "Debris",
+    "razon": "PENDIENTE: los escombros de los fuegos no tienen choque; Isabella puede caer encima cuando Skull la bota."
+  }
+]

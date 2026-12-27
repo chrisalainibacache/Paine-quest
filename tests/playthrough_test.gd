@@ -8,9 +8,12 @@ extends SceneTree
 ##  - porfiada: arranca de las emboscadas y vuelve, muere una vez por capítulo y reintenta.
 ## Uso: godot --headless --fixed-fps 60 --path . -s res://tests/playthrough_test.gd -- [manera ...]   (sin nombre: las cuatro)
 ## Para mirar qué hizo: PASOS=1 (cada paso), GUION=1 (todo lo que se dijo, en orden) y SEMILLA=n (otra partida).
+## CHOQUES=1: además falla si un cuerpo queda dentro de un muro, un riel o un mueble (tests/bot/clip_probe.gd; excepciones aceptadas en
+## tests/bot/clip_allow.json). FOTOS=<carpeta>: una foto por cámara y cada 2,5 s de escena (necesita pantalla: xvfb-run, sin --headless).
 
 const BODY := preload("res://tests/bot/bot_body.gd")
 const BRAIN := preload("res://tests/bot/bot_brain.gd")
+const PROBE := preload("res://tests/bot/clip_probe.gd")
 const JUDGE := preload("res://tests/bot/bot_judge.gd")
 const WAYS := {
     "completa": {"saves": true},
@@ -57,6 +60,10 @@ func _play(way: String) -> void:
     _judge = JUDGE.new()
     _body = BODY.new(self, _judge)
     _brain = BRAIN.new(_body, _judge, WAYS[way])
+    var probe: Node = null
+    if OS.get_environment("CHOQUES") != "" or OS.get_environment("FOTOS") != "":
+        probe = PROBE.new()
+        root.add_child(probe)
     change_scene_to_file("res://ui/title/title_screen.tscn")
     await _wait_scene("title_screen.tscn")
     (current_scene.get_node("Menu/NewGame") as Button).pressed.emit()
@@ -71,6 +78,17 @@ func _play(way: String) -> void:
             break
     for problem in _judge.problems:
         failures.append("%s: %s" % [way, problem])
+    if probe != null:
+        var lines: PackedStringArray = probe.report()
+        var notes: PackedStringArray = probe.report(true)
+        print("  choques: %d, avisos de los que caminan: %d, fotos: %d" % [lines.size(), notes.size(), probe.photos])
+        for line in notes:
+            print("  AVISO ", line)
+        for line in lines:
+            print("  CHOQUE ", line)
+            if OS.get_environment("CHOQUES") != "":
+                failures.append("%s: cuerpo dentro de algo: %s" % [way, line])
+        probe.queue_free()
     print("  %s: %d problemas, %d s de reloj" % [way, _judge.problems.size(), (Time.get_ticks_msec() - clock) / 1000])
     if OS.has_environment("GUION"):
         print("\n".join(_judge.said))
