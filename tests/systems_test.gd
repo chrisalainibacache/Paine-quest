@@ -397,6 +397,7 @@ func _audio_systems() -> void:
         and AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("Ambience") >= 0
         and AudioServer.get_bus_index("Ui") >= 0, "audio: existen los cinco buses")
     _audio_mix()
+    _audio_pro()
     for sound in ["shot", "shotgun", "assault", "bazooka", "mauser"]:
         _check(Sfx._instance._stream_for(sound) is AudioStreamOggVorbis, "audio: carga muestra OGG para %s" % sound)
     _check(Sfx._instance._choose_stream("assault", []) == Sfx._instance._streams["rifle"],
@@ -1827,3 +1828,9 @@ func _audio_mix() -> void:
     Sfx._instance._stream_for("step_concrete")
     Sfx._instance._choose_stream("step_concrete", Sfx._instance._real_streams["step_concrete"])
     _check(Sfx._instance._picked_gain > 0.0, "mezcla: las pisadas, que estaban muy bajas, suben de volumen")
+
+
+## Sonido profesional (versión corta): latido grabado y tema propio de Skull.
+func _audio_pro() -> void:
+    _check(Sfx._instance._stream_for("heartbeat") is AudioStreamOggVorbis, "sonido: el latido es una grabación, no una receta")
+    _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")

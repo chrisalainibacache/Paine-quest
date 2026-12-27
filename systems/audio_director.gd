@@ -78,11 +78,12 @@ func _process(delta: float) -> void:
         _hush_time -= delta
         if _hush_time <= 0.0:
             _fade_music_to(_music_target_db(), 1.2)
-    var chasing := _has_pursuit()
+    var pursuit := _pursuit_track()
+    var chasing := not pursuit.is_empty()
     if chasing:
         _tension_time = 0.0
         _was_chasing = true
-        _set_music("tension")
+        _set_music(pursuit)
     elif _was_chasing:
         _tension_time += delta
         if _tension_time >= 6.0:
@@ -126,14 +127,20 @@ func _room_ambience(room: Room) -> String:
     return ""
 
 
-func _has_pursuit() -> bool:
+## Música de persecución: el tema de Skull si él persigue (si existe el archivo), la tensión de siempre si son infectados.
+func _pursuit_track() -> String:
+    var track := ""
     for node: Node in get_tree().get_nodes_in_group("enemies"):
         var infected := node as Infected
         if infected and (infected.state == Infected.State.CHASE or infected.state == Infected.State.ATTACK):
-            return true
+            track = "tension"
         if node is Stalker and (node as Stalker).is_chasing():
-            return true
-    return false
+            return "skull" if ResourceLoader.exists(MUSIC_DIR + "skull.ogg") else "tension"
+    return track
+
+
+func _has_pursuit() -> bool:
+    return not _pursuit_track().is_empty()
 
 
 func _set_music(track: String) -> void:
