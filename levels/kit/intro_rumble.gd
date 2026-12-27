@@ -40,7 +40,7 @@ func _ready() -> void:
 ## Dos golpes graves (el segundo más suave), polvo desde la boca y vibración del teléfono.
 func play() -> void:
     Sfx.play(sound, global_position, 2.0, 0.02, 0.55)
-    Input.vibrate_handheld(260)
+    Sfx.vibrate(260)
     _dust.restart()
     await get_tree().create_timer(0.35).timeout
     Sfx.play(sound, global_position, -4.0, 0.04, 0.45)

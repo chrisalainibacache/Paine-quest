@@ -1841,4 +1841,8 @@ func _audio_pro() -> void:
     before = Sfx.heartbeat_pulses
     Sfx.play("creature_door_smash", Vector3.ZERO)
     _check(Sfx.heartbeat_pulses - before == 1, "sonido: la puerta que revienta Skull hace vibrar el teléfono")
+    Sfx.vibrate(200)
+    _check(Sfx._vibrates_until - Time.get_ticks_msec() > 350, "sonido: una vibración corta no corta la larga de la puerta")
+    Sfx.vibrate(90, true)
+    _check(Sfx._vibrates_until - Time.get_ticks_msec() <= 90, "sonido: un golpe suelto en la puerta vibra corto")
     _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")

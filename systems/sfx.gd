@@ -38,6 +38,7 @@ static var _instance: Sfx
 static var _play_counts: Dictionary = {}
 ## Pulsos de vibración pedidos por los latidos y por Skull (para las pruebas; en escritorio Godot no vibra).
 static var heartbeat_pulses := 0
+static var _vibrates_until := 0   # milisegundo en que termina la vibración en curso
 ## Bus con el eco de la sala actual (lo fija AudioDirector al cambiar de sala; ver room_acoustics.gd).
 static var _room_bus := "Sfx"
 
@@ -122,6 +123,16 @@ static func heartbeat(volume_db: float, fast: bool) -> void:
 
 static func _pulse(ms: int) -> void:
     heartbeat_pulses += 1
+    vibrate(ms)
+
+
+## Toda vibración del juego pasa por aquí. En Android una vibración nueva corta la que está sonando: la de un paso o un golpe chico
+## apagaba la larga de la puerta que revienta. Por eso la corta se omite si la otra todavía dura más; `cut` la impone igual.
+static func vibrate(ms: int, cut := false) -> void:
+    var now := Time.get_ticks_msec()
+    if not cut and now + ms <= _vibrates_until:
+        return
+    _vibrates_until = now + ms
     Input.vibrate_handheld(ms)
 
 

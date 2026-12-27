@@ -35,4 +35,4 @@ static func walk_above(from: Vector3, toward: Vector3, delta: float) -> void:
     var sway := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 2600.0)
     var at := from.lerp(toward, sway) + Vector3.UP * 3.8
     Sfx.play("creature_step_far", at, 5.0, 0.05, 0.78 if _side > 0.0 else 0.74)
-    Input.vibrate_handheld(35)
+    Sfx.vibrate(35)

@@ -161,7 +161,7 @@ func _tick_shut(delta: float) -> void:
     if before < SCENE.SLAM and now >= SCENE.SLAM:
         Sfx.play("door_metal", _wall() + Vector3.UP, 6.0, 0.03, 0.75)
         Sfx.play("impact_metal", _wall() + Vector3.UP, 3.0, 0.03, 0.6)
-        Input.vibrate_handheld(60)
+        Sfx.vibrate(60)
     if going:
         return
     _scene.finish()
@@ -215,7 +215,7 @@ func _tick_placing(delta: float) -> void:
         GameState.set_flag(BARRED)
         Sfx.play("impact_metal", _wall() + Vector3.UP, 4.0, 0.03, 0.9)
         Sfx.play("locked", _wall() + Vector3.UP, 1.0, 0.03, 0.8)
-        Input.vibrate_handheld(40)
+        Sfx.vibrate(40)
     if going:
         return
     _scene.finish()
@@ -292,7 +292,7 @@ func _go_quiet() -> void:
     tween.tween_interval(2.2)
     for i in 7:
         tween.tween_callback(Sfx.play.bind("creature_step_far", global_position + Vector3(1.0 + i * 2.0, 3.0, 0.0), 4.0, 0.04, 0.78 if i % 2 == 0 else 0.73))
-        tween.tween_callback(Input.vibrate_handheld.bind(45))
+        tween.tween_callback(Sfx.vibrate.bind(45))
         tween.tween_interval(0.62 if i % 2 == 0 else 0.74)
     if quiet_lines.is_empty():
         return

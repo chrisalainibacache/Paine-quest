@@ -102,13 +102,13 @@ func _sound(sound: String, at: Vector3, db: float) -> void:
 func _hit(sound: String, at: Vector3, db: float, strength: float) -> void:
     _sound(sound, at, db)
     jolt(strength)
-    Input.vibrate_handheld(int(strength * 220.0))
+    Sfx.vibrate(int(strength * 220.0))
 
 
 ## Una sola vibración del celular: nadie contesta.
 func _phone() -> void:
     Sfx.play("phone_buzz", null, -13.0, 0.0)
-    Input.vibrate_handheld(350)
+    Sfx.vibrate(350)
 
 
 func _soft_face(close: bool) -> void:

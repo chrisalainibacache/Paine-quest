@@ -157,7 +157,7 @@ func stun() -> void:
     Sfx.play("brick_thud", global_position + Vector3.UP, 4.0, 0.03, 0.75)
     Sfx.play("impact_metal", global_position + Vector3.UP, 0.0, 0.05, 0.6)
     MOVES.dust(get_parent(), global_position + facing() * 0.6 + Vector3.UP * 1.2, 1.2)
-    Input.vibrate_handheld(160)
+    Sfx.vibrate(160)
 
 
 # --- Llegadas (las pide el director) ---------------------------------------------------------------------------------

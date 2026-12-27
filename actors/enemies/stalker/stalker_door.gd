@@ -153,7 +153,7 @@ func approach(left: float, delta: float) -> void:
         if left < 2.6:
             Sfx.play("creature_breath", at + Vector3.UP * 1.6, lerpf(-8.0, 2.0, near), 0.06, 0.85)
     if near > 0.6:
-        Input.vibrate_handheld(18)
+        Sfx.vibrate(18)
 
 
 ## Un golpe contra la hoja cerrada.
@@ -161,7 +161,7 @@ func bang() -> void:
     Sfx.play("creature_door_smash", global_position + Vector3.UP, 2.0, 0.05, 0.9)
     Sfx.play("impact_metal", global_position + Vector3.UP, 0.0, 0.08, 0.55)
     MOVES.dust(get_parent(), global_position + inward * 0.15 + Vector3.UP * 1.5, 0.5)
-    Input.vibrate_handheld(90)
+    Sfx.vibrate(90, true)   # un golpe, no la rotura: corto
 
 
 ## La hoja cede un poco y vuelve (asedio del vagón, stalker_siege.gd).
@@ -187,7 +187,7 @@ func swing(open: bool, seconds: float) -> void:
 func burst_open() -> void:
     Sfx.play("creature_door_smash", global_position + Vector3.UP, 6.0, 0.02, 0.8)
     MOVES.dust(get_parent(), global_position + inward * 0.4 + Vector3.UP * 0.9, 1.0)
-    Input.vibrate_handheld(200)
+    Sfx.vibrate(200)
     swing(true, OPEN_TIME)
 
 
@@ -195,7 +195,7 @@ func burst() -> void:
     Sfx.play("creature_door_smash", global_position + Vector3.UP, 6.0, 0.02, 0.8)
     Sfx.play("door_metal", global_position + Vector3.UP, 4.0, 0.04, 0.7)
     MOVES.dust(get_parent(), global_position + inward * 0.4 + Vector3.UP * 0.9, 1.4)
-    Input.vibrate_handheld(220)
+    Sfx.vibrate(220)
     _show_open(true)
     _hinge.rotation.y = 0.0
     var tween := create_tween()
