@@ -4,14 +4,15 @@ extends "res://tests/test_case.gd"
 ## Uso: godot --headless --path . -s res://tests/reel_scene_test.gd
 
 const REEL := preload("res://levels/kit/live/live_reel.gd")
-const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan", "skull_tren", "contesta", "cafe", "borrese", "no_mires", "vagon", "venia_detras"]
+const ALL := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan", "skull_tren", "contesta", "cafe", "borrese", "no_mires", "vagon", "venia_detras"]
 
 var _player: Player
 
 
 func _run() -> void:
     await _start_game("user://reel_scene_test.json")
-    for id: String in IDS:
+    var only := OS.get_environment("ESCENA")   # para probar una sola
+    for id: String in ALL if only.is_empty() else [only]:
         var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/live/%s/escena.json" % id))
         # Una partida sin nada visto y la que se graba: los textos y los planos que cambian según las banderas también tienen que calzar.
         for flags: Array in [[], data["banderas"]] if data.has("banderas") else [[]]:
@@ -65,6 +66,9 @@ func _files(id: String, data: Dictionary) -> void:
     for cue: Array in data["cues"]:
         if not cue[1] in ["hush", "dead_silence", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]) and not ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % cue[1]):
             missing.append("sonido " + String(cue[1]))
+    for track: Array in data.get("pistas", []):
+        if not ResourceLoader.exists(track[0]) or (load(track[0]) as AudioStream).get_length() < float(data["length"]) - 0.1 or AudioServer.get_bus_index(track[1]) < 0:
+            missing.append("pista " + String(track[0]))
     _check(missing.is_empty(), "%s: no falta ninguna actuación, imagen ni sonido %s" % [id, missing])
 
 
@@ -96,13 +100,15 @@ func _plays(id: String, data: Dictionary) -> void:
     await _frames(2)
     scene.call("_on_touch", tap)
     _check(float(scene.get("clock")) < float(line["at"]) + 0.9, "%s: un toque apurado no adelanta" % id)
+    await _tracks(id, data, scene)
     var length: float = scene.get("length")
     for shot: Dictionary in data["shots"].filter(REEL.goes):
         scene.set("clock", float(shot["at"]) + 0.2)
         await _frames(2)
     _check(bool(scene.get("running")), "%s: pasa por todos sus planos" % id)
     scene.set("clock", length - 0.1)
-    await _seconds(0.6)
+    await _seconds(1.6 if data.has("pistas") else 0.6)
+    _check(_playing(scene).is_empty(), "%s: al terminar no sigue sonando ninguna pista" % id)
     _check(not bool(scene.get("running")) and _state(room) == before and not _player.controls_locked and hud.visible and _player.model.visible and not Dialogue.is_open(), "%s: al terminar queda todo como estaba %s" % [id, _changed(before, _state(room))])
     scene.call("start", _player)
     await _frames(3)
@@ -111,6 +117,21 @@ func _plays(id: String, data: Dictionary) -> void:
     _check(_state(room) == before and not _player.controls_locked and _player.model.visible, "%s: cortada a la mitad, también %s" % [id, _changed(before, _state(room))])
     scene.queue_free()
     await _frames(2)
+
+
+## La música y el sonido grabados van pegados a la imagen: si un toque adelanta el reloj, saltan con él.
+func _tracks(id: String, data: Dictionary, scene: Node) -> void:
+    if not data.has("pistas"):
+        return
+    for at: float in [2.0, 20.0]:
+        scene.set("clock", at)
+        await _seconds(0.3)
+        var late := _playing(scene).filter(func(track: AudioStreamPlayer) -> bool: return absf(track.get_playback_position() - float(scene.get("clock"))) > 0.3)
+        _check(_playing(scene).size() == (data["pistas"] as Array).size() and late.is_empty(), "%s: las pistas suenan con la imagen en el segundo %.0f" % [id, at])
+
+
+func _playing(scene: Node) -> Array:
+    return scene.find_children("*", "AudioStreamPlayer", true, false).filter(func(track: AudioStreamPlayer) -> bool: return track.playing)
 
 
 ## Lo que quedó distinto (para que la falla diga qué es).

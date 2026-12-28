@@ -67,7 +67,7 @@ fall = np.clip((t - SHOT) / .75, 0, 1); b = v(-2.98, 0, 1.88); ax = unit(v(.25, 
 near = np.where(t < SHOT, -.12 * (1 - t / SHOT), 0.)
 E.shot((.10, 1.35, .95), (-2.75, 1.08, 1.45), 46, {"isabella": (e, her_face(t, [], (SHOT + .05,), fear=.3 + .7 * hit, gasp=.8 * hit * (1 - ease(t, 1.2, 1.9)), shut=.8 * np.exp(-((t - SHOT - .1) / .12) ** 2)))}, {"Infectado": (b + near[:, None] * v(.89, 0, -.45) + push[:, None] * v(-.42, 0, .20), np.broadcast_to(qaxis((0, 1., 0), np.radians(117.)), (F, 4))), "Chorro": still((-3.42, 1.48, 2.15), F), "Telefono": pose_of(c, U, N)}, (), R0, [light((.2, 1.7, .1), NEU, 1.0, 4.5)], shake=1.2,
        infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": 1.05}, then=dict(at=SHOT, clip="z/Death01", speed=1.6, brazos=[.45, .95], **{"from": .20})), screens=[[0, "Telefono", "paz.png"]], fades=[["Chorro", [[0, 0], [SHOT, 0], [SHOT + .03, 1], [SHOT + .26, 0]]]], tiene={"Telefono": ("isabella", "R")})
-E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + SHOT + .06, "hit_heavy", -3, [-2.9, 1.4, 1.8]); E.cue(5.0 + SHOT + .35, "hurt", -9, [-2.1, 1.5, 1.0], 1.25); E.cue(5.0 + SHOT + .68, "fall", -3, [-3.3, .1, 2.0])
+E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + SHOT + .06, "hit_heavy", -3, [-2.9, 1.4, 1.8]); E.cue(5.0 + SHOT + .35, "hurt", -9, [-2.1, 1.5, 1.0]); E.cue(5.0 + SHOT + .68, "fall", -3, [-3.3, .1, 2.0])
 
 # 4. La linterna la encandila: un hombre armado avanza hacia ella.
 def aiming(p, target, w=1.0):

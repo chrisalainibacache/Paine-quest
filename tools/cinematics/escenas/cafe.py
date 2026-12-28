@@ -95,5 +95,5 @@ t = np.arange(0, 6.0, 1 / FPS); p = sal(t, v(-1.0, 1.35, 1.4), start=2., seed=41
 
 # Sonido: el fuego de afuera, el café, la lata. Sin música: es la única pausa.
 EL = [.8, 1.2, 2.9]; EI = [-.6, 1.4, 1.6]
-E.cue(0, "hush", E.d["length"] + 2); E.cue(.55, "drip", -10, EL, 1.5); E.cue(4.9, "cloth_move", -14, EI, 1.1); E.cue(.55, "step_concrete", -14, [-1.0, 0, 1.2]); E.cue(.95, "step_concrete", -15, [-.7, 0, 1.4], .95); E.cue(5.7, "breath_low", -15, EI, 1.3); E.cue(16.9, "cloth_move", -15, EL); E.cue(21.8, "cloth_move", -11, EL); E.cue(24.6, "breath_low", -14, EL, .95); E.cue(24.95, "impact_metal", -26, [0, .45, 3.0], 2.2)
+E.cue(0, "hush", E.d["length"] + 2); E.cue(.55, "drip", -10, EL, 1.5); E.cue(4.9, "cloth_move", -14, EI, 1.1); E.cue(.55, "step_concrete", -14, [-1.0, 0, 1.2]); E.cue(.95, "step_concrete", -15, [-.7, 0, 1.4], .95); E.cue(5.7, "breath_low", -15, EI); E.cue(16.9, "cloth_move", -15, EL); E.cue(21.8, "cloth_move", -11, EL); E.cue(24.6, "breath_man", -14, EL); E.cue(24.95, "impact_metal", -26, [0, .45, 3.0], 2.2)
 E.write()

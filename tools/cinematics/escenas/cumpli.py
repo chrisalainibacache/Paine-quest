@@ -39,13 +39,13 @@ hand(e, ELLA, "R", (sh + fr * .40 + v(0, -.24, 0)) * (1 - back) + (sh + fr * .27
 p = fuentes(t, v(-2.2, 1.5, 1.2), lines=[(.7, 3.1, "No me toque, señorita. Me mordieron en el andén.")], w=.8 * ease(t, .1, .6), lids=.62 - .30 * ease(t, .1, .5))
 E.shot((.85, 1.62, -1.45), (-2.62, .74, -.12), 44, {"fuentes": p, "isabella": (e, her_face(t, [], (1.4, 3.6), fear=.15 + .55 * ease(t, .7, 1.0), doubt=.3 * ease(t, 2.4, 3.2)))}, ground(t), ["Charco"], R0, [FILL], to_cam=(.45, 1.58, -1.32), to_fov=42)
 E.say(.55, 4.92, "Fuentes: No me toque, señorita. Me mordieron en el andén.")
-E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "breath_low",  0, [-3.1, .8, -.9]); E.cue(2.6, "drip", -14, [-2.9, .1, -.7])
+E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "breath_man", 0, [-3.1, .8, -.9]); E.cue(2.6, "drip", -14, [-2.9, .1, -.7])
 
 # 2. Saca la mano: la mordida del cuello.
 t = E.time(4.5, 8.3); low = ease(t, .15, .95) * (1 - ease(t, 3.0, 3.75)); p = fuentes(t, v(-2.3, 1.15, .4), low=low, lines=[(.75, 2.6, "Ya ni me miran, ¿cachó? Saben que soy de ellos.")], lids=.25, w=.55, eyes=keys(t, [(0, v(-2.3, 1.2, .5)), (.5, v(-2.5, .6, -.3)), (1.2, v(-2.5, .6, -.3)), (1.7, v(-2.3, 1.2, .5)), (4, v(-2.3, 1.2, .5))]), seed=9)
 E.shot((-2.35, .88, -.02), (-3.08, .80, -.84), 34, {"fuentes": p}, None, ["Charco"], R0, [light((-2.2, 1.35, .3), CAL, 1.3, 3.5, solo=True)], to_cam=(-2.42, .88, -.10), to_fov=31)
 E.say(4.95, 9.37, "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.")
-E.cue(4.9, "breath_low", -1, [-3.1, .8, -.9], 1.08); E.cue(6.3, "groan_far", -17, [3.5, 1.2, 4.5]); E.cue(5.4, "drip", -12, [-2.9, .1, -.7])
+E.cue(4.9, "breath_man", -1, [-3.1, .8, -.9]); E.cue(6.3, "groan_far", -17, [3.5, 1.2, 4.5]); E.cue(5.4, "drip", -12, [-2.9, .1, -.7])
 
 # 3. Ella se agacha para quedar a su altura.
 def crouched(t, at, yaw, gaze, down, hands=True, w=.9, **k):
@@ -81,7 +81,7 @@ E.cue(20.55, "weapon_equip", -13, [-2.6, .5, -.7], .85); E.cue(23.3, "weapon_equ
 # 6. Deja de respirar.
 t = E.time(25, 26.9); dead = ease(t, .45, 1.45); p = fuentes(t, v(-2.42, 1.0, -.42), lids=.42, jaw=.2, w=.75, dead=dead, floor=ease(t, .75, 1.45), seed=41)
 E.shot((-2.44, .92, -.12), (-3.10, .80, -.87), 30, {"fuentes": p}, None, ["Charco"], R0 * .9, [light((-2.2, 1.35, .3), CAL, 1.2, 3.5, solo=True)])
-E.cue(25.05, "breath_low", 2, [-3.1, .8, -.9], .92); E.cue(26, "cloth_move", -13, [-3.1, .6, -.9], .8)
+E.cue(25.05, "breath_man", 2, [-3.1, .8, -.9], .95); E.cue(26, "cloth_move", -13, [-3.1, .6, -.9], .8)
 
 # 7. Se queda un momento más agachada, mirándolo; recién después se para. Desde arriba, igual que al volver el control.
 t = E.time(26.9, 30.0); F = len(t); p = fuentes(t, v(-2.55, .10, -.75), floor=1.0, dead=np.ones(F), lids=.95, w=1.0, seed=44); down = 1 - ease(t, .75, 1.85); e = crouched(t, (-2.20, -.35), 240, HF, down, hands=False, w=.85, seed=36); lean(e, ELLA, 9 * np.sin(np.pi * (1 - down))); fr, lf = dir_(240)

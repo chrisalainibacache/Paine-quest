@@ -4,12 +4,14 @@ extends "res://levels/kit/live/live_scene.gd"
 
 const PROP := preload("res://levels/kit/live/live_prop.gd")
 const TROUPE := preload("res://levels/kit/live/live_troupe.gd")
+const TRACK := preload("res://levels/kit/live/live_track.gd")
 const FOLDER := "res://data/live/"
 
 @export var id := ""
 
 var _data: Dictionary = {}
 var _black: CanvasLayer
+var _tracks: Array[AudioStreamPlayer] = []   # música y sonido grabados para la escena (`pistas` en los datos)
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
 
@@ -36,6 +38,8 @@ static func files_of(data: Dictionary, scene_id: String) -> PackedStringArray:
     for shot: Dictionary in data["shots"]:
         for clip: String in (shot["people"] as Dictionary).values() + ([shot["objects"]] if shot.has("objects") else []):
             files.append(FOLDER + scene_id + "/" + clip + ".res")
+    for track: Array in data.get("pistas", []):
+        files.append(track[0])
     return files
 
 
@@ -57,6 +61,11 @@ func start(player: Player) -> void:
     troupe.set("data", _data)
     if _data.has("fin"):
         _leave(player, _data["fin"])
+    for spec: Array in _data.get("pistas", []):
+        var track := TRACK.new()
+        track.setup(spec)
+        add_child(track)
+        _tracks.append(track)
     play(player, troupe)
 
 
@@ -118,6 +127,8 @@ func _cue_call(cue: Array) -> void:
 
 
 func _show(t: float) -> void:
+    for track in _tracks:
+        track.call("follow", t)
     var index := 0
     while index + 1 < shots.size() and t >= float(shots[index + 1]["at"]) - 0.0001:
         index += 1
@@ -150,6 +161,9 @@ func _black_out() -> void:
 func stop(completed: bool) -> void:
     if not completed and is_instance_valid(_black):
         _black.queue_free()
+    for track in _tracks:
+        track.call("leave", 1.2 if completed else 0.4)
+    _tracks.clear()
     super(completed)
 
 

@@ -85,8 +85,19 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   /metal-interactions · /monster-sound-effects-pack · /monster-sound-effects-2 · /silent-beast-growls4 · /heartbeat-sounds ·
   /zombies-sound-pack · /the-free-firearm-sound-library
 - Tema de persecución de Skull: **«Chase»** de **Adiutorium**, **CC0** — https://opengameart.org/content/chase-2
-- La cadena que Skull arrastra por los rieles (**CC0**, OpenGameArt, armada con `tools/audio/build_chain.py`): **Chain winch sounds** y
-  **31 pings and metal filing sounds** (bart) — https://opengameart.org/content/chain-winch-sounds · /31-pings-and-metal-filing-sounds
+- Ropa, respiraciones, toses, quejidos, cadenas y todo lo que se oye en «El que venía detrás» (**CC0**, freesound.org, tomados del conjunto FSD50K; armado con
+  `tools/audio/build_real.py`). Entre paréntesis, quien lo grabó y el número en freesound:
+  «8» (adcbicycle, 13849) · «Squelch_4» (Adam_N, 148972) · «Angry Growl» (Matvej, 157890) · «Heavy Breathing» (Under7dude, 163383) ·
+  «Hidden Spike Trap» (qubodup, 166535) · «running on gravel» (ABouch, 174936) · «dragonroar» (juryduty, 185069) · «BodyFall» (000600, 187136) ·
+  «Fence Rattle 2 Rear» (Starvolt, 189223) · «phonedrop» (Gear-Richie, 197472) · «Breath» (mcroce, 234335) ·
+  «Girl_Gasp_Heavy_Breathing» (tcrocker68, 235586) · «3_breath sport» (mariiao2, 240357) · «grunt2» (Reitanna, 242622) · «grunt» (Reitanna, 242623) ·
+  «mechanism» (Rhulk, 245462) · «metal on concrete» (zaneclampett, 263619) · «Beast Roar from raw to finish» (cylon8472, 326743) ·
+  «blood and guts 2» (SAMAMM101, 328816) · «Metallic_Chain_Dropping_Onto_Wood» (mickyman5000, 340534) ·
+  «Body fall_04» (Adam_N, 346692) · «Body fall_03» (Adam_N, 346693) · «Body fall_02» (Adam_N, 346694) · «splat» (gprosser, 360942) ·
+  «Walk Gravel» (alegemaate, 364702) · «Man Coughing Into Hands Sick Cough» (deleted_user_7146007, 383782) · «Steel - Chain drop» (ldezem, 386213) ·
+  «Male Death 2» (scorpion67890, 396799) · «footsteps - gravel 01» (Anthousai, 398778) · «Roar» (waxsocks, 410343) ·
+  «Walk on a gravel» (14FPanskaSilovsky_Petr, 419931) · «Scared Gasp» (thatkellytrna, 425782) · «male grunt» (lipalearning, 427972) ·
+  «Rattling_chain_necklace_01» (_Stregone_, 431156) · «Cough Cof Cof Cof» (fmceretta, 410493) · «Boots gravel wind» (Vortichez, 432686).
 
 ## Voces
 Don Arturo, Paz, el Cabo Fuentes y el Teniente Salinas: voces de personas grabadas para este juego, entregadas por Chris. Se limpian y se emparejan con
@@ -96,7 +107,7 @@ Don Arturo, Paz, el Cabo Fuentes y el Teniente Salinas: voces de personas grabad
 Música de **Kevin MacLeod** (https://incompetech.com), licencia Creative Commons: Attribution 4.0
 (http://creativecommons.org/licenses/by/4.0/). Se recortan y vuelven bucle con `tools/audio/build_music.py`.
 - «Ossuary 1 - A Beginning» (pantalla de título) · «Dark Fog» (capítulos 1 y 2) · «Lightless Dawn» (capítulo 3) ·
-  «Unseen Horrors» (persecución) · «Hidden Past» (sala segura) · «Heartbreaking» (tema de Leo).
+  «Unseen Horrors» (persecución y, montada con `tools/audio/build_scene_music.py`, «El que venía detrás») · «Hidden Past» (sala segura) · «Heartbreaking» (tema de Leo).
 
 ## Audio (ambientes)
 Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.py`: **Wind** / **wind1**,

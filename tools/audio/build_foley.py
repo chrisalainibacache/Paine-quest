@@ -114,7 +114,7 @@ for i, (s, f) in enumerate(srcs, 1):
 # --- Isabella: quejidos suaves al recibir daño, y al morir ---
 fem = load("fem", "f.ogg")
 fo = S.find_onsets(fem, 0.6)
-for i, k in enumerate([0, 2, 3, 5], 1):
+for i, k in enumerate([0, 2], 1):   # hurt_3 y hurt_4 vienen de build_real.py: aquí salían como risitas
     put("hurt_%d" % i, band(clip(S.cut(fem, fo[k], 1.0), 0.6), 150, 5000), -9.0, 0.12)
 for i, k in enumerate([4, 6], 1):
     put("isabella_death_%d" % i, resample(clip(S.cut(fem, fo[k], 2.2), 1.6), 0.93), -7.0, 0.35)

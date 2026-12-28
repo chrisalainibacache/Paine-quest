@@ -105,9 +105,9 @@ def pisadas(desde, hasta, d, db, x, z=1.):
 E.cue(.25, "cloth_move", -14, [-3.4, 1.2, 1.3], 1.05); E.cue(2.3, "creature_breath", -16, [7.5, 4.4, -2.], .8); pisadas(0, 3.2, 0., -14, 8.9, -2.)
 for q in PISA: E.cue(q + .02, "impact_metal", -18, [8.2, 2.9, -2.], .5); E.cue(q + CIC + .02, "impact_metal", -16, [7., 2.9, -2.], .5) if q + CIC < 3.2 else None
 for k in range(4): E.cue(3.25 + k * .58, "impact_metal", -9 + k, [6.4 - k * .35, 2.9, -1.7], .62 + .05 * (k % 2))
-E.cue(3.3, "gate_chain", -12, [7.2, 3.9, -2.], .8); pisadas(3.2, 5.6, .5, -8, 6.45, -2.); E.cue(5.65, "impact_metal", -5, [5., 2.9, -1.7], .55)
-E.cue(6.95, "breath_low", -10, [-3.4, 1.5, 1.3], 1.25); E.cue(7.70, "impact_metal", -4, [5.7, 2.9, -1.6], .48); E.cue(7.85, "gate_chain", -8, [5.2, 2.5, 0], .8)
+E.cue(3.3, "gate_chain", -12, [7.2, 3.9, -2.], .92); pisadas(3.2, 5.6, .5, -8, 6.45, -2.); E.cue(5.65, "impact_metal", -5, [5., 2.9, -1.7], .55)
+E.cue(6.95, "breath_low", -10, [-3.4, 1.5, 1.3]); E.cue(7.70, "impact_metal", -4, [5.7, 2.9, -1.6], .48); E.cue(7.85, "gate_chain", -8, [5.2, 2.5, 0], .92)
 s_ = 7.7 + CAE; E.cue(s_, "impact_metal", 1, [4.8, 0, .8], .40); E.cue(s_, "heavy_step", 5, [4.8, 0, .8], .58); E.cue(s_ + .02, "fall", 3, [4.8, 0, .8], .62); E.cue(s_ + .01, "jolt", 1.); E.cue(s_ + .25, "step_gravel", -4, [4.2, 0, 1.4], .7); E.cue(s_ + .55, "step_gravel", -8, [5.3, 0, 1.6], .85)
-E.cue(10.1, "creature_breath", -6, [4.6, 1.3, .8], .66); E.cue(11.2, "gate_chain", -11, [4.8, 1., 1.6], .75); E.cue(12.6, "creature_breath", -4, [4.6, 2.2, .8], .62); E.cue(13.4, "hush", 3.4); E.cue(12.1 + g5 - .08, "creature_roar_far", 4, [4.4, 2.2, .8], 1.0); E.cue(12.1 + g5 + .05, "jolt", .9); E.cue(16.4, "breath_low", -8, [-3.4, 1.5, 1.3], 1.3)
+E.cue(10.1, "creature_breath", -6, [4.6, 1.3, .8], .66); E.cue(11.2, "gate_chain", -11, [4.8, 1., 1.6], .92); E.cue(12.6, "creature_breath", -4, [4.6, 2.2, .8], .62); E.cue(13.4, "hush", 3.4); E.cue(12.1 + g5 - .08, "creature_roar_far", 4, [4.4, 2.2, .8], 1.0); E.cue(12.1 + g5 + .05, "jolt", .9); E.cue(16.4, "breath_low", -8, [-3.4, 1.5, 1.3])
 E.cue(18.5, "creature_breath", -8, [4.8, 2.2, 1.], .8)
 E.write()

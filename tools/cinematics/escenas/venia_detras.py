@@ -240,38 +240,9 @@ E.shot((-6.55, 1.52, 1.42), (-10.7, 1.18, .05), 37, {"isabella": (e, None), "pas
        bestia=dict(skull("arrastrar", [[0, *X9, 270]] + [[k[0], *(X9 + f8 * .63 * (k[1] - RL[0][1])), 270] for k in RL[1:]], 0., 1., giros={"neck_01": VOLTEA(58, 0), "head": VOLTEA(80, -14)}, brasa=[[0, 0], [.15, 0], [.45, 1.8], [1.8, 1.8], [2.2, .1]]), reloj=RL))
 
 # ---- sonidos ----
-def pasos(a, b, cada, x0, vel, z, db, tono=1., que="step_gravel"):
-    for k, q in enumerate(np.arange(a, b, cada)): E.cue(float(q), que, db, [float(x0 + vel * (q - a)), 0, z], tono + .04 * (k % 3))
-E.cue(0, "hush", 38.); E.cue(.1, "shed_wind", -18, [-9., 2., 0], .8); pasos(.35, 2.6, .55, -15.8, 1.2, 0, -9)
-E.cue(.55, "chain_drag", -11, [-21., .1, .5], .92)   # la cadena rasca los rieles, lejos; ella todavía no la nota
-E.cue(2.95, "breath_low", -12, [-13., 1.5, 0], 1.3)
-for k in range(5): q = 3.0 + k * .80; E.cue(q, "step_gravel", -10 + k, [-19. + k * 1.1, 0, 0], .92); E.cue(q + .30, "cloth_move", -13 + k, [-19. + k * 1.1, .2, 0], .7)   # un pie pisa y el otro arrastra
-E.cue(5.15, "chain_drag", -5, [-18.5, .1, .5], .88); E.cue(6.6, "hurt_low", -11, [-14.2, 1.4, 0], 1.)
-E.cue(7.05, "step_gravel", -9, [-13.7, 0, 0], .9); E.cue(7.42, "step_gravel", -10, [-13.5, 0, 0], .95); E.cue(7.7, "cloth_move", -12, [-13., 1.1, 0], 1.1); E.cue(8.5, "breath_low", -10, [-13.4, 1.5, 0], .85)
-E.cue(8.75, "dead_silence", 18.6)   # de aquí a que vuelve la luz no suena nada: ni la cadena, ni los perros de lejos; afuera vuelve la noche
-E.cue(12.12, "click", -17, [-12.6, 1.3, .3], 1.4); E.cue(12.38, "click", -14, [-12.6, 1.3, .3], 1.1)
-E.cue(12.86, "heavy_step", 6, [-14.4, .5, 0], .50); E.cue(12.86, "impact_metal", 3, [-14.2, 1., 0], .42); E.cue(12.88, "creature_breath", 5, [-14.3, 2., 0], .62); E.cue(12.88, "jolt", .55)
-E.cue(13.50, "gate_chain", -5, [-14.6, 1.2, -.5], .8); E.cue(13.66, "throw_whoosh", 5, [-14., 1.4, 0], .6)
-E.cue(13.80, "hit_heavy", 5, [-13.4, 1.3, 0], .74); E.cue(13.81, "bite", 4, [-13.3, 1.3, 0], .66); E.cue(13.82, "jolt", .75); E.cue(13.86, "hurt_low", 5, [-13.4, 1.5, 0], .88); E.cue(13.95, "bite", -2, [-13.2, 1.2, 0], .95); E.cue(14.02, "hurt", -3, [-12.4, 1.5, 0], 1.12)
-E.cue(14.55, "groan_short", -5, [-13.4, 1.5, 0], 1.12); E.cue(14.75, "gate_chain", -4, [-14., 1.2, 0], .75)
-E.cue(15.08, "gate_chain", 0, [-14., 1.6, 0], .68); E.cue(15.15, "creature_breath", 2, [-14.5, 2., 0], .58); E.cue(15.35, "hurt", -3, [-12.4, 1.2, 0], 1.08); E.cue(15.45, "cloth_move", -2, [-12.3, .6, 0], 1.); E.cue(15.62, "fall", 1, [-12.2, 0, 0], 1.05); E.cue(15.63, "step_gravel", -1, [-12.2, 0, 0], .85); E.cue(15.64, "jolt", .30)
-E.cue(15.95, "impact_metal", -8, [-10.8, 0, -.1], 1.75); E.cue(16.12, "impact_metal", -14, [-10.8, 0, -.1], 1.9); E.cue(16.3, "hurt_low", -5, [-13.4, 1.9, 0], .92); E.cue(16.5, "breath_low", -5, [-12.2, .5, 0], 1.45)
-for q in (17.25, 17.72, 18.12): E.cue(q, "gate_chain", -1, [-14.4, 1.8, -.6], .72); E.cue(q + .04, "jolt", .16); E.cue(q + .06, "cloth_move", -3, [-13.6, 1.6, -.6], .8)
-E.cue(17.4, "hurt_low", -3, [-13.5, 1.9, -.6], 1.02); E.cue(18.0, "death", -5, [-13.5, 1.9, -.6], .94); E.cue(18.55, "bite", -3, [-13.5, 1.5, -.6], .6); E.cue(18.97, "fall", 3, [-13.8, 0, -.8], .78); E.cue(18.98, "step_gravel", 0, [-13.8, 0, -.8], .62); E.cue(18.99, "jolt", .32); E.cue(19.3, "creature_breath", 3, [-14.4, 2., -.3], .6)
-for k, q in enumerate((19.85, 20.72, 21.58)): E.cue(q, "heavy_step", 1 + k * .8, [-16.4 + k * .5, 0, .1], .70); E.cue(q + .02, "jolt", .14 + .04 * k)
-E.cue(19.72, "chain_drag", -3, [-15.8, .1, .5], .95)
-for k, q in enumerate(np.arange(19.78, 21.75, .27)): E.cue(float(q), "step_gravel", -4 - 2 * (k % 2), [-12.2 + .65 * (q - 19.7), 0, 0], 1.18 + .06 * (k % 3)); E.cue(float(q) + .1, "cloth_move", -9, [-12.2 + .65 * (q - 19.7), .4, 0], 1.2)
-for q, d_ in ((19.95, -4), (20.8, -4), (21.65, -3), (22.5, -3)): E.cue(q, "breath_low", d_, [-11.5, .9, 0], 1.5)
-E.cue(21.08, "impact_metal", -13, [-10.9, 0, 0], 1.8); E.cue(21.95, "creature_roar_far", 8, [-14.8, 2., 0], .95); E.cue(22.0, "jolt", .5)
-pasos(22.25, 23.8, .31, -10.6, 1.35, .1, -5)
-E.cue(23.75, "creature_breath", 4, [-15.2, 2., 0], .58); E.cue(24.55, "gate_chain", -7, [-15., 1.2, .4], .72); E.cue(24.9, "creature_breath", -1, [-15.2, 1.6, 0], .52)
-E.cue(25.22, "bite", -1, [-14.5, .4, -.1], .62); E.cue(25.24, "chain_drag", 0, [-15., .1, 0], .86); E.cue(26.75, "chain_drag", -4, [-16.4, .1, 0], .82); E.cue(25.3, "cloth_move", 0, [-14.4, .1, -.1], .7)
-for k, q in enumerate(np.arange(25.45, 27.9, .74)): E.cue(float(q), "heavy_step", 1 - 1.5 * k, [-15.6 - .6 * k, 0, -.6], .70); E.cue(float(q) + .02, "jolt", .16 - .03 * k)
-for k, q in enumerate(np.arange(25.5, 27.9, .42)): E.cue(float(q), "step_gravel", -5 - k, [-14.2 - .34 * k, 0, -.1], .60 + .04 * (k % 2)); E.cue(float(q) + .2, "cloth_move", -6 - k, [-14.2 - .34 * k, .1, -.1], .72)
-D9 = 4.4   # lo de afuera
-pasos(27.95, 29.35, .31, -9.6, 1.35, .1, -5)
-E.cue(25.12 + D9, "step_gravel", -8, [-7.5, 0, .7], .95); E.cue(25.75 + D9, "step_gravel", -10, [-7.4, 0, .8], 1.); E.cue(26.3 + D9, "step_gravel", -11, [-7.4, 0, .8], .92)
-for q, d_ in ((25.15, -3), (26.05, -4), (26.95, -6), (27.95, -8)): E.cue(q + D9, "breath_low", d_, [-7.4, 1.5, .8], 1.42)
-E.cue(29.35 + D9, "chain_drag", -5, [-18.5, .1, .5], .90)   # adentro, otra vez
-E.cue(35.75, "creature_breath", 3, [-18.4, 1.8, 0], .60); E.cue(34.75, "heavy_step", -2, [-17.4, 0, 0], .72); E.cue(35.4, "heavy_step", 0, [-17.8, 0, 0], .72); E.cue(36.5, "chain_drag", -3, [-18.4, .1, 0], .84); E.cue(36.7, "heavy_step", -3, [-18.6, 0, 0], .70)   # sigue ahí: es lo que se oye en el juego si ella intenta volver
+# Lo que se oye va en una sola pista (tools/audio/build_real.py): cada pisada cae en el segundo en que el pie toca el suelo. Aquí queda lo que no es sonido.
+E.d["pistas"] = [["res://assets/audio/music/venia_detras.ogg", "Music", -6.], ["res://data/live/venia_detras/sonido.ogg", "Sfx", 0.]]
+E.cue(0, "hush", 38.); E.cue(8.75, "dead_silence", 18.6)   # la música de la sala se calla; de aquí a que vuelve la luz no suena nada, ni los grillos
+for q, f in ((12.88, .55), (13.82, .75), (15.64, .30), (17.29, .16), (17.76, .16), (18.16, .16), (19.02, .32), (19.92, .14), (20.69, .18), (21.55, .22), (22.0, .5), (25.39, .16), (26.12, .13), (26.89, .10), (27.59, .07)): E.cue(q, "jolt", f)
+E.cue(21.95, "vibrate", 600)
 E.write()

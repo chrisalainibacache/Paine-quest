@@ -40,6 +40,8 @@ TARGETS = {
     "creature_step_far": -20,
     # Isabella.
     "hurt": -17, "hurt_low": -19, "isabella_death": -16, "breath_low": -26,
+    # Los demás.
+    "breath_man": -25, "cough_man": -19, "pain_man": -18,
     # Pasos.
     "step_concrete": -24, "step_tiles": -24, "step_wood": -24, "step_gravel": -24, "step_metal": -24, "step_dirt": -24,
     # Puertas y objetos.

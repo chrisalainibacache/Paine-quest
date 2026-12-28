@@ -72,7 +72,7 @@ t = E.time(13.7 - .1, 18.5); turn = ease(t, 3.5, 4.4); gz = mix(many(v(1.30, 1.5
 e = act(ELLA, tq, [("f_idle_nervous_01", 16., .8 * 1., None, True)], AT, 222); look(e, ELLA, gz, None, .9, jitter=.004); e.t = t; c, U, N = to_ear(e, "L", fuera=.012)
 E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [(1.75, .55, "Nadie.")], (.9,), firm=.65 * ease(t, .9, 1.4) * (1 - f4), fear=f4, gasp=.16 * f4))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .5, LC, to_fov=30.5, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
 E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 19.1, "Paz: Isa. Alguien está respirando.")
-E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 1, [4.2, 1.5, -.6], .80)
+E.cue(14.2, "breath_man", -5, [4.2, 1.5, -.6], .92); E.cue(16.75, "breath_man", 1, [4.2, 1.5, -.6], .90)
 
 # (Aquí se tapaba la boca, 2,9 s. Recortado el 26-12: de tan cerca, los dedos se veían larguísimos.)
 E.corre = -2.9
@@ -80,7 +80,7 @@ E.corre = -2.9
 # 6. La manilla baja sola.
 t = E.time(21.4, 23.5); g = 38 * ease(t, .35, 1.65) - 3 * np.exp(-((t - 1.75) / .12) ** 2)
 E.shot((3.22, 1.17, -.78), (3.90, 1.005, -.33), 30, None, {**manilla(t, g), **pies(t)}, PUERTA, .22, [light((3.45, 1.30, -.05), CAL, .55, 1.2, esp=.8), light((3.5, .75, -.6), (1., .72, .40), .35, 1.2)], to_fov=27.5, shake=.6)
-E.cue(21.55, "handle_creak", -4, [3.8, 1.0, -.3]); E.cue(21.5, "breath_low", -11, [4.1, 1.5, -.6], .76)
+E.cue(21.55, "handle_creak", -4, [3.8, 1.0, -.3]); E.cue(21.5, "breath_man", -11, [4.1, 1.5, -.6], .90)
 
 # 7. Hay alguien parado al otro lado. Cambia el peso de un pie a otro; la llamada se corta.
 t = E.time(23.5, 25.2); g = 38 * (1 - ease(t, .7, 1.25))
