@@ -58,6 +58,7 @@ func play(player: Player, live_cast: Node3D) -> void:
     if shots.is_empty():
         _write()
     running = true
+    Dialogue.stop_shout()   # un grito de la sala anterior («¡Al vagón!») no queda escrito encima de la escena
     clock = 0.0
     _shot = -1
     _line = -1
