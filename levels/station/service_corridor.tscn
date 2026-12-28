@@ -865,6 +865,7 @@ script = ExtResource("21_story_beat")
 lines = PackedStringArray("El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino.")
 requires_flag = "found:pistol"
 once_flag = "beat:paz_1"
+phone = true
 
 [node name="StoryPaz2" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
@@ -873,6 +874,7 @@ lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «
 requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
+phone = true
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-3, 1.35, 0)

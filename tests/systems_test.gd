@@ -1911,4 +1911,12 @@ func _audio_pro() -> void:
     _check(Sfx._vibrates_until - Time.get_ticks_msec() > 350, "sonido: una vibración corta no corta la larga de la puerta")
     Sfx.vibrate(90, true)
     _check(Sfx._vibrates_until - Time.get_ticks_msec() <= 90, "sonido: un golpe suelto en la puerta vibra corto")
+    before = Sfx.phone_pulses
+    Sfx.play("phone_buzz")
+    _check(Sfx.phone_pulses - before == 1 and Sfx._vibrates_until - Time.get_ticks_msec() > 500, "sonido: cuando zumba el celular de Isabella vibra el teléfono")
+    for path: String in ["cabina_senales", "oficina_jefe", "service_corridor", "south_platform", "waiting_room"]:
+        var room := (load("res://levels/station/%s.tscn" % path) as PackedScene).instantiate()
+        for beat: StoryBeat in room.find_children("StoryPaz*", "StoryBeat", false, false):
+            _check(beat.phone, "sonido: el mensaje de Paz en %s llega con zumbido (%s)" % [path, beat.name])
+        room.free()
     _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")

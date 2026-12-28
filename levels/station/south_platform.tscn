@@ -1072,6 +1072,7 @@ lines = PackedStringArray("Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «
 requires_flag = "beat:paz_1"
 requires_item = "gate_key"
 once_flag = "beat:paz_2"
+phone = true
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-4.375, 1.35, 1.875)

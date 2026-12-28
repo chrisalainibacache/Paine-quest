@@ -95,7 +95,7 @@ with k.untracked():
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")",
         known_item='"gate_key"', known_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_WITH_KEY) + ")")
 k.leo_hint("LeoRaul", (-4.2, 0, 2.0), ["Leo: Ahí adentro hay alguien. Vivo. Todavía.", "Leo: Ahí adentro hay alguien vivo. Toca despacio."], hide_if="talked:raul")
-k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1', phone=True)
 # Hernán (overol de trabajo gris-verde, foto en la mano): escena de encuentro E2 (docs/PLAN_ENCUENTROS.md). Con la pistola ya encontrada, al
 # pisar la franja sur de la mitad oeste (frente al escritorio) entra por la puerta de la cabina: queda DETRÁS de la cámara Cam1 (cameras.json), así que solo se oye. Pide
 # «¡No dispare!», cuenta lo de su señora y sale al trote por donde vino; luego Raúl tose tras la puerta del baño (en cuadro, a la izquierda).

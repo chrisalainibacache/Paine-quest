@@ -28,7 +28,7 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
 
 
 def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0),
-                   shout_only=False, sounds=None, also_requires=""):
+                   shout_only=False, sounds=None, also_requires="", phone=False):
     """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now.
     shout_only: subtítulos que no pausan. sounds: parámetros de add_sound_cues (lo que se oye antes de las líneas, o a la vez con shout_only)."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
@@ -40,6 +40,7 @@ def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag
     if once_flag: p["once_flag"] = '"%s"' % once_flag
     if play_now: p["play_now"] = "true"
     if shout_only: p["shout_only"] = "true"
+    if phone: p["phone"] = "true"   # llega un mensaje: zumba y vibra el teléfono
     s.node(name, "Node3D", ".", **p)
     if sounds: add_sound_cues(s, "Sounds", parent=name, **sounds)
 
