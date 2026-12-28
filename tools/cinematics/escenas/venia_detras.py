@@ -9,17 +9,22 @@ import telefono as tl
 from PIL import Image
 
 ISA = "res://assets/characters/isabella/isabella.glb"; A = PASAJERO; DED = .86; dedos_cortos(ELLA, DED)   # los dedos de «El vagón»
-E = Reel("venia_detras", 31.8, {"isabella": dict(model=ISA, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "pasajero": dict(model="res://assets/characters/pasajero/pasajero.glb")},
-         dict(Telefono=dict(telefono="pantalla.png"), Haz=dict(caja=[.001, .001, .001], sombra=False), Destello=dict(cuadro=[.62, .62], png="destello.png", suma=True, plano=True, mira_camara=True, sombra=False), Sangre=dict(sangre=True, p=[-13.24, 1.30, .02], rot=[0, 180, 0])),
+E = Reel("venia_detras", 37.2, {"isabella": dict(model=ISA, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "pasajero": dict(model="res://assets/characters/pasajero/pasajero.glb")},
+         dict(Telefono=dict(telefono="pantalla.png"), Haz=dict(caja=[.001, .001, .001], sombra=False), Destello=dict(cuadro=[.62, .62], png="destello.png", suma=True, plano=True, mira_camara=True, sombra=False), Sangre=dict(sangre=True, p=[-13.24, 1.30, .02], rot=[0, 180, 0]), Rastro=dict(cuadro=[.46, 2.3], png="rastro.png", alfa=True, rug=.8, orden=1, sombra=False, p=[-14.75, .070, .0], rot=[-90, 0, 90])),
          sala="res://levels/tracks/track_north.tscn", bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), brazos=True, fin=[-7.4, .05, .8, -112.])
 tl.mensajes("00:46", 6, None, "última vez 00:29", [("<", "NO vengas a Alameda"), ("h", "00:46"), (">", "Ya salí de la estación"), ("x", "No enviado")], pie="Sin señal").save(E.out + "/pantalla.png")
 y_, x_ = np.mgrid[:256, :256] / 127.5 - 1.; r_ = np.hypot(x_, y_); q_ = np.clip(np.exp(-(r_ / .055) ** 2) * 1.2 + .34 * np.exp(-r_ / .11) + .16 * np.exp(-np.abs(y_) / .012) * np.exp(-np.abs(x_) / .30), 0, 1) * np.clip((1 - r_) / .3, 0, 1)
 Image.fromarray(np.concatenate([np.full((256, 256, 3), (236, 244, 255), "u1"), (q_ * 255).astype("u1")[..., None]], -1)).save(E.out + "/destello.png")   # el flash del celular, visto de frente
+# el rastro que deja el cuerpo: parte en un charco y se va cortando a lo largo
+xs, ys = np.mgrid[:1024, :256]; u_ = xs / 1023.; k_ = (ys / 255. - .5) * 2; rg = np.random.RandomState(7); on = lambda n, e: np.interp(u_, np.linspace(0, 1, n), rg.rand(n)) * e; vetas = np.interp(ys / 255., np.linspace(0, 1, 46), rg.rand(46)); ancho = .74 - .20 * u_ + on(24, .22) - .11
+al = np.clip((ancho - np.abs(k_ - on(9, .3) + .15)) / .22, 0, 1) * np.clip(1.25 - 1.0 * u_ - (vetas > .74) * (.2 + .8 * u_), 0, 1) * np.clip(u_ / .04, 0, 1) * np.clip((1 - u_) / .08, 0, 1) * (.72 + on(60, .28)); charco = np.clip(1.15 - np.hypot((u_ - .13) / .115, k_ / (.62 + on(40, .2))), 0, .35) / .35; al = np.clip(np.maximum(al * .9, charco), 0, .95)
+Image.fromarray((np.dstack([np.full_like(al, .13) - .05 * al, .004 * np.ones_like(al), .006 * np.ones_like(al), al]) * 255).astype("u1")).save(E.out + "/rastro.png")
 FUE = (1., .46, .18); LUN = (.55, .68, 1.); TEL = (.93, .96, 1.); NEGRO = .20   # cuánta de la luz pareja de la noche entra al túnel
 SK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skull_poses.json")))   # skull_gancho.gd
 
 
 def skull(clip, ruta, desde=0., vel=1., giros=None, brasa=None, lazo=True): return dict(clip=clip, ruta=[list(map(float, r)) for r in ruta], desde=desde, vel=vel, lazo=lazo, giros=giros or {}, **(dict(brasa=brasa) if brasa else {}))
+MIRA = {"head": [[0, 0, 0, 6], [.75, -4, 0, 10], [1.2, 40, 10, 0]], "neck_01": [[0, 0, 0, 0], [.75, 0, 0, 4], [1.2, 28, 6, 0]]}   # la mira ladeando la cabeza, y después baja la vista a su presa
 def pose_skull(n, at, brasa, yaw=90.): return dict(SK[n]["spec"], ruta=[[0, *map(float, at), yaw]], brasa=brasa)
 def muneca(n, at, t):
     """la muñeca del gancho de Skull (parado en `at`, mirando a +X) en cada cuadro."""
@@ -168,6 +173,7 @@ E.shot((-11.75, .66, 1.12), (-14.75, 1.74, -1.6), 55, {"pasajero": (p, None)}, d
 
 # 8. Gatea entre los rieles hacia la salida y manotea el celular. Atrás, él viene caminando.
 T8 = 2.0; cp_ = lambda t: act(A, t * 0, [("m_cae_boca", 3.9, 1., None, False)], (-13.95, -.60), 70, False); t = E.time(19.7, 19.7 + T8); F = len(t); X8 = (-12.35, .02); W8 = {"pasajero": ["Bip01 Spine2", [0, 1.30, .13], [[0, .19]]]}
+W9 = {"pasajero": ["Bip01 Spine2", [0, 1.33, -.11], [[0, .115]]]}   # la espalda, por donde entró el gancho
 def huye(t):
     """gatea, agarra el celular, se para y parte a correr: una sola toma en dos planos -> (actuación, celular y luz)."""
     F = len(t); e, k = gatea(t, X8, D8, V8); tr = (196 / FPS - D8) / V8; r = corre(ELLA, np.maximum(0, t - tr + .05), (0, 0), 90., .26, 1.12); r.t = t; w = ease(t, tr - .05, tr + .42); d = np.diff(e.root, axis=0) * (1 - w[1:])[:, None] + np.diff(r.root, axis=0) * w[1:][:, None]; y = e.root[:, 1] * (1 - w) + r.root[:, 1] * w; o = e.root[0].copy()
@@ -182,38 +188,67 @@ E.shot((-9.95, .40, .92), (-11.9, .52, .06), 44, {"cerca": (e, her_face(t, [], (
        to_cam=(-8.95, .52, .98), to_aim=(-11.2, .66, .06), to_fov=44, aire=NEGRO * 1.2, shake=1.5, captura=("cerca",), herida=W8, sale=("isabella",), bestia=skull("caminar", [[0, -16.6, 0, .10, 90], [2.0, -15.3, 0, .10, 90, 1]], 0., .95, brasa=[[0, 1.4], [2., 1.8]]))
 t = np.arange(0, 3.8 + 2.5 / FPS, 1 / FPS); e, O8 = huye(t); O8 = corta(e, O8, int(T8 * FPS)); t = E.time(19.7 + T8, 23.5); t = t[:len(e.t)]; e.t = t; F = len(t); cp = cp_(t); face(cp, t, [], jaw=.1, lids=.6, blinks=(9.,))
 E.shot((-8.55, .62, .95), (-11.1, .72, .06), 46, {"cerca": (e, her_face(t, [], (.3,), fear=1., gasp=.6 + .25 * np.sin(t * 9), cry=.3)), "pasajero": (cp, None)}, O8, (), .12, [linterna(7., ang=38.), light((-9.0, 1.7, .9), LUN, 2.2, 5.0), light((-15.4, 1.6, .5), FUE, 1.6, 4.)],
-       to_cam=(-8.15, .95, .95), to_aim=(-9.9, 1.22, .12), to_fov=48, aire=NEGRO * 1.4, shake=1.8, captura=("cerca",), herida=W8, bestia=skull("caminar", [[0, -15.3, 0, .10, 90], [1.8, -14.2, 0, .10, 90, 1]], 1.9, .95, brasa=[[0, 1.8], [1.8, 2.2]]))
+       to_cam=(-8.15, .95, .95), to_aim=(-9.9, 1.22, .12), to_fov=48, aire=NEGRO * 1.4, shake=1.8, captura=("cerca",), herida=W8, bestia=skull("caminar", [[0, -15.3, 0, .10, 90]], 1.9, 0., brasa=[[0, 1.8], [1.8, 2.2]]))
+
+# 8b. Ella ya salió. Skull la mira irse, sin seguirla: baja la cabeza. A sus pies está su presa.
+PRESA = (-15.35, 0, .05); t = E.time(23.5, 25.2); F = len(t); cp = cp_(t); face(cp, t, [], jaw=.1, lids=.6, blinks=(9.,))
+E.shot((-11.30, .62, .84), (-15.0, 1.22, -.12), 50, {"pasajero": (cp, None)}, None, (), .12, [light((-12.6, 1.7, .9), LUN, 1.3, 4.2, solo=True), light((-13.6, 1.0, .5), TEL, .45, 2.2, solo=True), light((-16.7, 2.3, -.7), FUE, 1.6, 3.4)],
+       to_cam=(-11.55, .60, .78), to_aim=(-14.95, 1.16, -.15), to_fov=49, aire=NEGRO, shake=.7, herida=W8, sale=("cerca",), bestia=skull("quieto", [[0, *PRESA, 90]], .4, 1., giros=MIRA, brasa=[[0, 2.2], [1.7, 1.6]]))
+
+# 8c. Lo engancha por la espalda y se lo lleva arrastrando hacia lo oscuro.
+def llevado(t, G_, rum=-90.):
+    """el muerto boca abajo, colgado del gancho por la espalda alta: el pecho en el aire, la cabeza caída, y las piernas y las manos arrastrando."""
+    F = len(t); f, l = dir_(rum); m_ = lambda a: many(a, F); pel = G_ * v(1, 0, 1) - f * .47 + UP * (.125 + .012 * np.abs(np.sin(G_[:, :1] * np.pi / .6))); vai = np.sin(t * 5.1) * .5 + np.sin(t * 8.3 + 1) * .25
+    p = act(A, t * 0, [("m_idle_neutral_03", 1.5, 1., None, True)], (0, 0), rum, False); p.root = pel.copy(); p.fk(); p.turn(0, qaxis_v(m_(l), np.full(F, np.radians(84.))))
+    for n, g in (("Bip01 Spine", 14.), ("Bip01 Spine1", 16.), ("Bip01 Spine2", 12.)): p.turn(A.b.i(n), qaxis_v(m_(l), np.radians(-g - 1.5 * vai)))
+    sube = (G_ - UP * .07 - p.P[:, A.b.i("Bip01 Spine2")]) * v(1, 1, 1); p.root = p.root + sube * v(1, .35, 1); p.fk(); p.turn(A.neck, qaxis_v(m_(l), np.radians(30. + 5 * vai))); p.turn(A.neck, qaxis_v(m_(UP), np.radians(16. + 6 * vai)))
+    for sd, m, fa in (("L", 1, 0.), ("R", -1, 1.3)):
+        a = A.arm[sd]; h = p.P[:, a[0]]; g = h * v(1, 0, 1) - f * .40 + l * m * (.12 + .03 * np.sin(t * 4.2 + fa))[:, None] + UP * (.05 + .02 * np.abs(np.sin(G_[:, 0] * np.pi / .6 + fa)))[:, None]; hand(p, A, sd, g, l * m * .8 + UP * .5); palm(p, A, sd, -f + l * m * .1, UP * .7 - l * m * .7); curl(p, A, sd, 24, 14)
+        b = A.leg[sd]; pp = p.P[:, b[0]]; ft = pp * v(1, 0, 1) - f * .82 + l * m * (.07 + .03 * np.sin(t * 3.4 + fa))[:, None] + UP * (.085 + .015 * np.abs(np.sin(G_[:, 0] * np.pi / .6 + 2 * fa)))[:, None]; p.reach(b[0], b[1], b[2], ft, m_(v(0, -1, 0) + l * m * .5), 1.); p.orient(b[2], qm(qaxis_v(m_(l), np.full(F, np.radians(146.))), qm(qaxis_v(m_(UP), np.full(F, np.radians(rum))), np.broadcast_to(A.b.R[b[2]], (F, 4)))), 1.)
+    face(p, t, [], jaw=.2, lids=.8, blinks=(9.,)); return p
+
+
+GA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skull_gancho.json"))); PT = np.array(GA["punta"]); LA = GA["largo"]; VEL8 = 1.3; VA = .63 * VEL8; X0 = v(-15.45, 0, -.50)   # vagon.py: la punta del gancho mientras arrastra
+t = E.time(25.2, 27.9); F = len(t); f8, l8 = dir_(-90.); tg = (t * VEL8 % LA) * 30.; off = np.stack([np.interp(tg, np.arange(len(PT)), gauss(np.pad(PT[:, i], 6, "wrap"), 1.2)[6:-6]) for i in range(3)], -1); G8 = X0 + f8 * (VA * t)[:, None] + l8 * off[:, :1] + UP * off[:, 1:2] + f8 * off[:, 2:3]
+p = llevado(t, G8)
+E.shot((-11.45, .60, .46), (-15.2, .92, -.22), 50, {"pasajero": (p, None)}, None, ("Rastro",), .12, [light((-12.4, 1.5, .5), LUN, 1.9, 4.6, solo=True), light((-14.5, 2.3, .9), FUE, 1.5, 4.2, solo=True), light((-17.2, 1.5, -.3), FUE, 1.8, 4.2), light((-19.2, 1.3, -.3), FUE, 0, 3.8, curva=[[0, 0], [1.0, .2], [2.7, 1.2]])],
+       to_cam=(-11.95, .58, .40), to_aim=(-16.0, .84, -.22), to_fov=43, aire=NEGRO * .8, shake=1.0, captura=("pasajero",), herida=W9, bestia=skull("arrastrar", [[0, *X0, 270], [2.7, *(X0 + f8 * VA * 2.7), 270, 1]], 0., VEL8, brasa=[[0, 1.6]]))
 
 # 9. Afuera: sale a tropezones por la boca del túnel.
-t = E.time(23.5, 24.9); F = len(t); e = corre(ELLA, t, (-10.3, .05), 72., 1.35, 1.10); lean(e, ELLA, 8 + 6 * np.sin(t * 4)); look(e, ELLA, many(v(-4., 1.3, 2.4), F), w=.5, max_head=.6); curl(e, ELLA, "R", 34, 10); LEO = [[-8.05, 0, -.95], -40]
+t = E.time(27.9, 29.3); F = len(t); e = corre(ELLA, t, (-10.3, .05), 72., 1.35, 1.10); lean(e, ELLA, 8 + 6 * np.sin(t * 4)); look(e, ELLA, many(v(-4., 1.3, 2.4), F), w=.5, max_head=.6); curl(e, ELLA, "R", 34, 10); LEO = [[-8.05, 0, -.95], -40]
 def en_mano(e, rum): c, q = en_puno(e, "L"); f, l = dir_(rum); d = unit(f - UP * .5 + np.stack([0 * e.t, .22 * np.sin(e.t * 9), .35 * np.sin(e.t * 6)], -1)); return dict(Telefono=(c, q), Haz=(c + d * .14, along(-d)))
 E.shot((-4.9, 1.05, 2.05), (-9.2, 1.42, .10), 48, {"isabella": (e, her_face(t, [], (), fear=1., gasp=.7))}, en_mano(e, 72.), (), 1.0, [linterna(3.5, ang=34.), light((-7.4, 2.6, 1.6), LUN, 2.2, 5.)], to_aim=(-7.9, 1.30, .50), shake=2.0, captura=("isabella",), sale=("pasajero",), leo=LEO)
 
 # 10. Frena y se da vuelta. El túnel está ahí, abierto. Leo llega a su lado.
-I0 = (-7.4, .8); t = E.time(24.9, 27.4); F = len(t); e = encadena(ELLA, t, (0, 0), 68, [("f_walk_stop", .55, 1.15, 0., 0.), ("f_turn_left_180", 0., 1.15, .55, .35), ("f_idle_nervous_03", 0., .8, 9., .1)]); e.root = e.root + v(I0[0], 0, I0[1]) * 1. - e.root[-1] * v(1, 0, 1); e.fk(); lean(e, ELLA, 13 + 3.5 * np.sin(t * 2 * np.pi * .8)); look(e, ELLA, many(v(-12., 1.25, .0), F), w=.8 * ease(t, .9, 1.7), max_head=1.0)
+I0 = (-7.4, .8); t = E.time(29.3, 31.8); F = len(t); e = encadena(ELLA, t, (0, 0), 68, [("f_walk_stop", .55, 1.15, 0., 0.), ("f_turn_left_180", 0., 1.15, .55, .35), ("f_idle_nervous_03", 0., .8, 9., .1)]); e.root = e.root + v(I0[0], 0, I0[1]) * 1. - e.root[-1] * v(1, 0, 1); e.fk(); lean(e, ELLA, 13 + 3.5 * np.sin(t * 2 * np.pi * .8)); look(e, ELLA, many(v(-12., 1.25, .0), F), w=.8 * ease(t, .9, 1.7), max_head=1.0)
 T10 = en_mano(e, 68.); d_ = unit(e.forward(0) * v(1, 0, 1)); d_ = unit(d_ + np.cross(UP, d_) * .18 - UP * .62); T10["Haz"] = (T10["Telefono"][0] + d_ * .22 + np.cross(UP, d_) * .10, along(-d_))
 E.shot((-4.55, 1.55, 2.60), (-8.4, 1.12, .40), 50, {"isabella": (e, None)}, T10, (), 1.0, [linterna(3., ang=34.), light((-6.9, 2.5, 1.9), LUN, 1.5, 4.5)], to_cam=(-4.95, 1.55, 2.30), to_aim=(-8.7, 1.16, .30), to_fov=45, aire=1.0, shake=.7, captura=("isabella",), leo=LEO)
 
 # 11. Se mira la mano. Y adentro vuelve a rascar la cadena.
-t = E.time(27.4, 30.2); F = len(t); e = isa(t, I0, -112, v(-9.6, 1.25, .1), start=17., w=.8); lean(e, ELLA, 8 + 2.5 * np.sin(t * 2 * np.pi * .7)); f_, l_ = dir_(-112); m = e.P[:, ELLA.arm["R"][0]] * v(1, 0, 1) + f_ * .30 + l_ * .13 + UP * (1.24 + .02 * ease(t, .2, .9))[:, None] + sway(t, .006, 3, 2.4)
+t = E.time(31.8, 34.6); F = len(t); e = isa(t, I0, -112, v(-9.6, 1.25, .1), start=17., w=.8); lean(e, ELLA, 8 + 2.5 * np.sin(t * 2 * np.pi * .7)); f_, l_ = dir_(-112); m = e.P[:, ELLA.arm["R"][0]] * v(1, 0, 1) + f_ * .30 + l_ * .13 + UP * (1.24 + .02 * ease(t, .2, .9))[:, None] + sway(t, .006, 3, 2.4)
 hand(e, ELLA, "R", m, -l_ * .7 - UP); palm(e, ELLA, "R", UP * .85 + l_ * .55, -f_ + UP * .35 + l_ * .2); curl(e, ELLA, "R", 22 + 5 * np.sin(t * 9) * .4, 12); ojos = mix(m + UP * .05, many(v(-9.6, 1.45, .1), F), ease(t, 2.05, 2.30)); look(e, ELLA, ojos, w=.75)
 E.shot((-8.62, 1.40, .52), (-7.42, 1.45, .78), 39, {"cerca": (e, her_face(t, [(.65, 1.15, "Le solté la mano.")], (.4, 1.9), cry=.5, fear=.25 + .6 * ease(t, 2.05, 2.35), gasp=.4 * ease(t, 2.05, 2.35)))}, None, (), 1.0, [light((-8.6, 2.3, -.4), LUN, 1.6, 4.), light((-6.4, 2.0, 1.6), LUN, 1.0, 3., solo=True)], to_fov=35, aire=1.0, shake=.5)
-E.say(28.0, 29.8, "Isabella: «Le solté la mano.»")
+E.say(32.4, 34.2, "Isabella: «Le solté la mano.»")
 
-# 12. El túnel abierto. Al fondo, entre los rieles, se prende la brasa: viene.
-t = E.time(30.2, 31.8); F = len(t); e = isa(t, I0, -112, v(-12., 1.3, .0), start=20., w=.9); lean(e, ELLA, 6)
-E.shot((-6.55, 1.52, 1.42), (-10.5, 1.18, .02), 44, {"isabella": (e, None)}, None, (), .9, [light((-8.3, 2.2, .6), LUN, 1.4, 4.), light((-18.6, 1.3, 0), FUE, 0, 3.6, curva=[[0, 0], [.35, 0], [.7, .9], [1.6, 1.5]])], to_aim=(-11.0, 1.18, .02), to_fov=39, aire=.8, shake=.8, bestia=skull("caminar", [[0, -19.6, 0, 0, 90], [1.6, -18.3, 0, 0, 90, 1]], 0., 1., brasa=[[0, 0], [.35, 0], [.7, 2.4], [1.6, 3.2]]))
+# 12. El túnel abierto. Al fondo él sigue ahí, con su presa: se detiene, da vuelta la cabeza y la mira. No viene. Y se apaga.
+RL = [[0, .20], [.85, 1.18], [1.1, 1.27], [1.85, 1.27], [2.1, 1.40], [2.6, 2.05]]; t = E.time(34.6, 37.2); F = len(t); e = isa(t, I0, -112, v(-12., 1.3, .0), start=20., w=.9); lean(e, ELLA, 6)
+sm = lambda t, k: np.interp(t, *zip(*k)); fino = np.arange(0, 2.6 + 3 / FPS, .002); suave = np.zeros_like(fino)   # el mismo reloj que live_beast.gd: suave entre punto y punto
+for (t0, a0), (t1, a1) in zip(RL, RL[1:]): w_ = np.clip((fino - t0) / (t1 - t0), 0, 1); suave = np.where(fino >= t0, a0 + (a1 - a0) * w_ * w_ * (3 - 2 * w_), suave)
+rj = np.interp(t, fino, suave); X9 = v(-17.2, 0, -.50); an9 = .63 * (rj - RL[0][1]); tg = (rj % LA) * 30.; off = np.stack([np.interp(tg, np.arange(len(PT)), gauss(np.pad(PT[:, i], 6, "wrap"), 1.2)[6:-6]) for i in range(3)], -1); G9 = X9 + f8 * an9[:, None] + l8 * off[:, :1] + UP * off[:, 1:2] + f8 * off[:, 2:3]
+VOLTEA = lambda g, x: [[0, 0, 0, 0], [.82, 0, 0, 0], [1.10, x, g, 0], [1.85, x, g, 0], [2.15, 0, 0, 0]]
+E.shot((-6.55, 1.52, 1.42), (-10.7, 1.18, .05), 37, {"isabella": (e, None), "pasajero": (llevado(t, G9), None)}, None, (), .9, [light((-8.3, 2.2, .6), LUN, 1.4, 4.), light((-16.3, 2.0, .6), FUE, 0, 3.6, curva=[[0, 0], [.15, 0], [.40, 2.4], [1.85, 2.4], [2.3, 0]]), light((-18.6, 1.4, -.3), FUE, 0, 3.6, curva=[[0, 0], [.15, 0], [.40, 1.3], [1.9, 1.3], [2.4, 0]])], to_aim=(-11.6, 1.16, .10), to_fov=28, aire=.8, shake=.8, herida=W9,
+       bestia=dict(skull("arrastrar", [[0, *X9, 270]] + [[k[0], *(X9 + f8 * .63 * (k[1] - RL[0][1])), 270] for k in RL[1:]], 0., 1., giros={"neck_01": VOLTEA(58, 0), "head": VOLTEA(80, -14)}, brasa=[[0, 0], [.15, 0], [.45, 1.8], [1.8, 1.8], [2.2, .1]]), reloj=RL))
 
 # ---- sonidos ----
 def pasos(a, b, cada, x0, vel, z, db, tono=1., que="step_gravel"):
     for k, q in enumerate(np.arange(a, b, cada)): E.cue(float(q), que, db, [float(x0 + vel * (q - a)), 0, z], tono + .04 * (k % 3))
-E.cue(0, "hush", 32.); E.cue(.1, "shed_wind", -18, [-9., 2., 0], .8); pasos(.35, 2.6, .55, -15.8, 1.2, 0, -9)
+E.cue(0, "hush", 38.); E.cue(.1, "shed_wind", -18, [-9., 2., 0], .8); pasos(.35, 2.6, .55, -15.8, 1.2, 0, -9)
 E.cue(.55, "chain_drag", -11, [-21., .1, .5], .92)   # la cadena rasca los rieles, lejos; ella todavía no la nota
 E.cue(2.95, "breath_low", -12, [-13., 1.5, 0], 1.3)
 for k in range(5): q = 3.0 + k * .80; E.cue(q, "step_gravel", -10 + k, [-19. + k * 1.1, 0, 0], .92); E.cue(q + .30, "cloth_move", -13 + k, [-19. + k * 1.1, .2, 0], .7)   # un pie pisa y el otro arrastra
 E.cue(5.15, "chain_drag", -5, [-18.5, .1, .5], .88); E.cue(6.6, "hurt_low", -11, [-14.2, 1.4, 0], 1.)
 E.cue(7.05, "step_gravel", -9, [-13.7, 0, 0], .9); E.cue(7.42, "step_gravel", -10, [-13.5, 0, 0], .95); E.cue(7.7, "cloth_move", -12, [-13., 1.1, 0], 1.1); E.cue(8.5, "breath_low", -10, [-13.4, 1.5, 0], .85)
-E.cue(8.75, "dead_silence", 14.2)   # de aquí a que vuelve la luz no suena nada: ni la cadena, ni los perros de lejos; afuera vuelve la noche
+E.cue(8.75, "dead_silence", 18.6)   # de aquí a que vuelve la luz no suena nada: ni la cadena, ni los perros de lejos; afuera vuelve la noche
 E.cue(12.12, "click", -17, [-12.6, 1.3, .3], 1.4); E.cue(12.38, "click", -14, [-12.6, 1.3, .3], 1.1)
 E.cue(12.86, "heavy_step", 6, [-14.4, .5, 0], .50); E.cue(12.86, "impact_metal", 3, [-14.2, 1., 0], .42); E.cue(12.88, "creature_breath", 5, [-14.3, 2., 0], .62); E.cue(12.88, "jolt", .55)
 E.cue(13.50, "gate_chain", -5, [-14.6, 1.2, -.5], .8); E.cue(13.66, "throw_whoosh", 5, [-14., 1.4, 0], .6)
@@ -223,14 +258,20 @@ E.cue(15.08, "gate_chain", 0, [-14., 1.6, 0], .68); E.cue(15.15, "creature_breat
 E.cue(15.95, "impact_metal", -8, [-10.8, 0, -.1], 1.75); E.cue(16.12, "impact_metal", -14, [-10.8, 0, -.1], 1.9); E.cue(16.3, "hurt_low", -5, [-13.4, 1.9, 0], .92); E.cue(16.5, "breath_low", -5, [-12.2, .5, 0], 1.45)
 for q in (17.25, 17.72, 18.12): E.cue(q, "gate_chain", -1, [-14.4, 1.8, -.6], .72); E.cue(q + .04, "jolt", .16); E.cue(q + .06, "cloth_move", -3, [-13.6, 1.6, -.6], .8)
 E.cue(17.4, "hurt_low", -3, [-13.5, 1.9, -.6], 1.02); E.cue(18.0, "death", -5, [-13.5, 1.9, -.6], .94); E.cue(18.55, "bite", -3, [-13.5, 1.5, -.6], .6); E.cue(18.97, "fall", 3, [-13.8, 0, -.8], .78); E.cue(18.98, "step_gravel", 0, [-13.8, 0, -.8], .62); E.cue(18.99, "jolt", .32); E.cue(19.3, "creature_breath", 3, [-14.4, 2., -.3], .6)
-for k, q in enumerate((19.85, 20.72, 21.58, 22.40, 23.2)): E.cue(q, "heavy_step", 1 + k * .8, [-16.4 + k * .5, 0, .1], .70); E.cue(q + .02, "jolt", .14 + .04 * k)
+for k, q in enumerate((19.85, 20.72, 21.58)): E.cue(q, "heavy_step", 1 + k * .8, [-16.4 + k * .5, 0, .1], .70); E.cue(q + .02, "jolt", .14 + .04 * k)
 E.cue(19.72, "chain_drag", -3, [-15.8, .1, .5], .95)
 for k, q in enumerate(np.arange(19.78, 21.75, .27)): E.cue(float(q), "step_gravel", -4 - 2 * (k % 2), [-12.2 + .65 * (q - 19.7), 0, 0], 1.18 + .06 * (k % 3)); E.cue(float(q) + .1, "cloth_move", -9, [-12.2 + .65 * (q - 19.7), .4, 0], 1.2)
 for q, d_ in ((19.95, -4), (20.8, -4), (21.65, -3), (22.5, -3)): E.cue(q, "breath_low", d_, [-11.5, .9, 0], 1.5)
 E.cue(21.08, "impact_metal", -13, [-10.9, 0, 0], 1.8); E.cue(21.95, "creature_roar_far", 8, [-14.8, 2., 0], .95); E.cue(22.0, "jolt", .5)
-pasos(22.25, 24.95, .31, -10.6, 1.35, .1, -5)
-E.cue(25.12, "step_gravel", -8, [-7.5, 0, .7], .95); E.cue(25.75, "step_gravel", -10, [-7.4, 0, .8], 1.); E.cue(26.3, "step_gravel", -11, [-7.4, 0, .8], .92)
-for q, d_ in ((25.15, -3), (26.05, -4), (26.95, -6), (27.95, -8)): E.cue(q, "breath_low", d_, [-7.4, 1.5, .8], 1.42)
-E.cue(29.35, "chain_drag", -5, [-18.5, .1, .5], .90)   # adentro, otra vez
-E.cue(30.75, "creature_breath", 3, [-18.4, 1.8, 0], .60); E.cue(30.95, "heavy_step", 0, [-19., 0, 0], .72); E.cue(30.97, "jolt", .15); E.cue(31.62, "heavy_step", 3, [-18.4, 0, 0], .70); E.cue(31.64, "jolt", .24)
+pasos(22.25, 23.8, .31, -10.6, 1.35, .1, -5)
+E.cue(23.75, "creature_breath", 4, [-15.2, 2., 0], .58); E.cue(24.55, "gate_chain", -7, [-15., 1.2, .4], .72); E.cue(24.9, "creature_breath", -1, [-15.2, 1.6, 0], .52)
+E.cue(25.22, "bite", -1, [-14.5, .4, -.1], .62); E.cue(25.24, "chain_drag", 0, [-15., .1, 0], .86); E.cue(26.75, "chain_drag", -4, [-16.4, .1, 0], .82); E.cue(25.3, "cloth_move", 0, [-14.4, .1, -.1], .7)
+for k, q in enumerate(np.arange(25.45, 27.9, .74)): E.cue(float(q), "heavy_step", 1 - 1.5 * k, [-15.6 - .6 * k, 0, -.6], .70); E.cue(float(q) + .02, "jolt", .16 - .03 * k)
+for k, q in enumerate(np.arange(25.5, 27.9, .42)): E.cue(float(q), "step_gravel", -5 - k, [-14.2 - .34 * k, 0, -.1], .60 + .04 * (k % 2)); E.cue(float(q) + .2, "cloth_move", -6 - k, [-14.2 - .34 * k, .1, -.1], .72)
+D9 = 4.4   # lo de afuera
+pasos(27.95, 29.35, .31, -9.6, 1.35, .1, -5)
+E.cue(25.12 + D9, "step_gravel", -8, [-7.5, 0, .7], .95); E.cue(25.75 + D9, "step_gravel", -10, [-7.4, 0, .8], 1.); E.cue(26.3 + D9, "step_gravel", -11, [-7.4, 0, .8], .92)
+for q, d_ in ((25.15, -3), (26.05, -4), (26.95, -6), (27.95, -8)): E.cue(q + D9, "breath_low", d_, [-7.4, 1.5, .8], 1.42)
+E.cue(29.35 + D9, "chain_drag", -5, [-18.5, .1, .5], .90)   # adentro, otra vez
+E.cue(35.75, "creature_breath", 3, [-18.4, 1.8, 0], .60); E.cue(34.75, "heavy_step", -2, [-17.4, 0, 0], .72); E.cue(35.4, "heavy_step", 0, [-17.8, 0, 0], .72); E.cue(36.5, "chain_drag", -3, [-18.4, .1, 0], .84); E.cue(36.7, "heavy_step", -3, [-18.6, 0, 0], .70)   # sigue ahí: es lo que se oye en el juego si ella intenta volver
 E.write()

@@ -25,7 +25,7 @@ func _run() -> void:
 
 func _texts(id: String, data: Dictionary) -> void:
     var length := float(data["length"])
-    _check(length >= 18.0 and length <= (34.0 if id == "vagon" else 32.0), "%s: dura entre 18 y 32 s (%.1f)" % [id, length])
+    _check(length >= 18.0 and length <= {"vagon": 34.0, "venia_detras": 38.0}.get(id, 32.0), "%s: dura entre 18 y 32 s (%.1f)" % [id, length])
     var last := 0.0
     var slow := PackedStringArray()
     for line: Dictionary in data["lines"].filter(REEL.goes):
