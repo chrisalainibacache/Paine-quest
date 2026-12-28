@@ -928,7 +928,7 @@ func _hurt_state() -> void:
         _check(lame._anim.speed_scale <= 1.02, "cojo: %s no va en cámara rápida (%.2f)" % [walk, lame._anim.speed_scale])
         var sound_start := sound.global_position
         var lame_start := lame.global_position
-        await _seconds(4.0)
+        await _seconds(8.0)   # varios pasos enteros: en un rato corto la vuelta de la cojera pesa mucho
         var ratio := lame.global_position.distance_to(lame_start) / sound.global_position.distance_to(sound_start)
         _check(ratio > 0.35 and ratio < 0.7, "cojo: con %s avanza bastante menos que uno sano (%.0f %%)" % [walk, ratio * 100.0])
         sound.queue_free()

@@ -51,6 +51,8 @@ func _room_paths(dir: String) -> Array[String]:
 
 func _check_room(path: String) -> void:
     var room := (load(path) as PackedScene).instantiate() as Room
+    for latch: BarLatch in room.find_children("*", "BarLatch", true, false):
+        GameState.set_flag("unlocked:" + latch.lock_id)   # se miran las salas con el paso ya abierto; atrancado lo prueba systems_test
     root.add_child(room)
     await _frames(3)
     var name := path.get_file().get_basename()
