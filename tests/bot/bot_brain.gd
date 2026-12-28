@@ -92,7 +92,7 @@ func _kind(item: Interactable) -> String:
     match item.get_script().resource_path.get_file().get_basename():
         "note":
             return "read" if not GameState.has_flag("read:" + item.document.id) else ""
-        "dying_survivor":
+        "dying_survivor", "take_sheet":   # la hoja de Salinas: esperando los 8 s nunca apretaba el botón y no vio que quitaba los controles (dev-49)
             return "talk"
         "voice_door":
             return "voice" if not GameState.has_flag(item.sets_flag) else ""

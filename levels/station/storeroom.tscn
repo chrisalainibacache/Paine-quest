@@ -520,13 +520,16 @@ one_way = true
 one_way_origin = true
 
 [node name="TableDrawer" type="Node3D" parent="Interactables"]
-position = Vector3(2.6, 0, 2.05)
+position = Vector3(2.58, 0, 2.05)
 script = ExtResource("16_container")
 puzzle = ExtResource("15_station_gate")
 content_item_ids = PackedStringArray("gate_key")
 counts = PackedInt32Array(1)
-reach = 1
-focus_penalty = 0.6
+reach = 1.2
+prompt = "TOMAR LLAVE"
+shows_at = Vector3(0.02, 0.69, 0.06)
+shows_rotation = Vector3(0, 1.5708, 0.45)
+shows_scale = 2.6
 
 [node name="Enemies" type="Node3D" parent="."]
 
@@ -557,7 +560,7 @@ id = "cumpli"
 by_hand = true
 
 [node name="TableShells" type="Node3D" parent="Interactables"]
-position = Vector3(3.15, 0.78, 2.5)
+position = Vector3(3.2, 0.78, 2.42)
 script = ExtResource("21_pickup")
 item = ExtResource("22_ammo_shells")
 count = 8
@@ -570,21 +573,42 @@ lines = PackedStringArray("Leo: Huele a sangre fresca. Ese hombre todavía respi
 hide_if_flag = "talked:fuentes"
 
 [node name="TableDrawerFront" type="StaticBody3D" parent="Interactables"]
-position = Vector3(2.79, 0.63, 2.05)
+position = Vector3(2.55, 0.61, 2.05)
 script = ExtResource("2_kit_block")
-size = Vector3(0.04, 0.16, 0.5)
+size = Vector3(0.03, 0.12, 0.5)
 surface = ExtResource("8_planks")
 solid = false
 
 [node name="TableDrawerPull" type="StaticBody3D" parent="Interactables"]
-position = Vector3(2.77, 0.63, 2.05)
+position = Vector3(2.525, 0.61, 2.05)
 script = ExtResource("2_kit_block")
 size = Vector3(0.03, 0.04, 0.18)
 surface = ExtResource("24_rust")
 solid = false
 
+[node name="TableDrawerFloor" type="StaticBody3D" parent="Interactables"]
+position = Vector3(2.7, 0.575, 2.05)
+script = ExtResource("2_kit_block")
+size = Vector3(0.27, 0.02, 0.46)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="TableDrawerSide0" type="StaticBody3D" parent="Interactables"]
+position = Vector3(2.7, 0.625, 1.815)
+script = ExtResource("2_kit_block")
+size = Vector3(0.27, 0.12, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="TableDrawerSide1" type="StaticBody3D" parent="Interactables"]
+position = Vector3(2.7, 0.625, 2.285)
+script = ExtResource("2_kit_block")
+size = Vector3(0.27, 0.12, 0.02)
+surface = ExtResource("7_wood")
+solid = false
+
 [node name="Diary" type="Node3D" parent="Interactables"]
-position = Vector3(3.05, 0.77, 1.95)
+position = Vector3(3.1, 0.77, 2.78)
 script = ExtResource("25_note")
 document = ExtResource("26_stationmaste")
 reach = 1.4
@@ -738,9 +762,9 @@ position = Vector3(2.2, 0.05, 0.6)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="LeoKey" type="Marker3D" parent="."]
-position = Vector3(2.4, 0, 1.95)
+position = Vector3(2.3, 0, 1.95)
 script = ExtResource("23_leo_hint")
-lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: La llave está en la mesa de Raúl. Huele a su tabaco.", "Leo: Abre el cajón de la mesa de Raúl. Ahí está la llave de la reja.")
+lines = PackedStringArray("Leo: Don Héctor cuidaba esta bodega. Ya no es él, Isabella.", "Leo: La llave está en la mesa de Raúl. Huele a su tabaco.", "Leo: El cajón de la mesa está abierto. Ahí está la llave de la reja.")
 hide_if_flag = "unlocked:gate_south"
 hide_if_item = "gate_key"
 

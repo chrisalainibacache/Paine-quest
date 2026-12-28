@@ -819,7 +819,8 @@ func _arturo_load() -> void:
 
 const HERNAN_LINES := ["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
     "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»",
-    "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva."]
+    "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.",
+    "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama."]
 
 
 func _hernan_node() -> Node:

@@ -407,7 +407,8 @@ class Kit:
             self.block(name + "Handle", "Furniture", at(0, h + 0.1, 0), sz(0.04, 0.05, w * 0.55), "metal", solid=False)
             self.block(name + "Latch", "Furniture", at(front + 0.01, 0, h * 0.8), sz(0.03, 0.08, 0.08), "rust", solid=False)
 
-    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, prompt=None, focus_penalty=0.0, **furn):
+    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, prompt=None, focus_penalty=0.0, shows=None, **furn):
+        """`shows` = (posición relativa, giro, escala): lo que guarda se ve sin registrarlo."""
         if kind:
             self.furniture(kind, name, pos, face=face, **furn)
         ids = "PackedStringArray(%s)" % ", ".join('"%s"' % item_id for item_id in item_ids)
@@ -420,6 +421,7 @@ class Kit:
         if locked_text: props["locked_text"] = '"%s"' % locked_text
         if prompt: props["prompt"] = '"%s"' % prompt
         if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
+        if shows: props.update(shows_at=v3(shows[0]), shows_rotation=v3(shows[1]), shows_scale=fmt(shows[2]))
         self.interact(name, "container", pos, **props)
 
     def one_way_door(self, name, pos, target_room, target_spawn, lock_id, origin=True, marker=None, reach=1.3):

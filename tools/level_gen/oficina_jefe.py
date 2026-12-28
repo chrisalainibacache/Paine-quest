@@ -109,11 +109,11 @@ k.encounter(
     door_pos=(4.85, 1.0, 0.0),
     lines=["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
            "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»",
-           "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva."],   # por la vía habría pasado al lado de ella
-    seconds=[1.1, 1.9, 2.0, 1.1, 1.8, 0.6],
+           "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.", "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama."],   # por la vía habría pasado al lado de ella
+    seconds=[1.1, 1.9, 2.0, 1.1, 1.8, 0.6, 1.9],
     actor_cues=["hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "look=player", "hand_chest@1;look=player",
-                "look_back@1"],
-    isabella_cues=["shrink;look=actor", "look=actor", "look=actor", "head_shake;look=actor", "", "step_forward"],
+                "look_back@1", "look=player"],
+    isabella_cues=["shrink;look=actor", "look=actor", "look=actor", "head_shake;look=actor", "", "step_forward", "look=actor"],
     arrive_cue="hand_chest@1;look_down",
     walk_speed=1.4, exit_clip="Jog_Fwd", exit_speed=2.4,
     cloth={"Orange": (0.28, 0.36, 0.25)}, photo=True,

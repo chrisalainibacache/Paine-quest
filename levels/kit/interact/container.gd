@@ -11,10 +11,47 @@ extends Interactable
 @export var lock_id: String = ""
 ## Lo que dice si falta la bandera `required_flag` (vacío = texto genérico).
 @export_multiline var locked_text: String = ""
+## Si lo que guarda se ve sin registrarlo (un cajón a medio abrir): dónde descansa el primer ítem, con el destello de los recogibles. Vacío = no se ve.
+@export var shows_at := Vector3.ZERO
+@export var shows_rotation := Vector3.ZERO
+@export var shows_scale := 1.0
+
+var _shown: Node3D
+var _glint: MeshInstance3D
+var _time := 0.0
+
 
 func _init() -> void:
     prompt = "REGISTRAR"
     reach = 1.2
+
+
+func _ready() -> void:
+    super()
+    set_process(false)
+    if shows_at == Vector3.ZERO or not has_contents() or content_item_ids.is_empty():
+        return
+    var item := load("res://data/items/%s.tres" % content_item_ids[0]) as ItemData
+    _shown = Node3D.new()
+    _shown.name = "Shown"
+    add_child(_shown)
+    _shown.position = shows_at
+    var model := item.model.instantiate() as Node3D
+    model.rotation = shows_rotation
+    model.scale = Vector3.ONE * shows_scale
+    _shown.add_child(model)
+    _glint = Pickup.make_glint()
+    _shown.add_child(_glint)
+    set_process(true)
+
+
+func _process(delta: float) -> void:
+    _time += delta
+    Pickup.flash(_glint, _time)
+    if not has_contents():
+        _shown.queue_free()
+        prompt = "REGISTRAR"
+        set_process(false)
 
 
 func can_interact() -> bool:

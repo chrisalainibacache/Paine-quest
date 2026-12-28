@@ -32,7 +32,9 @@ func begin(tree: SceneTree, player: Player) -> void:
     active = true
     _tree = tree
     _player = player
-    _was_locked = player.controls_locked
+    # Si la escena parte dentro de una acción (TOMAR LA HOJA), el bloqueo es de esa acción, que lo suelta sola: anotarlo dejaba a Isabella
+    # sin controles para siempre al terminar la escena (dev-49).
+    _was_locked = player.controls_locked and not player.interaction.busy
     _hud = tree.get_first_node_in_group("hud") as CanvasLayer
     _hud_was_visible = _hud.visible if _hud != null else true
     CinematicGuard.begin(tree, player)

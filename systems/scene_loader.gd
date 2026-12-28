@@ -80,6 +80,7 @@ func enter_first_room() -> void:
     _show_hud(false)   # los botones aparecen cuando de verdad sirven: después del video, las líneas y la primera escena
     await _settle()
     await _play_opening()
+    await _play_cinematic()
     await _fade_to(0.0)
     await _play_intro()
     _show_hud(true)
@@ -123,6 +124,7 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     _autosave()
     Sfx.play("door_close", null, -8.0)
     player.controls_locked = false
+    await _play_cinematic()
     await _fade_to(0.0)
     busy = false
     arrival_ms = Time.get_ticks_msec()
@@ -179,7 +181,8 @@ func _place_room(room_path: String, spawn_id: String, use_saved_transform: bool)
     room_changed.emit(room)
 
 
-## Reproduce la cinemática de la sala una sola vez por partida.
+## Reproduce la cinemática de la sala una sola vez por partida. Va con la pantalla todavía en negro y la deja en negro: partiendo después del
+## fundido, la sala se veía unos segundos antes (el túnel ya tapado, antes de que Skull rompiera la puerta; dev-49).
 func _play_cinematic() -> void:
     if not SceneLoader.cinematics_enabled or room == null or room.cinematic.is_empty():
         return
@@ -211,7 +214,9 @@ func _play_cinematic() -> void:
     if hud:
         hud.visible = false
     world.add_child(cinematic)
+    fade.color.a = 0.0   # desde aquí tapa el negro de la cinemática
     await cinematic.play()
+    fade.color.a = 1.0
     cinematic.queue_free()
     await get_tree().process_frame
     await get_tree().process_frame
@@ -233,7 +238,6 @@ func _play_cinematic() -> void:
 func _play_intro() -> void:
     if room == null:
         return
-    await _play_cinematic()
     if not intros_enabled:
         return
     var flag := "intro:" + GameState.room_path

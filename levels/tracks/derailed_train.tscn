@@ -787,7 +787,7 @@ data = ExtResource("37_infected_pal")
 start_state = "lying"
 
 [node name="Body" parent="Enemies" instance=ExtResource("36_infected")]
-position = Vector3(2.2, 0.05, 1.9)
+position = Vector3(2.8, 0.05, 1.15)
 rotation = Vector3(0, 2, 0)
 data = ExtResource("38_infected_wor")
 start_state = "corpse"

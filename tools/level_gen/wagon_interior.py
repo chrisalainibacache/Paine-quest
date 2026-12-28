@@ -124,7 +124,7 @@ k.story_beat("StoryEstallido", ["Isabella: «No, no, no… ¡mierda!»", "Leo: �
              play_now=True, shout_only=True,
              sounds=dict(cues=[(0.0, "impact_metal", 3.0, 0.6, (-4.5, 1.5, -1.7)), (0.22, "impact_metal", 3.0, 0.55, (-2.0, 1.5, 1.7)), (0.4, "impact_metal", 3.0, 0.62, (0.5, 1.5, -1.7)),
                                (0.55, "impact_metal", 4.0, 0.58, (2.5, 1.5, 1.7)), (0.8, "glass_break", 5.0, 0.85, (5.5, 1.5, -1.6))], tail=0.8, vibrate_ms=70))
-for _i, (_x, _z, _kind) in enumerate([(6.4, -0.7, "infected"), (6.4, 0.7, "infected_worker"), (4.6, 0.0, "infected_pale")]):
+for _i, (_x, _z, _kind) in enumerate([(6.0, -0.25, "infected"), (5.4, 0.3, "infected_worker"), (4.4, 0.0, "infected_pale")]):   # en el pasillo y lejos del muro: desde los asientos sacaban la mano por el respaldo
     k.infected("Ambush%d" % _i, (_x, 0.05, _z), yaw=math.pi / 2, kind=_kind, appear_flag=_BURST)
 # Sargento Rojas (milicia), moribundo, sentado en su asiento (el este del par SeatsS0, de espaldas al respaldo, mirando al oeste).
 # No entrega nada: el Mauser sigue en el portaequipaje. Se levanta junto con los de las ventanas (estallido 1) o 40 s después de hablar.

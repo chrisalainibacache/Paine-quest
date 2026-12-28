@@ -9,7 +9,7 @@ const RULES := [
     [["Sin arma no, Isabella", "manos vacías", "La pistola está en la boletería", "Recoge la pistola", "Rosa dejó un arma", "Ahí quedó su pistola", "Esa pistola era de don Héctor"], ["!flag:found:pistol"]],
     [["Saca el fusil de la puerta", "Está en la puerta de la bodega"], ["!flag:unlocked:station_latch_removed"]],
     # Llave de la rampa
-    [["La llave está en la mesa de Raúl", "Abre el cajón de la mesa", "La llave de la reja está en el cajón", "La llave del candado está en el cajón", "La llave también tiene que estar cerca"], ["!item:gate_key"]],
+    [["La llave está en la mesa de Raúl", "El cajón de la mesa está abierto", "La llave de la reja está en el cajón", "La llave del candado está en el cajón", "La llave también tiene que estar cerca"], ["!item:gate_key"]],
     [["Ya tienes la llave", "Usa la llave en la reja", "usa la llave en la reja", "¿Encontró la llave de la reja?"], ["item:gate_key"]],
     [["El portón del andén sur. Está trancado", "Ese portón se abre desde el andén sur"], ["!flag:one_way_open:station_shortcut_1"]],
     # Casillero de don Héctor
