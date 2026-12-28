@@ -45,7 +45,7 @@ const RULES := [
     [["Lo último de Paz: «No vengas a Alameda"], ["flag:beat:paz_2"]],
 ]
 ## Lo que se dice una sola vez por partida (también si se cierra el juego).
-const ONCE := ["Paz, 23:52", "Otro mensaje. Paz, 00:31", "Viernes, 23:40", "Detrás, el túnel se vino abajo", "¡No dispare! Estoy vivo",
+const ONCE := ["Paz, 23:52", "Otro mensaje. Paz, 00:31", "Viernes, 23:40", "No alcancé a preguntarle cómo se llamaba", "¡No dispare! Estoy vivo",
     "Desde la pasarela se ve todo el patio", "Arriba, sobre el techo, algo enorme camina", "Lo del techo se detuvo", "Espera. La caseta de al lado tiene luz", "Se calló. Eso es peor", "¡Al galpón, Isabella!"]
 
 

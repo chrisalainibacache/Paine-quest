@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 ## notas, puertas y cambio de sala, guardado, persistencia y aviso de Leo.
 ## Uso: godot --headless --path . -s res://tests/systems_test.gd
 
+const TRACK_NORTH := "res://levels/tracks/track_north.tscn"
 const AMMO := preload("res://data/items/ammo_9mm.tres")
 const SUSHI := preload("res://data/items/sushi.tres")
 const KEY := preload("res://data/items/gate_key.tres")
@@ -172,7 +173,7 @@ func _script_text_rules() -> void:
                     notes_with_carabinero.append(document.title)
     _check(notes_with_carabinero.is_empty(), "guion: notas que dicen «carabinero»: %s" % [notes_with_carabinero])
     # Cada hablante del guion tiene nombre y color propios.
-    for who in ["Isabella", "Leo", "Paz", "Rosa", "Raúl", "Fuentes", "Rojas", "Jorge", "Lucho", "Arturo", "Hernán", "Muchacha"]:
+    for who in ["Isabella", "Leo", "Paz", "Rosa", "Raúl", "Fuentes", "Rojas", "Jorge", "Lucho", "Arturo", "Hernán", "Muchacha", "Pasajero"]:
         _check(Dialogue.SPEAKERS.has(who), "guion: %s tiene color de nombre en la caja" % who)
         _check(Dialogue.speaker_of(who + ": hola") == who, "guion: «%s: » se reconoce como hablante" % who)
     _check(Dialogue.speaker_of("Sin hablante declarado") == "", "guion: una línea sin hablante no tiene nombre")
@@ -1207,80 +1208,82 @@ func _chapter_two() -> void:
             "CONTINUAR lleva al puente del Maipo (capítulo 3)")
 
 
-## T9: carga, finalización, bandera de una sola vez y restauración del juego.
+## T9: al llegar a la vía norte corre «El que venía detrás», una sola vez, y después se sigue jugando con el túnel ya caído.
 func _cinematic() -> void:
     var loader := current_scene.get_node("SceneLoader") as SceneLoader
-    loader._place_room("res://levels/tracks/track_north.tscn", "start", false)
-    var path := loader.room.cinematic
-    _check(path == "res://levels/cinematics/creature_door.tscn", "T9: la vía norte tiene asignada su cinemática")
-    var packed := load(path) as PackedScene
-    _check(packed != null, "T9: la escena de la cinemática carga")
-    if packed == null:
-        return
-    # Un infectado pegado a Isabella al empezar la cinemática no debe quitarle vida.
+    GameState.flags.erase("intro:" + TRACK_NORTH)
+    loader._place_room(TRACK_NORTH, "start", false)
+    var cue := loader.room.get_node("Interactables/SceneVeniaDetras") as LiveCue
+    var collapse := loader.room.get_node("Interactables/WestCollapse")
+    _check(cue.on_arrival and not cue.was_seen(), "T9: la vía norte tiene su escena de llegada")
+    # Un infectado pegado a Isabella al empezar la escena no debe quitarle vida.
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     loader.room.add_child(zombie)
     await _frames(3)
     zombie.global_position = loader.player.global_position + Vector3(0.0, 0.0, 0.5)
     zombie.state = Infected.State.CHASE
     var health_before := loader.player.health
+    var live_was := LiveCue.enabled
+    LiveCue.enabled = true
     SceneLoader.cinematics_enabled = true
     loader.call_deferred("_play_cinematic")
     await _frames(2)
     var zombie_pos := zombie.global_position
+    _check(cue.is_running() and not collapse.visible, "T9: SceneLoader la corre, y el túnel todavía está entero")
     await get_root().get_tree().create_timer(3.0).timeout
     _check(loader.player.health == health_before, "cinemática: el infectado pegado no le quita vida en 3 s (%d -> %d)" % [health_before, loader.player.health])
     _check(zombie.global_position.is_equal_approx(zombie_pos), "cinemática: los infectados quedan congelados")
-    _check(zombie.process_mode == Node.PROCESS_MODE_DISABLED, "cinemática: infectado en modo desactivado")
-    var active := get_root().get_tree().get_first_node_in_group("cinematics") as Cinematic
-    _check(active != null, "T9: SceneLoader inicia la cinemática")
-    if active:
-        active.skip()
-    # Espera a que la cinemática termine de verdad (no un número fijo de cuadros: con la máquina cargada varía).
-    for i in 240:
-        if get_root().get_tree().get_first_node_in_group("cinematics") == null:
-            break
-        await _frames(1)
-    # La restauración corre unos cuadros DESPUÉS de que la cinemática desaparece: se espera la condición, no un número fijo.
-    for i in 240:
-        if not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible:
-            break
-        await _frames(1)
+    _check(cue.is_running(), "T9: la llegada a la sala no la corta")
+    cue.scene.call("stop", true)
+    await _scene_over(loader, cue)
     _check(zombie.process_mode != Node.PROCESS_MODE_DISABLED and not loader.player.cinematic_immune,
         "cinemática: al terminar vuelven los infectados y el daño")
     zombie.queue_free()
-    var flag := "cinematic:res://levels/tracks/track_north.tscn"
-    _check(GameState.has_flag(flag), "T9: al terminar queda marcada la bandera de esta partida")
+    _check(cue.was_seen() and collapse.visible, "T9: al terminar queda vista y el túnel, caído")
     _check(not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible,
         "T9: al terminar vuelven los controles y los personajes (bloqueado=%s, modelo=%s, leo=%s)"
         % [loader.player.controls_locked, loader.player.model.visible, loader.leo.visible])
     await loader._play_cinematic()
-    await _frames(1)
-    _check(get_root().get_tree().get_first_node_in_group("cinematics") == null,
-        "T9: la cinemática no se reproduce una segunda vez")
-    # Al llegar, la sala no se puede ver antes que su cinemática: mostraba el túnel ya tapado (dev-49).
-    GameState.flags.erase(flag)
-    SceneLoader.go_to("res://levels/tracks/track_north.tscn", "start")
+    _check(not cue.is_running(), "T9: no se reproduce una segunda vez")
+    # Al llegar, la sala no se puede ver antes que su escena: mostraba el túnel ya tapado (dev-49).
+    GameState.flags.erase(cue.once_flag)
+    SceneLoader.go_to(TRACK_NORTH, "start")
     var peeked := false
     var began := false
-    for i in 240:
+    await _frames(40)
+    for i in 600:
         await _frames(1)
-        var film := get_root().get_tree().get_first_node_in_group("cinematics") as Cinematic
-        if film != null:
+        cue = loader.room.get_node_or_null("Interactables/SceneVeniaDetras") as LiveCue if loader.room != null else null
+        if cue == null:
+            continue
+        if cue.is_running() and loader.fade.color.a < 0.01:
             began = true
             await _frames(5)
-            _check(loader.fade.color.a < 0.01, "T9: el fundido no tapa la cinemática")
-            film.skip()
+            cue.scene.call("stop", true)
             break
-        peeked = peeked or (loader.room != null and loader.room.scene_file_path.ends_with("track_north.tscn") and loader.fade.color.a < 0.99 and i > 40)
-    _check(began and not peeked, "T9: al llegar a la vía norte no se ve la sala antes de la cinemática (partió=%s, se vio=%s)" % [began, peeked])
+        peeked = peeked or loader.fade.color.a < 0.99
+    _check(began and not peeked, "T9: al llegar a la vía norte no se ve la sala antes de la escena (partió=%s, se vio=%s)" % [began, peeked])
+    await _scene_over(loader, cue)
     for i in 240:
         await _frames(1)
-        if get_root().get_tree().get_first_node_in_group("cinematics") == null and not loader.busy and loader.fade.color.a < 0.01:
+        if not loader.busy and loader.fade.color.a < 0.01:
             break
     await _until_free(loader)
-    _check(not loader.player.controls_locked and loader.fade.color.a < 0.01, "T9: después de la cinemática se ve la sala y vuelven los controles")
+    _check(not loader.player.controls_locked and loader.fade.color.a < 0.01, "T9: después de la escena se ve la sala y vuelven los controles")
+    # Una partida del dev-49 que ya pasó por aquí no la ve al volver.
+    GameState.flags.erase(cue.once_flag)
+    GameState.set_flag("intro:" + TRACK_NORTH)
+    _check(not cue.is_due(), "T9: una partida que ya conocía la vía norte no la ve al volver")
     SceneLoader.cinematics_enabled = false
+    LiveCue.enabled = live_was
+
+
+## Espera a que la escena termine de verdad (no un número fijo de cuadros: con la máquina cargada varía).
+func _scene_over(loader: SceneLoader, cue: LiveCue) -> void:
+    for i in 600:
+        if not cue.is_running() and not loader.player.controls_locked:
+            return
+        await _frames(1)
 
 
 func _until_free(loader: SceneLoader) -> void:

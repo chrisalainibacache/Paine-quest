@@ -31,6 +31,8 @@ static var enabled := true
 @export var delay := 0.6
 ## Solo la pide otra pieza con `play()`.
 @export var by_hand := false
+## Es la llegada a la sala: la corre SceneLoader antes de mostrarla (y no parte sola).
+@export var on_arrival := false
 ## Con infectados vivos en la sala no parte (falso = no importa: la escena los esconde y los congela).
 @export var needs_calm := true
 
@@ -46,7 +48,7 @@ var _ready_for := 0.0
 func _ready() -> void:
     if once_flag.is_empty():
         once_flag = "cinematic:" + id
-    if was_seen() or by_hand:
+    if was_seen() or by_hand or on_arrival:
         set_process(false)
     _change_room()
     if not was_seen() and enabled:
@@ -75,9 +77,9 @@ func _process(delta: float) -> void:
         play()
 
 
-func _can_start() -> bool:
-    var player := get_tree().get_first_node_in_group("player") as Player
-    if not enabled or is_running() or GameState.cooperative or player == null or not is_free(player):
+## Falta verla y están sus banderas.
+func is_due() -> bool:
+    if not enabled or is_running() or was_seen() or GameState.cooperative:
         return false
     for flag in requires_flags:
         if not GameState.has_flag(flag):
@@ -85,6 +87,13 @@ func _can_start() -> bool:
     for flag in forbid_flags:
         if GameState.has_flag(flag):
             return false
+    return true
+
+
+func _can_start() -> bool:
+    var player := get_tree().get_first_node_in_group("player") as Player
+    if not is_due() or player == null or not is_free(player):
+        return false
     if not requires_item.is_empty() and not GameState.inventory.has_id(requires_item):
         return false
     if area.size() == 4:
@@ -111,6 +120,7 @@ func play() -> bool:
     Pursuit.hold("escena")   # nadie entra persiguiéndola mientras corre
     scene = REEL.new()
     scene.set("id", id)
+    scene.set("on_arrival", on_arrival)
     scene.name = "Planos"
     add_child(scene)
     scene.call("start", player)
@@ -125,7 +135,7 @@ func play() -> bool:
             GameState.set_flag(flag)
         GameState.set_flag(once_flag)
         _change_room()
-    elif not by_hand:
+    elif not by_hand and not on_arrival:
         set_process(true)
     finished.emit(completed)
     return completed

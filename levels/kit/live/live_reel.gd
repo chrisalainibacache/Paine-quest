@@ -123,6 +123,7 @@ func _show(t: float) -> void:
     _shot = index
     if cut:
         cast.call("stage", shots[index])
+        _air(shots[index])
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
     _frame(shots[index], t, cut)
@@ -148,3 +149,19 @@ func stop(completed: bool) -> void:
     if not completed and is_instance_valid(_black):
         _black.queue_free()
     super(completed)
+
+
+## `aire`: cuánta de la luz pareja de la sala llega al plano (dentro del túnel, casi nada), y el color en que se pierde lo lejano.
+func _air(shot: Dictionary) -> void:
+    if not shot.has("aire"):
+        _camera.environment = null
+        return
+    var own := get_viewport().find_world_3d().environment
+    if own == null:
+        return
+    var air := own.duplicate() as Environment
+    air.ambient_light_energy *= float(shot["aire"])
+    air.background_energy_multiplier *= float(shot["aire"])
+    if air.fog_enabled:
+        air.fog_light_energy *= float(shot["aire"])
+    _camera.environment = air

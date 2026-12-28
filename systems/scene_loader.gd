@@ -181,57 +181,22 @@ func _place_room(room_path: String, spawn_id: String, use_saved_transform: bool)
     room_changed.emit(room)
 
 
-## Reproduce la cinemática de la sala una sola vez por partida. Va con la pantalla todavía en negro y la deja en negro: partiendo después del
-## fundido, la sala se veía unos segundos antes (el túnel ya tapado, antes de que Skull rompiera la puerta; dev-49).
+## La escena en vivo con que se llega a una sala (LiveCue con `on_arrival`), una vez por partida. Va con la pantalla todavía en negro y la deja en
+## negro: partiendo después del fundido, la sala se veía unos segundos antes (el túnel ya tapado; dev-49).
 func _play_cinematic() -> void:
-    if not SceneLoader.cinematics_enabled or room == null or room.cinematic.is_empty():
+    if not SceneLoader.cinematics_enabled or room == null:
         return
-    var flag := "cinematic:" + room.scene_file_path
-    if GameState.has_flag(flag) or not ResourceLoader.exists(room.cinematic):
-        return
-    var packed := load(room.cinematic) as PackedScene
-    if packed == null:
-        push_warning("No se pudo cargar la cinemática de %s" % room.scene_file_path)
-        return
-    var cinematic := packed.instantiate() as Cinematic
-    if cinematic == null:
-        push_warning("La cinemática de %s no tiene el nodo esperado" % room.scene_file_path)
-        return
-
-    GameState.set_flag(flag)
-    var previous_camera := room.get_active_camera()
-    var player_was_locked := player.controls_locked
-    var hud := get_tree().get_first_node_in_group("hud") as CanvasLayer
-    var hud_was_visible := hud.visible if hud else false
-    var room_lights: Array[Light3D] = []
-    for node: Node in room.find_children("*", "Light3D", true, false):
-        var light := node as Light3D
-        room_lights.append(light)
-        light.visible = false
-    CinematicGuard.begin(get_tree(), player)
-    player.model.visible = false
-    leo.visible = false
-    if hud:
-        hud.visible = false
-    world.add_child(cinematic)
-    fade.color.a = 0.0   # desde aquí tapa el negro de la cinemática
-    await cinematic.play()
-    fade.color.a = 1.0
-    cinematic.queue_free()
-    await get_tree().process_frame
-    await get_tree().process_frame
-    if is_instance_valid(previous_camera):
-        previous_camera.make_current()
-    for light in room_lights:
-        if is_instance_valid(light):
-            light.visible = true
-    # En juego Isabella y Leo siempre se ven: restaurar «lo que había» fallaba si la sala los tenía ocultos un instante.
-    player.model.visible = true
-    leo.visible = true
-    if hud:
-        hud.visible = hud_was_visible
-    CinematicGuard.end(get_tree(), player)
-    player.controls_locked = player_was_locked
+    for cue: LiveCue in room.find_children("*", "LiveCue", true, false):
+        if not cue.on_arrival or not cue.is_due():
+            continue
+        cue.play()
+        if not cue.is_running():
+            continue
+        await get_tree().process_frame   # la cámara de la escena ya manda cuando se abre el negro
+        await get_tree().process_frame
+        fade.color.a = 0.0
+        await cue.finished
+        fade.color.a = 1.0
 
 
 ## Primera visita a una sala con intro: Isabella cuenta qué ve (una sola vez).
@@ -267,7 +232,7 @@ func _play_intro_scene() -> void:
         return
 
 
-## Retumbos de la sala (levels/kit/intro_rumble.gd): suenan antes de la primera intro, una sola vez.
+## Sonidos de la sala que van con la primera intro (levels/kit/sound_cues.gd), una sola vez.
 func _play_intro_rumbles() -> void:
     for node in get_tree().get_nodes_in_group("intro_rumbles"):
         if room.is_ancestor_of(node) and node.has_method("play"):

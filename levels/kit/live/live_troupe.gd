@@ -111,6 +111,8 @@ func _add_person(who: String, spec: Dictionary) -> void:
     skeleton.motion_scale = 1.0   # las posiciones ya vienen en metros de la sala
     if spec.get("close_up", false):
         IsabellaLook.close_up(model)
+    if spec.get("mochila_blanda", false):   # la que sigue la espalda al agacharse, la misma del juego
+        (model.find_child("Mochila", true, false) as MeshInstance3D).mesh = load("res://assets/characters/isabella/mochila_juego.res")
     for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
         mesh.extra_cull_margin = 30.0   # el cuerpo se mueve lejos del origen del modelo
         mesh.layers = 1 | SCENE_LAYER
@@ -326,6 +328,8 @@ func pose(t: float) -> void:
             _lights[i].light_energy = _curve(spec["curva"], t)
     for id: String in _shot.get("polvo", {}):   # {objeto: segundo del golpe, contado desde el plano (puede ser negativo: ya venía)}
         _props[id].call("burst", t - float(_shot["polvo"][id]))
+    if data.has("derrumbe"):   # el derrumbe de la sala (rubble.gd): cae desde el segundo `cae` del plano (negativo = ya venía); sin `cae`, todavía no
+        _room.get_node(data["derrumbe"]).call("fall", t - float(_shot["cae"]) if _shot.has("cae") else -1.0)
     for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
         PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
 
@@ -386,6 +390,8 @@ func head_of(who: StringName) -> Vector3:
 ## Devuelve la sala como estaba y suelta todo lo de la escena.
 func end() -> void:
     _unshade(false)
+    if data.has("derrumbe"):
+        _room.get_node(data["derrumbe"]).call("fall", INF)
     for light in _dimmed:
         if is_instance_valid(light):
             light.light_energy = _dimmed[light][0]
