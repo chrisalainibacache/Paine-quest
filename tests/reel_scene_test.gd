@@ -63,7 +63,7 @@ func _files(id: String, data: Dictionary) -> void:
             if not (data["props"] as Dictionary).has(prop):
                 missing.append(prop)
     for cue: Array in data["cues"]:
-        if not cue[1] in ["hush", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]) and not ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % cue[1]):
+        if not cue[1] in ["hush", "dead_silence", "jolt", "vibrate"] and not ResourceLoader.exists("res://assets/audio/sfx/%s_1.ogg" % cue[1]) and not ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % cue[1]):
             missing.append("sonido " + String(cue[1]))
     _check(missing.is_empty(), "%s: no falta ninguna actuación, imagen ni sonido %s" % [id, missing])
 

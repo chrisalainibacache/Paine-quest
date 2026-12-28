@@ -24,7 +24,7 @@ t = E.time(0, 3.2); F = len(t); p = act(A, t, [("m_walk_bruised", .05, .78, None
 up = ease(t, .7, 1.7); sh = p.P[:, A.arm["R"][0]]; open_hand(p, sh + f_ * .50 + v(0, -.03, 0) - l_ * .02 + sway(t, .006, 4, 1.6), v(0, -1, 0) - l_ * .6, f_ + v(0, .25, 0), v(0, -1, 0) + l_ * .4, up, 10); B1 = bag(p, -90, .05 * np.sin(t * 4.4))
 face(p, t, [(1.55, .7, "¿Hija?")], worry=.75, brow=.3, jaw=.12)
 E.shot((-5.05, 1.42, .95), (-2.95, .92, 3.05), 50, {"arturo": (p, None), "isabella": (isa(t, 92, mix(many(v(-1.2, 1.6, 3.15), F), CA, ease(t, 0, 2.5)), start=3.), her_face(t, [], (.6,), fear=.25, doubt=.5 * ease(t, 1.6, 2.2)))}, {"Maletin": B1}, (), R0, to_aim=(-3.15, .95, 3.08), to_fov=47, leo=[LEO, 80])
-E.say(1.5, 3.1, "Arturo: ¿Hija?"); E.cue(0, "hush", E.d["length"] + 3)
+E.say(1.5, 3.0, "Arturo: ¿Hija?"); E.cue(0, "hush", E.d["length"] + 3)
 for k in range(4): E.cue(.25 + k * .72, "step_concrete", -13 + k * .8, [-1.0 - k * .5, 0, 3.15], .94)
 
 # 2. Se da cuenta: niega con la cabeza y baja la mano.

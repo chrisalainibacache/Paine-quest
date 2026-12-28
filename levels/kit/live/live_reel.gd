@@ -106,6 +106,8 @@ func _cue_call(cue: Array) -> void:
     match cue[1]:
         "hush":
             AudioDirector.hush(float(cue[2]))
+        "dead_silence":
+            AudioDirector.dead_silence(float(cue[2]))
         "jolt":
             jolt(float(cue[2]))
             Sfx.vibrate(int(float(cue[2]) * 220.0))
