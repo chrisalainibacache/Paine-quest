@@ -14,6 +14,9 @@ walls(k, X0, X1, Z0, Z1, north="old_bricks_wall", south="concrete_wall", skip=("
 # Túnel de regreso a la estación (oeste): portal de ladrillo y tubo con la vía.
 from tunnels import carve
 carve(k.block, k.prop, -1, X0, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="WestTunnel")
+# Los rieles de ese túnel, de perfil entero: en «El que venía detrás» se ven de cerca y se anda entre ellos.
+k.s.node("WestTunnelRails", "Node3D", "Ground", position=v3((-14.95, 0.0, 0.0)), script=k.s.res("res://levels/kit/rail_bar.gd", "Script"),
+         length="12.1", bed="0.45", sleeper_material=k.s.res(M("wood"), "Material"))
 # Baranda al pie del muro sur, interrumpida en la puerta de servicio (un paso libre, sin rejas).
 # Túnel de la vía principal (este): sigue hacia el norte; adentro todavía arde el resto del tren (resplandor rojo).
 carve(k.block, k.prop, +1, X1, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")
@@ -26,17 +29,14 @@ k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0
 k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),
          light_color=col((1.0, 0.28, 0.1)), light_energy="1.5", omni_range="7.0")
 k.prop("TunnelFlames", glow, "fire", (X1 + 1.7, 0, 0.0))   # delante del vagón pintado en el fondo: más adentro se veía flotando sobre él
-# Túnel por el que vinieron (oeste): se vino abajo detrás de ellas. La boca queda libre (por ahí pasaron) y el
-# derrumbe llena el tubo un metro adentro, hasta la bóveda; la pared invisible de la boca es la del derrumbe.
+# Túnel por el que vinieron (oeste): queda abierto y a oscuras. La pared invisible de la boca es que Isabella no vuelve (TunnelNoReturn).
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))
 k.s.node("Shape", "CollisionShape3D", "TunnelMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
-
-
-# Los pedazos cayeron con la física del motor (tools/cinematics/escombros.py y escombros_cae.gd): la escena «El que venía detrás» los muestra
-# cayendo y aquí quedan como terminaron. Antes eran losas planas y parecía caricatura (dev-49).
-k.s.node("WestCollapse", "Node3D", "Interactables", script=k.s.res("res://levels/kit/rubble.gd", "Script"), data=k.s.res("res://data/rubble/tunel_norte.res", "Resource"))
-k.s.node("Tierra", "MeshInstance3D", "Interactables/WestCollapse", mesh=k.s.res("res://data/rubble/tierra.res", "ArrayMesh"), material_override=k.s.res(M("dirt"), "Material"))
-# La llegada: el pasajero herido que la alcanza, Skull que se lo quita y el túnel que cae. Una partida que ya pasó por aquí no la ve al volver.
+k.s.node("TunnelNoReturn", "Node3D", "Interactables", script=k.s.res("res://levels/kit/turn_back.gd", "Script"),
+         lines='PackedStringArray("Isabella: «No debo volver por ahí.»", "Isabella: «La criatura ya viene. Debo irme.»")',
+         area="PackedFloat32Array(-9.5, -2.2, -7.95, 2.2)", away=v3((1, 0, 0)), looks_at=v3((-13.0, 1.7, 0.0)),
+         sounds='PackedStringArray("creature_breath", "chain_drag")')
+# La llegada: el pasajero herido que la alcanza y Skull que lo atraviesa. Una partida que ya pasó por aquí no la ve al volver.
 k.live_cue("SceneVeniaDetras", "venia_detras", on_arrival=True, needs_calm=False, forbid=["intro:res://levels/tracks/track_north.tscn"])
 mouth_debris(k, X1, 0.0, -1, "EastMouth", solid=True)   # L4: algo visible explica el bloqueo
 # Puerta de servicio de la trinchera (muro sur): el personal la usaba para rodear el desvío. Es el paso que sigue.
@@ -91,8 +91,8 @@ k.decal("Pool", "blood_pool", (4.0, 0.03, 1.2), 1.6, "up")
 k.decal("Footprints", "blood_footprints", (-3.0, 0.03, 1.4), (2.0, 1.0), "up", rot=0.1)
 # Interactuables.
 k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north", prompt="SEGUIR", reach=1.5)
-k.examine("Tunnel", (-8.3, 0, 0.0), ["Se vino abajo apenas salimos. Él quedó al otro lado.", "Don Raúl también. Con la puerta cerrada, espero."], reach=1.4,
-          known_flag="talked:raul", unknown_lines=["Se vino abajo apenas salimos.", "Le dije que faltaba poco."])
+k.examine("Tunnel", (-8.3, 0, 0.0), ["Adentro no se ve nada. Él se quedó ahí.", "Don Raúl también quedó atrás. Con la puerta cerrada, espero."], reach=1.4,
+          known_flag="talked:raul", unknown_lines=["Adentro no se ve nada. Él se quedó ahí.", "Le dije que faltaba poco."])
 k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana."], reach=1.4)
 k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie vino a cambiarla.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
 k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=1.6, kind="ticket")

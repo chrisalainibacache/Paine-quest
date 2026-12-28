@@ -110,8 +110,9 @@ func _check(scene: String, file: String, clip: Animation, body: String) -> void:
             measured["torsion " + side] = _twist((turn.call(c["LowerArm"]) as Basis).inverse() * hand, rest_a)
             measured["codo " + side] = rad_to_deg(acos(clampf(a.dot(u), -1.0, 1.0)))
             measured["hombro " + side] = rad_to_deg(asin(clampf(-u.dot(chest * Vector3.BACK), -1.0, 1.0)))   # BACK es +Z: hacia donde miran los modelos
-            if (hips * Vector3.UP).y > 0.85:
-                measured["pie " + side] = _yaw(turn.call(c["Foot"]), hips)
+            var foot: Basis = turn.call(c["Foot"])
+            if (hips * Vector3.UP).y > 0.85 and (foot * Vector3.UP).y > 0.6:   # con la planta hacia atrás (corriendo, de rodillas) no hay rumbo que medir
+                measured["pie " + side] = _yaw(foot, hips)
         measured["tronco -"] = _twist(hips.inverse() * chest, Vector3.UP)
         measured["cabeza -"] = _twist(chest.inverse() * (turn.call(bones["head"]) as Basis), Vector3.UP)
         for key: String in measured:

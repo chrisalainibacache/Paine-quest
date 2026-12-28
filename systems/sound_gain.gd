@@ -12,6 +12,8 @@ const SFX := {
     "bite_3": -2.7,
     "breath_low_1": 2.6,
     "brick_thud_1": 0.9,
+    "chain_drag_1": 0.5,
+    "chain_drag_2": 4.8,
     "chase_1": -2.4,
     "chase_2": 0.2,
     "chase_3": 0.5,

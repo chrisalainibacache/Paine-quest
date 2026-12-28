@@ -85,7 +85,7 @@ E.say(18.55, 20.95, "Isabella: «Yo busco a mi hermana. La sacaron de Alameda.»
 t = E.time(21.0, 25.0); F = len(t); q = ease(t, .25, .45); b = ease(t, .9, 1.6); r2 = ease(t, 2.35, 2.75); mi = mix(mix(many(CI, F), many(piso, F), b), many(CI, F), r2); p = sal(t, mix(many(CI, F), mi, .7 * np.ones(F)), [(1.55, .75, "Alameda…"), (2.55, .95, "Sí. Vamos a ver.")], 13. - 5 * q, eyes=mi, start=15., seed=21, worry=.75 * q * (1 - .5 * r2), brow=.35 * q * (1 - b), lids=.05 + .2 * b * (1 - r2), jaw=.05 * q)
 descansa(p, "L"); descansa(p, "R", 1. - ease(t, .75, 1.7) * .999); w = ease(t, .75, 1.75); pecho = p.P[:, A.spine] + fS * .165 + lS * .085 + UP * .020; hand(p, A, "R", pecho - lS * .085 + fS * .010 - UP * .03, -lS * .9 + v(0, -.8, 0) + fS * .4, w); palm(p, A, "R", unit(lS * .90 + UP * .42), unit(-fS - UP * .05), w); curl(p, A, "R", 10, 8, w, spread=.5)
 E.shot((-.22, 1.30, 1.78), (.74, 1.16, 2.80), 36, {"salinas": (p, None)}, {"Termo": still(MESA, F), "Taza": still(MESA - UP * 6, F)}, (), R0, [LV, light((-.35, 1.22, 1.75), CAL, 1.15, 2.8, solo=True)], to_fov=30)
-E.say(22.4, 24.9, "Salinas: Alameda… Sí. Vamos a ver.")
+E.say(22.4, 25.7, "Salinas: Alameda… Sí. Vamos a ver.")
 
 # 8. Leo no se le acerca.
 t = E.time(25.0, 27.0); F = len(t); p = sal(t, CI, start=20., seed=30, lids=.1); descansa(p, "L"); descansa(p, "R"); e = isa(t, CS, start=20.); T1 = still(v(.06, .456, 2.98), F)

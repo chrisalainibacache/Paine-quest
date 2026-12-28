@@ -127,6 +127,7 @@ func _run() -> void:
     await _chapter_two()
     await _barred_storeroom()
     await _cinematic()
+    await _no_return()
     await _footsteps()
     await _ignacia()
     _finish()
@@ -1208,13 +1209,12 @@ func _chapter_two() -> void:
             "CONTINUAR lleva al puente del Maipo (capítulo 3)")
 
 
-## T9: al llegar a la vía norte corre «El que venía detrás», una sola vez, y después se sigue jugando con el túnel ya caído.
+## T9: al llegar a la vía norte corre «El que venía detrás», una sola vez, y después se sigue jugando.
 func _cinematic() -> void:
     var loader := current_scene.get_node("SceneLoader") as SceneLoader
     GameState.flags.erase("intro:" + TRACK_NORTH)
     loader._place_room(TRACK_NORTH, "start", false)
     var cue := loader.room.get_node("Interactables/SceneVeniaDetras") as LiveCue
-    var collapse := loader.room.get_node("Interactables/WestCollapse")
     _check(cue.on_arrival and not cue.was_seen(), "T9: la vía norte tiene su escena de llegada")
     # Un infectado pegado a Isabella al empezar la escena no debe quitarle vida.
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
@@ -1229,7 +1229,7 @@ func _cinematic() -> void:
     loader.call_deferred("_play_cinematic")
     await _frames(2)
     var zombie_pos := zombie.global_position
-    _check(cue.is_running() and not collapse.visible, "T9: SceneLoader la corre, y el túnel todavía está entero")
+    _check(cue.is_running(), "T9: SceneLoader la corre")
     await get_root().get_tree().create_timer(3.0).timeout
     _check(loader.player.health == health_before, "cinemática: el infectado pegado no le quita vida en 3 s (%d -> %d)" % [health_before, loader.player.health])
     _check(zombie.global_position.is_equal_approx(zombie_pos), "cinemática: los infectados quedan congelados")
@@ -1239,7 +1239,7 @@ func _cinematic() -> void:
     _check(zombie.process_mode != Node.PROCESS_MODE_DISABLED and not loader.player.cinematic_immune,
         "cinemática: al terminar vuelven los infectados y el daño")
     zombie.queue_free()
-    _check(cue.was_seen() and collapse.visible, "T9: al terminar queda vista y el túnel, caído")
+    _check(cue.was_seen(), "T9: al terminar queda vista")
     _check(not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible,
         "T9: al terminar vuelven los controles y los personajes (bloqueado=%s, modelo=%s, leo=%s)"
         % [loader.player.controls_locked, loader.player.model.visible, loader.leo.visible])
@@ -1276,6 +1276,40 @@ func _cinematic() -> void:
     _check(not cue.is_due(), "T9: una partida que ya conocía la vía norte no la ve al volver")
     SceneLoader.cinematics_enabled = false
     LiveCue.enabled = live_was
+
+
+## El túnel queda abierto: si Isabella intenta volver, se queda parada en la boca, dice por qué no y mira hacia afuera. Cada vez que lo intenta.
+func _no_return() -> void:
+    var loader := current_scene.get_node("SceneLoader") as SceneLoader
+    var player := loader.player
+    var turn_back := loader.room.get_node_or_null("Interactables/TunnelNoReturn")
+    _check(turn_back != null, "túnel: la boca tiene su «no debo volver»")
+    if turn_back == null:
+        return
+    await _until_free(loader)
+    for attempt in 2:
+        var breaths := Sfx.play_count("creature_breath")
+        player.global_position = Vector3(-6.6, 0.05, 0.0)
+        await _frames(6)
+        _check(not Dialogue.is_open() and not player.controls_locked, "túnel: fuera de la boca no dice nada (intento %d)" % (attempt + 1))
+        for i in 180:
+            var to_mouth := Vector2(Vector3.LEFT.dot(player._reference.x), Vector3.LEFT.dot(player._reference.z))
+            Input.action_press(&"move_right" if to_mouth.x > 0.0 else &"move_left", absf(to_mouth.x))
+            Input.action_press(&"move_back" if to_mouth.y > 0.0 else &"move_forward", absf(to_mouth.y))
+            await _frames(1)
+            if Dialogue.is_open():
+                break
+        for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
+            Input.action_release(action)
+        _check(Dialogue.is_open() and player.get_speed() < 0.1, "túnel: al intentar volver se queda parada y habla (abierto=%s, v=%.2f)" % [Dialogue.is_open(), player.get_speed()])
+        _check(player.global_position.x > -8.45, "túnel: se para sola antes de la boca (x=%.2f)" % player.global_position.x)
+        _check(Sfx.play_count("creature_breath") > breaths, "túnel: se oye a la criatura respirar adentro")
+        await _close_dialogues()
+        for i in 90:
+            await _frames(1)
+            if not player.controls_locked:
+                break
+        _check(not player.controls_locked and player.get_forward().x > 0.5, "túnel: vuelven los controles y queda mirando hacia afuera (%.2f)" % player.get_forward().x)
 
 
 ## Espera a que la escena termine de verdad (no un número fijo de cuadros: con la máquina cargada varía).

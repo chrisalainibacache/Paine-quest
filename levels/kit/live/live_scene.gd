@@ -122,6 +122,9 @@ func _process(delta: float) -> void:
 ## Pone la escena tal como va en el segundo `t`.
 func _show(t: float) -> void:
     cast.pose(t)
+    for line in lines:   # la boca de quien tiene voz grabada
+        if t >= float(line["at"]) and Voices.has(line["text"]):
+            Voices.move_mouth(line["text"], t - float(line["at"]), cast.skeletons_of(Dialogue.speaker_of(line["text"]).to_lower()))
     _stage(t)
     _show_line(t)
     var index := 0
@@ -189,6 +192,7 @@ func _on_touch(event: InputEvent) -> void:
     var pressed := event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed or event is InputEventMouseButton and (event as InputEventMouseButton).pressed
     if running and pressed and _line >= 0 and clock - float(lines[_line]["at"]) >= MIN_READ:
         clock = maxf(clock, float(lines[_line]["until"]))
+        Voices.stop()
 
 
 ## Remezón de cámara (0 a 1), para los golpes.
@@ -200,6 +204,7 @@ func stop(completed: bool) -> void:
     if not running:
         return
     running = false
+    Voices.stop()
     if completed:
         cast.pose(length)
         _stage(length)

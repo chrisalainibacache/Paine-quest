@@ -35,7 +35,7 @@ const RULES := [
     [["Ese hombre todavía respira", "Háblale. Y cuando se calle"], ["!flag:talked:fuentes"]],
     [["El sargento dejó su arma arriba"], ["!flag:found:mauser"]],
     [["Ahí adentro hay alguien vivo"], ["!flag:talked:raul"]],
-    [["Don Raúl también. Con la puerta cerrada"], ["flag:talked:raul"]],
+    [["Don Raúl también quedó atrás"], ["flag:talked:raul"]],
     # Lo que Isabella le contesta a la muchacha
     [["No he visto a nadie así"], ["!flag:met:arturo", "!flag:seen:arturo_dead"]],
     [["Se fue por la vía. Te anda buscando"], ["flag:met:arturo", "!flag:seen:arturo_dead"]],

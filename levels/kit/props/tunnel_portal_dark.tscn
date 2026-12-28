@@ -166,7 +166,7 @@ surface = ExtResource("3_concrete_wal")
 solid = false
 
 [node name="Sill" type="StaticBody3D" parent="."]
-position = Vector3(0.1, -0.1, 0)
+position = Vector3(0.1, -0.108, 0)
 script = ExtResource("1_kit_block")
 size = Vector3(0.5, 0.2, 4.4)
 surface = ExtResource("3_concrete_wal")

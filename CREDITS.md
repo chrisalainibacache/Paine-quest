@@ -30,6 +30,7 @@
 - **Skull**, el maquinista mutado: cuerpo base de **MakeHuman** (CC0), modelado y pintado con las imágenes de Chris; movimientos de la **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu, uso libre).
 - **Infectados:** levantarse, caer de espaldas, andar y cojear también son capturas de personas de la **CMU Graphics Lab Motion Capture Database** (140_08, 140_09, 90_18, 120_22, 137_16, 91_24, 139_19, 91_26 y 137_32).
 - **El pasajero herido del túnel** («Male_Adult_08»): **Microsoft Rocketbox**, licencia MIT, Copyright (c) 2020 Microsoft (ropa y manos manchadas por nosotros).
+- **La salida del túnel** («El que venía detrás»): Isabella gatea y se para (133_02) y cae de espaldas (90_18), y el pasajero cae de boca (90_16), con capturas de personas de la **CMU Graphics Lab Motion Capture Database**; el resto, de **Microsoft Rocketbox** (MIT).
 - **El miliciano del vagón** («Military_Male_03»): **Microsoft Rocketbox**, licencia MIT, Copyright (c) 2020 Microsoft (uniforme repintado por nosotros).
 - **Teniente Salinas** (modelo «Military_Male_05») y la captura de movimiento de sus escenas: **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft — https://github.com/microsoft/Microsoft-Rocketbox (uniforme repintado por nosotros).
@@ -84,6 +85,12 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   /metal-interactions · /monster-sound-effects-pack · /monster-sound-effects-2 · /silent-beast-growls4 · /heartbeat-sounds ·
   /zombies-sound-pack · /the-free-firearm-sound-library
 - Tema de persecución de Skull: **«Chase»** de **Adiutorium**, **CC0** — https://opengameart.org/content/chase-2
+- La cadena que Skull arrastra por los rieles (**CC0**, OpenGameArt, armada con `tools/audio/build_chain.py`): **Chain winch sounds** y
+  **31 pings and metal filing sounds** (bart) — https://opengameart.org/content/chain-winch-sounds · /31-pings-and-metal-filing-sounds
+
+## Voces
+Don Arturo, Paz, el Cabo Fuentes y el Teniente Salinas: voces de personas grabadas para este juego, entregadas por Chris. Se limpian y se emparejan con
+`tools/audio/build_voices.py`.
 
 ## Música (licencia CC BY 4.0: el crédito es obligatorio)
 Música de **Kevin MacLeod** (https://incompetech.com), licencia Creative Commons: Attribution 4.0

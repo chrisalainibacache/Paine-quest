@@ -38,13 +38,13 @@ sh = e.P[:, ELLA.arm["R"][0]]; back = ease(t, .75, 1.25)[:, None]; rest_ = ease(
 hand(e, ELLA, "R", (sh + fr * .40 + v(0, -.24, 0)) * (1 - back) + (sh + fr * .27 - lf * .03 + v(0, -.16 - .0, 0) + sway(t, .004, 71, 1.2)) * back - UP * .10 * rest_, -lf + v(0, -1, 0)); palm(e, ELLA, "R", (fr + v(0, -.15, 0) + lf * .15) * (1 - back) + (v(0, .95, 0) + fr * .40) * back, (v(0, -1, 0) + lf * .4) * (1 - back) + (fr * .9 - v(0, .35, 0)) * back); curl(e, ELLA, "R", 16 + 8 * noise(t, .7, 72), 8)
 p = fuentes(t, v(-2.2, 1.5, 1.2), lines=[(.7, 3.1, "No me toque, señorita. Me mordieron en el andén.")], w=.8 * ease(t, .1, .6), lids=.62 - .30 * ease(t, .1, .5))
 E.shot((.85, 1.62, -1.45), (-2.62, .74, -.12), 44, {"fuentes": p, "isabella": (e, her_face(t, [], (1.4, 3.6), fear=.15 + .55 * ease(t, .7, 1.0), doubt=.3 * ease(t, 2.4, 3.2)))}, ground(t), ["Charco"], R0, [FILL], to_cam=(.45, 1.58, -1.32), to_fov=42)
-E.say(.55, 4.1, "Fuentes: No me toque, señorita. Me mordieron en el andén.")
+E.say(.55, 4.92, "Fuentes: No me toque, señorita. Me mordieron en el andén.")
 E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "breath_low",  0, [-3.1, .8, -.9]); E.cue(2.6, "drip", -14, [-2.9, .1, -.7])
 
 # 2. Saca la mano: la mordida del cuello.
 t = E.time(4.5, 8.3); low = ease(t, .15, .95) * (1 - ease(t, 3.0, 3.75)); p = fuentes(t, v(-2.3, 1.15, .4), low=low, lines=[(.75, 2.6, "Ya ni me miran, ¿cachó? Saben que soy de ellos.")], lids=.25, w=.55, eyes=keys(t, [(0, v(-2.3, 1.2, .5)), (.5, v(-2.5, .6, -.3)), (1.2, v(-2.5, .6, -.3)), (1.7, v(-2.3, 1.2, .5)), (4, v(-2.3, 1.2, .5))]), seed=9)
 E.shot((-2.35, .88, -.02), (-3.08, .80, -.84), 34, {"fuentes": p}, None, ["Charco"], R0, [light((-2.2, 1.35, .3), CAL, 1.3, 3.5, solo=True)], to_cam=(-2.42, .88, -.10), to_fov=31)
-E.say(4.75, 8.15, "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.")
+E.say(4.95, 9.37, "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos.")
 E.cue(4.9, "breath_low", -1, [-3.1, .8, -.9], 1.08); E.cue(6.3, "groan_far", -17, [3.5, 1.2, 4.5]); E.cue(5.4, "drip", -12, [-2.9, .1, -.7])
 
 # 3. Ella se agacha para quedar a su altura.
@@ -57,13 +57,13 @@ def crouched(t, at, yaw, gaze, down, hands=True, w=.9, **k):
 t = E.time(8.3, 14.9); down = ease(t, -1.7, .6); hd = v(-2.42, .98, -.42); e = crouched(t, (-2.30, -.40), 238, HF + v(0, .02, 0), down, seed=11); e.turn(ELLA.head, qaxis((0, 1., 0), .20 * np.sin((t - 2.15) * 7.2) * ease(t, 2.1, 2.35) * (1 - ease(t, 2.95, 3.2))))   # dice que no con la cabeza
 p = fuentes(t, hd, lines=[(.95, 1.2, "¿La mandó mi teniente?"), (4.55, 1.7, "Mi sargento, Rojas, quedó en el tren volcado.")], seed=15, eyes=keys(t, [(0, hd), (4.2, hd), (4.6, v(-2.2, .5, -.2)), (6.2, v(-2.3, .7, -.3)), (6.7, v(-2.3, .7, -.3))]))
 E.shot((-3.02, 1.05, .98), (-2.62, .76, -.62), 45, {"fuentes": p, "isabella": (e, her_face(t, [(2.55, 1.35, "No. Busco a mi hermana.")], (.5, 2.3, 5.2), firm=.2 * (1 - ease(t, 2.4, 2.9)), cry=.1 + .4 * ease(t, 2.6, 3.2)))}, ground(t), ["Charco"], R0, [light((-2.5, 1.5, .8), CAL, 1.1, 4, solo=True)], to_cam=(-2.98, 1.02, .88), to_fov=43, pack=[.03, .06, 8])
-E.say(9.15, 10.85, "Fuentes: ¿La mandó mi teniente?"); E.say(10.95, 12.6, "Isabella: «No. Busco a mi hermana.»"); E.say(12.75, 14.85, "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.")
+E.say(9.4, 10.9, "Fuentes: ¿La mandó mi teniente?"); E.say(10.95, 12.42, "Isabella: «No. Busco a mi hermana.»"); E.say(12.45, 15.55, "Fuentes: Mi sargento, Rojas, quedó en el tren volcado.")
 E.cue(8.35, "cloth_move", -14, [-2.3, .5, -.4])
 
 # 4. Su cara: el recado.
 t = E.time(14.9, 18.8); p = fuentes(t, v(-2.42, .98, -.42), lines=[(.2, 1.65, "Si lo ve, dígale que llegué a Paine."), (2.75, .8, "Que cumplí.")], lids=.30 + .3 * ease(t, 1.9, 2.1) * (1 - ease(t, 2.5, 2.7)), pain=.45 + .5 * ease(t, 1.8, 2.0) * (1 - ease(t, 2.4, 2.8)), w=.75, seed=21, eyes=keys(t, [(0, v(-2.42, 1.0, -.42)), (1.8, v(-2.42, 1.0, -.42)), (2.05, v(-2.6, .55, -.45)), (2.5, v(-2.6, .55, -.45)), (2.7, v(-2.42, 1.0, -.42)), (4.2, v(-2.42, 1.0, -.42))]))
 E.shot((-2.44, .92, -.12), (-3.10, .84, -.87), 29, {"fuentes": p}, None, ["Charco"], R0, [light((-2.2, 1.35, .3), CAL, 1.25, 3.5, solo=True)], to_fov=26)
-E.say(15, 18.7, "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.")
+E.say(15.6, 19.1, "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí.")
 
 # 5. Ella le promete; él le pasa la escopeta, con la culata hacia ella.
 t = E.time(18.8, 25); F = len(t); D = unit(v(-.66, .16, -.72)); O = keys(t, [(0, v(-2.74, .40, -.80)), (1.7, v(-2.74, .40, -.80)), (3.0, v(-2.52, .60, -.60)), (3.9, v(-2.52, .60, -.60)), (5.2, v(-2.40, .66, -.52)), (7, v(-2.40, .66, -.52))]) + sway(t, .003, 30, .9)
@@ -75,7 +75,7 @@ take = ease(t, 2.5, 3.5); takeL = ease(t, 3.3, 4.2); ey = mix(many(HF, F), O + D
 hold(e, ELLA, "R", O - D * .085 + v(0, -.012, 0), D * .55 + v(0, -.75, 0) - S1 * .25, -S1 + v(0, .15, 0), v(.6, -.6, -.6), take, 58)   # la garganta de la culata
 hold(e, ELLA, "L", O + D * .17 + v(0, -.012, 0), S1 * .9 + D * .30, v(0, 1, 0) + S1 * .15, v(.2, -1, .9), takeL, 50, .022)
 E.shot((-3.05, 1.10, .80), (-2.60, .76, -.62), 47, {"fuentes": p, "cerca": (e, her_face(t, [(.3, 1.1, "Se lo digo, cabo.")], (1.8, 4.7), cry=.5 - .2 * ease(t, 1.9, 2.6), fear=.15 + .3 * ease(t, 4.2, 4.8)))}, {"Escopeta": gun(O, D, F)}, ["Charco"], R0, [light((-2.5, 1.5, .7), CAL, 1.1, 4, solo=True)], to_cam=(-3.00, 1.06, .70), to_fov=44, pack=[.05, .06, 9])
-E.say(18.95, 20.55, "Isabella: «Se lo digo, cabo.»"); E.say(20.7, 24.7, "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
+E.say(19.1, 20.6, "Isabella: «Se lo digo, cabo.»"); E.say(20.7, 26.15, "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro.")
 E.cue(20.55, "weapon_equip", -13, [-2.6, .5, -.7], .85); E.cue(23.3, "weapon_equip", -9, [-2.4, .7, -.5])
 
 # 6. Deja de respirar.

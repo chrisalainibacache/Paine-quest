@@ -1,6 +1,6 @@
 extends Node3D
 ## Skull dentro de una escena en vivo. Usa sus propios movimientos (quieto, caminar, correr, golpe…) y no se hornea como las personas.
-## Cada plano trae: clip, desde, lazo, vel; `ruta` [[segundo, x, y, z, mira]…]; `giros` {hueso: [[segundo, x, y, z]…]} en grados y en los
+## Cada plano trae: clip, desde, lazo, vel (o `reloj` [[segundo, segundo del movimiento]…], para acelerarlo o sostenerlo); `ruta` [[segundo, x, y, z, mira]…]; `giros` {hueso: [[segundo, x, y, z]…]} en grados y en los
 ## ejes del cuerpo (x: su izquierda, y: arriba, z: adelante), encima del movimiento; `brasa` [[segundo, fuerza]…].
 
 const LIGHT_AT := Vector3(0.039, 1.60, 0.74)   # delante del vientre, en el modelo en reposo
@@ -44,7 +44,7 @@ func pose(spec: Dictionary, t: float) -> void:
     position = Vector3(way[0], way[1], way[2])
     rotation = Vector3(0.0, deg_to_rad(way[3]), 0.0)
     var clip: String = spec["clip"]
-    var at := float(spec.get("desde", 0.0)) + t * float(spec.get("vel", 1.0))
+    var at := _mix(spec["reloj"], t)[0] if spec.has("reloj") else float(spec.get("desde", 0.0)) + t * float(spec.get("vel", 1.0))
     var length := _player.get_animation(clip).length
     _player.play(clip)
     _player.seek(fmod(at, length) if spec.get("lazo", true) else clampf(at, 0.0, length - 0.001), true)

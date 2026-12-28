@@ -161,6 +161,10 @@ func soak(level: float, center: Vector3, upright_at := -1.0) -> void:
             mesh.material_overlay = _soak if level > 0.0 else null
 
 
+func skeletons_of(who: String) -> Array:
+    return [_skeletons[&"salinas"], _skeletons[&"torso"]] if who == "salinas" else []
+
+
 func head_of(who: StringName) -> Vector3:
     var skeleton := _skeletons[who]
     return to_local(skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(HEADS[who])).origin)

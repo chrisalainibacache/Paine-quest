@@ -115,6 +115,7 @@ func show_line(line: String) -> void:
     _text.text = body
     _text.visible = true
     _last_height = -1.0   # recalcula la disposición
+    Voices.speak(line)
 
 
 func clear_line() -> void:

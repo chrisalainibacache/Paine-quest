@@ -71,7 +71,7 @@ E.say(8.8, 10.6, "Paz: ¿Viste un vagón cerrado?"); E.say(10.75, 12.0, "Isabell
 t = E.time(13.7 - .1, 18.5); turn = ease(t, 3.5, 4.4); gz = mix(many(v(1.30, 1.55, -3.3), len(t)), many(v(1.75, 1.55, -3.9), len(t)), turn); f4 = ease(t, 3.25, 3.65); tq = np.minimum(t, 3.45) + .02 * np.maximum(t - 3.45, 0)   # al oírlo deja de respirar: el cuerpo se detiene
 e = act(ELLA, tq, [("f_idle_nervous_01", 16., .8 * 1., None, True)], AT, 222); look(e, ELLA, gz, None, .9, jitter=.004); e.t = t; c, U, N = to_ear(e, "L", fuera=.012)
 E.shot((1.50, 1.60, -3.06), (2.10, 1.53, -2.63), 34, {"cerca": (e, her_face(t, [(1.75, .55, "Nadie.")], (.9,), firm=.65 * ease(t, .9, 1.4) * (1 - f4), fear=f4, gasp=.16 * f4))}, {"Telefono": pose_of(c, U, N), **manilla(t, 0)}, ["Placa"], .5, LC, to_fov=30.5, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
-E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 18.45, "Paz: Isa. Alguien está respirando.")
+E.say(13.75, 15.2, "Paz: ¿Quién está contigo?"); E.say(15.3, 16.7, "Isabella: «Nadie.»"); E.say(16.8, 19.1, "Paz: Isa. Alguien está respirando.")
 E.cue(14.2, "breath_low", -5, [4.2, 1.5, -.6], .82); E.cue(16.75, "breath_low", 1, [4.2, 1.5, -.6], .80)
 
 # (Aquí se tapaba la boca, 2,9 s. Recortado el 26-12: de tan cerca, los dedos se veían larguísimos.)

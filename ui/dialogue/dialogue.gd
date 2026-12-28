@@ -138,6 +138,7 @@ func _say(lines: Variant) -> void:
     for line: String in lines:
         _show_text(line)
         await _advanced
+    Voices.stop()
     box.visible = false
     _end()
 
@@ -367,6 +368,8 @@ static func speaker_of(line: String) -> String:
 func _show_text(line: String) -> void:
     var text_color := TEXT_COLOR
     speaker.visible = false
+    Voices.stop()
+    Voices.speak(line)
     var who := speaker_of(line)
     if not who.is_empty():
         var color: Color = SPEAKERS[who]

@@ -5,6 +5,7 @@ extends Node3D
 
 const PROP := preload("res://levels/kit/live/live_prop.gd")
 const BEAST := preload("res://levels/kit/live/live_beast.gd")
+const WOUND := preload("res://shaders/blood_spot.gdshader")
 const HANDS := "res://assets/characters/%s/manos/"
 const HEADS := ["Bip01 Head", "Head"]
 const SCENE_LAYER := 2   # capa de dibujo 2: luces que solo tocan a los personajes
@@ -30,6 +31,7 @@ var _dimmed := {}     # luz de la sala -> energía propia
 var _unshaded := []   # luces de la sala que hacían sombra
 var _hidden: Array[Node3D] = []
 var _glints: Array[GeometryInstance3D] = []
+var _unseen := {}     # malla que en este plano solo hace sombra -> cómo la hacía
 
 
 func begin(player: Player, _acting: Dictionary) -> void:
@@ -248,6 +250,7 @@ func stage(shot: Dictionary) -> void:
         _object_player.pause()
     if _beast != null:
         _beast.visible = shot.has("bestia")
+    _only_shadow(shot.get("solo_sombra", []))
     if _infected != null:
         _infected.visible = shot.has("infected")
         if shot.has("infected"):
@@ -263,6 +266,18 @@ func stage(shot: Dictionary) -> void:
     _light_data = shot.get("lights", [])
     for spec: Dictionary in _light_data:
         _lights.append(_make_light(spec))
+
+
+## `solo_sombra`: ["Skull", persona…] no salen en cuadro, pero su sombra sí (en la pared).
+func _only_shadow(names: Array) -> void:
+    for mesh: MeshInstance3D in _unseen:
+        mesh.cast_shadow = _unseen[mesh]
+    _unseen.clear()
+    for id: String in names:
+        var body: Node3D = _beast if id == "Skull" else _people[id]["node"]
+        for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+            _unseen[mesh] = mesh.cast_shadow
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 func _make_light(spec: Dictionary) -> Light3D:
@@ -319,6 +334,8 @@ func pose(t: float) -> void:
         _infected_player.seek(fmod(at, length) if spec.get("loop", false) else minf(at, length - 0.01), true)
         if spec.has("brazos"):   # [segundo, segundo]: al caer, los brazos terminan apoyados en el suelo y no en el aire
             _rest_arms(smoothstep(float(spec["brazos"][0]), float(spec["brazos"][1]), since))
+    for who: String in _shot.get("herida", {}):
+        _bleed(who, _shot["herida"][who], t)
     for swap: Array in _shot.get("screens", []):   # [segundo, objeto, imagen]
         if t >= float(swap[0]):
             PROP.set_picture(_props[swap[1]], load(folder.path_join(swap[2])))
@@ -328,8 +345,6 @@ func pose(t: float) -> void:
             _lights[i].light_energy = _curve(spec["curva"], t)
     for id: String in _shot.get("polvo", {}):   # {objeto: segundo del golpe, contado desde el plano (puede ser negativo: ya venía)}
         _props[id].call("burst", t - float(_shot["polvo"][id]))
-    if data.has("derrumbe"):   # el derrumbe de la sala (rubble.gd): cae desde el segundo `cae` del plano (negativo = ya venía); sin `cae`, todavía no
-        _room.get_node(data["derrumbe"]).call("fall", t - float(_shot["cae"]) if _shot.has("cae") else -1.0)
     for fade: Array in _shot.get("fades", []):   # [objeto, [[segundo, opacidad]…]]
         PROP.set_opacity(_props[fade[0]], _curve(fade[1], t))
 
@@ -379,6 +394,12 @@ func _curve(points: Array, t: float) -> float:
     return value
 
 
+## Los cuerpos de quien habla que salen en el plano (de cerca, uno puede llevar otro nombre).
+func skeletons_of(who: String) -> Array:
+    var names := [who] + ({"salinas": ["escribe"]}.get(who, []) as Array)
+    return names.filter(func(id: String) -> bool: return (_shot.get("people", {}) as Dictionary).has(id)).map(func(id: String) -> Skeleton3D: return _people[id]["skeleton"])
+
+
 func head_of(who: StringName) -> Vector3:
     var skeleton: Skeleton3D = _people[String(who)]["skeleton"]
     for bone: String in HEADS:
@@ -387,11 +408,23 @@ func head_of(who: StringName) -> Vector3:
     return Vector3.ZERO
 
 
+## Sangre que se abre en la ropa: [hueso, punto de la herida con el cuerpo en reposo, [[segundo, radio]…]].
+func _bleed(who: String, wound: Array, t: float) -> void:
+    var skeleton: Skeleton3D = _people[who]["skeleton"]
+    var bone := skeleton.find_bone(wound[0])
+    var at := skeleton.global_transform * skeleton.get_bone_global_pose(bone) * skeleton.get_bone_global_rest(bone).affine_inverse() * PROP.vector(wound[1])
+    for mesh: MeshInstance3D in (_people[who]["node"] as Node3D).find_children("*", "MeshInstance3D", true, false):
+        if mesh.material_overlay == null:
+            var blood := ShaderMaterial.new()
+            blood.shader = WOUND
+            mesh.material_overlay = blood
+        (mesh.material_overlay as ShaderMaterial).set_shader_parameter("wound", at)
+        (mesh.material_overlay as ShaderMaterial).set_shader_parameter("radius", _curve(wound[2], t))
+
+
 ## Devuelve la sala como estaba y suelta todo lo de la escena.
 func end() -> void:
     _unshade(false)
-    if data.has("derrumbe"):
-        _room.get_node(data["derrumbe"]).call("fall", INF)
     for light in _dimmed:
         if is_instance_valid(light):
             light.light_energy = _dimmed[light][0]
