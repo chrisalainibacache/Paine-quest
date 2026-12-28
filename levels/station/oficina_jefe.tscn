@@ -834,7 +834,7 @@ id = "hernan"
 kind = "prisoner"
 entry_path = PackedVector3Array(4.5, 0.05, -0.4, 3.2, 0.05, 0.8, 0.6, 0.05, 2.1, -1.4, 0.05, 1.95)
 isabella_mark = Vector3(-2.9, 0.05, 3)
-lines = PackedStringArray("Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.", "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»", "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.")
+lines = PackedStringArray("Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.", "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»", "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.", "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama.")
 seconds = PackedFloat32Array(1.1, 1.9, 2, 1.1, 1.8, 0.6)
 door_pos = Vector3(4.85, 1, 0)
 actor_cues = PackedStringArray("hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "look=player", "hand_chest@1;look=player", "look_back@1")

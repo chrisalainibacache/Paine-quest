@@ -59,6 +59,7 @@ E.shot(o, o - N0[0], 33, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N)},
 t = E.time(3.6, 7.2); F = len(t); lejos = v(-10.1, 1.6, -3.); g = ease(t, 1.9, 2.6); g2 = ease(t, 1.55, 1.8); e = isa(t, 216, mix(many(lejos, F), many(v(-10.4, 1.05, .3), F), g), mix(many(lejos, F), many(NIDO, F), g2), max_head=.9, start=3.); c, U, N = to_ear(e, "L", fuera=.012)
 E.shot((-10.05, 1.47, -.12), (-9.05, 1.49, 1.06), 40, {"cerca": (e, her_face(t, [(.35, .9, "A ver si suena.")], (1.4, 2.9), fear=.55 * g2, doubt=.3 * (1 - g2)))}, {"Telefono": pose_of(c, U, N)}, (), .9, [LUN, light((-9.9, 1.9, -.3), CAL, .7, 2.6, solo=True)], to_fov=36, screens=OI, tiene={"Telefono": ("cerca", "L")}, pegado=[("cerca", "L")], toca={("cerca", "L"): oreja(e)})
 E.say(3.9, 5.5, "Isabella: «A ver si suena.»")
+E.say(7.5, 10.1, "Isabella: «El teléfono de Hernán. Se lo dejó a ella.»")   # no es el número de la señora (dev-49)
 
 # 3. Por sobre su hombro: el abrigo rojo y la luz que late adentro del bolsillo.
 t = E.time(7.2, 10.2); F = len(t); d = cara(cuerpos(t), t); e = isa(t, -128, NIDO, start=4.); hand(e, ELLA, "R", v(IS[0] - .16, 1.14, IS[1] - .30), v(.5, -1, .5)); c, U, N = in_hand(e, v(IS[0] - .22, 1.18, IS[1] - .26), unit(v(.45, .9, .55)))

@@ -117,9 +117,9 @@ func _finish_lista() -> void:
     _check(int(_flow.get("step")) == 2 and not _player.controls_locked and _player.model.visible, "termina «La lista» y vuelve el control")
     _check(bool(_flow.get_node("TakeSheet").call("can_interact")), "se puede TOMAR LA HOJA")
     _check(not (_flow.get_node("Cast/Isabella") as Node3D).visible, "no quedan dos Isabellas")
-    _flow.set("_wait", 7.9)
-    await _seconds(0.4)
-    _check(int(_flow.get("step")) == 3, "si nadie toma la hoja, la historia sigue sola")
+    _player.interaction.use(_flow.get_node("TakeSheet"))   # con el botón, como en el teléfono: la acción tiene los controles tomados cuando parte la escena (dev-49)
+    await _seconds(0.3)
+    _check(int(_flow.get("step")) == 3 and _player.controls_locked, "al TOMAR LA HOJA sigue «El tope»")
 
 
 func _finish_tope() -> void:
@@ -143,6 +143,11 @@ func _abort() -> void:
     await _load_room()
     _flow.call("start_lista", _player)
     await _seconds(0.3)
+    _flow.get_node("Lista").set("clock", 23.4)
+    await _seconds(0.7)
+    _flow.set("_wait", 7.9)
+    await _seconds(0.4)
+    _check(int(_flow.get("step")) == 3, "si nadie toma la hoja, la historia sigue sola")
     SceneLoader.go_to(GALPON, "from_shed")
     await _seconds(1.4)
     var hud := get_first_node_in_group("hud") as CanvasLayer

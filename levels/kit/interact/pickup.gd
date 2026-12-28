@@ -40,7 +40,7 @@ func _ready() -> void:
         var model := item.model.instantiate() as Node3D
         model.rotation = model_rotation
         add_child(model)
-    _glint = _make_glint()
+    _glint = make_glint()
     add_child(_glint)
 
 
@@ -57,11 +57,15 @@ func let_loose() -> void:
 
 func _process(delta: float) -> void:
     _time += delta
-    # Destello breve cada pocos segundos (no un brillo fijo): se nota sin gritar «estoy aquí».
-    var phase := fmod(_time, FLASH_PERIOD)
-    var flash := sin(phase / FLASH_LENGTH * PI) if phase < FLASH_LENGTH else 0.0
-    _glint.visible = flash > 0.02
-    _glint.scale = Vector3.ONE * (0.35 + flash * 0.55)
+    flash(_glint, _time)
+
+
+## Destello breve cada pocos segundos (no un brillo fijo): se nota sin gritar «estoy aquí».
+static func flash(glint: MeshInstance3D, time: float) -> void:
+    var phase := fmod(time, FLASH_PERIOD)
+    var amount := sin(phase / FLASH_LENGTH * PI) if phase < FLASH_LENGTH else 0.0
+    glint.visible = amount > 0.02
+    glint.scale = Vector3.ONE * (0.35 + amount * 0.55)
 
 
 func interact(player: Player) -> void:
@@ -104,7 +108,8 @@ func _flag_key() -> String:
     return "left:" + GameState.node_key(self)
 
 
-func _make_glint() -> MeshInstance3D:
+## Destello de lo que se puede recoger (también lo usa container.gd).
+static func make_glint() -> MeshInstance3D:
     var quad := QuadMesh.new()
     quad.size = Vector2(0.34, 0.34)
     var gradient := Gradient.new()

@@ -109,7 +109,7 @@ k.encounter(
     door_pos=(4.85, 1.0, 0.0),
     lines=["Hernán: ¡No dispare! Estoy vivo.", "Hernán: Busco a mi señora. Abrigo rojo. Venía en el 6:30.",
            "Hernán: En Buin juntan a la gente en el andén. Ella no estaba.", "Isabella: «Yo no la he visto.»",
-           "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva."],   # por la vía habría pasado al lado de ella
+           "Hernán: Yo vine por el camino. Así que está en la vía.", "Hernán: Viva.", "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama."],   # por la vía habría pasado al lado de ella
     seconds=[1.1, 1.9, 2.0, 1.1, 1.8, 0.6],
     actor_cues=["hands_up;look=player", "show_object@1;look=player", "head_shake;fist@0;look_down", "look=player", "hand_chest@1;look=player",
                 "look_back@1"],

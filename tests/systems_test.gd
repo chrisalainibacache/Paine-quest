@@ -1257,7 +1257,37 @@ func _cinematic() -> void:
     await _frames(1)
     _check(get_root().get_tree().get_first_node_in_group("cinematics") == null,
         "T9: la cinemática no se reproduce una segunda vez")
+    # Al llegar, la sala no se puede ver antes que su cinemática: mostraba el túnel ya tapado (dev-49).
+    GameState.flags.erase(flag)
+    SceneLoader.go_to("res://levels/tracks/track_north.tscn", "start")
+    var peeked := false
+    var began := false
+    for i in 240:
+        await _frames(1)
+        var film := get_root().get_tree().get_first_node_in_group("cinematics") as Cinematic
+        if film != null:
+            began = true
+            await _frames(5)
+            _check(loader.fade.color.a < 0.01, "T9: el fundido no tapa la cinemática")
+            film.skip()
+            break
+        peeked = peeked or (loader.room != null and loader.room.scene_file_path.ends_with("track_north.tscn") and loader.fade.color.a < 0.99 and i > 40)
+    _check(began and not peeked, "T9: al llegar a la vía norte no se ve la sala antes de la cinemática (partió=%s, se vio=%s)" % [began, peeked])
+    for i in 240:
+        await _frames(1)
+        if get_root().get_tree().get_first_node_in_group("cinematics") == null and not loader.busy and loader.fade.color.a < 0.01:
+            break
+    await _until_free(loader)
+    _check(not loader.player.controls_locked and loader.fade.color.a < 0.01, "T9: después de la cinemática se ve la sala y vuelven los controles")
     SceneLoader.cinematics_enabled = false
+
+
+func _until_free(loader: SceneLoader) -> void:
+    for i in 240:
+        if not loader.busy and not loader.player.controls_locked:
+            return
+        await _frames(1)
+
 
 ## Pasos por piso: el metadato `surface` manda y, sin él, es concreto; el paso suena con el nombre del piso.
 func _footsteps() -> void:
@@ -1544,6 +1574,8 @@ func _p15_station_puzzles() -> void:
     var storeroom := (load("res://levels/station/storeroom.tscn") as PackedScene).instantiate()
     var drawer: Node = storeroom.get_node("Interactables/TableDrawer")
     _check(drawer.content_item_ids == PackedStringArray(["gate_key"]), "P15: el cajón de la bodega guarda la llave del portón")
+    _check(drawer.shows_at != Vector3.ZERO and drawer.position.distance_to(storeroom.get_node("Interactables/Diary").position * Vector3(1, 0, 1)) > 0.8,
+        "P15: la llave se ve en el cajón abierto y la agenda no la tapa (dev-49)")
     var fuentes: Node3D = storeroom.get_node("Enemies/Fuentes")
     var fuentes_talk: Node = fuentes.get_node("Survivor")
     _check(fuentes.start_state == "dying" and fuentes.corpse_pose == "sit_wall" and fuentes_talk.gives_item == "shotgun"
