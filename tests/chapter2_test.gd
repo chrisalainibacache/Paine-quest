@@ -48,11 +48,10 @@ func _no_puzzles() -> void:
     var north := _room("track_north")
     _check(north.get_node_or_null("Interactables/TunnelFire") != null and north.get_node("Interactables/TunnelFire").get_script() == null,
         "el fuego del túnel norte arde siempre")
-    var rumble: Node3D = north.get_node_or_null("Interactables/CollapseRumble")
-    _check(rumble != null and rumble.has_method("play") and rumble.position.x < -9.0,
-        "el derrumbe del túnel oeste retumba junto a su boca")
-    _check(not north.intro_lines.is_empty() and north.intro_lines[0] == "Detrás, el túnel se vino abajo.",
-        "la intro de la vía norte abre con el derrumbe")
+    var collapse := north.get_node_or_null("Interactables/WestCollapse")
+    var arrival := north.get_node_or_null("Interactables/SceneVeniaDetras") as LiveCue
+    _check(collapse != null and collapse.data != null and collapse.data.count() > 200 and collapse.has_node("Tierra"), "el túnel oeste quedó tapado por sus pedazos")
+    _check(arrival != null and arrival.on_arrival and arrival.id == "venia_detras", "el capítulo 2 abre con «El que venía detrás»")
     north.free()
     var shed := _room("galpon_carga")
     var stock: Interactable = shed.get_node("Interactables/CargoStock")

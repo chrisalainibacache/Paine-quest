@@ -579,8 +579,9 @@ func _physics_process(delta: float) -> void:
 
 ## Velocidad de persecución. Los rápidos alternan carreras cortas y pausas.
 func _chase_speed(delta: float) -> float:
-    if data.sprint_speed <= 0.0:
-        return data.walk_speed
+    if data.sprint_speed <= 0.0 or _hurt.limp:   # cojo ya no corre
+        _sprinting = false
+        return _walk_speed()
     _sprint_timer -= delta
     if _sprint_timer <= 0.0:
         _sprinting = not _sprinting
@@ -588,13 +589,23 @@ func _chase_speed(delta: float) -> float:
         _play_gait(0.35)   # se apura en la ráfaga, camina en la pausa
         if _sprinting:
             _play_chase_sound()
-    return data.sprint_speed if _sprinting else data.walk_speed
+    return data.sprint_speed if _sprinting else _walk_speed()
+
+
+## Paso de caminar. El que cojea va como mucho a la velocidad con que cojeó la persona capturada: antes todos iban a `walk_speed` y su
+## captura corría casi al doble, así que avanzaba igual que un sano (dev-49).
+func _walk_speed() -> float:
+    var speed := data.walk_speed
+    var clip: String = _gait.walk_clip(_clips)
+    if clip in GAIT.LIMPS:
+        speed = minf(speed, _clips.pace(clip) * _hip_height)
+    return speed * _hurt.pace_factor()
 
 
 ## Velocidad del clip `clip` para avanzar a `speed` m/s sin que patinen los pies.
 func _clip_speed(speed: float, clip: String) -> float:
     var pace: float = _clips.pace(clip) * _hip_height
-    return minf(speed / (pace if pace > 0.0 else WALK_ANIM_SPEED) * _hurt.clip_factor() * _gait.clip_scale, _clips.STEP_SCALE_MAX)
+    return minf(speed / (pace if pace > 0.0 else WALK_ANIM_SPEED) * _gait.clip_scale, _clips.STEP_SCALE_MAX)
 
 
 func _apply_clip_speed() -> void:
@@ -605,7 +616,7 @@ func _apply_clip_speed() -> void:
 
 ## ¿El paso actual es carrera (ráfaga de un rápido con su clip)?
 func _running() -> bool:
-    return _sprinting and data.sprint_speed > 0.0 and _clips.has_wanted("run")
+    return _sprinting and not _hurt.limp and data.sprint_speed > 0.0 and _clips.has_wanted("run")
 
 
 func _walk_clip() -> String:
@@ -613,7 +624,7 @@ func _walk_clip() -> String:
 
 
 func _gait_scale() -> float:
-    return _clip_speed(data.sprint_speed if _running() else data.walk_speed, _walk_clip())
+    return _clip_speed(data.sprint_speed if _running() else _walk_speed(), _walk_clip())
 
 
 ## Reproduce el clip de avance (carrera o caminar) a la velocidad que corresponde.

@@ -349,6 +349,7 @@ const SPEAKERS := {
     "Arturo": Color(0.93, 0.89, 0.74),   # crema
     "Hernán": Color(0.93, 0.89, 0.74),
     "Muchacha": Color(0.93, 0.89, 0.74),
+    "Pasajero": Color(0.93, 0.89, 0.74),
 }
 ## Hablantes que, además del nombre, tiñen el texto de la caja (como siempre hizo Leo).
 const TINTED_TEXT := ["Leo", "Rosa", "Paz"]

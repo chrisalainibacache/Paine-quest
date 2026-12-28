@@ -32,12 +32,16 @@ const HEARTBEAT_DUB := {"heartbeat_slow": 0.30, "heartbeat_fast": 0.19}
 ## Skull: cuando aparece, ruge o revienta algo, el teléfono vibra largo (ms), más que con el latido.
 const SKULL_RUMBLE := {"creature_door_smash": 450, "creature_roar_far": 600, "creature_scream_far": 350}
 
+## El celular de Isabella: lo que dura cada zumbido (ms), para que el teléfono de verdad vibre a la par del que se oye.
+const PHONE_RUMBLE := {"phone_buzz": 550, "phone_ring": 1300}
+
 const GAIN := preload("res://systems/sound_gain.gd")
 
 static var _instance: Sfx
 static var _play_counts: Dictionary = {}
 ## Pulsos de vibración pedidos por los latidos y por Skull (para las pruebas; en escritorio Godot no vibra).
 static var heartbeat_pulses := 0
+static var phone_pulses := 0   # zumbidos del celular de Isabella que hicieron vibrar el teléfono
 static var _vibrates_until := 0   # milisegundo en que termina la vibración en curso
 ## Bus con el eco de la sala actual (lo fija AudioDirector al cambiar de sala; ver room_acoustics.gd).
 static var _room_bus := "Sfx"
@@ -103,6 +107,9 @@ static func play(sound: String, at: Variant = null, volume_db: float = 0.0, pitc
     _play_counts[sound] = int(_play_counts.get(sound, 0)) + 1
     if SKULL_RUMBLE.has(sound):
         _pulse(int(SKULL_RUMBLE[sound]))
+    if PHONE_RUMBLE.has(sound):
+        phone_pulses += 1
+        vibrate(int(PHONE_RUMBLE[sound]), true)
     if _instance:
         _instance._play(sound, at, volume_db, pitch_jitter, pitch)
 

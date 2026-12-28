@@ -113,5 +113,11 @@
   {
     "objeto": "Debris",
     "razon": "PENDIENTE: los escombros de los fuegos no tienen choque; Isabella puede caer encima cuando Skull la bota."
+  },
+  {
+    "sala": "derailed_train",
+    "quien": "Interactables",
+    "objeto": "Ground/Ground",
+    "razon": "Contesta: la mano derecha de la señora de rojo queda debajo del cuerpo de Hernán y no se ve (escena aprobada)."
   }
 ]

@@ -189,7 +189,7 @@ add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERS
 _steps = roof_steps([(-4.2, H + 0.2, 3.0), (-2.6, H + 0.2, 1.7), (-1.0, H + 0.2, 0.4), (0.6, H + 0.2, -0.9), (2.2, H + 0.2, -2.2)], start=0.4, db=3.0, pitch=0.95)
 add_story_beat(s, 'StoryTecho', ["Lo del techo se detuvo. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»"], requires_flag='found:pistol', once_flag='beat:techo',
                sounds=dict(cues=_steps, tail=1.3, vibrate_ms=40))
-add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
+add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1', phone=True)
 add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Toca la máquina y elige GUARDAR. Así no perdemos nada.'], show_if='found:pistol')
 detail_adapter = SceneKitAdapter(s, block, prop)
 detail.dress(detail_adapter, -4.5, 4.5, -3.5, 3.5, H, theme="corridor", seed=506,

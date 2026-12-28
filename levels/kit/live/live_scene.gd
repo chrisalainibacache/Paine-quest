@@ -22,6 +22,8 @@ var length := 0.0
 ## {nombre del elenco: animación}
 var acting: Dictionary = {}
 
+## La corre SceneLoader al llegar a la sala, con la pantalla todavía en negro: el cambio de sala en curso no la corta.
+var on_arrival := false
 var cast: Node3D   # live_cast.gd
 var clock := -1.0
 var running := false
@@ -97,7 +99,7 @@ func _make_light() -> OmniLight3D:
 func _process(delta: float) -> void:
     if not running:
         return
-    if not is_instance_valid(_player) or not _player.is_alive() or SceneLoader.is_busy():
+    if not is_instance_valid(_player) or not _player.is_alive() or (SceneLoader.is_busy() and not on_arrival):
         stop(false)
         return
     _lock.reassert()

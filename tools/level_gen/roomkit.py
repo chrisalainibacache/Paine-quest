@@ -28,7 +28,7 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
 
 
 def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0),
-                   shout_only=False, sounds=None, also_requires=""):
+                   shout_only=False, sounds=None, also_requires="", phone=False):
     """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now.
     shout_only: subtítulos que no pausan. sounds: parámetros de add_sound_cues (lo que se oye antes de las líneas, o a la vez con shout_only)."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
@@ -40,6 +40,7 @@ def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag
     if once_flag: p["once_flag"] = '"%s"' % once_flag
     if play_now: p["play_now"] = "true"
     if shout_only: p["shout_only"] = "true"
+    if phone: p["phone"] = "true"   # llega un mensaje: zumba y vibra el teléfono
     s.node(name, "Node3D", ".", **p)
     if sounds: add_sound_cues(s, "Sounds", parent=name, **sounds)
 
@@ -143,13 +144,11 @@ def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, secon
 
 
 class Kit:
-    def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
+    def __init__(self, root_name, room_name, dark=False, intro=None, ambience=""):
         self.s = Scene()
         extra = {}
         if ambience:
             extra["ambience"] = '&"%s"' % ambience
-        if cinematic:
-            extra["cinematic"] = '"%s"' % cinematic
         if dark:
             extra["dark"] = "true"
         if intro:
@@ -579,7 +578,7 @@ class Kit:
         self.group("Interactables")
         add_encounter(self.s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra)
 
-    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True, reveals=(), hides=()):
+    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True, reveals=(), hides=(), on_arrival=False):
         """Escena hecha de planos que parte sola (levels/kit/live/live_cue.gd). `area`: (x0, z0, x1, z1) donde tiene que estar Isabella."""
         arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
         p = {"script": self.s.res("res://levels/kit/live/live_cue.gd", "Script"), "id": '"%s"' % cue_id}
@@ -591,6 +590,7 @@ class Kit:
         if sets: p["sets_flags"] = arr(sets)
         if delay != 0.6: p["delay"] = fmt(float(delay))
         if by_hand: p["by_hand"] = "true"
+        if on_arrival: p["on_arrival"] = "true"   # la corre SceneLoader al llegar, antes de mostrar la sala
         if not needs_calm: p["needs_calm"] = "false"
         for key, nodes in (("reveals", reveals), ("hides", hides)):   # rutas desde la sala
             if nodes: p[key] = "Array[NodePath]([%s])" % ", ".join('NodePath("../../%s")' % n for n in nodes)

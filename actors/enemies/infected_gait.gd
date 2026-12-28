@@ -35,6 +35,7 @@ const SWAY := 0.04   # balanceo lateral del cuerpo (m)
 const CLIP_VARIATION := 0.12   # ±12 % de velocidad de clip (Z3)
 ## Andares capturados de personas (tools/bake_infected_mocap.gd) y cuánto toca cada uno. Los dos últimos cojean: son también los de un herido.
 const WALKS: Array[String] = ["Walk_Zombie", "Walk_Drunk", "Walk_HurtLeg", "Walk_Wounded"]
+const LIMPS: Array[String] = ["Walk_HurtLeg", "Walk_Wounded"]
 const WALK_WEIGHTS: Array[float] = [0.35, 0.2, 0.25, 0.2]
 const WALK_FALLBACK := "Zombie_Walk_Fwd"
 ## Las capturas ya traen el cuerpo entero: el perfil solo le suma un poco de torso y de cabeza, y nada a brazos ni piernas.
@@ -283,8 +284,8 @@ func start_phase(anim: AnimationPlayer) -> void:
 ## Clip de caminar de este individuo; herido o con un tiro en la pierna, cojea de verdad.
 func walk_clip(clips: RefCounted) -> String:
     var wanted := walk
-    if _body._hurt.limp and not walk in WALKS.slice(2):
-        wanted = WALKS[2 if limp_side > 0.0 else 3]
+    if _body._hurt.limp and not walk in LIMPS:
+        wanted = LIMPS[0 if limp_side > 0.0 else 1]
     return wanted if clips.has_clip(wanted) else WALK_FALLBACK
 
 

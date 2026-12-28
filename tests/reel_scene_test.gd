@@ -4,7 +4,7 @@ extends "res://tests/test_case.gd"
 ## Uso: godot --headless --path . -s res://tests/reel_scene_test.gd
 
 const REEL := preload("res://levels/kit/live/live_reel.gd")
-const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan", "skull_tren", "contesta", "cafe", "borrese", "no_mires", "vagon"]
+const IDS := ["boleteria", "cumpli", "manos", "arturo", "muchacha", "hernan", "skull_tren", "contesta", "cafe", "borrese", "no_mires", "vagon", "venia_detras"]
 
 var _player: Player
 

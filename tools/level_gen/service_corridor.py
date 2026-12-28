@@ -47,7 +47,7 @@ k.block("BarricadeB", _bar, (5.40, 1.0, 0.0), (0.1, 0.16, 2.1), "planks", solid=
 k.pickup("LongGun", (5.3, 1.02, 0.0), "assault_rifle", rot=(0, 0, 0), sets_flag="seen:long_gun",
          held_by="station_latch_removed", loose_position=(3.62, 0.5, -0.62))
 # Sin la pistola la barra no se mueve: al otro lado está la bodega, y sin pasar por la boletería el capítulo se terminaba con las manos vacías.
-k.interact("FallenBar", "bar_latch", (5.0, 0, 0.0), prompt='"SACAR FUSIL"', lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
+k.interact("FallenBar", "bar_latch", (5.36, 0, 0.0), blocks="Vector3(0.4, 2.0, 2.0)", prompt='"SACAR FUSIL"', lock_id='"station_latch_removed"', reach=fmt(1.7), requires_flag='"found:pistol"',
            blocked_lines='PackedStringArray("El arma larga de don Héctor y dos tablas trancan la puerta. Al otro lado, algo arrastra los pies.", "Isabella: «No sé si está cargada. Y si la saco, eso sale.»", "Leo: Rosa dejó un arma en la boletería.")',
            holds='NodePath("../LongGun")', view_from="Vector3(3.5, 1.45, -0.35)",
            held_line='"El arma larga de don Héctor. Rosa la atravesó en la puerta."',
@@ -103,7 +103,7 @@ k.leo_hint('LeoBack', (4.8, 0, -0.3), ['Leo: Ya tienes la llave. Volvamos a la b
 detail.dress(k, -6.0, 6.0, -1.0, 1.0, H, theme="corridor", seed=505, windows=False, furniture=False, extinguisher=False)
 detail.against(k, "Extinguisher", "DetailProps", "extinguisher", "-z", 5.2, y=0.35, wainscot=0.05)
 k.door_frame("FrameMachines", 0.5, -1.0, "x", width=1.1, wall_side=1, panel="metal", group="Interactables")
-k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
-k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2')
+k.story_beat('StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1', phone=True)
+k.story_beat('StoryPaz2', ["Otro mensaje. Paz, 00:31. Llega a pedazos.", "Paz: «Nos sacan de Alameda en buses. No dicen adónde.»", "Paz: «NO vengas a Alameda. Prométemelo.»", "Paz: «te quiero hermanita»", "Le escribo: «Ya voy caminando, tonta.» No sale.", "Isabella: «No sé adónde te llevan. Igual voy.»"], requires_flag='beat:paz_1', requires_item='gate_key', once_flag='beat:paz_2', phone=True)
 k.save(REPO + "/levels/station/service_corridor.tscn")
 print("corridor ok")

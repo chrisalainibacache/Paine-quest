@@ -16,6 +16,8 @@ extends Node3D
 @export var lines: PackedStringArray = []
 ## Revisa las condiciones cada 0,25 s en vez de esperar a entrar a la sala.
 @export var play_now := false
+## Llega un mensaje: el celular zumba dos veces (y el teléfono del jugador vibra con él) antes de las líneas.
+@export var phone := false
 ## Líneas como gritos (Dialogue.shout): no pausan el juego ni quitan el control. Para sustos en plena acción.
 @export var shout_only := false
 
@@ -59,12 +61,22 @@ func play() -> void:
             cues.play()
         Dialogue.shout(Array(lines))
         return
+    if phone:
+        await _buzz()
     if cues != null:
         await cues.play()
         # Durante los sonidos Isabella se mueve: pudo abrir un mensaje o salir de la sala.
         while Dialogue.is_open() or SceneLoader.is_busy():
             await get_tree().process_frame
     await Dialogue.say(Array(lines))
+
+
+func _buzz() -> void:
+    Sfx.play("phone_buzz", null, -8.0, 0.0)
+    await get_tree().create_timer(0.75).timeout
+    while Dialogue.is_open() or SceneLoader.is_busy():
+        await get_tree().process_frame
+    Sfx.play("phone_buzz", null, -8.0, 0.0)   # el segundo zumbido suena con el mensaje ya abierto
 
 
 func _sound_cues() -> SoundCues:
