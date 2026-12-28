@@ -124,6 +124,7 @@ func _run() -> void:
     await _weapons(player)
     await _chapter_route(player)
     await _chapter_two()
+    await _barred_storeroom()
     await _cinematic()
     await _footsteps()
     await _ignacia()
@@ -1287,6 +1288,39 @@ func _until_free(loader: SceneLoader) -> void:
         if not loader.busy and not loader.player.controls_locked:
             return
         await _frames(1)
+
+
+## La puerta de la bodega, trancada con el fusil y dos tablas: antes ella atravesaba las tablas, la barra le quedaba a la espalda y el botón
+## ya no ofrecía el fusil (dev-49).
+func _barred_storeroom() -> void:
+    var loader := current_scene.get("loader") as SceneLoader
+    GameState.flags.erase("unlocked:station_latch_removed")
+    SceneLoader.go_to("res://levels/station/service_corridor.tscn", "from_platform")
+    await _frames(60)
+    await _until_free(loader)
+    for enemy in get_root().get_tree().get_nodes_in_group("enemies"):
+        enemy.queue_free()
+    var player := loader.player
+    for z: float in [-0.55, 0.0, 0.55]:
+        player.global_position = Vector3(4.6, 0.05, z)
+        for i in 90:
+            player.move_and_collide(Vector3(0.04, 0.0, 0.0))
+        _check(player.global_position.x < 5.1, "bodega trancada: las tablas la detienen (x=%.2f, z=%.2f)" % [player.global_position.x, z])
+        for yaw: float in [50.0, 90.0, 130.0]:
+            player.model.rotation.y = deg_to_rad(yaw)
+            await _frames(3)
+            var focus: Interactable = player.interaction.focus
+            _check(focus != null and focus.name == "FallenBar", "bodega trancada: desde z=%.2f mirando a %d° el botón saca el fusil (%s)" % [z, yaw, focus.name if focus else "nada"])
+    GameState.set_flag("found:pistol")
+    GameState.inventory.clear()
+    player.interaction.use(player.interaction.focus)
+    await _close_dialogues()
+    _check(GameState.inventory.has_id("assault_rifle") and GameState.has_flag("unlocked:station_latch_removed"), "bodega: al sacar la barra se lleva el fusil")
+    await _frames(40)
+    player.global_position = Vector3(4.0, 0.05, 0.0)
+    for i in 40:
+        player.move_and_collide(Vector3(0.04, 0.0, 0.0))
+    _check(player.global_position.x > 5.1, "bodega: sin las tablas se llega a la puerta (x=%.2f)" % player.global_position.x)
 
 
 ## Pasos por piso: el metadato `surface` manda y, sin él, es concreto; el paso suena con el nombre del piso.

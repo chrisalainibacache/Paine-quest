@@ -519,8 +519,9 @@ held_by = "station_latch_removed"
 loose_position = Vector3(3.62, 0.5, -0.62)
 
 [node name="FallenBar" type="Node3D" parent="Interactables"]
-position = Vector3(5, 0, 0)
+position = Vector3(5.36, 0, 0)
 script = ExtResource("19_bar_latch")
+blocks = Vector3(0.4, 2.0, 2.0)
 prompt = "SACAR FUSIL"
 lock_id = "station_latch_removed"
 reach = 1.7

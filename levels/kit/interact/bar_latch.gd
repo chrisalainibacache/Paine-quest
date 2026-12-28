@@ -10,12 +10,16 @@ extends Interactable
 @export var holds: NodePath
 ## Desde dónde se mira la barra al usarla (posición en la sala): Isabella y los demás salen del cuadro. Cero = sigue la cámara de la sala.
 @export var view_from: Vector3 = Vector3.ZERO
+## Tamaño del bulto que cierra el paso mientras la barra está puesta. Sin él ella atravesaba las tablas y, con la barra a la espalda, el
+## botón ya no la ofrecía. Cero = no cierra nada.
+@export var blocks: Vector3 = Vector3.ZERO
 ## Lo que se dice al retirarla. Si traía algo y cupo en la mochila: `held_line` mirándolo, lo recoge, y `took_line` en vez de `clear_line`.
 @export var clear_line: String = "Aparté la barra caída. El paso entre el pasillo y la bodega queda libre desde ambos lados."
 @export var held_line: String = ""
 @export var took_line: String = ""
 
 const VIEW_FOV := 50.0
+var _wall: StaticBody3D
 var _view: Camera3D
 var _room_camera: Camera3D
 var _out_of_frame: Array[Node3D] = []
@@ -30,10 +34,24 @@ func _ready() -> void:
     super()
     if not holds.is_empty() and _held() == null:   # ya se la llevó en otra partida
         prompt = "RETIRAR BARRA"
+    if blocks != Vector3.ZERO and can_interact():
+        _wall = StaticBody3D.new()
+        var shape := CollisionShape3D.new()
+        shape.shape = BoxShape3D.new()
+        (shape.shape as BoxShape3D).size = blocks
+        shape.position.y = blocks.y * 0.5
+        _wall.add_child(shape)
+        add_child(_wall)
 
 
 func can_interact() -> bool:
     return not lock_id.strip_edges().is_empty() and not GameState.has_flag("unlocked:" + lock_id)
+
+
+func nearest_point(to: Vector3) -> Vector3:
+    var half := blocks * 0.5
+    var local := to_local(to)
+    return to_global(Vector3(clampf(local.x, -half.x, half.x), 0.0, clampf(local.z, -half.z, half.z)))
 
 
 func interact(player: Player) -> void:
@@ -53,6 +71,8 @@ func interact(player: Player) -> void:
     if fits:
         await held.interact(player)
     GameState.set_flag(flag_name)
+    if _wall != null:
+        _wall.queue_free()
     Sfx.play("unlock", global_position, -5.0)
     if _view != null:   # lo que muestra la barra (flag_toggle.gd) la quita al rato: se ve la puerta libre antes de la última línea
         await get_tree().create_timer(0.5).timeout

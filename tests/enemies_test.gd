@@ -129,8 +129,8 @@ func _gait() -> void:
         who._enter(Infected.State.CHASE)
         ways[who._anim.current_animation.trim_prefix("z/")] = true
         var covers: float = who._clips.pace(who._walk_clip()) * who._hip_height * who._anim.speed_scale
-        _check(who._walk_clip() in who._gait.WALKS and absf(covers - who.data.walk_speed * who._gait.clip_scale) < 0.02,
-            "andar: %s cubre %.2f m/s y el cuerpo avanza %.2f" % [who._walk_clip(), covers, who.data.walk_speed * who._gait.clip_scale])
+        _check(who._walk_clip() in who._gait.WALKS and absf(covers - who._walk_speed() * who._gait.clip_scale) < 0.02,
+            "andar: %s cubre %.2f m/s y el cuerpo avanza %.2f" % [who._walk_clip(), covers, who._walk_speed() * who._gait.clip_scale])
     _check(ways.size() >= 2, "andar: no caminan todos igual (%s)" % [ways.keys()])
     var arm := walkers[2]
     arm.model.rotation.y = 0.0
@@ -914,6 +914,35 @@ func _hurt_state() -> void:
         "herido: a la mitad de la vida avanza más lento (%.2f m vs %.2f m en 4 s)" % [wounded_distance, healthy_distance])
     healthy.queue_free()
     wounded.queue_free()
+    # Los que cojean con las manos en las rodillas iban igual de rápido que los sanos, con la captura acelerada casi al doble (dev-49).
+    for walk: String in ["Walk_HurtLeg", "Walk_Wounded"]:
+        var sound := _spawn("infected")
+        var lame := _spawn("infected")
+        sound.global_position = ORIGIN + Vector3(-3, 0.05, 60)
+        lame.global_position = ORIGIN + Vector3(3, 0.05, 60)
+        await _frames(2)
+        for pair: Array in [[sound, "Walk_Zombie"], [lame, walk]]:
+            pair[0]._gait.walk = pair[1]
+            pair[0]._gait.clip_scale = 1.0
+            pair[0]._enter(Infected.State.CHASE)
+        _check(lame._anim.speed_scale <= 1.02, "cojo: %s no va en cámara rápida (%.2f)" % [walk, lame._anim.speed_scale])
+        var sound_start := sound.global_position
+        var lame_start := lame.global_position
+        await _seconds(4.0)
+        var ratio := lame.global_position.distance_to(lame_start) / sound.global_position.distance_to(sound_start)
+        _check(ratio > 0.35 and ratio < 0.7, "cojo: con %s avanza bastante menos que uno sano (%.0f %%)" % [walk, ratio * 100.0])
+        sound.queue_free()
+        lame.queue_free()
+    # El que corre a ratos deja de correr cuando queda cojo.
+    var runner := _spawn("infected_fast")
+    runner.global_position = ORIGIN + Vector3(0, 0.05, 60)
+    await _frames(2)
+    runner._enter(Infected.State.CHASE)
+    runner._sprinting = true
+    runner._sprint_timer = 60.0
+    runner._hurt.limp = true
+    _check(runner._chase_speed(0.016) < runner.data.walk_speed and not runner._running(), "cojo: el rápido ya no corre")
+    runner.queue_free()
     # Tiro en la pierna: cojera al tiro y freno de 0,5 s. Con la vida casi intacta.
     var legged := _spawn("infected")
     legged.global_position = ORIGIN + Vector3(0, 0.05, 100)
@@ -926,7 +955,7 @@ func _hurt_state() -> void:
     _check(legged._hurt.limp and legged._hurt.brake > 0.0, "pierna: un tiro en la pierna activa la cojera y lo frena")
     _check(legged._hurt.advance_factor(0.0) < 0.5, "pierna: mientras está frenado avanza menos de la mitad (%.2f)" % legged._hurt.advance_factor(0.0))
     await _seconds(0.7)
-    _check(legged._hurt.brake == 0.0 and legged._hurt.advance_factor(0.0) < 1.0, "pierna: el freno dura 0,5 s y la cojera queda")
+    _check(legged._hurt.brake == 0.0 and legged._hurt.pace_factor() < 1.0, "pierna: el freno dura 0,5 s y la cojera queda")
     legged.queue_free()
     # Tiro en la cabeza sin matar: Hit_Head y tambaleo de 0,8 s extra.
     var headshot := _spawn("infected")

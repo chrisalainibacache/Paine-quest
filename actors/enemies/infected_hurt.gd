@@ -1,14 +1,14 @@
 extends Node
-## El daño se nota en el cuerpo (Z13). Con la mitad de la vida o menos el infectado queda «herido»: clip −20 %,
-## cojera (avance −15 %) y trompicón en cada paso. Un tiro en la pierna lo hace cojear al tiro y lo frena 0,5 s.
+## El daño se nota en el cuerpo (Z13). Con la mitad de la vida o menos el infectado queda «herido»: cojea, va más lento
+## y trastabilla en cada paso. Un tiro en la pierna lo hace cojear al tiro y lo frena 0,5 s.
 ## Un tiro en la cabeza que no mata lo echa hacia atrás (Hit_Head) y lo deja tambaleando 0,8 s.
 ## Vive como hijo del infectado; infected.gd lo consulta al avanzar y al animar.
 
 enum Zone { NONE, LEG, HEAD }
 
 const HURT_FRACTION := 0.5
-const CLIP_FACTOR := 0.8
-const LIMP_ADVANCE := 0.85
+## Un herido va a este paso (avance y clip a la par: los pies no patinan).
+const HURT_PACE := 0.85
 const STUMBLE_HURT := 0.15   # poco: el clip de cojera ya trae el trompicón, y más hacía patinar los pies
 const STUMBLE_LEG := 0.2
 ## Un impacto a menos de esta altura sobre los pies es «en la pierna».
@@ -51,16 +51,14 @@ func on_hit(body: Infected, hit_point: Vector3) -> Zone:
     return Zone.NONE
 
 
-## Multiplicador de la velocidad de la animación de caminar.
-func clip_factor() -> float:
-    return CLIP_FACTOR if hurt else 1.0
+## Cuánto de su paso conserva: vale igual para el avance y para la velocidad del clip.
+func pace_factor() -> float:
+    return HURT_PACE if limp else 1.0
 
 
 ## Multiplicador del avance según la fase del paso (`phase`, en radianes: dos pasos por ciclo del clip).
 func advance_factor(phase: float) -> float:
     var factor := 1.0
-    if limp:
-        factor *= LIMP_ADVANCE
     if brake > 0.0:
         factor *= BRAKE_FACTOR
     if stumble > 0.0:
