@@ -78,8 +78,20 @@ func tick() -> void:
         if frames % 30 == 0:
             _skip_video()
             _close_bag()
+        _take_offer()
     evade.watch()
     judge.watch(self)
+
+
+## Lo que se ofrece solo unos segundos (la hoja del teniente) se toma al tiro, como lo haría cualquiera: yendo a lo suyo dejaba pasar los
+## 8 segundos, y nunca vio que ese botón dejaba a Isabella sin controles (dev-49).
+func _take_offer() -> void:
+    var isabella := player()
+    if isabella == null or not is_free():
+        return
+    var offer := isabella.interaction.focus
+    if offer != null and (offer.get_script() as Script).resource_path.ends_with("take_sheet.gd"):
+        tap(&"interact")
 
 
 func tap(action: StringName) -> void:

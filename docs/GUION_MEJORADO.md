@@ -470,6 +470,7 @@ usó Isabella. Reemplaza al corredor del pasillo (T32).
 | 3 | Hernán: En Buin juntan a la gente en el andén. Ella no estaba. | 2,0 | Niega con la cabeza; la mano libre se cierra en un puño. |
 | 4 | Hernán: Así que está en la vía. | 1,0 | Se guarda la foto en el bolsillo del pecho y le da una palmada. |
 | 5 | Hernán: Viva. | 0,6 | Ya se está dando vuelta. |
+| 6 | Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama. | 1,9 | Yéndose, de espaldas. Por esto Isabella lo puede llamar en «Contesta». |
 | | **Total** | **6,6** | |
 
 **Salida:** sale al trote y la puerta se cierra fuerte. Al otro lado de la puerta del baño, Raúl tose (una vez, sin texto). Con eso
