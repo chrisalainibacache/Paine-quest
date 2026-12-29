@@ -61,6 +61,7 @@ def costo(side, X, corrida=0.):
         t = J["Thumb"][:, 3]; c += toca("Thumb", 2, 1.5) + toca("Thumb", 1) + 2e5 * (np.maximum(.012 - t[:, 0], 0) ** 2 + (t[:, 1] - .016) ** 2 + np.maximum(-.004 - t[:, 2], 0) ** 2)
         c += 2e5 * np.maximum(J["Middle"][:, 1:, 1].max(1) + .014, 0) ** 2   # el medio, bajo el arco
     elif apoya:   # la izquierda envuelve los dedos de la derecha: las yemas por delante del mango, el índice bajo el arco, el pulgar adelante por el costado
+        c += 1.5e3 * np.maximum(-.12 - f[:, 1], 0) ** 2 + 6e2 * np.maximum(f[:, 0] + .10, 0) ** 2   # el antebrazo viene desde abajo y la izquierda: con los dedos tan hacia el suelo la muñeca se quebraba
         c += 2e5 * np.maximum(np.sort(sp, 1)[:, :3].mean(1), 0) ** 2 + 2e5 * (np.maximum(J["Index"][:, :, 1].max(1) + .024, 0) ** 2 + np.maximum(J["Index"][:, 1, 2] - .030, 0) ** 2)
         for d in ("Index", "Middle", "Ring", "Little"): t = J[d][:, 3]; c += 1.5e5 * np.maximum(t[:, 0] + .004, 0) ** 2
         c += toca("Index", 1) + toca("Index", 2); t = J["Thumb"][:, 3]; c += toca("Thumb", 2, 1.5) + 2e5 * (np.maximum(.012 - t[:, 0], 0) ** 2 + (t[:, 1] - .010) ** 2 + np.maximum(.012 - t[:, 2], 0) ** 2)

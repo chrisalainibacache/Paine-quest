@@ -141,7 +141,7 @@ ab_ = ease(t, .26, .44); E.shot((-.86, .36, -.40), (-1.80, .222, -.50), 43, {"ce
 
 # 10. Se levanta delante de la camilla, con una rodilla en el suelo, y pasa bala sin dejar de mirar la puerta.
 KI = (-1.12, -.28); YK = 64.; fK, lK = dir_(YK)
-def pasa_bala(t, desde, sube=99., nace=None, gaze=PTA, listo=(.30, .11, -.035), mira=(.40, .08, -.05), abajo=(.22, -.12, -.03), sube_a=(.95, .10, .25)):
+def pasa_bala(t, desde, sube=99., nace=None, gaze=PTA, listo=(.30, .075, -.035), mira=(.47, .09, -.02), abajo=(.22, -.12, -.03), sube_a=(.95, .10, .25), hacia=.20):
     """con una rodilla en el suelo (tronco de la captura m_crouch_idle) y la pistola delante del pecho. La izquierda suelta la empuñadura, sube por fuera a la corredera, la echa atrás en `desde`,
     la suelta y vuelve. Los ojos bajan un instante al arma. `nace`: hasta qué segundo se está levantando; `sube`: cuándo apunta."""
     F = len(t); alza = np.ones(F) if nace is None else ease(t, nace - .85, nace); tir = ease(t, desde, desde + .17) * (1 - ease(t, desde + .235, desde + .270)); suel = desde + .235; golpe = np.exp(-((t - suel - .045) / .035) ** 2) * (t > suel - .02)
@@ -150,13 +150,13 @@ def pasa_bala(t, desde, sube=99., nace=None, gaze=PTA, listo=(.30, .11, -.035), 
     pecho = gauss(e.P[:, ELLA.spine], 3.); up_ = ease(t, sube, sube + .50); baja = ease(t, desde - .42, desde - .16) * (1 - ease(t, desde + .20, desde + .42)); arma_ = pecho + fK * .27 + UP * .06
     look(e, ELLA, mix(many(gaze - UP * .55, F), arma_ - UP * .05, .38 * baja), mix(many(gaze, F), arma_, baja), w=.9, seed=9, jitter=.008)   # la frente abajo y los ojos arriba: ya no se esconde
     p0, p1, p_ = (pecho + fK * a + UP * b + lK * c for a, b, c in (listo, mira, abajo))
-    pos = mix(mix(p_, p0, alza), p1, up_) + sway(t, .003, 4, .5) + fK * (.016 * tir + .013 * golpe)[:, None]; dir0 = unit(fK * .92 + lK * .34 + UP * .17); dirb = unit(fK * sube_a[0] + lK * sube_a[1] + UP * sube_a[2]); d = unit(mix(mix(many(dirb, F), many(dir0, F), alza), unit(gaze - p1), up_) + UP * (.045 * golpe)[:, None]); giro = along(d, unit(UP - lK * .25)); COR = .038
+    pos = mix(mix(p_, p0, alza), p1, up_) + sway(t, .003, 4, .5) + fK * (.016 * tir + .013 * golpe)[:, None]; dir0 = unit(fK * .92 + lK * hacia + UP * .17); dirb = unit(fK * sube_a[0] + lK * sube_a[1] + UP * sube_a[2]); d = unit(mix(mix(many(dirb, F), many(dir0, F), alza), unit(gaze - p1), up_) + UP * (.045 * golpe)[:, None]); giro = along(d, unit(UP - lK * .25)); COR = .038
     en_pistola(e, ELLA, "empuna", pos, giro, -lK * .55 - UP * .85 - fK * .1)
     va = ease(t, desde - .46, desde - .06); arco = np.sin(np.pi * va); vu = ease(t, suel + .13, suel + .58); arcv = np.sin(np.pi * vu); cod = lK * .75 - UP * .45; seg = ease(t, suel + .005, suel + .13)
     en_pistola(e, ELLA, "apoya", pos, giro, cod, abre=arco, fuera=np.stack([.075 * arco, .015 * arco, .02 * arco], -1))
     en_pistola(e, ELLA, "corre", pos, giro, cod, w=va, corrida=np.where(t < suel, COR * tir, COR + .050 * seg), abre=np.maximum(arco, .55 * seg), fuera=np.stack([.030 * arco + .012 * seg, .030 * arco + .022 * seg, 0 * t], -1))
     en_pistola(e, ELLA, "apoya", pos, giro, cod, w=vu, abre=arcv, fuera=np.stack([.060 * arcv, .010 * arcv, 0 * t], -1))
-    acomodar(e, ELLA)   # el codo y el giro del antebrazo que dejan derechas las muñecas; las manos no se mueven del arma
+    acomodar(e, ELLA, cerca=1.)   # el codo y el giro del antebrazo que dejan derechas las muñecas; las manos no se mueven del arma
     for _ in range(2):   # en el aire, la izquierda pasaba con la muñeca ladeada de más
         x_, l_, n_ = _mano(e, ELLA, "L"); d_ = brazo(e, ELLA, "L")[1]; e.orient(ELLA.arm["L"][2], qm(qaxis_v(n_, LADEA * np.radians(gauss(np.maximum(0, -33. - d_), 1.6)) * (((t > desde - .47) & (t < suel + .58)) | (t < .5))), e.G[:, ELLA.arm["L"][2]]), 1.)
     return e, {"Armazon": (pos, giro), "Cargador": (pos, giro), "Corredera": (pos - qr(giro, np.broadcast_to([0, 0, 1.], (F, 3))) * (COR * tir)[:, None], giro)}
