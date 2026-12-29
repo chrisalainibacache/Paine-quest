@@ -5,6 +5,7 @@ extends RefCounted
 
 const DUST := preload("res://levels/kit/live/dust_burst.gd")
 const BLOOD := preload("res://levels/kit/live/blood_spray.gd")
+const FLOOD := preload("res://levels/kit/live/blood_flood.gd")
 
 
 static func vector(a: Array) -> Vector3:
@@ -24,6 +25,9 @@ static func build(spec: Dictionary, folder: String) -> Node3D:
         node.call("build", float(spec.get("radio", 1.0)))
     elif spec.has("sangre"):   # salpica hacia -X cuando el plano la nombra en `polvo`
         node = BLOOD.new()
+    elif spec.has("sangrerio"):   # la del final de «El vagón»: gotas.json y sangre_*.png de su carpeta; también va en `polvo`
+        node = FLOOD.new()
+        node.call("build", folder)
     elif spec.has("escena"):
         node = Node3D.new()
         node.add_child((load(spec["escena"]) as PackedScene).instantiate())
