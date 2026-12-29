@@ -291,7 +291,7 @@ La primera entrega técnica añade una conexión de prueba LAN, no el modo coope
 
 ### Pantalla de título (decisión de Chris, noviembre)
 Fondo: **bosque con niebla y la vía del tren al atardecer, con dos figuras caminando hacia el sol** (imagen aportada por Chris, `assets/ui/title_bg.jpg`; respaldo
-renderizado con `tools/prerender/render_title.gd`). Título «PAINE» en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
+renderizado con `tools/prerender/render_title.gd`). Título «PAINE QUEST» (el mismo nombre y la misma letra del tráiler, con una raya roja debajo; muestra del 29-12-2026) en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
 **acento dorado**. Todo alineado a la **izquierda** y un acercamiento muy lento (22 s) del fondo.
 
 ### Capítulo 4 — La Maestranza (diseño aprobado por Chris; APROBADO D, 2026-11-21)
@@ -958,4 +958,9 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Galpón:** es la misma sala de la escena. Queda con el vagón cerrando el piso del este; las cámaras miran al este y se planifican así. Los infectados llegan con el choque.
 - **Cuerpos de las escenas como infectados:** `infected_rise.gd` les apoya los pies y la cadera en el piso.
 - **Salida de capítulo con escena** (`chapter_exit.gd`, `scene`): sin `question` no pregunta. Después del capítulo 2 van los créditos.
+- **Fin del capítulo 2 y créditos (2026-12-29, Chris: «Quiero ver cómo quedará»).** `ui/chapter_end/chapter_finale.gd`: tras el negro de El vagón, 1,2 s de
+  silencio; con el primer golpe de «A Lurking Evil» (la música del tráiler) sale FIN DEL CAPÍTULO 2, al compás siguiente CONTINUARÁ…, después tiempo, notas y
+  botones, y al tercer compás los créditos. `credits_roll.tscn`: suben solos 53 s a la derecha mientras al fondo pasan las salas vacías de vuelta hasta el andén,
+  y cierran con PAINE QUEST y «Gracias por jugar»; de ahí al título. SALTAR o «atrás» los corta. El texto es `credits_text.gd` (corto, con las atribuciones
+  obligatorias); la lista completa sigue siendo CREDITS.md, en CRÉDITOS del título. No se cuenta nada más de la historia. El fin del capítulo 1 no cambia.
 - La mano de vieja de «El tope», quién estuvo en el vagón y qué es Skull **no se explican**.

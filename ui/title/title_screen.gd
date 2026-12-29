@@ -7,6 +7,7 @@ const COOP_SCENE := "res://ui/coop/coop_menu.tscn"
 ## Cooperativo en pausa: el código y las escenas se conservan, solo se oculta el botón.
 const COOP_VISIBLE := false
 const TITLE_FONT := "res://assets/fonts/JosefinSans.ttf"
+const TITLE_SPACING := 12
 const GOLD := Color(0.93, 0.66, 0.25)
 ## Etiqueta OpenType "wght" (peso de la fuente variable) = 0x77676874.
 const WEIGHT_TAG := 0x77676874
@@ -38,6 +39,8 @@ func _ready() -> void:
     var title := $Title as Label
     title.modulate.a = 0.0
     create_tween().tween_property(title, "modulate:a", 1.0, 2.0)
+    $TitleLine.modulate.a = 0.0
+    create_tween().tween_property($TitleLine, "modulate:a", 1.0, 2.0)
     _style_title()
     _animate_background.call_deferred()
 
@@ -100,8 +103,11 @@ func _style_title() -> void:
     var font := FontVariation.new()
     font.base_font = load(TITLE_FONT) as Font
     font.variation_opentype = {WEIGHT_TAG: 400}
-    for label_name: String in ["Title", "Subtitle"]:
-        (get_node(label_name) as Label).add_theme_font_override("font", font)
+    $Subtitle.add_theme_font_override("font", font)
+    var spaced := font.duplicate() as FontVariation
+    spaced.spacing_glyph = TITLE_SPACING
+    $Title.add_theme_font_override("font", spaced)
+    $TitleLine.size.x = $Title.get_minimum_size().x - TITLE_SPACING   # tan larga como el nombre
     var button_font := FontVariation.new()
     button_font.base_font = load(TITLE_FONT) as Font
     button_font.variation_opentype = {WEIGHT_TAG: 600}

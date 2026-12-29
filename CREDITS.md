@@ -1,6 +1,6 @@
 # Créditos
 
-**Paine** — un juego de **Doc Games** (Isabella y Leo, Paine, Chile).
+**Paine Quest** — un juego de **Doc Games** (Isabella y Leo, Paine, Chile).
 
 ## Equipo
 - Dirección, diseño y producción: **Chris** (Doc Games).
@@ -21,8 +21,6 @@
 - Infectados de realismo medio (modo Moderno): **"Zombie Nurse", "Zombie Soldier", "Zombie Office Worker",
   "Zombie Prisoner" y "Zombie Woman" de vinish.dev** (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 —
   https://creativecommons.org/licenses/by/4.0/ (mallas simplificadas y texturas reducidas a 512 px por nosotros).
-- Carabinero del cadáver de la bodega: **"Soldier" de grab3d.com**, CC0 — https://grab3d.com/models/characters/soldier/
-  (reducido y re-teñido por nosotros).
 - Infectado detallado (modo Moderno): **"Male City Zombie" de Rikindle3D**, CC0 —
   https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines
 - **Don Arturo** («Male_Adult_03»), **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12») y **Hernán** («Construction_Male_05»; su señora, en la foto y en la vía, es «Female_Adult_09»): **Microsoft Rocketbox**, licencia MIT,
@@ -110,6 +108,8 @@ Música de **Kevin MacLeod** (https://incompetech.com), licencia Creative Common
   «Unseen Horrors» (persecución y, montada con `tools/audio/build_scene_music.py`, «El que venía detrás») · «Hidden Past» (sala segura) · «Heartbreaking» (tema de Leo).
 - Estos mismos temas acompañan las escenas en vivo de los capítulos 1 y 2, por tramos y con su propio volumen: qué suena en cada una lo dice la clave
   `pistas` de `data/live/<id>/escena.json` (en «El tope» y «La lista», `tracks` en su script).
+- Fin del capítulo 2 y créditos finales: **«A Lurking Evil»** de **congusbongus**, **CC0** —
+  https://opengameart.org/content/a-lurking-evil-horror-ambience
 
 ## Audio (ambientes)
 Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.py`: **Wind** / **wind1**,
@@ -135,3 +135,7 @@ Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.p
   **Courier Prime** (Quote-Unquote Apps), todas con licencia SIL Open Font License 1.1 — https://github.com/google/fonts ;
   **Special Elite** (Astigmatic), licencia Apache 2.0.
 - Fondo de la pantalla de título: imagen aportada por Chris (generada con una herramienta de IA; ver `docs/MONETIZACION.md` para confirmar sus términos de uso comercial).
+
+## Motor
+- Hecho con **Godot Engine** (https://godotengine.org/license), licencia MIT: Copyright (c) 2014-present Godot Engine contributors.
+  Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
