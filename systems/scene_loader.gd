@@ -33,6 +33,8 @@ var _returning := false
 ## «no se puede entrar a la bodega»).
 const ARRIVAL_GUARD_MS := 800
 static var arrival_ms := -100000
+## Entrando a la primera sala (partida nueva o CONTINUAR): los botones siguen escondidos hasta que terminan la intro y las líneas.
+var _arriving := false
 
 
 func _ready() -> void:
@@ -68,6 +70,12 @@ static func just_arrived() -> bool:
     return Time.get_ticks_msec() - arrival_ms < ARRIVAL_GUARD_MS
 
 
+## ¿La partida recién se está abriendo? Ninguna escena parte por su cuenta todavía: partía con los botones escondidos y al terminar los
+## dejaba así para siempre (dev-50: CONTINUAR en la pasarela del convoy).
+static func is_arriving() -> bool:
+    return _instance != null and _instance._arriving
+
+
 static func current_room_path() -> String:
     if _instance and _instance.room:
         return _instance.room.scene_file_path
@@ -76,6 +84,7 @@ static func current_room_path() -> String:
 
 ## Primera sala al empezar (o al cargar una partida): sin fundido de salida.
 func enter_first_room() -> void:
+    _arriving = true
     fade.color.a = 1.0
     _place_room(GameState.room_path, GameState.spawn_id, GameState.use_spawn_transform)
     if GameState.has_flag("cinematic:intro_pending"):   # partida nueva: desde ya CONTINUAR abre esta y no una vieja
@@ -86,7 +95,9 @@ func enter_first_room() -> void:
     await _play_cinematic()
     await _fade_to(0.0)
     await _play_intro()
-    _show_hud(true)
+    _arriving = false
+    if Dialogue.holds() == 0:   # con una escena en curso los devuelve ella
+        _show_hud(true)
 
 
 ## Morir devuelve a la entrada de la última sala. Con Skull detrás no: vale el punto de justo antes de él (Pursuit.safe_point).
@@ -120,6 +131,9 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     if busy:
         return
     busy = true
+    if _arriving:   # salió antes de que terminaran las líneas de la llegada: esa espera murió con la sala
+        _arriving = false
+        _show_hud(true)
     player.controls_locked = true
     await _fade_to(1.0)
     _place_room(room_path, spawn_id, false)

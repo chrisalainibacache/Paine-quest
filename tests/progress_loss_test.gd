@@ -15,6 +15,7 @@ func _run() -> void:
     await _pause_with_dialogue_open()
     await _continue_is_this_game()
     await _retry_lands_in_this_room()
+    await _back_gesture()
     SESSION_RESUME.clear_session()
     _finish()
 
@@ -188,3 +189,16 @@ func _boot(state: Callable) -> void:
     main = (load("res://main.tscn") as PackedScene).instantiate()
     root.add_child(main)
     await _frames(20)
+
+
+## «Atrás» del teléfono (botón o gesto desde el borde, justo donde va el stick) cerraba el juego.
+func _back_gesture() -> void:
+    _check(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "Atrás: no cierra el juego en plena partida")
+    await _boot(GameState.new_game)
+    var menu: Node = main.get_node("InventoryMenu")
+    main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+    await _frames(2)
+    _check(menu.visible and paused, "Atrás: abre la mochila")
+    main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+    await _frames(2)
+    _check(not menu.visible and not paused, "Atrás: otra vez la cierra y el juego sigue")

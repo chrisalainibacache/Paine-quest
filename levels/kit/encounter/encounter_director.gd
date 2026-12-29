@@ -135,7 +135,7 @@ func _physics_process(delta: float) -> void:
 # --- WAITING ---------------------------------------------------------------------------------------------------------------
 
 func _wait(step: float) -> void:
-    if not enabled:
+    if not enabled or SceneLoader.is_arriving():
         return
     if not forbid_flag.is_empty() and GameState.has_flag(forbid_flag):   # bloqueo permanente: no ocurre, y no vuelve a intentarlo
         if not once_flag.is_empty():

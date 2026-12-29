@@ -1,8 +1,8 @@
 class_name BloodBurst
 extends CPUParticles3D
-## Salpicadura de sangre al recibir un disparo: partículas pequeñas y oscuras
-## (estilo PS1) que caen y desaparecen. Se crea, salpica y se borra sola.
+## Salpicadura de sangre al recibir un disparo: gotas pequeñas y oscuras que caen y desaparecen. Se crea, salpica y se borra sola.
 
+const SPECK := preload("res://actors/fx/speck.gd")
 static var _material: StandardMaterial3D
 ## Chorro de impacto (Z12): 4 emisores por sala, reutilizados, de 12 partículas y 0,35 s.
 const POOL_SIZE := 4
@@ -64,12 +64,10 @@ func _init() -> void:
     scale_amount_min = 0.6
     scale_amount_max = 1.4
     var quad := QuadMesh.new()
-    quad.size = Vector2(0.06, 0.06)
+    quad.size = Vector2(0.05, 0.085)
+    angle_min = -180.0
+    angle_max = 180.0
     if _material == null:
-        _material = StandardMaterial3D.new()
-        _material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-        _material.albedo_color = Color(0.32, 0.02, 0.02)
-        _material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-        _material.billboard_keep_scale = true
+        _material = SPECK.material("gota", Color(0.27, 0.012, 0.012))
     quad.material = _material
     mesh = quad

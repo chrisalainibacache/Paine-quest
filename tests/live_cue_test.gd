@@ -32,6 +32,7 @@ func _run() -> void:
     await _rojas()
     await _wagon()
     await _cut()
+    await _reopened()
     _finish()
 
 
@@ -228,3 +229,38 @@ func _cut() -> void:
     SceneLoader.go_to("res://levels/station/storeroom.tscn", "from_corridor")
     await _seconds(1.5)
     _check(Dialogue.holds() == 0 and not (get_first_node_in_group("player") as Player).controls_locked and not GameState.has_flag("cinematic:manos"), "Corte: al cambiar de sala tampoco queda nada tomado")
+
+
+## Dev-50: CONTINUAR en una sala con una escena por partir. La escena partía con los botones todavía escondidos y, al terminar, quedaban
+## escondidos para siempre: Isabella con el control y el jugador sin stick ni ACCIÓN.
+func _reopened() -> void:
+    if is_instance_valid(main):
+        main.queue_free()
+        await _frames(3)
+    SceneLoader.intros_enabled = true
+    GameState.new_game()
+    GameState.flags.erase("cinematic:intro_pending")
+    GameState.set_flag("salinas:muerto")
+    GameState.room_path = "res://levels/tracks/pasarela_convoy.tscn"
+    GameState.spawn_id = "from_shed"
+    main = (load("res://main.tscn") as PackedScene).instantiate()
+    root.add_child(main)
+    var cue := main.get("room").find_child("SceneNoMires", true, false) as LiveCue
+    var hud := get_first_node_in_group("hud") as CanvasLayer
+    var over_scene := false
+    var line_over := false
+    for i in 60 * 90:
+        await process_frame
+        if Dialogue.is_speaking():
+            line_over = line_over or cue.is_running()
+            Dialogue.advance()
+        over_scene = over_scene or (cue.is_running() and hud.visible)
+        if cue.was_seen():
+            break
+        if cue.is_running() and cue.scene.get("clock") > 1.0:
+            cue.scene.set("clock", float(cue.scene.get("length")) - 0.1)
+    await _frames(30)
+    _check(cue.was_seen(), "continuar: la escena de la pasarela corre igual")
+    _check(not over_scene and not line_over, "continuar: sin botones ni la intro encima de la escena")
+    _check(hud.visible, "continuar: al terminar la escena los botones están en pantalla")
+    SceneLoader.intros_enabled = false

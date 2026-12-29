@@ -42,6 +42,12 @@ func _ready() -> void:
     _animate_background.call_deferred()
 
 
+## Aquí «atrás» sí cierra el juego; en la partida abre la mochila (main.gd).
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+        get_tree().quit()
+
+
 func _new_game() -> void:
     Sfx.play("menu", null, -6.0)
     GameState.new_game()

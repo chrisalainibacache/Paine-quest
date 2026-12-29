@@ -66,8 +66,8 @@ func end() -> void:
     if is_instance_valid(_player):
         CinematicGuard.end(_tree, _player)
         _player.controls_locked = _was_locked
-    if is_instance_valid(_hud):
-        _hud.visible = _hud_was_visible
+    Dialogue.release()
+    if is_instance_valid(_hud):   # si estaba escondida por la llegada a la partida y esa ya terminó, se muestra igual
+        _hud.visible = _hud_was_visible or (Dialogue.holds() == 0 and not SceneLoader.is_arriving())
     if is_instance_valid(_stick) and _stick.has_method("set_enabled"):
         _stick.call("set_enabled", true)
-    Dialogue.release()
