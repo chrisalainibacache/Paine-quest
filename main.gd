@@ -90,6 +90,9 @@ func continue_after_reward() -> void:
 ## Android puede pausar la aplicación al abrir otra app. Guardamos una sesión
 ## temporal independiente del guardado manual de las máquinas de escribir.
 func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+        _go_back()
+        return
     if what == NOTIFICATION_APPLICATION_RESUMED:
         # Si seguimos en el mismo proceso, no necesitamos restaurar nada: la
         # escena y la UI siguen vivas. Borra el snapshot de la pausa anterior.
@@ -109,3 +112,13 @@ func _notification(what: int) -> void:
             SESSION_RESUME.clear_session()
     else:
         SESSION_RESUME.clear_session()
+
+
+## Botón o gesto «atrás» del teléfono: abre y cierra la mochila. Antes cerraba el juego de golpe, y con el gesto desde el borde eso pasaba
+## al mover el stick.
+func _go_back() -> void:
+    if $InventoryMenu.visible:
+        if not Dialogue.is_open():
+            $InventoryMenu.close()
+    elif player != null and player.is_alive() and not player.controls_locked and not Dialogue.is_open() and not loader.busy and not get_tree().paused:
+        $InventoryMenu.open(player)

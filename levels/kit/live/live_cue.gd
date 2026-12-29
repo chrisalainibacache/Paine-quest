@@ -106,7 +106,7 @@ func _can_start() -> bool:
 ## Isabella está viva, en pie, con el control y sin nada abierto.
 static func is_free(player: Player) -> bool:
     return player.is_alive() and not player.controls_locked and not player.cinematic_immune and not player.is_hurt() and not player.interaction.busy \
-            and not SceneLoader.is_busy() and not Dialogue.is_open() and not player.get_tree().paused
+            and not SceneLoader.is_busy() and not SceneLoader.is_arriving() and not Dialogue.is_open() and not player.get_tree().paused
 
 
 ## Corre la escena entera. Devuelve si terminó (falso = se cortó: murió o cambió de sala).

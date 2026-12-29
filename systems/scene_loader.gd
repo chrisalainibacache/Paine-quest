@@ -7,6 +7,8 @@ extends Node
 signal room_changed(room: Room)
 
 const FADE_TIME := 0.35
+## Hasta esta distancia de una máquina de escribir, el lugar guardado es de ahí.
+const TYPEWRITER_RANGE := 3.0
 
 static var _instance: SceneLoader
 
@@ -15,6 +17,8 @@ static var intros_enabled := true
 ## Las pruebas y las capturas la apagan (no hay que esperar un video).
 static var cinematics_enabled := true
 const OPENING_VIDEO := "res://assets/video/intro.ogv"
+const TYPEWRITER := preload("res://levels/kit/interact/typewriter.gd")
+const SESSION_RESUME := preload("res://systems/session_resume.gd")
 const REENTRY_GUARD := preload("res://actors/enemies/reentry_guard.gd")
 var room: Room
 var world: Node3D
@@ -29,6 +33,8 @@ var _returning := false
 ## «no se puede entrar a la bodega»).
 const ARRIVAL_GUARD_MS := 800
 static var arrival_ms := -100000
+## Entrando a la primera sala (partida nueva o CONTINUAR): los botones siguen escondidos hasta que terminan la intro y las líneas.
+var _arriving := false
 
 
 func _ready() -> void:
@@ -64,6 +70,12 @@ static func just_arrived() -> bool:
     return Time.get_ticks_msec() - arrival_ms < ARRIVAL_GUARD_MS
 
 
+## ¿La partida recién se está abriendo? Ninguna escena parte por su cuenta todavía: partía con los botones escondidos y al terminar los
+## dejaba así para siempre (dev-50: CONTINUAR en la pasarela del convoy).
+static func is_arriving() -> bool:
+    return _instance != null and _instance._arriving
+
+
 static func current_room_path() -> String:
     if _instance and _instance.room:
         return _instance.room.scene_file_path
@@ -72,9 +84,9 @@ static func current_room_path() -> String:
 
 ## Primera sala al empezar (o al cargar una partida): sin fundido de salida.
 func enter_first_room() -> void:
+    _arriving = true
     fade.color.a = 1.0
     _place_room(GameState.room_path, GameState.spawn_id, GameState.use_spawn_transform)
-    GameState.use_spawn_transform = false
     if GameState.has_flag("cinematic:intro_pending"):   # partida nueva: desde ya CONTINUAR abre esta y no una vieja
         _autosave()
     _show_hud(false)   # los botones aparecen cuando de verdad sirven: después del video, las líneas y la primera escena
@@ -83,7 +95,9 @@ func enter_first_room() -> void:
     await _play_cinematic()
     await _fade_to(0.0)
     await _play_intro()
-    _show_hud(true)
+    _arriving = false
+    if Dialogue.holds() == 0:   # con una escena en curso los devuelve ella
+        _show_hud(true)
 
 
 ## Morir devuelve a la entrada de la última sala. Con Skull detrás no: vale el punto de justo antes de él (Pursuit.safe_point).
@@ -117,6 +131,9 @@ func _go_to(room_path: String, spawn_id: String) -> void:
     if busy:
         return
     busy = true
+    if _arriving:   # salió antes de que terminaran las líneas de la llegada: esa espera murió con la sala
+        _arriving = false
+        _show_hud(true)
     player.controls_locked = true
     await _fade_to(1.0)
     _place_room(room_path, spawn_id, false)
@@ -160,6 +177,8 @@ func _place_room(room_path: String, spawn_id: String, use_saved_transform: bool)
     _returning = GameState.has_flag(visited)
     GameState.set_flag(visited)
 
+    use_saved_transform = use_saved_transform and _saved_here()
+    GameState.use_spawn_transform = false   # ese lugar era para esta entrada: con él puesto, el punto automático de la sala siguiente la dejaba fuera de los muros (dev-47)
     var spawn := GameState.spawn_transform if use_saved_transform else room.get_spawn(spawn_id)
     # Los marcadores miran hacia -Z; el modelo de Isabella mira hacia +Z.
     var yaw := spawn.basis.get_euler().y + (0.0 if use_saved_transform else PI)
@@ -179,6 +198,17 @@ func _place_room(room_path: String, spawn_id: String, use_saved_transform: bool)
     leo.global_position = spawn.origin - forward * 0.3 + right * 0.7
     leo.velocity = Vector3.ZERO
     room_changed.emit(room)
+
+
+## ¿El lugar guardado es de esta sala? Al reanudar la sesión siempre; si viene de la máquina de escribir, tiene que haber una al lado (las
+## partidas de dev-47 a dev-50 pueden traer el lugar de otra sala).
+func _saved_here() -> bool:
+    if not SESSION_RESUME.pending_session.is_empty():
+        return true
+    for item: Node3D in room.get_tree().get_nodes_in_group("interactables"):
+        if item.get_script() == TYPEWRITER and room.is_ancestor_of(item) and item.global_position.distance_to(GameState.spawn_transform.origin) < TYPEWRITER_RANGE:
+            return true
+    return false
 
 
 ## La escena en vivo con que se llega a una sala (LiveCue con `on_arrival`), una vez por partida. Va con la pantalla todavía en negro y la deja en

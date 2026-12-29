@@ -14,6 +14,9 @@ func _run() -> void:
     await _container_with_one_free_slot()
     await _pause_with_dialogue_open()
     await _continue_is_this_game()
+    await _retry_lands_in_this_room()
+    await _back_gesture()
+    await _hit_at_the_door()
     SESSION_RESUME.clear_session()
     _finish()
 
@@ -147,3 +150,66 @@ func _continue_is_this_game() -> void:
         "Continuar: vuelve a la entrada de la sala donde murió (%s)" % GameState.room_path)
     _check(GameState.has_flag("found:algo_del_anden") and GameState.health >= SaveSystem.RETRY_HEALTH,
         "Continuar: con lo que llevaba y vida para seguir (%d)" % GameState.health)
+
+
+## Dev-47 a dev-50: tras usar la máquina de escribir, el punto automático de la sala siguiente llevaba las coordenadas de la máquina. Morir
+## ahí, o CONTINUAR, dejaba a Isabella fuera de los muros o cayendo bajo el piso.
+func _retry_lands_in_this_room() -> void:
+    const HALL := "res://levels/station/waiting_room.tscn"
+    const CABIN := "res://levels/station/cabina_senales.tscn"
+    await _boot(func() -> void: GameState.room_path = HALL)
+    var machine: Node3D = main.room.get_node("Interactables/Typewriter")
+    main.player.global_position = machine.global_position * Vector3(1, 0, 1) + Vector3(0, 0, 0.7)
+    machine.interact(main.player)
+    await _frames(3)
+    Dialogue.choose(0)
+    await _close_dialogues()
+    var at_machine: Vector3 = main.player.global_position
+    SceneLoader.go_to(CABIN, "from_south_platform")
+    await create_timer(1.6).timeout
+    var door: Vector3 = main.room.get_spawn("from_south_platform").origin
+    await _boot(GameState.restore_checkpoint)
+    _check(GameState.room_path == CABIN and main.player.global_position.distance_to(door) < 0.6,
+        "Máquina: morir en la sala siguiente devuelve a su puerta (quedó a %.1f m)" % main.player.global_position.distance_to(door))
+    # Una partida guardada por esas versiones ya trae la mezcla: tampoco puede dejarla afuera.
+    await _boot(func() -> void:
+        GameState.room_path = CABIN
+        GameState.spawn_id = "from_south_platform"
+        GameState.spawn_transform = Transform3D(Basis.IDENTITY, at_machine)
+        GameState.use_spawn_transform = true)
+    _check(main.player.global_position.distance_to(door) < 0.6,
+        "Máquina: una partida con el lugar de otra sala parte en la puerta (quedó a %.1f m)" % main.player.global_position.distance_to(door))
+
+
+## Arma la partida de nuevo con el estado que deja `state`.
+func _boot(state: Callable) -> void:
+    if is_instance_valid(main):
+        main.queue_free()
+        await _frames(3)
+    state.call()
+    main = (load("res://main.tscn") as PackedScene).instantiate()
+    root.add_child(main)
+    await _frames(20)
+
+
+## «Atrás» del teléfono (botón o gesto desde el borde, justo donde va el stick) cerraba el juego.
+func _back_gesture() -> void:
+    _check(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "Atrás: no cierra el juego en plena partida")
+    await _boot(GameState.new_game)
+    var menu: Node = main.get_node("InventoryMenu")
+    main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+    await _frames(2)
+    _check(menu.visible and paused, "Atrás: abre la mochila")
+    main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+    await _frames(2)
+    _check(not menu.visible and not paused, "Atrás: otra vez la cierra y el juego sigue")
+
+
+## Un golpe justo al cruzar una puerta, con la pantalla yéndose a negro, la dejaba muerta en la sala siguiente (o al empezar el capítulo 2).
+func _hit_at_the_door() -> void:
+    await _boot(GameState.new_game)
+    SceneLoader.go_to("res://levels/station/waiting_room.tscn", "from_platform")
+    await _frames(2)
+    main.player.take_damage(999, Vector3.ZERO)
+    await create_timer(1.6).timeout
+    _check(main.player.is_alive() and GameState.room_path.ends_with("waiting_room.tscn"), "Puerta: un golpe en el fundido no la mata")

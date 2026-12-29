@@ -55,12 +55,18 @@ static func delete_save() -> void:
             DirAccess.remove_absolute(path)
 
 
+## Escribe aparte y recién entonces reemplaza: si el teléfono se apaga a la mitad, queda la partida anterior y no un archivo cortado.
 static func _write(path: String, data: Dictionary) -> bool:
-    var file := FileAccess.open(path, FileAccess.WRITE)
+    var draft := path + ".tmp"
+    var file := FileAccess.open(draft, FileAccess.WRITE)
     if file == null:
         push_error("No se pudo guardar en %s" % path)
         return false
-    file.store_string(JSON.stringify(data, "  "))
+    var stored := file.store_string(JSON.stringify(data, "  "))
+    file.close()
+    if not stored or DirAccess.rename_absolute(draft, path) != OK:
+        push_error("No se pudo guardar en %s" % path)
+        return false
     return true
 
 

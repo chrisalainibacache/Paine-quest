@@ -866,7 +866,7 @@ func _doors_and_rooms(player: Player) -> void:
     GameState.flags.clear()
     _check(SaveSystem.load_game(), "la partida guardada se puede cargar")
     _check(GameState.inventory.count_of(AMMO) == 30 and GameState.equipped == PISTOL, "al cargar vuelve la mochila")
-    _check(GameState.room_path == WAITING_ROOM and GameState.use_spawn_transform, "al cargar se vuelve a la sala donde se guardó")
+    _check(GameState.room_path == WAITING_ROOM and GameState.spawn_id == "from_platform", "al cargar se vuelve a la sala donde se guardó, por la puerta en que se entró")
     _check(GameState.has_flag("dead:" + corpse_key), "al cargar se recuerdan los infectados muertos")
     GameState.use_spawn_transform = false
 
