@@ -96,4 +96,7 @@ t = np.arange(0, 6.0, 1 / FPS); p = sal(t, v(-1.0, 1.35, 1.4), start=2., seed=41
 # Sonido: el fuego de afuera, el café, la lata. Sin música: es la única pausa.
 EL = [.8, 1.2, 2.9]; EI = [-.6, 1.4, 1.6]
 E.cue(0, "hush", E.d["length"] + 2); E.cue(.55, "drip", -10, EL, 1.5); E.cue(4.9, "cloth_move", -14, EI, 1.1); E.cue(.55, "step_concrete", -14, [-1.0, 0, 1.2]); E.cue(.95, "step_concrete", -15, [-.7, 0, 1.4], .95); E.cue(5.7, "breath_low", -15, EI); E.cue(16.9, "cloth_move", -15, EL); E.cue(21.8, "cloth_move", -11, EL); E.cue(24.6, "breath_man", -14, EL); E.cue(24.95, "impact_metal", -26, [0, .45, 3.0], 2.2)
+# Música: «Lightless Dawn», la del teniente: un rato de calma. En «Alameda… Sí.» entra otra por debajo, y ya no calza.
+E.music("explore_day", 0, 1.5, [0, -60], [2.5, 0], [21.8, 0], [23.5, -60])
+E.music("title", 1, 27.6, [22.2, -60], [23.5, 0], [27, 0])
 E.write()

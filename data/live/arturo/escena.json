@@ -588,6 +588,28 @@
   ]
  ],
  "sala": "res://levels/station/platform.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/leo.ogg",
+   "Music",
+   7,
+   8.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     1.4,
+     0
+    ],
+    [
+     18.4,
+     0
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -4.213,
   0.05,

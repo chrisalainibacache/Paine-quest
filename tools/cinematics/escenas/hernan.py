@@ -108,4 +108,6 @@ E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabe
 for k in range(4): E.cue(22.70 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
 E.say(22.75, 25.6, "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama.")   # de espaldas, yéndose: por esto ella lo puede llamar en «Contesta» (dev-49)
 E.cue(24.15, "cough_man", -9, [-5., 1.2, 2.3]); E.cue(25.00, "door_close", -12, [4.6, 1., 0])
+# Música: entra cuando ella baja la guardia.
+E.music("explore_day", 3, 50., [2.6, -60], [4.5, 0], [25.8, 0])
 E.write()

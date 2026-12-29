@@ -57,4 +57,6 @@ t = E.time(15.8, 18.4); p = act(A, t, [("m_walk_bruised", .1, .85, None, False)]
 e = isa(t, 72, v(-.4, 1.55, 3.5), start=26.)
 E.shot((-5.35, 1.62, 2.30), (-1.2, 1.05, 3.35), 42, {"arturo": (p, None), "isabella": (e, her_face(t))}, {"Maletin": bag(p, 82, .05 * np.sin(t * 4.6))}, (), R0, [light((-3.4, 2.2, 1.7), CAL, .6, 4, solo=True)], to_fov=40, leo=[LEO, 70])
 for k in range(4): E.cue(15.95 + k * .62, "step_concrete", -10 - k * 1.6, [-1.5 + k * .45, 0, 3.3], .94)
+# Música: «Heartbreaking», el tema de los padres y las hijas (vuelve en «La muchacha»). La frase grande entra con «…A mi hermana.»
+E.music("leo", 7, 8., [0, -60], [1.4, 0], [18.4, 0])
 E.write()

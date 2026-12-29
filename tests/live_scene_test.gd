@@ -51,6 +51,8 @@ func _script_rules() -> void:
         for cue: Array in scene.get("cues"):
             _check(float(cue[0]) >= last and float(cue[0]) < length, "%s: los sonidos van en orden (%.2f)" % [scene_name, float(cue[0])])
             last = float(cue[0])
+        var music: Array = scene.get("tracks")
+        _check(not music.is_empty() and music.all(func(track: Array) -> bool: return ResourceLoader.exists(track[0]) and (load(track[0]) as AudioStream).get_length() >= float(track[3]) + float(track[4][-1][0]) - 0.1), "%s: tiene música, y alcanza" % scene_name)
         scene.set("shots", [] as Array[Dictionary])   # para que play() la escriba de nuevo
 
 

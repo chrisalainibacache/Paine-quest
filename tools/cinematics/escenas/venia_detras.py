@@ -9,7 +9,7 @@ import telefono as tl
 from PIL import Image
 
 ISA = "res://assets/characters/isabella/isabella.glb"; A = PASAJERO; DED = .86; dedos_cortos(ELLA, DED)   # los dedos de «El vagón»
-E = Reel("venia_detras", 37.2, {"isabella": dict(model=ISA, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "pasajero": dict(model="res://assets/characters/pasajero/pasajero.glb")},
+E = Reel("venia_detras", 35.2, {"isabella": dict(model=ISA, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, mochila_blanda=True, hands=["isabella", "cerca"], dedos=DED), "pasajero": dict(model="res://assets/characters/pasajero/pasajero.glb")},
          dict(Telefono=dict(telefono="pantalla.png"), Haz=dict(caja=[.001, .001, .001], sombra=False), Destello=dict(cuadro=[.62, .62], png="destello.png", suma=True, plano=True, mira_camara=True, sombra=False), Sangre=dict(sangre=True, p=[-13.24, 1.30, .02], rot=[0, 180, 0]), Rastro=dict(cuadro=[.46, 2.3], png="rastro.png", alfa=True, rug=.8, orden=1, sombra=False, p=[-14.75, .070, .0], rot=[-90, 0, 90])),
          sala="res://levels/tracks/track_north.tscn", bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), brazos=True, fin=[-7.4, .05, .8, -112.])
 tl.mensajes("00:46", 6, None, "última vez 00:29", [("<", "NO vengas a Alameda"), ("h", "00:46"), (">", "Ya salí de la estación"), ("x", "No enviado")], pie="Sin señal").save(E.out + "/pantalla.png")
@@ -65,7 +65,7 @@ e = encadena(ELLA, t, (X1, .05), 90, [("f_walk_slow_01", .1, 1.2, 0., 0., True),
 look(e, ELLA, mix(cab + fr * 3 - UP * .35, cab + v(.25, .05, -1.5), oye), eyes_at=mix(cab + fr * 3 - UP * .35, cab + v(-1.2, .0, -1.5), ease(t, 2.25, 2.45)), w=.85, max_head=1.2); c = pecho(e, 90) + sway(t, .012, 4, 1.3); T_ = alumbra(e, c, c + fr * 3 - UP * 1.25 + sway(t, .25, 9, .8))
 T_["Destello"] = (T_["Haz"][0], np.zeros((F, 4)) + v(0, 0, 0, 1.))
 E.shot((-13.0, 1.40, .62), (-16.0, 1.36, 0), 40, {"isabella": (e, her_face(t, [], (.8, 2.9), fear=.35 + .45 * oye, firm=.2))}, T_, (), .10, [linterna(9., ang=34.), light((-10.0, 2.2, .7), LUN, 4.6, 8.), light((-13.2, 1.8, 1.0), LUN, 1.7, 5., solo=True), light((-13.4, .9, -.6), TEL, .5, 3.5, solo=True)],
-       to_cam=(-10.6, 1.40, .58), to_aim=(-13.6, 1.40, 0), tiene={"Telefono": ("isabella", "L")}, aire=NEGRO * 1.5, shake=.7)
+       to_cam=(-10.6, 1.40, .58), to_aim=(-13.6, 1.40, 0), tiene={"Telefono": ("isabella", "L")}, aire=1.0, shake=.7)
 E.say(2.9, 4.6, "Pasajero: ¡Señorita! ¡Espéreme!")
 
 # 2. Se da vuelta: por encima de su hombro, la luz lo encuentra. Viene cojeando con la mano estirada.
@@ -224,25 +224,16 @@ I0 = (-7.4, .8); t = E.time(29.3, 31.8); F = len(t); e = encadena(ELLA, t, (0, 0
 T10 = en_mano(e, 68.); d_ = unit(e.forward(0) * v(1, 0, 1)); d_ = unit(d_ + np.cross(UP, d_) * .18 - UP * .62); T10["Haz"] = (T10["Telefono"][0] + d_ * .22 + np.cross(UP, d_) * .10, along(-d_))
 E.shot((-4.55, 1.55, 2.60), (-8.4, 1.12, .40), 50, {"isabella": (e, None)}, T10, (), 1.0, [linterna(3., ang=34.), light((-6.9, 2.5, 1.9), LUN, 1.5, 4.5)], to_cam=(-4.95, 1.55, 2.30), to_aim=(-8.7, 1.16, .30), to_fov=45, aire=1.0, shake=.7, captura=("isabella",), leo=LEO)
 
-# 11. Se mira la mano. Y adentro vuelve a rascar la cadena.
-t = E.time(31.8, 34.6); F = len(t); e = isa(t, I0, -112, v(-9.6, 1.25, .1), start=17., w=.8); lean(e, ELLA, 8 + 2.5 * np.sin(t * 2 * np.pi * .7)); f_, l_ = dir_(-112); m = e.P[:, ELLA.arm["R"][0]] * v(1, 0, 1) + f_ * .30 + l_ * .13 + UP * (1.24 + .02 * ease(t, .2, .9))[:, None] + sway(t, .006, 3, 2.4)
+# 11. Se mira la mano. Adentro vuelve a rascar la cadena: levanta la vista, se echa atrás, y ahí termina.
+t = E.time(31.8, 35.2); F = len(t); e = isa(t, I0, -112, v(-9.6, 1.25, .1), start=17., w=.8); lean(e, ELLA, 8 + 2.5 * np.sin(t * 2 * np.pi * .7) * (1 - .6 * ease(t, 2.05, 2.5)) - 6 * ease(t, 2.10, 2.75)); f_, l_ = dir_(-112); m = e.P[:, ELLA.arm["R"][0]] * v(1, 0, 1) + f_ * .30 + l_ * .13 + UP * (1.24 + .02 * ease(t, .2, .9))[:, None] + sway(t, .006, 3, 2.4)
 hand(e, ELLA, "R", m, -l_ * .7 - UP); palm(e, ELLA, "R", UP * .85 + l_ * .55, -f_ + UP * .35 + l_ * .2); curl(e, ELLA, "R", 22 + 5 * np.sin(t * 9) * .4, 12); ojos = mix(m + UP * .05, many(v(-9.6, 1.45, .1), F), ease(t, 2.05, 2.30)); look(e, ELLA, ojos, w=.75)
 E.shot((-8.62, 1.40, .52), (-7.42, 1.45, .78), 39, {"cerca": (e, her_face(t, [(.65, 1.15, "Le solté la mano.")], (.4, 1.9), cry=.5, fear=.25 + .6 * ease(t, 2.05, 2.35), gasp=.4 * ease(t, 2.05, 2.35)))}, None, (), 1.0, [light((-8.6, 2.3, -.4), LUN, 1.6, 4.), light((-6.4, 2.0, 1.6), LUN, 1.0, 3., solo=True)], to_fov=35, aire=1.0, shake=.5)
 E.say(32.4, 34.2, "Isabella: «Le solté la mano.»")
 
-# 12. El túnel abierto. Al fondo él sigue ahí, con su presa: se detiene, da vuelta la cabeza y la mira. No viene. Y se apaga.
-RL = [[0, .20], [.85, 1.18], [1.1, 1.27], [1.85, 1.27], [2.1, 1.40], [2.6, 2.05]]; t = E.time(34.6, 37.2); F = len(t); e = isa(t, I0, -112, v(-12., 1.3, .0), start=20., w=.9); lean(e, ELLA, 6)
-sm = lambda t, k: np.interp(t, *zip(*k)); fino = np.arange(0, 2.6 + 3 / FPS, .002); suave = np.zeros_like(fino)   # el mismo reloj que live_beast.gd: suave entre punto y punto
-for (t0, a0), (t1, a1) in zip(RL, RL[1:]): w_ = np.clip((fino - t0) / (t1 - t0), 0, 1); suave = np.where(fino >= t0, a0 + (a1 - a0) * w_ * w_ * (3 - 2 * w_), suave)
-rj = np.interp(t, fino, suave); X9 = v(-17.2, 0, -.50); an9 = .63 * (rj - RL[0][1]); tg = (rj % LA) * 30.; off = np.stack([np.interp(tg, np.arange(len(PT)), gauss(np.pad(PT[:, i], 6, "wrap"), 1.2)[6:-6]) for i in range(3)], -1); G9 = X9 + f8 * an9[:, None] + l8 * off[:, :1] + UP * off[:, 1:2] + f8 * off[:, 2:3]
-VOLTEA = lambda g, x: [[0, 0, 0, 0], [.82, 0, 0, 0], [1.10, x, g, 0], [1.85, x, g, 0], [2.15, 0, 0, 0]]
-E.shot((-6.55, 1.52, 1.42), (-10.7, 1.18, .05), 37, {"isabella": (e, None), "pasajero": (llevado(t, G9), None)}, None, (), .9, [light((-8.3, 2.2, .6), LUN, 1.4, 4.), light((-16.3, 2.0, .6), FUE, 0, 3.6, curva=[[0, 0], [.15, 0], [.40, 2.4], [1.85, 2.4], [2.3, 0]]), light((-18.6, 1.4, -.3), FUE, 0, 3.6, curva=[[0, 0], [.15, 0], [.40, 1.3], [1.9, 1.3], [2.4, 0]])], to_aim=(-11.6, 1.16, .10), to_fov=28, aire=.8, shake=.8, herida=W9,
-       bestia=dict(skull("arrastrar", [[0, *X9, 270]] + [[k[0], *(X9 + f8 * .63 * (k[1] - RL[0][1])), 270] for k in RL[1:]], 0., 1., giros={"neck_01": VOLTEA(58, 0), "head": VOLTEA(80, -14)}, brasa=[[0, 0], [.15, 0], [.45, 1.8], [1.8, 1.8], [2.2, .1]]), reloj=RL))
-
 # ---- sonidos ----
 # Lo que se oye va en una sola pista (tools/audio/build_real.py): cada pisada cae en el segundo en que el pie toca el suelo. Aquí queda lo que no es sonido.
 E.d["pistas"] = [["res://assets/audio/music/venia_detras.ogg", "Music", -6.], ["res://data/live/venia_detras/sonido.ogg", "Sfx", 0.]]
-E.cue(0, "hush", 38.); E.cue(8.75, "dead_silence", 18.6)   # la música de la sala se calla; de aquí a que vuelve la luz no suena nada, ni los grillos
+E.cue(0, "hush", 36.); E.cue(8.75, "dead_silence", 18.6)   # la música de la sala se calla; de aquí a que vuelve la luz no suena nada, ni los grillos
 for q, f in ((12.88, .55), (13.82, .75), (15.64, .30), (17.29, .16), (17.76, .16), (18.16, .16), (19.02, .32), (19.92, .14), (20.69, .18), (21.55, .22), (22.0, .5), (25.39, .16), (26.12, .13), (26.89, .10), (27.59, .07)): E.cue(q, "jolt", f)
 E.cue(21.95, "vibrate", 600)
 E.write()

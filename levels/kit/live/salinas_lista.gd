@@ -30,6 +30,11 @@ func _write() -> void:
         {"at": 14.4, "until": 17.8, "text": "Salinas: Yo los llevaba caminando. Creí que era lo mejor."},
         {"at": 21.2, "until": 23.5, "text": "Salinas: Usted no pasó por aquí."},
     ]
+    # Música: el tema del teniente («Lightless Dawn») hasta que arranca la hoja; después queda otra cosa.
+    tracks = [
+        ["res://assets/audio/music/explore_day.ogg", "Music", 0.0, 52.0, [[0.0, -60.0], [2.0, 0.0], [17.8, 0.0], [19.0, -60.0]]],
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 40.0, [[20.0, -60.0], [21.5, 0.0], [23.6, 0.0]]],
+    ]
     var paper := Vector3(2.25, 1.10, 1.25)
     cues = [
         [0.0, func() -> void: AudioDirector.hush(length + 4.0)],

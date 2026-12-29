@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Música de «El que venía detrás» (37 s), montada sobre sus planos con «Unseen Horrors» de Kevin MacLeod (CC BY 4.0), la misma que ya suena
+"""Música de «El que venía detrás» (35 s), montada sobre sus planos con «Unseen Horrors» de Kevin MacLeod (CC BY 4.0), la misma que ya suena
 en la persecución: tensión, silencio total, el golpe cuando aparece Skull, y se va apagando. Uso: python3 tools/audio/build_scene_music.py
 Lee assets/audio/music/tension.ogg y escribe assets/audio/music/venia_detras.ogg (estéreo, 32 kHz)."""
 import os
@@ -12,7 +12,7 @@ import shots as S
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "audio", "music")
 R = S.RATE
-LENGTH = 40.0
+LENGTH = 36.6
 src = S.load_stereo(os.path.join(DIR, "tension.ogg"))   # un lazo: después del final sigue el principio
 out = np.zeros((int(LENGTH * R), 2))
 
@@ -56,8 +56,9 @@ lay(12.84, HIT, 7.0, [[12.84, 2], [16.5, 0], [19.8, -60]], [[12.84, 12000], [14.
 lay(13.62, 67.50, 15.2, [[13.62, 4], [16.0, 1], [17.0, -1], [19.6, 1], [22.0, 5], [25.2, 5], [27.8, 0], [28.8, -60]], [[13.62, 9000], [25.2, 9000], [27.9, 2600], [28.8, 1800]])
 # 3. Ruge y ella arranca.
 lay(21.90, HIT, 5.6, [[21.90, -2], [25.2, -4], [27.5, -60]], [[21.90, 12000], [23.9, 12000], [24.4, DULL], [27.5, 800]])
-# 4. Afuera: vuelve la calma y sube otra vez; el segundo golpe del tema cae justo cuando él da vuelta la cabeza.
-lay(28.2, HIT - (35.62 - 28.2), 11.0, [[28.0, -60], [29.6, 3], [33.5, 1], [35.3, 1], [35.62, -5], [37.4, -6], [39.2, -60]], [[28.2, 2200], [35.3, 3500], [37.6, 2500], [38.0, DULL], [39.2, 800]])
+# 4. Afuera: vuelve la calma y sube otra vez; el segundo golpe, más bajo, cae cuando ella oye la cadena y levanta la vista, y con él termina.
+LOOK = 33.95
+lay(28.2, HIT - (LOOK - 28.2), 8.2, [[28.0, -60], [29.6, 3], [32.2, 0], [33.6, 1], [LOOK, -5], [34.6, -6], [35.3, -14], [36.3, -60]], [[28.2, 2200], [33.6, 3500], [35.0, 2500], [35.4, DULL], [36.4, 800]])
 
 out *= 10 ** (3.0 / 20)
 over = np.abs(out) > 0.6

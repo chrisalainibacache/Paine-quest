@@ -108,6 +108,8 @@ Música de **Kevin MacLeod** (https://incompetech.com), licencia Creative Common
 (http://creativecommons.org/licenses/by/4.0/). Se recortan y vuelven bucle con `tools/audio/build_music.py`.
 - «Ossuary 1 - A Beginning» (pantalla de título) · «Dark Fog» (capítulos 1 y 2) · «Lightless Dawn» (capítulo 3) ·
   «Unseen Horrors» (persecución y, montada con `tools/audio/build_scene_music.py`, «El que venía detrás») · «Hidden Past» (sala segura) · «Heartbreaking» (tema de Leo).
+- Estos mismos temas acompañan las escenas en vivo de los capítulos 1 y 2, por tramos y con su propio volumen: qué suena en cada una lo dice la clave
+  `pistas` de `data/live/<id>/escena.json` (en «El tope» y «La lista», `tracks` en su script).
 
 ## Audio (ambientes)
 Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.py`: **Wind** / **wind1**,

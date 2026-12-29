@@ -56,6 +56,13 @@ func _write() -> void:
         {"at": 19.05, "until": 21.15, "text": "Isabella: «No. Nada.»"},
         {"at": 21.75, "until": 24.25, "text": "Salinas: Entonces ayúdeme a salir."},
     ]
+    # Música: sube con el vagón y muere en el golpe. «Heartbreaking» desde que él pregunta hasta que cae; al final, la mano.
+    tracks = [
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 40.0, [[0.0, -60.0], [1.0, 1.0], [4.8, 2.0], [5.5, -60.0]]],
+        ["res://assets/audio/music/tension.ogg", "Music", 2.0, 58.5 - HIT, [[4.5, -60.0], [5.5, 3.0], [HIT, 3.0], [9.6, 0.0], [11.0, -6.0], [11.7, -60.0]]],
+        ["res://assets/audio/music/leo.ogg", "Music", 4.0, 3.1, [[12.9, -60.0], [14.5, 0.0], [24.4, 0.0], [FALL - 0.1, -60.0]]],
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 33.0, [[27.2, -60.0], [28.5, -1.0], [30.0, -1.0]]],
+    ]
     var wheel := Vector3(8.0, 0.5, 0.8)
     var lever := Vector3(10.9, 1.0, -0.6)
     var beam := Vector3(2.3, 1.0, 0.9)

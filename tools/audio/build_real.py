@@ -204,7 +204,7 @@ def game():
 
 
 # ---------------------------------------------------------------- 2. «El que venía detrás»
-TRACK = np.zeros((int(37.2 * R), 2))
+TRACK = np.zeros((int(35.2 * R), 2))
 
 
 def put(at, x, db=0.0, pan=0.0, echo=0.35, far=None, peak=0.0):
@@ -342,13 +342,6 @@ def scene():
     put(32.05, cut(234335, 5.70, 7.10, 1., 200, 8000, 1.8, (.1, .2)), -11, echo=0)
     chain(33.72, 1.3, -9, 1.75, .85, echo=1., far=2000, pan=-.3)
     put(33.98, cut(234335, .92, 1.38, 1., 180, 8000), -10, echo=0)
-    # 16. Al fondo, él: se lo lleva, para, la mira y sigue.
-    for at, db in ((34.67, -10), (35.33, -9), (36.95, -13)):
-        weight(at, db + 2, echo=.95, far=2400, pan=-.1)
-    drag(34.70, .75, -10, 4.6, .82, 110., 3000., echo=.9, far=1500, pan=-.1)
-    put(35.72, cut(185069, .30, 1.9, .92, 35, 2200, 0), -5, echo=.85, pan=-.1)
-    drag(36.45, .75, -13, 11.2, .82, 110., 3000., echo=.9, far=1200, pan=-.1)
-    chain(36.40, .85, -14, 1.75, .85, echo=1., far=1600, pan=-.1)
 
     x = TRACK * 10 ** (4.0 / 20)
     x[int(9.42 * R):int(12.80 * R)] = 0.0   # silencio de verdad, sin la cola del eco

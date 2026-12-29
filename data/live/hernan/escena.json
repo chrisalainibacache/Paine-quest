@@ -622,6 +622,28 @@
   ]
  ],
  "sala": "res://levels/station/oficina_jefe.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/explore_day.ogg",
+   "Music",
+   3,
+   50.0,
+   [
+    [
+     2.6,
+     -60
+    ],
+    [
+     4.5,
+     0
+    ],
+    [
+     25.8,
+     0
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -2.892,
   0.05,

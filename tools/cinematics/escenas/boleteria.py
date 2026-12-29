@@ -91,4 +91,7 @@ E.cue(24.05, "step_wood", -12, [4.1, .1, -.5], .8); E.cue(24.45, "phone_cut", -1
 t = E.time(25.2, 27.0); e = act(ELLA, t, [("f_idle_nervous_01", 6., .5, None, True)], (1.95, -2.35), 62); vis = v(-.80, .62, -.60); c, U, N = in_hand(e, v(2.40, 1.36, -2.10) + sway(t, .004, 13, .4), vis + sway(t, .014, 18, .3)); X = np.cross(U, N)[0]; o = c[0] + N[0] * .31
 E.shot(o, o - N[0] + X * .20 - U[0] * .02, 46, {"primera": (e, None)}, {"Telefono": pose_of(c, U, N), **manilla(t, 0), **pies(t, .028, .012)}, PUERTA, .35, [VEN, brillo(.14)], shake=.6, screens=[[0, "Telefono", "borrado.png"]], tiene={"Telefono": ("primera", "R")})
 E.cue(25.25, "phone_buzz", -13)
+# Música: sube mientras hablan y se corta en «¿Quién está contigo?»: la respiración se oye sola. Vuelve con la manilla y muere con la llamada.
+E.music("title", 1, 57., [0, -60], [1.5, -2], [8, 0], [13.3, 2], [13.7, -60])
+E.music("tension", 2, 17.5, [18.5, -60], [20.3, 0], [21.5, 5], [21.62, -60])
 E.write()

@@ -3016,6 +3016,52 @@
   ]
  ],
  "sala": "res://levels/tracks/sala_locomotora.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/explore_day.ogg",
+   "Music",
+   0,
+   1.5,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     2.5,
+     0
+    ],
+    [
+     21.8,
+     0
+    ],
+    [
+     23.5,
+     -60
+    ]
+   ]
+  ],
+  [
+   "res://assets/audio/music/title.ogg",
+   "Music",
+   1,
+   27.6,
+   [
+    [
+     22.2,
+     -60
+    ],
+    [
+     23.5,
+     0
+    ],
+    [
+     27,
+     0
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -0.62,
   0.05,

@@ -221,6 +221,9 @@ class Reel:
         for x in (text,) + tuple(b for _, b in segun): assert len(x) <= 70, x
         s.d["lines"].append(dict(at=round(at + s.corre, 3), until=round(until + s.corre, 3), text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
     def cue(s, at, *c): s.d["cues"].append([round(at + s.corre, 3)] + list(c))
+    def music(s, tema, db, desde, *curva):
+        """El tema de assets/audio/music, en el bus de la música: suena desde su segundo `desde` al partir la escena, por donde la curva lo deja (dB en segundos de la escena ya montada, sin `corre`; -60 es callado)."""
+        s.d.setdefault("pistas", []).append(["res://assets/audio/music/%s.ogg" % tema, "Music", db, desde, [list(p) for p in curva]])
     def revisar(s):
         """nadie aparece ni desaparece dentro de cuadro en un corte. `sale=("quien",)` en el plano donde ya no está: se fue por una puerta o lo tapa una pared."""
         for con in {x["si"] or x["no"] for x in s.rev} - {None} or {None}:

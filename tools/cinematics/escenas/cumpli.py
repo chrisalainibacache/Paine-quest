@@ -89,4 +89,6 @@ O = e.P[:, ELLA.spine] + fr * .25 - lf * .06 + v(0, -.24, 0) + sway(t, .004, 50,
 hold(e, ELLA, "R", O - D * .085 + v(0, -.012, 0), D * .55 + v(0, -.75, 0) - S1 * .25, -S1 + v(0, .15, 0), -lf * .8 + v(0, -1, 0), 1., 58); hold(e, ELLA, "L", O + D * .30 + v(0, -.010, 0), S1 * .9 + D * .3, v(0, 1, 0) + S1 * .15, lf * .8 + v(0, -1, 0), 1., 50, .022); look(e, ELLA, HF, w=.85)
 E.shot((.40, 2.05, -1.55), (-2.50, .82, -.42), 47, {"fuentes": p, "isabella": (e, her_face(t, [], (1.1,), cry=.7, shut=.8 * ease(t, .15, .3) * (1 - ease(t, .5, .7))))}, {"Escopeta": gun(O, D, F)}, ["Charco"], R0, [FILL], to_fov=45, pack=[.04, .05, 7])
 E.cue(27.9, "cloth_move", -13, [-2.2, .6, -.4]); E.cue(28.6, "drip", -10, [-2.9, .1, -.7])
+# Música: «Heartbreaking» hasta su última respiración (25,1). Después, solo la gotera.
+E.music("leo", 7, 29., [0, -60], [2, 0], [5.5, 3], [20.5, 3], [21, 0], [24.6, 0], [25.5, -60])
 E.write()

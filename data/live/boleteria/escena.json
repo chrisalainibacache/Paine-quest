@@ -1052,6 +1052,60 @@
   ]
  ],
  "sala": "res://levels/station/ticket_office.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/title.ogg",
+   "Music",
+   1,
+   57.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     1.5,
+     -2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     13.3,
+     2
+    ],
+    [
+     13.7,
+     -60
+    ]
+   ]
+  ],
+  [
+   "res://assets/audio/music/tension.ogg",
+   "Music",
+   2,
+   17.5,
+   [
+    [
+     18.5,
+     -60
+    ],
+    [
+     20.3,
+     0
+    ],
+    [
+     21.5,
+     5
+    ],
+    [
+     21.62,
+     -60
+    ]
+   ]
+  ]
+ ],
  "fin": [
   1.955,
   0.05,

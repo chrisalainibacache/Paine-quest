@@ -4,14 +4,13 @@ extends "res://levels/kit/live/live_scene.gd"
 
 const PROP := preload("res://levels/kit/live/live_prop.gd")
 const TROUPE := preload("res://levels/kit/live/live_troupe.gd")
-const TRACK := preload("res://levels/kit/live/live_track.gd")
 const FOLDER := "res://data/live/"
 
 @export var id := ""
 
 var _data: Dictionary = {}
 var _black: CanvasLayer
-var _tracks: Array[AudioStreamPlayer] = []   # música y sonido grabados para la escena (`pistas` en los datos)
+var _own_air: Environment   # el aire de la sala con que se armó el del plano
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
 
@@ -61,11 +60,6 @@ func start(player: Player) -> void:
     troupe.set("data", _data)
     if _data.has("fin"):
         _leave(player, _data["fin"])
-    for spec: Array in _data.get("pistas", []):
-        var track := TRACK.new()
-        track.setup(spec)
-        add_child(track)
-        _tracks.append(track)
     play(player, troupe)
 
 
@@ -81,6 +75,7 @@ func _write() -> void:
     if _data.is_empty():
         _data = read(id)
     length = _data["length"]
+    tracks.assign(_data.get("pistas", []))
     for cut: Array in _data.get("cortes", []):   # [bandera, segundo]: sin esa bandera, la escena termina antes
         if not GameState.has_flag(cut[0]):
             length = minf(length, float(cut[1]))
@@ -127,8 +122,7 @@ func _cue_call(cue: Array) -> void:
 
 
 func _show(t: float) -> void:
-    for track in _tracks:
-        track.call("follow", t)
+    _follow(t)
     var index := 0
     while index + 1 < shots.size() and t >= float(shots[index + 1]["at"]) - 0.0001:
         index += 1
@@ -136,6 +130,7 @@ func _show(t: float) -> void:
     _shot = index
     if cut:
         cast.call("stage", shots[index])
+    if cut or get_viewport().find_world_3d().environment != _own_air:   # al partir, la sala recién está soltando su imagen fija
         _air(shots[index])
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
@@ -161,21 +156,18 @@ func _black_out() -> void:
 func stop(completed: bool) -> void:
     if not completed and is_instance_valid(_black):
         _black.queue_free()
-    for track in _tracks:
-        track.call("leave", 1.2 if completed else 0.4)
-    _tracks.clear()
     super(completed)
 
 
 ## `aire`: cuánta de la luz pareja de la sala llega al plano (dentro del túnel, casi nada), y el color en que se pierde lo lejano.
 func _air(shot: Dictionary) -> void:
+    _own_air = get_viewport().find_world_3d().environment
     if not shot.has("aire"):
         _camera.environment = null
         return
-    var own := get_viewport().find_world_3d().environment
-    if own == null:
+    if _own_air == null:
         return
-    var air := own.duplicate() as Environment
+    var air := _own_air.duplicate() as Environment
     air.ambient_light_energy *= float(shot["aire"])
     air.background_energy_multiplier *= float(shot["aire"])
     if air.fog_enabled:

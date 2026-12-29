@@ -654,6 +654,56 @@
   "talked:fuentes",
   "cinematic:cafe"
  ],
+ "pistas": [
+  [
+   "res://assets/audio/music/leo.ogg",
+   "Music",
+   6,
+   45.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     2.5,
+     0
+    ],
+    [
+     16.5,
+     0
+    ],
+    [
+     18.2,
+     -60
+    ]
+   ]
+  ],
+  [
+   "res://assets/audio/music/tension.ogg",
+   "Music",
+   2,
+   38.15,
+   [
+    [
+     18.9,
+     -60
+    ],
+    [
+     20.3,
+     1
+    ],
+    [
+     22,
+     -2
+    ],
+    [
+     23,
+     -60
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -5.8,
   0.05,
