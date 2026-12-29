@@ -18,6 +18,9 @@ class Caos extends "res://tests/bot/bot_body.gd":
         if rng.randi() % every != 0: return
         inside = true
         await _mischief()
+        for i in 3000:   # recién llegada las puertas no responden: sin esta espera el cerebro creía que no quedaba nada por hacer
+            if not SceneLoader.just_arrived(): break
+            await super()
         inside = false
     var pad_open := 0
     func _look() -> void:
