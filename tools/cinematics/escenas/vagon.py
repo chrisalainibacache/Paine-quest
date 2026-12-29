@@ -6,8 +6,8 @@ import telefono as tl
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ISA = "res://assets/characters/isabella/isabella.glb"; A = SOLDADO; CAM = (-2.6, -.55); DED = .86; dedos_cortos(ELLA, DED)   # de cerca, los dedos del modelo se veían larguísimos
-E = Reel("vagon", 34.0, {"isabella": dict(model=ISA, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, hands=["isabella", "cerca"], dedos=DED), "primera": dict(model=ISA, without=["Cara"], hands=["isabella", "primera"], dedos=DED), "soldado": dict(model="res://assets/characters/milicia/soldado.glb")}, {},
-         sala="res://levels/tracks/vagon_reventado.tscn", hide=["Enemies/Muerto1", "Interactables/ListBoard", "Interactables/ListSheet"], brazos=True, bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), fin=[-1.7, .05, .45, 200], negro=33.62)
+E = Reel("vagon", 42.4, {"isabella": dict(model=ISA, hands=["isabella", "cerca"], dedos=DED), "cerca": dict(model=ISA, close_up=True, hands=["isabella", "cerca"], dedos=DED), "primera": dict(model=ISA, without=["Cara"], hands=["isabella", "primera"], dedos=DED), "soldado": dict(model="res://assets/characters/milicia/soldado.glb")}, {},
+         sala="res://levels/tracks/vagon_reventado.tscn", hide=["Enemies/Muerto1", "Interactables/ListBoard", "Interactables/ListSheet"], brazos=True, bestia=dict(model="res://assets/characters/maquinista/maquinista.glb"), fin=[-1.7, .05, .45, 200], negro=41.92)
 P = E.d["props"]; LUN = (.50, .64, 1.); FUE = (1., .50, .17); FAR = (1., .80, .52); R0 = .8
 # ---- la nómina ----
 im = Image.new("RGB", (1000, 1400), (205, 197, 172)); d = ImageDraw.Draw(im); r_ = np.random.RandomState(8); MQ = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", s); TI = (44, 42, 46)
@@ -113,6 +113,8 @@ pel, cab = gauss(np.pad(pel, ((9, 9), (0, 0)), "edge"), 3.)[9:-9] if False else 
 E.shot(CP, (2.0, .34, -.10), 40, {"soldado": cadaver(t, pel, rum, tob, vivo, many(v(-1.75, .30, -.52), F), [(2.15, .85, "Señorita…"), (3.25, .8, "ayúdeme.")])}, None, (), .55, [PISO, light((1.0, .75, -.1), LUN, .45, 2.4), light((2.7, 1.0, .3), FUE, .5, 2.4)], to_aim=(2.35, .36, .45), to_fov=30, shake=.6, bestia=skull("arrastrar", [[0, *S0, YS], [.35, *S0, YS, 1], [5.2, *(S0 + fs * VA * 4.85), YS, 1]], 0., brasa=[[0, 1.6]]))
 E.say(20.8, 23.7, "Miliciano: Señorita… ayúdeme.")
 
+from articulaciones import acomodar, brazo, _mano
+LADEA = 1.
 # 8. Lo saca. Alcanza a agarrarse del canto de la puerta; los dedos resbalan. Lo que le hace afuera no se ve: se oye, y entra la sangre.
 P["Sangre"] = dict(sangrerio=True)   # sangre_vagon.py: su segundo 0 es el comienzo de este plano
 def colgado(t, pel, rum, incl, izq, der, mira, lines=(), miedo=1.):
@@ -124,37 +126,48 @@ def colgado(t, pel, rum, incl, izq, der, mira, lines=(), miedo=1.):
         a = A.leg[sd]; d = -(f * np.sin(incl)[:, None] + UP * np.cos(incl)[:, None]); p.reach(a[0], a[1], a[2], pel + d * .80 + l * m * .13, l * m * .5 - f * .2 + v(0, -.6, 0), 1.)
         w_, de, pa, g = izq if sd == "L" else der; hand(p, A, sd, w_, l * m * .8 + UP * .35); palm(p, A, sd, de, pa); curl(p, A, sd, g, 14)
     face(p, t, lines, worry=1. * miedo, pain=.85 * miedo, jaw=.30, lids=-.2, blinks=(9.,)); return p, None
-NOC = (.70, .80, 1.); t = E.time(24.0, 28.6); F = len(t); tir = ease(t, 1.60, 1.86); pel = keys(t, [(0, v(2.62, .12, 1.50)), (.55, v(2.74, .05, 1.80)), (1.5, v(2.80, .00, 1.95)), (1.62, v(2.80, .00, 1.95)), (1.86, v(2.95, -.62, 3.15)), (9, v(2.95, -.62, 3.15))]); incl = keys(t, [(0, 86.), (.55, 70.), (1.5, 64.), (1.86, 84.), (9, 84.)])
+NOC = (.70, .80, 1.); t = E.time(24.0, 28.6); F = len(t); tir = ease(t, 1.60, 1.86); pel = keys(t, [(0, v(2.62, .12, 1.50)), (.55, v(2.74, .05, 1.80)), (.78, v(2.75, .05, 1.80)), (.88, v(2.78, .02, 1.89)), (1.02, v(2.77, .03, 1.86)), (1.20, v(2.77, .03, 1.86)), (1.30, v(2.81, -.01, 1.97)), (1.44, v(2.80, .00, 1.94)), (1.62, v(2.80, .00, 1.95)), (1.86, v(2.95, -.62, 3.15)), (9, v(2.95, -.62, 3.15))]); incl = keys(t, [(0, 86.), (.55, 70.), (1.5, 64.), (1.86, 84.), (9, 84.)])
 xd = np.interp(t, [0, .5, .62, 1.50, 1.62, 1.75], [1.88, 1.83, 1.80, 1.93, 1.985, 2.3]); xd = gauss(xd, 1.5); ag = np.stack([xd + .150, .405 + .03 * tir, 1.290 + .02 * np.sin(t * 40) * (1 - tir) * .15 + 1.6 * tir], -1); bw = ease(t, .15, .5)
-gd = keys(t, [(0, v(2.52, .045, .80)), (.4, v(2.66, .045, 1.05)), (.55, v(2.62, .10, 1.0)), (.75, v(2.56, .045, .98)), (1.5, v(2.72, .045, 1.30)), (1.62, v(2.74, .06, 1.38)), (1.86, v(2.8, -.3, 2.6)), (9, v(2.8, -.3, 2.6))])
-sol = colgado(t, pel, -152., incl, (ag, v(-1., .10, .10), v(.10, 0, 1.), 10 + 14 * bw), (gd, v(-.45, -.10, -.9), v(0, -1, 0), 30), many(v(-1.7, .45, -.5), F), [(.55, .5, "¡No!")])
+gd = keys(t, [(0, v(2.47, .045, .67)), (.4, v(2.66, .045, 1.05)), (.55, v(2.62, .10, 1.0)), (.75, v(2.56, .045, .98)), (1.5, v(2.72, .045, 1.30)), (1.62, v(2.74, .06, 1.38)), (1.86, v(2.8, -.3, 2.6)), (9, v(2.8, -.3, 2.6))])
+sol = colgado(t, pel, -152., incl, (ag, v(-1., .10, .10), v(.10, 0, 1.), 10 + 14 * bw), (gd, v(-.45, -.10, -.9), v(0, -1, 0), 30), many(v(-1.7, .45, -.5), F), [(.55, .5, "¡No!")]); acomodar(sol[0], A)
 r3 = np.random.RandomState(4); par = [[k * .1, .5 + 1.5 * r3.rand()] for k in range(60)]
-E.shot((.34, .24, -.66), (2.26, .42, 1.20), 30, {"soldado": sol}, {}, ("Sangre",), .40, [light((1.2, 1.35, -.3), NOC, .55, 3.0, esp=.9), light((3.9, 1.7, 4.4), LUN, 1.8, 3.2, esp=.8), light((3.0, .5, 1.75), FUE, 1., 2.4, esp=.9, curva=par), light((1.0, 1.0, .1), (1., .84, .74), .75, 2.8, esp=.9)], to_cam=(.44, .25, -.54), to_aim=(2.20, .50, 1.10), to_fov=35, shake=.7, polvo={"Sangre": 0.}, sale=("soldado",), captura=("soldado",), bestia=skull("arrastrar", [[0, 3.30, -.85, 2.85, 20], [1.55, 3.32, -.85, 3.05, 20, 1], [2.05, 2.75, -.85, 3.7, -10, 1], [5., 2.5, -.85, 3.75, -20, 1]], 1.2, brasa=[[0, 1.6]]))
+E.shot((.34, .24, -.66), (2.26, .42, 1.20), 30, {"soldado": sol}, {}, ("Sangre",), .40, [light((1.2, 1.35, -.3), NOC, .55, 3.0, esp=.9), light((3.9, 1.7, 4.4), LUN, 1.8, 3.2, esp=.8), light((3.0, .5, 1.75), FUE, 1., 2.4, esp=.9, curva=par), light((1.0, 1.0, .1), (1., .84, .74), .75, 2.8, esp=.9)], to_cam=(.44, .25, -.54), to_aim=(2.20, .50, 1.10), to_fov=35, shake=.7, polvo={"Sangre": 0.}, sale=("soldado",), captura=("soldado",), bestia=skull("arrastrar", [[0, 3.30, -.85, 2.85, 20], [.76, 3.30, -.85, 2.88, 20, 1], [.88, 3.32, -.85, 2.99, 23, 1], [1.18, 3.31, -.85, 2.98, 20, 1], [1.30, 3.34, -.85, 3.09, 24, 1], [1.55, 3.32, -.85, 3.05, 20, 1], [2.05, 2.75, -.85, 3.7, -10, 1], [5., 2.5, -.85, 3.75, -20, 1]], 1.2, brasa=[[0, 1.6]]))
 
-# 10. Sale de debajo de la camilla y pasa bala. Con una rodilla en el suelo, mirando a la puerta.
-KI = (-1.12, -.28); YK = 64.; fK, lK = dir_(YK); PTA = v(2.7, .95, 1.5); NOC = (.70, .80, 1.)
-def firme(t, blinks):
-    """decidida: ceño abajo, ojos apenas entornados y la boca apretada con las comisuras hacia abajo (sin eso parece que sonríe)."""
-    s = her_face(t, [], blinks, firm=1.); o = np.ones(len(t))
-    for sd in ("Left", "Right"): n = 0 if sd == "Left" else 1; s["AK_%02d_MouthFrown%s" % (30 + n, sd)] = .55 * o; s["AK_%02d_MouthPress%s" % (36 + n, sd)] = .45 * o; s["AK_%02d_NoseSneer%s" % (50 + n, sd)] = .30 * o; s["AK_%02d_BrowDown%s" % (1 + n, sd)] = 1. * o
-    return s
-def pasa_bala(t, desde, sube=99., gaze=PTA, alto=.10):
-    """arrodillada (captura m_crouch_idle), con la pistola delante del pecho: la izquierda echa atrás la corredera en `desde`, la suelta y vuelve a la empuñadura; en `sube` apunta."""
-    F = len(t); e = act(ELLA, t, [("f_idle_breathe_01", 1., .5, None, True), ("m_crouch_idle", 1., .5, np.ones(F), True)], KI, YK); e.root = e.root * v(1, 0, 1) + UP * .515; e.fk(); lean(e, ELLA, -13.); pk = v(KI[0], 0, KI[1])
+# 9. Debajo de la camilla. Aprieta los ojos con el último golpe, los abre, saca la pistola y se arrastra hacia afuera.
+t = E.time(28.6, 30.0); F = len(t); PTA = v(2.7, .95, 1.5); sale_ = ease(t, .98, 2.1); e = tendida(t, mix(many(v(2.6, .5, 1.5), F), many(v(2.6, .75, 1.4), F), ease(t, .5, .9)), start=6., seed=11, w=.75); e.root = e.root + (fT * .34 + UP * .05)[None] * sale_[:, None]; e.fk()
+hand(e, ELLA, "L", v(-2.02, .10, -.86), lT * .9 + v(0, -.4, 0) - fT * .3); palm(e, ELLA, "L", unit(fT * .92 + lT * .10 + UP * .10), unit(-lT * .45 - UP * .9)); curl(e, ELLA, "L", 24, 10)
+sac = ease(t, .38, .92); g0, g1 = v(-2.12, .085, -.34), v(-1.70, .092, -.425); gp = mix(many(g0, F), many(g1, F), sac) + UP * (.035 * np.sin(np.pi * sac))[:, None] + (fT * .16 + UP * .03)[None] * sale_[:, None]; gd_ = unit(mix(many(v(.95, .16, .30), F), many(v(.97, .10, .22), F), sac)); gq = along(gd_, unit(UP * .75 - lT * .66)); en_pistola(e, ELLA, "empuna", gp, gq, -lT * .75 + UP * .55); acomodar(e, ELLA)
+ab_ = ease(t, .26, .44); E.shot((-.86, .36, -.40), (-1.80, .222, -.50), 43, {"cerca": (e, caras(her_face(t, [], (), fear=.55, cry=.45 * (1 - ab_), shut=.95 * (1 - ab_)), firme(t, (1.0,)), ease(t, .42, 1.05)))}, {"Armazon": (gp, gq), "Cargador": (gp, gq), "Corredera": (gp, gq)}, ("Sangre",), .50, [light((-1.10, .75, .10), NOC, .62, 1.9, solo=True, esp=.6), light((-.9, .55, -.1), NOC, .30, 1.6, esp=.9), light((-.4, .40, .35), FUE, 0, 2.4, curva=[[k * .1, .30 + .8 * r3.rand()] for k in range(24)])], to_fov=38, shake=.6, polvo={"Sangre": -4.6}, leo=[[-1.98, 0, -.965], -112, "LieIdle"], captura=("cerca",))
+
+# 10. Se levanta delante de la camilla, con una rodilla en el suelo, y pasa bala sin dejar de mirar la puerta.
+KI = (-1.12, -.28); YK = 64.; fK, lK = dir_(YK)
+def pasa_bala(t, desde, sube=99., nace=None, gaze=PTA, listo=(.30, .11, -.035), mira=(.40, .08, -.05), abajo=(.22, -.12, -.03), sube_a=(.95, .10, .25)):
+    """con una rodilla en el suelo (tronco de la captura m_crouch_idle) y la pistola delante del pecho. La izquierda suelta la empuñadura, sube por fuera a la corredera, la echa atrás en `desde`,
+    la suelta y vuelve. Los ojos bajan un instante al arma. `nace`: hasta qué segundo se está levantando; `sube`: cuándo apunta."""
+    F = len(t); alza = np.ones(F) if nace is None else ease(t, nace - .85, nace); tir = ease(t, desde, desde + .17) * (1 - ease(t, desde + .235, desde + .270)); suel = desde + .235; golpe = np.exp(-((t - suel - .045) / .035) ** 2) * (t > suel - .02)
+    e = act(ELLA, t, [("f_idle_breathe_01", 1., .5, None, True), ("m_crouch_idle", 1., .5, np.ones(F), True)], KI, YK); e.root = e.root * v(1, 0, 1) + (UP * .515)[None] - (fK * .17 + UP * .20)[None] * (1 - alza)[:, None]; e.fk(); lean(e, ELLA, -13. + 34. * (1 - alza) + 2.5 * tir); e.turn(ELLA.spine, qaxis_v(np.broadcast_to(UP, (F, 3)).astype(float), np.radians(5. * tir - 2. * golpe))); pk = v(KI[0], 0, KI[1])
     foot(e, ELLA, "L", pk + fK * .40 + lK * .13 + UP * ELLA.b.P0[ELLA.leg["L"][2]][1], fK + UP * .9 + lK * .25, fK + lK * .25); foot(e, ELLA, "R", pk - fK * .36 - lK * .10 + UP * .155, fK * .9 - UP * .8 - lK * .1, fK, 62)   # la rodilla derecha en el suelo
-    look(e, ELLA, gaze - UP * .55, gaze, w=.9, seed=9, jitter=.010)   # la frente abajo y los ojos arriba: ya no se esconde
-    pecho = np.mean(e.P[:, ELLA.spine], 0); up_ = ease(t, sube, sube + .55); tir = ease(t, desde, desde + .20) * (1 - ease(t, desde + .30, desde + .335)); suelta = ease(t, desde + .31, desde + .62); golpe = np.exp(-((t - desde - .345) / .05) ** 2)
-    pos = mix(many(pecho + fK * .30 + UP * .075 - lK * .035, F), many(pecho + fK * .45 + UP * alto - lK * .02, F), up_) + sway(t, .003, 4, .5) - fK * (.012 * tir - .010 * golpe)[:, None]
-    dir0 = fK * .92 + lK * .34 + UP * .17; dir1 = unit(gaze - (pecho + fK * .45 + UP * alto)); d = unit(mix(many(unit(dir0), F), many(dir1, F), up_) + UP * (.05 * golpe)[:, None]); giro = along(d, unit(UP - lK * .25)); COR = .038
+    pecho = gauss(e.P[:, ELLA.spine], 3.); up_ = ease(t, sube, sube + .50); baja = ease(t, desde - .42, desde - .16) * (1 - ease(t, desde + .20, desde + .42)); arma_ = pecho + fK * .27 + UP * .06
+    look(e, ELLA, mix(many(gaze - UP * .55, F), arma_ - UP * .05, .38 * baja), mix(many(gaze, F), arma_, baja), w=.9, seed=9, jitter=.008)   # la frente abajo y los ojos arriba: ya no se esconde
+    p0, p1, p_ = (pecho + fK * a + UP * b + lK * c for a, b, c in (listo, mira, abajo))
+    pos = mix(mix(p_, p0, alza), p1, up_) + sway(t, .003, 4, .5) + fK * (.016 * tir + .013 * golpe)[:, None]; dir0 = unit(fK * .92 + lK * .34 + UP * .17); dirb = unit(fK * sube_a[0] + lK * sube_a[1] + UP * sube_a[2]); d = unit(mix(mix(many(dirb, F), many(dir0, F), alza), unit(gaze - p1), up_) + UP * (.045 * golpe)[:, None]); giro = along(d, unit(UP - lK * .25)); COR = .038
     en_pistola(e, ELLA, "empuna", pos, giro, -lK * .55 - UP * .85 - fK * .1)
-    q = lambda como, **k: (en_pistola(e, ELLA, como, pos, giro, lK * .75 - UP * .45, **k))
-    q("corre", corrida=COR * tir + .055 * ease(t, desde + .30, desde + .45)); q("apoya", w=suelta); return e, {"Armazon": (pos, giro), "Cargador": (pos, giro), "Corredera": (pos - qr(giro, np.broadcast_to([0, 0, 1.], (F, 3))) * (COR * tir)[:, None], giro)}
-t = E.time(28.6, 31.0); F = len(t); e, ob = pasa_bala(t, 1.0); CA = e.P[0, ELLA.head]; print("cabeza", np.round(CA, 3), "arma", np.round(ob["Armazon"][0][0], 3))
-E.shot(CA + fK * 1.05 - lK * .52 - UP * .20, CA + fK * .10 - lK * .02 - UP * .085, 33, {"cerca": (e, firme(t, (.4,)))}, ob, ("Sangre",), .8, [light((.3, 1.3, .9), NOC, .9, 2.6, esp=.9), light((-2.0, 1.5, .8), FAR, .8, 2.6, esp=.9), light((.2, .55, .5), FUE, .45, 1.9, esp=.9)], shake=.5, polvo={"Sangre": -4.6}, leo=LEO, captura=("cerca",))
+    va = ease(t, desde - .46, desde - .06); arco = np.sin(np.pi * va); vu = ease(t, suel + .13, suel + .58); arcv = np.sin(np.pi * vu); cod = lK * .75 - UP * .45; seg = ease(t, suel + .005, suel + .13)
+    en_pistola(e, ELLA, "apoya", pos, giro, cod, abre=arco, fuera=np.stack([.075 * arco, .015 * arco, .02 * arco], -1))
+    en_pistola(e, ELLA, "corre", pos, giro, cod, w=va, corrida=np.where(t < suel, COR * tir, COR + .050 * seg), abre=np.maximum(arco, .55 * seg), fuera=np.stack([.030 * arco + .012 * seg, .030 * arco + .022 * seg, 0 * t], -1))
+    en_pistola(e, ELLA, "apoya", pos, giro, cod, w=vu, abre=arcv, fuera=np.stack([.060 * arcv, .010 * arcv, 0 * t], -1))
+    acomodar(e, ELLA)   # el codo y el giro del antebrazo que dejan derechas las muñecas; las manos no se mueven del arma
+    for _ in range(2):   # en el aire, la izquierda pasaba con la muñeca ladeada de más
+        x_, l_, n_ = _mano(e, ELLA, "L"); d_ = brazo(e, ELLA, "L")[1]; e.orient(ELLA.arm["L"][2], qm(qaxis_v(n_, LADEA * np.radians(gauss(np.maximum(0, -33. - d_), 1.6)) * (((t > desde - .47) & (t < suel + .58)) | (t < .5))), e.G[:, ELLA.arm["L"][2]]), 1.)
+    return e, {"Armazon": (pos, giro), "Cargador": (pos, giro), "Corredera": (pos - qr(giro, np.broadcast_to([0, 0, 1.], (F, 3))) * (COR * tir)[:, None], giro)}
+t = E.time(30.0, 32.9); F = len(t); e, ob = pasa_bala(t, 1.45, nace=.62); CA = v(-1.10, 1.075, -.21); LUZ = [[k * .1, .30 + .5 * r3.rand()] for k in range(40)]
+E.shot(CA + fK * 1.08 - lK * .54 - UP * .24, CA + fK * .10 - lK * .02 - UP * .13, 34, {"cerca": (e, firme(t, (.35, 1.22)))}, ob, ("Sangre",), .8, [light((.3, 1.3, .9), NOC, .9, 2.6, esp=.9), light((-2.0, 1.5, .8), FAR, .8, 2.6, esp=.9), light((.2, .55, .5), FUE, .45, 1.9, esp=.9, curva=LUZ)], to_aim=CA + fK * .10 - lK * .02 - UP * .10, to_fov=31, shake=.6, polvo={"Sangre": -6.0}, leo=LEO, captura=("cerca",))
 
-# 11. Desde la puerta, a ras de la sangre: ella arrodillada delante de la camilla, apuntando. Leo atrás, debajo.
-t = E.time(31.0, 34.0); F = len(t); e, ob = pasa_bala(t, -2., .25)
-E.shot((.46, .40, 1.06), (-.86, .78, -.12), 39, {"isabella": (e, firme(t, (1.5,)))}, ob, ("Sangre",), .8, [light((.6, 1.5, 1.0), NOC, 1.1, 3.4, esp=.9), light((-2.2, 1.6, .7), FAR, 1.1, 3.0, esp=.9), light((.9, .45, -.2), FUE, .9, 2.6, esp=1.)], to_cam=(.34, .42, .94), shake=.5, polvo={"Sangre": -7.}, leo=LEO, captura=("isabella",))
+# 11. Desde la puerta, a ras de la sangre: ella arrodillada delante de la camilla, apuntando.
+t = E.time(32.9, 35.3); F = len(t); e, ob = pasa_bala(t, -2., .18)
+E.shot((.46, .40, 1.06), (-.86, .78, -.12), 39, {"isabella": (e, firme(t, (1.5,)))}, ob, ("Sangre",), .8, [light((.6, 1.5, 1.0), NOC, 1.1, 3.4, esp=.9), light((-2.2, 1.6, .7), FAR, 1.1, 3.0, esp=.9), light((.9, .45, -.2), FUE, .9, 2.6, esp=1., curva=[[a, b * 1.9] for a, b in LUZ])], to_cam=(.30, .43, .90), to_aim=(-.90, .80, -.14), shake=.5, polvo={"Sangre": -8.9}, leo=LEO, captura=("isabella",), hasta=35.3)
+# 12. El clip de Christopher (Gemini): los infectados avanzan entre la milicia muerta y pasan el cartel PAINE. zombies.ogv, 6,67 s.
+E.d["video"] = dict(at=35.3, archivo="zombies.ogv", db=0., alto=.35)
 
 # Sonido
 EP = [2.9, 1.0, 2.4]; EI = [-1.9, .3, -.5]
@@ -171,13 +184,25 @@ pasos(14.0, 18.8, .3, 2, 3.05, .66); E.cue(14.5, "gate_chain", -7, [2.4, .6, .9]
 E.cue(18.85, "gate_chain", -2, [2.6, .4, -.9], .92); E.cue(18.95, "bite", -6, [2.6, .3, -.9], .8); E.cue(19.1, "fall", -12, [1.8, 0, -.9], .9)
 for k in range(5): E.cue(19.3 + k * .97, "heavy_step", -2, [2.6 + .2 * k, 0, .4 + .5 * k], .74); E.cue(19.5 + k * .97, "cloth_move", -7, [2., .1, -.6 + .3 * k], .8)
 E.cue(20.4, "pain_man", -7, [1.3, .3, -.8])
-E.cue(24.15, "fall", -3, EP, .8); E.cue(24.35, "pain_man", 1, EP); E.cue(24.9, "impact_metal", -4, EP, .6); E.cue(25.15, "death", 2, EP, .92); E.cue(25.7, "bite", -1, EP, .7); E.cue(26.1, "pain_man", 0, EP, .95); E.cue(26.5, "bite", 0, EP, .65); E.cue(26.8, "death", 0, EP, .82); E.cue(26.2, "breath_low", -10, EI)
-E.cue(27.65, "phone_ring", 2, [-1.6, .1, -.6]); E.cue(27.65, "vibrate", 400); E.cue(28.0, "death", -2, EP, .75)
-E.cue(30.9, "drip", -12, EP, .7); E.cue(31.5, "heavy_step", -3, [2.6, 0, 1.2], .74); E.cue(32.3, "heavy_step", 1, [1.2, 0, .7], .74); E.cue(32.32, "jolt", .15); E.cue(33.1, "heavy_step", 5, [-.3, 0, .4], .72); E.cue(33.12, "jolt", .35); E.cue(32.7, "creature_breath", -1, [.2, 1.6, .5], .6); E.cue(33.38, "impact_metal", 3, [-.6, .7, 0.], .45)
-# Música: crece con la nómina y la marca; el golpe afuera; la cuerda debajo de la camilla. Calla en «Señorita… ayúdeme.» y con el teléfono, y vuelve con los pasos.
+# Lo saca: el agarrón de la puerta, el tirón que corta el grito, cuatro golpes afuera y la sangre contra la madera; con el último se calla la música. Skull se va arrastrándolo.
+E.cue(16.9, "shed_wind", -17)
+MAD, HOJ, AFU = [2.5, .1, 1.3], [1.95, .6, 1.3], [3.0, .6, 2.5]
+E.cue(24.02, "cloth_move", -3, MAD, .85); E.cue(24.1, "fall", -6, MAD, .9); E.cue(24.3, "chain_drag", -6, AFU, .9); E.cue(24.42, "hit_light", -9, HOJ, .8); E.cue(24.5, "pain_man", 1, MAD); E.cue(24.82, "cloth_move", -4, MAD, .8); E.cue(24.88, "pain_man", 0, MAD, 1.06); E.cue(25.22, "cloth_move", -3, MAD, .8); E.cue(25.28, "pain_man", 1, MAD, 1.02)
+E.cue(25.58, "heavy_step", 1, AFU, .74); E.cue(25.64, "cloth_move", 0, MAD); E.cue(25.66, "death", 4, AFU, 1.04); E.cue(25.66, "jolt", .3); E.cue(25.86, "fall", 0, AFU, .75)
+for k, (q, voz, db, tono) in enumerate([(26.30, "pain_man", 2, .94), (26.85, "death", 3, .88), (27.30, "pain_man", -1, .82), (27.95, None, 0, 1.)]):
+    E.cue(q, "head_heavy" if k == 3 else "hit_heavy", 3 + k * .5, AFU, .74); E.cue(q + .02, "bite", 1, AFU, .62); E.cue(q + .09, "blood_splat", [0, 1, 1, 4][k], HOJ if k % 2 else [2.6, .3, 1.0], 1. - .06 * k); E.cue(q + .02, "jolt", [.25, .3, .3, .5][k])
+    if voz: E.cue(q + .10, voz, db, AFU, tono)
+E.cue(28.36, "fall", -5, AFU, .7); E.cue(28.75, "creature_breath", -5, [3.2, 1.7, 2.8], .62); E.cue(28.74, "breath_low", -5, EI)
+for q, x in ((29.25, 3.4), (30.2, 4.4), (31.1, 5.6)): E.cue(q, "heavy_step", -3 - (q - 29.) * 3., [x, 0, 3.6 + (x - 3.4)], .74); E.cue(q + .25, "chain_drag", -9 - (q - 29.) * 3., [x, 0, 3.6 + (x - 3.4)], .85)
+for q, db in ((28.62, -4), (29.55, -7), (30.45, -9), (31.1, -9), (32.05, -9), (33.05, -7), (33.85, -9), (34.5, -8)): E.cue(q, "drip", db, [1.9, .1, 1.1], .8)
+E.cue(29.0, "cloth_move", -7, EI); E.cue(29.2, "weapon_equip", -6, [-1.9, .1, -.4], .95); E.cue(29.7, "cloth_move", -7, EI, .92); E.cue(30.12, "cloth_move", -5, [-1.2, .5, -.4]); E.cue(30.64, "step_wood", -2, [-1.2, 0, -.4], .82)
+E.cue(31.42, "slide_rack", 4, [-.9, 1.05, -.1]); E.cue(32.35, "breath_low", -4, [-1.1, 1.1, -.3]); E.cue(33.1, "cloth_move", -9, [-1.1, .9, -.3])
+for q, n_, db in ((33.45, "groan_far", 0), (34.25, "groan_far", 3), (34.85, "groan", -5)): E.cue(q, n_, db, [6., 1., 4.])
+E.cue(41.5, "dead_silence", 12)   # en el negro no quedan ni los grillos
+# Música: crece con la nómina y la marca; el golpe afuera; la cuerda debajo de la camilla. Calla en «Señorita… ayúdeme.» y con el último golpe; vuelve cuando ella pasa bala y crece con los infectados hasta el corte a negro.
 E.music("title", 1, 0., [0, -60], [1.5, 3], [6, 3], [9.2, 5], [9.35, -60])
 E.music("tension", 2, 49.15, [9.25, -60], [9.35, 1], [11.2, -2], [11.8, -60])
 E.music("tension", 2, 8., [11.2, -60], [12.2, 3], [18.5, 5], [20, 3], [20.75, -60])
-E.music("tension", 2, 34.4, [23, -60], [24.05, 0], [25.6, -1], [26.6, -60])
-E.music("title", 1, 31., [30.3, -60], [31.5, 0], [33.4, 4], [33.62, -60])
+E.music("tension", 2, 32.6, [23.9, -60], [24.05, 0], [27.93, 1], [28.05, -60])
+E.music("title", 1, 22.5, [31.64, -60], [31.9, -2], [35.2, 1], [35.35, 4], [41.86, 6], [41.94, -60])
 E.write()

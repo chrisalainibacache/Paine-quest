@@ -202,7 +202,7 @@ func _wagon() -> void:
     _check(not await _starts(cue, 1.5), "Vagón: sola no parte")
     _player.interaction.use(room.get_node("Interactables/TrackExit"))
     _check(await _starts(cue, 1.0), "Vagón: parte al tomar la lista")
-    _reel(cue).set("clock", 33.7)
+    _reel(cue).set("clock", 42.0)
     await _frames(3)
     _check(cue.get_node_or_null("Negro") != null, "Vagón: termina en negro")
     await _seconds(2.0)

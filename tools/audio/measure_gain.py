@@ -51,6 +51,7 @@ TARGETS = {
     "lamp_creak": -24, "menu": -24,
     "phone_ring": -20, "phone_wait": -22, "phone_cut": -22, "phone_coat": -22, "phone_coat_cut": -22,
     "phone_buzz": -21, "radio_static": -22,
+    "slide_rack": -20, "blood_splat": -16,
     "wagon_roll": -20, "wagon_bump": -18, "wagon_crash": -15,
     "drip": -26, "shed_wind": -24, "hum_far": -26, "applause_slow": -24,
 }

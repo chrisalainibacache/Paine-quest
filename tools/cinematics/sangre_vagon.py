@@ -1,5 +1,5 @@
 """La sangre del final de «El vagón». Cada gota se lanza de verdad (velocidad y caída); donde pega deja su mancha, y las gordas chorrean. Escribe en
-data/live/vagon: gotas.json (lo que vuela) y sangre_<superficie>.png (rojo: en qué segundo se moja cada punto; verde: cuánta sangre hay).
+data/live/vagon: gotas.json (lo que vuela) y sangre_<superficie>.png (rojo: en qué segundo se moja cada punto; verde: cuánta sangre hay); sangre_charco.png es lo que corre por el piso.
 Las dibuja levels/kit/live/blood_flood.gd. El segundo 0 es el comienzo del plano en que sacan al miliciano.   Uso: python3 tools/cinematics/sangre_vagon.py"""
 import json, os
 import numpy as np
@@ -36,31 +36,44 @@ def vuela(P, V, T, R):
     return vida, sup, Q, V - v(0, 9.8, 0) * vida[:, None]
 
 
+FINO = dict(hoja=1000, plancha=640, dedos=1600)   # puntos por metro donde la cámara pasa cerca
 class Mapa:
-    def __init__(s, nombre): s.s = SUP[nombre]; s.n = nombre; s.W = int((s.s["u"][2] - s.s["u"][1]) * PM); s.H = int((s.s["w"][2] - s.s["w"][1]) * PM); s.t = np.full((s.H, s.W), LARGO); s.g = np.zeros((s.H, s.W))
-    def px(s, x, y): return (x - s.s["u"][1]) * PM, (y - s.s["w"][1]) * PM
+    def __init__(s, nombre): s.s = SUP[nombre]; s.n = nombre; s.pm = FINO.get(nombre, PM); s.W = int((s.s["u"][2] - s.s["u"][1]) * s.pm); s.H = int((s.s["w"][2] - s.s["w"][1]) * s.pm); s.t = np.full((s.H, s.W), LARGO); s.g = np.zeros((s.H, s.W))
+    def px(s, x, y): return (x - s.s["u"][1]) * s.pm, (y - s.s["w"][1]) * s.pm
     def moja(s, x0, y0, t, g):
         """pega un parche (t por punto, g cantidad) con su esquina en x0, y0."""
         h, w = g.shape; a, b = max(0, y0), max(0, x0); c, d = min(s.H, y0 + h), min(s.W, x0 + w)
         if c <= a or d <= b: return
-        q = slice(a, c), slice(b, d); p = slice(a - y0, c - y0), slice(b - x0, d - x0); m = g[p] > .02; s.t[q] = np.where(m, np.minimum(s.t[q], t[p] if np.ndim(t) else t), s.t[q]); s.g[q] = np.where(m, np.maximum(s.g[q], g[p]) + .25 * np.minimum(s.g[q], g[p]), s.g[q])
+        q = slice(a, c), slice(b, d); p = slice(a - y0, c - y0), slice(b - x0, d - x0); m = g[p] > .02; n_ = m & ((g[p] > .16) | (s.g[q] < .02)); s.t[q] = np.where(n_, np.minimum(s.t[q], t[p] if np.ndim(t) else t), s.t[q]); s.g[q] = np.where(m, np.maximum(s.g[q], g[p]) + .25 * np.minimum(s.g[q], g[p]), s.g[q])
     def mancha(s, x, y, t, r, dx, dy, est):
-        """`est`: cuánto se estira por pegar de lado; puntas hacia donde iba."""
-        L = r * est * 2.6 + .006; n = int(L * PM) + 2; yy, xx = np.mgrid[-n:n + 1, -n:n + 1] / PM; cx, cy = s.px(x, y); a = np.arctan2(dy, dx); X = xx * np.cos(a) + yy * np.sin(a); Y = -xx * np.sin(a) + yy * np.cos(a); X = X - r * est * .35; X = X / est
-        th = np.arctan2(Y, X); ph = r_.rand(6) * 6.28; k = r_.randint(9, 17); borde = 1 + .10 * np.sin(2 * th + ph[0]) + .08 * np.sin(3 * th + ph[1]) + .06 * np.sin(5 * th + ph[2]) + (.34 * np.clip(np.sin(k * th + ph[3]), 0, 1) ** 4 * (.35 + .65 * np.clip(np.cos(th), 0, 1)) if r > .009 else 0)
-        d = np.hypot(X, Y) / (r * borde); g = np.clip(1.25 * (1 - d ** 3), 0, 1) * np.clip(r / .02, .35, 1.); s.moja(int(cx) - n, int(cy) - n, t + np.clip(d, 0, 1.3) * .05, g)
+        """`est`: cuánto se estira por pegar de lado. De frente queda redonda con puntas; de lado, como una lágrima que se afina hacia donde iba."""
+        L = r * est * 2.2 + .006; n = int(L * s.pm) + 2; cx, cy = s.px(x, y); yy, xx = np.mgrid[-n:n + 1, -n:n + 1] / s.pm; a = np.arctan2(dy, dx); X = (xx * np.cos(a) + yy * np.sin(a) - r * est * .35) / est; Y = -xx * np.sin(a) + yy * np.cos(a)
+        lag = np.clip((est - 1.2) / 1.6, 0, 1); Y = Y / np.clip(1 - .62 * lag * np.clip(X / r, -.35, 1.25), .12, 1.4)   # la lágrima
+        th = np.arctan2(Y, X); ph = r_.rand(6) * 6.28; k = r_.randint(9, 17); borde = 1 + (.09 * np.sin(2 * th + ph[0]) + .07 * np.sin(3 * th + ph[1]) + .05 * np.sin(5 * th + ph[2])) * (1 - .45 * lag) + (.30 * np.clip(np.sin(k * th + ph[3]), 0, 1) ** 4 * (.35 + .65 * np.clip(np.cos(th), 0, 1)) * (1 - lag) if r > .009 else 0)
+        d = np.hypot(X, Y) / (r * borde); g = np.clip((1.12 - d) / .30, 0, 1) * (.62 + .38 * np.clip(d, 0, 1) ** 3) * np.clip(r / .012, .45, 1.); s.moja(int(cx) - n, int(cy) - n, t + np.clip(d, 0, 1.3) * .05, g)
         for _ in range(int(r > .010) * r_.randint(2, 6)):   # salpican otras chicas más allá
-            q = r * est * r_.uniform(1.6, 3.6); b = a + r_.randn() * .35; s.punto(x + np.cos(b) * q, y + np.sin(b) * q, t + .03, r * r_.uniform(.10, .26))
-    def punto(s, x, y, t, r):
-        n = int(r * PM) + 2; cx, cy = s.px(x, y); fx, fy = cx - int(cx), cy - int(cy); yy, xx = (np.mgrid[-n:n + 1, -n:n + 1] - v(fy, fx)[:, None, None]) / PM; s.moja(int(cx) - n, int(cy) - n, np.full(xx.shape, t), np.clip(1.4 * (1 - (np.hypot(xx, yy) / max(r, .0018)) ** 3), 0, 1) * .6)
+            q = r * est * r_.uniform(1.4, 3.2); b = a + r_.randn() * (.35 - .22 * lag); s.punto(x + np.cos(b) * q, y + np.sin(b) * q, t + .03, r * r_.uniform(.10, .24))
+    def punto(s, x, y, t, r, g=.75):
+        n = int(r * s.pm) + 3; cx, cy = s.px(x, y); fx, fy = cx - int(cx), cy - int(cy); yy, xx = (np.mgrid[-n:n + 1, -n:n + 1] - v(fy, fx)[:, None, None]) / s.pm; s.moja(int(cx) - n, int(cy) - n, np.full(xx.shape, t), np.clip((1.15 - np.hypot(xx, yy) / max(r, .0014)) / .35, 0, 1) * g)
     def chorrea(s, x, y, t, largo, ancho, vel):
         """baja frenándose, con una gota gorda en la punta."""
-        n = max(4, int(largo * PM)); w = int(ancho * 2.2 * PM) + 3; j = np.arange(n) / PM; x_ = np.cumsum(r_.randn(n) * .10); x_ = (np.convolve(np.pad(x_, 12, "edge"), np.ones(25) / 25, "valid")) / PM; an = ancho * (.62 + .22 * np.sin(j * 60 + r_.rand() * 6) + .55 * np.exp(-((j - largo + ancho) / (ancho * 1.3)) ** 2)); an = an * np.clip((largo - j) / (ancho * .8), 0, 1) ** .5
-        xx = np.arange(-w, w + 1)[None] / PM; g = np.clip(1.3 * (1 - (np.abs(xx - x_[:, None]) / np.maximum(an[:, None], 1e-4)) ** 2.5), 0, 1); tt = t + .12 + (j / largo) ** 1.7 * largo / vel; cx, cy = s.px(x, y)
-        s.moja(int(cx) - w, int(cy) - n, np.broadcast_to(tt[::-1, None], g.shape), (g * .85)[::-1])
+        n = max(4, int(largo * s.pm)); w = int(ancho * 2.2 * s.pm) + 3; j = np.arange(n) / s.pm; x_ = np.cumsum(r_.randn(n) * .10); x_ = (np.convolve(np.pad(x_, 12, "edge"), np.ones(25) / 25, "valid")) / s.pm; an = ancho * (.50 + .12 * np.sin(j * 60 + r_.rand() * 6) + .40 * np.exp(-j / .02) + .62 * np.exp(-((j - largo + ancho) / (ancho * 1.3)) ** 2)); an = an * np.clip((largo - j) / (ancho * .8), 0, 1) ** .5
+        xx = np.arange(-w, w + 1)[None] / s.pm; q = np.abs(xx - x_[:, None]) / np.maximum(an[:, None], 1e-4); g = np.clip((1.15 - q) / .4, 0, 1) * (.55 + .25 * (j / largo)[:, None]); tt = t + .12 + (j / largo) ** 1.7 * largo / vel; cx, cy = s.px(x, y)
+        s.moja(int(cx) - w, int(cy) - n, np.broadcast_to(tt[::-1, None], g.shape), g[::-1])
+    def arrastra(s, x0, x1, y, cae, t0, t1, ancho, semilla):
+        """un dedo que resbala con sangre: apoya (yema), y al correrse va dejando hebras que se cortan a medida que se seca."""
+        q = np.random.RandomState(semilla); n = int((x1 - x0) * s.pm); h = int(ancho * 2.4 * s.pm); j = np.arange(-int(ancho * 1.6 * s.pm), n) / s.pm; Y = np.arange(-h, h + 1)[:, None] / s.pm; u = np.clip(j / (x1 - x0), 0, 1)
+        centro = -cae * u ** 1.6 + .0030 * np.sin(u * 5 + semilla) + .0012 * np.sin(u * 17 + semilla * 2); an = ancho * (1.05 - .30 * u + .10 * np.sin(u * 11 + semilla)); d = (Y - centro) / an
+        hebra = q.rand(2 * h + 1); hebra = np.convolve(np.pad(hebra, 3, "edge"), (.1, .25, .3, .25, .1), "same")[3:-3]; idx = np.clip(((d + 1.3) / 2.6 * 2 * h), 0, 2 * h).astype(int); H = hebra[idx]; H = (H - hebra.min()) / (hebra.max() - hebra.min())
+        corta = np.asarray(Image.fromarray((q.rand(22, 6) * 255).astype("u1")).resize((len(j), 2 * h + 1), Image.BICUBIC)).astype(float) / 255; seco = .10 + .78 * u ** .8; g = np.clip((H * .45 + corta * .75 - seco) / .34 + .30, 0, 1) * np.clip((1.10 - np.abs(d) - .22 * u * corta) / .42, 0, 1) * (.78 - .46 * u)
+        yema = np.hypot(np.minimum(j, 0) / (ancho * 1.35), d); g = g * np.where(j < 0, np.clip((1.05 - yema) / .30, 0, 1), 1); g = np.maximum(g, np.clip((1.10 - np.where(j < 0, yema, np.hypot(j / (ancho * 1.6), d))) / .35, 0, 1) * .85); g = g * np.clip((n / s.pm - j) / .012, 0, 1); cx, cy = s.px(x0, y)
+        s.moja(int(cx) + int(round(j[0] * s.pm)), int(cy) - h, np.broadcast_to(t0 + (t1 - t0) * u, g.shape), g)
     def guarda(s):
-        g = np.asarray(Image.fromarray((np.clip(s.g, 0, 1) * 255).astype("u1")).filter(ImageFilter.GaussianBlur(1.1))).astype(float); t = s.t if s.n == "piso" else s.t[::-1]; g = g if s.n == "piso" else g[::-1]
-        Image.fromarray(np.dstack([np.clip(t / LARGO, 0, 1) * 255, g, 0 * g]).astype("u1")).save(OUT + "sangre_%s.png" % s.n); print(s.n, s.W, s.H, "mojado %.0f %%" % ((s.t < LARGO).mean() * 100))
+        """`t` se extiende unos puntos más allá del borde: así el contorno lo da la cantidad, que es suave, y no el reloj, que es a saltos."""
+        t = np.clip(s.t / LARGO, 0, 1); im = Image.fromarray((t * 255).astype("u1"))
+        seco = np.asarray(im) == 255
+        for _ in range(3): im = Image.fromarray(np.where(seco, np.asarray(im.filter(ImageFilter.MinFilter(3))), np.asarray(im)))   # solo hacia lo seco: si no, asoman cuadrados de manchas que llegan después
+        g = np.asarray(Image.fromarray((np.clip(s.g, 0, 1) * 255).astype("u1")).filter(ImageFilter.GaussianBlur(.8))); t = np.asarray(im); t, g = (t, g) if s.n == "piso" else (t[::-1], g[::-1]); Image.fromarray(np.dstack([t, g, 0 * g])).save(OUT + "sangre_%s.png" % s.n); print(s.n, s.W, s.H, "mojado %.0f %%" % ((s.t < LARGO).mean() * 100))
 
 
 def ruido(H, W, ax, ay, semilla):
@@ -76,16 +89,19 @@ def main():
          lanza(900, g1, .28, B, (-58, 46), (8, 56), (4.6, 8.2), 7., 10, .0062), lanza(2600, g2, .50, B, (-72, 52), (0, 68), (4.4, 9.6), 7., 24, .0076), lanza(700, g2 + .02, .34, D, (-116, -91), (-34, 70), (2.8, 7.2), 9., 10, .0060), lanza(800, g3, .5, A, (-55, 45), (30, 70), (3.6, 7.0), 9., 9, .0062)]
     P, V, T, R = [np.concatenate(x) for x in zip(*L)]; R = np.clip(R, .0018, .019); vida, sup, Q, F = vuela(P, V, T, R); M = {n: Mapa(n) for n in SUP}
     for k in np.nonzero(sup != "")[0]:
-        s = SUP[sup[k]]; i, u, w = s["eje"], s["u"][0], s["w"][0]; f = F[k]; n_ = abs(f[i]) / np.linalg.norm(f); est = np.clip(1 / max(n_, .16), 1, 5.5); r = min(R[k], .020) * 3.3 / est ** .35; t = T[k] + vida[k]; M[sup[k]].mancha(Q[k][u], Q[k][w], t, r, f[u], f[w], est)
+        s = SUP[sup[k]]; i, u, w = s["eje"], s["u"][0], s["w"][0]; f = F[k]; n_ = abs(f[i]) / np.linalg.norm(f); est = np.clip(1 / max(n_, .16), 1, 4.2); r = min(R[k], .020) * 3.3 / est ** .35; t = T[k] + vida[k]; M[sup[k]].mancha(Q[k][u], Q[k][w], t, r, f[u], f[w], est)
         if sup[k] != "piso" and R[k] > .0088 and r_.rand() < .62: M[sup[k]].chorrea(Q[k][u], Q[k][w] - r * .3, t, min(r_.uniform(.10, .75) * (R[k] / .012), Q[k][w] + .0), r * .26, r_.uniform(.16, .42))
     # La mano del miliciano arrastrada por el canto de la hoja, cuando lo sacan.
-    h = M["hoja"]
-    for d, (y, an) in enumerate(((.445, .0095), (.412, .0105), (.380, .0100), (.352, .0085))):
-        for q in np.linspace(0, 1, 90): x = 1.80 + .185 * q; h.punto(x, y - .05 * q ** 2 + .004 * np.sin(q * 9 + d), .55 + 1.35 * q, an * (.75 + .35 * r_.rand()) * (1. if r_.rand() < .94 else .5))
-        h.chorrea(1.80 + .05 * d + .01, y - .01, 1.1 + .1 * d, r_.uniform(.12, .34), .0045, .12)
+    SUP["dedos"] = dict(eje=2, en=0, sg=-1, u=(0, 1.76, 1.985), w=(1, .14, .49)); h = M["dedos"] = Mapa("dedos")   # en su propia lámina: encima de la hoja se confundía con lo que llega después
+    for d, (y, an, x0, cae) in enumerate(((.446, .0068, 1.808, .016), (.418, .0078, 1.794, .014), (.388, .0074, 1.800, .012), (.361, .0060, 1.818, .008))):
+        h.arrastra(x0, 1.985, y, cae, .55, 1.72, an, 11 + d)
+        if d != 2: h.chorrea(x0 + .004 + .006 * d, y - .004, 1.0 + .2 * d, r_.uniform(.05, .19), .0030, .07)
     # El charco: entra por el umbral y corre por las tablas hacia ella.
-    m = M["piso"]; y, x = np.mgrid[0:m.H, 0:m.W] / PM; x += m.s["u"][1]; y += m.s["w"][1]; ex = np.maximum(np.maximum(2.05 - x, x - 3.70), 0); ez = np.maximum(1.30 - y, 0); fibra = ruido(m.H, m.W, 520, 26, 5); nube = ruido(m.H, m.W, 130, 90, 6)
-    D_ = np.hypot(ex / (1.0 + 1.5 * np.clip(fibra * 2 - .72, 0, 1)), ez * (1.05 + .5 * nube)) * (.72 + .75 * nube); ta = g2 + .15 + (D_ / .50) ** 1.75 * .95; gg = np.clip((LARGO - ta) / 1.2, 0, 1); m.t = np.where(ta < LARGO, np.minimum(m.t, ta), m.t); m.g = np.maximum(m.g, np.where(ta < LARGO, .55 + .45 * gg, 0))
+    # Va aparte y con pocos puntos: guarda a cuántos metros está cada punto (0 a 2) y el shader lo compara con lo que ya avanzó; en segundos de 8 bits el borde salía en escalones.
+    pm = 80; u, w = SUP["piso"]["u"], SUP["piso"]["w"]; H, W = int((w[2] - w[1]) * pm), int((u[2] - u[1]) * pm); y, x = (np.mgrid[0:H, 0:W] + .5) / pm; x += u[1]; y += w[1]; ex = np.maximum(np.maximum(2.05 - x, x - 3.70), 0); ez = np.maximum(1.30 - y, 0)
+    fibra = ruido(H, W, 90, 9, 5); nube = .7 * ruido(H, W, 26, 22, 6) + .3 * ruido(H, W, 70, 48, 7)
+    D_ = np.hypot(ex / (1.0 + 1.5 * np.clip(fibra * 2 - .72, 0, 1)), ez * (1.05 + .5 * nube)) * (.72 + .75 * nube); D_ = D_ + .010 * (ruido(H, W, 120, 90, 8) - .5) * np.clip(D_ / .05, 0, 1)
+    Image.fromarray(np.uint8(np.clip(D_ / 2., 0, 1) * 255 + .5)).save(OUT + "sangre_charco.png")
     # La plancha desgarrada del otro lado: recibe de frente lo que cruza el hueco.
     SUP["plancha"] = dict(eje=2, en=0, sg=1, u=(0, 0., .56), w=(1, 0., 2.12)); q = M["plancha"] = Mapa("plancha")
     for k in range(150):

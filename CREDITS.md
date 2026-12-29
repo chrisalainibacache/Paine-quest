@@ -49,6 +49,7 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
 - Recargas y mecánica: **Gun reload sounds**, **Handgun Reload Sound Effect**, **Shotgun Reload Sound effects**,
   **2 Gun Reloads** (starninjas) — https://opengameart.org/content/gun-reload-sounds ·
   /handgun-reload-sound-effect · /shotgun-reload-sound-effects · /2-gun-reloads
+- `slide_rack_1` y `blood_splat_1..3` (final de El vagón) son mezclas de los sonidos de recarga, mordida y goteo ya nombrados aquí (`tools/audio/build_wagon.py`).
 
 - Infectados e Isabella (todo **CC0**, OpenGameArt): **Zombies Sound Pack**, **Zombie Moans 01** (EmoPreben),
   **Zombie / Skeleton / Monster Voice Effects**, **Hungry ghoul**, **Zombie moans**, **80 CC0 creature SFX**,
@@ -134,6 +135,7 @@ Capas de OpenGameArt, todas **CC0**, mezcladas con `tools/audio/build_ambience.p
   **Dancing Script** (Impallari Type), **Shadows Into Light** (Kimberly Geswein), **Libre Baskerville** (Impallari Type) y
   **Courier Prime** (Quote-Unquote Apps), todas con licencia SIL Open Font License 1.1 — https://github.com/google/fonts ;
   **Special Elite** (Astigmatic), licencia Apache 2.0.
+- Clip del final del capítulo 2 (`data/live/vagon/zombies.ogv`, los infectados y el cartel): hecho por Chris con Gemini; se borró en una copia a un soldado del fondo.
 - Fondo de la pantalla de título: imagen aportada por Chris (generada con una herramienta de IA; ver `docs/MONETIZACION.md` para confirmar sus términos de uso comercial).
 
 ## Motor

@@ -152,7 +152,7 @@ func _show(t: float) -> void:
 
 func _frame(shot: Dictionary, t: float, cut: bool) -> void:
     var from := float(shot["at"])
-    var until := float(shots[_shot + 1]["at"]) if _shot + 1 < shots.size() else length
+    var until := float(shots[_shot + 1]["at"]) if _shot + 1 < shots.size() else float(shot.get("hasta", length))   # `hasta`: después del último plano viene otra cosa
     var w := smoothstep(0.0, 1.0, (t - from) / maxf(until - from, 0.01)) if not shot.has("linear") else (t - from) / maxf(until - from, 0.01)
     var pos: Vector3 = shot["pos"]
     pos = pos.lerp(shot.get("to_pos", pos), w)

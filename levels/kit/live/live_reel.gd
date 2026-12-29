@@ -10,6 +10,7 @@ const FOLDER := "res://data/live/"
 
 var _data: Dictionary = {}
 var _black: CanvasLayer
+var _film: CanvasLayer   # el trozo de video
 var _own_air: Environment   # el aire de la sala con que se armó el del plano
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
@@ -39,6 +40,8 @@ static func files_of(data: Dictionary, scene_id: String) -> PackedStringArray:
             files.append(FOLDER + scene_id + "/" + clip + ".res")
     for track: Array in data.get("pistas", []):
         files.append(track[0])
+    if data.has("video"):
+        files.append(FOLDER + scene_id + "/" + data["video"]["archivo"])
     return files
 
 
@@ -135,6 +138,8 @@ func _show(t: float) -> void:
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
     _frame(shots[index], t, cut)
+    if _data.has("video") and t >= float(_data["video"]["at"]):
+        _roll_film(_data["video"])
     if _data.has("negro") and t >= float(_data["negro"]):
         _black_out()
 
@@ -153,7 +158,41 @@ func _black_out() -> void:
     get_parent().add_child(_black)
 
 
+## `video`: {at, archivo[, db, alto]}: desde ese segundo la pantalla entera es el video (Ogg Theora, lo único que Godot trae para el teléfono), con su sonido.
+## `alto`: qué parte se conserva cuando la pantalla es más ancha que el video (0 arriba, 1 abajo). Mientras corre, la sala no se dibuja.
+func _roll_film(spec: Dictionary) -> void:
+    if is_instance_valid(_film):
+        return
+    _film = CanvasLayer.new()
+    _film.name = "Video"
+    _film.layer = 55
+    var back := ColorRect.new()
+    back.color = Color.BLACK
+    back.clip_contents = true
+    back.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _film.add_child(back)
+    var screen := VideoStreamPlayer.new()
+    screen.stream = load(FOLDER + id + "/" + spec["archivo"])
+    screen.expand = true
+    screen.bus = &"Ambience"
+    screen.volume_db = spec.get("db", 0.0)
+    back.add_child(screen)
+    add_child(_film)
+    screen.play()
+    var fit := func() -> void:
+        var picture := Vector2(16.0, 9.0)
+        var size_ := picture * maxf(back.size.x / picture.x, back.size.y / picture.y)
+        screen.size = size_
+        screen.position = Vector2((back.size.x - size_.x) * 0.5, (back.size.y - size_.y) * float(spec.get("alto", 0.5)))
+    fit.call()
+    back.resized.connect(fit)
+    get_viewport().disable_3d = true
+
+
 func stop(completed: bool) -> void:
+    if is_instance_valid(_film):
+        get_viewport().disable_3d = false
+        _film.queue_free()
     if not completed and is_instance_valid(_black):
         _black.queue_free()
     super(completed)

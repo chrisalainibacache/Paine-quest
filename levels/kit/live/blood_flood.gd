@@ -8,6 +8,7 @@ const WET := preload("res://shaders/blood_wet.gdshader")
 const FACES := {
     "piso": [Vector3(-1.4, 0.007, -1.4), Vector3(5.6, 0, 0), Vector3(0, 0, 3.08)],
     "hoja": [Vector3(1.01, 2.22, 1.3475), Vector3(0.975, 0, 0), Vector3(0, -2.20, 0)],
+    "dedos": [Vector3(1.76, 0.49, 1.3465), Vector3(0.225, 0, 0), Vector3(0, -0.35, 0)],
     "norte": [Vector3(-0.6, 2.5, -1.396), Vector3(5.15, 0, 0), Vector3(0, -2.5, 0)],
     "este": [Vector3(4.546, 2.5, -1.4), Vector3(0, 0, 2.8), Vector3(0, -2.5, 0)],
 }
@@ -46,6 +47,8 @@ func build(folder: String) -> void:
         var wet := ShaderMaterial.new()
         wet.shader = WET
         wet.set_shader_parameter("mapa", load(folder.path_join("sangre_%s.png" % id)))
+        if id == "piso":
+            wet.set_shader_parameter("charco", load(folder.path_join("sangre_charco.png")))
         face.material_override = wet
         face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(face)
