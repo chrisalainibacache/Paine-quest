@@ -202,13 +202,43 @@ func _wagon() -> void:
     _check(not await _starts(cue, 1.5), "Vagón: sola no parte")
     _player.interaction.use(room.get_node("Interactables/TrackExit"))
     _check(await _starts(cue, 1.0), "Vagón: parte al tomar la lista")
-    _reel(cue).set("clock", 33.7)
+    await _clip(cue)
+    _reel(cue).set("clock", 42.0)
     await _frames(3)
     _check(cue.get_node_or_null("Negro") != null, "Vagón: termina en negro")
     await _seconds(2.0)
+    _check(not root.disable_3d, "Vagón: al terminar se vuelve a dibujar el mundo")
     _check(GameState.has_flag("chapter_done:2") and current_scene != null and current_scene.scene_file_path.ends_with("chapter_end.tscn"), "Vagón: después viene el fin del capítulo 2")
     if current_scene != null and current_scene.scene_file_path.ends_with("chapter_end.tscn"):
         current_scene.free()
+
+
+## El video de los infectados: corre entre las dos franjas, y ni los toques, ni «atrás», ni salir y volver a la aplicación lo cortan ni la sueltan.
+func _clip(cue: Node) -> void:
+    _reel(cue).set("clock", 35.25)
+    await _seconds(0.8)
+    var back := _reel(cue).get_node_or_null("Video/Back") as Control
+    var film := _reel(cue).get_node_or_null("Video/Back/Screen") as VideoStreamPlayer
+    _check(film != null and film.is_playing() and back.visible and root.disable_3d, "Vagón: corre el video de los infectados")
+    if film == null:
+        return
+    var bar := back.size.y * 0.12
+    _check(film.get_parent().get_parent().get("layer") < (_reel(cue).get("_letterbox") as CanvasLayer).layer and film.position.y <= bar + 0.5
+        and film.position.y + film.size.y >= back.size.y - bar - 0.5 and film.position.x <= 0.5, "Vagón: el video llena el hueco entre las franjas")
+    var before := film.stream_position
+    for what: int in [Node.NOTIFICATION_WM_GO_BACK_REQUEST, Node.NOTIFICATION_APPLICATION_FOCUS_OUT, Node.NOTIFICATION_APPLICATION_PAUSED,
+            Node.NOTIFICATION_APPLICATION_RESUMED, Node.NOTIFICATION_APPLICATION_FOCUS_IN]:
+        root.propagate_notification(what)
+        await _frames(2)
+    for down: bool in [true, false, true, false]:
+        var touch := InputEventScreenTouch.new()
+        touch.pressed = down
+        touch.position = Vector2(400, 300)
+        Input.parse_input_event(touch)
+        await _frames(2)
+    await _seconds(0.5)
+    _check(_running(cue) and film.is_playing() and film.stream_position > before + 0.3 and _player.controls_locked, "Vagón: salir, volver y tocar la pantalla no cortan el video")
+    _check(not (main.get_node("InventoryMenu") as CanvasLayer).visible, "Vagón: «atrás» no abre la mochila encima del video")
 
 
 ## Cortada a la mitad (Isabella muere, o se cambia de sala): devuelve todo, no marca nada y vuelve a correr entera.
@@ -221,6 +251,16 @@ func _cut() -> void:
     _player.health = 0
     await _seconds(0.5)
     _check(not _running(node) and _player.model.visible and Dialogue.holds() == 0 and not GameState.has_flag("met:arturo"), "Corte: si muere, la escena suelta todo y no queda vista")
+    room = await _enter("res://levels/tracks/vagon_reventado.tscn", "from_house", [])
+    node = room.get_node("Interactables/SceneVagon")
+    _player.interaction.use(room.get_node("Interactables/TrackExit"))
+    await _starts(node, 1.0)
+    _reel(node).set("clock", 35.25)
+    await _seconds(0.5)
+    _check(root.disable_3d, "Corte: el video del vagón está corriendo")
+    SceneLoader.go_to("res://levels/tracks/switch_house.tscn", "from_wagon")
+    await _seconds(1.5)
+    _check(not root.disable_3d and Dialogue.holds() == 0 and not GameState.has_flag("chapter_done:2"), "Corte: si se corta en el video, el mundo se vuelve a dibujar")
     room = await _enter("res://levels/station/south_platform.tscn", "from_storeroom", ["beat:paz_1", "beat:paz_2"])
     node = room.get_node("Interactables/SceneManos")
     _check(await _starts(node, 4.0), "Corte: «Las manos» parte")

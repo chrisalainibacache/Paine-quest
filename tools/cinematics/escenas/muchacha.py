@@ -35,13 +35,13 @@ def se_para(t, yaw, desde=.30, vel=.62):
 # 1. Isabella entra y la encuentra agachada.
 t = E.time(0, 3.3); F = len(t); p = crouched(t, -55, mix(many(v(1.0, .42, .1), F), v(-2.3, 1.5, .03), ease(t, .9, 1.35)), eyes=mix(many(v(1.0, .42, .1), F), v(-2.3, 1.5, .03), ease(t, .75, .95)), seed=3); face(p, t, [], worry=.8, jaw=.03, amp=.6)
 e = act(ELLA, t, [("f_walk_slow_01", .1, .62, None, False), ("f_idle_nervous_01", 4., .8, ease(t, 1.5, 2.3), True)], (0, .02), 98, False); x = -2.62 + .70 * ease(t, -1.2, 2.2); e.root[:, 0] += x - e.root[:, 0]; e.fk(); look(e, ELLA, mix(many(v(.5, 1.4, .3), F), v(AG[0], .95, AG[1]), ease(t, .8, 1.5)))
-E.shot((2.55, 2.35, 1.95), (-.55, .55, -.75), 58, {"muchacha": (p, None), "isabella": (e, her_face(t, [], (2.1,), fear=.3 * ease(t, .9, 1.3)))}, None, (), R0, [light((.6, 2.0, -.3), CAL, .4, 3.5, solo=True)], to_cam=(2.45, 2.25, 1.80), to_fov=54, toca={("muchacha", "R"): boca(p)}, leo=[[-1.6, 0, -.35], 110])
+E.shot((2.55, 2.35, 1.95), (-.55, .55, -.75), 58, {"muchacha": (p, None), "isabella": (e, her_face(t, [], (2.1,), fear=.3 * ease(t, .9, 1.3)))}, None, (), R0, [light((.6, 2.0, -.3), CAL, .4, 3.5, solo=True)], to_cam=(2.45, 2.25, 1.80), to_fov=54, toca={("muchacha", "R"): boca(p)}, leo=[[-1.6, 0, -.35], -136.8, "", [0.0, 1.4, 0.0]])
 E.cue(0, "hush", E.d["length"] + 3); E.cue(.05, "door_close", -12, [-3., 1., 0]); E.cue(.45, "step_wood", -11, [-2.5, 0, 0]); E.cue(1.15, "step_wood", -12, [-2.1, 0, 0]); E.cue(1.0, "cloth_move", -13, [.8, .5, -1.5], 1.1)
 
 # 2. De cerca: se destapa la boca.
 t = E.time(3.3, 6.5); F = len(t); un = 1 - ease(t, .35, 1.15); at_ = v(-1.45, 1.50, -.15); p = crouched(t, -50, at_, un, eyes=keys(t, [(0, at_), (1.2, at_), (1.5, v(-1.45, 1.0, -.1)), (2.1, v(-1.45, 1.0, -.1)), (2.4, at_), (4, at_)]), seed=8, jitter=.03)
 face(p, t, [(.75, .3, "¡Ay!"), (1.2, .7, "¿Estái mordida?"), (2.1, .65, "¿Estái viva?")], worry=.95, brow=.35, lids=-.25, jaw=.05, blinks=(.6, 2.0), amp=.6)
-E.shot((-.55, 1.02, -.62), (.72, .88, -1.55), 40, {"muchacha": (p, None)}, None, (), RS, [light((-.2, 1.6, -.5), CAL, .5, 2.8, solo=True)], to_fov=36, sin_sombra=True, shake=.5, toca={("muchacha", "R"): boca(p)}, leo=[[-.25, 0, -1.35], 70])
+E.shot((-.55, 1.02, -.62), (.72, .88, -1.55), 40, {"muchacha": (p, None)}, None, (), RS, [light((-.2, 1.6, -.5), CAL, .5, 2.8, solo=True)], to_fov=36, sin_sombra=True, shake=.5, toca={("muchacha", "R"): boca(p)}, leo=[[-.25, 0, -1.35], -176.8, "", [0.0, 1.4, 0.0]])
 E.say(3.95, 6.35, "Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?"); E.cue(3.7, "cloth_move", -14, [.7, .8, -1.5], 1.15)
 
 # 3. Se para: se ve entero, de agachada a de pie, y da el primer paso.
@@ -49,7 +49,7 @@ t = E.time(6.5, 6.5 + PARA); F = len(t); p = se_para(t, -55); su = 1 - ease(t, .
 for s, m in (("L", 1), ("R", -1)):
     f, l = dir_(-55); knee = p.P[:, A.leg[s][1]] + f * .01 + v(0, .075, 0) - l * .02 * m; hand(p, A, s, knee, l * m * .8 + v(0, -.4, 0), su); palm(p, A, s, f * .75 + v(0, -.55, 0), v(0, -1, 0) - f * .4, su); curl(p, A, s, 24 - 8 * ease(t, 1., 1.5), 10)
 look(p, A, mix(many(v(-1.45, 1.40, -.1), F), CI, ease(t, .4, 1.4)), w=.8, max_head=1.0); face(p, t, [], worry=.8, jaw=.05, blinks=(.35, 1.6), amp=.6)
-E.shot((-1.05, 1.22, .10), (.75, .62, -1.50), 46, {"muchacha": (p, None)}, None, (), .80, [light((-.2, 2.0, -.4), CAL, .55, 3.6, solo=True)], to_cam=(-1.10, 1.34, .16), to_aim=(.72, 1.02, -1.45), sin_sombra=True, shake=.5, leo=[[-.25, 0, -1.35], 70])
+E.shot((-1.05, 1.22, .10), (.75, .62, -1.50), 46, {"muchacha": (p, None)}, None, (), .80, [light((-.2, 2.0, -.4), CAL, .55, 3.6, solo=True)], to_cam=(-1.10, 1.34, .16), to_aim=(.72, 1.02, -1.45), sin_sombra=True, shake=.5, leo=[[-.25, 0, -1.35], -176.8, "", [0.0, 1.4, 0.0]])
 E.cue(6.85, "cloth_move", -9, [.7, .8, -1.5], 1.0); E.cue(8.05, "step_wood", -13, [.7, 0, -1.4], 1.05); E.corre = PARA
 
 # 3b. Se acerca un paso, con las manos adelante.

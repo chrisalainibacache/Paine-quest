@@ -614,6 +614,8 @@ func _discard_block_reason(item: ItemData) -> String:
     if item.kind == ItemData.Kind.WEAPON and item == GameState.equipped \
             and GameState.inventory.count_of(item) <= 1:
         return "Primero debo equipar otra arma."
+    if item.id == GameState.PISTOL.id:   # la saca en la escena del vagón: siempre la lleva
+        return "La pistola se queda conmigo."
     return ""
 
 
@@ -715,6 +717,9 @@ func _move_selected() -> void:
     var destination: Inventory = GameState.inventory if _chest_mode else GameState.chest
     var item: ItemData = source.get_item(selected)
     if item == null or item.kind == ItemData.Kind.KEY or item.kind == ItemData.Kind.MAP:
+        return
+    if not _chest_mode and item.kind == ItemData.Kind.WEAPON and not _discard_block_reason(item).is_empty():
+        item_text.text = _discard_block_reason(item)
         return
     var count: int = source.get_count(selected)
     var left: int = destination.add(item, count)

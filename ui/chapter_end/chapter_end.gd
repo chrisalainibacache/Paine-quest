@@ -3,7 +3,7 @@ extends Control
 ## comienzo apenas se abre: volver al título o cerrar la app aquí no pierde el capítulo terminado.
 
 const TITLE_SCENE := "res://ui/title/title_screen.tscn"
-const CREDITS_AFTER := 9.0
+const FINALE := preload("res://ui/chapter_end/chapter_finale.gd")
 const GAME_SCENE := "res://main.tscn"
 ## Último capítulo jugable en la versión publicada (Google Play: capítulos 1 y 2).
 ## Subir a 5 para volver a ofrecer el resto.
@@ -41,11 +41,6 @@ var release_last_chapter := RELEASE_LAST_CHAPTER
 func _ready() -> void:
     get_tree().paused = false
     chapter = int(GameState.get_flag("last_chapter_done", 1))
-    if chapter == 5:
-        var epilogue_audio := AudioDirector.new()
-        epilogue_audio.name = "EpilogueAudioDirector"
-        add_child(epilogue_audio)
-        AudioDirector.play_music("leo")
     var texts: Array = TEXTS.get(chapter, TEXTS[1])
     $Title.text = texts[0]
     $Subtitle.text = texts[1]
@@ -60,19 +55,30 @@ func _ready() -> void:
     $Buttons/Continue.pressed.connect(continue_to_next_chapter)
     if chapter == 5 or chapter == release_last_chapter:
         # Último capítulo que se juega: después vienen los créditos, solos o con el botón.
+        var finale := FINALE.new()
+        finale.name = "Finale"
+        if chapter == 5:
+            finale.track = "leo"
+        add_child(finale)
         $Buttons/Continue.visible = true
         $Buttons/Continue.text = "CRÉDITOS"
         $Buttons/Continue.pressed.disconnect(continue_to_next_chapter)
-        $Buttons/Continue.pressed.connect(_credits)
-        get_tree().create_timer(CREDITS_AFTER).timeout.connect(_credits)
+        $Buttons/Continue.pressed.connect(finale.roll)
     $Buttons/Back.pressed.connect(func() -> void: get_tree().change_scene_to_file(TITLE_SCENE))
-    modulate.a = 0.0
-    create_tween().tween_property(self, "modulate:a", 1.0, 1.5)
+    if not has_node("Finale"):
+        _open_from_black()
 
 
-func _credits() -> void:
-    if is_inside_tree():
-        get_tree().change_scene_to_file("res://ui/title/credits_screen.tscn")
+## Se aclara desde negro. Antes aparecía la pantalla entera, también su fondo, y debajo se veía un segundo y medio el gris del motor (dev-51).
+func _open_from_black() -> void:
+    var cover := ColorRect.new()
+    cover.color = Color.BLACK
+    cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+    add_child(cover)
+    var tween := create_tween()
+    tween.tween_property(cover, "color:a", 0.0, 1.5)
+    tween.tween_callback(cover.queue_free)
 
 
 func _has_next_chapter() -> bool:

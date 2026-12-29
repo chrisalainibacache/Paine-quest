@@ -172,6 +172,16 @@ def her_face(t, lines=(), blinks=(), fear=0.0, shut=0.0, cry=0.0, gasp=0.0, doub
     return s
 
 
+def firme(t, blinks=(), w=1.):
+    """Isabella decidida: ceño abajo, ojos apenas entornados y la boca apretada con las comisuras hacia abajo (con `firm` solo, parece que sonríe)."""
+    s = her_face(t, [], blinks, firm=w); o = np.ones(len(t)) * w
+    for n, sd in enumerate(("Left", "Right")): s["AK_%02d_MouthFrown%s" % (30 + n, sd)] = .55 * o; s["AK_%02d_MouthPress%s" % (36 + n, sd)] = .45 * o; s["AK_%02d_NoseSneer%s" % (50 + n, sd)] = .30 * o; s["AK_%02d_BrowDown%s" % (1 + n, sd)] = 1. * o
+    return s
+def caras(a, b, w):
+    """de una cara a otra, por cuadro."""
+    return {k: a.get(k, 0 * w) * (1 - w) + b.get(k, 0 * w) * w for k in set(a) | set(b)}
+
+
 def v(*x): return np.array(x, float)
 def unit(a): a = np.asarray(a, float); return a / np.linalg.norm(a, axis=-1, keepdims=True)
 def bone(who, side, finger, joint):

@@ -10,6 +10,7 @@ const FOLDER := "res://data/live/"
 
 var _data: Dictionary = {}
 var _black: CanvasLayer
+var _film: CanvasLayer   # el trozo de video
 var _own_air: Environment   # el aire de la sala con que se armó el del plano
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
@@ -39,6 +40,8 @@ static func files_of(data: Dictionary, scene_id: String) -> PackedStringArray:
             files.append(FOLDER + scene_id + "/" + clip + ".res")
     for track: Array in data.get("pistas", []):
         files.append(track[0])
+    if data.has("video"):
+        files.append(FOLDER + scene_id + "/" + data["video"]["archivo"])
     return files
 
 
@@ -135,6 +138,8 @@ func _show(t: float) -> void:
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
     _frame(shots[index], t, cut)
+    if _data.has("video") and t >= float(_data["video"]["at"]):
+        _roll_film(_data["video"])
     if _data.has("negro") and t >= float(_data["negro"]):
         _black_out()
 
@@ -153,7 +158,56 @@ func _black_out() -> void:
     get_parent().add_child(_black)
 
 
+## `video`: {at, archivo[, db, alto]}: desde ese segundo, entre las dos franjas negras de siempre, corre un video (Ogg Theora, lo único que Godot
+## trae para el teléfono) con su sonido. `alto`: qué parte se conserva, porque el hueco es más ancho que el video: de 0 (lo de arriba) a 1 (lo de
+## abajo), o una curva [[segundo del video, cuánto]…] para que la vista suba o baje. Mientras corre, la sala no se dibuja.
+func _roll_film(spec: Dictionary) -> void:
+    if not is_instance_valid(_film):
+        _film = CanvasLayer.new()
+        _film.name = "Video"
+        _film.layer = _letterbox.layer - 1
+        var back := ColorRect.new()
+        back.name = "Back"
+        back.color = Color.BLACK
+        back.set_anchors_preset(Control.PRESET_FULL_RECT)
+        back.visible = false
+        _film.add_child(back)
+        var screen := VideoStreamPlayer.new()
+        screen.name = "Screen"
+        screen.stream = load(FOLDER + id + "/" + spec["archivo"])
+        screen.expand = true
+        screen.bus = &"Ambience"
+        screen.volume_db = spec.get("db", 0.0)
+        screen.process_priority = -1   # avanza antes que esta función: la altura de la vista corresponde al cuadro que se ve
+        back.add_child(screen)
+        add_child(_film)
+        screen.play()
+    var shown := _film.get_node("Back/Screen") as VideoStreamPlayer
+    if shown.stream_position <= 0.0:   # antes del primer cuadro se sigue viendo la sala, y si el video se acaba antes que la escena queda el último
+        return
+    get_viewport().disable_3d = true
+    (_film.get_node("Back") as Control).visible = true
+    var view := (_film.get_node("Back") as Control).size
+    var gap := Vector2(view.x, view.y * (1.0 - 2.0 * LETTERBOX.BAR_FRACTION))
+    var picture := Vector2(16.0, 9.0) * maxf(gap.x / 16.0, gap.y / 9.0)
+    shown.size = picture
+    shown.position = Vector2((gap.x - picture.x) * 0.5, (view.y - gap.y) * 0.5 + (gap.y - picture.y) * _height_at(spec.get("alto", 0.5), shown.stream_position))
+
+
+static func _height_at(spec: Variant, t: float) -> float:
+    if not spec is Array:
+        return float(spec)
+    var level := float(spec[0][1])
+    for i in (spec as Array).size() - 1:
+        if t >= float(spec[i][0]):
+            level = remap(minf(t, float(spec[i + 1][0])), float(spec[i][0]), float(spec[i + 1][0]), float(spec[i][1]), float(spec[i + 1][1]))
+    return level
+
+
 func stop(completed: bool) -> void:
+    if is_instance_valid(_film):
+        get_viewport().disable_3d = false
+        _film.queue_free()
     if not completed and is_instance_valid(_black):
         _black.queue_free()
     super(completed)

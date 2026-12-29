@@ -1,7 +1,7 @@
 # Ficha de Google Play — Paine
 
 **Estado:** propuesta de publicación; revisar contra el AAB final y completar los campos [CONFIRMAR].  
-**Nombre configurado en el proyecto:** Paine.  
+**Nombre configurado en el proyecto:** Paine Quest.  
 **Versión de proyecto revisada:** 0.8.4; no asumir que será la versión pública.
 
 ## 1. Nombre de la aplicación

@@ -35,6 +35,7 @@ func _run() -> void:
         root.add_child(title)
         await process_frame
         _check(title.get_node_or_null("CreditsButton") is Button, "el título incluye el botón CRÉDITOS")
+        _check(title.get_node_or_null("BossButton") == null, "el título no trae botones de prueba")
         _check(title.get_node_or_null("OptionsButton") is Button, "el título incluye el botón OPCIONES")
         _check(title.get_node_or_null("OptionsMenu") is Control, "el título integra el menú de opciones")
         _check(AudioDirector.current_music_track() == "title", "el título inicia la música title")

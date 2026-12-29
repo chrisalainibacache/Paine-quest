@@ -56,6 +56,14 @@ def hold(p, who, side, at, fingers, normal, pole, w=1.0, g=56, radius=.017, inde
     goal = many(at, F) - f * .088 - n * (.012 + radius); hand(p, who, side, goal, pole, w_); off = p.P[:, who.arm[side][2]] - goal; palm(p, who, side, f, n, w_); curl(p, who, side, g, w=w_, spread=.4)
     if index is not None: finger(p, who, side, "Index", index, 2., w_)
     thumb(p, who, side, (22, -14, 26, 18, 30), w_); return many(at, F) + off   # si el brazo no alcanza, dónde quedó de verdad
+PISTOLA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "agarre_pistola.json")))   # mano_en.py
+def en_pistola(p, who, como, pos, giro, pole, w=1.0, corrida=0., fuera=None, abre=0., wd=None):
+    """la mano en la pistola (tools/cinematics/pistola.py): «empuna» (derecha), «apoya» (izquierda sobre la derecha) o «corre» (izquierda en la corredera, `corrida` metros atrás).
+    `fuera`: metros que se aparta, en los ejes del arma (por cuadro); `abre`: 0 a 1, dedos abiertos mientras va o viene; `wd`: el peso de los dedos, si no es `w`."""
+    A = PISTOLA[como]; side = A["lado"]; F = len(p.t); k = lambda q: qr(giro, np.broadcast_to(np.asarray(q, float), (F, 3))); goal = many(pos, F) + k(A["muneca"]) - k((0, 0, 1.)) * (np.asarray(corrida) * np.ones(F))[:, None]; goal = goal if fuera is None else goal + qr(giro, many(fuera, F)); ab = 1 - .72 * np.asarray(abre) * np.ones(F); wd = w if wd is None else wd
+    hand(p, who, side, goal, pole, w); palm(p, who, side, k(A["dedos"]), k(A["palma"]), w)
+    for f, q in A["dobla"].items(): finger(p, who, side, f, [x * ab for x in q[:3]], q[3], wd)
+    thumb(p, who, side, np.array(A["pulgar"])[None] * np.stack([ab, 1 + 0 * ab, 1 + 0 * ab, ab, ab], -1), wd)
 def pose_of(c, U, N): return c, frame(np.cross(U, N), U)   # posición y giro de un objeto cuya cara mira a N
 def along(direction, up=UP):
     """giro de un arma o linterna cuyo +Z va por `direction`."""

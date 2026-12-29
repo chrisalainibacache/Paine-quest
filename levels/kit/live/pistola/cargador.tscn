@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://levels/kit/props/meshes/pistola_cargador.obj" id="1"]
+
+[sub_resource type="FastNoiseLite" id="Grano"]
+frequency = 0.045
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Parejo"]
+colors = PackedColorArray(0.78, 0.78, 0.78, 1, 1, 1, 1, 1)
+
+[sub_resource type="NoiseTexture2D" id="Uso"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Parejo")
+noise = SubResource("Grano")
+
+[sub_resource type="NoiseTexture2D" id="Poro"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("Grano")
+
+[sub_resource type="StandardMaterial3D" id="acero"]
+albedo_color = Color(0.115, 0.122, 0.135, 1)
+metallic = 0.72
+roughness = 0.42
+roughness_texture = SubResource("Uso")
+normal_enabled = true
+normal_scale = 0.105
+normal_texture = SubResource("Poro")
+uv1_triplanar = true
+uv1_scale = Vector3(14, 14, 14)
+
+[sub_resource type="StandardMaterial3D" id="marco"]
+albedo_color = Color(0.052, 0.052, 0.057, 1)
+metallic = 0
+roughness = 0.55
+roughness_texture = SubResource("Uso")
+normal_enabled = true
+normal_scale = 0.105
+normal_texture = SubResource("Poro")
+uv1_triplanar = true
+uv1_scale = Vector3(14, 14, 14)
+
+[sub_resource type="StandardMaterial3D" id="bronce"]
+albedo_color = Color(0.62, 0.42, 0.15, 1)
+metallic = 0.95
+roughness = 0.28
+
+[node name="Cargador" type="Node3D"]
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+surface_material_override/0 = SubResource("acero")
+surface_material_override/1 = SubResource("marco")
+surface_material_override/2 = SubResource("bronce")

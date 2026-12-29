@@ -20,7 +20,7 @@ const RANGE := {
 ## Lo más que gira cada hueso respecto del anterior en un cuadro (1/30 s).
 const JUMP := {"UpperArm": 34.0, "LowerArm": 34.0, "Hand": 26.0, "UpperLeg": 24.0, "LowerLeg": 28.0, "Foot": 24.0, "Spine": 14.0, "Head": 22.0}
 ## Tramos en que el cuerpo no se mueve por su cuenta: {actuación: [[desde, hasta], …]}.
-const HURT := {"salinas_tope": [[9.2, 9.75], [25.2, 40.0]]}   # el vagón lo aplasta; cae
+const HURT := {"salinas_tope": [[9.2, 9.75], [25.2, 40.0]], "soldado_8": [[1.53, 5.0]]}   # el vagón lo aplasta y cae; Skull lo arranca de la puerta (El vagón)
 var _failures := 0
 var _limit := {}
 

@@ -291,7 +291,7 @@ La primera entrega técnica añade una conexión de prueba LAN, no el modo coope
 
 ### Pantalla de título (decisión de Chris, noviembre)
 Fondo: **bosque con niebla y la vía del tren al atardecer, con dos figuras caminando hacia el sol** (imagen aportada por Chris, `assets/ui/title_bg.jpg`; respaldo
-renderizado con `tools/prerender/render_title.gd`). Título «PAINE» en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
+renderizado con `tools/prerender/render_title.gd`). Título «PAINE QUEST» (el mismo nombre y la misma letra del tráiler, con una raya roja debajo; muestra del 29-12-2026) en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
 **acento dorado**. Todo alineado a la **izquierda** y un acercamiento muy lento (22 s) del fondo.
 
 ### Capítulo 4 — La Maestranza (diseño aprobado por Chris; APROBADO D, 2026-11-21)
@@ -668,7 +668,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 
 5. **Skull jugable como jefe (prototipo, Claude):** `data/enemies/skull.tres` (120 de vida) + `actors/enemies/infected_skull_kit.gd` (≈2,5 m, brazos largos, garras, cráneo, púas) + `skull_charge.gd`: **embestida** (rugido de 0,9 s, carrera de 1,1 s a 6,5 m/s; se esquiva apartándose); si choca con una pared o un vagón **queda aturdido 3 s y recibe doble daño**; si alcanza a Isabella pega 45. Falta la arena (P18 deja los vagones y coberturas del patio) y el aspecto final. Revisión: `tools/capture_infected_closeup.gd … skull`.
 
-6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). **Se prueba desde el título con el botón «JEFE · PRUEBA»** (partida aparte con armas; no toca el guardado).
+6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). El botón «JEFE · PRUEBA» del título se quitó el 29-12-2026 (Chris: «Jefe prueba sácalo»); la arena queda solo para `tests/enemies_test.gd`.
 
 7. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
    *(Reemplazado por la decisión 10.)* **Revisión de puzles (2026-12-02):** el código 0427 sale de una suma (el tren salió de Buin a las 4:10 + trayecto de 17 min de la pizarra de la garita), sin reloj. La llave administrativa abre el archivador de la oficina y los dos gabinetes de la garita (sin sello). Se eliminan las llaves del taller y del panel de la fosa (el panel solo exige la energía del taller); el casillero 07 lleva cinta amarilla; el orden de las palancas del cierre sale del diagrama y el del desvío, del diario de Jorge (jueves 13:35). El puesto sanitario es sala segura real: máquina de escribir + baúl.
@@ -958,4 +958,9 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Galpón:** es la misma sala de la escena. Queda con el vagón cerrando el piso del este; las cámaras miran al este y se planifican así. Los infectados llegan con el choque.
 - **Cuerpos de las escenas como infectados:** `infected_rise.gd` les apoya los pies y la cadera en el piso.
 - **Salida de capítulo con escena** (`chapter_exit.gd`, `scene`): sin `question` no pregunta. Después del capítulo 2 van los créditos.
+- **Fin del capítulo 2 y créditos (2026-12-29, Chris: «Quiero ver cómo quedará»).** `ui/chapter_end/chapter_finale.gd`: tras el negro de El vagón, 1,2 s de
+  silencio; con el primer golpe de «A Lurking Evil» (la música del tráiler) sale FIN DEL CAPÍTULO 2, al compás siguiente CONTINUARÁ…, después tiempo, notas y
+  botones, y al tercer compás los créditos. `credits_roll.tscn`: suben solos 53 s a la derecha mientras al fondo pasan las salas vacías de vuelta hasta el andén,
+  y cierran con PAINE QUEST y «Gracias por jugar»; de ahí al título. SALTAR o «atrás» los corta. El texto es `credits_text.gd` (corto, con las atribuciones
+  obligatorias); la lista completa sigue siendo CREDITS.md, en CRÉDITOS del título. No se cuenta nada más de la historia. El fin del capítulo 1 no cambia.
 - La mano de vieja de «El tope», quién estuvo en el vagón y qué es Skull **no se explican**.

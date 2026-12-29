@@ -10,11 +10,13 @@ s.node("Background", "TextureRect", ".", anchors_preset="15", anchor_right="1.0"
 s.node("Shade", "ColorRect", ".", anchors_preset="15", anchor_right="1.0", anchor_bottom="1.0", grow_horizontal="2", grow_vertical="2",
        color=col((0.0, 0.0, 0.0, 0.12)), mouse_filter="2")
 s.node("Title", "Label", ".", anchors_preset="0", anchor_left="0.0", anchor_right="0.0", grow_horizontal="1",
-       offset_left="70.0", offset_top="110.0", offset_right="800.0", offset_bottom="250.0", horizontal_alignment="0",
-       text='"P A I N E"', theme_override_font_sizes_font_size="104", theme_override_colors_font_color=col((0.94, 0.91, 0.86)),
+       offset_left="70.0", offset_top="112.0", offset_right="800.0", offset_bottom="222.0", horizontal_alignment="0",
+       text='"PAINE QUEST"', theme_override_font_sizes_font_size="80", theme_override_colors_font_color=col((0.94, 0.91, 0.86)),
        theme_override_colors_font_shadow_color=col((0, 0, 0, 0.85)), theme_override_constants_shadow_offset_x="3", theme_override_constants_shadow_offset_y="3")
+s.node("TitleLine", "ColorRect", ".", anchors_preset="0", offset_left="74.0", offset_top="218.0", offset_right="720.0", offset_bottom="221.0",
+       color=col((0.72, 0.13, 0.11)), mouse_filter="2")
 s.node("Subtitle", "Label", ".", anchors_preset="0", anchor_left="0.0", anchor_right="0.0", grow_horizontal="1",
-       offset_left="74.0", offset_top="252.0", offset_right="800.0", offset_bottom="290.0", horizontal_alignment="0",
+       offset_left="74.0", offset_top="240.0", offset_right="800.0", offset_bottom="278.0", horizontal_alignment="0",
        text='"La estación  ·  Las vías"', theme_override_font_sizes_font_size="26", theme_override_colors_font_color=col((0.9, 0.86, 0.8)),
        theme_override_colors_font_shadow_color=col((0, 0, 0, 0.85)), theme_override_constants_shadow_offset_x="2", theme_override_constants_shadow_offset_y="2")
 s.node("Menu", "VBoxContainer", ".", anchors_preset="0", anchor_left="0.0", anchor_right="0.0", grow_horizontal="1",
@@ -28,9 +30,6 @@ s.node("Graphics", "Button", "Menu", custom_minimum_size="Vector2(0, 68)", text=
        script=s.res("res://ui/graphics_toggle.gd", "Script"))
 s.node("Brightness", "Button", "Menu", custom_minimum_size="Vector2(0, 68)", text='"BRILLO 3/5"', theme_override_font_sizes_font_size="26",
        script=s.res("res://ui/brightness_toggle.gd", "Script"))
-s.node("BossButton", "Button", ".", anchors_preset="1", anchor_left="1.0", anchor_top="0.0", anchor_right="1.0", anchor_bottom="0.0",
-       grow_horizontal="0", offset_left="-250.0", offset_top="20.0", offset_right="-20.0", offset_bottom="76.0", text='"JEFE · PRUEBA"',
-       theme_override_font_sizes_font_size="20", focus_mode="0")
 s.node("OptionsButton", "Button", ".", anchors_preset="0", anchor_left="0.0", anchor_top="0.0", anchor_right="0.0", anchor_bottom="0.0",
        grow_horizontal="0", grow_vertical="0", offset_left="20.0", offset_top="20.0", offset_right="240.0", offset_bottom="76.0",
        custom_minimum_size="Vector2(220, 56)", text='"OPCIONES"', theme_override_font_sizes_font_size="24", focus_mode="0")
