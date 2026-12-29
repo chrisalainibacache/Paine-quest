@@ -166,6 +166,13 @@ func _chest_and_labels() -> void:
     var menu: CanvasLayer = main.get_node("InventoryMenu")
     menu.open_chest(main.player)
     await _frames(2)
+    GameState.equipped = load("res://data/items/shotgun.tres")   # aunque lleve otra arma en la mano
+    menu.select(0)
+    menu._move_selected()
+    menu.discard_button.pressed.emit()
+    _check(GameState.inventory.has_id("pistol") and not GameState.chest.has_id("pistol") and menu.discard_button.disabled,
+        "la pistola no se deja en el baúl ni se bota: la saca en la escena del vagón")
+    GameState.equipped = PISTOL
     menu.select(1)
     var label: Label = menu._counts[1]
     _check(label.text == "344", "la casilla muestra 344 (%s)" % label.text)

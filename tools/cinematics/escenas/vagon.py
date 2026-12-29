@@ -82,13 +82,17 @@ t = E.time(10.3, 12.0); F = len(t); YC = -100.; e = corre(ELLA, t, (1.52, .92), 
 E.shot((.25, 1.02, -1.27), (1.30, .94, .84), 65, {"isabella": (e, her_face(t, [], (), fear=1., gasp=.4)), "soldado": cadaver(t)}, None, (), 1.0, [light((.1, 1.9, -.9), LUN, 1.1, 3.8), light((-1.6, 1.7, .5), FAR, .9, 3.6), light((3.6, 1.4, 1.9), FUE, 3.0, 5.4, curva=[[0, 2.2], [.6, 3.4], [1.2, 4.6], [1.7, 5.4]])], to_aim=(-.85, .90, .46), shake=.9, captura=("isabella",))
 PIES = [e.P[:, ELLA.leg[q][2]] for q in "LR"]; PISA = sorted(round(10.3 + t[k], 3) for x in PIES for k in range(2, F) if x[k, 1] < x[0, 1] + .022 and x[k - 1, 1] >= x[0, 1] + .022 and t[k] < 1.7); print("pisa en", PISA)
 # ---- debajo de la camilla ----
-YT = 90; TE = v(-2.58, .150, -.56); fT, lT = dir_(YT); LEO = [[-1.98, 0, -.92], -112, "LieIdle"]
+YT = 90; TE = v(-2.58, .150, -.56); fT, lT = dir_(YT); LEO = [[-1.80, 0, -.735], 90, "LieIdle", [2.7, .9, 1.5]]   # echada a su lado, entre ella y el fierro de la camilla, mirando la puerta
+def sobre_leo(p, donde=None, rumbo=None, cae=None, dobla=None):
+    """la mano izquierda encima del lomo de la gata, sin apretarla."""
+    hand(p, ELLA, "L", v(*(donde or MANO_LEO)), lT * .8 + UP * .25); r_ = np.radians(RUMBO_LEO if rumbo is None else rumbo); fd = fT * np.cos(r_) - lT * np.sin(r_); c_ = CAE_LEO if cae is None else cae; palm(p, ELLA, "L", unit(fd - UP * c_), unit(-UP - fd * c_)); curl(p, ELLA, "L", DOBLA_LEO if dobla is None else dobla, 8)
+MANO_LEO = (-1.92, .18, -.80); RUMBO_LEO = 25.; CAE_LEO = 0.; DOBLA_LEO = 20
 def tendida(t, gaze, eyes=None, start=1., w=.7, seed=5):
     """de guata bajo la camilla, el pecho despegado del suelo: la izquierda rodeando a la gata y la derecha en el suelo (en la boca, de cerca, los
     dedos se veían larguísimos)."""
     F = len(t); p = act(ELLA, t, [("f_idle_breathe_01", start, .6, None, True)], (TE[0], TE[2]), YT, False); p.root = p.root * 0 + TE; p.fk(); p.turn(0, qaxis(tuple(lT), np.radians(86.))); p.turn(ELLA.spine, qaxis_v(np.broadcast_to(lT, (F, 3)).astype(float), np.radians(-20. + .8 * np.sin(t * 2 * np.pi * .75)))); p.turn(ELLA.neck, qaxis(tuple(lT), np.radians(-30.))); p.turn(ELLA.head, qaxis(tuple(lT), np.radians(-22.)))
     for sd, m, k in (("L", 1, .84), ("R", -1, .80)): a = ELLA.leg[sd]; ft = TE - fT * k + lT * m * .11 + v(0, -.045, 0); p.reach(a[0], a[1], a[2], many(ft, F), many(v(0, -1, 0) + lT * m * .5, F), 1.); p.orient(a[2], qm(np.broadcast_to(qaxis(tuple(lT), np.radians(150.)), (F, 4)), np.broadcast_to(qm(qaxis((0, 1., 0), np.radians(float(YT))), ELLA.b.R[a[2]]), (F, 4))), 1.)
-    look(p, ELLA, gaze, eyes, w, max_head=.7, seed=seed, jitter=.012); hand(p, ELLA, "L", v(-2.10, .175, -.84), lT * .9 + v(0, -.4, 0) - fT * .3); palm(p, ELLA, "L", unit(fT * .92 + lT * .10 + UP * .10), unit(-lT * .45 - UP * .9)); curl(p, ELLA, "L", 24, 10)
+    look(p, ELLA, gaze, eyes, w, max_head=.7, seed=seed, jitter=.012); sobre_leo(p)
     hand(p, ELLA, "R", v(-1.86, .05, -.36), -lT * .8 + UP * .5); palm(p, ELLA, "R", unit(fT + lT * .15), v(0, -1, 0)); curl(p, ELLA, "R", 14, 8)
     return p
 OJ = v(-1.90, .27, -.55)
@@ -134,10 +138,10 @@ r3 = np.random.RandomState(4); par = [[k * .1, .5 + 1.5 * r3.rand()] for k in ra
 E.shot((.34, .24, -.66), (2.26, .42, 1.20), 30, {"soldado": sol}, {}, ("Sangre",), .40, [light((1.2, 1.35, -.3), NOC, .55, 3.0, esp=.9), light((3.9, 1.7, 4.4), LUN, 1.8, 3.2, esp=.8), light((3.0, .5, 1.75), FUE, 1., 2.4, esp=.9, curva=par), light((1.0, 1.0, .1), (1., .84, .74), .75, 2.8, esp=.9)], to_cam=(.44, .25, -.54), to_aim=(2.20, .50, 1.10), to_fov=35, shake=.7, polvo={"Sangre": 0.}, sale=("soldado",), captura=("soldado",), bestia=skull("arrastrar", [[0, 3.30, -.85, 2.85, 20], [.76, 3.30, -.85, 2.88, 20, 1], [.88, 3.32, -.85, 2.99, 23, 1], [1.18, 3.31, -.85, 2.98, 20, 1], [1.30, 3.34, -.85, 3.09, 24, 1], [1.55, 3.32, -.85, 3.05, 20, 1], [2.05, 2.75, -.85, 3.7, -10, 1], [5., 2.5, -.85, 3.75, -20, 1]], 1.2, brasa=[[0, 1.6]]))
 
 # 9. Debajo de la camilla. Aprieta los ojos con el último golpe, los abre, saca la pistola y se arrastra hacia afuera.
-t = E.time(28.6, 30.0); F = len(t); PTA = v(2.7, .95, 1.5); sale_ = ease(t, .98, 2.1); e = tendida(t, mix(many(v(2.6, .5, 1.5), F), many(v(2.6, .75, 1.4), F), ease(t, .5, .9)), start=6., seed=11, w=.75); e.root = e.root + (fT * .34 + UP * .05)[None] * sale_[:, None]; e.fk()
-hand(e, ELLA, "L", v(-2.02, .10, -.86), lT * .9 + v(0, -.4, 0) - fT * .3); palm(e, ELLA, "L", unit(fT * .92 + lT * .10 + UP * .10), unit(-lT * .45 - UP * .9)); curl(e, ELLA, "L", 24, 10)
-sac = ease(t, .38, .92); g0, g1 = v(-2.12, .085, -.34), v(-1.70, .092, -.425); gp = mix(many(g0, F), many(g1, F), sac) + UP * (.035 * np.sin(np.pi * sac))[:, None] + (fT * .16 + UP * .03)[None] * sale_[:, None]; gd_ = unit(mix(many(v(.95, .16, .30), F), many(v(.97, .10, .22), F), sac)); gq = along(gd_, unit(UP * .75 - lT * .66)); en_pistola(e, ELLA, "empuna", gp, gq, -lT * .75 + UP * .55); acomodar(e, ELLA)
-ab_ = ease(t, .26, .44); E.shot((-.86, .36, -.40), (-1.80, .222, -.50), 43, {"cerca": (e, caras(her_face(t, [], (), fear=.55, cry=.45 * (1 - ab_), shut=.95 * (1 - ab_)), firme(t, (1.0,)), ease(t, .42, 1.05)))}, {"Armazon": (gp, gq), "Cargador": (gp, gq), "Corredera": (gp, gq)}, ("Sangre",), .50, [light((-1.10, .75, .10), NOC, .62, 1.9, solo=True, esp=.6), light((-.9, .55, -.1), NOC, .30, 1.6, esp=.9), light((-.4, .40, .35), FUE, 0, 2.4, curva=[[k * .1, .30 + .8 * r3.rand()] for k in range(24)])], to_fov=38, shake=.6, polvo={"Sangre": -4.6}, leo=[[-1.98, 0, -.965], -112, "LieIdle"], captura=("cerca",))
+t = E.time(28.6, 30.0); F = len(t); PTA = v(2.7, .95, 1.5); sale_ = ease(t, .98, 2.1); e = tendida(t, mix(many(v(2.6, .5, 1.5), F), many(v(2.6, .75, 1.4), F), ease(t, .5, .9)), start=6., seed=11, w=.75); e.root = e.root + (fT * .27 + UP * .05)[None] * sale_[:, None]; e.fk()
+sobre_leo(e)
+sac = ease(t, .38, .92); g0, g1 = v(-2.12, .085, -.34), v(-1.70, .092, -.425); gp = mix(many(g0, F), many(g1, F), sac) + UP * (.035 * np.sin(np.pi * sac))[:, None] + (fT * .16 + UP * .03)[None] * sale_[:, None]; gd_ = unit(mix(many(v(.95, .16, .30), F), many(v(.97, .10, .22), F), sac)); gq = along(gd_, unit(UP * .75 - lT * .66)); en_pistola(e, ELLA, "empuna", gp, gq, -lT * .75 + UP * .55); acomodar(e, ELLA, "R")
+ab_ = ease(t, .26, .44); E.shot((-.86, .36, -.40), (-1.80, .268, -.50), 43, {"cerca": (e, caras(her_face(t, [], (), fear=.55, cry=.45 * (1 - ab_), shut=.95 * (1 - ab_)), firme(t, (1.0,)), ease(t, .42, 1.05)))}, {"Armazon": (gp, gq), "Cargador": (gp, gq), "Corredera": (gp, gq)}, ("Sangre",), .50, [light((-1.10, .75, .10), NOC, .62, 1.9, solo=True, esp=.6), light((-.9, .55, -.1), NOC, .30, 1.6, esp=.9), light((-.4, .40, .35), FUE, 0, 2.4, curva=[[k * .1, .30 + .8 * r3.rand()] for k in range(24)])], to_fov=38, shake=.6, polvo={"Sangre": -4.6}, leo=LEO, captura=("cerca",))
 
 # 10. Se levanta delante de la camilla, con una rodilla en el suelo, y pasa bala sin dejar de mirar la puerta.
 KI = (-1.12, -.28); YK = 64.; fK, lK = dir_(YK)
@@ -166,8 +170,10 @@ E.shot(CA + fK * 1.08 - lK * .54 - UP * .24, CA + fK * .10 - lK * .02 - UP * .13
 # 11. Desde la puerta, a ras de la sangre: ella arrodillada delante de la camilla, apuntando.
 t = E.time(32.9, 35.3); F = len(t); e, ob = pasa_bala(t, -2., .18)
 E.shot((.46, .40, 1.06), (-.86, .78, -.12), 39, {"isabella": (e, firme(t, (1.5,)))}, ob, ("Sangre",), .8, [light((.6, 1.5, 1.0), NOC, 1.1, 3.4, esp=.9), light((-2.2, 1.6, .7), FAR, 1.1, 3.0, esp=.9), light((.9, .45, -.2), FUE, .9, 2.6, esp=1., curva=[[a, b * 1.9] for a, b in LUZ])], to_cam=(.30, .43, .90), to_aim=(-.90, .80, -.14), shake=.5, polvo={"Sangre": -8.9}, leo=LEO, captura=("isabella",), hasta=35.3)
-# 12. El clip de Christopher (Gemini): los infectados avanzan entre la milicia muerta y pasan el cartel PAINE. zombies.ogv, 6,67 s.
-E.d["video"] = dict(at=35.3, archivo="zombies.ogv", db=0., alto=.35)
+# 12. El clip de Christopher (Gemini): los infectados avanzan entre la milicia muerta y pasan el cartel PAINE. zombies.ogv, 6,67 s; corta a su segundo plano en 3,125.
+# Va entre las mismas franjas negras, que le tapan un pedazo: la vista parte abajo, en los muertos, y sube con los que se acercan.
+sube = [[round(q, 3), round(.70 * (1 - (q / 3.12) ** 2.2), 3)] for q in np.linspace(0, 3.12, 14)]
+E.d["video"] = dict(at=35.3, archivo="zombies.ogv", db=0., alto=sube + [[3.121, .44]])
 
 # Sonido
 EP = [2.9, 1.0, 2.4]; EI = [-1.9, .3, -.5]

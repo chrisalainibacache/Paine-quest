@@ -23,7 +23,7 @@ CI = v(IS[0], 1.58, IS[1]); CA = v(AR[0], 1.68, AR[1]); f_, l_ = dir_(-90); R0 =
 t = E.time(0, 3.2); F = len(t); p = act(A, t, [("m_walk_bruised", .05, .78, None, False)], (0, 3.15), -90, False); p.root[:, 0] += -2.42 - p.root[-3, 0]; p.fk(); look(p, A, CI, w=.85, max_head=1.)
 up = ease(t, .7, 1.7); sh = p.P[:, A.arm["R"][0]]; open_hand(p, sh + f_ * .50 + v(0, -.03, 0) - l_ * .02 + sway(t, .006, 4, 1.6), v(0, -1, 0) - l_ * .6, f_ + v(0, .25, 0), v(0, -1, 0) + l_ * .4, up, 10); B1 = bag(p, -90, .05 * np.sin(t * 4.4))
 face(p, t, [(1.55, .7, "¿Hija?")], worry=.75, brow=.3, jaw=.12)
-E.shot((-5.05, 1.42, .95), (-2.95, .92, 3.05), 50, {"arturo": (p, None), "isabella": (isa(t, 92, mix(many(v(-1.2, 1.6, 3.15), F), CA, ease(t, 0, 2.5)), start=3.), her_face(t, [], (.6,), fear=.25, doubt=.5 * ease(t, 1.6, 2.2)))}, {"Maletin": B1}, (), R0, to_aim=(-3.15, .95, 3.08), to_fov=47, leo=[LEO, 80])
+E.shot((-5.05, 1.42, .95), (-2.95, .92, 3.05), 50, {"arturo": (p, None), "isabella": (isa(t, 92, mix(many(v(-1.2, 1.6, 3.15), F), CA, ease(t, 0, 2.5)), start=3.), her_face(t, [], (.6,), fear=.25, doubt=.5 * ease(t, 1.6, 2.2)))}, {"Maletin": B1}, (), R0, to_aim=(-3.15, .95, 3.08), to_fov=47, leo=[LEO, 103.2, "", [-5.0, 1.4, 3.0]])
 E.say(1.5, 3.0, "Arturo: ¿Hija?"); E.cue(0, "hush", E.d["length"] + 3)
 for k in range(4): E.cue(.25 + k * .72, "step_concrete", -13 + k * .8, [-1.0 - k * .5, 0, 3.15], .94)
 
@@ -55,7 +55,7 @@ E.say(14.1, 15.7, "Isabella: «…A mi hermana.»")
 # 6. Se va por donde vino.
 t = E.time(15.8, 18.4); p = act(A, t, [("m_walk_bruised", .1, .85, None, False)], (0, 3.25), 82, False); p.root[:, 0] += -1.75 - p.root[0, 0]; p.fk(); look(p, A, v(3., 1.5, 3.7), w=.4)
 e = isa(t, 72, v(-.4, 1.55, 3.5), start=26.)
-E.shot((-5.35, 1.62, 2.30), (-1.2, 1.05, 3.35), 42, {"arturo": (p, None), "isabella": (e, her_face(t))}, {"Maletin": bag(p, 82, .05 * np.sin(t * 4.6))}, (), R0, [light((-3.4, 2.2, 1.7), CAL, .6, 4, solo=True)], to_fov=40, leo=[LEO, 70])
+E.shot((-5.35, 1.62, 2.30), (-1.2, 1.05, 3.35), 42, {"arturo": (p, None), "isabella": (e, her_face(t))}, {"Maletin": bag(p, 82, .05 * np.sin(t * 4.6))}, (), R0, [light((-3.4, 2.2, 1.7), CAL, .6, 4, solo=True)], to_fov=40, leo=[LEO, 93.2, "", [-5.0, 1.4, 3.0]])
 for k in range(4): E.cue(15.95 + k * .62, "step_concrete", -10 - k * 1.6, [-1.5 + k * .45, 0, 3.3], .94)
 # Música: «Heartbreaking», el tema de los padres y las hijas (vuelve en «La muchacha»). La frase grande entra con «…A mi hermana.»
 E.music("leo", 7, 8., [0, -60], [1.4, 0], [18.4, 0])

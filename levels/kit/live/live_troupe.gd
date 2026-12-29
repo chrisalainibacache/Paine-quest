@@ -25,6 +25,7 @@ var _player: Player
 var _leo: Node3D
 var _leo_was_visible := true
 var _leo_home := Transform3D.IDENTITY
+var _leo_turn := 0.0
 var _room: Node3D
 var _quiet := {}      # cuerpos de la sala y Leo en pausa -> cómo procesaban
 var _dimmed := {}     # luz de la sala -> energía propia
@@ -66,6 +67,7 @@ func begin(player: Player, _acting: Dictionary) -> void:
         _leo.visible = false
         _quiet[_leo] = _leo.process_mode
         _leo_home = _leo.global_transform
+        _leo_turn = (_leo.get("model") as Node3D).rotation.y
         _leo.process_mode = Node.PROCESS_MODE_DISABLED   # ni maúlla
         for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
             player_.process_mode = Node.PROCESS_MODE_ALWAYS   # pero sigue moviendo la cola donde un plano lo muestra
@@ -235,12 +237,17 @@ func stage(shot: Dictionary) -> void:
             _settle_pack(_people[who]["node"], shot.get("pack", [0.0, 0.0, 0.0]))
     for id: String in _props:
         (_props[id] as Node3D).visible = id in shot.get("show", [])
-    if _leo != null:   # `leo`: [lugar, hacia dónde mira en grados[, animación]]
+    if _leo != null:   # `leo`: [lugar, hacia dónde apunta en grados[, animación[, qué mira]]]
         _leo.visible = shot.has("leo")
         if shot.has("leo"):
             _leo.global_position = to_global(PROP.vector(shot["leo"][0]))
             _leo.global_rotation = Vector3(0.0, deg_to_rad(float(shot["leo"][1])), 0.0)
-            if (shot["leo"] as Array).size() > 2:
+            (_leo.get("model") as Node3D).rotation = Vector3.ZERO   # quedaba girada hacia donde caminaba al empezar la escena
+            var gaze: Variant = (shot["leo"] as Array)[3] if (shot["leo"] as Array).size() > 3 else null
+            _leo.get("_body").set("has_look", gaze != null)
+            if gaze != null:
+                _leo.get("_body").set("look_at_world", to_global(PROP.vector(gaze)))
+            if (shot["leo"] as Array).size() > 2 and shot["leo"][2] != "":
                 for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
                     if player_.has_animation(shot["leo"][2]):
                         player_.play(shot["leo"][2], 0.0)
@@ -447,6 +454,7 @@ func end() -> void:
     if is_instance_valid(_leo):
         _leo.visible = _leo_was_visible
         _leo.global_transform = _leo_home
+        (_leo.get("model") as Node3D).rotation.y = _leo_turn
         for player_: AnimationPlayer in _leo.find_children("*", "AnimationPlayer", true, false):
             player_.process_mode = Node.PROCESS_MODE_INHERIT
     for child in get_children():

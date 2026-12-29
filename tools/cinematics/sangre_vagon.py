@@ -46,13 +46,32 @@ class Mapa:
         if c <= a or d <= b: return
         q = slice(a, c), slice(b, d); p = slice(a - y0, c - y0), slice(b - x0, d - x0); m = g[p] > .02; n_ = m & ((g[p] > .16) | (s.g[q] < .02)); s.t[q] = np.where(n_, np.minimum(s.t[q], t[p] if np.ndim(t) else t), s.t[q]); s.g[q] = np.where(m, np.maximum(s.g[q], g[p]) + .25 * np.minimum(s.g[q], g[p]), s.g[q])
     def mancha(s, x, y, t, r, dx, dy, est):
-        """`est`: cuánto se estira por pegar de lado. De frente queda redonda con puntas; de lado, como una lágrima que se afina hacia donde iba."""
-        L = r * est * 2.2 + .006; n = int(L * s.pm) + 2; cx, cy = s.px(x, y); yy, xx = np.mgrid[-n:n + 1, -n:n + 1] / s.pm; a = np.arctan2(dy, dx); X = (xx * np.cos(a) + yy * np.sin(a) - r * est * .35) / est; Y = -xx * np.sin(a) + yy * np.cos(a)
-        lag = np.clip((est - 1.2) / 1.6, 0, 1); Y = Y / np.clip(1 - .62 * lag * np.clip(X / r, -.35, 1.25), .12, 1.4)   # la lágrima
-        th = np.arctan2(Y, X); ph = r_.rand(6) * 6.28; k = r_.randint(9, 17); borde = 1 + (.09 * np.sin(2 * th + ph[0]) + .07 * np.sin(3 * th + ph[1]) + .05 * np.sin(5 * th + ph[2])) * (1 - .45 * lag) + (.30 * np.clip(np.sin(k * th + ph[3]), 0, 1) ** 4 * (.35 + .65 * np.clip(np.cos(th), 0, 1)) * (1 - lag) if r > .009 else 0)
+        """`est`: cuánto se estira por pegar de lado. De frente queda redonda con puntas; de lado, un manojo de gotas alargadas: una sola, grande y lisa, parecía un pétalo."""
+        a = np.arctan2(dy, dx)
+        if est < 2.0:   # casi de frente
+            if r < .009: return s.redonda(x, y, t, r, a, est)
+            s.redonda(x, y, t, r * .72, a, est)
+            for _ in range(r_.randint(5, 12)): b = r_.uniform(0, 6.28); q = r * r_.uniform(.45, 1.15); s.redonda(x + np.cos(b) * q * est, y + np.sin(b) * q, t + .01, r * r_.uniform(.10, .38), b, 1.1)
+            for _ in range(r_.randint(6, 16)): b = r_.uniform(0, 6.28); q = r * r_.uniform(1.2, 3.8); s.punto(x + np.cos(b) * q * est, y + np.sin(b) * q, t + .03, r * r_.uniform(.05, .16))
+            return
+        if r < .0062: return s.larga(x, y, t, r, a, est)
+        ca, sa = np.cos(a), np.sin(a); s.larga(x, y, t, r * r_.uniform(.42, .58), a, est * .9)
+        for _ in range(int(np.clip((r / .0042) ** 1.7, 4, 26))):
+            u = r_.randn() * r * est * .95 + r * est * .25; w = r_.randn() * r * (.62 - .10 * np.clip(u / (r * est), -1, 2)); q = r * np.exp(r_.randn() * .45 - 1.45); s.larga(x + ca * u - sa * w, y + sa * u + ca * w, t + r_.uniform(0, .05), q, a + r_.randn() * .10 + w / (r * est) * .35, np.clip(est * r_.uniform(.7, 1.15), 1.4, 4.2))
+        for _ in range(r_.randint(4, 11)):   # las que se adelantan
+            u = r * est * r_.uniform(1.2, 4.2); b = a + r_.randn() * .16; s.punto(x + np.cos(b) * u, y + np.sin(b) * u, t + .04, r * r_.uniform(.05, .17))
+    def larga(s, x, y, t, r, a, est):
+        """una gota que pegó de lado: cuerpo ovalado, borde con mordiscos y una cola fina que se corta antes de la última gotita."""
+        A_ = r * min(est, 3.2); T = A_ * r_.uniform(.25, 1.7) * np.clip(est - 1., 0, 1); n = int((A_ + T + r) * s.pm) + 3; cx, cy = s.px(x, y); yy, xx = np.mgrid[-n:n + 1, -n:n + 1] / s.pm; X = xx * np.cos(a) + yy * np.sin(a); Y = -xx * np.sin(a) + yy * np.cos(a)
+        ej = np.linspace(-A_, A_ + T, 64); w = r * np.sqrt(np.clip(1 - (ej / A_) ** 2, 0, 1)); cola = r * r_.uniform(.14, .30) * np.clip((A_ + T - ej) / (T + A_ * .6), 0, 1) ** .6 * (ej > A_ * .2); w = np.maximum(w, cola); corte = r_.uniform(.55, .95) * T + A_ * .7; w = w * (1 - .9 * np.exp(-((ej - corte) / (r * .30)) ** 2) * (T > r))
+        rug = lambda: np.interp(ej, np.linspace(-A_, A_ + T, 15), r_.uniform(.66, 1.16, 15)); arr, aba = w * rug(), w * rug(); eje = r_.randn() * .10 * (ej / A_) ** 2 * r
+        W_ = np.where(Y > np.interp(X, ej, eje), np.interp(X, ej, arr, 0, 0), np.interp(X, ej, aba, 0, 0)); d = np.abs(Y - np.interp(X, ej, eje)) / np.maximum(W_, 1e-5); blando = np.clip(.0011 / np.maximum(W_, 1e-4), .22, .9); g = np.clip((1. + blando * .5 - d) / blando, 0, 1) * (W_ > .15 / s.pm) * (.42 + .30 * np.clip(d, 0, 1) ** 3 + .22 * np.clip(-X / A_, 0, 1)) * np.clip(r / .005, .55, 1.); s.moja(int(cx) - n, int(cy) - n, t + np.clip((X + A_) / A_, 0, 4) * .015, g)
+    def redonda(s, x, y, t, r, a, est):
+        L = r * est * 2.2 + .006; n = int(L * s.pm) + 2; cx, cy = s.px(x, y); yy, xx = np.mgrid[-n:n + 1, -n:n + 1] / s.pm; X = (xx * np.cos(a) + yy * np.sin(a) - r * est * .35) / est; Y = -xx * np.sin(a) + yy * np.cos(a)
+        th = np.arctan2(Y, X); ph = r_.rand(6) * 6.28; k = r_.randint(9, 17); borde = 1 + .09 * np.sin(2 * th + ph[0]) + .07 * np.sin(3 * th + ph[1]) + .05 * np.sin(5 * th + ph[2]) + (.30 * np.clip(np.sin(k * th + ph[3]), 0, 1) ** 4 * (.35 + .65 * np.clip(np.cos(th), 0, 1)) if r > .009 else 0)
         d = np.hypot(X, Y) / (r * borde); g = np.clip((1.12 - d) / .30, 0, 1) * (.62 + .38 * np.clip(d, 0, 1) ** 3) * np.clip(r / .012, .45, 1.); s.moja(int(cx) - n, int(cy) - n, t + np.clip(d, 0, 1.3) * .05, g)
         for _ in range(int(r > .010) * r_.randint(2, 6)):   # salpican otras chicas más allá
-            q = r * est * r_.uniform(1.4, 3.2); b = a + r_.randn() * (.35 - .22 * lag); s.punto(x + np.cos(b) * q, y + np.sin(b) * q, t + .03, r * r_.uniform(.10, .24))
+            q = r * est * r_.uniform(1.4, 3.2); b = a + r_.randn() * .35; s.punto(x + np.cos(b) * q, y + np.sin(b) * q, t + .03, r * r_.uniform(.10, .24))
     def punto(s, x, y, t, r, g=.75):
         n = int(r * s.pm) + 3; cx, cy = s.px(x, y); fx, fy = cx - int(cx), cy - int(cy); yy, xx = (np.mgrid[-n:n + 1, -n:n + 1] - v(fy, fx)[:, None, None]) / s.pm; s.moja(int(cx) - n, int(cy) - n, np.full(xx.shape, t), np.clip((1.15 - np.hypot(xx, yy) / max(r, .0014)) / .35, 0, 1) * g)
     def chorrea(s, x, y, t, largo, ancho, vel):

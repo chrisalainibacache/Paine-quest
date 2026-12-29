@@ -49,7 +49,7 @@ E.shot((-5.42, PY + 1.52, .52), (-6.32, PY + 1.52, .10), 36, {"cerca": (e, her_f
 
 # 7. Vuelve la luz. No hay nadie.
 t = E.time(20.6, 23.0); F = len(t); e = isa(t, v(3., PY + 1.5, 0), start=20.); LV = [[0, 0], [.35, 0], [.42, .9], [.55, .1], [.75, .1], [.82, .85], [9, .9]]
-E.shot((-7.75, PY + 1.72, -.62), (-3.0, PY + 1.25, .10), 48, {"isabella": (e, None)}, None, (), OSC, [light((-4.4, 5.1, -1.), LAM, .9, 6.5, curva=LV), light((4.4, 5.1, 1.), LAM, .9, 6.5, curva=LV)], to_fov=45, luna=.2, leo=[[-1.7, PY, -.35], 88])
+E.shot((-7.75, PY + 1.72, -.62), (-3.0, PY + 1.25, .10), 48, {"isabella": (e, None)}, None, (), OSC, [light((-4.4, 5.1, -1.), LAM, .9, 6.5, curva=LV), light((4.4, 5.1, 1.), LAM, .9, 6.5, curva=LV)], to_fov=45, luna=.2, leo=[[-1.7, PY, -.35], -156.6, "", [2.6, 3.1, -1.2696]])
 
 # Sonido: con la pantalla prendida, el corredor cruje; apagada, solo él.
 ES = [SK, PY + 1.4, 0]; EI = [-6.3, PY + 1.4, .1]

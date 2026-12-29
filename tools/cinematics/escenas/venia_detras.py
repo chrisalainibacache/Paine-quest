@@ -215,7 +215,7 @@ E.shot((-11.45, .60, .46), (-15.2, .92, -.22), 50, {"pasajero": (p, None)}, None
        to_cam=(-11.95, .58, .40), to_aim=(-16.0, .84, -.22), to_fov=43, aire=NEGRO * .8, shake=1.0, captura=("pasajero",), herida=W9, bestia=skull("arrastrar", [[0, *X0, 270], [2.7, *(X0 + f8 * VA * 2.7), 270, 1]], 0., VEL8, brasa=[[0, 1.6]]))
 
 # 9. Afuera: sale a tropezones por la boca del túnel.
-t = E.time(27.9, 29.3); F = len(t); e = corre(ELLA, t, (-10.3, .05), 72., 1.35, 1.10); lean(e, ELLA, 8 + 6 * np.sin(t * 4)); look(e, ELLA, many(v(-4., 1.3, 2.4), F), w=.5, max_head=.6); curl(e, ELLA, "R", 34, 10); LEO = [[-8.05, 0, -.95], -40]
+t = E.time(27.9, 29.3); F = len(t); e = corre(ELLA, t, (-10.3, .05), 72., 1.35, 1.10); lean(e, ELLA, 8 + 6 * np.sin(t * 4)); look(e, ELLA, many(v(-4., 1.3, 2.4), F), w=.5, max_head=.6); curl(e, ELLA, "R", 34, 10); LEO = [[-8.05, 0, -.95], 52.6, "", [-3.4, 0.5, -0.1]]
 def en_mano(e, rum): c, q = en_puno(e, "L"); f, l = dir_(rum); d = unit(f - UP * .5 + np.stack([0 * e.t, .22 * np.sin(e.t * 9), .35 * np.sin(e.t * 6)], -1)); return dict(Telefono=(c, q), Haz=(c + d * .14, along(-d)))
 E.shot((-4.9, 1.05, 2.05), (-9.2, 1.42, .10), 48, {"isabella": (e, her_face(t, [], (), fear=1., gasp=.7))}, en_mano(e, 72.), (), 1.0, [linterna(3.5, ang=34.), light((-7.4, 2.6, 1.6), LUN, 2.2, 5.)], to_aim=(-7.9, 1.30, .50), shake=2.0, captura=("isabella",), sale=("pasajero",), leo=LEO)
 
