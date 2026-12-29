@@ -4,7 +4,7 @@
 GODOT="${GODOT:-godot}"
 status=0
 home=$(mktemp -d)
-tests="smoke clip_probe systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares live_scene reel_scene live_cue finger_bend joint_range logic traps placement bag_slots people isabella pursuit pursuit_escape"
+tests="smoke clip_probe systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares live_scene reel_scene live_cue voices finger_bend joint_range logic traps placement bag_slots people isabella pursuit pursuit_escape"
 
 # Una prueba, con su propia carpeta de guardado: así corren varias a la vez sin pisarse la partida.
 run_one() {

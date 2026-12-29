@@ -92,15 +92,11 @@ for i, (rate, sp) in enumerate([(0.62, splat[2]), (0.55, splat[3]), (0.7, splat[
 for i, rate in enumerate([0.42, 0.5], 1):
     put(f"heavy_step_{i}", clip(band(resample(meat2, rate), 35, 900), 0.55), -5.0, 0.2)
 
-# --- Isabella: quejidos al recibir daño y respiración cansada ---
+# --- Isabella: quejidos al recibir daño (los demás y la respiración, en build_real.py) ---
 female = load("female-hurt-grunts-groans", "female_hurt_grunts_groans_1.ogg")
 fon = S.find_onsets(female, 0.6)
 for i, k in enumerate([0, 2, 4], 1):
     put(f"hurt_{i}", clip(S.cut(female, fon[k], 1.2), 0.85), -4.0, 0.15)
-for i, k in enumerate([1, 5], 1):
-    put(f"hurt_low_{i}", band(clip(S.cut(female, fon[k], 1.8), 1.4), 80, 3000), -8.0, 0.3)
-breath = head_trim(load(CREAT, "breath.ogg"))
-put("breath_low_1", mix([(breath, 0.0, 1.0), (breath, 0.9, 0.9), (breath, 1.8, 0.8)]), -10.0, 0.25)
 
 total = sum(n for _, _, n in written)
 for name, dur, n in written:

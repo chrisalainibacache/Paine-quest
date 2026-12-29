@@ -21,9 +21,24 @@ func _ready() -> void:
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     multimesh = MultiMesh.new()
     multimesh.transform_format = MultiMesh.TRANSFORM_3D
-    multimesh.mesh = drop
+    multimesh.mesh = drop if drop != null else _bead()
     multimesh.instance_count = COUNT
     visible = false
+
+
+## Una gota redonda, para quien no trae la suya.
+func _bead() -> Mesh:
+    var bead := SphereMesh.new()
+    bead.radius = 1.0
+    bead.height = 2.0
+    bead.radial_segments = 6
+    bead.rings = 3
+    return bead
+
+
+## Como lo piden los planos (live_troupe.gd).
+func burst(since: float) -> void:
+    splash(since)
 
 
 func splash(since: float) -> void:

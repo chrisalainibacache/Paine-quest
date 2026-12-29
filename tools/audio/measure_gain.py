@@ -40,10 +40,12 @@ TARGETS = {
     "creature_step_far": -20,
     # Isabella.
     "hurt": -17, "hurt_low": -19, "isabella_death": -16, "breath_low": -26,
+    # Los demás.
+    "breath_man": -25, "cough_man": -19, "pain_man": -18,
     # Pasos.
     "step_concrete": -24, "step_tiles": -24, "step_wood": -24, "step_gravel": -24, "step_metal": -24, "step_dirt": -24,
     # Puertas y objetos.
-    "door": -19, "door_close": -19, "door_metal": -18, "gate_chain": -19, "locked": -20, "unlock": -21,
+    "door": -19, "door_close": -19, "door_metal": -18, "gate_chain": -19, "chain_drag": -19, "locked": -20, "unlock": -21,
     "handle_creak": -22,
     "pickup": -23, "heal": -23, "page": -24, "typewriter": -23, "pencil": -25, "paper_tear": -23, "cloth_move": -26,
     "lamp_creak": -24, "menu": -24,

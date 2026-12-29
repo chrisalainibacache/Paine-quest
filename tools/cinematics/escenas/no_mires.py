@@ -53,8 +53,11 @@ E.shot((-7.75, PY + 1.72, -.62), (-3.0, PY + 1.25, .10), 48, {"isabella": (e, No
 
 # Sonido: con la pantalla prendida, el corredor cruje; apagada, solo él.
 ES = [SK, PY + 1.4, 0]; EI = [-6.3, PY + 1.4, .1]
-E.cue(0, "hush", E.d["length"] + 2); E.cue(.45, "phone_buzz", -10); E.cue(.45, "vibrate", 200); E.cue(2.4, "phone_buzz", -14); E.cue(4.9, "creature_breath", -22, ES, .7); E.cue(7.3, "gate_chain", -18, ES, .7); E.cue(8.0, "breath_low", -8, EI, 1.3)
-E.cue(8.7, "creature_breath", -12, ES, .66); E.cue(9.6, "heavy_step", -9, ES, .75); E.cue(10.5, "heavy_step", -8, ES, .72); E.cue(11.4, "heavy_step", -8, ES, .75); E.cue(12.5, "gate_chain", -12, ES, .7); E.cue(12.7, "creature_breath", -5, ES, .62); E.cue(12.7, "jolt", .15)
+E.cue(0, "hush", E.d["length"] + 2); E.cue(.45, "phone_buzz", -10); E.cue(.45, "vibrate", 200); E.cue(2.4, "phone_buzz", -14); E.cue(4.9, "creature_breath", -22, ES, .7); E.cue(7.3, "gate_chain", -18, ES, .92); E.cue(8.0, "breath_low", -8, EI)
+E.cue(8.7, "creature_breath", -12, ES, .66); E.cue(9.6, "heavy_step", -9, ES, .75); E.cue(10.5, "heavy_step", -8, ES, .72); E.cue(11.4, "heavy_step", -8, ES, .75); E.cue(12.5, "gate_chain", -12, ES, .92); E.cue(12.7, "creature_breath", -5, ES, .62); E.cue(12.7, "jolt", .15)
 E.cue(14.95, "click", -6, EI); E.cue(16.35, "heavy_step", -5, [1., PY, 0], .75); E.cue(16.37, "jolt", .10); E.cue(17.55, "heavy_step", 1, [-3.4, PY, 0], .72); E.cue(17.57, "jolt", .28); E.cue(18.3, "creature_breath", -1, [-4.6, PY + 1.8, 0], .60)
-E.cue(20.95, "click", -14, [-4.4, 5.1, -1.]); E.cue(21.4, "click", -14, [4.4, 5.1, 1.]); E.cue(21.6, "breath_low", -7, EI, 1.35)
+E.cue(20.95, "click", -14, [-4.4, 5.1, -1.]); E.cue(21.4, "click", -14, [4.4, 5.1, 1.]); E.cue(21.6, "breath_low", -7, EI)
+# Música: mientras la pantalla alumbra. Al apagarla se corta: a oscuras solo se lo oye a él. Con la luz queda un resto.
+E.music("tension", 4, 20., [0, -60], [2, 3], [6.5, 3], [8.4, 0], [14, 3], [14.95, -60])
+E.music("title", 1, 40., [20.8, -60], [22, -2], [23, -2])
 E.write()

@@ -24,7 +24,7 @@ t = E.time(0, 3.2); F = len(t); p = act(A, t, [("m_walk_bruised", .05, .78, None
 up = ease(t, .7, 1.7); sh = p.P[:, A.arm["R"][0]]; open_hand(p, sh + f_ * .50 + v(0, -.03, 0) - l_ * .02 + sway(t, .006, 4, 1.6), v(0, -1, 0) - l_ * .6, f_ + v(0, .25, 0), v(0, -1, 0) + l_ * .4, up, 10); B1 = bag(p, -90, .05 * np.sin(t * 4.4))
 face(p, t, [(1.55, .7, "¿Hija?")], worry=.75, brow=.3, jaw=.12)
 E.shot((-5.05, 1.42, .95), (-2.95, .92, 3.05), 50, {"arturo": (p, None), "isabella": (isa(t, 92, mix(many(v(-1.2, 1.6, 3.15), F), CA, ease(t, 0, 2.5)), start=3.), her_face(t, [], (.6,), fear=.25, doubt=.5 * ease(t, 1.6, 2.2)))}, {"Maletin": B1}, (), R0, to_aim=(-3.15, .95, 3.08), to_fov=47, leo=[LEO, 80])
-E.say(1.5, 3.1, "Arturo: ¿Hija?"); E.cue(0, "hush", E.d["length"] + 3)
+E.say(1.5, 3.0, "Arturo: ¿Hija?"); E.cue(0, "hush", E.d["length"] + 3)
 for k in range(4): E.cue(.25 + k * .72, "step_concrete", -13 + k * .8, [-1.0 - k * .5, 0, 3.15], .94)
 
 # 2. Se da cuenta: niega con la cabeza y baja la mano.
@@ -32,20 +32,20 @@ t = E.time(3.2, 7.0); F = len(t); lo = v(IS[0], 1.30, IS[1]); p = art(t, -90, CI
 sh = p.P[:, A.arm["R"][0]]; dn = ease(t, .5, 2.3); open_hand(p, sh + mix(many(f_ * .40 + v(0, -.10, 0) - l_ * .06, F), many(f_ * .20 + v(0, -.40, 0) - l_ * .10, F), dn), v(0, -1, 0) - l_ * .5, mix(many(f_ + v(0, .45, 0), F), many(f_ * .8 + v(0, -.25, 0) + l_ * .3, F), dn), mix(many(v(0, -.5, 0) + f_ * .5, F), many(v(0, -.6, 0) + l_ * .8, F), dn), 1., 16)
 face(p, t, [(.35, .5, "No"), (1.25, 1.9, "Perdone. Con esta luz, se parecen.")], worry=.9, brow=.1, lids=.15, jaw=.06)
 E.shot((-4.85, 1.62, 2.36), (-2.80, 1.22, 3.24), 46, {"arturo": (p, None), "isabella": (isa(t, 90, CA, start=6.), her_face(t, cry=.2))}, {"Maletin": bag(p, -90)}, (), R0, [light((-3.7, 2.0, 2.2), CAL, .6, 3.5, solo=True)], to_fov=43, sin_sombra=True, luna=.1)
-E.say(3.4, 6.8, "Arturo: No… Perdone. Con esta luz, se parecen."); E.cue(4.0, "cloth_move", -18, [-2.8, 1., 3.1], .9)
+E.say(3.05, 6.55, "Arturo: No… Perdone. Con esta luz, se parecen."); E.cue(4.0, "cloth_move", -18, [-2.8, 1., 3.1], .9)
 
 # 3. De cerca: la hija.
 t = E.time(7.0, 10.3); far = v(-3.6, 1.45, 1.4); p = art(t, -90, CI, (("m_gestic_talk_sad_01", 2.0, .7, None, True),), eyes=keys(t, [(0, CI), (1.3, CI), (1.65, far), (2.7, far), (3.0, CI), (4, CI)]), seed=9)
 face(p, t, [(.25, 1.0, "Estudia en Buin."), (1.55, 1.5, "Ningún tren la trajo de vuelta.")], worry=1., brow=.05, lids=.2, jaw=.06, blinks=(.9, 2.6))
 E.shot((-3.60, 1.60, 2.72), (-2.78, 1.585, 3.12), 33, {"arturo": (p, None)}, {"Maletin": bag(p, -90)}, (), R0, [light((-3.5, 1.95, 2.3), CAL, .5, 3.0, solo=True)], to_fov=30, sin_sombra=True, luna=.1)
-E.say(7.15, 10.15, "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.")
+E.say(6.6, 10.35, "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.")
 
 # 4. Señala la vía.
 t = E.time(10.3, 13.6); F = len(t); via = v(-1.8, .6, -1.2); p = art(t, -100, CI, eyes=keys(t, [(0, CI), (.25, via), (1.05, via), (1.4, CI), (4, CI)]), seed=14)
 pt = ease(t, .05, .65) * (1 - ease(t, 1.45, 2.3)); sh = p.P[:, A.arm["R"][0]]; dr = unit(v(.35, -.10, -1.)); hand(p, A, "R", sh + dr * .57, v(-.5, -1, 0), pt); palm(p, A, "R", dr, v(0, -1, 0) + v(-.4, 0, 0), pt); curl(p, A, "R", 46, 24, w=pt); finger(p, A, "R", "Index", (4, 6, 4), 2., pt)
 face(p, t, [(.15, .7, "Voy a pie."), (1.35, 1.7, "Usted también busca a alguien, ¿no?")], worry=.7, jaw=.06)
 E.shot((-4.95, 1.60, 4.05), (-2.7, 1.30, 2.65), 44, {"arturo": (p, None), "isabella": (isa(t, 90, mix(many(CA, F), v(-2.0, 1.1, .6), .5 * pt), start=11.), her_face(t))}, {"Maletin": bag(p, -100)}, (), R0, [light((-3.7, 2.1, 3.9), CAL, .8, 3.5, solo=True)], to_fov=42, luna=.1)
-E.say(10.4, 13.45, "Arturo: Voy a pie. Usted también busca a alguien, ¿no?"); E.cue(10.45, "cloth_move", -17, [-2.8, 1.2, 2.9])
+E.say(10.4, 14.02, "Arturo: Voy a pie. Usted también busca a alguien, ¿no?"); E.cue(10.45, "cloth_move", -17, [-2.8, 1.2, 2.9])
 
 # 5. Ella contesta.
 t = E.time(13.6, 15.8); dw = v(-3.35, 1.18, 2.75); e = isa(t, 80, mix(many(CA, len(t)), dw, .55 * ease(t, .15, .6)), start=4., eyes_at=keys(t, [(0, CA), (.2, CA), (.45, dw), (1.5, dw), (1.75, CA), (3, CA)]))
@@ -57,4 +57,6 @@ t = E.time(15.8, 18.4); p = act(A, t, [("m_walk_bruised", .1, .85, None, False)]
 e = isa(t, 72, v(-.4, 1.55, 3.5), start=26.)
 E.shot((-5.35, 1.62, 2.30), (-1.2, 1.05, 3.35), 42, {"arturo": (p, None), "isabella": (e, her_face(t))}, {"Maletin": bag(p, 82, .05 * np.sin(t * 4.6))}, (), R0, [light((-3.4, 2.2, 1.7), CAL, .6, 4, solo=True)], to_fov=40, leo=[LEO, 70])
 for k in range(4): E.cue(15.95 + k * .62, "step_concrete", -10 - k * 1.6, [-1.5 + k * .45, 0, 3.3], .94)
+# Música: «Heartbreaking», el tema de los padres y las hijas (vuelve en «La muchacha»). La frase grande entra con «…A mi hermana.»
+E.music("leo", 7, 8., [0, -60], [1.4, 0], [18.4, 0])
 E.write()

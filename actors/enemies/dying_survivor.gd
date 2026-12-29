@@ -34,7 +34,6 @@ const HEAD_FALL_TIME := 1.5
 const HEAD_FALL_ANGLE := 0.75
 const COUGH_MIN := 6.0
 const COUGH_MAX := 10.0
-const COUGH_PITCH := 1.55
 const LOOK := preload("res://levels/kit/civilian_look.gd")
 const POSE := preload("res://actors/enemies/corpse_pose.gd")
 ## Mientras habla levanta la cara hacia Isabella: cuánto puede girar, cuánto tarda y a qué altura están los ojos de ella (agachada).
@@ -184,7 +183,7 @@ func _process(delta: float) -> void:
         _cough -= delta
         if _cough <= 0.0 and not get_tree().paused:
             _cough = randf_range(COUGH_MIN, COUGH_MAX)
-            Sfx.play("hurt", _body.global_position + Vector3.UP * 0.8, -9.0, 0.08, COUGH_PITCH)
+            Sfx.play("cough_man", _body.global_position + Vector3.UP * 0.8, -9.0, 0.05)
     elif _fall >= 0.0:
         _fall += delta
         _drop_head()

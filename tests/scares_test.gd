@@ -45,6 +45,12 @@ func _hush() -> void:
     _check(AudioDirector.is_hushed(), "silencio: la música se corta antes del susto")
     await _seconds(0.8)
     _check(not AudioDirector.is_hushed(), "silencio: la música vuelve sola")
+    var room_db := AudioDirector.ambience_db()
+    AudioDirector.dead_silence(0.3)
+    await create_timer(0.55).timeout
+    var silent_db := AudioDirector.ambience_db()
+    await create_timer(1.3).timeout
+    _check(room_db > -40.0 and silent_db < -55.0 and AudioDirector.ambience_db() > -40.0, "silencio total: se apaga también el ambiente y vuelve solo (%.0f, %.0f, %.0f dB)" % [room_db, silent_db, AudioDirector.ambience_db()])
 
 
 ## Emboscada: con el mensaje del botín abierto solo se corta la música; al cerrarlo suena el golpe y NO se pausa el juego.

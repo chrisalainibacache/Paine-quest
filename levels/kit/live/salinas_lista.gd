@@ -24,11 +24,16 @@ func _write() -> void:
     ]
     lines = [
         {"at": 0.6, "until": 3.9, "text": "Salinas: Doscientos once. Me falta uno."},
-        {"at": 4.6, "until": 7.0, "text": "Salinas: Rojas habló con usted. Se le nota." if GameState.has_flag("talked:rojas") else "Salinas: Usted viene del tren volcado. Se le nota."},
+        {"at": 4.6, "until": 7.0, "text": "Salinas: Rojas habló con usted. Se le nota." if GameState.has_flag("talked:rojas") else "Salinas: Usted viene del tren volcado."},
         {"at": 7.7, "until": 9.9, "text": "Isabella: «¿Para qué anotó mi nombre?»"},
         {"at": 10.2, "until": 13.9, "text": "Salinas: Al que viene de Paine no lo sacan. Lo cuentan."},
         {"at": 14.4, "until": 17.8, "text": "Salinas: Yo los llevaba caminando. Creí que era lo mejor."},
         {"at": 21.2, "until": 23.5, "text": "Salinas: Usted no pasó por aquí."},
+    ]
+    # Música: el tema del teniente («Lightless Dawn») hasta que arranca la hoja; después queda otra cosa.
+    tracks = [
+        ["res://assets/audio/music/explore_day.ogg", "Music", 0.0, 52.0, [[0.0, -60.0], [2.0, 0.0], [17.8, 0.0], [19.0, -60.0]]],
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 40.0, [[20.0, -60.0], [21.5, 0.0], [23.6, 0.0]]],
     ]
     var paper := Vector3(2.25, 1.10, 1.25)
     cues = [

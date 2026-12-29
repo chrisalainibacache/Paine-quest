@@ -94,6 +94,28 @@ def camina(who, t, clip_, desde, vel, at, yaw):
     """camina sin parar: repite la captura y junta los metros de cada vuelta. `at`: dónde está la cadera en t = 0."""
     q = clip(clip_); ciclo = (len(q.q if hasattr(q, "q") else np.load("/home/user/cine/clips/%s.npz" % clip_)["q"]) - 1) / 30.; p = act(who, (desde + t * vel) % ciclo, [(clip_, 0., 1., None, False)], (0, 0), yaw, False); p.t = t; d = np.diff(p.root, axis=0); f = dir_(float(np.ravel(yaw)[0]))[0]; av = d @ f; salta = np.abs(av - np.median(av)) > .10; d[salta] = f * np.median(av); r = np.concatenate([[[0, 0, 0.]], np.cumsum(d, axis=0)])
     p.root[:, 0] = at[0] + r[:, 0]; p.root[:, 2] = at[1] + r[:, 2]; p.fk(); return p
+def funde(p, q, w):
+    """de una actuación a otra (la misma persona, los mismos cuadros): `w` de 0 a 1. Los dedos se mezclan respecto de su mano."""
+    F = len(p.t); w = np.broadcast_to(np.asarray(w, float), (F,)); b = p.b; Lp, Lq = p.G.copy(), q.G.copy(); G = qmix(p.G, q.G, np.repeat(w[:, None], b.n, 1))
+    for i in range(b.n):
+        a = b.par[i]
+        if a >= 0 and any(x in b.names[i] for x in ("Finger", "Thumb", "Index", "Middle", "Ring", "Little")): G[:, i] = qm(G[:, a], qmix(qm(qc(Lp[:, a]), Lp[:, i]), qm(qc(Lq[:, a]), Lq[:, i]), w))
+    p.G = G; p.O = p.O * (1 - w)[:, None, None] + q.O * w[:, None, None]; p.root = mix(p.root, q.root, w); p.fk(); return p
+def calza(a, u, b, hasta=.7):
+    """en qué segundo de la captura `b` (en su primer `hasta`) las piernas van más parecidas a la captura `a` en el segundo `u`: ahí se pasa de una a otra sin tropezar."""
+    A, B = clip(a), clip(b); n = [str(x) for x in np.load("%s/rest_%s.npz" % (DATA, "f" if a[0] == "f" else "m"))["names"]]; J = [n.index("Bip01 %s %s" % (l, x)) for l in "LR" for x in ("Thigh", "Calf", "Foot")]
+    q = lambda C, k: C.q[np.clip(int(round(k)), 0, C.n - 1)][J]; g = lambda x, y: (1 - np.abs((x * y).sum(-1))).sum(); k0 = u * FPS
+    return min(range(int(B.n * hasta)), key=lambda k: g(q(A, k0), q(B, k)) + g(q(A, k0 + 4), q(B, k + 4)) + g(q(A, k0 + 8), q(B, k + 8))) / FPS
+def encadena(who, t, at, yaw, piezas):
+    """varias capturas seguidas, como una sola: [(captura, desde, vel, cuándo parte, cuánto demora el cambio[, repite])]. Los metros salen de cada captura,
+    así que el cuerpo avanza y frena como avanzó la persona. `at`: dónde está la cadera en t = 0. `yaw` puede variar por cuadro."""
+    F = len(t); out = None; vel = np.zeros((F - 1, 3)); yr = np.broadcast_to(np.asarray(yaw, float), (F,))
+    for clip_, desde, v_, ini, fun, *rep in piezas:
+        u = desde + np.maximum(0, t - ini) * v_ if out is not None else desde + (t - ini) * v_; ciclo = (clip(clip_).n - 1) / FPS; u = u % ciclo if rep and rep[0] else np.minimum(u, ciclo)
+        p = act(who, u, [(clip_, 0., 1., None, False)], (0, 0), 0., False); d = np.diff(p.root, axis=0); av = np.linalg.norm(d[:, [0, 2]], axis=1); malo = av > np.median(av) * 3 + .03; d[malo] = np.median(d[~malo], axis=0) if (~malo).any() else 0
+        Y = np.radians(yr); q_ = qaxis((0, 1, 0), Y); alto = p.root[:, 1].copy(); d = qr(q_[1:], d); p = act(who, u, [(clip_, 0., 1., None, False)], (0, 0), yr, False); p.root[:, 0] = 0; p.root[:, 2] = 0; p.root[:, 1] = alto; p.t = t
+        w = np.ones(F) if out is None else ease(t, ini, ini + max(fun, 1e-3)); out = p if out is None else funde(out, p, w); vel = vel * (1 - w[1:])[:, None] + d * w[1:][:, None]
+    r = np.concatenate([[[0, 0, 0.]], np.cumsum(vel, axis=0)]); out.root[:, 0] = at[0] + r[:, 0]; out.root[:, 2] = at[1] + r[:, 2]; out.fk(); return out
 def dedos_cortos(who, s):
     """dedos `s` veces más cortos (menos el pulgar). En la escena, la persona lleva `dedos=s` para que el juego acorte la malla igual (live_troupe.gd)."""
     for side in "LR":
@@ -199,6 +221,9 @@ class Reel:
         for x in (text,) + tuple(b for _, b in segun): assert len(x) <= 70, x
         s.d["lines"].append(dict(at=round(at + s.corre, 3), until=round(until + s.corre, 3), text=text, **(dict(segun=[list(x) for x in segun]) if segun else {}), **cond))
     def cue(s, at, *c): s.d["cues"].append([round(at + s.corre, 3)] + list(c))
+    def music(s, tema, db, desde, *curva):
+        """El tema de assets/audio/music, en el bus de la música: suena desde su segundo `desde` al partir la escena, por donde la curva lo deja (dB en segundos de la escena ya montada, sin `corre`; -60 es callado)."""
+        s.d.setdefault("pistas", []).append(["res://assets/audio/music/%s.ogg" % tema, "Music", db, desde, [list(p) for p in curva]])
     def revisar(s):
         """nadie aparece ni desaparece dentro de cuadro en un corte. `sale=("quien",)` en el plano donde ya no está: se fue por una puerta o lo tapa una pared."""
         for con in {x["si"] or x["no"] for x in s.rev} - {None} or {None}:

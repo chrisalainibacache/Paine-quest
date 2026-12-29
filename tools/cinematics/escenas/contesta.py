@@ -85,7 +85,11 @@ E.shot((-11.62, .46, -.78), (-9.95, .72, .45), 50, {**d, "isabella": (e, her_fac
 NID = [-10.4, .25, .1]; TEL = [-9.0, 1.5, 1.0]
 E.cue(0, "hush", E.d["length"] + 4); E.cue(.05, "shed_wind", -16); E.cue(2.18, "click", -8, TEL); E.cue(2.9, "phone_wait", -16, TEL); E.cue(4.6, "phone_wait", -19, TEL)
 for a, db in ((5.10, -13), (7.15, -7), (9.20, -6), (11.25, -3)): E.cue(a, "phone_coat", db, NID)
-E.cue(13.30, "phone_coat_cut", -8, NID); E.cue(14.02, "click", -10, TEL); E.cue(12.9, "breath_low", -9, [-9.05, 1.4, 1.05], 1.25); E.cue(6.1, "step_gravel", -14, [-9.05, .1, 1.05])
+E.cue(13.30, "phone_coat_cut", -8, NID); E.cue(14.02, "click", -10, TEL); E.cue(12.9, "breath_low", -9, [-9.05, 1.4, 1.05]); E.cue(6.1, "step_gravel", -14, [-9.05, .1, 1.05])
 E.cue(16.05, "cloth_move", -1, NID); E.cue(16.5, "impact_wood", -22, NID, 1.6); E.cue(18.05, "groan_short", -3, [-10.5, .3, -.2], 1.35); E.cue(18.0, "jolt", .25)
 E.cue(18.55, "step_gravel", -8, [-8.9, .1, 1.1]); E.cue(18.95, "step_gravel", -8, [-8.7, .1, 1.3])
+# Música: calla para que se oiga el teléfono dentro del abrigo; cuando ella entiende, «Heartbreaking»; y el golpe con la cabeza que se levanta.
+E.music("title", 1, 0., [0, -60], [1.5, 3], [4.5, 3], [5.1, -60])
+E.music("leo", 4, 8.6, [7.6, -60], [9.5, -2], [13.3, -2], [13.6, 1], [17.1, 1], [17.8, -60])
+E.music("tension", 2, 40.5, [17.9, -60], [18, 0], [20, -4])
 E.write()

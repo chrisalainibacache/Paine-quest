@@ -8,6 +8,7 @@ signal finished(completed: bool)
 
 const LETTERBOX := preload("res://ui/cinematic/letterbox.gd")
 const SCENE_LOCK := preload("res://levels/kit/encounter/scene_lock.gd")
+const TRACK := preload("res://levels/kit/live/live_track.gd")
 const MIN_READ := 1.0
 ## Si el teléfono se queda pegado cargando, la escena espera: no se come un pedazo de golpe.
 const MAX_STEP := 0.1
@@ -18,6 +19,8 @@ var shots: Array[Dictionary] = []
 var lines: Array[Dictionary] = []
 ## [segundo, Callable]
 var cues: Array = []
+## La música, y el sonido si va en una sola toma: la forma de cada una está en live_track.gd.
+var tracks: Array[Array] = []
 var length := 0.0
 ## {nombre del elenco: animación}
 var acting: Dictionary = {}
@@ -40,6 +43,7 @@ var _key: OmniLight3D
 var _rim: OmniLight3D
 var _aim := Vector3.ZERO
 var _jolt := 0.0
+var _sounding: Array[AudioStreamPlayer] = []
 
 
 ## Se sobrescribe: llena shots, lines, cues, acting y length.
@@ -84,6 +88,11 @@ func play(player: Player, live_cast: Node3D) -> void:
     _rim = _make_light()
     _rim.light_specular = 0.0   # sin brillo: la luz no tiene sombra y se colaba por dentro de la boca
     cast.begin(player, acting)
+    for spec in tracks:
+        var track := TRACK.new()
+        track.setup(spec)
+        add_child(track)
+        _sounding.append(track)
     _show(0.0)
     _camera.make_current()
 
@@ -119,9 +128,18 @@ func _process(delta: float) -> void:
     _show(clock)
 
 
+func _follow(t: float) -> void:
+    for track in _sounding:
+        track.call("follow", t, lines)
+
+
 ## Pone la escena tal como va en el segundo `t`.
 func _show(t: float) -> void:
+    _follow(t)
     cast.pose(t)
+    for line in lines:   # la boca de quien tiene voz grabada
+        if t >= float(line["at"]) and Voices.has(line["text"]):
+            Voices.move_mouth(line["text"], t - float(line["at"]), cast.skeletons_of(Dialogue.speaker_of(line["text"]).to_lower()))
     _stage(t)
     _show_line(t)
     var index := 0
@@ -189,6 +207,7 @@ func _on_touch(event: InputEvent) -> void:
     var pressed := event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed or event is InputEventMouseButton and (event as InputEventMouseButton).pressed
     if running and pressed and _line >= 0 and clock - float(lines[_line]["at"]) >= MIN_READ:
         clock = maxf(clock, float(lines[_line]["until"]))
+        Voices.stop()
 
 
 ## Remezón de cámara (0 a 1), para los golpes.
@@ -200,6 +219,10 @@ func stop(completed: bool) -> void:
     if not running:
         return
     running = false
+    Voices.stop()
+    for track in _sounding:
+        track.call("leave", 1.2 if completed else 0.4)
+    _sounding.clear()
     if completed:
         cast.pose(length)
         _stage(length)

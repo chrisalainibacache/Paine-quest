@@ -56,6 +56,13 @@ func _write() -> void:
         {"at": 19.05, "until": 21.15, "text": "Isabella: «No. Nada.»"},
         {"at": 21.75, "until": 24.25, "text": "Salinas: Entonces ayúdeme a salir."},
     ]
+    # Música: sube con el vagón y muere en el golpe. «Heartbreaking» desde que él pregunta hasta que cae; al final, la mano.
+    tracks = [
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 40.0, [[0.0, -60.0], [1.0, 1.0], [4.8, 2.0], [5.5, -60.0]]],
+        ["res://assets/audio/music/tension.ogg", "Music", 2.0, 58.5 - HIT, [[4.5, -60.0], [5.5, 3.0], [HIT, 3.0], [9.6, 0.0], [11.0, -6.0], [11.7, -60.0]]],
+        ["res://assets/audio/music/leo.ogg", "Music", 4.0, 3.1, [[12.9, -60.0], [14.5, 0.0], [24.4, 0.0], [FALL - 0.1, -60.0]]],
+        ["res://assets/audio/music/title.ogg", "Music", 1.0, 33.0, [[27.2, -60.0], [28.5, -1.0], [30.0, -1.0]]],
+    ]
     var wheel := Vector3(8.0, 0.5, 0.8)
     var lever := Vector3(10.9, 1.0, -0.6)
     var beam := Vector3(2.3, 1.0, 0.9)
@@ -71,12 +78,12 @@ func _write() -> void:
         [HIT - 0.02, _hit.bind("wagon_crash", beam, 8.0, 1.0)],
         [10.05, _sound.bind("lamp_creak", Vector3(2.3, 3.4, 1.2), -2.0)],
         [11.85, _phone],
-        [13.45, _sound.bind("breath_low", beam, -6.0)],
+        [13.45, _sound.bind("breath_man", beam, -6.0)],
         [15.45, _sound.bind("drip", beam, -2.0)],
         [16.85, _sound.bind("drip", beam, -2.0)],
         [18.20, _sound.bind("impact_wood", Vector3(3.0, 0.2, 1.0), -8.0)],
         [20.65, _sound.bind("drip", beam, -4.0)],
-        [23.85, _sound.bind("breath_low", beam, -8.0)],
+        [23.85, _sound.bind("breath_man", beam, -8.0)],
         [FALL + 0.75, _sound.bind("fall", Vector3(1.7, 0.2, 1.0), 0.0)],
         [27.0, _sound.bind("drip", beam, 0.0)],
         [28.7, _sound.bind("click", lever, -4.0)],

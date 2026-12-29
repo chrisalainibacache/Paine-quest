@@ -25,6 +25,7 @@ var _inventory_was_open := false
 var _dead := false
 ## Silencio antes de un susto: mientras quede tiempo, la música no suena.
 var _hush_time := 0.0
+var _ambience_tween: Tween
 var _hush_tween: Tween
 
 
@@ -54,6 +55,16 @@ static func play_music(track: String) -> void:
 static func hush(seconds: float) -> void:
     if _instance != null and enabled:
         _instance._start_hush(seconds)
+
+
+## Silencio de verdad: también se apaga el ambiente de la sala (los grillos, un perro lejos) y vuelve solo.
+static func dead_silence(seconds: float) -> void:
+    if _instance != null and enabled:
+        _instance._dead_silence(seconds)
+
+
+static func ambience_db() -> float:
+    return _instance._ambience.volume_db if _instance != null else -60.0
 
 
 static func is_hushed() -> bool:
@@ -182,7 +193,27 @@ func _set_ambience(track: String) -> void:
     _ambience.stream = stream
     _ambience.volume_db = -60.0
     _ambience.play()
-    _ambience.create_tween().tween_property(_ambience, "volume_db", AMBIENCE_DB + float(GAIN.AMBIENCE.get(track, 0.0)), 1.5)
+    _fade_ambience().tween_property(_ambience, "volume_db", _ambience_target_db(), 1.5)
+
+
+func _ambience_target_db() -> float:
+    return AMBIENCE_DB + float(GAIN.AMBIENCE.get(_ambience_track, 0.0))
+
+
+func _fade_ambience() -> Tween:
+    if _ambience_tween != null:
+        _ambience_tween.kill()
+    _ambience_tween = _ambience.create_tween()
+    return _ambience_tween
+
+
+func _dead_silence(seconds: float) -> void:
+    if not _ambience.playing:
+        return
+    var fade := _fade_ambience()
+    fade.tween_property(_ambience, "volume_db", -60.0, 0.4)
+    fade.tween_interval(seconds)
+    fade.tween_property(_ambience, "volume_db", _ambience_target_db(), 0.8)
 
 
 func _start_hush(seconds: float) -> void:

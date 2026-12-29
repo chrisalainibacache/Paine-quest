@@ -97,4 +97,7 @@ t = E.time(20.0, 24.4); F = len(t); fl = v(-.45, .85, .1); dr = v(-1.2, 1.35, 1.
 E.shot(CAM7[0], CAM7[1], 42, {"cerca": (e, her_face(t, [(.95, 1.35, "Va a pasar al lado de él."), (2.65, 1.1, "No supe decírselo.")], (.3, 2.3, 3.9), cry=.5, shut=.55 * ease(t, 3.95, 4.3)))}, None, (), RS, L7, to_cam=(-.30, 1.56, -.50), to_aim=(-1.55, 1.49, .10), to_fov=34, sin_sombra=True, si=VIO, sale=("muchacha",))
 E.say(20.85, 24.1, "Isabella: «Va a pasar al lado de él. No supe decírselo.»", si=VIO)
 E.cue(20.9, "hush", 5)
+# Música: en «Es mi papá» entra la misma frase que sonó con don Arturo; la siguiente cae en «Va a pasar al lado de él».
+E.music("explore_day", 3, 0., [3.4, -60], [5.5, 0], [16.4, 0], [18, -60])
+E.music("leo", 7, 4.6, [16.2, -60], [17.4, 1], [28, 1])
 E.write()

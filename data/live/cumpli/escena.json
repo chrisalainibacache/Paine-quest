@@ -378,42 +378,42 @@
  "lines": [
   {
    "at": 0.55,
-   "until": 4.1,
+   "until": 4.92,
    "text": "Fuentes: No me toque, señorita. Me mordieron en el andén."
   },
   {
-   "at": 4.75,
-   "until": 8.15,
+   "at": 4.95,
+   "until": 9.37,
    "text": "Fuentes: Ya ni me miran, ¿cachó? Saben que soy de ellos."
   },
   {
-   "at": 9.15,
-   "until": 10.85,
+   "at": 9.4,
+   "until": 10.9,
    "text": "Fuentes: ¿La mandó mi teniente?"
   },
   {
    "at": 10.95,
-   "until": 12.6,
+   "until": 12.42,
    "text": "Isabella: «No. Busco a mi hermana.»"
   },
   {
-   "at": 12.75,
-   "until": 14.85,
+   "at": 12.45,
+   "until": 15.55,
    "text": "Fuentes: Mi sargento, Rojas, quedó en el tren volcado."
   },
   {
-   "at": 15.0,
-   "until": 18.7,
+   "at": 15.6,
+   "until": 19.1,
    "text": "Fuentes: Si lo ve, dígale que llegué a Paine. Que cumplí."
   },
   {
-   "at": 18.95,
-   "until": 20.55,
+   "at": 19.1,
+   "until": 20.6,
    "text": "Isabella: «Se lo digo, cabo.»"
   },
   {
    "at": 20.7,
-   "until": 24.7,
+   "until": 26.15,
    "text": "Fuentes: Tome la escopeta. Le quedan cinco. A la cabeza, si me paro."
   }
  ],
@@ -425,7 +425,7 @@
   ],
   [
    0.05,
-   "breath_low",
+   "breath_man",
    0,
    [
     -3.1,
@@ -445,14 +445,13 @@
   ],
   [
    4.9,
-   "breath_low",
+   "breath_man",
    -1,
    [
     -3.1,
     0.8,
     -0.9
-   ],
-   1.08
+   ]
   ],
   [
    5.4,
@@ -507,14 +506,14 @@
   ],
   [
    25.05,
-   "breath_low",
+   "breath_man",
    2,
    [
     -3.1,
     0.8,
     -0.9
    ],
-   0.92
+   0.95
   ],
   [
    26.0,
@@ -549,6 +548,44 @@
   ]
  ],
  "sala": "res://levels/station/storeroom.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/leo.ogg",
+   "Music",
+   7,
+   29.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     5.5,
+     3
+    ],
+    [
+     20.5,
+     3
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     24.6,
+     0
+    ],
+    [
+     25.5,
+     -60
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -2.2,
   0.05,

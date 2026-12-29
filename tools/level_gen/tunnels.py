@@ -48,7 +48,7 @@ def make_portal(name, red):
         _blk(s, "Jamb%s" % ("L" if side > 0 else "R"), (xf, HS / 2, side * (HW + ring / 2)), (depth, HS, ring), "old_bricks_wall")
     _arc(s, "Voussoir", HW, ring, depth, xf, 18, ["old_bricks_wall", "concrete_wall"], True)
     _blk(s, "Keystone", (xf, HS + HW + ring / 2 + 0.06, 0), (depth + 0.1, ring + 0.2, 0.4), "concrete_wall", solid=False)
-    _blk(s, "Sill", (xf, -0.1, 0), (depth + 0.1, 0.2, 2 * (HW + ring) + 0.2), "concrete_wall", solid=False)
+    _blk(s, "Sill", (xf, -0.108, 0), (depth + 0.1, 0.2, 2 * (HW + ring) + 0.2), "concrete_wall", solid=False)
     # Tubo: piso, paredes, bóveda y fondo (todo sólido: ninguna cámara ve el vacío).
     x0, x1 = WALL_T, LENGTH
     cx, ln = (x0 + x1) / 2, x1 - x0
@@ -83,7 +83,7 @@ def carve(blockfn, propfn, side, x_inner, track_z, y_track, y_bottom, y_top, z0,
     """Abre el hueco del túnel en un muro (side +1 = este, -1 = oeste) y pone el portal.
     El muro queda en trozos: a los lados, bajo la vía, escalones sobre el arco y el dintel."""
     xc = x_inner + side * WALL_T / 2
-    zl, zr = track_z - HW, track_z + HW
+    zl, zr = track_z - HW - 0.012, track_z + HW + 0.012   # apenas detrás del marco: a ras titilaban los dos
     spring = y_track + HS
 
     def wall(name, za, zb, ya, yb):
@@ -97,7 +97,7 @@ def carve(blockfn, propfn, side, x_inner, track_z, y_track, y_bottom, y_top, z0,
     for i in range(n):
         ya = spring + i * HW / n
         yb = ya + HW / n
-        w = math.sqrt(max(HW * HW - (ya - spring) ** 2, 0.0))   # ancho del arco abajo del escalón
+        w = math.sqrt(max(HW * HW - (ya - spring) ** 2, 0.0)) + 0.012   # ancho del arco abajo del escalón
         wall("StepL%d" % i, zl, track_z - w, ya, yb)
         wall("StepR%d" % i, track_z + w, zr, ya, yb)
     wall("Lintel", zl, zr, spring + HW, y_top)

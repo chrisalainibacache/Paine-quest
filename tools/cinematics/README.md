@@ -30,6 +30,7 @@ Escenas dentro del juego (no videos) con personas y movimientos descargados. Pri
 9. Caminar: `camina(quién, t, clip, desde, velocidad, …)`; darse vuelta con pasos: `girar`. Capturas de la CMU: `cmu_clip.py`.
 10. Polvo de un golpe contra el suelo: `levels/kit/live/dust_burst.gd` (`polvo={"Polvo": segundo}` en el plano).
 11. Copia sin franjas ni textos, para trabajarla en otro programa: `LIMPIO=1 SIZE=1280x720 make_reel_mp4.sh <id> …`.
+12. Música: `E.music(tema, dB, desde, [segundo, dB], …)` antes de `E.write()`, o `tracks` en las escenas de Salinas. La toca `live_track.gd` pegada al reloj; se aparta sola mientras hay texto.
 
 ## Muñecas y codos
 - `articulaciones.py` reparte el giro de la mano con el antebrazo y corre el codo. La prueba es `tests/joint_range_test.gd`.

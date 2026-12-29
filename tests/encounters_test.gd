@@ -868,7 +868,7 @@ func _hernan() -> void:
     for line: String in d.lines:
         longest = maxi(longest, line.length())
     _check(longest <= 70, "Hernán: ninguna línea pasa de 70 caracteres (%d)" % longest)
-    _check(d.exit_clip == "Jog_Fwd" and d.photo and d.after_sfx == "hurt", "Hernán: sale al trote, lleva la foto y Raúl tose al final")
+    _check(d.exit_clip == "Jog_Fwd" and d.photo and d.after_sfx == "cough_man", "Hernán: sale al trote, lleva la foto y Raúl tose al final")
     _check(not d.actor.find_children("*", "BoneAttachment3D", true, false).is_empty(), "Hernán: la foto está en su mano")
     var camera := root.get_viewport().get_camera_3d()
     var camera_same := true

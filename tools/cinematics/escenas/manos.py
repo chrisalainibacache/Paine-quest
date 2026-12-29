@@ -67,7 +67,7 @@ fall = np.clip((t - SHOT) / .75, 0, 1); b = v(-2.98, 0, 1.88); ax = unit(v(.25, 
 near = np.where(t < SHOT, -.12 * (1 - t / SHOT), 0.)
 E.shot((.10, 1.35, .95), (-2.75, 1.08, 1.45), 46, {"isabella": (e, her_face(t, [], (SHOT + .05,), fear=.3 + .7 * hit, gasp=.8 * hit * (1 - ease(t, 1.2, 1.9)), shut=.8 * np.exp(-((t - SHOT - .1) / .12) ** 2)))}, {"Infectado": (b + near[:, None] * v(.89, 0, -.45) + push[:, None] * v(-.42, 0, .20), np.broadcast_to(qaxis((0, 1., 0), np.radians(117.)), (F, 4))), "Chorro": still((-3.42, 1.48, 2.15), F), "Telefono": pose_of(c, U, N)}, (), R0, [light((.2, 1.7, .1), NEU, 1.0, 4.5)], shake=1.2,
        infected=dict(clip="z/Zombie_Walk_Fwd", loop=True, speed=.95, **{"from": 1.05}, then=dict(at=SHOT, clip="z/Death01", speed=1.6, brazos=[.45, .95], **{"from": .20})), screens=[[0, "Telefono", "paz.png"]], fades=[["Chorro", [[0, 0], [SHOT, 0], [SHOT + .03, 1], [SHOT + .26, 0]]]], tiene={"Telefono": ("isabella", "R")})
-E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + SHOT + .06, "hit_heavy", -3, [-2.9, 1.4, 1.8]); E.cue(5.0 + SHOT + .35, "hurt", -9, [-2.1, 1.5, 1.0], 1.25); E.cue(5.0 + SHOT + .68, "fall", -3, [-3.3, .1, 2.0])
+E.cue(5.0 + SHOT, "rifle_far", 4); E.cue(5.0 + SHOT, "jolt", .55); E.cue(5.0 + SHOT + .06, "hit_heavy", -3, [-2.9, 1.4, 1.8]); E.cue(5.0 + SHOT + .35, "hurt", -9, [-2.1, 1.5, 1.0]); E.cue(5.0 + SHOT + .68, "fall", -3, [-3.3, .1, 2.0])
 
 # 4. La linterna la encandila: un hombre armado avanza hacia ella.
 def aiming(p, target, w=1.0):
@@ -147,4 +147,8 @@ sf, sl = dir_(-50)
 E.shot((-3.75, 1.95, -.55), (-.95, .73, -1.95), 45, {"salinas": (p, None), "isabella": (e, her_face(t, [], (1.5,), fear=.35))}, {"FusilEspalda": on_back(p, A), "Linterna": (LM + DL * .04, along(DL)), "BrilloChico": (LM + DL * .16, np.broadcast_to([1., 0, 0, 0], (F, 4)))}, (), R0,
        [dict(en="Linterna", p=[0, 0, .10], d=[0, 0, 1], c=[1., .96, .86], e=9., r=11., ang=20., sombra=True), light((-2.3, 1.7, -2.6), CAL, 1.1, 4., solo=True), light((-1.2, 1.2, -1.6), CAL, .5, 2.5, solo=True)], to_fov=42, pack=[.05, .02, 14], tiene={}, toca={("salinas", "L"): LM, **{("isabella", s): RIEL(m) for s, m in (("L", 1), ("R", -1))}})
 E.say(28.85, 31.3, "Salinas: Yo bajo por la vía. Usted salga por la reja."); E.cue(28.75, "step_gravel", -6, [-.8, -1, -2.6]); E.cue(30.6, "step_gravel", -8, [-.6, -1, -2.6])
+# Música: la cuerda sube hasta el disparo y se corta para «¡Las manos!». Cuando él baja el arma entra su tema, y en «Una más.» se enfría.
+E.music("tension", 2, 53.1, [0, -60], [1, 1], [5.4, 0], [7, -3], [7.8, -60])
+E.music("explore_day", 0, 43., [12.2, -60], [14.5, 0], [26.4, 0], [28.2, -60])
+E.music("title", 1, 23.1, [26.6, -60], [28, 0], [31.4, 1])
 E.write()

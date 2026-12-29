@@ -10,6 +10,7 @@ const FOLDER := "res://data/live/"
 
 var _data: Dictionary = {}
 var _black: CanvasLayer
+var _own_air: Environment   # el aire de la sala con que se armó el del plano
 var _held: Array[Resource] = []   # sigue en memoria mientras exista la escena
 
 
@@ -36,6 +37,8 @@ static func files_of(data: Dictionary, scene_id: String) -> PackedStringArray:
     for shot: Dictionary in data["shots"]:
         for clip: String in (shot["people"] as Dictionary).values() + ([shot["objects"]] if shot.has("objects") else []):
             files.append(FOLDER + scene_id + "/" + clip + ".res")
+    for track: Array in data.get("pistas", []):
+        files.append(track[0])
     return files
 
 
@@ -72,6 +75,7 @@ func _write() -> void:
     if _data.is_empty():
         _data = read(id)
     length = _data["length"]
+    tracks.assign(_data.get("pistas", []))
     for cut: Array in _data.get("cortes", []):   # [bandera, segundo]: sin esa bandera, la escena termina antes
         if not GameState.has_flag(cut[0]):
             length = minf(length, float(cut[1]))
@@ -106,6 +110,8 @@ func _cue_call(cue: Array) -> void:
     match cue[1]:
         "hush":
             AudioDirector.hush(float(cue[2]))
+        "dead_silence":
+            AudioDirector.dead_silence(float(cue[2]))
         "jolt":
             jolt(float(cue[2]))
             Sfx.vibrate(int(float(cue[2]) * 220.0))
@@ -116,6 +122,7 @@ func _cue_call(cue: Array) -> void:
 
 
 func _show(t: float) -> void:
+    _follow(t)
     var index := 0
     while index + 1 < shots.size() and t >= float(shots[index + 1]["at"]) - 0.0001:
         index += 1
@@ -123,6 +130,7 @@ func _show(t: float) -> void:
     _shot = index
     if cut:
         cast.call("stage", shots[index])
+    if cut or get_viewport().find_world_3d().environment != _own_air:   # al partir, la sala recién está soltando su imagen fija
         _air(shots[index])
     cast.pose(t - float(shots[index]["at"]))
     _show_line(t)
@@ -153,13 +161,13 @@ func stop(completed: bool) -> void:
 
 ## `aire`: cuánta de la luz pareja de la sala llega al plano (dentro del túnel, casi nada), y el color en que se pierde lo lejano.
 func _air(shot: Dictionary) -> void:
+    _own_air = get_viewport().find_world_3d().environment
     if not shot.has("aire"):
         _camera.environment = null
         return
-    var own := get_viewport().find_world_3d().environment
-    if own == null:
+    if _own_air == null:
         return
-    var air := own.duplicate() as Environment
+    var air := _own_air.duplicate() as Environment
     air.ambient_light_energy *= float(shot["aire"])
     air.background_energy_multiplier *= float(shot["aire"])
     if air.fog_enabled:

@@ -447,22 +447,22 @@
  "lines": [
   {
    "at": 1.5,
-   "until": 3.1,
+   "until": 3.0,
    "text": "Arturo: ¿Hija?"
   },
   {
-   "at": 3.4,
-   "until": 6.8,
+   "at": 3.05,
+   "until": 6.55,
    "text": "Arturo: No… Perdone. Con esta luz, se parecen."
   },
   {
-   "at": 7.15,
-   "until": 10.15,
+   "at": 6.6,
+   "until": 10.35,
    "text": "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta."
   },
   {
    "at": 10.4,
-   "until": 13.45,
+   "until": 14.02,
    "text": "Arturo: Voy a pie. Usted también busca a alguien, ¿no?"
   },
   {
@@ -588,6 +588,28 @@
   ]
  ],
  "sala": "res://levels/station/platform.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/leo.ogg",
+   "Music",
+   7,
+   8.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     1.4,
+     0
+    ],
+    [
+     18.4,
+     0
+    ]
+   ]
+  ]
+ ],
  "fin": [
   -4.213,
   0.05,

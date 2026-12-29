@@ -933,7 +933,7 @@
   },
   {
    "at": 16.8,
-   "until": 18.45,
+   "until": 19.1,
    "text": "Paz: Isa. Alguien está respirando."
   }
  ],
@@ -988,36 +988,36 @@
   ],
   [
    14.2,
-   "breath_low",
+   "breath_man",
    -5,
    [
     4.2,
     1.5,
     -0.6
    ],
-   0.82
+   0.92
   ],
   [
    16.75,
-   "breath_low",
+   "breath_man",
    1,
    [
     4.2,
     1.5,
     -0.6
    ],
-   0.8
+   0.9
   ],
   [
    18.6,
-   "breath_low",
+   "breath_man",
    -11,
    [
     4.1,
     1.5,
     -0.6
    ],
-   0.76
+   0.9
   ],
   [
    18.65,
@@ -1052,6 +1052,60 @@
   ]
  ],
  "sala": "res://levels/station/ticket_office.tscn",
+ "pistas": [
+  [
+   "res://assets/audio/music/title.ogg",
+   "Music",
+   1,
+   57.0,
+   [
+    [
+     0,
+     -60
+    ],
+    [
+     1.5,
+     -2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     13.3,
+     2
+    ],
+    [
+     13.7,
+     -60
+    ]
+   ]
+  ],
+  [
+   "res://assets/audio/music/tension.ogg",
+   "Music",
+   2,
+   17.5,
+   [
+    [
+     18.5,
+     -60
+    ],
+    [
+     20.3,
+     0
+    ],
+    [
+     21.5,
+     5
+    ],
+    [
+     21.62,
+     -60
+    ]
+   ]
+  ]
+ ],
  "fin": [
   1.955,
   0.05,

@@ -69,6 +69,9 @@ E.shot((-4.40, 1.62, .10), (-5.70, 1.36, -.12), 42, {"cerca": (e, her_face(t, []
 # Sonido: la respiración de él llena el coche; cuando muere, se corta y queda el zumbido de las luces.
 ER = [-5.0, 1.2, 1.1]; EI = [-5.7, 1.4, -.4]
 E.cue(0, "hush", E.d["length"] + 1.5)
-for a, db in ((.2, -6), (3.9, -8), (7.0, -11), (9.5, -8), (13.6, -5)): E.cue(a, "breath_low", db, ER, .86)
-E.cue(.35, "step_wood", -13, [-5.7, 0, -.5]); E.cue(.75, "step_wood", -14, [-5.6, 0, -.3], .95); E.cue(17.95, "cloth_move", -8, ER); E.cue(18.35, "impact_wood", -20, ER, 1.4); E.cue(20.3, "groan_short", -4, ER, .82); E.cue(20.35, "jolt", .20); E.cue(22.35, "breath_low", -7, EI, 1.35); E.cue(22.55, "step_wood", -9, EI); E.cue(22.95, "step_wood", -9, EI, .95)
+for a, db in ((.2, -6), (3.9, -8), (7.0, -11), (9.5, -8), (13.6, -5)): E.cue(a, "breath_man", db, ER)
+E.cue(.35, "step_wood", -13, [-5.7, 0, -.5]); E.cue(.75, "step_wood", -14, [-5.6, 0, -.3], .95); E.cue(17.95, "cloth_move", -8, ER); E.cue(18.35, "impact_wood", -20, ER, 1.4); E.cue(20.3, "groan_short", -4, ER, .82); E.cue(20.35, "jolt", .20); E.cue(22.35, "breath_low", -7, EI); E.cue(22.55, "step_wood", -9, EI); E.cue(22.95, "step_wood", -9, EI, .95)
+# Música: «Heartbreaking», la misma parte que en «Cumplí» (Fuentes y Rojas). Se apaga con él; silencio, y el golpe cuando levanta la cabeza.
+E.music("leo", 6, 45., [0, -60], [2.5, 0], [16.5, 0], [18.2, -60])
+E.music("tension", 2, 38.15, [18.9, -60], [20.3, 1], [22, -2], [23, -60])
 E.write()

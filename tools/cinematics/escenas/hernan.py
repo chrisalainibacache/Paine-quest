@@ -107,5 +107,7 @@ y8r = np.radians(y8); f8 = np.stack([np.sin(y8r), 0 * y8r, np.cos(y8r)], -1); O 
 E.shot((-4.05, 1.58, 2.12), (-2.0, 1.30, 2.62), 48, {"hernan": (p, None), "isabella": (e, her_face(t, [], (1.7,), fear=.45 * ease(t, 1.7, 2.1)))}, {"Pistola": G8}, (), R0, [light((-3.3, 2.1, 1.9), CAL, .6, 3.4, solo=True)], to_fov=45, tiene={"Pistola": ("isabella", "RL")})
 for k in range(4): E.cue(22.70 + k * .52, "step_wood", -10 - k * 1.8, [-.4 + k * .7, 0, 1.7 - k * .2])
 E.say(22.75, 25.6, "Hernán: Le anoté mi número ahí, en la mesa. Si la ve, me llama.")   # de espaldas, yéndose: por esto ella lo puede llamar en «Contesta» (dev-49)
-E.cue(24.15, "hurt", -9, [-5., 1.2, 2.3], 1.55); E.cue(25.00, "door_close", -12, [4.6, 1., 0])
+E.cue(24.15, "cough_man", -9, [-5., 1.2, 2.3]); E.cue(25.00, "door_close", -12, [4.6, 1., 0])
+# Música: entra cuando ella baja la guardia.
+E.music("explore_day", 3, 50., [2.6, -60], [4.5, 0], [25.8, 0])
 E.write()
