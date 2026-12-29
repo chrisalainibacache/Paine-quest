@@ -28,6 +28,13 @@ func _run() -> void:
         _check(screen.get_node_or_null("Panel/Layout/Back") is Button, "la pantalla tiene botón VOLVER")
         screen.queue_free()
 
+    # Hasta el dev-52 la lista no iba dentro del APK: en el teléfono el botón CRÉDITOS decía «No se pudieron cargar los créditos».
+    var presets := ConfigFile.new()
+    if presets.load("res://export_presets.cfg") == OK:
+        for section in presets.get_sections():
+            if presets.has_section_key(section, "include_filter"):
+                _check("CREDITS.md" in str(presets.get_value(section, "include_filter")), "%s: el APK lleva CREDITS.md" % presets.get_value(section, "name"))
+
     var title_scene := load("res://ui/title/title_screen.tscn") as PackedScene
     _check(title_scene != null, "la pantalla de título carga")
     if title_scene != null:
