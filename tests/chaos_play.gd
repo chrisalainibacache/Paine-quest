@@ -63,6 +63,7 @@ class Caos extends "res://tests/bot/bot_body.gd":
                 player().cinematic_immune = false if rng.randi() % 2 == 0 and not Dialogue.is_open() else player().cinematic_immune
                 player()._invulnerable_time = 0.0
                 player().take_damage(999, player().global_position + Vector3.FORWARD)
+                judge._health = player().health   # este golpe es del jugador caótico: que «al volver la golpean» no lo cuente
                 if not player().is_alive():
                     await _die(at)
                     _forget()
