@@ -16,6 +16,7 @@ func _run() -> void:
     await _continue_is_this_game()
     await _retry_lands_in_this_room()
     await _back_gesture()
+    await _hit_at_the_door()
     SESSION_RESUME.clear_session()
     _finish()
 
@@ -202,3 +203,13 @@ func _back_gesture() -> void:
     main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
     await _frames(2)
     _check(not menu.visible and not paused, "Atrás: otra vez la cierra y el juego sigue")
+
+
+## Un golpe justo al cruzar una puerta, con la pantalla yéndose a negro, la dejaba muerta en la sala siguiente (o al empezar el capítulo 2).
+func _hit_at_the_door() -> void:
+    await _boot(GameState.new_game)
+    SceneLoader.go_to("res://levels/station/waiting_room.tscn", "from_platform")
+    await _frames(2)
+    main.player.take_damage(999, Vector3.ZERO)
+    await create_timer(1.6).timeout
+    _check(main.player.is_alive() and GameState.room_path.ends_with("waiting_room.tscn"), "Puerta: un golpe en el fundido no la mata")

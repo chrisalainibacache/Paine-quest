@@ -188,7 +188,7 @@ func is_down() -> bool:
 
 ## ¿Le entraría un golpe ahora?
 func can_be_hit() -> bool:
-    return is_alive() and _invulnerable_time <= 0.0 and not cinematic_immune and not knockdown.active()
+    return is_alive() and _invulnerable_time <= 0.0 and not cinematic_immune and not knockdown.active() and not SceneLoader.is_busy()
 
 
 ## Golpe que la bota: pierde vida (0 = solo el empujón, la puerta que revienta), sale despedida hacia atrás y se para sola.
@@ -250,7 +250,7 @@ func get_condition() -> String:
 
 ## `high` = golpe alto (corredor, pesado, embestida u objeto lanzado): reacciona con la cabeza.
 func take_damage(amount: int, from_position: Vector3, high: bool = false) -> void:
-    if not is_alive() or _invulnerable_time > 0.0 or cinematic_immune:
+    if not is_alive() or _invulnerable_time > 0.0 or cinematic_immune or SceneLoader.is_busy():   # ya cruzó la puerta: un golpe en el fundido la dejaba muerta en la sala siguiente
         return
     health = maxi(health - amount, 0)
     GameState.health = health

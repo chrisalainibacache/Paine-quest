@@ -108,7 +108,7 @@ func _impact(at: Vector3, hit_player: bool) -> void:
     var info: Dictionary = KINDS.get(kind, KINDS["bottle"])
     var parent := get_parent()
     Sfx.play(info["break_sound"], at, 0.0)
-    _burst(parent, at, info["color"], int(info["shards"]), 0.04 if kind == "bottle" else 0.06, kind == "bottle", "astilla")
+    _burst(parent, at, info["color"], int(info["shards"]), 0.07 if kind == "bottle" else 0.1, kind == "bottle", "astilla")
     _burst(parent, at, info["dust"], 8, 0.16, false, "polvo", 0.8)
     if hit_player:
         Sfx.play("thrown_hit", at, -1.0)
