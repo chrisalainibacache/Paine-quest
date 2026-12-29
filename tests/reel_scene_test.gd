@@ -41,7 +41,7 @@ func _texts(id: String, data: Dictionary) -> void:
             slow.append("%s (%.2f s)" % [text, time])
         last = float(line["until"])
     _check(slow.is_empty(), "%s: los textos caben, se leen y no se pisan %s" % [id, slow])
-    if id == "venia_detras":   # pedido de Chris: Skull no se da vuelta a mirarla al final
+    if id == "venia_detras":   # Skull no se da vuelta a mirarla al final
         var end: Dictionary = data["shots"][-1]
         _check(not end.has("beast") and not end.has("bestia") and "cerca" in end["people"], "%s: termina en la cara de ella, sin Skull" % id)
 

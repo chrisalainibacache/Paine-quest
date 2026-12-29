@@ -100,7 +100,7 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   «Rattling_chain_necklace_01» (_Stregone_, 431156) · «Cough Cof Cof Cof» (fmceretta, 410493) · «Boots gravel wind» (Vortichez, 432686).
 
 ## Voces
-Don Arturo, Paz, el Cabo Fuentes y el Teniente Salinas: voces de personas grabadas para este juego, entregadas por Chris. Se limpian y se emparejan con
+Don Arturo, Paz, el Cabo Fuentes y el Teniente Salinas: voces de personas grabadas para este juego. Se limpian y se emparejan con
 `tools/audio/build_voices.py`.
 
 ## Música (licencia CC BY 4.0: el crédito es obligatorio)
