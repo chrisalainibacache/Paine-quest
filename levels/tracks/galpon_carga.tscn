@@ -44,12 +44,13 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="42_camera_zone"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="43_shelf_unit"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="44_crate"]
-[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="45_stalker_room"]
-[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="46_maquinista"]
-[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="47_infected_wor"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="48_infected"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="49_bag_mochila"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="50_supply_galpo"]
+[ext_resource type="Script" path="res://levels/kit/way_out.gd" id="45_way_out"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="46_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="47_maquinista"]
+[ext_resource type="Resource" path="res://data/enemies/infected_worker.tres" id="48_infected_wor"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="49_infected"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="50_bag_mochila"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_galpon_carga_0.tres" id="51_supply_galpo"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -796,34 +797,40 @@ size = Vector3(0.34, 0.16, 0.05)
 [sub_resource type="BoxMesh" id="BoxMesh_179"]
 size = Vector3(0.42, 0.05, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_180"]
-size = Vector3(5.75, 3.3, 7)
+[sub_resource type="BoxMesh" id="BoxMesh_180"]
+size = Vector3(0.34, 0.16, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_181"]
-size = Vector3(5.25, 3.3, 7)
+[sub_resource type="BoxMesh" id="BoxMesh_181"]
+size = Vector3(0.42, 0.05, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_182"]
-size = Vector3(5.25, 3.3, 7)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_183"]
 size = Vector3(5.75, 3.3, 7)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_183"]
+size = Vector3(5.25, 3.3, 7)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_184"]
-size = Vector3(3, 3.3, 2)
+size = Vector3(5.25, 3.3, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_185"]
-size = Vector3(4.75, 3.3, 2)
+size = Vector3(5.75, 3.3, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_186"]
-size = Vector3(5.125, 3.25, 3.25)
+size = Vector3(3, 3.3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_187"]
-size = Vector3(4.625, 3.25, 3.25)
+size = Vector3(4.75, 3.3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_188"]
-size = Vector3(4.625, 3.25, 3.25)
+size = Vector3(5.125, 3.25, 3.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_189"]
+size = Vector3(4.625, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_190"]
+size = Vector3(4.625, 3.25, 3.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_191"]
 size = Vector3(5.125, 3.25, 3.25)
 
 [node name="CargoShed" type="Node3D"]
@@ -1600,6 +1607,14 @@ appear_flag = "salinas:muerto"
 position = Vector3(-6, 0, 1.2)
 script = ExtResource("22_leo_hint")
 lines = PackedStringArray("Leo: Lo pesado se guarda alto.", "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben.")
+hide_if_flag = "salinas:muerto"
+
+[node name="LeoStairs" type="Marker3D" parent="."]
+position = Vector3(-6.4, 0, -1.9)
+script = ExtResource("22_leo_hint")
+lines = PackedStringArray("Leo: El vagón tapó la salida. Queda la de arriba.", "Leo: Por la escalera se sube al altillo. Al final hay una puerta.", "Leo: Sube la escalera. Al final del altillo está la pasarela.")
+show_if_flag = "salinas:muerto"
+hide_if_flag = "visited:pasarela_convoy"
 
 [node name="Stop" type="Node3D" parent="."]
 
@@ -2807,6 +2822,22 @@ light_color = Color(1, 0.82, 0.58, 1)
 light_energy = 1.7
 omni_range = 6.5
 
+[node name="WorkStairsLens" type="MeshInstance3D" parent="Lights/Work"]
+position = Vector3(-4.4, 4.5, -2.9)
+mesh = SubResource("BoxMesh_180")
+material_override = SubResource("StandardMaterial3D_173")
+
+[node name="WorkStairsHood" type="MeshInstance3D" parent="Lights/Work"]
+position = Vector3(-4.4, 4.61, -2.84)
+mesh = SubResource("BoxMesh_181")
+material_override = ExtResource("9_metal")
+
+[node name="WorkStairs" type="OmniLight3D" parent="Lights/Work"]
+position = Vector3(-4.4, 4.2, -2.1)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 1.5
+omni_range = 4.5
+
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
@@ -2859,9 +2890,16 @@ rotation = Vector3(0, -0.1, 0)
 position = Vector3(-8.3, 0, -2.5)
 rotation = Vector3(0, 0.06, 0)
 
+[node name="WayOut" type="Node3D" parent="."]
+script = ExtResource("45_way_out")
+path = PackedVector3Array(-6.7, 0, -1.9, -2, 2.7, -1.9, 6.9, 2.7, -1.9)
+beyond = "pasarela_convoy"
+lines = PackedStringArray("Leo: ¡Arriba, Isabella! ¡Por la escalera!", "Leo: ¡La escalera! ¡Sube!", "Leo: ¡Por acá arriba, sígueme!")
+after_flag = "salinas:muerto"
+
 [node name="StalkerRoom" type="Node3D" parent="."]
-script = ExtResource("45_stalker_room")
-body = ExtResource("46_maquinista")
+script = ExtResource("46_stalker_room")
+body = ExtResource("47_maquinista")
 keep_infected = "Stowaway"
 can_charge = true
 
@@ -2870,7 +2908,7 @@ position = Vector3(-6.625, 1.35, 0)
 script = ExtResource("42_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_180")
+shape = SubResource("BoxShape3D_182")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(-1.075, 2.35, 2.3)
@@ -2884,7 +2922,7 @@ position = Vector3(-2.125, 1.35, 0)
 script = ExtResource("42_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_181")
+shape = SubResource("BoxShape3D_183")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(-4.575, 3.55, 2.3)
@@ -2898,7 +2936,7 @@ position = Vector3(2.125, 1.35, 0)
 script = ExtResource("42_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
-shape = SubResource("BoxShape3D_182")
+shape = SubResource("BoxShape3D_184")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
 position = Vector3(-5.825, 2.95, 1.3)
@@ -2912,7 +2950,7 @@ position = Vector3(6.625, 1.35, 0)
 script = ExtResource("42_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
-shape = SubResource("BoxShape3D_183")
+shape = SubResource("BoxShape3D_185")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
 position = Vector3(-5.325, 2.35, 0.3)
@@ -2927,7 +2965,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 2
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
-shape = SubResource("BoxShape3D_184")
+shape = SubResource("BoxShape3D_186")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
 position = Vector3(-0.2, 3.55, 4.3)
@@ -2942,7 +2980,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 2
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam6"]
-shape = SubResource("BoxShape3D_185")
+shape = SubResource("BoxShape3D_187")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam6"]
 position = Vector3(-7.325, 3.55, 1.05)
@@ -2957,7 +2995,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi1"]
-shape = SubResource("BoxShape3D_186")
+shape = SubResource("BoxShape3D_188")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi1"]
 position = Vector3(-3.2625, 1.025, 3.075)
@@ -2972,7 +3010,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi2"]
-shape = SubResource("BoxShape3D_187")
+shape = SubResource("BoxShape3D_189")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi2"]
 position = Vector3(-4.6375, 2.225, 1.175)
@@ -2987,7 +3025,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi3"]
-shape = SubResource("BoxShape3D_188")
+shape = SubResource("BoxShape3D_190")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi3"]
 position = Vector3(-4.2625, 2.225, 0.175)
@@ -3002,7 +3040,7 @@ script = ExtResource("42_camera_zone")
 camera_priority = 1
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Hi4"]
-shape = SubResource("BoxShape3D_189")
+shape = SubResource("BoxShape3D_191")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Hi4"]
 position = Vector3(-5.1375, 2.225, 1.175)
@@ -3014,23 +3052,23 @@ far = 60.0
 [node name="Horde0" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(8.2, 0.05, -1.4)
 rotation = Vector3(0, -2.83, 0)
-data = ExtResource("47_infected_wor")
+data = ExtResource("48_infected_wor")
 requires_flag = "salinas:muerto"
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("21_infected")]
 position = Vector3(-1.2, 0.05, 1)
 rotation = Vector3(0, -2.07, 0)
-data = ExtResource("48_infected")
+data = ExtResource("49_infected")
 requires_flag = "salinas:muerto"
 
-[node name="Supply0Body" parent="Interactables" instance=ExtResource("49_bag_mochila")]
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("50_bag_mochila")]
 position = Vector3(1.7, 0, -2.2)
 rotation = Vector3(0, 1.42, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(1.7, 0, -2.2)
 script = ExtResource("15_container")
-puzzle = ExtResource("50_supply_galpo")
+puzzle = ExtResource("51_supply_galpo")
 content_item_ids = PackedStringArray("handroll")
 counts = PackedInt32Array(1)
 reach = 1.3

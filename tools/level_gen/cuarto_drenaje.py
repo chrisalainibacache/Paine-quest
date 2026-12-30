@@ -10,7 +10,7 @@ H = 3.4
 k.shell(-4.0, 4.0, -3.0, 3.0, H, floor="concrete_floor", wall="concrete_wall", ceiling="concrete_wall", wainscot="tiles_wall")
 k.door_frame("ToWalkway", -4.0, 0.0, "z", width=1.1, wall_side=1, panel="metal")
 k.door_frame("ToUnderpass", 4.0, 0.0, "z", width=1.1, wall_side=-1, panel="metal")
-k.door("ToWalkway", (-3.6, 0, 0.0), T % "pasarela_convoy", "from_drain", prompt="SUBIR", reach=1.3, marker="PASARELA")
+k.door("ToWalkway", (-3.6, 0, 0.0), T % "pasarela_convoy", "from_drain", prompt="VOLVER", reach=1.3, marker="PASARELA")
 # Escotilla al paso bajo nivel: se libera desde este lado (atajo persistente).
 k.door("ToUnderpass", (3.6, 0, 0.0), T % "underpass", "from_drain", prompt="BAJAR", reach=1.3,
        lock_id="tracks_shortcut_drain", one_way=True, one_way_origin=True, metal_door=True)
@@ -35,7 +35,8 @@ k.camera("West", (-1.8, 1.5, 0.0), (4.0, 3.0, 5.8), (1.4, 3.0, 2.6), (-2.2, 0.5,
 k.camera("East", (2.2, 1.5, 0.0), (4.0, 3.0, 5.8), (-1.4, 3.0, -2.6), (2.4, 0.5, 0.4), fov=64)
 k.leo_hint("LeoDrain", (0.0, 0, -1.2), [
     "Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.",
-    "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no."], hide_if="one_way_open:tracks_shortcut_drain")
+    "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no.",
+    "Leo: Cruza el cuarto. La otra puerta baja al túnel."], hide_if="one_way_open:tracks_shortcut_drain")
 # Cuarto de drenaje de verdad: canaleta con rejilla al centro, bomba de achique, cañerías y agua. Sin estantes ni cajas de bodega.
 detail.dress(k, -4.0, 4.0, -3.0, 3.0, H, theme="storage", seed=604, windows=False, furniture=False, extinguisher=False, dado=False)
 for i in range(5):
@@ -48,6 +49,7 @@ for i, x in enumerate((-0.18, 2.5)):
 for i, (x, z, sz, rot) in enumerate([(-0.4, 0.9, 1.9, 0.3), (1.1, -0.9, 1.6, 2.1), (-1.7, 1.7, 1.3, 1.2)]):
     k.decal("Puddle%d" % i, "damp_stain", (x, 0.014, z), sz, "up", rot=rot)
 # Aquí camina por arriba («arriba camina algo grande») y baja solo si Isabella se queda.
+k.way_out([(-2.8, 0.0, 0.0), (3.2, 0.0, 0.0)], "underpass", ["¡La otra puerta, Isabella! ¡Para abajo!", "¡Por acá, sígueme!"])
 k.stalker_room(delay=12.0, overhead=True)
 k.save(REPO + "/levels/tracks/cuarto_drenaje.tscn")
 print("cuarto_drenaje ok")

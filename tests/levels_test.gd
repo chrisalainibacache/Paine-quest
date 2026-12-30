@@ -84,7 +84,7 @@ func _check_room(path: String) -> void:
         _check(exists and spawn_ok, "%s: la puerta %s lleva a %s/%s" % [name, door.name, door.target_room.get_file(), door.target_spawn])
         _check(not Door.label_for(door.target_room).is_empty() or not door.marker_text.is_empty(),
             "%s: la puerta %s tiene letrero (falta el nombre de %s en Door.LABELS)" % [name, door.name, door.target_room.get_file()])
-        if door.prompt == "VOLVER":
+        if door.prompt.begins_with("VOLVER"):
             _check(door.get_node_or_null("Marker") == null,
                 "%s: la puerta %s de vuelta no crea Marker" % [name, door.name])
         else:

@@ -321,6 +321,7 @@ script = ExtResource("17_door")
 reach = 1.3
 target_room = "res://levels/tracks/underpass.tscn"
 target_spawn = "from_switch"
+prompt = "VOLVER"
 
 [node name="Typewriter" type="Node3D" parent="Interactables"]
 position = Vector3(2.15, 0.8, -1.4)
@@ -504,7 +505,7 @@ rotation = Vector3(0, -1.5708, 0)
 [node name="LeoDawn" type="Marker3D" parent="."]
 position = Vector3(2, 0, 0.6)
 script = ExtResource("31_leo_hint")
-lines = PackedStringArray("Leo: Afuera hay un vagón cerrado. No huele a carga.", "Leo: Guarda en la máquina de escribir antes de salir.")
+lines = PackedStringArray("Leo: Afuera hay un vagón cerrado. No huele a carga.", "Leo: Guarda en la máquina de escribir antes de salir.", "Leo: La puerta del otro lado sale a la vía. Ahí está el vagón.")
 
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
 position = Vector3(-1.32, 2.3, -1)

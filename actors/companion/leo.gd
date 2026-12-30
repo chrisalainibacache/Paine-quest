@@ -31,6 +31,12 @@ const LOOK_HINT_DELAY := 6.0
 ## Segundos sin progreso antes de la pista vaga.
 const VAGUE_HINT_DELAY := 40.0
 
+## Guiando a Isabella por un camino (levels/kit/way_out.gd): cuántos metros va adelante, a qué velocidad y cada cuánto la llama
+## (si Isabella se queda, cada vez menos: hasta cuatro veces más espaciado).
+const LEAD_AHEAD := 3.0
+const LEAD_SPEED := 4.6
+const LEAD_CALL := 2.6
+
 ## Las pruebas automáticas lo apagan (los diálogos pausan el juego).
 static var guide_enabled := true
 
@@ -57,6 +63,10 @@ var _speed := 0.0
 var idle_time := 0.0
 var _rest_state := "stand"
 var _groom_timer := 10.0
+## Quien le dice por dónde guiarla (way_out.gd); null = la sigue.
+var _guide: Node3D
+var _call_timer := 0.0
+var _calls := 0
 
 
 func _ready() -> void:
@@ -96,6 +106,8 @@ func _physics_process(delta: float) -> void:
         if target is Player and (target as Player).seized:   # Skull la tiene: Leo se aparta, no se queda al lado
             _speed = move_toward(_speed, RUN_SPEED if distance < FLEE_DISTANCE else 0.0, 9.0 * delta)
             move = -to_target / maxf(distance, 0.01) * _speed
+        elif is_leading():
+            move = _lead(delta)
         elif distance > FOLLOW_DISTANCE:
             var speed := WALK_SPEED
             if distance > FOLLOW_DISTANCE + 1.6:
@@ -125,6 +137,37 @@ func _physics_process(delta: float) -> void:
         model.rotation.y = lerp_angle(model.rotation.y, atan2(to_cony.x, to_cony.z), minf(TURN_SPEED * delta, 1.0))
     _update_animation(horizontal, delta)
     _update_body(horizontal)
+
+
+## Va adelante de Isabella por el camino de `guide` hasta que la suelten (null). Lo que se corre por ahí lo dice way_out.gd.
+func lead_by(guide: Node3D) -> void:
+    _guide = guide
+
+
+func is_leading() -> bool:
+    return is_instance_valid(_guide)
+
+
+## Corre por el camino hasta quedar unos metros más allá que Isabella; ahí la espera mirándola y la llama.
+func _lead(delta: float) -> Vector3:
+    var mine: float = _guide.along(global_position)
+    var goal: float = minf(_guide.along(target.global_position) + LEAD_AHEAD, _guide.length())
+    var to: Vector3 = _guide.at(mine) - global_position
+    to.y = 0.0
+    if to.length() < 0.5:   # ya está en el camino: sigue por él
+        if mine >= goal - 0.2:
+            _speed = 0.0
+            _call_timer -= delta
+            if _call_timer <= 0.0:
+                _calls = mini(_calls + 1, 4)
+                _call_timer = LEAD_CALL * _calls
+                Sfx.play("meow", global_position + Vector3.UP * 0.3, -3.0, 0.08)
+            return Vector3.ZERO
+        to = _guide.at(minf(mine + 0.9, goal)) - global_position
+        to.y = 0.0
+        _calls = 0
+    _speed = move_toward(_speed, LEAD_SPEED, 14.0 * delta)
+    return to.normalized() * _speed
 
 
 ## Elige la animación: marcha según la velocidad real, o postura de reposo si está quieta.

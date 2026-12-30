@@ -24,7 +24,7 @@ k.mesh("Bulb", "Lights", (0.1, 0.14, 0.1), k.emissive((1.0, 0.85, 0.6), 1.2), (0
 k.decal("HandCot", "blood_handprint", (-2.98, 1.35, 1.7), 0.38, "+x", rot=0.2)
 k.decal("PoolCot", "blood_pool", (-1.6, 0.012, 1.4), 1.0, "up")
 # Interactuables.
-k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", reach=1.3)
+k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", prompt="VOLVER", reach=1.3)
 k.interact("Typewriter", "typewriter", (2.15, 0.8, -1.4), reach="1.4")
 k.note("EngineerNote", (-1.45, 0.6, 1.9), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4, kind="crumpled")
 k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
@@ -75,7 +75,7 @@ k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4,
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)
 k.spawn("from_underpass", (-2.1, 0.05, 0.0), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Afuera hay un vagón cerrado. No huele a carga.', 'Leo: Guarda en la máquina de escribir antes de salir.'])
+k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Afuera hay un vagón cerrado. No huele a carga.', 'Leo: Guarda en la máquina de escribir antes de salir.', 'Leo: La puerta del otro lado sale a la vía. Ahí está el vagón.'])
 detail.dress(k, -3.0, 3.0, -2.5, 2.5, H, theme="storage", seed=620, windows=False, furniture=False, extinguisher=False, dado=False)
 detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.05, y=0.1, wainscot=0.04)
 k.save(REPO + "/levels/tracks/switch_house.tscn")

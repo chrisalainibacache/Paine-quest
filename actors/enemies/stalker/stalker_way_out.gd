@@ -92,11 +92,11 @@ func leaves_way(spot: Vector3, starts: Array = first_steps(), doors: Array = ope
     return out
 
 
-## Punto del mapa frente a cada puerta que ella puede usar ahora: una reja con llave no es salida.
+## Punto del mapa frente a cada puerta que ella puede usar ahora: una reja con llave o un cerrojo pegado no es salida.
 func open_doors() -> Array:
     var out := []
     for door: Door in SceneLoader._instance.room.find_children("*", "Door", true, false):
-        if not door.is_locked() or (door.one_way and door.one_way_origin):
+        if not door.is_bolted() and (not door.is_locked() or (door.one_way and door.one_way_origin)):
             out.append(_s.nav.nearest(door.global_position))
     return out
 

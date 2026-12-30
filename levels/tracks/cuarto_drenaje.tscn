@@ -19,9 +19,10 @@
 [ext_resource type="PackedScene" path="res://levels/kit/props/wall_pipe.tscn" id="17_wall_pipe"]
 [ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="18_damp_stain"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="19_decal"]
-[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="20_stalker_room"]
-[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="21_maquinista"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="22_infected"]
+[ext_resource type="Script" path="res://levels/kit/way_out.gd" id="20_way_out"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="21_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="22_maquinista"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="23_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -236,7 +237,7 @@ script = ExtResource("8_door")
 reach = 1.3
 target_room = "res://levels/tracks/pasarela_convoy.tscn"
 target_spawn = "from_drain"
-prompt = "SUBIR"
+prompt = "VOLVER"
 marker_text = "PASARELA"
 
 [node name="ToUnderpass" type="Node3D" parent="Interactables"]
@@ -292,7 +293,7 @@ civil = true
 [node name="LeoDrain" type="Marker3D" parent="."]
 position = Vector3(0, 0, -1.2)
 script = ExtResource("14_leo_hint")
-lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no.")
+lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no.", "Leo: Cruza el cuarto. La otra puerta baja al túnel.")
 hide_if_flag = "one_way_open:tracks_shortcut_drain"
 
 [node name="Lights" type="Node3D" parent="."]
@@ -375,9 +376,15 @@ rotation = Vector3(-1.5708, 1.2, 0)
 texture = ExtResource("18_damp_stain")
 size = Vector2(1.3, 1.3)
 
+[node name="WayOut" type="Node3D" parent="."]
+script = ExtResource("20_way_out")
+path = PackedVector3Array(-2.8, 0, 0, 3.2, 0, 0)
+beyond = "underpass"
+lines = PackedStringArray("Leo: ¡La otra puerta, Isabella! ¡Para abajo!", "Leo: ¡Por acá, sígueme!")
+
 [node name="StalkerRoom" type="Node3D" parent="."]
-script = ExtResource("20_stalker_room")
-body = ExtResource("21_maquinista")
+script = ExtResource("21_stalker_room")
+body = ExtResource("22_maquinista")
 extra_delay = 12
 overhead = true
 
@@ -389,9 +396,9 @@ script = ExtResource("13_camera_zone")
 shape = SubResource("BoxShape3D_2")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
-position = Vector3(5.3, 1.45, 1.3)
-rotation = Vector3(-0.4018, 1.1894, 0)
-fov = 56
+position = Vector3(-1.85, 1.55, -2.25)
+rotation = Vector3(-0.4066, -2.1996, 0)
+fov = 66
 near = 0.1
 far = 60.0
 
@@ -418,4 +425,4 @@ start_state = "lying"
 [node name="Horde1" parent="Enemies" instance=ExtResource("10_infected")]
 position = Vector3(2.3, 0.05, 2.3)
 rotation = Vector3(0, 0.64, 0)
-data = ExtResource("22_infected")
+data = ExtResource("23_infected")

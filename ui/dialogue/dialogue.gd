@@ -100,6 +100,11 @@ static func shout(lines: Variant) -> void:
         _instance._shout(lines)
 
 
+## Hay un subtítulo de grito en pantalla.
+static func is_shouting() -> bool:
+    return _instance != null and _instance._shout_label != null and _instance._shout_label.visible
+
+
 ## Corta los subtítulos de grito en curso (quien gritó ya no está en la sala).
 static func stop_shout() -> void:
     if _instance != null and _instance._shout_label != null:
