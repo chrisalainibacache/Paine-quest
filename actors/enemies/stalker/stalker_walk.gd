@@ -49,7 +49,9 @@ func turn_to(direction: Vector3, degrees_per_second: float, delta: float) -> flo
     var target := atan2(direction.x, direction.z)
     var most := deg_to_rad(degrees_per_second) * delta
     look.rotation.y += clampf(angle_difference(look.rotation.y, target), -most, most)
-    return absf(angle_difference(look.rotation.y, target))
+    var left := angle_difference(look.rotation.y, target)
+    look.pose.turn_left(left)
+    return absf(left)
 
 
 ## Avanza hacia donde mira el cuerpo y gira con límite: para darse vuelta da pasos cortos en arco, no gira en el sitio.
