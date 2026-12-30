@@ -302,7 +302,7 @@ func heal(amount: int) -> void:
     health_changed.emit(health, MAX_HEALTH)
 
 
-## Animación de una acción (disparar, recargar, recibir golpe) por encima del
+## Animación de una acción (disparar, recibir golpe) por encima del
 ## movimiento; al terminar se vuelve sola a la pose que corresponda.
 ## Corta la pose de disparo al bajar el arma (no esperar a que termine la animación).
 func end_shoot_action() -> void:
@@ -336,7 +336,12 @@ func get_speed() -> float:
     return _speed
 
 
-## Verdadero mientras dura una animación de acción (disparo, recarga, golpe).
+## Camina, trota o se está dando vuelta.
+func is_going_somewhere() -> bool:
+    return _speed >= 0.05 or quick_turn.active()
+
+
+## Verdadero mientras dura una animación de acción (disparo, golpe).
 func is_in_action() -> bool:
     return _action_anim != ""
 
@@ -405,7 +410,7 @@ func _physics_process(delta: float) -> void:
 
     var target_speed := 0.0
     _wants_jog = false
-    var aiming := combat.aiming or combat.reloading
+    var aiming := combat.is_planted()
     if aiming or not is_alive():
         quick_turn.cancel()
     else:
@@ -421,7 +426,7 @@ func _physics_process(delta: float) -> void:
         if direction != Vector3.ZERO and combat.target == null:
             face_direction(direction, AIM_STICK_TURN_SPEED * delta)
     elif strength >= 0.15:
-        _wants_jog = strength >= JOG_THRESHOLD
+        _wants_jog = strength >= JOG_THRESHOLD and not combat.reloading   # recargando camina, no trota
         target_speed = JOG_SPEED if _wants_jog else WALK_SPEED
         if get_condition() == "Peligro":
             target_speed *= DANGER_SPEED_FACTOR
@@ -467,7 +472,7 @@ func _use_seen_camera() -> void:
 func _update_animation(speed: float, aiming: bool) -> void:
     if not is_alive() or _action_anim != "":
         return
-    if aiming:
+    if aiming or (combat.reloading and not is_going_somewhere()):   # los brazos de la recarga: reload_arms.gd
         _play("Pistol_Aim_Neutral", 1.0, 0.12)   # hacia arriba o abajo la lleva weapon_hold.gd
     elif speed < 0.05 or quick_turn.active():
         _play(idle_clip(), 1.0, 0.2 if _current_anim == "Idle" else ANIM_BLEND)
