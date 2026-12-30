@@ -5,8 +5,8 @@ T = "res://levels/tracks/%s.tscn"
 # Vía norte: Isabella y Leo bajaron del andén sur y siguen por la vía. Al fondo,
 # un vagón volcado cruza la vía y hay fuego: el tren de las 6:30.
 # Lo que piensa Isabella al empezar el capítulo 2.
-INTRO = ['Pasada la medianoche. La vía hacia el norte.', 'Allá adelante se ve un resplandor rojo y humo. Tiene que ser el tren de las 6:30, el que nunca llegó a Santiago.', 'El teléfono ya no tiene señal. El último mensaje de Paz dice: «No vengas a la estación.»', 'Paz, aguanta. Vamos caminando.', 'Leo: Yo voy adelante, como siempre.']
-k = Kit("TrackNorth", "Vía norte", intro=INTRO, ambience="tracks_night", cinematic="res://levels/cinematics/creature_door.tscn")
+INTRO = ['No alcancé a preguntarle cómo se llamaba.', 'Pasada la medianoche. La vía, hacia el norte.', 'Adelante, humo y un resplandor rojo. El tren de las 6:30.', 'Sin señal. Lo último de Paz: «No vengas a Alameda.»', 'Isabella: «Aguanta, Paz. Ya vamos.»', 'Leo: Yo voy adelante. Siempre te he llevado yo.']
+k = Kit("TrackNorth", "Vía norte", intro=INTRO, ambience="tracks_night")
 night(k)
 X0, X1, Z0, Z1 = -9.0, 9.0, -5.2, 3.5   # trinchera más ancha al norte: cabe el ramal con el vagón
 track_bed(k, X0, X1, Z0, Z1, track_z=0.0)
@@ -14,6 +14,9 @@ walls(k, X0, X1, Z0, Z1, north="old_bricks_wall", south="concrete_wall", skip=("
 # Túnel de regreso a la estación (oeste): portal de ladrillo y tubo con la vía.
 from tunnels import carve
 carve(k.block, k.prop, -1, X0, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="WestTunnel")
+# Los rieles de ese túnel, de perfil entero: en «El que venía detrás» se ven de cerca y se anda entre ellos.
+k.s.node("WestTunnelRails", "Node3D", "Ground", position=v3((-14.95, 0.0, 0.0)), script=k.s.res("res://levels/kit/rail_bar.gd", "Script"),
+         length="12.1", bed="0.45", sleeper_material=k.s.res(M("wood"), "Material"))
 # Baranda al pie del muro sur, interrumpida en la puerta de servicio (un paso libre, sin rejas).
 # Túnel de la vía principal (este): sigue hacia el norte; adentro todavía arde el resto del tren (resplandor rojo).
 carve(k.block, k.prop, +1, X1, 0.0, 0.0, -0.3, 5.5, Z0, Z1, "concrete_wall", prefix="EastTunnel")
@@ -25,12 +28,16 @@ k.s.node("TunnelEndGlow", "MeshInstance3D", glow, position=v3((X1 + 11.9, 1.4, 0
          mesh=k.s.subres("QuadMesh", {"size": "Vector2(3.2, 3.4)"}), material_override=k.emissive((1.0, 0.2, 0.07), 1.5))
 k.s.node("TunnelGlow", "OmniLight3D", glow, position=v3((X1 + 3.5, 1.0, 0.0)), script=k.s.res("res://levels/kit/fire_light.gd", "Script"),
          light_color=col((1.0, 0.28, 0.1)), light_energy="1.5", omni_range="7.0")
-k.prop("TunnelFlames", glow, "fire", (X1 + 6.0, 0, 0.0))
-# Túnel por el que vinieron (oeste): está abierto (el tren de las 6:30 también pasó por ahí), pero a oscuras;
-# una pared invisible en la boca evita que Isabella se meta a un tubo sin salida. Sin reja: nadie la cerró.
+k.prop("TunnelFlames", glow, "fire", (X1 + 1.7, 0, 0.0))   # delante del vagón pintado en el fondo: más adentro se veía flotando sobre él
+# Túnel por el que vinieron (oeste): queda abierto y a oscuras. La pared invisible de la boca es que Isabella no vuelve (TunnelNoReturn).
 k.s.node("TunnelMouthBlock", "StaticBody3D", ".", position=v3((-8.75, 1.5, 0.0)))
 k.s.node("Shape", "CollisionShape3D", "TunnelMouthBlock", shape=k.s.subres("BoxShape3D", {"size": v3((0.3, 3.0, 4.2))}))
-mouth_debris(k, X0, 0.0, +1, "WestMouth", solid=True)
+k.s.node("TunnelNoReturn", "Node3D", "Interactables", script=k.s.res("res://levels/kit/turn_back.gd", "Script"),
+         lines='PackedStringArray("Isabella: «No debo volver por ahí.»", "Isabella: «La criatura ya viene. Debo irme.»")',
+         area="PackedFloat32Array(-9.5, -2.2, -7.95, 2.2)", away=v3((1, 0, 0)), looks_at=v3((-13.0, 1.7, 0.0)),
+         sounds='PackedStringArray("creature_breath", "chain_drag")')
+# La llegada: el pasajero herido que la alcanza y Skull que lo atraviesa. Una partida que ya pasó por aquí no la ve al volver.
+k.live_cue("SceneVeniaDetras", "venia_detras", on_arrival=True, needs_calm=False, forbid=["intro:res://levels/tracks/track_north.tscn"])
 mouth_debris(k, X1, 0.0, -1, "EastMouth", solid=True)   # L4: algo visible explica el bloqueo
 # Puerta de servicio de la trinchera (muro sur): el personal la usaba para rodear el desvío. Es el paso que sigue.
 DX = 7.0
@@ -84,10 +91,11 @@ k.decal("Pool", "blood_pool", (4.0, 0.03, 1.2), 1.6, "up")
 k.decal("Footprints", "blood_footprints", (-3.0, 0.03, 1.4), (2.0, 1.0), "up", rot=0.1)
 # Interactuables.
 k.door("ToDerailedTrain", (7.0, 0, 2.7), T % "derailed_train", "from_track_north", prompt="SEGUIR", reach=1.5)
-k.examine("Tunnel", (-8.3, 0, 0.0), ["El túnel de vuelta a la estación.", "Detrás quedó Paine. No hay vuelta atrás."], reach=1.4)
-k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro hay fuego: viene del petróleo del estanque del desvío.", "Mientras arda, por ahí no se puede."], reach=1.4)
-k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie la cambió desde la mañana."], reach=1.2)
-k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=0.6)
+k.examine("Tunnel", (-8.3, 0, 0.0), ["Adentro no se ve nada. Él se quedó ahí.", "Don Raúl también quedó atrás. Con la puerta cerrada, espero."], reach=1.4,
+          known_flag="talked:raul", unknown_lines=["Adentro no se ve nada. Él se quedó ahí.", "Le dije que faltaba poco."])
+k.examine("EastTunnel", (7.9, 0, 0.0), ["La vía principal sigue por ese túnel. Adentro, fuego.", "Petróleo del desvío. Va a arder hasta mañana."], reach=1.4)
+k.examine("Signal", (-3.5, 0, -2.3), ["Una señal en rojo. Nadie vino a cambiarla.", "Isabella: «Pare. Sí, ya entendí.»"], reach=1.2)
+k.note("Ticket", (-1.2, 0.03, 2.5), "passenger_ticket", paper_rot=(0, 0.7, 0), paper_scale=1.6, kind="ticket")
 k.pickup("Shells", (-4.2, 0.0, 3.0), "ammo_shells", 6, rot=(0, 0.4, 0))
 k.pickup("Sushi", (-6.3, 0.0, -3.0), "sushi", rot=(0, 1.2, 0))
 with k.untracked():
@@ -99,16 +107,18 @@ k.infected("Body1", (0.4, 0.05, 1.9), yaw=0.8, state="corpse", kind="infected_bu
 k.infected("Body2", (2.2, 0.05, 2.5), yaw=2.4, state="corpse")
 # Don Arturo, el del andén norte: boca abajo entre los durmientes, con su maletín (el cadáver es del capítulo 2; el grito se oyó en el capítulo 1).
 with k.untracked():
-    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="infected_office", pose="prone", cloth={"Suit": (0.4, 0.4, 0.43)})
-    k.block("ArturoCase", "Interactables", (-1.75, 0.09, -0.45), (0.42, 0.13, 0.3), "wood", solid=False, rot=(0, 0.5, 0))
-    k.examine("ArturoLook", (-2.3, 0, -0.1), ["Un hombre de terno, boca abajo entre los durmientes. Todavía aprieta un maletín.",
-                                              "Es el que gritó en el andén. Corrió hacia el lado equivocado."], reach=1.3)
+    k.infected("Arturo", (-2.4, 0.08, 0.15), yaw=1.57, state="corpse", kind="person_arturo", pose="prone", briefcase=True)
+    k.examine("ArturoLook", (-2.3, 0, -0.1), ["El caballero del andén. Boca abajo entre los durmientes.",
+                                              "Todavía aprieta el maletín. Iba a Buin, a buscar a su hija.",
+                                              "Leo: No lo mires mucho, Isabella. Ya no está aquí."], reach=1.3, known_flag="met:arturo", sets_flag="seen:arturo_dead",
+              unknown_lines=["Un hombre de terno gris. Boca abajo entre los durmientes.", "Todavía aprieta un maletín.",
+                             "Leo: No lo mires mucho, Isabella. Ya no está aquí."])
 # Cámaras.
 k.camera("West", (-4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (1.6, 3.2, 3.1), (-6.5, 0.3, -1.0), fov=58)
 k.camera("East", (4.5, 1.5, -0.85), (9.0, 3.0, 8.7), (-1.6, 3.2, 3.1), (6.5, 0.5, -0.4), fov=58)
 k.spawn("start", (-7.4, 0.05, 0.8), (1, 0))
 k.spawn("from_derailed", (6.2, 0.05, 2.1), (-1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoFire', (6.3, 0, 2.7), ['Leo: Ese humo es del tren de las 6:30. Huele a fierro quemado... y a ellos.', 'Leo: Por ahí se sigue. Pégate a mí.', 'Leo: Sigue por la puerta de servicio del muro sur hacia TREN DESCARRILADO.'])
+k.leo_hint('LeoFire', (6.3, 0, 2.7), ['Leo: Ese humo es del tren de las 6:30. Huele a fierro y a ellos.', 'Leo: Huele a fierro quemado. Y a ellos. Pégate a mí.', 'Leo: La puerta de servicio lleva al tren descarrilado.'])
 k.save(REPO + "/levels/tracks/track_north.tscn")
 print("track north ok")

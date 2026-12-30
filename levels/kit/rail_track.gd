@@ -41,10 +41,10 @@ func _rebuild() -> void:
     steel.metallic = 0.35
     steel.roughness = 0.7
 
-    # Balasto casi a ras del piso: la vía no tiene choque (se camina por encima), así que todo va bajo
-    # para que los pies de Isabella y de los infectados no se hundan en la piedra ni en los rieles.
-    _add_box(Vector3(length, 0.04, GAUGE + 1.5), Vector3(0.0, 0.02, 0.0), BALLAST)
-    _add_box(Vector3(length, 0.02, GAUGE + 2.5), Vector3(0.0, 0.01, 0.0), BALLAST)
+    # Vía de patio, enterrada en el balasto: no tiene choque (se camina por encima), así que todo queda a ras. Solo asoma el hongo del
+    # riel, 4 cm: con un riel entero los pies lo atravesaban.
+    _add_box(Vector3(length, 0.016, GAUGE + 1.5), Vector3(0.0, 0.008, 0.0), BALLAST)
+    _add_box(Vector3(length, 0.008, GAUGE + 2.5), Vector3(0.0, 0.004, 0.0), BALLAST)
 
     var sleeper := BoxMesh.new()
     sleeper.size = Vector3(0.24, 0.06, GAUGE + 0.9)
@@ -65,10 +65,10 @@ func _rebuild() -> void:
         var jitter := sin(i * 12.9898) * 0.05
         var sink := 0.008 * sin(i * 4.7)
         var basis := Basis(Vector3.UP, jitter)
-        multimesh.set_instance_transform(i, Transform3D(basis, Vector3(x, 0.03 + sink, jitter * 0.6)))
+        multimesh.set_instance_transform(i, Transform3D(basis, Vector3(x, -0.008 + sink, jitter * 0.6)))
         for k in 2:
             var side := -1.0 if k == 0 else 1.0
-            plates.set_instance_transform(i * 2 + k, Transform3D(basis, Vector3(x, 0.07 + sink, side * GAUGE * 0.5 + jitter * 0.6)))
+            plates.set_instance_transform(i * 2 + k, Transform3D(basis, Vector3(x, 0.012 + sink, side * GAUGE * 0.5 + jitter * 0.6)))
     var sleepers := MultiMeshInstance3D.new()
     sleepers.multimesh = multimesh
     sleepers.material_override = sleeper_material
@@ -78,17 +78,15 @@ func _rebuild() -> void:
     plate_nodes.material_override = steel
     _add(plate_nodes)
 
-    # Riel de verdad: patín (base), alma y hongo, con el hongo más gastado y brillante.
+    # Lo que asoma del riel: los costados oxidados y el hongo gastado y brillante.
     var worn := StandardMaterial3D.new()
     worn.albedo_color = Color(0.5, 0.47, 0.44)
     worn.metallic = 0.6
     worn.roughness = 0.38
     for side in [-1.0, 1.0]:
         var z: float = side * GAUGE * 0.5
-        # Riel de 0,15 m sobre el piso (hongo arriba): bajo, para que el paso no lo atraviese a la vista.
-        _add_box(Vector3(length, 0.02, 0.15), Vector3(0.0, 0.07, z), steel)
-        _add_box(Vector3(length, 0.05, 0.045), Vector3(0.0, 0.105, z), steel)
-        _add_box(Vector3(length, 0.02, 0.085), Vector3(0.0, 0.14, z), worn)
+        _add_box(Vector3(length, 0.02, 0.13), Vector3(0.0, 0.01, z), steel)
+        _add_box(Vector3(length, 0.022, 0.08), Vector3(0.0, 0.029, z), worn)
 
 
 func _add_box(size: Vector3, pos: Vector3, material: Material) -> void:

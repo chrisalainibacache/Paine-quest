@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.42, 0.47, 0.49, 1)
+roughness = 0.12
+metallic = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.3, 0.3, 0.29, 1)
+roughness = 0.4
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.6, 0.8, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.64, 0.02, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.64, 0.02, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.02, 0.8, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.02, 0.8, 0.024)
+
+[node name="Mirror" type="Node3D"]
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.008)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Frame0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.41, 0.012)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Frame1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.41, 0.012)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Frame2" type="MeshInstance3D" parent="."]
+position = Vector3(0.31, 0, 0.012)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Frame3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31, 0, 0.012)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("StandardMaterial3D_2")

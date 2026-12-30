@@ -10,6 +10,5 @@ display_name = "Sushi"
 description = "Bandeja de sushi: envueltos en palta, makis de salmón con queso crema y uno apanado. Con jengibre y wasabi.
 Recupera un poco de salud."
 kind = 2
-max_stack = 1
 heal_amount = 30
 model = ExtResource("2_model")

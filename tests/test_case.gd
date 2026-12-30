@@ -11,6 +11,9 @@ func _init() -> void:
     SceneLoader.intros_enabled = false
     SceneLoader.cinematics_enabled = false
     load("res://actors/companion/leo.gd").guide_enabled = false
+    load("res://levels/kit/encounter/encounter_director.gd").enabled = false   # las escenas de encuentro solo corren en su propia prueba
+    LiveCue.enabled = false   # y las hechas de planos, en live_cue_test.gd y reel_scene_test.gd
+    preload("res://tests/mix_wait.gd").every_frame(self)
     _run.call_deferred()
 
 

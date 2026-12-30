@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/kit/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://levels/kit/kit_block.gd" id="2_kit_block"]
+[ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="3_concrete_flo"]
+[ext_resource type="Material" path="res://levels/kit/materials/concrete_wall.tres" id="4_concrete_wal"]
+[ext_resource type="Material" path="res://levels/kit/materials/plaster_wall.tres" id="5_plaster_wall"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="6_planks"]
+[ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="7_wood"]
+[ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="8_metal"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="9_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="10_encounter_di"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.035, 0.03, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.57, 0.48, 1)
+ambient_light_energy = 0.95
+fog_enabled = true
+fog_light_color = Color(0.08, 0.07, 0.06, 1)
+fog_density = 0.015
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(9, 2.8, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(16, 2.8, 10)
+
+[node name="EncounterLab" type="Node3D"]
+script = ExtResource("1_room")
+room_name = "Laboratorio de encuentros"
+ambience = &"storeroom"
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Shell" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, -0.5, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(16.6, 1, 10.6)
+surface = ExtResource("3_concrete_flo")
+metadata/surface = "concrete"
+
+[node name="Ceiling" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 3.25, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(16.6, 0.1, 10.6)
+surface = ExtResource("4_concrete_wal")
+
+[node name="NorthWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 1.6, -5.15)
+script = ExtResource("2_kit_block")
+size = Vector3(16.6, 3.2, 0.3)
+surface = ExtResource("5_plaster_wall")
+
+[node name="SouthWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 1.6, 5.15)
+script = ExtResource("2_kit_block")
+size = Vector3(16.6, 3.2, 0.3)
+surface = ExtResource("5_plaster_wall")
+
+[node name="WestWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(-8.15, 1.6, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.3, 3.2, 10)
+surface = ExtResource("5_plaster_wall")
+
+[node name="EastWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(8.15, 1.6, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.3, 3.2, 10)
+surface = ExtResource("5_plaster_wall")
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="LowCrate" type="StaticBody3D" parent="Furniture"]
+position = Vector3(3.6, 0.25, 0)
+script = ExtResource("2_kit_block")
+size = Vector3(0.7, 0.5, 0.7)
+surface = ExtResource("6_planks")
+metadata/surface = "wood"
+
+[node name="BenchWest" type="StaticBody3D" parent="Furniture"]
+position = Vector3(-3.6, 0.34, -1.2)
+script = ExtResource("2_kit_block")
+size = Vector3(1.4, 0.68, 0.6)
+surface = ExtResource("7_wood")
+metadata/surface = "wood"
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="EastDoorPanel" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.81, 1.1, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.06, 2.2, 1.1)
+surface = ExtResource("6_planks")
+solid = false
+
+[node name="EastDoorFrameL" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.79, 1.2, 1.79)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="EastDoorFrameR" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.79, 1.2, 3.01)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 2.4, 0.1)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="EastDoorLintel" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.79, 2.45, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.1, 0.1, 1.32)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="EastDoorInsetTop" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.786, 1.65, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="EastDoorInsetLow" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.786, 0.62, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.02, 0.85, 0.792)
+surface = ExtResource("7_wood")
+solid = false
+
+[node name="EastDoorHandle" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.754, 1.05, 2.796)
+script = ExtResource("2_kit_block")
+size = Vector3(0.05, 0.11, 0.07)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="EastDoorSill" type="StaticBody3D" parent="Doors"]
+position = Vector3(7.73, 0.03, 2.4)
+script = ExtResource("2_kit_block")
+size = Vector3(0.26, 0.06, 1.34)
+surface = ExtResource("3_concrete_flo")
+solid = false
+
+[node name="Details" type="Node3D" parent="."]
+
+[node name="RoomTitle" type="Label3D" parent="Details"]
+position = Vector3(0, 2.55, -4.7)
+text = "SALA SEGURA · ENCUENTROS EN2"
+font_size = 24
+pixel_size = 0.004
+modulate = Color(0.92, 0.82, 0.62, 1)
+outline_size = 0
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="CeilingLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.85, 0.5)
+light_color = Color(1, 0.82, 0.62, 1)
+light_energy = 1.8
+omni_range = 9
+
+[node name="FillLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(-1.5, 2.2, 2.5)
+light_color = Color(0.7, 0.75, 0.9, 1)
+light_energy = 0.6
+omni_range = 6
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="Stage" type="Area3D" parent="Cameras"]
+position = Vector3(0, 1.4, 0.6)
+script = ExtResource("9_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Stage"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Stage"]
+position = Vector3(0, 1.1, 4.4)
+rotation = Vector3(-0.3281, 0, 0)
+fov = 50
+near = 0.1
+far = 30.0
+
+[node name="Wide" type="Area3D" parent="Cameras"]
+position = Vector3(0, 1.4, 0)
+script = ExtResource("9_camera_zone")
+
+[node name="Zone" type="CollisionShape3D" parent="Cameras/Wide"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="Camera" type="Camera3D" parent="Cameras/Wide"]
+position = Vector3(0, 1.5, 4.8)
+rotation = Vector3(-0.3474, 0, 0)
+fov = 70
+near = 0.1
+far = 30.0
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="start" type="Marker3D" parent="Spawns"]
+position = Vector3(-2.6, 0.05, 1.8)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="Arturo" type="Node3D" parent="Interactables"]
+script = ExtResource("10_encounter_di")
+id = "arturo_lab"
+kind = "office_worker"
+entry_path = PackedVector3Array(6.4, 0.05, 2.4, 3.8, 0.05, 1.6, 0.9, 0.05, 0.2)
+isabella_mark = Vector3(-1, 0.05, 0.7)
+lines = PackedStringArray("Arturo: ¿Hija?", "Arturo: No… Perdone. Con esta luz, se parecen.", "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.", "Arturo: Voy a pie. Usted también busca a alguien, ¿no?", "Isabella: «…A mi hermana.»")
+seconds = PackedFloat32Array(0.8, 1.6, 1.8, 1.8, 0.9)
+door_pos = Vector3(7.8, 1, 2.4)
+actor_cues = PackedStringArray("step_forward;raise_hand_open@0;look=player", "head_shake;look_down", "height_mark@0;look=player", "point=-6,1.2,-3@1;look=player", "nod;adjust_tie")
+isabella_cues = PackedStringArray("step_back", "", "", "look=actor", "look_down")
+arrive_cue = "look_down"
+once_flag = "met:arturo_lab"
+briefcase = true

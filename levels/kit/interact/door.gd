@@ -22,6 +22,9 @@ extends Interactable
 ## true en el lado desde el que se puede abrir por primera vez.
 @export var one_way_origin: bool = true
 @export_multiline var one_way_locked_text: String = "Solo se puede abrir desde el otro lado."
+## Atajo con el cerrojo pegado: la primera vez no se abre con Skull detrás, ni antes de haber estado en esta sala. Vacío = sin cerrojo.
+@export var bolted_until: String = ""
+@export_multiline var bolted_text: String = ""
 
 ## Nombre de cada sala (para el letrero de las puertas).
 const LABELS := {
@@ -29,7 +32,7 @@ const LABELS := {
     "service_corridor": "PASILLO DE SERVICIO", "storeroom": "BODEGA", "south_platform": "ANDÉN SUR",
     "oficina_jefe": "OFICINA DEL JEFE", "banos": "BAÑOS", "sala_maquinas": "SALA DE MÁQUINAS", "cabina_senales": "CABINA DE SEÑALES",
     "track_north": "LA VÍA", "derailed_train": "TREN DESCARRILADO", "wagon_interior": "INTERIOR DEL VAGÓN",
-    "convoy_side": "COSTADO DEL CONVOY", "underpass": "PASO BAJO NIVEL", "switch_house": "CASA DE CAMBIOS",
+    "convoy_side": "COSTADO DEL CONVOY", "underpass": "PASO BAJO NIVEL", "switch_house": "CASA DE CAMBIOS", "vagon_reventado": "VAGÓN CERRADO",
     "bridge": "PUENTE DEL MAIPO", "checkpoint": "CONTROL MILITAR", "field": "POTRERO",
     "station": "ESTACIÓN DE BUIN", "warehouse": "BODEGA AGRÍCOLA", "vineyard": "VIÑA", "shed": "GALPÓN",
     "sala_locomotora": "CASETA DE COMBUSTIBLE", "galpon_carga": "GALPÓN DE CARGA", "pasarela_convoy": "PASARELA DEL CONVOY",
@@ -63,6 +66,11 @@ func _ready() -> void:
     _build_marker()
 
 
+## Recién llegada a la sala: ninguna puerta responde (un toque de más no la devuelve por donde entró).
+func can_interact() -> bool:
+    return super.can_interact() and not SceneLoader.just_arrived()
+
+
 ## Nombre de la sala a la que lleva una ruta (vacío si no está en la lista).
 static func label_for(room_path: String) -> String:
     return LABELS.get(room_path.get_file().get_basename(), "")
@@ -71,7 +79,7 @@ static func label_for(room_path: String) -> String:
 ## Flecha que flota sobre la puerta y letrero con adónde lleva: así se ve a dónde ir
 ## (también a través de vagones y muros). Las puertas de vuelta no llevan flecha.
 func _build_marker() -> void:
-    if target_room.is_empty() or prompt == "VOLVER":
+    if target_room.is_empty() or prompt.begins_with("VOLVER"):
         return
     _marker = Node3D.new()
     _marker.name = "Marker"
@@ -117,7 +125,7 @@ func _refresh_marker() -> void:
     var key_blocked := key_item != null and not GameState.has_flag("unlocked:" + _lock_key()) \
             and not GameState.inventory.has_id(key_item.id)
     var flag_blocked := requires_flag and not GameState.has_flag("unlocked:" + _lock_key())
-    var blocked := one_way_blocked or key_blocked or flag_blocked
+    var blocked := is_bolted() or one_way_blocked or key_blocked or flag_blocked
     var color := LOCKED_COLOR if blocked else MARKER_COLOR
     _marker_arrow.modulate = color
     _marker_arrow.outline_modulate = Color(0.05, 0.04, 0.03)
@@ -129,6 +137,11 @@ func _refresh_marker() -> void:
         _marker_label.text = "CON LLAVE"
     else:
         _marker_label.text = marker_text if not marker_text.is_empty() else label_for(target_room)
+
+
+func is_bolted() -> bool:
+    return not bolted_until.is_empty() and not GameState.has_flag(_one_way_flag()) \
+            and (not GameState.has_flag("visited:" + bolted_until) or Pursuit.is_hunting())
 
 
 func is_locked() -> bool:
@@ -151,6 +164,10 @@ func _play_open_sound() -> void:
 
 
 func interact(_player: Player) -> void:
+    if is_bolted():
+        _play_locked_sound()
+        await Dialogue.say(Array(bolted_text.split("\n")))
+        return
     if one_way and not GameState.has_flag(_one_way_flag()):
         if not one_way_origin:
             _play_locked_sound()

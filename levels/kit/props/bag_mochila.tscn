@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/props/cloth/bag_mochila.obj" id="1_bag_mochila"]
+[ext_resource type="ArrayMesh" path="res://assets/props/cloth/bag_mochila_correas.obj" id="2_bag_mochila_"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.27, 0.29, 0.17, 1)
+roughness = 0.9
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.16, 0.13, 0.1, 1)
+roughness = 0.75
+metallic = 0.0
+
+[node name="Bag" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_bag_mochila")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_bag_mochila_")
+material_override = SubResource("StandardMaterial3D_2")

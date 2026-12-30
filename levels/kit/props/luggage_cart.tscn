@@ -1,0 +1,249 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://levels/kit/materials/iron_green.tres" id="1_iron_green"]
+[ext_resource type="Material" path="res://levels/kit/materials/planks.tres" id="2_planks"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.85
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.35, 0.16, 0.08, 1)
+roughness = 0.7
+metallic = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(2, 0.04, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(2, 0.04, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(2, 0.04, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(2, 0.04, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(2, 0.04, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(1.96, 0.07, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(1.96, 0.07, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.05, 0.05, 0.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.07, 0.22, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.05, 0.05, 0.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.07, 0.22, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_19"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_20"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.04, 0.62, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(0.04, 0.62, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(0.05, 0.05, 0.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.03, 0.03, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(2, 0.49, 1)
+
+[node name="LuggageCart" type="Node3D"]
+
+[node name="Plank0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, -0.4)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2_planks")
+
+[node name="Plank1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, -0.2)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2_planks")
+
+[node name="Plank2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, 0)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("2_planks")
+
+[node name="Plank3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, 0.2)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("2_planks")
+
+[node name="Plank4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, 0.4)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2_planks")
+
+[node name="Rail0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.415, -0.42)
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("1_iron_green")
+
+[node name="Rail1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.415, 0.42)
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("1_iron_green")
+
+[node name="Axle0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.36, 0)
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("1_iron_green")
+
+[node name="Post0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.3, 0)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("1_iron_green")
+
+[node name="Wheel00" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.2, -0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Hub00" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.2, -0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_13")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Wheel01" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.2, 0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_14")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Hub01" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0.2, 0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_15")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Axle1" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.36, 0)
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("1_iron_green")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.3, 0)
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("1_iron_green")
+
+[node name="Wheel10" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.2, -0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Hub10" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.2, -0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_19")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Wheel11" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.2, 0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_20")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Hub11" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0.2, 0.46)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_21")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="HandlePost0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.98, 0.78, -0.4)
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("1_iron_green")
+
+[node name="HandlePost1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.98, 0.78, 0.4)
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("1_iron_green")
+
+[node name="HandleBar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.98, 1.08, 0)
+mesh = SubResource("BoxMesh_24")
+material_override = ExtResource("1_iron_green")
+
+[node name="HandleMid" type="MeshInstance3D" parent="."]
+position = Vector3(-0.98, 0.8, 0)
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("1_iron_green")
+
+[node name="Col" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.245, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Col"]
+shape = SubResource("BoxShape3D_26")

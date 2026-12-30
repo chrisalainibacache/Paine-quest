@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://data/enemies/enemy_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/character_monster_07.glb" id="2_model"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_brute.glb" id="n_brute"]
 
 
 [resource]
@@ -13,12 +12,13 @@ heavy = true
 health = 11
 walk_speed = 0.6
 turn_speed = 2.2
+turn_deg_per_s = 90.0
+gait_weights = PackedFloat32Array(2, 1, 0, 1)
 notice_range = 8.0
 attack_range = 1.25
 attack_damage = 30
 attack_cooldown = 1.8
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
-body_scale = 1.0
+body_scale = 1.12
 tint = Color(0.95, 0.93, 0.9, 1)
-modern_variants = Array[PackedScene]([ExtResource("n_brute")])

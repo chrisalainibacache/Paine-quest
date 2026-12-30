@@ -29,8 +29,7 @@ const OPTIONS_SCENE := preload("res://ui/options/options_menu.tscn")
 @onready var examine_view: SubViewportContainer = $Root/Examine/View
 @onready var examine_name: Label = $Root/Examine/Name
 @onready var examine_text: Label = $Root/Examine/Description
-@onready var reward_ammo_button: Button = $Root/Info/RewardButtons/RewardAmmo
-@onready var reward_heal_button: Button = $Root/Info/RewardButtons/RewardHeal
+@onready var reward_heal_button: Button = $Root/Info/RewardHeal
 
 var player: Player
 var selected := -1
@@ -79,7 +78,6 @@ func _ready() -> void:
     combine_button.pressed.connect(_combine_selected)
     move_button.pressed.connect(_move_selected)
     _build_discard_dialog()
-    reward_ammo_button.pressed.connect(_offer_ammo_reward)
     reward_heal_button.pressed.connect(_offer_healing_reward)
     GameState.inventory.changed.connect(_refresh)
     GameState.chest.changed.connect(_refresh)
@@ -221,7 +219,7 @@ func _build_slot(index: int) -> void:
     slot.focus_mode = Control.FOCUS_NONE
     slot.pressed.connect(select.bind(index))
     grid.add_child(slot)
-    # Ícono HD prerenderizado (assets/ui/icons, ver tools/prerender/render_item_icons.gd): más nítido y liviano que un visor 3D por casilla.
+    # Ícono HD prerenderizado (assets/ui/icons, ver tools/icons/render_iconos.py): más nítido y liviano que un visor 3D por casilla.
     var view := TextureRect.new()
     view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     view.offset_left = 6
@@ -274,7 +272,7 @@ func _refresh() -> void:
     if keys_panel.visible:
         _fill_keys()
     _refresh_status()
-    _refresh_reward_offers()
+    _refresh_reward_offer()
 
 
 func _refresh_info() -> void:
@@ -320,22 +318,12 @@ func _refresh_status() -> void:
         weapon_label.text = "Sin arma"
 
 
-func _refresh_reward_offers() -> void:
-    reward_ammo_button.visible = false
+func _refresh_reward_offer() -> void:
     reward_heal_button.visible = false
     if player == null or not visible or notes_panel.visible or _chest_open:
         return
     if not Ads.available():
         return
-
-    var equipped := GameState.equipped
-    var weapon := equipped.weapon if equipped != null else null
-    if weapon != null and weapon.ammo_item != null:
-        var reserve := player.combat.reserve
-        var low_reserve := reserve == 0 or float(reserve) < float(weapon.clip_size) * 0.25
-        var ammo_reward := Ads.config.ammo_reward_for(weapon.ammo_item)
-        reward_ammo_button.visible = low_reserve and ammo_reward > 0 \
-                and GameState.inventory.space_for(weapon.ammo_item) > 0
 
     var healing_item := Ads.config.get_healing_item()
     reward_heal_button.visible = player.get_condition() == "Peligro" \
@@ -351,32 +339,12 @@ func _has_healing_item() -> bool:
     return false
 
 
-func _offer_ammo_reward() -> void:
-    if player == null or not reward_ammo_button.visible:
-        return
-    Ads.show_rewarded(&"inventory_ammo", func(rewarded: bool) -> void:
-        if not rewarded:
-            _refresh_reward_offers()
-            return
-        var equipped := GameState.equipped
-        var weapon := equipped.weapon if equipped != null else null
-        if weapon == null or weapon.ammo_item == null:
-            return
-        var amount := mini(Ads.config.ammo_reward_for(weapon.ammo_item),
-                GameState.inventory.space_for(weapon.ammo_item))
-        if amount > 0:
-            GameState.inventory.add(weapon.ammo_item, amount)
-            Sfx.play("pickup", null, -6.0)
-        _refresh()
-    )
-
-
 func _offer_healing_reward() -> void:
     if player == null or not reward_heal_button.visible:
         return
     Ads.show_rewarded(&"inventory_healing", func(rewarded: bool) -> void:
         if not rewarded:
-            _refresh_reward_offers()
+            _refresh_reward_offer()
             return
         var healing_item := Ads.config.get_healing_item()
         if healing_item != null and GameState.inventory.space_for(healing_item) > 0:
@@ -614,6 +582,8 @@ func _discard_block_reason(item: ItemData) -> String:
     if item.kind == ItemData.Kind.WEAPON and item == GameState.equipped \
             and GameState.inventory.count_of(item) <= 1:
         return "Primero debo equipar otra arma."
+    if item.id == GameState.PISTOL.id:   # la saca en la escena del vagón: siempre la lleva
+        return "La pistola se queda conmigo."
     return ""
 
 
@@ -715,6 +685,9 @@ func _move_selected() -> void:
     var destination: Inventory = GameState.inventory if _chest_mode else GameState.chest
     var item: ItemData = source.get_item(selected)
     if item == null or item.kind == ItemData.Kind.KEY or item.kind == ItemData.Kind.MAP:
+        return
+    if not _chest_mode and item.kind == ItemData.Kind.WEAPON and not _discard_block_reason(item).is_empty():
+        item_text.text = _discard_block_reason(item)
         return
     var count: int = source.get_count(selected)
     var left: int = destination.add(item, count)

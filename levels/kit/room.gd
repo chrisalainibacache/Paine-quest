@@ -8,8 +8,6 @@ signal camera_changed(camera: Camera3D)
 @export var room_name: String = ""
 ## Ambiente en bucle asignado a esta sala (AUDIO_PLAN.md §5).
 @export var ambience: StringName = &""
-## Cinemática que se reproduce al entrar por primera vez a esta sala.
-@export var cinematic: String = ""
 ## Sala a oscuras (apagón): Isabella enciende la linterna.
 @export var dark: bool = false
 ## Lo que piensa Isabella la primera vez que entra (se muestra una sola vez).
@@ -17,6 +15,8 @@ signal camera_changed(camera: Camera3D)
 
 var _inside: Array[CameraZone] = []
 var _active: CameraZone
+## Cámara de una escena en curso (live_scene.gd): mientras exista, las zonas anotan cuál les toca pero no la cambian.
+var scene_camera: Camera3D
 
 
 ## Objetos de pared o de techo: no estorban, no se les pone cuerpo sólido.
@@ -209,9 +209,13 @@ func _refresh() -> void:
     var camera := best.get_camera()
     if camera == null:
         return
+    if is_instance_valid(scene_camera):
+        _active = best
+        return
     if best == _active:
-        if not camera.current:
+        if not camera.current:   # venía de una vista prestada (stalker_lens.gd): el stick tiene que volver con ella
             camera.make_current()
+            camera_changed.emit(camera)
         return
     _active = best
     camera.make_current()

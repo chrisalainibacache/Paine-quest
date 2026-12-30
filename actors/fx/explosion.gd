@@ -36,7 +36,7 @@ static func spawn(parent: Node, at: Vector3, radius: float) -> void:
 
 func _boom(radius: float) -> void:
     Sfx.play("explosion", global_position, 4.0, 0.08)
-    Input.vibrate_handheld(220)
+    Sfx.vibrate(220)
     add_child(_particles(28, Color(1.0, 0.55, 0.12), 0.45, 0.55, radius * 2.6, Vector3(0, 1.5, 0), true))
     add_child(_particles(18, Color(0.12, 0.11, 0.1), 1.4, 0.8, radius * 1.1, Vector3(0, 1.4, 0), false))
     add_child(_particles(24, Color(0.25, 0.2, 0.15), 0.9, 0.08, radius * 4.0, Vector3(0, -9.0, 0), false))

@@ -7,6 +7,7 @@ extends CharacterBody3D
 ## tras 40 s sin progreso; la explicación explícita solo sale con el botón AYUDA.
 
 const FOLLOW_DISTANCE := 1.3
+const FLEE_DISTANCE := 3.6
 ## Velocidades naturales de cada marcha (m/s): salen de medir los pies apoyados en
 ## tools/bake_leo_animations.gd, así el speed_scale queda cerca de 1 y los pies no patinan.
 const WALK_SPEED := 0.6
@@ -29,6 +30,12 @@ const LeoBody := preload("res://actors/companion/leo_body.gd")
 const LOOK_HINT_DELAY := 6.0
 ## Segundos sin progreso antes de la pista vaga.
 const VAGUE_HINT_DELAY := 40.0
+
+## Guiando a Isabella por un camino (levels/kit/way_out.gd): cuántos metros va adelante, a qué velocidad y cada cuánto la llama
+## (si Isabella se queda, cada vez menos: hasta cuatro veces más espaciado).
+const LEAD_AHEAD := 3.0
+const LEAD_SPEED := 4.6
+const LEAD_CALL := 2.6
 
 ## Las pruebas automáticas lo apagan (los diálogos pausan el juego).
 static var guide_enabled := true
@@ -56,6 +63,10 @@ var _speed := 0.0
 var idle_time := 0.0
 var _rest_state := "stand"
 var _groom_timer := 10.0
+## Quien le dice por dónde guiarla (way_out.gd); null = la sigue.
+var _guide: Node3D
+var _call_timer := 0.0
+var _calls := 0
 
 
 func _ready() -> void:
@@ -92,7 +103,12 @@ func _physics_process(delta: float) -> void:
         var to_target := target.global_position - global_position
         to_target.y = 0.0
         var distance := to_target.length()
-        if distance > FOLLOW_DISTANCE:
+        if target is Player and (target as Player).seized:   # Skull la tiene: Leo se aparta, no se queda al lado
+            _speed = move_toward(_speed, RUN_SPEED if distance < FLEE_DISTANCE else 0.0, 9.0 * delta)
+            move = -to_target / maxf(distance, 0.01) * _speed
+        elif is_leading():
+            move = _lead(delta)
+        elif distance > FOLLOW_DISTANCE:
             var speed := WALK_SPEED
             if distance > FOLLOW_DISTANCE + 1.6:
                 speed = RUN_SPEED
@@ -121,6 +137,37 @@ func _physics_process(delta: float) -> void:
         model.rotation.y = lerp_angle(model.rotation.y, atan2(to_cony.x, to_cony.z), minf(TURN_SPEED * delta, 1.0))
     _update_animation(horizontal, delta)
     _update_body(horizontal)
+
+
+## Va adelante de Isabella por el camino de `guide` hasta que la suelten (null). Lo que se corre por ahí lo dice way_out.gd.
+func lead_by(guide: Node3D) -> void:
+    _guide = guide
+
+
+func is_leading() -> bool:
+    return is_instance_valid(_guide)
+
+
+## Corre por el camino hasta quedar unos metros más allá que Isabella; ahí la espera mirándola y la llama.
+func _lead(delta: float) -> Vector3:
+    var mine: float = _guide.along(global_position)
+    var goal: float = minf(_guide.along(target.global_position) + LEAD_AHEAD, _guide.length())
+    var to: Vector3 = _guide.at(mine) - global_position
+    to.y = 0.0
+    if to.length() < 0.5:   # ya está en el camino: sigue por él
+        if mine >= goal - 0.2:
+            _speed = 0.0
+            _call_timer -= delta
+            if _call_timer <= 0.0:
+                _calls = mini(_calls + 1, 4)
+                _call_timer = LEAD_CALL * _calls
+                Sfx.play("meow", global_position + Vector3.UP * 0.3, -3.0, 0.08)
+            return Vector3.ZERO
+        to = _guide.at(minf(mine + 0.9, goal)) - global_position
+        to.y = 0.0
+        _calls = 0
+    _speed = move_toward(_speed, LEAD_SPEED, 14.0 * delta)
+    return to.normalized() * _speed
 
 
 ## Elige la animación: marcha según la velocidad real, o postura de reposo si está quieta.
@@ -250,14 +297,21 @@ func active_hint() -> Node3D:
     return null
 
 
-## El botón AYUDA aparece solo si la pista tiene una tercera línea explícita.
+## Primera pista activa con una tercera línea explícita: la que lee el botón AYUDA. Puede no ser la que Leo mira ahora
+## (una pista corta delante de la del camino dejaba al jugador sin botón).
+func help_hint() -> Node3D:
+    for hint: Node3D in get_tree().get_nodes_in_group("leo_hints"):
+        if hint.is_inside_tree() and hint.is_active() and not hint.was_heard() and hint.has_explicit_help():
+            return hint
+    return null
+
+
 func has_news() -> bool:
-    var hint := active_hint()
-    return hint != null and hint.has_explicit_help() and not _explaining
+    return help_hint() != null and not _explaining
 
 
 func explain_news() -> void:
-    var hint := active_hint()
+    var hint := help_hint()
     if hint:
         await explain(hint)
 

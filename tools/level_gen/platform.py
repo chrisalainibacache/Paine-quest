@@ -32,7 +32,7 @@ env = s.subres("Environment", {
 })
 s.node("Platform", "Node3D", script=s.res("res://levels/kit/room.gd", "Script"), room_name='"Andén norte"', ambience='&"station_night"',
        # Introducción del juego (lo que piensa Isabella al llegar).
-       intro_lines='PackedStringArray("Viernes, 23:40. Estación de Paine.", "Mensaje de Paz, 22:10: «Dicen en la tele que esta noche pasa un tren de evacuación por Paine. Súbete con Leo. Te espero en Alameda.»", "No hay nadie. Ni guardia, ni pasajeros. Ni un solo tren en la vía.", "Leo no se despega de mis pies. Ella también lo siente.", "Leo: Tranquila, Isabella. Si no sabes por dónde seguir, quédate quieta un momento y mírame.", "Leo: Yo te llevo. Siempre te he llevado yo.")')
+       intro_lines='PackedStringArray("Viernes, 23:40. Estación de Paine.", "Paz, 22:10: «Pasa un tren de evacuación por Paine. Súbete con Leo.»", "Paz: «Te espero en Alameda. No te quedes dormida.»", "Ni guardia, ni pasajeros, ni tren. Solo zumban las luces.", "Isabella: «Un tren de evacuación. A la hora. En Chile.»", "Leo: El tren ya tendría que haber pasado. Algo no está bien.")')
 s.node("Environment", "WorldEnvironment", ".", environment=env)
 s.node("Moon", "DirectionalLight3D", ".", rotation=v3((-0.9, 0.5, 0)), light_color=col((0.6, 0.68, 0.88)), light_energy="0.55")
 
@@ -111,6 +111,8 @@ prop("PlantA", "Props", "plant_pot", (1.95, 0, 4.9))
 prop("PlantB", "Props", "plant_pot", (4.05, 0, 4.9))
 block("TrashBin", "Props", (-0.9, 0.4, 4.85), (0.42, 0.8, 0.42), "rust")
 prop("Sign", "Props", "station_sign", (0, 2.95, 0.15))
+for i, x in enumerate((-0.9, 0.9)):   # varillas en vivo: en el fondo el letrero quedaba suelto en el aire
+    block("SignRod%d" % i, "Props", (x, 3.28, 0.15), (0.03, 0.2, 0.03), "metal", solid=False)
 # Cajones apilados al fondo-oeste, lejos de la puerta de servicio y fuera de la línea de la cámara.
 prop("CrateA", "Props", "crate", (-6.2, 0, 3.0), rot=(0, 0.2, 0))
 prop("CrateB", "Props", "crate", (-6.3, 0, 4.1), rot=(0, -0.1, 0))
@@ -168,34 +170,52 @@ s.node("DoorToWaitingRoom", "Node3D", "Interactables", position=v3((3.0, 0, 4.95
 s.node("door_anden_pasillo", "Node3D", "Interactables", position=v3((-6.4, 0, 0.5)), script=s.res(IA("door"), "Script"),
        target_room='"res://levels/station/service_corridor.tscn"', target_spawn='"from_platform"', reach="1.3")
 s.node("Note", "Node3D", "Interactables", position=v3((-2.8, 0.49, 4.62)), script=s.res(IA("note"), "Script"),
-       document=s.res("res://data/documents/platform_note.tres", "Resource"), reach="1.4")
-s.node("Paper", None, "Interactables/Note", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"), rotation=v3((0, 0.5, 0)))
+       document=s.res("res://data/documents/platform_note.tres", "Resource"), reach="1.4", prompt='"LEER PAPEL"')
+s.node("Paper", None, "Interactables/Note", instance=s.res("res://levels/kit/items/doc_crumpled.tscn", "PackedScene"), rotation=v3((0, 0.5, 0)), scale=v3((1.2, 1.2, 1.2)))
 s.node("Ammo", "Node3D", "Interactables", position=v3((-6.2, 0.9, 3.0)), script=s.res(IA("pickup"), "Script"),
        item=s.res("res://data/items/ammo_9mm.tres", "Resource"), count="10", model_rotation=v3((0, 2.2, 0)))
 s.node("Gate", "Node3D", "Interactables", position=v3((6.55, 0, 2.6)), script=s.res(IA("door"), "Script"), reach="1.4",
        target_room='"res://levels/station/south_platform.tscn"', target_spawn='"from_north_platform"',
        lock_id='"station_shortcut_1"', one_way="true", one_way_origin="false",
-       locked_text='"El portón al andén sur. Está trancado con una barra por el otro lado."', metal_door="true")
+       locked_text='"El portón al andén sur. Trancado por el otro lado.\\nAlguien no quería que nada entrara desde allá."', metal_door="true")
+# Por qué Isabella necesita la llave de la rampa si otros (Rosa, Arturo, Hernán) ya bajaron a la vía.
+s.node("EdgeLook", "Node3D", "Interactables", position=v3((-1.4, 0, -0.75)), script=s.res(IA("examine_spot"), "Script"), reach="1.0",
+       lines='PackedStringArray("La baranda. Abajo, la vía y un túnel sin luz.", "Leo: Por ahí saltaron los otros. Huelo su miedo.", "Isabella: «Yo, por la rampa. Si me tuerzo un pie, no corro.»")')
 
-# --- Don Arturo (terno gris y maletín), gente viva que huye: apenas Isabella se mueve cerca del inicio sale de la sala de espera,
-# cruza el andén, baja a la vía y se mete al túnel este. Dice su grito sin bloquear (Dialogue.shout); el cadáver aparece en track_north.
-from roomkit import add_flag_zone, add_runner
-add_flag_zone(s, "ZoneArturo", (-3.0, 1.0, 3.0), (1.6, 2.0, 3.4), "zone:arturo_platform")
-add_runner(s, "Arturo", "office_worker", [(3.0, 0.05, 4.9), (2.6, 0.05, 2.6), (1.0, 0.05, 1.0), (-6.3, 0.05, 1.0), (-6.5, 0.05, 0.5)],
-           ["¡Sal de aquí, niña! ¡Vienen por la vía, son un montón!"], "zone:arturo_platform", "seen:arturo_runs",
-           after_sfx="hurt", after_pitch=1.8, after_lines=["Leo: No lo sigas, Isabella. Ese grito ya no era de él."],
-           cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True, entry_sfx="door", exit_sfx="door_metal")
+# --- Don Arturo (escena de encuentro E1, docs/PLAN_ENCUENTROS.md): al terminar la intro del andén sale de la sala de espera (puerta detrás
+# de la cámara West: solo se oye), camina hasta Isabella, conversa con franjas de cine y se va por donde vino. Una sola vez (met:arturo);
+# La conversación se ve con la cámara del inicio (Cam4): la marca de Isabella (z > 2,95) no cruza a Cam1, así que no hay corte de cámara.
+# No empieza con infectados vivos (con la pistola el andén los trae: forbid_flag) ni en partidas que ya vieron al corredor antiguo.
+# Su cadáver aparece en track_north (T67). Todas las coordenadas son de la sala.
+from roomkit import add_encounter
+add_encounter(
+    s, "Arturo", "arturo", "office_worker",
+    entry_path=[(3.2, 0.05, 4.9), (3.0, 0.05, 4.2), (2.2, 0.05, 3.4), (0.5, 0.05, 3.2), (-2.3, 0.05, 3.1)],
+    isabella_mark=(-4.2, 0.05, 3.1),
+    door_pos=(3.0, 1.0, 5.2),
+    lines=["Arturo: ¿Hija?", "Arturo: No… Perdone. Con esta luz, se parecen.", "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.",
+           "Arturo: Voy a pie. Usted también busca a alguien, ¿no?", "Isabella: «…A mi hermana.»"],
+    seconds=[0.8, 1.6, 1.8, 1.8, 0.9],
+    actor_cues=["step_forward;raise_hand_open@0;look=player", "head_shake;look_down", "height_mark@0;look=player",
+                "point=-7,1.2,-3.3@1;look=player", "nod;adjust_tie"],
+    isabella_cues=["step_back", "", "", "look=actor", "look_down"],
+    arrive_cue="look_down",
+    cloth={"Suit": (0.4, 0.4, 0.43)}, briefcase=True,
+    trigger_flag="intro:res://levels/station/platform.tscn", forbid_flag="found:pistol", skip_if_flag="seen:arturo_runs",
+    once_flag="met:arturo", delay=1.2,
+    reel="arturo")   # la escena de verdad (tools/cinematics/escenas/arturo.py); lo de arriba es el respaldo
 
 # --- Puntos de aparición -------------------------------------------------
 s.node("Spawns", "Node3D", ".")
 s.node("start", "Marker3D", "Spawns", position=v3((-5.0, 0.05, 3.0)), rotation=v3((0, -math.pi / 2, 0)))
 s.node("from_waiting_room", "Marker3D", "Spawns", position=v3((3.0, 0.05, 4.35)))
-s.node("from_south_platform", "Marker3D", "Spawns", position=v3((-5.0, 0.05, 2.0)), rotation=v3((0, -math.pi / 2, 0)))
+# Llegada desde el andén sur: junto al portón (Gate, 6.55; 2.6), mirando hacia el oeste (adentro del andén).
+s.node("from_south_platform", "Marker3D", "Spawns", position=v3((6.0, 0.05, 2.6)), rotation=v3((0, math.pi / 2, 0)))
 s.node("from_service_corridor", "Marker3D", "Spawns", position=v3((-5.5, 0.05, 0.5)), rotation=v3((0, 0, 0)))
 from roomkit import add_leo_hint
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-add_leo_hint(s, 'LeoWaitingRoom', (3.0, 0, 4.2), ['Leo: Isabella, aquí afuera no. Adentro hay luz.', 'Leo: Huele a pólvora... Alguien disparó en la estación. Busquemos de dónde salieron esas balas.', 'Leo: Entra a la sala de espera; allí empezamos a buscar de dónde salieron las balas.'], hide_if='found:pistol')
-add_leo_hint(s, 'LeoGateKey', (5.9, 0, 2.6), ['Leo: El portón del andén sur. Está trancado del otro lado.', 'Leo: Ese portón se traba del otro lado.', 'Leo: Al andén sur se llega por la bodega o por la sala de máquinas. Este portón se abre desde allá.'], show_if='found:pistol', hide_if='one_way_open:station_shortcut_1')
+add_leo_hint(s, 'LeoWaitingRoom', (3.0, 0, 4.2), ['Leo: Isabella, aquí afuera no. Adentro hay luz.', 'Leo: Huele a pólvora. Aquí disparó alguien, y no hace tanto.', 'Leo: Entra a la sala de espera. Ahí hay luz.'], hide_if='found:pistol')
+add_leo_hint(s, 'LeoGateKey', (5.9, 0, 2.6), ['Leo: El portón del andén sur. Está trancado del otro lado.', 'Leo: Ese portón se abre desde el andén sur. No desde aquí.', 'Leo: Al andén sur se llega por la bodega o por la sala de máquinas.'], show_if='found:pistol', hide_if='one_way_open:station_shortcut_1')
 # Puerta de servicio al pasillo (muro oeste): marco dibujado en Interactables (no entra al prerender; se ve en el juego).
 for _n, _pos, _sz, _m in [("ServicePanel", (-6.92, 1.1, 0.5), (0.06, 2.2, 1.1), "metal"), ("ServiceFrameA", (-6.9, 1.18, -0.1), (0.1, 2.36, 0.1), "wood"),
                           ("ServiceFrameB", (-6.9, 1.18, 1.1), (0.1, 2.36, 0.1), "wood"), ("ServiceLintel", (-6.9, 2.32, 0.5), (0.1, 0.1, 1.32), "wood")]:

@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "buin_harvest_manifest"
 title = "Manifiesto de cosecha"
 pages = PackedStringArray("VIÑA SANTA ROSA — Carga de vendimia. Las cajas de cosecha quedan en la plataforma. La puerta chica del galpón tiene pestillo por este lado: no trancarla, que es la salida de los temporeros.")
+style = "form"
+header = "Viña Santa Rosa\nCarga de vendimia"

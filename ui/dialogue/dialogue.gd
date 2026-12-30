@@ -5,6 +5,8 @@ extends CanvasLayer
 ## Uso desde cualquier script: await Dialogue.say([...]),
 ## var opcion := await Dialogue.ask("¿...?", ["SÍ", "NO"]), await Dialogue.read(doc).
 
+const DocStyles := preload("res://ui/reader/document_styles.gd")
+
 signal _advanced
 signal _chosen(index: int)
 signal _reader_closed
@@ -22,14 +24,17 @@ static var _instance: Dialogue
 @onready var speaker: Label = $Box/Speaker
 @onready var choices: VBoxContainer = $Choices
 @onready var reader: Control = $Reader
-@onready var reader_title: Label = $Reader/Paper/Title
-@onready var reader_body: Label = $Reader/Paper/Body
-@onready var reader_page: Label = $Reader/Paper/Page
-@onready var reader_previous: Button = $Reader/Paper/Previous
-@onready var reader_next: Button = $Reader/Paper/Next
-@onready var reader_close: Button = $Reader/Paper/Close
+@onready var reader_title: Label = $Reader/Caption
+@onready var reader_view: Control = $Reader/View
+@onready var reader_body: RichTextLabel = $Reader/View/Scroll/Content/Body
+@onready var reader_page: Label = $Reader/Page
+@onready var reader_previous: Button = $Reader/Previous
+@onready var reader_next: Button = $Reader/Next
+@onready var reader_close: Button = $Reader/Close
 
 var _depth := 0
+## Escenas sin pausa (encuentros con franjas): cuentan como «diálogo abierto» para Leo, StoryBeat y el guardado de Android.
+var _holds := 0
 var _paused_before := false
 var _grace := 0.0
 var _asking := false
@@ -37,6 +42,10 @@ var _reveal := 0.0
 var _reader_document: DocumentData
 ## Páginas ya ajustadas al papel (una página larga se parte en varias).
 var _reader_pages := PackedStringArray()
+## Estilo de papel de cada página ya ajustada (el boleto tiene un frente y un reverso).
+var _reader_page_styles := PackedStringArray()
+## Página original de la que sale cada página ajustada (para su encabezado y pie).
+var _reader_page_sources := PackedInt32Array()
 var _reader_page_index := 0
 
 
@@ -53,7 +62,29 @@ func _ready() -> void:
 
 
 static func is_open() -> bool:
+    return _instance != null and (_instance._depth > 0 or _instance._holds > 0)
+
+
+## Diálogo realmente abierto (el árbol está en pausa), sin contar las escenas que solo hacen `hold()`.
+static func is_speaking() -> bool:
     return _instance != null and _instance._depth > 0
+
+
+## Marca «hay una escena en curso» SIN pausar el juego: Leo no habla, los StoryBeat esperan y Android no guarda sesión.
+## Cada `hold()` se cancela con un `release()`; sobrar un release no baja de 0.
+static func hold() -> void:
+    if _instance:
+        _instance._holds += 1
+
+
+static func release() -> void:
+    if _instance and _instance._holds > 0:
+        _instance._holds -= 1
+
+
+## Cuántas escenas sin pausa mantienen abierto el diálogo (pruebas).
+static func holds() -> int:
+    return _instance._holds if _instance else 0
 
 
 static func say(lines: Variant) -> void:
@@ -67,6 +98,18 @@ static func say(lines: Variant) -> void:
 static func shout(lines: Variant) -> void:
     if _instance:
         _instance._shout(lines)
+
+
+## Hay un subtítulo de grito en pantalla.
+static func is_shouting() -> bool:
+    return _instance != null and _instance._shout_label != null and _instance._shout_label.visible
+
+
+## Corta los subtítulos de grito en curso (quien gritó ya no está en la sala).
+static func stop_shout() -> void:
+    if _instance != null and _instance._shout_label != null:
+        _instance._shout_token += 1
+        _instance._shout_label.visible = false
 
 
 static func ask(question: String, options: Array) -> int:
@@ -100,6 +143,7 @@ func _say(lines: Variant) -> void:
     for line: String in lines:
         _show_text(line)
         await _advanced
+    Voices.stop()
     box.visible = false
     _end()
 
@@ -135,12 +179,8 @@ func _shout(lines: Variant) -> void:
     for line: String in lines:
         if token != _shout_token:
             return   # otro grito lo reemplazó
-        var color := TEXT_COLOR
-        for who: String in SPEAKERS:
-            if line.begins_with(who + ": "):
-                color = SPEAKERS[who]
-                break
-        _shout_label.add_theme_color_override("font_color", color)
+        var shout_who := speaker_of(line)
+        _shout_label.add_theme_color_override("font_color", SPEAKERS[shout_who] if not shout_who.is_empty() else TEXT_COLOR)
         _shout_label.text = line
         _shout_label.visible = not box.visible
         await get_tree().create_timer(SHOUT_SECONDS, true).timeout
@@ -180,7 +220,7 @@ func _read(document: DocumentData) -> void:
         return
     _begin()
     _reader_document = document
-    _reader_pages = fit_pages(document.pages)
+    _reader_pages = fit_pages(document.pages, document)
     _reader_page_index = 0
     _grace = INPUT_GRACE
     _refresh_reader_page()
@@ -197,7 +237,8 @@ func _refresh_reader_page() -> void:
         return
     var total := _reader_pages.size()
     reader_title.text = _reader_document.title
-    reader_body.text = _reader_pages[_reader_page_index]
+    reader_view.apply_style(_reader_document, _reader_page_styles[_reader_page_index], _reader_page_sources[_reader_page_index])
+    reader_view.set_page_text(_reader_pages[_reader_page_index])
     reader_page.text = "%d / %d" % [_reader_page_index + 1, total] if total > 1 else ""
     reader_previous.disabled = _reader_page_index == 0
     # En la última página queda solo CERRAR (antes salían dos).
@@ -205,30 +246,33 @@ func _refresh_reader_page() -> void:
 
 
 ## Reparte el texto en páginas que caben en el papel, cortando entre párrafos.
-func fit_pages(pages: PackedStringArray) -> PackedStringArray:
+## Con `document`, mide con el papel y la letra de cada página; sin él, con el estilo que haya puesto.
+func fit_pages(pages: PackedStringArray, document: DocumentData = null) -> PackedStringArray:
     var fitted := PackedStringArray()
-    for page in pages:
+    _reader_page_styles = PackedStringArray()
+    _reader_page_sources = PackedInt32Array()
+    for index in pages.size():
+        var style_id: String = DocStyles.style_id_for_page(document, index) if document != null else reader_view.style_id
+        if document != null:
+            reader_view.apply_style(document, style_id, index)
         var current := ""
-        for paragraph in page.split("\n\n"):
+        for paragraph in pages[index].split("\n\n"):
             var candidate := paragraph if current.is_empty() else current + "\n\n" + paragraph
             if current.is_empty() or _fits_on_paper(candidate):
                 current = candidate
             else:
                 fitted.append(current)
+                _reader_page_styles.append(style_id)
+                _reader_page_sources.append(index)
                 current = paragraph
         fitted.append(current)
+        _reader_page_styles.append(style_id)
+        _reader_page_sources.append(index)
     return fitted
 
 
 func _fits_on_paper(body: String) -> bool:
-    var font := reader_body.get_theme_font("font")
-    var font_size := reader_body.get_theme_font_size("font_size")
-    var line_height := font.get_height(font_size) + reader_body.get_theme_constant("line_spacing")
-    var lines := 0
-    for line in body.split("\n"):
-        var width := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-        lines += maxi(1, ceili(width / (reader_body.size.x * 0.9)))
-    return lines * line_height <= reader_body.size.y
+    return reader_view.fits(body)
 
 
 func _previous_reader_page() -> void:
@@ -287,33 +331,60 @@ func _end() -> void:
 
 
 func _hide_blocker() -> void:
+    if not is_inside_tree():   # la partida se cerró en este mismo cuadro
+        return
     await get_tree().process_frame
     if _depth == 0:
         blocker.visible = false
 
 
 ## Una línea que empieza con "Nombre: " la dice ese personaje: sale con su nombre
-## arriba y en su color (Leo en verde).
+## arriba y en su color (colores apagados, a tono con la gráfica oscura).
 const SPEAKERS := {
     "Leo": Color(0.72, 0.93, 0.6),
+    "Miliciano": Color(0.66, 0.7, 0.5),   # oliva
     "Rosa": Color(0.95, 0.78, 0.6),
     "Paz": Color(0.65, 0.8, 1.0),
+    "Isabella": Color(0.86, 0.74, 0.54),   # arena cálido
+    "Raúl": Color(0.8, 0.62, 0.3),   # ocre
+    "Fuentes": Color(0.52, 0.6, 0.42),   # verde militar apagado
+    "Rojas": Color(0.52, 0.6, 0.42),
+    "Salinas": Color(0.62, 0.68, 0.48),   # verde milicia, algo más claro que Fuentes
+    "Jorge": Color(0.6, 0.76, 0.86),   # celeste frío
+    "Lucho": Color(0.75, 0.71, 0.65),   # gris cálido
+    "Arturo": Color(0.93, 0.89, 0.74),   # crema
+    "Hernán": Color(0.93, 0.89, 0.74),
+    "Muchacha": Color(0.93, 0.89, 0.74),
+    "Pasajero": Color(0.93, 0.89, 0.74),
 }
+## Hablantes que, además del nombre, tiñen el texto de la caja (como siempre hizo Leo).
+const TINTED_TEXT := ["Leo", "Rosa", "Paz"]
 const TEXT_COLOR := Color(0.92, 0.9, 0.84)
 
 
-func _show_text(line: String) -> void:
-    var color := TEXT_COLOR
-    speaker.visible = false
+## Nombre del hablante de una línea ("Leo: ..." -> "Leo"), o "" si no declara hablante.
+static func speaker_of(line: String) -> String:
     for who: String in SPEAKERS:
         if line.begins_with(who + ": "):
-            color = SPEAKERS[who]
-            speaker.text = who.to_upper()
-            speaker.add_theme_color_override("font_color", color)
-            speaker.visible = true
-            line = line.substr(who.length() + 2)
-            break
-    text.add_theme_color_override("font_color", color)
+            return who
+    return ""
+
+
+func _show_text(line: String) -> void:
+    var text_color := TEXT_COLOR
+    speaker.visible = false
+    Voices.stop()
+    Voices.speak(line)
+    var who := speaker_of(line)
+    if not who.is_empty():
+        var color: Color = SPEAKERS[who]
+        speaker.text = who.to_upper()
+        speaker.add_theme_color_override("font_color", color)
+        speaker.visible = true
+        line = line.substr(who.length() + 2)
+        if who in TINTED_TEXT:
+            text_color = color
+    text.add_theme_color_override("font_color", text_color)
     text.text = line
     text.visible_ratio = 0.0
     _reveal = 0.0

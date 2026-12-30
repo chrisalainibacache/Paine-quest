@@ -95,7 +95,7 @@ func interact(player: Player) -> void:
     add_child(fx)
     fx.setup(focus, away, get_parent())
     fx.fade_in(ZOOM_TIME * 0.7)
-    Sfx.play("heartbeat", null, -8.0, 0.0)
+    Sfx.heartbeat(-8.0, false)
     var zoom := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
     zoom.tween_property(cam, "global_transform", close_view, ZOOM_TIME)
     zoom.tween_property(cam, "fov", CLOSE_FOV, ZOOM_TIME)
@@ -128,7 +128,7 @@ func interact(player: Player) -> void:
         beat += delta * (0.9 + 1.6 * t)
         if beat >= 1.0:
             beat = 0.0
-            Sfx.play("heartbeat", null, -8.0 + 5.0 * t, 0.0)
+            Sfx.heartbeat(-8.0 + 5.0 * t, t > 0.5)
             fx.pulse(0.06 + 0.12 * t)
         if _progress >= 1.0:
             _chose = 1

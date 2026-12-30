@@ -25,10 +25,10 @@ def mouth_debris(k, x, z, side, prefix="Mouth", solid=False):
     k.block(prefix + "Mound", "Interactables", (cx, 0.28, z), (0.9, 0.56, 3.0), "concrete_wall", solid=solid)
     k.block(prefix + "SlabA", "Interactables", (cx + side * 0.05, 0.66, z - 0.7), (0.5, 0.25, 1.1), "concrete_wall", solid=False, rot=(0, 0.3, 0.35 * side))
     k.block(prefix + "SlabB", "Interactables", (cx, 0.74, z + 0.75), (0.45, 0.25, 1.0), "old_bricks_wall", solid=False, rot=(0.3, -0.2, -0.3 * side))
-    for i in range(8):   # reja caída, apoyada sobre el montón
-        k.block("%sBar%d" % (prefix, i), "Interactables", (cx + side * 0.3, 1.05, z - 1.4 + i * 0.4), (0.05, 1.9, 0.05), "rust", solid=False, rot=(0, 0, 0.5 * side))
-    for j, h in enumerate((0.55, 1.45)):
-        k.block("%sRail%d" % (prefix, j), "Interactables", (cx + side * (0.2 + h * 0.25), h + 0.1, z), (0.06, 0.06, 3.1), "metal", solid=False, rot=(0, 0, 0.5 * side))
+    for i in range(8):   # reja caída: el pie en el suelo y apoyada en el canto del montón
+        k.block("%sBar%d" % (prefix, i), "Interactables", (cx + side * 0.3, 0.835, z - 1.4 + i * 0.4), (0.05, 1.9, 0.05), "rust", solid=False, rot=(0, 0, 0.5 * side))
+    for j, h in enumerate((0.4, 1.3)):   # travesaños sobre los barrotes, a la inclinación de la reja
+        k.block("%sRail%d" % (prefix, j), "Interactables", (cx + side * (0.76 - h * math.tan(0.5)), h, z), (0.06, 0.06, 3.1), "metal", solid=False, rot=(0, 0, 0.5 * side))
 
 def walls(k, x0, x1, z0, z1, h=5.8, north="old_bricks_wall", south="concrete_wall", west="concrete_wall", east="concrete_wall", skip=()):
     W, D = x1 - x0, z1 - z0

@@ -9,6 +9,7 @@ display_name = "Skull"
 health = 120
 walk_speed = 1.0
 turn_speed = 2.4
+turn_deg_per_s = 120.0
 notice_range = 14.0
 attack_range = 1.9
 attack_damage = 35

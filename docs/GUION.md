@@ -4,6 +4,10 @@
 > rescate y las pantallas de fin de capítulo. Es lo que **existe hoy en el juego**; lo planeado va marcado.
 > Los textos entre «» son literales del juego. **Origen de la infección: reservado para la parte 2** (no se explica).
 
+> **Actualización 14-12-2026:** los textos de los capítulos 1 y 2 (salas, notas, ítems y fin de capítulo) se reescribieron según
+> `docs/GUION_MEJORADO.md` (con las decisiones de Chris). Donde un literal de las secciones 4 y 5 difiera, **mandan los generadores
+> `tools/level_gen/*.py`, `data/documents/*.tres` y `ui/chapter_end/chapter_end.gd`**, que son lo que se ve en el juego.
+
 ---
 
 ## 1. Premisa y personajes

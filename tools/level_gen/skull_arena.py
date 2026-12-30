@@ -2,7 +2,7 @@ import sys, math, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from roomkit import *
 import detail
-# Arena de prueba del jefe (Skull): patio de maniobras con vagones como cobertura. Se llega desde el título (JEFE · PRUEBA).
+# Arena de prueba del jefe (Skull): patio de maniobras con vagones como cobertura. La usa tests/enemies_test.gd; ya no se llega desde el título.
 # Reglas del combate: la embestida se esquiva apartándose; si choca con un vagón queda aturdido y recibe doble daño.
 k = Kit("SkullArena", "Patio de maniobras", ambience="tracks_night")
 k.env((0.06, 0.07, 0.09), (0.6, 0.64, 0.75), 1.5, (0.1, 0.11, 0.14), 0.012)

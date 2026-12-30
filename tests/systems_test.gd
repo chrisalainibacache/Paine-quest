@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 ## notas, puertas y cambio de sala, guardado, persistencia y aviso de Leo.
 ## Uso: godot --headless --path . -s res://tests/systems_test.gd
 
+const TRACK_NORTH := "res://levels/tracks/track_north.tscn"
 const AMMO := preload("res://data/items/ammo_9mm.tres")
 const SUSHI := preload("res://data/items/sushi.tres")
 const KEY := preload("res://data/items/gate_key.tres")
@@ -93,7 +94,7 @@ func _run() -> void:
     for ammo_id in ["ammo_9mm", "ammo_shells", "ammo_rifle", "ammo_grenades", "ammo_rockets"]:
         _check(not GameState.inventory.has_id(ammo_id), "P11: no se regala munición inicial (%s)" % ammo_id)
     await _start_game("user://test_sistemas.json")
-    _audio_systems()
+    await _audio_systems()
     _ads_systems()
     _ads_inventory_offers(main.player)
     await _opening_cinematic()
@@ -112,6 +113,7 @@ func _run() -> void:
     _graphics_modes()
     _leo_guides(player)
     _documents_fit()
+    _script_text_rules()
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     await _story_beats()
@@ -123,10 +125,79 @@ func _run() -> void:
     await _weapons(player)
     await _chapter_route(player)
     await _chapter_two()
+    await _barred_storeroom()
     await _cinematic()
+    await _no_return()
     await _footsteps()
     await _ignacia()
     _finish()
+
+
+## Guion de los capítulos 1 y 2: ninguna línea de diálogo pasa de 70 caracteres ni dice «carabinero» (es la milicia),
+## cada hablante sale con su nombre y color, y el fin del capítulo 1 es el mismo en el generador y en el script.
+const SCRIPT_TEXT_KEYS := "intro_lines|lines|death_lines|after_lines|repeat_lines|locked_text|one_way_locked_text|question|failed_text|solved_text"
+const SCRIPT_MAX_CHARS := 70
+
+
+func _script_text_rules() -> void:
+    var props := RegEx.new()
+    props.compile("(?m)^(%s) = (.*)$" % SCRIPT_TEXT_KEYS)
+    var literals := RegEx.new()
+    literals.compile("\"((?:[^\"\\\\]|\\\\.)*)\"")
+    var total := 0
+    var too_long: Array[String] = []
+    var carabinero: Array[String] = []
+    for dir in ["res://levels/station/", "res://levels/tracks/"]:
+        for file in DirAccess.get_files_at(dir):
+            if not file.ends_with(".tscn"):
+                continue
+            var source := FileAccess.get_file_as_string(dir + file)
+            for prop in props.search_all(source):
+                for literal in literals.search_all(prop.get_string(2)):
+                    var raw := literal.get_string(1).replace("\\\"", "\"")
+                    for segment in raw.split("\\n"):
+                        total += 1
+                        if segment.length() > SCRIPT_MAX_CHARS:
+                            too_long.append("%s (%d): %s" % [file, segment.length(), segment])
+                        if segment.to_lower().contains("carabinero"):
+                            carabinero.append("%s: %s" % [file, segment])
+    _check(too_long.is_empty(), "guion: líneas de más de %d caracteres: %s" % [SCRIPT_MAX_CHARS, too_long])
+    _check(carabinero.is_empty(), "guion: dice «carabinero» (es la milicia): %s" % [carabinero])
+    _check(total > 150, "guion: se revisaron los textos de las salas de los caps. 1 y 2 (%d)" % total)
+    # Notas: tampoco dicen «carabinero».
+    var notes_with_carabinero: Array[String] = []
+    for file in DirAccess.get_files_at("res://data/documents"):
+        if file.ends_with(".tres"):
+            var document := load("res://data/documents/" + file) as DocumentData
+            for page in document.pages:
+                if page.to_lower().contains("carabinero"):
+                    notes_with_carabinero.append(document.title)
+    _check(notes_with_carabinero.is_empty(), "guion: notas que dicen «carabinero»: %s" % [notes_with_carabinero])
+    # Cada hablante del guion tiene nombre y color propios.
+    for who in ["Isabella", "Leo", "Paz", "Rosa", "Raúl", "Fuentes", "Rojas", "Jorge", "Lucho", "Arturo", "Hernán", "Muchacha", "Pasajero"]:
+        _check(Dialogue.SPEAKERS.has(who), "guion: %s tiene color de nombre en la caja" % who)
+        _check(Dialogue.speaker_of(who + ": hola") == who, "guion: «%s: » se reconoce como hablante" % who)
+    _check(Dialogue.speaker_of("Sin hablante declarado") == "", "guion: una línea sin hablante no tiene nombre")
+    _check(Dialogue.SPEAKERS["Isabella"] != Dialogue.SPEAKERS["Leo"] and Dialogue.SPEAKERS["Raúl"] != Dialogue.SPEAKERS["Lucho"],
+        "guion: los hablantes se distinguen por color")
+    var dialogue: Dialogue = main.get_node("Dialogue")
+    dialogue._show_text("Isabella: «Ya, Leo.»")
+    _check(dialogue.speaker.visible and dialogue.speaker.text == "ISABELLA" and dialogue.text.text == "«Ya, Leo.»",
+        "guion: la caja muestra el nombre de Isabella y quita el prefijo")
+    _check(dialogue.speaker.get_theme_color("font_color") == Dialogue.SPEAKERS["Isabella"]
+        and dialogue.text.get_theme_color("font_color") == Dialogue.TEXT_COLOR,
+        "guion: Isabella colorea solo el nombre")
+    dialogue._show_text("Leo: Escucha.")
+    _check(dialogue.text.get_theme_color("font_color") == Dialogue.SPEAKERS["Leo"], "guion: Leo sigue con el texto teñido")
+    dialogue._show_text("Una línea sin hablante.")
+    _check(not dialogue.speaker.visible, "guion: sin hablante no hay nombre")
+    # Fin del capítulo 1: el generador (.tscn) y el script dicen lo mismo.
+    var chapter_end: Node = (load("res://ui/chapter_end/chapter_end.tscn") as PackedScene).instantiate()
+    var texts: Dictionary = (load("res://ui/chapter_end/chapter_end.gd") as GDScript).get_script_constant_map()["TEXTS"]
+    _check(chapter_end.get_node("Story").text == texts[1][2], "guion: el fin del capítulo 1 coincide en chapter_end.py y chapter_end.gd")
+    _check(str(texts[2][2]).is_empty() and texts[2][0] == "FIN DEL CAPÍTULO 2",
+        "guion: el capítulo 2 termina en negro; después del vagón no se cuenta nada más")
+    chapter_end.free()
 
 
 ## StoryBeat: suena una sola vez y no se repite; con play_now suena en cuanto se cumple la bandera.
@@ -271,22 +342,19 @@ func _ads_inventory_offers(player: Player) -> void:
     var menu := (load("res://ui/inventory/inventory_menu.tscn") as PackedScene).instantiate()
     root.add_child(menu)
     menu.call("open", player)
-    var reward_ammo_button := menu.get_node("Root/Info/RewardButtons/RewardAmmo") as Button
-    var reward_heal_button := menu.get_node("Root/Info/RewardButtons/RewardHeal") as Button
+    var reward_heal_button := menu.get_node("Root/Info/RewardHeal") as Button
     Ads.reset_for_tests()
     Ads.configure_provider(provider)
-    _check(reward_ammo_button.visible, "mochila: aparece +MUNICIÓN cuando la reserva está vacía")
-    reward_ammo_button.pressed.emit()
-    _check(provider.pending.is_valid(), "mochila: +MUNICIÓN abre el proveedor")
-    provider.complete(true)
-    _check(GameState.inventory.count_of(AMMO) == Ads.config.pistol_ammo_reward,
-        "mochila: completar el anuncio entrega la cantidad configurada de balas")
+    menu.call("_refresh")
+    var offers := menu.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("VER ANUNCIO") and b.is_visible_in_tree())
+    _check(offers.is_empty(), "mochila: sin balas y sana, ningún anuncio las ofrece")
 
-    Ads.reset_for_tests()
     player.health = 20
     GameState.health = 20
     menu.call("_refresh")
     _check(reward_heal_button.visible, "mochila: aparece +1 CURATIVO en Peligro sin curativos")
+    for button: Button in menu.get_node("Root/Info/Buttons").get_children():
+        _check(not button.get_global_rect().intersects(reward_heal_button.get_global_rect()), "mochila: +1 CURATIVO no tapa %s" % button.text)
     reward_heal_button.pressed.emit()
     _check(provider.pending.is_valid(), "mochila: +1 CURATIVO abre el proveedor")
     provider.complete(true)
@@ -328,6 +396,8 @@ func _audio_systems() -> void:
     _check(AudioServer.get_bus_index("Master") == 0 and AudioServer.get_bus_index("Sfx") >= 0
         and AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("Ambience") >= 0
         and AudioServer.get_bus_index("Ui") >= 0, "audio: existen los cinco buses")
+    _audio_mix()
+    await _audio_pro()
     for sound in ["shot", "shotgun", "assault", "bazooka", "mauser"]:
         _check(Sfx._instance._stream_for(sound) is AudioStreamOggVorbis, "audio: carga muestra OGG para %s" % sound)
     _check(Sfx._instance._choose_stream("assault", []) == Sfx._instance._streams["rifle"],
@@ -436,11 +506,11 @@ func _inventory_rules() -> void:
     _check(GameState.inventory.has_id("pistol") and GameState.equipped == PISTOL, "con la pistola, queda equipada")
     _check(GameState.inventory.count_of(AMMO) == 20, "y 20 balas de reserva en la mochila")
     var inventory := Inventory.new()
-    _check(inventory.add(AMMO, 70) == 0 and inventory.get_count(0) == 60 and inventory.get_count(1) == 10,
-        "las balas se apilan hasta 60 por casilla")
-    _check(inventory.take(AMMO, 65) == 65 and inventory.count_of(AMMO) == 5, "sacar balas descuenta de las casillas")
+    _check(inventory.add(AMMO, 70) == 0 and inventory.get_count(0) == 70 and inventory.get_item(1) == null,
+        "todas las balas del mismo tipo van en una casilla")
+    _check(inventory.take(AMMO, 65) == 65 and inventory.count_of(AMMO) == 5, "sacar balas descuenta de la casilla")
     for i in Inventory.SIZE - 1:
-        inventory.add(SUSHI)
+        inventory.add(CRANK)
     _check(inventory.space_for(SUSHI) == 0 and inventory.add(SUSHI) == 1, "con las %d casillas llenas no cabe nada más" % Inventory.SIZE)
     var gate_key: ItemData = load("res://data/items/gate_key.tres") as ItemData
     _check(inventory.add(gate_key) == 0 and inventory.has_id(gate_key.id),
@@ -524,14 +594,25 @@ func _documents_fit() -> void:
             continue
         var document := load("res://data/documents/" + file) as DocumentData
         var ok := true
-        for page in dialogue.fit_pages(document.pages):
-            ok = ok and dialogue._fits_on_paper(page)
+        var fitted: PackedStringArray = dialogue.fit_pages(document.pages, document)
+        for i in fitted.size():
+            dialogue.reader_view.apply_style(document, dialogue._reader_page_styles[i], dialogue._reader_page_sources[i])
+            ok = ok and dialogue._fits_on_paper(fitted[i])
         _check(ok, "nota legible sin cortes: %s" % document.title)
 
 
 ## Pantalla DIAG: junta los eventos del juego y los muestra sin errores.
 func _diagnostics() -> void:
     Diag.log("prueba de diagnóstico")
+    Diag.pace.clear()
+    for i in 240:   # cuatro segundos a 60; después cuatro a 20 en otra sala, y vuelve
+        Diag.frame("rápida", 1.0 / 60.0)
+    for i in 80:
+        Diag.frame("lenta", 0.05)
+    Diag.frame("rápida", 1.0 / 60.0)
+    var report := Diag.pace_report()
+    _check(report.size() == 2 and "lenta" in report[0] and " 20 por segundo" in report[0] and " 60 por segundo" in report[1] and "lento  60" in report[1],
+        "diagnóstico: dice a cuántos cuadros por segundo anda cada sala, la más lenta primero (%s)" % " | ".join(report))
     _check(Diag.lines.size() > 0 and "prueba de diagnóstico" in Diag.lines[-1], "diagnóstico: guarda los eventos")
     _check("Paine" in Diag.device_info() and "Ventana" in Diag.device_info(), "diagnóstico: informa del aparato")
     var panel := (load("res://ui/diag_panel.gd") as GDScript).new() as CanvasLayer
@@ -600,6 +681,7 @@ func _graphics_modes() -> void:
         "gráficos modernos: muros con shader HD y relieve")
     _check(not filter.visible, "gráficos modernos: sin filtro PS1")
     _check(mesh.mesh is ArrayMesh, "gráficos modernos: las cajas tienen las aristas biseladas")
+    _one_pass()
     _bevel_geometry()
     _diagnostics()
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
@@ -626,6 +708,24 @@ func _graphics_modes() -> void:
     for i in GraphicsSettings.BRIGHTNESS_LEVELS.size() - 1:
         GraphicsSettings.cycle_brightness(main.get_tree())
     _check(is_equal_approx(env.adjustment_brightness, before), "brillo: después del último nivel vuelve al primero")
+
+
+## Con el fondo pintado la pantalla completa se dibuja una sola vez: el lienzo de atrás, el brillo y el resplandor aparte la copiaban tres veces
+## más por cuadro, y el teléfono las paga aunque la sala esté vacía (dev-55: «anda lento todo»).
+func _one_pass() -> void:
+    var world := main.room.get_node("Environment") as WorldEnvironment
+    var photo: Node = main.room.get_node("PrerenderedBackground")
+    photo.call("_check_camera")
+    var air := world.environment
+    _check(bool(photo.get("_projecting")), "fondo pintado: la sala muestra su imagen")
+    _check(not air.adjustment_enabled and not air.glow_enabled and air.background_mode == Environment.BG_COLOR,
+        "fondo pintado: la pantalla se dibuja de una pasada")
+    var before := air.tonemap_exposure
+    GraphicsSettings.cycle_brightness(self)
+    main.room.get_node("PrerenderedBackground").call("_check_camera")
+    _check(world.environment.tonemap_exposure > before, "fondo pintado: el botón de brillo aclara la imagen")
+    for i in GraphicsSettings.BRIGHTNESS_LEVELS.size() - 1:
+        GraphicsSettings.cycle_brightness(self)
 
 
 func _pickup_and_note(player: Player) -> void:
@@ -791,7 +891,7 @@ func _doors_and_rooms(player: Player) -> void:
     GameState.flags.clear()
     _check(SaveSystem.load_game(), "la partida guardada se puede cargar")
     _check(GameState.inventory.count_of(AMMO) == 30 and GameState.equipped == PISTOL, "al cargar vuelve la mochila")
-    _check(GameState.room_path == WAITING_ROOM and GameState.use_spawn_transform, "al cargar se vuelve a la sala donde se guardó")
+    _check(GameState.room_path == WAITING_ROOM and GameState.spawn_id == "from_platform", "al cargar se vuelve a la sala donde se guardó, por la puerta en que se entró")
     _check(GameState.has_flag("dead:" + corpse_key), "al cargar se recuerdan los infectados muertos")
     GameState.use_spawn_transform = false
 
@@ -881,8 +981,13 @@ func _chapter_route(player: Player) -> void:
     SceneLoader.go_to(SOUTH_PLATFORM, "from_storeroom")
     await _seconds(1.4)
     _check(main.room.scene_file_path == SOUTH_PLATFORM, "por el pasillo y la bodega se llega al andén sur")
-    # La bajada a la vía exige solo el candado de la reja (gate_south).
+    # La bajada a la vía exige solo el candado de la reja (gate_south): cerrada con cadena; al abrir el candado las hojas giran.
+    var ramp_gate: Node3D = main.room.get_node("Interactables/RampGate")
+    _check(not ramp_gate.is_open() and ramp_gate.get_node("Closed").visible, "la reja de la rampa está cerrada con cadena y candado")
     GameState.set_flag("unlocked:gate_south")
+    await _seconds(2.4)
+    _check(ramp_gate.is_open() and not ramp_gate.get_node("Closed").visible and ramp_gate.get_node("LeafL").rotation.y > 1.0,
+        "al abrir el candado cae la cadena y la reja se abre hacia la vía")
 
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
@@ -1061,12 +1166,12 @@ func _weapons(player: Player) -> void:
         var speed := runner._chase_speed(0.02)
         fastest = maxf(fastest, speed)
         slowest = minf(slowest, speed)
-    _check(fastest >= 3.0 and slowest < 1.0, "el infectado rápido corre a ráfagas (%.1f / %.1f m/s)" % [fastest, slowest])
+    _check(fastest >= 1.7 and fastest <= Player.JOG_SPEED * 0.6 and slowest < 1.0, "el infectado rápido se apura a ráfagas, sin correr como atleta (%.1f / %.1f m/s)" % [fastest, slowest])
     runner.free()
 
 
 ## Capítulo 2: continuar desde el fin del capítulo 1 (punto de control), la
-## linterna en el apagón, la reja con la llave del maquinista y el final.
+## linterna en el apagón, el galpón con la llave del maquinista y el final.
 func _chapter_two() -> void:
     var end_screen := current_scene
     _check(end_screen != null and end_screen.has_method("continue_to_next_chapter"), "el fin del capítulo 1 ofrece seguir al capítulo 2")
@@ -1094,27 +1199,33 @@ func _chapter_two() -> void:
     for enemy in main.room.get_tree().get_nodes_in_group("enemies"):
         enemy.free()
     var gate: Door = main.room.get_node("Interactables/ToUnderpass")
-    _check(gate.is_locked(), "la reja del paso bajo nivel tiene candado")
+    _check(gate.is_locked() and gate.one_way and not gate.one_way_origin, "la reja del paso bajo nivel solo se abre desde abajo")
+    var shed: Door = main.room.get_node("Interactables/ToShed")
+    _check(shed.is_locked(), "el galpón de carga tiene candado")
     GameState.inventory.add(load("res://data/items/engineer_key.tres"))
-    player.interaction.use(gate)
+    player.interaction.use(shed)
     await _close_dialogues()
     await _seconds(1.4)
-    _check(main.room.scene_file_path == "res://levels/tracks/underpass.tscn", "con la llave del maquinista se baja al paso")
+    _check(main.room.scene_file_path == "res://levels/tracks/galpon_carga.tscn", "con la llave del maquinista se entra al galpón")
 
     SceneLoader.go_to("res://levels/tracks/switch_house.tscn", "from_underpass")
     await _seconds(1.4)
+    var to_wagon: Door = main.room.get_node("Interactables/ToWagon")
+    _check(not to_wagon.is_locked(), "capítulo 2: la salida no exige puzles (la única llave fue la del galpón)")
+    player.interaction.use(to_wagon)
+    await _close_dialogues()
+    await _seconds(1.4)
+    _check(main.room.scene_file_path == "res://levels/tracks/vagon_reventado.tscn", "de la casa de cambios se sale al vagón cerrado")
+    # La lista del vagón: sin pregunta. La escena entera la mide reel_scene_test; aquí solo el paso al final.
     var exit: Interactable = main.room.get_node("Interactables/TrackExit")
-    _check(exit.call("requirements_met"), "capítulo 2: la salida no exige puzles (la única llave fue la del paso bajo nivel)")
     player.interaction.use(exit)
-    await _frames(4)
-    Dialogue.choose(0)
     await _seconds(1.2)
     _check(current_scene != null and current_scene.scene_file_path == "res://ui/chapter_end/chapter_end.tscn"
-        and GameState.has_flag("chapter_done:2"), "salir de la casa de cambios termina el capítulo 2")
+        and GameState.has_flag("chapter_done:2"), "tomar la lista del vagón termina el capítulo 2")
     if current_scene and current_scene.has_node("Title"):
-        _check(current_scene.get_node("Title").text == "FIN DEL CAPÍTULO 2" and not current_scene.get_node("Buttons/Continue").visible
+        _check(current_scene.get_node("Title").text == "FIN DEL CAPÍTULO 2" and current_scene.get_node("Buttons/Continue").text == "CRÉDITOS"
             and current_scene.get_node("Next").text == "CONTINUARÁ…",
-            "fin del capítulo 2 (versión publicada): final en suspenso, sin seguir al capítulo 3")
+            "fin del capítulo 2 (versión publicada): CONTINUARÁ y créditos, sin seguir al capítulo 3")
         # Con el límite de publicación levantado, el capítulo 3 sigue accesible.
         current_scene.release_last_chapter = 5
         current_scene.continue_to_next_chapter()
@@ -1123,58 +1234,156 @@ func _chapter_two() -> void:
             "CONTINUAR lleva al puente del Maipo (capítulo 3)")
 
 
-## T9: carga, finalización, bandera de una sola vez y restauración del juego.
+## T9: al llegar a la vía norte corre «El que venía detrás», una sola vez, y después se sigue jugando.
 func _cinematic() -> void:
     var loader := current_scene.get_node("SceneLoader") as SceneLoader
-    loader._place_room("res://levels/tracks/track_north.tscn", "start", false)
-    var path := loader.room.cinematic
-    _check(path == "res://levels/cinematics/creature_door.tscn", "T9: la vía norte tiene asignada su cinemática")
-    var packed := load(path) as PackedScene
-    _check(packed != null, "T9: la escena de la cinemática carga")
-    if packed == null:
-        return
-    # Un infectado pegado a Isabella al empezar la cinemática no debe quitarle vida.
+    GameState.flags.erase("intro:" + TRACK_NORTH)
+    loader._place_room(TRACK_NORTH, "start", false)
+    var cue := loader.room.get_node("Interactables/SceneVeniaDetras") as LiveCue
+    _check(cue.on_arrival and not cue.was_seen(), "T9: la vía norte tiene su escena de llegada")
+    # Un infectado pegado a Isabella al empezar la escena no debe quitarle vida.
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     loader.room.add_child(zombie)
     await _frames(3)
     zombie.global_position = loader.player.global_position + Vector3(0.0, 0.0, 0.5)
     zombie.state = Infected.State.CHASE
     var health_before := loader.player.health
+    var live_was := LiveCue.enabled
+    LiveCue.enabled = true
     SceneLoader.cinematics_enabled = true
     loader.call_deferred("_play_cinematic")
     await _frames(2)
     var zombie_pos := zombie.global_position
+    _check(cue.is_running(), "T9: SceneLoader la corre")
     await get_root().get_tree().create_timer(3.0).timeout
     _check(loader.player.health == health_before, "cinemática: el infectado pegado no le quita vida en 3 s (%d -> %d)" % [health_before, loader.player.health])
     _check(zombie.global_position.is_equal_approx(zombie_pos), "cinemática: los infectados quedan congelados")
-    _check(zombie.process_mode == Node.PROCESS_MODE_DISABLED, "cinemática: infectado en modo desactivado")
-    var active := get_root().get_tree().get_first_node_in_group("cinematics") as Cinematic
-    _check(active != null, "T9: SceneLoader inicia la cinemática")
-    if active:
-        active.skip()
-    # Espera a que la cinemática termine de verdad (no un número fijo de cuadros: con la máquina cargada varía).
-    for i in 240:
-        if get_root().get_tree().get_first_node_in_group("cinematics") == null:
-            break
-        await _frames(1)
-    # La restauración corre unos cuadros DESPUÉS de que la cinemática desaparece: se espera la condición, no un número fijo.
-    for i in 240:
-        if not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible:
-            break
-        await _frames(1)
+    _check(cue.is_running(), "T9: la llegada a la sala no la corta")
+    cue.scene.call("stop", true)
+    await _scene_over(loader, cue)
     _check(zombie.process_mode != Node.PROCESS_MODE_DISABLED and not loader.player.cinematic_immune,
         "cinemática: al terminar vuelven los infectados y el daño")
     zombie.queue_free()
-    var flag := "cinematic:res://levels/tracks/track_north.tscn"
-    _check(GameState.has_flag(flag), "T9: al terminar queda marcada la bandera de esta partida")
+    _check(cue.was_seen(), "T9: al terminar queda vista")
     _check(not loader.player.controls_locked and loader.player.model.visible and loader.leo.visible,
         "T9: al terminar vuelven los controles y los personajes (bloqueado=%s, modelo=%s, leo=%s)"
         % [loader.player.controls_locked, loader.player.model.visible, loader.leo.visible])
     await loader._play_cinematic()
-    await _frames(1)
-    _check(get_root().get_tree().get_first_node_in_group("cinematics") == null,
-        "T9: la cinemática no se reproduce una segunda vez")
+    _check(not cue.is_running(), "T9: no se reproduce una segunda vez")
+    # Al llegar, la sala no se puede ver antes que su escena: mostraba el túnel ya tapado (dev-49).
+    GameState.flags.erase(cue.once_flag)
+    SceneLoader.go_to(TRACK_NORTH, "start")
+    var peeked := false
+    var began := false
+    await _frames(40)
+    for i in 600:
+        await _frames(1)
+        cue = loader.room.get_node_or_null("Interactables/SceneVeniaDetras") as LiveCue if loader.room != null else null
+        if cue == null:
+            continue
+        if cue.is_running() and loader.fade.color.a < 0.01:
+            began = true
+            await _frames(5)
+            cue.scene.call("stop", true)
+            break
+        peeked = peeked or loader.fade.color.a < 0.99
+    _check(began and not peeked, "T9: al llegar a la vía norte no se ve la sala antes de la escena (partió=%s, se vio=%s)" % [began, peeked])
+    await _scene_over(loader, cue)
+    for i in 240:
+        await _frames(1)
+        if not loader.busy and loader.fade.color.a < 0.01:
+            break
+    await _until_free(loader)
+    _check(not loader.player.controls_locked and loader.fade.color.a < 0.01, "T9: después de la escena se ve la sala y vuelven los controles")
+    # Una partida del dev-49 que ya pasó por aquí no la ve al volver.
+    GameState.flags.erase(cue.once_flag)
+    GameState.set_flag("intro:" + TRACK_NORTH)
+    _check(not cue.is_due(), "T9: una partida que ya conocía la vía norte no la ve al volver")
     SceneLoader.cinematics_enabled = false
+    LiveCue.enabled = live_was
+
+
+## El túnel queda abierto: si Isabella intenta volver, se queda parada en la boca, dice por qué no y mira hacia afuera. Cada vez que lo intenta.
+func _no_return() -> void:
+    var loader := current_scene.get_node("SceneLoader") as SceneLoader
+    var player := loader.player
+    var turn_back := loader.room.get_node_or_null("Interactables/TunnelNoReturn")
+    _check(turn_back != null, "túnel: la boca tiene su «no debo volver»")
+    if turn_back == null:
+        return
+    await _until_free(loader)
+    for attempt in 2:
+        var breaths := Sfx.play_count("creature_breath")
+        player.global_position = Vector3(-6.6, 0.05, 0.0)
+        await _frames(6)
+        _check(not Dialogue.is_open() and not player.controls_locked, "túnel: fuera de la boca no dice nada (intento %d)" % (attempt + 1))
+        for i in 180:
+            var to_mouth := Vector2(Vector3.LEFT.dot(player._reference.x), Vector3.LEFT.dot(player._reference.z))
+            Input.action_press(&"move_right" if to_mouth.x > 0.0 else &"move_left", absf(to_mouth.x))
+            Input.action_press(&"move_back" if to_mouth.y > 0.0 else &"move_forward", absf(to_mouth.y))
+            await _frames(1)
+            if Dialogue.is_open():
+                break
+        for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
+            Input.action_release(action)
+        _check(Dialogue.is_open() and player.get_speed() < 0.1, "túnel: al intentar volver se queda parada y habla (abierto=%s, v=%.2f)" % [Dialogue.is_open(), player.get_speed()])
+        _check(player.global_position.x > -8.45, "túnel: se para sola antes de la boca (x=%.2f)" % player.global_position.x)
+        _check(Sfx.play_count("creature_breath") > breaths, "túnel: se oye a la criatura respirar adentro")
+        await _close_dialogues()
+        for i in 90:
+            await _frames(1)
+            if not player.controls_locked:
+                break
+        _check(not player.controls_locked and player.get_forward().x > 0.5, "túnel: vuelven los controles y queda mirando hacia afuera (%.2f)" % player.get_forward().x)
+
+
+## Espera a que la escena termine de verdad (no un número fijo de cuadros: con la máquina cargada varía).
+func _scene_over(loader: SceneLoader, cue: LiveCue) -> void:
+    for i in 600:
+        if not cue.is_running() and not loader.player.controls_locked:
+            return
+        await _frames(1)
+
+
+func _until_free(loader: SceneLoader) -> void:
+    for i in 240:
+        if not loader.busy and not loader.player.controls_locked:
+            return
+        await _frames(1)
+
+
+## La puerta de la bodega, trancada con el fusil y dos tablas: antes ella atravesaba las tablas, la barra le quedaba a la espalda y el botón
+## ya no ofrecía el fusil (dev-49).
+func _barred_storeroom() -> void:
+    var loader := current_scene.get("loader") as SceneLoader
+    GameState.flags.erase("unlocked:station_latch_removed")
+    SceneLoader.go_to("res://levels/station/service_corridor.tscn", "from_platform")
+    await _frames(60)
+    await _until_free(loader)
+    for enemy in get_root().get_tree().get_nodes_in_group("enemies"):
+        enemy.queue_free()
+    var player := loader.player
+    for z: float in [-0.55, 0.0, 0.55]:
+        player.global_position = Vector3(4.6, 0.05, z)
+        for i in 90:
+            player.move_and_collide(Vector3(0.04, 0.0, 0.0))
+        _check(player.global_position.x < 5.1, "bodega trancada: las tablas la detienen (x=%.2f, z=%.2f)" % [player.global_position.x, z])
+        for yaw: float in [50.0, 90.0, 130.0]:
+            player.model.rotation.y = deg_to_rad(yaw)
+            await _frames(3)
+            var focus: Interactable = player.interaction.focus
+            _check(focus != null and focus.name == "FallenBar", "bodega trancada: desde z=%.2f mirando a %d° el botón saca el fusil (%s)" % [z, yaw, focus.name if focus else "nada"])
+    GameState.set_flag("found:pistol")
+    GameState.inventory.clear()
+    player.interaction.use(player.interaction.focus)
+    await _close_dialogues()
+    _check(GameState.inventory.has_id("assault_rifle") and GameState.has_flag("unlocked:station_latch_removed"), "bodega: al sacar la barra se lleva el fusil")
+    await _frames(40)
+    player.global_position = Vector3(4.0, 0.05, 0.0)
+    for i in 40:
+        player.move_and_collide(Vector3(0.04, 0.0, 0.0))
+    _check(player.global_position.x > 5.1, "bodega: sin las tablas se llega a la puerta (x=%.2f)" % player.global_position.x)
+
 
 ## Pasos por piso: el metadato `surface` manda y, sin él, es concreto; el paso suena con el nombre del piso.
 func _footsteps() -> void:
@@ -1461,6 +1670,8 @@ func _p15_station_puzzles() -> void:
     var storeroom := (load("res://levels/station/storeroom.tscn") as PackedScene).instantiate()
     var drawer: Node = storeroom.get_node("Interactables/TableDrawer")
     _check(drawer.content_item_ids == PackedStringArray(["gate_key"]), "P15: el cajón de la bodega guarda la llave del portón")
+    _check(drawer.shows_at != Vector3.ZERO and drawer.position.distance_to(storeroom.get_node("Interactables/Diary").position * Vector3(1, 0, 1)) > 0.8,
+        "P15: la llave se ve en el cajón abierto y la agenda no la tapa (dev-49)")
     var fuentes: Node3D = storeroom.get_node("Enemies/Fuentes")
     var fuentes_talk: Node = fuentes.get_node("Survivor")
     _check(fuentes.start_state == "dying" and fuentes.corpse_pose == "sit_wall" and fuentes_talk.gives_item == "shotgun"
@@ -1473,15 +1684,21 @@ func _p15_station_puzzles() -> void:
     storeroom.free()
     var corridor := (load("res://levels/station/service_corridor.tscn") as PackedScene).instantiate()
     var locker: Node = corridor.get_node("Interactables/HectorLocker")
-    _check("ammo_rifle" in locker.content_item_ids
-        and locker.required_flag == "puzzle:station_locker_code:code_solved",
-        "P15: el casillero de Héctor guarda munición de rifle y 9 mm, tras la clave")
+    _check("ammo_rifle" in locker.content_item_ids and locker.required_flag == "puzzle:station_locker_code:code_solved",
+        "P15: el casillero de Héctor guarda más balas del fusil y 9 mm, tras la clave")
+    var long_gun: Node = corridor.get_node("Interactables/LongGun")
+    var bar: Node = corridor.get_node("Interactables/FallenBar")
+    _check(long_gun.item.id == "assault_rifle" and long_gun.held_by == bar.lock_id and bar.get_node(bar.holds) == long_gun
+        and corridor.get_node("Interactables/LongGunAmmo").item.id == "ammo_rifle",
+        "el fusil atranca la puerta de la bodega: sacar la barra, que es obligatorio, lo entrega (dev-47: seguía sin encontrarlo)")
     _check(corridor.get_node("Interactables/LockerCode").puzzle == locker_code, "P15: el candado del casillero usa la clave 0712")
     corridor.free()
     var ticket := (load("res://levels/station/ticket_office.tscn") as PackedScene).instantiate()
     var safe_box: Node = ticket.get_node("Interactables/SafeContents")
     _check(safe_box.required_flag.is_empty() and ticket.get_node_or_null("Interactables/SafeCode") == null,
         "P15: la caja fuerte está abierta; el papel de Rosa encima es la pista del casillero")
+    _check(ticket.get_node_or_null("Interactables/GuardRifle") == null and ticket.get_node_or_null("Interactables/GuardPistol") != null,
+        "P15: en el escritorio de la boletería queda solo la pistola")
     _check(ticket.get_node("Interactables/SignalDiagram").document.id == "station_safe_note", "P15: la pista de Rosa sigue en la boletería")
     ticket.free()
 
@@ -1524,8 +1741,8 @@ func _zone_maps() -> void:
         "P12: SceneLoader registra la sala al entrar")
     _check(station != null and station.is_valid() and station.rooms.size() == 10 and station.grid_size == Vector2i(4, 3),
         "P15: mapa de estación contiene diez salas y una cuadrícula 4×3 válida")
-    _check(tracks != null and tracks.is_valid() and tracks.rooms.size() == 10,
-        "P12: mapa de vías contiene diez salas y un grafo válido")
+    _check(tracks != null and tracks.is_valid() and tracks.rooms.size() == 11,
+        "P12: mapa de vías contiene once salas y un grafo válido")
     _check(buin != null and buin.is_valid() and buin.rooms.size() == 11,
         "P12: mapa de Buin contiene once salas y un grafo válido")
     _check(maestranza != null and maestranza.is_valid() and maestranza.rooms.size() == 13,
@@ -1704,3 +1921,64 @@ func _fleeing_survivors(player: Player) -> void:
         shy.queue_free()
     for flag in ["test:run_go", "test:run_done", "test:run_chaser"]:
         GameState.flags.erase(flag)
+
+
+## Mezcla: eco por sala, compresor y limitador fijos en el layout, y volumen parejo por archivo.
+func _audio_mix() -> void:
+    var master_fx := AudioServer.get_bus_effect(0, 0) if AudioServer.get_bus_effect_count(0) > 0 else null
+    _check(master_fx is AudioEffectHardLimiter, "mezcla: Master termina en un limitador")
+    var sfx := AudioServer.get_bus_index("Sfx")
+    _check(AudioServer.get_bus_effect_count(sfx) > 0 and AudioServer.get_bus_effect(sfx, 0) is AudioEffectCompressor,
+        "mezcla: Sfx pasa por un compresor")
+    var acoustics := preload("res://systems/room_acoustics.gd")
+    for bus: String in [acoustics.SMALL, acoustics.MEDIUM, acoustics.TUNNEL, acoustics.HALL, acoustics.OUTSIDE]:
+        var index := AudioServer.get_bus_index(bus)
+        _check(index > sfx and AudioServer.get_bus_send(index) == &"Sfx"
+            and AudioServer.get_bus_effect(index, 0) is AudioEffectReverb, "mezcla: %s tiene eco y va a Sfx" % bus)
+    for path: String in DirAccess.get_files_at("res://levels/station") + DirAccess.get_files_at("res://levels/tracks"):
+        if not path.ends_with(".tscn"):
+            continue
+        var room := (load(("res://levels/station/" if FileAccess.file_exists("res://levels/station/" + path) else "res://levels/tracks/") + path) as PackedScene)
+        var state := room.get_state()
+        var ambience := ""
+        for p in state.get_node_property_count(0):
+            if state.get_node_property_name(0, p) == &"ambience":
+                ambience = String(state.get_node_property_value(0, p))
+        _check(acoustics.bus_for(path, ambience) != "Sfx", "mezcla: la sala %s tiene eco asignado" % path)
+    Sfx.set_room_bus("NoExiste")
+    _check(Sfx.room_bus() == "Sfx", "mezcla: un bus que no existe vuelve a Sfx")
+    var gain := preload("res://systems/sound_gain.gd")
+    var missing := 0
+    for file: String in DirAccess.get_files_at("res://assets/audio/sfx"):
+        if file.ends_with(".ogg") and not gain.SFX.has(file.get_basename()):
+            missing += 1
+    _check(missing == 0, "mezcla: cada efecto tiene su corrección de volumen (correr tools/audio/measure_gain.py)")
+    Sfx._instance._stream_for("step_concrete")
+    Sfx._instance._choose_stream("step_concrete", Sfx._instance._real_streams["step_concrete"])
+    _check(Sfx._instance._picked_gain > 0.0, "mezcla: las pisadas, que estaban muy bajas, suben de volumen")
+
+
+## Sonido profesional (versión corta): latido grabado y tema propio de Skull.
+func _audio_pro() -> void:
+    _check(Sfx._instance._stream_for("heartbeat_slow") is AudioStreamOggVorbis
+        and Sfx._instance._stream_for("heartbeat_fast") is AudioStreamOggVorbis, "sonido: el latido es una grabación, no una receta")
+    var before := Sfx.heartbeat_pulses
+    Sfx.heartbeat(-8.0, false)
+    await main.get_tree().create_timer(0.4).timeout
+    _check(Sfx.heartbeat_pulses - before == 2, "sonido: cada latido vibra dos veces, con cada golpe")
+    before = Sfx.heartbeat_pulses
+    Sfx.play("creature_door_smash", Vector3.ZERO)
+    _check(Sfx.heartbeat_pulses - before == 1, "sonido: la puerta que revienta Skull hace vibrar el teléfono")
+    Sfx.vibrate(200)
+    _check(Sfx._vibrates_until - Time.get_ticks_msec() > 350, "sonido: una vibración corta no corta la larga de la puerta")
+    Sfx.vibrate(90, true)
+    _check(Sfx._vibrates_until - Time.get_ticks_msec() <= 90, "sonido: un golpe suelto en la puerta vibra corto")
+    before = Sfx.phone_pulses
+    Sfx.play("phone_buzz")
+    _check(Sfx.phone_pulses - before == 1 and Sfx._vibrates_until - Time.get_ticks_msec() > 500, "sonido: cuando zumba el celular de Isabella vibra el teléfono")
+    for path: String in ["cabina_senales", "oficina_jefe", "service_corridor", "south_platform", "waiting_room"]:
+        var room := (load("res://levels/station/%s.tscn" % path) as PackedScene).instantiate()
+        for beat: StoryBeat in room.find_children("StoryPaz*", "StoryBeat", false, false):
+            _check(beat.phone, "sonido: el mensaje de Paz en %s llega con zumbido (%s)" % [path, beat.name])
+        room.free()
+    _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")

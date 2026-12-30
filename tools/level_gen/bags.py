@@ -5,13 +5,9 @@ import os
 from tscn import v3, fmt
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-KB = "res://levels/kit/kit_block.gd"
 CONTAINER = "res://levels/kit/interact/container.gd"
-# tipo: (texto del botón, material del bulto, material de la correa, tamaño)
-KINDS = {
-    "bolso": ("REGISTRAR BOLSO", "seat_fabric", "metal", (0.5, 0.3, 0.3)),
-    "mochila": ("REGISTRAR MOCHILA", "canvas", "olive", (0.4, 0.42, 0.28)),
-}
+# tipo: texto del botón. El bulto es levels/kit/props/bag_<tipo>.tscn (tools/level_gen/cloth_props.py).
+KINDS = {"bolso": "REGISTRAR BOLSO", "mochila": "REGISTRAR MOCHILA"}
 
 
 def ensure_puzzle(puzzle_id):
@@ -26,17 +22,13 @@ def ensure_puzzle(puzzle_id):
 
 def add_bag(scene, name, pos, puzzle_id, items, counts, kind="bolso", yaw=0.0):
     """Bulto visible + contenedor «REGISTRAR …». `pos` = (x, y, z) con y en el piso (o la losa)."""
-    prompt, mat, strap, size = KINDS[kind]
+    prompt = KINDS[kind]
     ensure_puzzle(puzzle_id)
     x, y, z = pos
     if not any(h.startswith('[node name="Interactables"') for h, _ in scene.nodes):
         scene.node("Interactables", "Node3D", ".")
-    M = lambda n: scene.res("res://levels/kit/materials/%s.tres" % n, "Material")
     rot = {"rotation": v3((0, yaw, 0))} if yaw else {}
-    scene.node(name + "Body", "StaticBody3D", "Interactables", position=v3((x, y + size[1] / 2, z)), script=scene.res(KB, "Script"),
-               size=v3(size), surface=M(mat), solid="false", **rot)
-    scene.node(name + "Strap", "StaticBody3D", "Interactables", position=v3((x, y + size[1] + 0.02, z)), script=scene.res(KB, "Script"),
-               size=v3((size[0] * 0.5, 0.04, 0.06)), surface=M(strap), solid="false", **rot)
+    scene.node(name + "Body", None, "Interactables", instance=scene.res("res://levels/kit/props/bag_%s.tscn" % kind, "PackedScene"), position=v3((x, y, z)), **rot)
     scene.node(name, "Node3D", "Interactables", position=v3((x, y, z)), script=scene.res(CONTAINER, "Script"),
                puzzle=scene.res("res://data/puzzles/%s.tres" % puzzle_id, "Resource"),
                content_item_ids="PackedStringArray(%s)" % ", ".join('"%s"' % i for i in items),

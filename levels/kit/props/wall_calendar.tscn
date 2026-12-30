@@ -1,0 +1,353 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.86, 0.83, 0.74, 1)
+roughness = 0.9
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.35, 0.5, 0.6, 1)
+roughness = 0.8
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.3, 0.38, 0.2, 1)
+roughness = 0.9
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.65, 0.12, 0.08, 1)
+roughness = 0.6
+metallic = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.42, 0.62, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.38, 0.26, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.38, 0.09, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.24, 0.05, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+roughness = 0.4
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.42, 0.02, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.25, 0.24, 0.22, 1)
+roughness = 0.9
+metallic = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+size = Vector3(0.026, 0.02, 0.003)
+
+[node name="WallCalendar" type="Node3D"]
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.008)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.155, 0.016)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Hill" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.07, 0.018)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Train" type="MeshInstance3D" parent="."]
+position = Vector3(0.03, 0.125, 0.02)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Clip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.31, 0.012)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Day0_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.156, -0.06, 0.015)
+mesh = SubResource("BoxMesh_12")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, -0.06, 0.015)
+mesh = SubResource("BoxMesh_13")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, -0.06, 0.015)
+mesh = SubResource("BoxMesh_14")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0.015)
+mesh = SubResource("BoxMesh_15")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, -0.06, 0.015)
+mesh = SubResource("BoxMesh_16")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.104, -0.06, 0.015)
+mesh = SubResource("BoxMesh_17")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day0_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.156, -0.06, 0.015)
+mesh = SubResource("BoxMesh_18")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Day1_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.156, -0.11, 0.015)
+mesh = SubResource("BoxMesh_19")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, -0.11, 0.015)
+mesh = SubResource("BoxMesh_20")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, -0.11, 0.015)
+mesh = SubResource("BoxMesh_21")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.11, 0.015)
+mesh = SubResource("BoxMesh_22")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, -0.11, 0.015)
+mesh = SubResource("BoxMesh_23")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.104, -0.11, 0.015)
+mesh = SubResource("BoxMesh_24")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day1_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.156, -0.11, 0.015)
+mesh = SubResource("BoxMesh_25")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Day2_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.156, -0.16, 0.015)
+mesh = SubResource("BoxMesh_26")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, -0.16, 0.015)
+mesh = SubResource("BoxMesh_27")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, -0.16, 0.015)
+mesh = SubResource("BoxMesh_28")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.16, 0.015)
+mesh = SubResource("BoxMesh_29")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, -0.16, 0.015)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.104, -0.16, 0.015)
+mesh = SubResource("BoxMesh_31")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day2_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.156, -0.16, 0.015)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Day3_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.156, -0.21, 0.015)
+mesh = SubResource("BoxMesh_33")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, -0.21, 0.015)
+mesh = SubResource("BoxMesh_34")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, -0.21, 0.015)
+mesh = SubResource("BoxMesh_35")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.21, 0.015)
+mesh = SubResource("BoxMesh_36")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, -0.21, 0.015)
+mesh = SubResource("BoxMesh_37")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.104, -0.21, 0.015)
+mesh = SubResource("BoxMesh_38")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day3_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.156, -0.21, 0.015)
+mesh = SubResource("BoxMesh_39")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Day4_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.156, -0.26, 0.015)
+mesh = SubResource("BoxMesh_40")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, -0.26, 0.015)
+mesh = SubResource("BoxMesh_41")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, -0.26, 0.015)
+mesh = SubResource("BoxMesh_42")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.26, 0.015)
+mesh = SubResource("BoxMesh_43")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, -0.26, 0.015)
+mesh = SubResource("BoxMesh_44")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.104, -0.26, 0.015)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Day4_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.156, -0.26, 0.015)
+mesh = SubResource("BoxMesh_46")
+material_override = SubResource("StandardMaterial3D_4")

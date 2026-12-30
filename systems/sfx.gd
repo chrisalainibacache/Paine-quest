@@ -23,10 +23,28 @@ const SYNTHETIC_ALIASES := {
     "gate_chain": "locked",
     "heal": "pickup",
     "radio_static": "typewriter",
+    "hit_pistol": "hit", "hit_light": "hit", "hit_heavy": "hit",
+    "head_pistol": "hit", "head_light": "hit", "head_heavy": "hit",
+    "heartbeat_slow": "heartbeat", "heartbeat_fast": "heartbeat",
 }
+## Momento del segundo golpe («dub») de cada latido grabado, para vibrar a la par (tools/audio/build_pro.py).
+const HEARTBEAT_DUB := {"heartbeat_slow": 0.30, "heartbeat_fast": 0.19}
+## Skull: cuando aparece, ruge o revienta algo, el teléfono vibra largo (ms), más que con el latido.
+const SKULL_RUMBLE := {"creature_door_smash": 450, "creature_roar_far": 600, "creature_scream_far": 350}
+
+## El celular de Isabella: lo que dura cada zumbido (ms), para que el teléfono de verdad vibre a la par del que se oye.
+const PHONE_RUMBLE := {"phone_buzz": 550, "phone_ring": 1300}
+
+const GAIN := preload("res://systems/sound_gain.gd")
 
 static var _instance: Sfx
 static var _play_counts: Dictionary = {}
+## Pulsos de vibración pedidos por los latidos y por Skull (para las pruebas; en escritorio Godot no vibra).
+static var heartbeat_pulses := 0
+static var phone_pulses := 0   # zumbidos del celular de Isabella que hicieron vibrar el teléfono
+static var _vibrates_until := 0   # milisegundo en que termina la vibración en curso
+## Bus con el eco de la sala actual (lo fija AudioDirector al cambiar de sala; ver room_acoustics.gd).
+static var _room_bus := "Sfx"
 
 var _streams: Dictionary = {}
 var _real_streams: Dictionary = {}
@@ -34,6 +52,11 @@ var _players_3d: Array[AudioStreamPlayer3D] = []
 var _players_2d: Array[AudioStreamPlayer] = []
 var _next_3d := 0
 var _next_2d := 0
+## Última variante usada por sonido: nunca suena la misma muestra dos veces seguidas.
+var _last_variant: Dictionary = {}
+## Nombre de archivo de cada muestra (para buscar su corrección de volumen) y corrección de la última elegida.
+var _variant_names: Dictionary = {}
+var _picked_gain := 0.0
 
 
 func _ready() -> void:
@@ -82,8 +105,51 @@ func _ready() -> void:
 ## `pitch` multiplica el tono (1,0 = normal): sirve para reutilizar una muestra más aguda o más grave.
 static func play(sound: String, at: Variant = null, volume_db: float = 0.0, pitch_jitter: float = 0.06, pitch: float = 1.0) -> void:
     _play_counts[sound] = int(_play_counts.get(sound, 0)) + 1
+    if SKULL_RUMBLE.has(sound):
+        _pulse(int(SKULL_RUMBLE[sound]))
+    if PHONE_RUMBLE.has(sound):
+        phone_pulses += 1
+        vibrate(int(PHONE_RUMBLE[sound]), true)
     if _instance:
         _instance._play(sound, at, volume_db, pitch_jitter, pitch)
+
+
+## Como play(), con variación de tono y de volumen (impactos en carne: tono ±8 %, volumen ±1,5 dB).
+static func play_varied(sound: String, at: Variant = null, volume_db: float = 0.0, pitch_spread := 0.08, volume_spread_db := 1.5) -> void:
+    play(sound, at, volume_db + randf_range(-volume_spread_db, volume_spread_db), pitch_spread)
+
+
+## Latido con vibración a la par: un pulso con cada golpe del «lub-dub».
+static func heartbeat(volume_db: float, fast: bool) -> void:
+    var sound := "heartbeat_fast" if fast else "heartbeat_slow"
+    play(sound, null, volume_db, 0.0)
+    _pulse(55 if fast else 45)
+    if _instance and _instance.is_inside_tree():
+        _instance.get_tree().create_timer(HEARTBEAT_DUB[sound]).timeout.connect(_pulse.bind(35 if fast else 30))
+
+
+static func _pulse(ms: int) -> void:
+    heartbeat_pulses += 1
+    vibrate(ms)
+
+
+## Toda vibración del juego pasa por aquí. En Android una vibración nueva corta la que está sonando: la de un paso o un golpe chico
+## apagaba la larga de la puerta que revienta. Por eso la corta se omite si la otra todavía dura más; `cut` la impone igual.
+static func vibrate(ms: int, cut := false) -> void:
+    var now := Time.get_ticks_msec()
+    if not cut and now + ms <= _vibrates_until:
+        return
+    _vibrates_until = now + ms
+    Input.vibrate_handheld(ms)
+
+
+## Sala con eco: los efectos en 3D y planos (no los del menú) pasan por este bus.
+static func set_room_bus(bus: String) -> void:
+    _room_bus = bus if AudioServer.get_bus_index(bus) >= 0 else "Sfx"
+
+
+static func room_bus() -> String:
+    return _room_bus
 
 
 ## Espía determinista para pruebas: cuenta solicitudes aunque falte el reproductor.
@@ -96,11 +162,13 @@ static func reset_play_counts() -> void:
 
 
 func _play(sound: String, at: Variant, volume_db: float, pitch_jitter: float, pitch_mul: float = 1.0) -> void:
+    _picked_gain = 0.0
     var stream := _stream_for(sound)
     if stream == null:
         return
+    volume_db += _picked_gain
     var pitch := (1.0 + randf_range(-pitch_jitter, pitch_jitter)) * pitch_mul
-    var bus := "Ui" if sound in ["menu", "page", "typewriter"] else "Sfx"
+    var bus := "Ui" if sound in ["menu", "page", "typewriter"] else _room_bus
     if at is Vector3:
         var p3 := _players_3d[_next_3d]
         _next_3d = (_next_3d + 1) % POOL_SIZE
@@ -126,6 +194,7 @@ func _stream_for(sound: String) -> AudioStream:
     if _real_streams.has(sound):
         return _choose_stream(sound, _real_streams[sound])
     var variants: Array[AudioStream] = []
+    var names: Array[String] = []
     for index in 9:
         var suffix := "" if index == 0 else "_" + str(index)
         var path := "res://assets/audio/sfx/%s%s.ogg" % [sound, suffix]
@@ -133,14 +202,23 @@ func _stream_for(sound: String) -> AudioStream:
             var audio := load(path) as AudioStream
             if audio:
                 variants.append(audio)
+                names.append(sound + suffix)
     _real_streams[sound] = variants
+    _variant_names[sound] = names
     return _choose_stream(sound, variants)
 
 
 ## Separa la selección de muestras del fallback para poder probarlo sin borrar assets.
 func _choose_stream(sound: String, variants: Array) -> AudioStream:
     if not variants.is_empty():
-        return variants[randi_range(0, variants.size() - 1)] as AudioStream
+        var pick := randi_range(0, variants.size() - 1)
+        if variants.size() > 1 and pick == int(_last_variant.get(sound, -1)):
+            pick = (pick + randi_range(1, variants.size() - 1)) % variants.size()
+        _last_variant[sound] = pick
+        var names: Array = _variant_names.get(sound, [])
+        if pick < names.size():
+            _picked_gain = float(GAIN.SFX.get(names[pick], 0.0))
+        return variants[pick] as AudioStream
     return _fallback_stream(sound)
 
 

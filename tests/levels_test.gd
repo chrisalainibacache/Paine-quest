@@ -7,6 +7,8 @@ extends "res://tests/test_case.gd"
 
 ## Cada capítulo: carpeta de salas, sala inicial y llave necesaria para avanzar.
 const TEST_ROOMS := ["res://levels/test/puzzle_lab.tscn"]
+## Salas con escena de encuentro que no son de ningún capítulo (se les pasa `_check_room`, sin la prueba de puzles).
+const ENCOUNTER_ROOMS := ["res://levels/test/encounter_lab.tscn"]
 
 const ROUTE_PUZZLES := preload("res://tests/route_puzzle_solver.gd")
 const CHAPTERS := [
@@ -32,6 +34,8 @@ func _run() -> void:
     for test_path: String in TEST_ROOMS:
         await _check_room(test_path)
         await _check_puzzle_room(test_path)
+    for test_path: String in ENCOUNTER_ROOMS:
+        await _check_room(test_path)
     _check((load(CHAPTERS[1][1]) as PackedScene).instantiate().get_node_or_null("Spawns/start") != null,
         "el capítulo 2 tiene su punto de inicio")
     _finish()
@@ -47,6 +51,8 @@ func _room_paths(dir: String) -> Array[String]:
 
 func _check_room(path: String) -> void:
     var room := (load(path) as PackedScene).instantiate() as Room
+    for latch: BarLatch in room.find_children("*", "BarLatch", true, false):
+        GameState.set_flag("unlocked:" + latch.lock_id)   # se miran las salas con el paso ya abierto; atrancado lo prueba systems_test
     root.add_child(room)
     await _frames(3)
     var name := path.get_file().get_basename()
@@ -78,7 +84,7 @@ func _check_room(path: String) -> void:
         _check(exists and spawn_ok, "%s: la puerta %s lleva a %s/%s" % [name, door.name, door.target_room.get_file(), door.target_spawn])
         _check(not Door.label_for(door.target_room).is_empty() or not door.marker_text.is_empty(),
             "%s: la puerta %s tiene letrero (falta el nombre de %s en Door.LABELS)" % [name, door.name, door.target_room.get_file()])
-        if door.prompt == "VOLVER":
+        if door.prompt.begins_with("VOLVER"):
             _check(door.get_node_or_null("Marker") == null,
                 "%s: la puerta %s de vuelta no crea Marker" % [name, door.name])
         else:
@@ -119,6 +125,8 @@ func _check_room(path: String) -> void:
         _check(covered, "%s: alguna cámara cubre «%s»" % [name, spawn.name])
 
     _check_runners(room, name, zones, space)
+    _check_encounters(room, name, zones, space)
+    _check_e0(room, name, space)
 
     # Ninguna cámara ve el vacío.
     for zone: CameraZone in zones:
@@ -126,6 +134,48 @@ func _check_room(path: String) -> void:
         _check(misses == 0, "%s: la cámara %s no ve huecos (rayos perdidos: %d)" % [name, zone.name, misses])
     room.free()
     await _frames(1)
+
+
+## E0 (bugs rápidos): llegadas junto a su puerta, infectados vivos fuera de sólidos y de las llegadas, y salas seguras sin infectados.
+func _check_e0(room: Room, name: String, space: PhysicsDirectSpaceState3D) -> void:
+    var doors := room.find_children("*", "Door", true, false)
+    var spawns: Array[Node3D] = []
+    for spawn: Node3D in room.get_node("Spawns").get_children():
+        if String(spawn.name).begins_with("from_"):
+            spawns.append(spawn)
+            var nearest := INF
+            for door: Node3D in doors:
+                nearest = minf(nearest, Vector2(door.global_position.x - spawn.global_position.x, door.global_position.z - spawn.global_position.z).length())
+            # Sin puertas en la sala (llegada por cinemática) no hay nada que medir.
+            if not doors.is_empty():
+                _check(nearest <= 1.6, "%s: «%s» aparece junto a una puerta (a %.1f m)" % [name, spawn.name, nearest])
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.28
+    capsule.height = 1.4
+    var query := PhysicsShapeQueryParameters3D.new()
+    query.shape = capsule
+    query.collision_mask = 1
+    for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+        if not room.is_ancestor_of(enemy) or String(enemy.get("start_state")) in ["corpse", "lying", "dying"]:
+            continue
+        query.transform = Transform3D(Basis.IDENTITY, enemy.global_position + Vector3.UP * 0.8)
+        _check(space.intersect_shape(query, 1).is_empty(), "%s: el infectado %s no nace dentro de un sólido (escalera, mueble, muro)" % [name, enemy.name])
+        if String(enemy.get("appear_flag")) != "":
+            # Una emboscada que sale con la sala ya cargada no debe aparecer encima del punto de llegada.
+            for spawn in spawns:
+                var d := Vector2(enemy.global_position.x - spawn.global_position.x, enemy.global_position.z - spawn.global_position.z).length()
+                _check(d >= 1.5, "%s: la emboscada %s está a %.1f m de «%s» (mínimo 1,5)" % [name, enemy.name, d, spawn.name])
+    if name in ["waiting_room", "switch_house", "south_platform", "sala_locomotora"]:
+        for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+            if room.is_ancestor_of(enemy):
+                _check(String(enemy.get("start_state")) == "corpse", "%s: sala segura sin infectados vivos (%s)" % [name, enemy.name])
+    if name == "storeroom":
+        var fuentes := room.get_node("Enemies/Fuentes/Survivor")
+        _check(fuentes.gives_clip == 5, "bodega: Fuentes entrega la escopeta con 5 cartuchos («quedan cinco»)")
+    if name == "platform":
+        var gate := room.get_node("Interactables/Gate") as Node3D
+        var back := room.get_node("Spawns/from_south_platform") as Node3D
+        _check(gate.global_position.distance_to(back.global_position) < 1.5, "andén: llegar desde el andén sur deja a Isabella junto al portón")
 
 
 ## Gente que huye: cada tramo del recorrido está libre de muros (cápsula de 0,3 m de radio barrida con cast_motion) y la entrada y la
@@ -175,6 +225,130 @@ func _check_runners(room: Room, name: String, zones: Array, space: PhysicsDirect
                 var door_sound: String = runner.entry_sfx if end == 0 else runner.exit_sfx
                 _check(not runner._is_on_screen(runner._to_world(points[end])) or not door_sound.is_empty(),
                     "%s: el punto %d queda fuera de la cámara %s o lleva sonido de puerta" % [label, end, zone.name])
+
+
+## Escenas de encuentro (docs/PLAN_ENCUENTROS.md, EN3): recorridos de entrada y salida libres de sólidos, marcas fuera de sólidos y a
+## distancia de conversación, entrada y salida FUERA de la cámara que ve la conversación (la de mayor prioridad entre las zonas que
+## contienen la marca de Isabella; sin excepción por sonido de puerta), cabeza y pies de ambas marcas dentro de cuadro, y ningún infectado
+## vivo en la sala salvo los que solo existen con la bandera que bloquea la escena.
+func _check_encounters(room: Room, name: String, zones: Array, space: PhysicsDirectSpaceState3D) -> void:
+    for director: Node3D in room.find_children("*", "Node3D", true, false):
+        if director.get_script() == null or not String(director.get_script().resource_path).ends_with("encounter_director.gd"):
+            continue
+        var label := "%s: %s" % [name, director.name]
+        var entry: PackedVector3Array = director.entry_path
+        var exit_points: PackedVector3Array = director.exit_path if not director.exit_path.is_empty() else _reversed_path(entry)
+        var mark: Vector3 = director.to_global(director.isabella_mark)
+        var stop: Vector3 = director.to_global(entry[entry.size() - 1])
+        var capsule := CapsuleShape3D.new()
+        capsule.radius = 0.3
+        capsule.height = 1.4
+        var query := PhysicsShapeQueryParameters3D.new()
+        query.shape = capsule
+        query.collision_mask = 1
+        for route: Array in [[entry, "entrada"], [exit_points, "salida"]]:
+            var points: PackedVector3Array = route[0]
+            _check(points.size() >= 2, "%s: recorrido de %s con al menos 2 puntos" % [label, route[1]])
+            for i in range(1, points.size()):
+                var a: Vector3 = director.to_global(points[i - 1]) + Vector3.UP * 0.95
+                var b: Vector3 = director.to_global(points[i]) + Vector3.UP * 0.95
+                query.transform = Transform3D(Basis.IDENTITY, a)
+                query.motion = b - a
+                var result := space.cast_motion(query)
+                _check(result.size() == 2 and result[0] >= 0.999, "%s: tramo %d-%d de %s libre de sólidos (avanza %.0f %%)" % [label, i - 1, i, route[1], result[0] * 100.0])
+        query.motion = Vector3.ZERO
+        for p: Vector3 in [mark, stop]:
+            query.transform = Transform3D(Basis.IDENTITY, p + Vector3.UP * 0.95)
+            _check(space.intersect_shape(query, 1).is_empty(), "%s: la marca %s no está dentro de un sólido" % [label, p])
+        var gap := Vector2(mark.x - stop.x, mark.z - stop.z).length()
+        _check(gap >= 1.6 and gap <= 2.2, "%s: marcas a %.2f m (1,6 a 2,2)" % [label, gap])
+        # Cámaras que ven la conversación: de las zonas que contienen la marca, las de mayor prioridad.
+        var seeing: Array[CameraZone] = []
+        var best_priority := -INF
+        for zone: CameraZone in zones:
+            if _zone_has(zone, mark + Vector3.UP * 0.9):
+                best_priority = maxf(best_priority, float(zone.camera_priority))
+        for zone: CameraZone in zones:
+            if _zone_has(zone, mark + Vector3.UP * 0.9) and float(zone.camera_priority) == best_priority:
+                seeing.append(zone)
+        _check(not seeing.is_empty(), "%s: alguna cámara cubre la marca de Isabella" % label)
+        for zone: CameraZone in seeing:
+            var cam := zone.get_camera()
+            for end: Vector3 in [director.to_global(entry[0]), director.to_global(exit_points[exit_points.size() - 1])]:
+                var hidden := true
+                for height in [0.05, 1.0, 1.75]:
+                    var ndc := _ndc_in(cam, end + Vector3.UP * height, 2.28)   # 1640x720 (Redmi 13C): la pantalla más ancha
+                    if absf(ndc.x) < 1.0 and absf(ndc.y) < 1.0:
+                        hidden = false
+                _check(hidden, "%s: entrada/salida %s fuera de la cámara %s" % [label, end, zone.name])
+            for p: Vector3 in [mark, stop]:
+                var inside := true
+                for height in [0.0, 1.75]:
+                    var ndc := _ndc_in(cam, p + Vector3.UP * height, 16.0 / 9.0)
+                    if absf(ndc.x) >= 0.95 or absf(ndc.y) >= 0.95:
+                        inside = false
+                _check(inside, "%s: cabeza y pies de %s dentro de la cámara %s" % [label, p, zone.name])
+        # Sin infectados vivos: lo que no sea cadáver solo existe con la bandera que bloquea la escena.
+        for enemy: Node3D in room.get_tree().get_nodes_in_group("enemies"):
+            if room.is_ancestor_of(enemy) and String(enemy.get("start_state")) != "corpse":
+                _check(String(enemy.get("requires_flag")) != "" and String(enemy.get("requires_flag")) == String(director.forbid_flag),
+                    "%s: el infectado %s solo aparece con %s (forbid_flag de la escena)" % [label, enemy.name, director.forbid_flag])
+        _check(not String(director.once_flag).is_empty(), "%s: tiene bandera de una sola vez" % label)
+        _check_encounter_trigger(room, label, director, zones, mark)
+
+
+## Escena disparada por una zona (Area3D que marca `trigger_flag`): desde cualquier punto de esa zona hasta la marca de Isabella no se entra ni
+## se sale de ninguna zona de cámara (si no, la cámara cortaría a mitad de la escena). Con la sala que, además, trae a Isabella con su remate.
+func _check_encounter_trigger(room: Room, label: String, director: Node3D, zones: Array, mark: Vector3) -> void:
+    var trigger: Area3D = null
+    for area: Area3D in room.find_children("*", "Area3D", true, false):
+        if str(area.get("sets_flag")) == String(director.trigger_flag) and not String(director.trigger_flag).is_empty():
+            trigger = area
+    if trigger == null:
+        return   # la escena empieza por otra bandera (p. ej. el fin de la intro): sin zona que medir
+    var box := (trigger.get_node("Zone") as CollisionShape3D).shape as BoxShape3D
+    var at_mark := _zones_with(zones, mark + Vector3.UP * 0.9)
+    _check(not at_mark.is_empty(), "%s: la marca de Isabella está en alguna zona de cámara" % label)
+    for sx in [-1.0, 1.0]:
+        for sz in [-1.0, 1.0]:
+            var corner := trigger.global_position + Vector3(sx * box.size.x * 0.5, 0.0, sz * box.size.z * 0.5)
+            corner.y = mark.y + 0.9
+            _check(_zones_with(zones, corner) == at_mark, "%s: la esquina %s de la zona de disparo ve las mismas cámaras que la marca (sin corte)" % [label, corner])
+    var after := String(director.after_sfx)
+    if not after.is_empty():
+        _check(not director.after_pos.is_zero_approx(), "%s: el remate sonoro tiene lugar" % label)
+
+
+func _zones_with(zones: Array, point: Vector3) -> Array[String]:
+    var names: Array[String] = []
+    for zone: CameraZone in zones:
+        if _zone_has(zone, point):
+            names.append(String(zone.name))
+    names.sort()
+    return names
+
+
+func _zone_has(zone: CameraZone, point: Vector3) -> bool:
+    var shape := zone.get_node("Zone") as CollisionShape3D
+    var box := shape.shape as BoxShape3D
+    var local := shape.global_transform.affine_inverse() * point
+    return absf(local.x) <= box.size.x / 2 and absf(local.y) <= box.size.y / 2 and absf(local.z) <= box.size.z / 2
+
+
+## Punto en coordenadas de pantalla (−1..1) de una cámara; fuera de cuadro (INF) si queda detrás o casi pegado a ella.
+func _ndc_in(cam: Camera3D, point: Vector3, aspect: float) -> Vector2:
+    var local := cam.global_transform.affine_inverse() * point
+    if local.z > -0.1:
+        return Vector2(INF, INF)
+    var h := tan(deg_to_rad(cam.fov) * 0.5)
+    return Vector2(local.x / (-local.z * h * aspect), local.y / (-local.z * h))
+
+
+func _reversed_path(points: PackedVector3Array) -> PackedVector3Array:
+    var out := PackedVector3Array()
+    for i in range(points.size() - 1, -1, -1):
+        out.append(points[i])
+    return out
 
 
 ## Recorre el capítulo con sus datos reales: resuelve llaves, candados y códigos
@@ -243,8 +417,8 @@ func _check_chapter_flow(chapter: int, dir: String, start_room: String,
 
             for node in room.find_children("*", "Interactable", true, false):
                 var script: Script = node.get_script()
-                # La barra caída se retira sin objetos: libera la puerta de la bodega.
-                if script.resource_path.ends_with("bar_latch.gd"):
+                # La barra caída se levanta sin objetos y libera la puerta de la bodega.
+                if script.resource_path.get_file() == "bar_latch.gd":
                     var latch_flag: String = "unlocked:" + str(node.lock_id)
                     if not GameState.has_flag(latch_flag):
                         GameState.set_flag(latch_flag)

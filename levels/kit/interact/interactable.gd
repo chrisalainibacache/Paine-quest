@@ -25,6 +25,11 @@ func focus_cost() -> float:
     return focus_penalty
 
 
+## Punto desde el que se mide si Isabella lo tiene a mano y al frente. Lo ancho (una barricada) devuelve su punto más cercano a ella.
+func nearest_point(_to: Vector3) -> Vector3:
+    return global_position
+
+
 ## Se sobrescribe en cada tipo. Puede esperar (await) diálogos o cambios de sala.
 func interact(_player: Player) -> void:
     pass

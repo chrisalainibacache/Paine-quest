@@ -163,7 +163,7 @@ s = Scene(); s.node("Ladder", "Node3D")
 for x in (-0.22, 0.22):
     blk(s, "Rail%d" % (x > 0), ".", (x, 1.0, -0.2), (0.05, 2.1, 0.04), "wood", solid=False, rot=(0.2, 0, 0))
 for i in range(7):
-    blk(s, "Rung%d" % i, ".", (0, 0.25 + i * 0.28, -0.2 + (0.25 + i * 0.28) * 0.0 - 0.0), (0.44, 0.03, 0.04), "wood", solid=False, rot=(0.2, 0, 0))
+    blk(s, "Rung%d" % i, ".", (0, 0.25 + i * 0.28, -0.2 + (0.25 + i * 0.28 - 1.0) * math.tan(0.2)), (0.44, 0.03, 0.04), "wood", solid=False, rot=(0.2, 0, 0))
 s.save(OUT + "ladder.tscn")
 
 # --- Lámpara colgante industrial (cono + bombilla que alumbra)

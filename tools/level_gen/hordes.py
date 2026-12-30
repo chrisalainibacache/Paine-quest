@@ -29,10 +29,10 @@ PLAN = {
     "derailed_train": ([(BURNT, "idle")], []),     # franja angosta entre el tren y el muro: cabe uno
     "sala_locomotora": ([(FIRE, "idle"), (WORK, "lying"), (BURNT, "feeding")], [("sushi", 1)]),
     "convoy_side": ([(WORK, "idle"), (FIRE, "idle"), (FAST, "idle"), (PALE, "idle")], [("ammo_shells", 6), ("ammo_9mm", 10)]),
-    "galpon_carga": ([(WORK, "idle"), (WORK, "feeding"), (I, "lying"), (I, "lying")], [("handroll", 1)]),
+    "galpon_carga": ([(WORK, "idle"), (I, "idle")], [("handroll", 1)]),
     "pasarela_convoy": ([(I, "idle"), (PALE, "idle"), (PALE, "idle")], [("ammo_9mm", 8), ("ammo_9mm", 10)]),
     "cuarto_drenaje": ([(PALE, "lying"), (I, "idle")], []),
-    "underpass": ([(FAST, "idle")], [("ammo_shells", 6)]),
+    "underpass": ([(FAST, "idle")], []),   # sus 6 cartuchos van en la mochila del estallido (underpass.py): un bolso por sala
     # Cap. 3 — Buin (rifle de francotirador)
     "bridge": ([(SOLD, "idle"), (I, "lying")], [("ammo_rifle", 10)]),
     "checkpoint": ([(SOLD, "idle"), (SOLD, "idle"), (SOLD, "lying")], [("ammo_rifle", 15), ("handroll", 1)]),
@@ -76,7 +76,7 @@ BAGS = {"platform": "bolso", "waiting_room": "bolso", "south_platform": "bolso",
         "pasarela_convoy": "mochila", "underpass": "mochila"}
 
 # Salas que empiezan tranquilas: la horda llega con la misma bandera que los infectados de la sala.
-GATE = {"platform": "found:pistol"}
+GATE = {"platform": "found:pistol", "galpon_carga": "salinas:muerto"}   # en el galpón los atrae el choque: antes, el teniente está solo
 
 
 def _alive(scene):
@@ -85,6 +85,9 @@ def _alive(scene):
         if 'parent="Enemies"' in header and props.get("start_state") != '"corpse"':
             n += 1
     return n
+
+
+ONE_BAG = {"south_platform"}
 
 
 def apply(scene, path):
@@ -114,6 +117,13 @@ def apply(scene, path):
     rest = spots[len(foes):]
     if supplies and rest and not any(h.startswith('[node name="Interactables"') for h, _ in scene.nodes):
         scene.node("Interactables", "Node3D", ".")
+    # Un solo bolso con todo en las salas donde había varios iguales seguidos (Chris, 27-12: «tantos bolsos botados no tienen sentido»).
+    if room in ONE_BAG and room in BAGS and supplies and rest:
+        import bags
+        x, z = rest[0]
+        bags.add_bag(scene, "Supply0", (x, base_y, z), "supply_%s_0" % room, [s[0] for s in supplies], [s[1] for s in supplies], BAGS[room],
+                     yaw=round(rnd.uniform(0, math.pi), 2))
+        supplies = []
     for i, (item, count) in enumerate(supplies[:len(rest)]):
         x, z = rest[i]
         if room in BAGS:

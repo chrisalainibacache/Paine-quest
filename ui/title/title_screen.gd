@@ -1,5 +1,5 @@
 extends Control
-## Pantalla de título: nueva partida o continuar desde la última máquina de escribir.
+## Pantalla de título: nueva partida o continuar la última que se jugó (systems/save_system.gd).
 
 const GAME_SCENE := "res://main.tscn"
 const CREDITS_SCENE := "res://ui/title/credits_screen.tscn"
@@ -7,6 +7,7 @@ const COOP_SCENE := "res://ui/coop/coop_menu.tscn"
 ## Cooperativo en pausa: el código y las escenas se conservan, solo se oculta el botón.
 const COOP_VISIBLE := false
 const TITLE_FONT := "res://assets/fonts/JosefinSans.ttf"
+const TITLE_SPACING := 12
 const GOLD := Color(0.93, 0.66, 0.25)
 ## Etiqueta OpenType "wght" (peso de la fuente variable) = 0x77676874.
 const WEIGHT_TAG := 0x77676874
@@ -34,31 +35,24 @@ func _ready() -> void:
     continue_button.pressed.connect(_continue)
     credits_button.pressed.connect(_show_credits)
     options_button.pressed.connect(options_menu.open)
-    $BossButton.pressed.connect(_boss_test)
     var title := $Title as Label
     title.modulate.a = 0.0
     create_tween().tween_property(title, "modulate:a", 1.0, 2.0)
+    $TitleLine.modulate.a = 0.0
+    create_tween().tween_property($TitleLine, "modulate:a", 1.0, 2.0)
     _style_title()
     _animate_background.call_deferred()
+
+
+## Aquí «atrás» sí cierra el juego; en la partida abre la mochila (main.gd).
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+        get_tree().quit()
 
 
 func _new_game() -> void:
     Sfx.play("menu", null, -6.0)
     GameState.new_game()
-    get_tree().change_scene_to_file(GAME_SCENE)
-
-
-## Sala de prueba del jefe (Skull): partida nueva aparte con armas, sin tocar el guardado.
-func _boss_test() -> void:
-    Sfx.play("menu", null, -6.0)
-    GameState.new_game()
-    GameState.give_pistol(40)
-    for item_id in ["shotgun", "assault_rifle"]:
-        GameState.inventory.add(load("res://data/items/%s.tres" % item_id) as ItemData)
-    GameState.inventory.add(load("res://data/items/ammo_shells.tres") as ItemData, 12)
-    GameState.inventory.add(load("res://data/items/ammo_rifle.tres") as ItemData, 30)
-    GameState.room_path = "res://levels/test/skull_arena.tscn"
-    GameState.mark_checkpoint()
     get_tree().change_scene_to_file(GAME_SCENE)
 
 
@@ -94,8 +88,11 @@ func _style_title() -> void:
     var font := FontVariation.new()
     font.base_font = load(TITLE_FONT) as Font
     font.variation_opentype = {WEIGHT_TAG: 400}
-    for label_name: String in ["Title", "Subtitle"]:
-        (get_node(label_name) as Label).add_theme_font_override("font", font)
+    $Subtitle.add_theme_font_override("font", font)
+    var spaced := font.duplicate() as FontVariation
+    spaced.spacing_glyph = TITLE_SPACING
+    $Title.add_theme_font_override("font", spaced)
+    $TitleLine.size.x = $Title.get_minimum_size().x - TITLE_SPACING   # tan larga como el nombre
     var button_font := FontVariation.new()
     button_font.base_font = load(TITLE_FONT) as Font
     button_font.variation_opentype = {WEIGHT_TAG: 600}

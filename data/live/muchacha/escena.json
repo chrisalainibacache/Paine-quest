@@ -1,0 +1,852 @@
+{
+ "length": 28.0,
+ "people": {
+  "muchacha": {
+   "model": "res://assets/characters/muchacha/muchacha.glb"
+  },
+  "isabella": {
+   "model": "res://assets/characters/isabella/isabella.glb"
+  },
+  "cerca": {
+   "model": "res://assets/characters/isabella/isabella.glb",
+   "close_up": true
+  }
+ },
+ "props": {
+  "Recuerdo": {
+   "cuadro": [
+    1.66,
+    0.57
+   ],
+   "png": "recuerdo.jpg",
+   "plano": true,
+   "sombra": false,
+   "p": [
+    0,
+    30,
+    0
+   ]
+  }
+ },
+ "hide": [],
+ "shots": [
+  {
+   "at": 0.0,
+   "pos": [
+    2.55,
+    2.35,
+    1.95
+   ],
+   "look": [
+    -0.55,
+    0.55,
+    -0.75
+   ],
+   "fov": 58,
+   "shake": 0.35,
+   "room": 0.54,
+   "people": {
+    "muchacha": "muchacha_0",
+    "isabella": "isabella_0"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      0.6,
+      2.0,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 3.5,
+     "solo": true
+    }
+   ],
+   "leo": [
+    [
+     -1.6,
+     0,
+     -0.35
+    ],
+    -136.8,
+    "",
+    [
+     0.0,
+     1.4,
+     0.0
+    ]
+   ],
+   "to_pos": [
+    2.45,
+    2.25,
+    1.8
+   ],
+   "to_fov": 54
+  },
+  {
+   "at": 3.3,
+   "pos": [
+    -0.55,
+    1.02,
+    -0.62
+   ],
+   "look": [
+    0.72,
+    0.88,
+    -1.55
+   ],
+   "fov": 40,
+   "shake": 0.5,
+   "room": 0.95,
+   "people": {
+    "muchacha": "muchacha_1"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.2,
+      1.6,
+      -0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.5,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "leo": [
+    [
+     -0.25,
+     0,
+     -1.35
+    ],
+    -176.8,
+    "",
+    [
+     0.0,
+     1.4,
+     0.0
+    ]
+   ],
+   "to_fov": 36
+  },
+  {
+   "at": 6.5,
+   "pos": [
+    -1.05,
+    1.22,
+    0.1
+   ],
+   "look": [
+    0.75,
+    0.62,
+    -1.5
+   ],
+   "fov": 46,
+   "shake": 0.5,
+   "room": 0.8,
+   "people": {
+    "muchacha": "muchacha_2"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.2,
+      2.0,
+      -0.4
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.55,
+     "r": 3.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "leo": [
+    [
+     -0.25,
+     0,
+     -1.35
+    ],
+    -176.8,
+    "",
+    [
+     0.0,
+     1.4,
+     0.0
+    ]
+   ],
+   "to_pos": [
+    -1.1,
+    1.34,
+    0.16
+   ],
+   "to_look": [
+    0.72,
+    1.02,
+    -1.45
+   ]
+  },
+  {
+   "at": 8.8,
+   "pos": [
+    -2.18,
+    1.62,
+    0.52
+   ],
+   "look": [
+    0.2,
+    1.18,
+    -0.12
+   ],
+   "fov": 44,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "muchacha": "muchacha_3",
+    "isabella": "isabella_3"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.8,
+      2.0,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.75,
+     "r": 3.4,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "to_fov": 41
+  },
+  {
+   "at": 11.8,
+   "pos": [
+    -0.8,
+    1.6,
+    0.38
+   ],
+   "look": [
+    0.27,
+    1.455,
+    -0.02
+   ],
+   "fov": 42,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "muchacha": "muchacha_4"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.5,
+      1.95,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.72,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "to_fov": 39
+  },
+  {
+   "at": 14.5,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 35,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "cerca": "cerca_5"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "si": "seen:arturo_dead",
+   "to_fov": 34
+  },
+  {
+   "at": 15.55,
+   "pos": [
+    0.0,
+    30.0,
+    1.0
+   ],
+   "look": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "fov": 40,
+   "shake": 0.15,
+   "room": 0.0,
+   "people": {},
+   "show": [
+    "Recuerdo"
+   ],
+   "lights": [],
+   "si": "seen:arturo_dead",
+   "to_pos": [
+    0.012,
+    30.004,
+    0.955
+   ]
+  },
+  {
+   "at": 16.45,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 33,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "cerca": "cerca_7"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "si": "seen:arturo_dead",
+   "to_fov": 32
+  },
+  {
+   "at": 14.51,
+   "pos": [
+    -0.68,
+    1.55,
+    -0.3
+   ],
+   "look": [
+    -1.46,
+    1.53,
+    0.05
+   ],
+   "fov": 35,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "cerca": "cerca_8"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.7,
+      1.95,
+      -0.3
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.4,
+     "r": 2.6,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "no": "seen:arturo_dead",
+   "to_fov": 32
+  },
+  {
+   "at": 17.5,
+   "pos": [
+    -1.75,
+    1.63,
+    0.45
+   ],
+   "look": [
+    0.26,
+    1.4,
+    -0.02
+   ],
+   "fov": 30,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "muchacha": "muchacha_9",
+    "isabella": "isabella_9"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.5,
+      1.95,
+      0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.72,
+     "r": 2.8,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "to_fov": 28
+  },
+  {
+   "at": 20.0,
+   "pos": [
+    -2.86,
+    1.5,
+    -0.2
+   ],
+   "look": [
+    -1.4,
+    1.36,
+    0.56
+   ],
+   "fov": 44,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "muchacha": "muchacha_10",
+    "isabella": "isabella_10"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -2.2,
+      2.0,
+      0.2
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.6,
+     "r": 3.2,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "to_fov": 41
+  },
+  {
+   "at": 23.6,
+   "pos": [
+    0.02,
+    1.56,
+    -0.62
+   ],
+   "look": [
+    -1.75,
+    1.42,
+    0.26
+   ],
+   "fov": 42,
+   "shake": 0.35,
+   "room": 0.95,
+   "people": {
+    "cerca": "cerca_11"
+   },
+   "show": [],
+   "lights": [
+    {
+     "p": [
+      -0.6,
+      1.95,
+      -0.5
+     ],
+     "c": [
+      1.0,
+      0.86,
+      0.7
+     ],
+     "e": 0.55,
+     "r": 3.0,
+     "solo": true
+    }
+   ],
+   "sin_sombra": true,
+   "si": "seen:arturo_dead",
+   "to_pos": [
+    -0.3,
+    1.56,
+    -0.5
+   ],
+   "to_look": [
+    -1.55,
+    1.49,
+    0.1
+   ],
+   "to_fov": 34
+  }
+ ],
+ "lines": [
+  {
+   "at": 3.95,
+   "until": 6.35,
+   "text": "Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?"
+  },
+  {
+   "at": 8.9,
+   "until": 11.65,
+   "text": "Muchacha: Vengo de Buin. No bajes allá. Los cuentan."
+  },
+  {
+   "at": 11.9,
+   "until": 14.35,
+   "text": "Muchacha: ¿Viste a un caballero de terno gris? Con maletín."
+  },
+  {
+   "at": 14.9,
+   "until": 17.3,
+   "text": "Isabella: «No he visto a nadie así.»",
+   "segun": [
+    [
+     "seen:arturo_dead",
+     "Isabella: «…»"
+    ],
+    [
+     "met:arturo",
+     "Isabella: «Se fue por la vía. Te anda buscando.»"
+    ]
+   ]
+  },
+  {
+   "at": 17.6,
+   "until": 19.85,
+   "text": "Muchacha: Es mi papá. Me debe estar esperando en Paine.",
+   "segun": [
+    [
+     "seen:arturo_dead",
+     "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+    ],
+    [
+     "met:arturo",
+     "Muchacha: Es mi papá. Si anda por la vía, me lo topo."
+    ]
+   ]
+  },
+  {
+   "at": 24.45,
+   "until": 27.7,
+   "text": "Isabella: «Va a pasar al lado de él. No supe decírselo.»",
+   "si": "seen:arturo_dead"
+  }
+ ],
+ "cues": [
+  [
+   0.0,
+   "hush",
+   31.0
+  ],
+  [
+   0.05,
+   "door_close",
+   -12,
+   [
+    -3.0,
+    1.0,
+    0
+   ]
+  ],
+  [
+   0.45,
+   "step_wood",
+   -11,
+   [
+    -2.5,
+    0,
+    0
+   ]
+  ],
+  [
+   1.0,
+   "cloth_move",
+   -13,
+   [
+    0.8,
+    0.5,
+    -1.5
+   ],
+   1.1
+  ],
+  [
+   1.15,
+   "step_wood",
+   -12,
+   [
+    -2.1,
+    0,
+    0
+   ]
+  ],
+  [
+   3.7,
+   "cloth_move",
+   -14,
+   [
+    0.7,
+    0.8,
+    -1.5
+   ],
+   1.15
+  ],
+  [
+   6.85,
+   "cloth_move",
+   -9,
+   [
+    0.7,
+    0.8,
+    -1.5
+   ],
+   1.0
+  ],
+  [
+   8.05,
+   "step_wood",
+   -13,
+   [
+    0.7,
+    0,
+    -1.4
+   ],
+   1.05
+  ],
+  [
+   17.65,
+   "cloth_move",
+   -16,
+   [
+    0.2,
+    1.2,
+    0
+   ],
+   1.1
+  ],
+  [
+   20.25,
+   "step_wood",
+   -11.0,
+   [
+    -0.8,
+    0,
+    0.6
+   ],
+   1.05
+  ],
+  [
+   20.81,
+   "step_wood",
+   -10.2,
+   [
+    -1.3,
+    0,
+    0.52
+   ],
+   1.05
+  ],
+  [
+   21.37,
+   "step_wood",
+   -9.4,
+   [
+    -1.8,
+    0,
+    0.43999999999999995
+   ],
+   1.05
+  ],
+  [
+   21.93,
+   "step_wood",
+   -8.6,
+   [
+    -2.3,
+    0,
+    0.36
+   ],
+   1.05
+  ],
+  [
+   22.4,
+   "door",
+   -9,
+   [
+    -3.0,
+    1.0,
+    0
+   ],
+   1.0
+  ],
+  [
+   22.95,
+   "step_wood",
+   -15,
+   [
+    -3.1,
+    0,
+    0
+   ],
+   1.05
+  ],
+  [
+   23.35,
+   "door_close",
+   -8,
+   [
+    -3.0,
+    1.0,
+    0
+   ]
+  ],
+  [
+   24.5,
+   "hush",
+   5
+  ]
+ ],
+ "sala": "res://levels/tracks/switch_house.tscn",
+ "cortes": [
+  [
+   "seen:arturo_dead",
+   23.6
+  ]
+ ],
+ "banderas": [
+  "seen:arturo_dead",
+  "met:arturo"
+ ],
+ "fin": [
+  -1.451,
+  0.05,
+  0.051,
+  88.8
+ ],
+ "pistas": [
+  [
+   "res://assets/audio/music/explore_day.ogg",
+   "Music",
+   3,
+   0.0,
+   [
+    [
+     3.4,
+     -60
+    ],
+    [
+     5.5,
+     0
+    ],
+    [
+     16.4,
+     0
+    ],
+    [
+     18,
+     -60
+    ]
+   ]
+  ],
+  [
+   "res://assets/audio/music/leo.ogg",
+   "Music",
+   7,
+   4.6,
+   [
+    [
+     16.2,
+     -60
+    ],
+    [
+     17.4,
+     1
+    ],
+    [
+     28,
+     1
+    ]
+   ]
+  ]
+ ]
+}

@@ -15,7 +15,7 @@ func _run() -> void:
 
     _check(room != null and player != null, "la sala y Isabella se cargan")
     _check(room.get_active_camera() != null, "hay una cámara fija activa al empezar")
-    _check(player.get_current_animation() == "Idle", "Isabella empieza en Idle (está: %s)" % player.get_current_animation())
+    _check(player.get_current_animation() == player.idle_clip(), "Isabella empieza en reposo (está: %s)" % player.get_current_animation())
 
     # Caminar: la animación cambia y Isabella se desplaza.
     var start := player.global_position
@@ -25,7 +25,7 @@ func _run() -> void:
     _check(player.get_current_animation() == Player.JOG_CLIP, "animación de trote (está: %s)" % player.get_current_animation())
     Input.action_release(&"move_left")
     await _seconds(0.3)
-    _check(player.get_current_animation() == "Idle", "vuelve a Idle al soltar")
+    _check(player.get_current_animation() == player.idle_clip(), "vuelve al reposo al soltar (está: %s)" % player.get_current_animation())
 
     # Leo la sigue con animación (no una pose fija).
     var leo: Node3D = main.leo
@@ -38,11 +38,11 @@ func _run() -> void:
     # Lugar despejado del andén (sin bancas ni columnas cerca): la prueba mide la
     # dirección elegida, no choques con muebles.
     player.global_position = Vector3(1.0, 0.05, 2.2)
-    player.set_camera(cameras[0].get_camera())
+    _look_from(cameras[0])
     Input.action_press(&"move_right", 1.0)
     await _seconds(0.3)
     var before := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
-    player.set_camera(cameras[1].get_camera())
+    _look_from(cameras[1])
     await _seconds(0.2)
     var after := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
     _check(before.dot(after) > 0.95, "tras el corte, la dirección se mantiene con el stick quieto")
@@ -67,7 +67,7 @@ func _run() -> void:
     player.global_position = Vector3(1.0, 0.05, 2.2)
     player.reset_motion()
     player.model.rotation.y = 0.0
-    player.set_camera(cameras[0].get_camera())
+    _look_from(cameras[0])
     await _seconds(0.2)
     var side_start := player.global_position
     Input.action_press(&"move_right", 1.0)
@@ -279,7 +279,7 @@ func _combat_tests(player: Player, room: Room) -> void:
     await _frames(2)
     turned._enter(Infected.State.CHASE)
     var gap_before := turned.global_position.distance_to(player.global_position)
-    await _seconds(1.2)
+    await _seconds(2.6)   # E2: se queda 0,2–0,5 s y gira a 150°/s antes de caminar
     var to_player := player.global_position - turned.global_position
     to_player.y = 0.0
     _check(turned.global_position.distance_to(player.global_position) < gap_before - 0.3,
@@ -292,3 +292,9 @@ func _combat_tests(player: Player, room: Room) -> void:
     _check(not player.is_alive(), "Isabella muere con daño suficiente")
     await _seconds(2.8)
     _check(main.get_node("HUD/DeathScreen").visible, "aparece la pantalla de muerte")
+
+
+## Como en el juego: la cámara que se ve es la que manda en el stick.
+func _look_from(zone: CameraZone) -> void:
+    zone.get_camera().make_current()
+    (main.player as Player).set_camera(zone.get_camera())

@@ -124,6 +124,8 @@ static func _safe_to_reward() -> bool:
             if enemy is Infected and enemy.is_alive() \
                     and enemy.state in [Infected.State.CHASE, Infected.State.ATTACK]:
                 return false
+            if enemy is Stalker and enemy.is_chasing():
+                return false
     return true
 
 

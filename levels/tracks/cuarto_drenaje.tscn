@@ -14,12 +14,15 @@
 [ext_resource type="Script" path="res://actors/enemies/dying_survivor.gd" id="12_dying_surviv"]
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="13_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="14_leo_hint"]
-[ext_resource type="Material" path="res://levels/kit/materials/rust.tres" id="15_rust"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="16_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/shelf_unit.tscn" id="17_shelf_unit"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/crate.tscn" id="18_crate"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/oil_barrel.tscn" id="19_oil_barrel"]
-[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="20_infected"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/drain_grate.tscn" id="15_drain_grate"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/drain_pump.tscn" id="16_drain_pump"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/wall_pipe.tscn" id="17_wall_pipe"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/damp_stain.png" id="18_damp_stain"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="19_decal"]
+[ext_resource type="Script" path="res://levels/kit/way_out.gd" id="20_way_out"]
+[ext_resource type="Script" path="res://levels/kit/stalker_room.gd" id="21_stalker_room"]
+[ext_resource type="PackedScene" path="res://assets/characters/maquinista/maquinista.glb" id="22_maquinista"]
+[ext_resource type="Resource" path="res://data/enemies/infected.tres" id="23_infected"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -234,7 +237,7 @@ script = ExtResource("8_door")
 reach = 1.3
 target_room = "res://levels/tracks/pasarela_convoy.tscn"
 target_spawn = "from_drain"
-prompt = "SUBIR"
+prompt = "VOLVER"
 marker_text = "PASARELA"
 
 [node name="ToUnderpass" type="Node3D" parent="Interactables"]
@@ -268,108 +271,122 @@ data = ExtResource("9_infected_pal")
 start_state = "lying"
 
 [node name="Lucho" parent="Enemies" instance=ExtResource("10_infected")]
-position = Vector3(2.7, 0.05, -1.1)
-rotation = Vector3(0, -2.2, 0)
+position = Vector3(3.7, 0.05, -1.15)
+rotation = Vector3(0, -1.5708, 0)
 data = ExtResource("11_infected_gua")
 start_state = "dying"
-corpse_pose = "lying"
+corpse_pose = "sit_leg"
 
 [node name="Survivor" type="Node3D" parent="Enemies/Lucho"]
 script = ExtResource("12_dying_surviv")
 survivor_id = "lucho"
-lines = PackedStringArray("(Un hombre con chaleco naranjo de la vía, tendido junto a la escotilla. Se aprieta una pierna mordida.)", "Lucho: No baje todavía, niña. Escuche.", "Lucho: Abajo, en el paso, se cortó la luz. Arriba camina algo grande. Usted corra derecho y no pare.", "Lucho: En mi bolso quedan balas. Lléveselas. Yo ya no las voy a ocupar.")
-death_lines = PackedStringArray("Don Lucho suelta la pierna. Se queda mirando el techo.", "Leo: Isabella… se está moviendo de nuevo.")
+lines = PackedStringArray("(Un guardavías de overol naranjo, en el suelo. Se aprieta una pierna.)", "Lucho: No baje todavía, niña. Soy Lucho, el guardavías.", "Lucho: Treinta y dos años en la vía. Y me tocó a mí, oiga.", "Isabella: «Apóyese en mí. Lo ayudo a salir.»", "Lucho: No, déjeme. Abajo no hay luz. Arriba camina algo grande.", "Lucho: Usted corra derecho y no mire pa' arriba.", "Lucho: En el bolso hay balas. Lléveselas, yo ya no cazo.")
+death_lines = PackedStringArray("Don Lucho suelta la pierna. Se le cae la cabeza.", "Isabella: «Perdón, don Lucho.»", "Leo: Isabella… se está moviendo.")
 rise_after_s = 8
 gives_item = "ammo_9mm"
 gives_amount = 15
 wound_bones = PackedStringArray("LeftUpperLeg")
+civil = true
 
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="LeoDrain" type="Marker3D" parent="."]
 position = Vector3(0, 0, -1.2)
 script = ExtResource("14_leo_hint")
-lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla del fondo baja al paso bajo nivel. Es de una sola vía: no se puede volver por ahí.")
-
-[node name="Detail" type="Node3D" parent="."]
-
-[node name="DadoMidN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.55, -2.67)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 1.1, 0.05)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="DadoCapN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 1.12, -2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 0.06, 0.09)
-surface = ExtResource("7_wood")
-solid = false
-
-[node name="BaseN" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.07, -2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 0.14, 0.09)
-surface = ExtResource("4_concrete_wal")
-solid = false
-
-[node name="DadoMidS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.55, 2.67)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 1.1, 0.05)
-surface = ExtResource("15_rust")
-solid = false
-
-[node name="DadoCapS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 1.12, 2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 0.06, 0.09)
-surface = ExtResource("7_wood")
-solid = false
-
-[node name="BaseS" type="StaticBody3D" parent="Detail"]
-position = Vector3(0, 0.07, 2.65)
-script = ExtResource("2_kit_block")
-size = Vector3(7.3, 0.14, 0.09)
-surface = ExtResource("4_concrete_wal")
-solid = false
+lines = PackedStringArray("Leo: Huele a agua estancada… y a alguien que no alcanzó a salir.", "Leo: La escotilla baja al paso. De aquí se abre; de abajo, no.", "Leo: Cruza el cuarto. La otra puerta baja al túnel.")
+hide_if_flag = "one_way_open:tracks_shortcut_drain"
 
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
-position = Vector3(-1.628, 2.9, -1)
+position = Vector3(-1.76, 2.9, -1)
 light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
 [node name="CeilLight1" type="OmniLight3D" parent="Lights"]
-position = Vector3(1.628, 2.9, 1)
+position = Vector3(1.76, 2.9, 1)
 light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Detail" instance=ExtResource("16_extinguisher")]
-position = Vector3(-3.2, 0.35, 2.5)
-rotation = Vector3(0, 3.1416, 0)
-
 [node name="Props" type="Node3D" parent="."]
 
-[node name="ShelfUnit0" parent="Props" instance=ExtResource("17_shelf_unit")]
-position = Vector3(-2.1266, 0, 2.15)
-rotation = Vector3(0, 3.2553, 0)
+[node name="Grate0" parent="Props" instance=ExtResource("15_drain_grate")]
+position = Vector3(0.4, 0, -2.45)
+rotation = Vector3(0, 1.5708, 0)
 
-[node name="ShelfUnit1" parent="Props" instance=ExtResource("17_shelf_unit")]
-position = Vector3(-0.4177, 0, -2.15)
-rotation = Vector3(0, 0.0043, 0)
+[node name="Grate1" parent="Props" instance=ExtResource("15_drain_grate")]
+position = Vector3(0.4, 0, -1.43)
+rotation = Vector3(0, 1.5708, 0)
 
-[node name="Crate2" parent="Props" instance=ExtResource("18_crate")]
-position = Vector3(-2.1872, 0, -2.15)
-rotation = Vector3(0, -0.0007, 0)
+[node name="Grate2" parent="Props" instance=ExtResource("15_drain_grate")]
+position = Vector3(0.4, 0, -0.41)
+rotation = Vector3(0, 1.5708, 0)
 
-[node name="OilBarrel3" parent="Props" instance=ExtResource("19_oil_barrel")]
-position = Vector3(1.1539, 0, -2.15)
-rotation = Vector3(0, -0.0434, 0)
+[node name="Grate3" parent="Props" instance=ExtResource("15_drain_grate")]
+position = Vector3(0.4, 0, 0.61)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Grate4" parent="Props" instance=ExtResource("15_drain_grate")]
+position = Vector3(0.4, 0, 1.63)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="DrainPump" parent="Props" instance=ExtResource("16_drain_pump")]
+position = Vector3(-1.9, 0, 2.658)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="MainPipe0" parent="Props" instance=ExtResource("17_wall_pipe")]
+position = Vector3(-2.5, 2.3, -2.998)
+rotation = Vector3(0, 0, 0)
+
+[node name="MainPipe1" parent="Props" instance=ExtResource("17_wall_pipe")]
+position = Vector3(0.5, 2.3, -2.998)
+rotation = Vector3(0, 0, 0)
+
+[node name="MainPipe2" parent="Props" instance=ExtResource("17_wall_pipe")]
+position = Vector3(2.5, 2.3, -2.998)
+rotation = Vector3(0, 0, 0)
+
+[node name="PumpPipe0" parent="Props" instance=ExtResource("17_wall_pipe")]
+position = Vector3(-0.18, 2.88, 2.998)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="PumpPipe1" parent="Props" instance=ExtResource("17_wall_pipe")]
+position = Vector3(2.5, 2.88, 2.998)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Decals" type="Node3D" parent="."]
+
+[node name="Puddle0" parent="Decals" instance=ExtResource("19_decal")]
+position = Vector3(-0.4, 0.014, 0.9)
+rotation = Vector3(-1.5708, 0.3, 0)
+texture = ExtResource("18_damp_stain")
+size = Vector2(1.9, 1.9)
+
+[node name="Puddle1" parent="Decals" instance=ExtResource("19_decal")]
+position = Vector3(1.1, 0.014, -0.9)
+rotation = Vector3(-1.5708, 2.1, 0)
+texture = ExtResource("18_damp_stain")
+size = Vector2(1.6, 1.6)
+
+[node name="Puddle2" parent="Decals" instance=ExtResource("19_decal")]
+position = Vector3(-1.7, 0.014, 1.7)
+rotation = Vector3(-1.5708, 1.2, 0)
+texture = ExtResource("18_damp_stain")
+size = Vector2(1.3, 1.3)
+
+[node name="WayOut" type="Node3D" parent="."]
+script = ExtResource("20_way_out")
+path = PackedVector3Array(-2.8, 0, 0, 3.2, 0, 0)
+beyond = "underpass"
+lines = PackedStringArray("Leo: ¡La otra puerta, Isabella! ¡Para abajo!", "Leo: ¡Por acá, sígueme!")
+
+[node name="StalkerRoom" type="Node3D" parent="."]
+script = ExtResource("21_stalker_room")
+body = ExtResource("22_maquinista")
+extra_delay = 12
+overhead = true
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)
@@ -379,9 +396,9 @@ script = ExtResource("13_camera_zone")
 shape = SubResource("BoxShape3D_2")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
-position = Vector3(5.3, 1.45, 1.3)
-rotation = Vector3(-0.4018, 1.1894, 0)
-fov = 56
+position = Vector3(-1.85, 1.55, -2.25)
+rotation = Vector3(-0.4066, -2.1996, 0)
+fov = 66
 near = 0.1
 far = 60.0
 
@@ -408,4 +425,4 @@ start_state = "lying"
 [node name="Horde1" parent="Enemies" instance=ExtResource("10_infected")]
 position = Vector3(2.3, 0.05, 2.3)
 rotation = Vector3(0, 0.64, 0)
-data = ExtResource("20_infected")
+data = ExtResource("23_infected")

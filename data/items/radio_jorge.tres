@@ -7,7 +7,7 @@
 script = ExtResource("1_data")
 id = "radio_jorge"
 display_name = "Radio del maquinista"
-description = "La radio portátil de Jorge. Todavía tiene batería. Solo se oye estática."
+description = "La radio de Jorge. Tiene batería. Estática y, a ratos, algo que parece una voz."
 kind = 3
 max_stack = 1
 heal_amount = 0

@@ -10,6 +10,9 @@ M = lambda n: "res://levels/kit/materials/%s.tres" % n
 PROP = lambda n: "res://levels/kit/props/%s.tscn" % n
 ITEM = lambda n: "res://data/items/%s.tres" % n
 DOC = lambda n: "res://data/documents/%s.tres" % n
+# Texto del botón ACCIÓN según el objeto que se lee (cada documento es un objeto distinto).
+NOTE_PROMPTS = {"notebook": "LEER LIBRETA", "agenda": "LEER AGENDA", "ledger": "LEER LIBRO", "book": "LEER MANUAL", "ticket": "LEER BOLETO",
+                "sticky": "LEER NOTA", "crumpled": "LEER PAPEL", "form": "LEER PARTE", "letter": "LEER CARTA", "phone": "LEER MENSAJE"}
 IA = lambda n: "res://levels/kit/interact/%s.gd" % n
 INF = "res://actors/enemies/infected.tscn"
 
@@ -24,26 +27,52 @@ def add_leo_hint(s, name, pos, lines, show_if=None, hide_if=None, show_item=None
     s.node(name, "Marker3D", ".", **p)
 
 
-def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0)):
-    """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now."""
+def add_story_beat(s, name, lines, requires_flag="", requires_item="", once_flag="", play_now=False, pos=(0, 0, 0),
+                   shout_only=False, sounds=None, also_requires="", phone=False):
+    """Pieza de historia (levels/kit/story_beat.gd): suena una vez al entrar a la sala, o en cuanto se cumple con play_now.
+    shout_only: subtítulos que no pausan. sounds: parámetros de add_sound_cues (lo que se oye antes de las líneas, o a la vez con shout_only)."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
     p = {"position": v3(pos), "script": s.res("res://levels/kit/story_beat.gd", "Script"),
          "lines": "PackedStringArray(%s)" % ", ".join('"%s"' % q(l) for l in lines)}
     if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
+    if also_requires: p["also_requires"] = '"%s"' % also_requires
     if requires_item: p["requires_item"] = '"%s"' % requires_item
     if once_flag: p["once_flag"] = '"%s"' % once_flag
     if play_now: p["play_now"] = "true"
+    if shout_only: p["shout_only"] = "true"
+    if phone: p["phone"] = "true"   # llega un mensaje: zumba y vibra el teléfono
     s.node(name, "Node3D", ".", **p)
+    if sounds: add_sound_cues(s, "Sounds", parent=name, **sounds)
 
 
-def add_flag_zone(s, name, center, size, flag):
+def add_sound_cues(s, name, cues, parent=".", tail=0.6, vibrate_ms=0, with_intro=False):
+    """Secuencia de sonidos con lugar y tiempo (levels/kit/sound_cues.gd). cues: [(segundo, sonido, dB, tono, (x, y, z)), ...] en
+    coordenadas de la sala. with_intro: suena junto con la primera intro."""
+    line = lambda c: '"%s:%s:%s:%s:%s"' % (fmt(float(c[0])), c[1], fmt(float(c[2])), fmt(float(c[3])), ",".join(fmt(float(x)) for x in c[4]))
+    p = {"script": s.res("res://levels/kit/sound_cues.gd", "Script"), "cues": "PackedStringArray(%s)" % ", ".join(line(c) for c in cues), "tail": fmt(float(tail))}
+    if vibrate_ms: p["vibrate_ms"] = str(vibrate_ms)
+    if with_intro: p["with_intro"] = "true"
+    s.node(name, "Node3D", parent, **p)
+
+
+def roof_steps(points, start=0.0, gap=0.62, db=0.0, pitch=1.0):
+    """Pasos de algo pesado por el techo: uno por punto (x, y, z), con el compás un poco cojo para que no parezca una máquina."""
+    out, t = [], start
+    for i, at in enumerate(points):
+        out.append((round(t, 2), "creature_step_far", db, pitch * (1.0 if i % 2 == 0 else 0.94), at))
+        t += gap * (1.0 if i % 2 == 0 else 1.18)
+    return out
+
+
+def add_flag_zone(s, name, center, size, flag, requires_flag=""):
     """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag`. Sirve con un Scene suelto o con un Kit."""
-    s.node(name, "Area3D", ".", position=v3(center), script=s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag)
+    s.node(name, "Area3D", ".", position=v3(center), script=s.res("res://levels/kit/flag_zone.gd", "Script"), sets_flag='"%s"' % flag,
+           **({"requires_flag": '"%s"' % requires_flag} if requires_flag else {}))
     s.node("Zone", "CollisionShape3D", name, shape=s.subres("BoxShape3D", {"size": v3(size)}))
 
 
 def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", requires_flag="",
-               cloth=None, briefcase=False, speed=0.0, after_pitch=1.0, entry_sfx="", exit_sfx=""):
+               cloth=None, briefcase=False, speed=0.0, after_pitch=1.0, entry_sfx="", exit_sfx="", exit_door=""):
     """Persona viva que cruza corriendo (levels/kit/fleeing_survivor.gd). Va en «Interactables» para dibujarse en vivo aunque la sala tenga
     fondo prerenderizado. `points`: recorrido en coordenadas de la sala (el último, fuera de cámara). `cloth`: {material: (r, g, b)}."""
     q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
@@ -54,6 +83,7 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
     if speed > 0.0: p["speed"] = fmt(float(speed))   # 0 = la del clip de carrera (fleeing_survivor.gd)
     if entry_sfx: p["entry_sfx"] = '"%s"' % entry_sfx
     if exit_sfx: p["exit_sfx"] = '"%s"' % exit_sfx
+    if exit_door: p["exit_door"] = 'NodePath("../%s")' % exit_door   # hoja (pieza viva en Interactables) que se abre al salir
     if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
     if after_sfx: p["after_sfx"] = '"%s"' % after_sfx
     if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
@@ -66,14 +96,59 @@ def add_runner(s, name, kind, points, lines, trigger_flag, once_flag, after_sfx=
     s.node(name, "Node3D", "Interactables", **p)
 
 
+def add_encounter(s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, actor_cues=(), isabella_cues=(), exit_path=(),
+                  arrive_cue="", leave_cue="", cloth=None, briefcase=False, trigger_flag="", requires_flag="", forbid_flag="", skip_if_flag="",
+                  once_flag="", delay=1.0, walk_speed=1.0, exit_speed=1.0, exit_clip="Walk", door_sfx="door", close_sfx="door_close",
+                  photo=False, backpack=False, after_sfx="", after_pos=(0, 0, 0), after_delay=1.2, after_pitch=1.0, after_db=-9.0,
+                  line_variants=None, reel="", reel_flags=()):
+    """Escena de encuentro con una persona viva (levels/kit/encounter/encounter_director.gd, ver docs/PLAN_ENCUENTROS.md). Coordenadas de la sala.
+    `entry_path`: primer punto = donde aparece (fuera de cámara, junto a la puerta), último = donde se detiene. `exit_path`: vacío = el de entrada al revés.
+    `line_variants`: {bandera: líneas} con otra versión del diálogo según lo que Isabella ya sabe (manda la primera bandera que exista).
+    `lines` ("Nombre: texto") con su duración en `seconds`; `actor_cues` / `isabella_cues`: un gesto por línea ("nombre@lado:arg;look=player;point=x,y,z@lado")."""
+    q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+    arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
+    pts = lambda ps: "PackedVector3Array(%s)" % ", ".join(", ".join(fmt(float(c)) for c in pt) for pt in ps)
+    p = {"script": s.res("res://levels/kit/encounter/encounter_director.gd", "Script"), "id": '"%s"' % enc_id, "kind": '"%s"' % kind,
+         "entry_path": pts(entry_path), "isabella_mark": v3(isabella_mark), "lines": arr(lines),
+         "seconds": "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in seconds), "door_pos": v3(door_pos)}
+    if line_variants:
+        assert all(len(v) == len(lines) for v in line_variants.values()), "line_variants: misma cantidad de líneas (%s)" % name
+        p["line_variants"] = "{%s}" % ", ".join('"%s": %s' % (flag, arr(v)) for flag, v in line_variants.items())
+    if exit_path: p["exit_path"] = pts(exit_path)
+    if actor_cues: p["actor_cues"] = arr(actor_cues)
+    if isabella_cues: p["isabella_cues"] = arr(isabella_cues)
+    for key, value in (("arrive_cue", arrive_cue), ("leave_cue", leave_cue), ("trigger_flag", trigger_flag), ("requires_flag", requires_flag),
+                       ("forbid_flag", forbid_flag), ("skip_if_flag", skip_if_flag), ("once_flag", once_flag)):
+        if value: p[key] = '"%s"' % value
+    if exit_clip != "Walk": p["exit_clip"] = '"%s"' % exit_clip
+    if door_sfx != "door": p["door_sfx"] = '"%s"' % door_sfx
+    if close_sfx != "door_close": p["close_sfx"] = '"%s"' % close_sfx
+    if briefcase: p["briefcase"] = "true"
+    if photo: p["photo"] = "true"
+    if backpack: p["backpack"] = "true"
+    if after_sfx:
+        p["after_sfx"] = '"%s"' % after_sfx
+        p["after_pos"] = v3(after_pos)
+        if after_delay != 1.2: p["after_delay"] = fmt(float(after_delay))
+        if after_pitch != 1.0: p["after_pitch"] = fmt(float(after_pitch))
+        if after_db != -9.0: p["after_db"] = fmt(float(after_db))
+    if reel: p["reel"] = '"%s"' % reel   # escena hecha de planos (data/live/<reel>): corre en lugar de esta, que queda de respaldo
+    if reel_flags: p["reel_flags"] = arr(reel_flags)
+    if delay != 1.0: p["delay"] = fmt(float(delay))
+    if walk_speed != 1.0: p["walk_speed"] = fmt(float(walk_speed))
+    if exit_speed != 1.0: p["exit_speed"] = fmt(float(exit_speed))
+    if cloth:
+        p["cloth_names"] = arr(list(cloth.keys()))
+        p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
+    s.node(name, "Node3D", "Interactables", **p)
+
+
 class Kit:
-    def __init__(self, root_name, room_name, dark=False, intro=None, ambience="", cinematic=""):
+    def __init__(self, root_name, room_name, dark=False, intro=None, ambience=""):
         self.s = Scene()
         extra = {}
         if ambience:
             extra["ambience"] = '&"%s"' % ambience
-        if cinematic:
-            extra["cinematic"] = '"%s"' % cinematic
         if dark:
             extra["dark"] = "true"
         if intro:
@@ -85,7 +160,8 @@ class Kit:
 
     def group(self, name, parent="."):
         if (parent, name) not in self._groups:
-            self.s.node(name, "Node3D", parent)
+            hidden = {"visible": "false"} if name == "RenderLights" else {}   # luces solo para la foto del fondo
+            self.s.node(name, "Node3D", parent, **hidden)
             self._groups.add((parent, name))
 
     def env(self, bg, ambient, energy, fog, fog_density):
@@ -94,12 +170,13 @@ class Kit:
             "fog_enabled": "true", "fog_light_color": col(fog), "fog_density": fmt(fog_density)})
         self.s.node("Environment", "WorldEnvironment", ".", environment=e)
 
-    def block(self, name, parent, pos, size, mat, solid=True, rot=None):
+    def block(self, name, parent, pos, size, mat, solid=True, rot=None, visible=True):
         self.group(parent) if "/" not in parent and parent != "." else None
         p = {"position": v3(pos)}
         if rot: p["rotation"] = v3(rot)
         p.update({"script": self.s.res(KB, "Script"), "size": v3(size), "surface": self.s.res(M(mat), "Material")})
         if not solid: p["solid"] = "false"
+        if not visible: p["visible"] = "false"   # solo colisión
         surface = SURFACE_OF.get(mat)   # tipo de piso para los pasos (actors/player/footsteps.gd)
         if surface and solid and not any(k in name for k in ("Wall", "Ceiling", "Wainscot")):
             p["metadata/surface"] = '"%s"' % surface
@@ -143,8 +220,22 @@ class Kit:
         p.update({"text": '"%s"' % text, "font_size": str(size), "pixel_size": "0.004", "modulate": col(color), "outline_size": "0"})
         self.s.node(name, "Label3D", parent, **p)
 
+    def wall_sign(self, name, pos, text, letters, wall, least=None, depth=0.03, kind=0):
+        """Letrero de verdad (levels/kit/wall_sign.gd): placa con pernos y el nombre encima. pos va en el muro; wall = hacia dónde mira:
+        '+z', '-z', '+x' o '-x'. Se dibuja encima de la foto de la sala: `least` (ancho, alto) tapa el nombre que la foto traía escrito.
+        kind: 0 azul, 1 roja, 2 tarjeta de casillero."""
+        self.group("Interactables")
+        p = {"position": v3(pos)}
+        turn = {"+z": 0, "-z": math.pi, "+x": math.pi / 2, "-x": -math.pi / 2}[wall]
+        if turn: p["rotation"] = v3((0, turn, 0))
+        p.update({"script": self.s.res("res://levels/kit/wall_sign.gd", "Script"), "text": '"%s"' % text, "letters": fmt(letters)})
+        if least: p["least"] = "Vector2(%s, %s)" % (fmt(least[0]), fmt(least[1]))
+        if depth != 0.03: p["depth"] = fmt(depth)
+        if kind: p["kind"] = str(kind)
+        self.s.node(name, "Node3D", "Interactables", **p)
+
     # --- Interactuables
-    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None):
+    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None, bolted=None):
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("door"), "Script"), "reach": fmt(reach)}
         if target_room: p["target_room"] = '"%s"' % target_room
@@ -160,13 +251,16 @@ class Kit:
             p["one_way_origin"] = "true" if one_way_origin else "false"
             if one_way_locked_text: p["one_way_locked_text"] = '"%s"' % one_way_locked_text
         if requires_flag: p["requires_flag"] = "true"
+        if bolted: p["bolted_until"], p["bolted_text"] = '"%s"' % bolted[0], '"%s"' % bolted[1]   # (sala que hay que conocer antes, lo que dice)
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def pickup(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None):
+    def pickup(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, held_by=None, loose_position=None):
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("pickup"), "Script"), "item": self.s.res(ITEM(item), "Resource"),
              "count": str(count), "model_rotation": v3(rot)}
         if sets_flag: p["sets_flag"] = '"%s"' % sets_flag
+        if held_by: p["held_by"] = '"%s"' % held_by
+        if loose_position: p["loose_position"] = v3(loose_position)
         self.s.node(name, "Node3D", "Interactables", **p)
 
     def corpse_loot(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, look_text="", reach=1.3, closeup_from=None, closeup_distance=None, closeup_height=None, closeup_look_up=None):
@@ -182,23 +276,29 @@ class Kit:
         if closeup_look_up: p["closeup_look_up"] = fmt(closeup_look_up)
         self.s.node(name, "Node3D", "Interactables", **p)
 
-    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0)):
+    def note(self, name, pos, doc, paper_rot=(0, 0, 0), paper_scale=1.0, reach=1.4, required_flag="", locked_text="", focus_penalty=0.0, paper_offset=(0, 0, 0), kind=""):
+        """Documento legible. `kind` elige el objeto (levels/kit/items/doc_<kind>.tscn, ver doc_props.py) y el texto del botón."""
         self.group("Interactables")
         props = {"position": v3(pos), "script": self.s.res(IA("note"), "Script"),
                  "document": self.s.res(DOC(doc), "Resource"), "reach": fmt(reach)}
+        if kind: props["prompt"] = '"%s"' % NOTE_PROMPTS[kind]
         if required_flag: props["required_flag"] = '"%s"' % required_flag
         if locked_text: props["locked_text"] = '"%s"' % locked_text
         if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
         self.s.node(name, "Node3D", "Interactables", **props)
         extra = {"scale": v3((paper_scale,) * 3)} if paper_scale != 1.0 else {}
         if paper_offset != (0, 0, 0): extra["position"] = v3(paper_offset)   # papel visual separado del punto de interacción
-        self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
+        self.s.node("Paper", None, "Interactables/" + name, instance=self.s.res("res://levels/kit/items/%s.tscn" % ("doc_" + kind if kind else "paper"), "PackedScene"),
                     rotation=v3(paper_rot), **extra)
 
-    def examine(self, name, pos, lines, reach=1.4):
+    def examine(self, name, pos, lines, reach=1.4, known_flag="", unknown_lines=(), sets_flag=""):
+        """`known_flag` + `unknown_lines`: lo que se dice si esa bandera falta (gente que Isabella no conoció)."""
         self.group("Interactables")
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % t for t in xs)
+        extra = {"known_flag": '"%s"' % known_flag, "unknown_lines": arr(unknown_lines)} if known_flag else {}
+        if sets_flag: extra["sets_flag"] = '"%s"' % sets_flag
         self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res(IA("examine_spot"), "Script"),
-                    reach=fmt(reach), lines="PackedStringArray(%s)" % ", ".join('"%s"' % t for t in lines))
+                    reach=fmt(reach), lines=arr(lines), **extra)
 
     def interact(self, name, script, pos, **props):
         self.group("Interactables")
@@ -218,6 +318,25 @@ class Kit:
         self.group(parent) if "/" not in parent and parent != "." else None
         self.s.node(name, "OmniLight3D", parent, position=v3(pos), light_color=col(color), light_energy=fmt(energy), omni_range=fmt(rng),
                     script=self.s.res("res://levels/kit/flag_light.gd", "Script"), required_flag='"%s"' % flag, on_energy=fmt(energy))
+
+    def way_out(self, path, beyond, lines, after_flag=""):
+        """Por dónde se arranca de Skull la primera vez: Leo corre adelante y lo grita (levels/kit/way_out.gd). `path`: puntos por el piso."""
+        p = {"script": self.s.res("res://levels/kit/way_out.gd", "Script"),
+             "path": "PackedVector3Array(%s)" % ", ".join(fmt(float(n)) for at in path for n in at),
+             "beyond": '"%s"' % beyond, "lines": "PackedStringArray(%s)" % ", ".join('"Leo: %s"' % l for l in lines)}
+        if after_flag: p["after_flag"] = '"%s"' % after_flag
+        self.s.node("WayOut", "Node3D", ".", **p)
+
+    def stalker_room(self, keep="", delay=0.0, overhead=False, charge=False, hold_intro=False):
+        """Sala donde Skull puede perseguir a Isabella (levels/kit/stalker_room.gd). `keep`: infectado que se queda con él cerca."""
+        p = {"script": self.s.res("res://levels/kit/stalker_room.gd", "Script"),
+             "body": self.s.res("res://assets/characters/maquinista/maquinista.glb", "PackedScene")}
+        if keep: p["keep_infected"] = '"%s"' % keep
+        if delay: p["extra_delay"] = fmt(float(delay))
+        if overhead: p["overhead"] = "true"
+        if charge: p["can_charge"] = "true"
+        if hold_intro: p["hold_intro"] = "true"
+        self.s.node("StalkerRoom", "Node3D", ".", **p)
 
     def storage_chest(self, name, pos, reach=1.3):
         self.interact(name, "storage_chest", pos, reach=fmt(reach))
@@ -310,7 +429,8 @@ class Kit:
             self.block(name + "Handle", "Furniture", at(0, h + 0.1, 0), sz(0.04, 0.05, w * 0.55), "metal", solid=False)
             self.block(name + "Latch", "Furniture", at(front + 0.01, 0, h * 0.8), sz(0.03, 0.08, 0.08), "rust", solid=False)
 
-    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, prompt=None, focus_penalty=0.0, **furn):
+    def container(self, name, pos, puzzle, item_ids=(), counts=(), reach=1.2, required_flag="", key_item=None, lock_id="", kind=None, face=None, locked_text=None, prompt=None, focus_penalty=0.0, shows=None, **furn):
+        """`shows` = (posición relativa, giro, escala): lo que guarda se ve sin registrarlo."""
         if kind:
             self.furniture(kind, name, pos, face=face, **furn)
         ids = "PackedStringArray(%s)" % ", ".join('"%s"' % item_id for item_id in item_ids)
@@ -323,6 +443,7 @@ class Kit:
         if locked_text: props["locked_text"] = '"%s"' % locked_text
         if prompt: props["prompt"] = '"%s"' % prompt
         if focus_penalty: props["focus_penalty"] = fmt(focus_penalty)
+        if shows: props.update(shows_at=v3(shows[0]), shows_rotation=v3(shows[1]), shows_scale=fmt(shows[2]))
         self.interact(name, "container", pos, **props)
 
     def one_way_door(self, name, pos, target_room, target_spawn, lock_id, origin=True, marker=None, reach=1.3):
@@ -330,7 +451,7 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None, briefcase=False):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
@@ -340,15 +461,16 @@ class Kit:
         if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
         if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
+        if briefcase: p["corpse_briefcase"] = "true"   # cadáver que aprieta su maletín
         if cloth:   # {material: (r, g, b)}: ropa de un color propio (actors/enemies/cloth_tint.gd)
             p["cloth_names"] = "PackedStringArray(%s)" % ", ".join('"%s"' % n for n in cloth)
             p["cloth_colors"] = "PackedColorArray(%s)" % ", ".join("%s, 1" % ", ".join(fmt(float(c)) for c in rgb) for rgb in cloth.values())
         self.s.node(name, None, "Enemies", instance=self.s.res(INF, "PackedScene"), **p)
 
     def dying(self, name, pos, yaw, kind, pose, survivor_id, lines, death_lines, gives_item="", gives_amount=0, gives_flag="",
-              rise_after_s=20.0, rise_flag="", wound_bones=()):
+              rise_after_s=20.0, rise_flag="", wound_bones=(), gives_clip=-1, known_flag="", unknown_lines=(), civil=False, scene="", scene_rises=False):
         """Moribundo (actors/enemies/dying_survivor.gd): mordido que todavía habla. Es un infectado con start_state «dying» y un hijo
-        «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat. La pista de Leo va aparte (hide_if='talked:<id>')."""
+        «Survivor» con el diálogo. Nunca en salas seguras. `pose`: lying | sit_wall | sit_seat | sit_leg. `civil`: piel y ropa de persona hasta que se levanta. La pista de Leo va aparte (hide_if='talked:<id>')."""
         self.infected(name, pos, yaw=yaw, state="dying", kind=kind, pose=pose)
         q = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
         arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % q(x) for x in xs)
@@ -356,8 +478,13 @@ class Kit:
              "lines": arr(lines), "death_lines": arr(death_lines), "rise_after_s": fmt(float(rise_after_s))}
         if gives_item: p["gives_item"] = '"%s"' % gives_item; p["gives_amount"] = str(int(gives_amount) or 1)
         if gives_flag: p["gives_flag"] = '"%s"' % gives_flag
+        if gives_clip >= 0: p["gives_clip"] = str(int(gives_clip))
         if rise_flag: p["rise_flag"] = '"%s"' % rise_flag
         if wound_bones: p["wound_bones"] = arr(wound_bones)
+        if civil: p["civil"] = "true"
+        if known_flag: p["known_flag"] = '"%s"' % known_flag; p["unknown_lines"] = arr(unknown_lines)
+        if scene: p["scene"] = 'NodePath("%s")' % scene   # LiveCue con la conversación completa
+        if scene_rises: p["scene_rises"] = "true"
         self.s.node("Survivor", "Node3D", "Enemies/" + name, **p)
 
     # --- Cámaras y apariciones
@@ -459,9 +586,9 @@ class Kit:
         import bags
         bags.add_bag(self.s, name, pos, puzzle, items, counts, kind, yaw)
 
-    def flag_zone(self, name, center, size, flag):
+    def flag_zone(self, name, center, size, flag, requires_flag=""):
         """Zona invisible (levels/kit/flag_zone.gd): al entrar Isabella marca `flag` (dispara infectados con appear_flag)."""
-        add_flag_zone(self.s, name, center, size, flag)
+        add_flag_zone(self.s, name, center, size, flag, requires_flag)
 
     def runner(self, name, kind, points, lines, trigger_flag, once_flag, after_sfx="", after_lines=(), chaser_flag="", **extra):
         """Gente viva que huye (fleeing_survivor.gd): aparece en points[0] al existir `trigger_flag`, cruza corriendo gritando `lines` (subtítulos
@@ -469,8 +596,44 @@ class Kit:
         self.group("Interactables")
         add_runner(self.s, name, kind, points, lines, trigger_flag, once_flag, after_sfx, after_lines, chaser_flag, **extra)
 
+    def encounter(self, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra):
+        """Escena de encuentro con una persona viva y franjas de cine (add_encounter). Va en Interactables (se dibuja en vivo)."""
+        self.group("Interactables")
+        add_encounter(self.s, name, enc_id, kind, entry_path, isabella_mark, lines, seconds, door_pos, **extra)
+
+    def live_cue(self, name, cue_id, requires=(), item="", area=(), forbid=(), once="", sets=(), delay=0.6, by_hand=False, needs_calm=True, reveals=(), hides=(), on_arrival=False):
+        """Escena hecha de planos que parte sola (levels/kit/live/live_cue.gd). `area`: (x0, z0, x1, z1) donde tiene que estar Isabella."""
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
+        p = {"script": self.s.res("res://levels/kit/live/live_cue.gd", "Script"), "id": '"%s"' % cue_id}
+        if requires: p["requires_flags"] = arr(requires)
+        if item: p["requires_item"] = '"%s"' % item
+        if area: p["area"] = "PackedFloat32Array(%s)" % ", ".join(fmt(float(x)) for x in area)
+        if forbid: p["forbid_flags"] = arr(forbid)
+        if once: p["once_flag"] = '"%s"' % once
+        if sets: p["sets_flags"] = arr(sets)
+        if delay != 0.6: p["delay"] = fmt(float(delay))
+        if by_hand: p["by_hand"] = "true"
+        if on_arrival: p["on_arrival"] = "true"   # la corre SceneLoader al llegar, antes de mostrar la sala
+        if not needs_calm: p["needs_calm"] = "false"
+        for key, nodes in (("reveals", reveals), ("hides", hides)):   # rutas desde la sala
+            if nodes: p[key] = "Array[NodePath]([%s])" % ", ".join('NodePath("../../%s")' % n for n in nodes)
+        self.group("Interactables")
+        self.s.node(name, "Node3D", "Interactables", **p)
+
+    def live_person(self, name, folder, clip, model, pos, talks, seen=""):
+        """Persona que sigue en la sala después de su escena (levels/kit/live/live_person.gd): repite `clip` de data/live/<folder>/ y conversa.
+        `talks`: una lista de líneas por cada vez que se le habla. Va oculta en `reveals` de la escena; al volver a la sala ya se fue."""
+        arr = lambda xs: "PackedStringArray(%s)" % ", ".join('"%s"' % x for x in xs)
+        self.group("Interactables")
+        self.s.node(name, "Node3D", "Interactables", position=v3(pos), script=self.s.res("res://levels/kit/live/live_person.gd", "Script"), prompt='"HABLAR"', reach="1.7",
+                    clip='"res://data/live/%s/%s.res"' % (folder, clip), model='"%s"' % model, gone_flag='"%s"' % (seen or "cinematic:" + folder),
+                    talks="Array[PackedStringArray]([%s])" % ", ".join(arr(t) for t in talks))
+
     def story_beat(self, name, lines, **conditions):
         add_story_beat(self.s, name, lines, **conditions)
+
+    def sound_cues(self, name, cues, **extra):
+        add_sound_cues(self.s, name, cues, **extra)
 
     def leo_hint(self, name, pos, lines, **conditions):
         add_leo_hint(self.s, name, pos, lines, **conditions)

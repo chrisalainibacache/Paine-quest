@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.2, 0.12, 0.06, 1)
+roughness = 0.6
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.02, 0.025, 0.025, 1)
+roughness = 0.6
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.055, 0.06, 0.06, 1)
+roughness = 0.5
+metallic = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.9, 1.02, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(1.8, 0.92, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(1.74, 0.125, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(1.74, 0.125, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(1.74, 0.125, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(1.74, 0.125, 0.008)
+
+[node name="DepartureBoard" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.025)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.05)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 0.36, 0.066)
+text = "SALIDAS"
+font_size = 60
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Hour0" type="Label3D" parent="."]
+position = Vector3(-0.72, 0.225, 0.068)
+text = "HORA"
+font_size = 28
+pixel_size = 0.002
+modulate = Color(0.6, 0.6, 0.52, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Dest0" type="Label3D" parent="."]
+position = Vector3(-0.14, 0.225, 0.068)
+text = "DESTINO"
+font_size = 28
+pixel_size = 0.002
+modulate = Color(0.6, 0.6, 0.52, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="State0" type="Label3D" parent="."]
+position = Vector3(0.58, 0.225, 0.068)
+text = "ESTADO"
+font_size = 28
+pixel_size = 0.002
+modulate = Color(0.6, 0.6, 0.52, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Slat1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0.06)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Hour1" type="Label3D" parent="."]
+position = Vector3(-0.72, 0.08, 0.068)
+text = "21:10"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Dest1" type="Label3D" parent="."]
+position = Vector3(-0.14, 0.08, 0.068)
+text = "ALAMEDA"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="State1" type="Label3D" parent="."]
+position = Vector3(0.58, 0.08, 0.068)
+text = "SUSPENDIDO"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.95, 0.28, 0.2, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Slat2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.065, 0.06)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Hour2" type="Label3D" parent="."]
+position = Vector3(-0.72, -0.065, 0.068)
+text = "21:50"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Dest2" type="Label3D" parent="."]
+position = Vector3(-0.14, -0.065, 0.068)
+text = "RANCAGUA"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="State2" type="Label3D" parent="."]
+position = Vector3(0.58, -0.065, 0.068)
+text = "SUSPENDIDO"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.95, 0.28, 0.2, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Slat3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.21, 0.06)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Hour3" type="Label3D" parent="."]
+position = Vector3(-0.72, -0.21, 0.068)
+text = "22:30"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Dest3" type="Label3D" parent="."]
+position = Vector3(-0.14, -0.21, 0.068)
+text = "ALAMEDA"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="State3" type="Label3D" parent="."]
+position = Vector3(0.58, -0.21, 0.068)
+text = "SUSPENDIDO"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.95, 0.28, 0.2, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Slat4" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.355, 0.06)
+mesh = SubResource("BoxMesh_9")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Hour4" type="Label3D" parent="."]
+position = Vector3(-0.72, -0.355, 0.068)
+text = "--:--"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Dest4" type="Label3D" parent="."]
+position = Vector3(-0.14, -0.355, 0.068)
+text = "TREN ESPECIAL"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(0.92, 0.88, 0.72, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="State4" type="Label3D" parent="."]
+position = Vector3(0.58, -0.355, 0.068)
+text = "ATRASADO"
+font_size = 38
+pixel_size = 0.002
+modulate = Color(1, 0.75, 0.25, 1)
+outline_size = 0
+horizontal_alignment = 1

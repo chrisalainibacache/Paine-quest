@@ -41,7 +41,7 @@ Leyenda: ✅ lo tenemos · ⚠️ lo tenemos pero hay que revisar/adaptar · ❌
 | Pistola | ✅ | Low poly hecha con piezas (`actors/player/pistol.tscn`). |
 | Arsenal (7 armas) | ✅ | `assets/weapons/`: Heavy Weapons Pack (Mauser, lanzagranadas, bazuca; licencia por confirmar) + Quaternius CC0 (escopeta, fusil, rifle). Ver su `LICENSE.txt`. |
 | Munición nueva | ✅ | Cartuchos, balas de fusil, granadas y cohetes: modelos en `levels/kit/items/` (`tools/level_gen/ammo_items.py`). |
-| Íconos de inventario | ✅ | `inventory/` (+ íconos vectoriales hechos en código). |
+| Íconos de inventario | ✅ | `assets/ui/icons/<id>.png` (512 px, fondo transparente), hechos en Blender con `tools/icons/render_iconos.py`: mismas luces y mismo ángulo, y la esquina de la cantidad libre. Comida, municiones, pistola y Mauser son modelos propios; escopeta, fusil, rifle, lanzagranadas y bazuca usan los de `assets/weapons/`. |
 | Llaves, notas, comida | ✅ | Modelos en `levels/kit/items/`. Sushi y handroll al estilo chileno (salmón, palta, queso crema) con texturas de `tools/make_food_textures.gd`. |
 
 ## Interfaz
@@ -67,4 +67,4 @@ Leyenda: ✅ lo tenemos · ⚠️ lo tenemos pero hay que revisar/adaptar · ❌
 - Cada pack lleva su licencia en un `LICENSE.txt` dentro de su carpeta.
 - Binarios en git normal (sin LFS) mientras el total sea razonable; cada archivo < 50 MB.
 
-| Infectados de realismo medio (modo Moderno) | ✅ | `infected/vinish/zombie_*.glb`: Nurse, Soldier, Brute, Office Worker, Prisoner, Woman de vinish.dev (CC BY 4.0, exige crédito: está en CREDITS.md). Esqueleto Mixamo (mismo `mixamo_bone_map`), mallas simplificadas a 12–16k vértices y texturas 512 px. Reemplazan por completo al pack «caricatura» de Polyy.AI (borrado del proyecto): todos los tipos de infectado Moderno usan estos seis modelos. |
+| Infectados de realismo medio (modo Moderno) | ✅ | `infected/vinish/zombie_*.glb`: Nurse, Soldier, Office Worker, Prisoner, Woman de vinish.dev (CC BY 4.0, exige crédito: está en CREDITS.md). Esqueleto Mixamo (mismo `mixamo_bone_map`), mallas simplificadas a 12–16k vértices y texturas 512 px. Reemplazan por completo al pack «caricatura» de Polyy.AI (borrado del proyecto): todos los tipos de infectado Moderno usan estos modelos. El «Brute» se quitó el 2026-12-21 (Chris: «parece un calamar»): el pesado usa el infectado de polera y jeans al 112 % y Hernán, el modelo Prisoner con overol gris-verde. |

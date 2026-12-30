@@ -43,15 +43,15 @@
 [ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="41_door"]
 [ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="42_note"]
 [ext_resource type="Resource" path="res://data/documents/platform_note.tres" id="43_platform_not"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/paper.tscn" id="44_paper"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="44_doc_crumpled"]
 [ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="45_pickup"]
 [ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="46_ammo_9mm"]
-[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="47_flag_zone"]
-[ext_resource type="Script" path="res://levels/kit/fleeing_survivor.gd" id="48_fleeing_surv"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="47_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="48_encounter_di"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="49_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_police.tres" id="50_infected_pol"]
 [ext_resource type="Resource" path="res://data/enemies/infected.tres" id="51_infected"]
-[ext_resource type="Material" path="res://levels/kit/materials/seat_fabric.tres" id="52_seat_fabric"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_bolso.tscn" id="52_bag_bolso"]
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="53_container"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_platform_0.tres" id="54_supply_platf"]
 
@@ -78,32 +78,29 @@ size = Vector3(1.3, 1.1, 0.03)
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(14, 2, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(1.6, 2, 3.4)
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(5.8333, 3, 4.375)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(5.8333, 3, 4.375)
+size = Vector3(5.3333, 3, 4.375)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(5.3333, 3, 4.375)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
 size = Vector3(5.8333, 3, 3.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
 size = Vector3(5.8333, 3, 4.375)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
 size = Vector3(5.3333, 3, 4.375)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(5.8333, 3, 4.375)
 
 [node name="Platform" type="Node3D"]
 script = ExtResource("1_room")
 room_name = "Andén norte"
 ambience = &"station_night"
-intro_lines = PackedStringArray("Viernes, 23:40. Estación de Paine.", "Mensaje de Paz, 22:10: «Dicen en la tele que esta noche pasa un tren de evacuación por Paine. Súbete con Leo. Te espero en Alameda.»", "No hay nadie. Ni guardia, ni pasajeros. Ni un solo tren en la vía.", "Leo no se despega de mis pies. Ella también lo siente.", "Leo: Tranquila, Isabella. Si no sabes por dónde seguir, quédate quieta un momento y mírame.", "Leo: Yo te llevo. Siempre te he llevado yo.")
+intro_lines = PackedStringArray("Viernes, 23:40. Estación de Paine.", "Paz, 22:10: «Pasa un tren de evacuación por Paine. Súbete con Leo.»", "Paz: «Te espero en Alameda. No te quedes dormida.»", "Ni guardia, ni pasajeros, ni tren. Solo zumban las luces.", "Isabella: «Un tren de evacuación. A la hora. En Chile.»", "Leo: El tren ya tendría que haber pasado. Algo no está bien.")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
@@ -944,6 +941,20 @@ size = Vector2(1.8, 1.8)
 
 [node name="Interactables" type="Node3D" parent="."]
 
+[node name="SignRod0" type="StaticBody3D" parent="Props"]
+position = Vector3(-0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
+[node name="SignRod1" type="StaticBody3D" parent="Props"]
+position = Vector3(0.9, 3.28, 0.15)
+script = ExtResource("2_kit_block")
+size = Vector3(0.03, 0.2, 0.03)
+surface = ExtResource("8_metal")
+solid = false
+
 [node name="DoorToWaitingRoom" type="Node3D" parent="Interactables"]
 position = Vector3(3, 0, 4.95)
 script = ExtResource("41_door")
@@ -963,9 +974,11 @@ position = Vector3(-2.8, 0.49, 4.62)
 script = ExtResource("42_note")
 document = ExtResource("43_platform_not")
 reach = 1.4
+prompt = "LEER PAPEL"
 
-[node name="Paper" parent="Interactables/Note" instance=ExtResource("44_paper")]
+[node name="Paper" parent="Interactables/Note" instance=ExtResource("44_doc_crumpled")]
 rotation = Vector3(0, 0.5, 0)
+scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(-6.2, 0.9, 3)
@@ -983,31 +996,34 @@ target_spawn = "from_north_platform"
 lock_id = "station_shortcut_1"
 one_way = true
 one_way_origin = false
-locked_text = "El portón al andén sur. Está trancado con una barra por el otro lado."
+locked_text = "El portón al andén sur. Trancado por el otro lado.\nAlguien no quería que nada entrara desde allá."
 metal_door = true
 
-[node name="ZoneArturo" type="Area3D" parent="."]
-position = Vector3(-3, 1, 3)
-script = ExtResource("47_flag_zone")
-sets_flag = "zone:arturo_platform"
-
-[node name="Zone" type="CollisionShape3D" parent="ZoneArturo"]
-shape = SubResource("BoxShape3D_8")
+[node name="EdgeLook" type="Node3D" parent="Interactables"]
+position = Vector3(-1.4, 0, -0.75)
+script = ExtResource("47_examine_spot")
+reach = 1.0
+lines = PackedStringArray("La baranda. Abajo, la vía y un túnel sin luz.", "Leo: Por ahí saltaron los otros. Huelo su miedo.", "Isabella: «Yo, por la rampa. Si me tuerzo un pie, no corro.»")
 
 [node name="Arturo" type="Node3D" parent="Interactables"]
-position = Vector3(3, 0.05, 4.9)
-script = ExtResource("48_fleeing_surv")
+script = ExtResource("48_encounter_di")
+id = "arturo"
 kind = "office_worker"
-points = PackedVector3Array(3, 0.05, 4.9, 2.6, 0.05, 2.6, 1, 0.05, 1, -6.3, 0.05, 1, -6.5, 0.05, 0.5)
-lines = PackedStringArray("¡Sal de aquí, niña! ¡Vienen por la vía, son un montón!")
-trigger_flag = "zone:arturo_platform"
-once_flag = "seen:arturo_runs"
-entry_sfx = "door"
-exit_sfx = "door_metal"
-after_sfx = "hurt"
-after_pitch = 1.8
-after_lines = PackedStringArray("Leo: No lo sigas, Isabella. Ese grito ya no era de él.")
+entry_path = PackedVector3Array(3.2, 0.05, 4.9, 3, 0.05, 4.2, 2.2, 0.05, 3.4, 0.5, 0.05, 3.2, -2.3, 0.05, 3.1)
+isabella_mark = Vector3(-4.2, 0.05, 3.1)
+lines = PackedStringArray("Arturo: ¿Hija?", "Arturo: No… Perdone. Con esta luz, se parecen.", "Arturo: Estudia en Buin. Ningún tren la trajo de vuelta.", "Arturo: Voy a pie. Usted también busca a alguien, ¿no?", "Isabella: «…A mi hermana.»")
+seconds = PackedFloat32Array(0.8, 1.6, 1.8, 1.8, 0.9)
+door_pos = Vector3(3, 1, 5.2)
+actor_cues = PackedStringArray("step_forward;raise_hand_open@0;look=player", "head_shake;look_down", "height_mark@0;look=player", "point=-7,1.2,-3.3@1;look=player", "nod;adjust_tie")
+isabella_cues = PackedStringArray("step_back", "", "", "look=actor", "look_down")
+arrive_cue = "look_down"
+trigger_flag = "intro:res://levels/station/platform.tscn"
+forbid_flag = "found:pistol"
+skip_if_flag = "seen:arturo_runs"
+once_flag = "met:arturo"
 briefcase = true
+reel = "arturo"
+delay = 1.2
 cloth_names = PackedStringArray("Suit")
 cloth_colors = PackedColorArray(0.4, 0.4, 0.43, 1)
 
@@ -1021,8 +1037,8 @@ rotation = Vector3(0, -1.5708, 0)
 position = Vector3(3, 0.05, 4.35)
 
 [node name="from_south_platform" type="Marker3D" parent="Spawns"]
-position = Vector3(-5, 0.05, 2)
-rotation = Vector3(0, -1.5708, 0)
+position = Vector3(6, 0.05, 2.6)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="from_service_corridor" type="Marker3D" parent="Spawns"]
 position = Vector3(-5.5, 0.05, 0.5)
@@ -1031,13 +1047,13 @@ rotation = Vector3(0, 0, 0)
 [node name="LeoWaitingRoom" type="Marker3D" parent="."]
 position = Vector3(3, 0, 4.2)
 script = ExtResource("49_leo_hint")
-lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora... Alguien disparó en la estación. Busquemos de dónde salieron esas balas.", "Leo: Entra a la sala de espera; allí empezamos a buscar de dónde salieron las balas.")
+lines = PackedStringArray("Leo: Isabella, aquí afuera no. Adentro hay luz.", "Leo: Huele a pólvora. Aquí disparó alguien, y no hace tanto.", "Leo: Entra a la sala de espera. Ahí hay luz.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoGateKey" type="Marker3D" parent="."]
 position = Vector3(5.9, 0, 2.6)
 script = ExtResource("49_leo_hint")
-lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se traba del otro lado.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas. Este portón se abre desde allá.")
+lines = PackedStringArray("Leo: El portón del andén sur. Está trancado del otro lado.", "Leo: Ese portón se abre desde el andén sur. No desde aquí.", "Leo: Al andén sur se llega por la bodega o por la sala de máquinas.")
 show_if_flag = "found:pistol"
 hide_if_flag = "one_way_open:station_shortcut_1"
 
@@ -1074,7 +1090,7 @@ position = Vector3(-4.5833, 1.5, 0.4375)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
-shape = SubResource("BoxShape3D_7")
+shape = SubResource("BoxShape3D_6")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam1"]
 position = Vector3(-1.1167, 1.3, 3.6125)
@@ -1088,7 +1104,7 @@ position = Vector3(0, 1.5, 0.4375)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
-shape = SubResource("BoxShape3D_8")
+shape = SubResource("BoxShape3D_7")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam2"]
 position = Vector3(4.3, 0.3, 3.6125)
@@ -1102,7 +1118,7 @@ position = Vector3(4.5833, 1.5, 0.2)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
-shape = SubResource("BoxShape3D_9")
+shape = SubResource("BoxShape3D_8")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam3"]
 position = Vector3(-0.2833, 1.3, 3.85)
@@ -1116,7 +1132,7 @@ position = Vector3(-4.5833, 1.5, 3.8125)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
-shape = SubResource("BoxShape3D_10")
+shape = SubResource("BoxShape3D_9")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam4"]
 position = Vector3(0.8833, 1.7, -4.7625)
@@ -1130,7 +1146,7 @@ position = Vector3(0, 1.5, 3.8125)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam5"]
-shape = SubResource("BoxShape3D_11")
+shape = SubResource("BoxShape3D_10")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam5"]
 position = Vector3(5.3, 1.3, -0.7625)
@@ -1144,7 +1160,7 @@ position = Vector3(4.5833, 1.5, 3.8125)
 script = ExtResource("29_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam6"]
-shape = SubResource("BoxShape3D_12")
+shape = SubResource("BoxShape3D_11")
 
 [node name="Camera" type="Camera3D" parent="Cameras/Cam6"]
 position = Vector3(-1.2833, 1.7, -4.7625)
@@ -1172,20 +1188,8 @@ rotation = Vector3(0, -0.87, 0)
 data = ExtResource("51_infected")
 requires_flag = "found:pistol"
 
-[node name="Supply0Body" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.5, 0.15, 1.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.5, 0.3, 0.3)
-surface = ExtResource("52_seat_fabric")
-solid = false
-rotation = Vector3(0, 1.16, 0)
-
-[node name="Supply0Strap" type="StaticBody3D" parent="Interactables"]
-position = Vector3(-2.5, 0.32, 1.4)
-script = ExtResource("2_kit_block")
-size = Vector3(0.25, 0.04, 0.06)
-surface = ExtResource("8_metal")
-solid = false
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("52_bag_bolso")]
+position = Vector3(-2.5, 0, 1.4)
 rotation = Vector3(0, 1.16, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]

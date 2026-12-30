@@ -9,6 +9,7 @@ display_name = "Rosa"
 health = 150
 walk_speed = 1.5
 turn_speed = 2.8
+turn_deg_per_s = 120.0
 notice_range = 16.0
 attack_range = 2.0
 attack_damage = 30

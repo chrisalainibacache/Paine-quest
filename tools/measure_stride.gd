@@ -34,6 +34,10 @@ func _run() -> void:
         root.add_child(runner)
         model = runner.get("_model") as Node3D
         player = runner.get("_anim") as AnimationPlayer
+        # La biblioteca de fleeing_survivor solo trae Sprint: se reemplaza por la de los clips pedidos (Walk, Jog_Fwd, Idle…).
+        var look := load("res://levels/kit/civilian_look.gd")
+        player.remove_animation_library(&"z")
+        player.add_animation_library(&"z", look.library_for(model, look.find_skeleton(model), PackedStringArray(args.slice(1))))
         prefix = "z/"
     else:
         model = (load(source) as PackedScene).instantiate() as Node3D

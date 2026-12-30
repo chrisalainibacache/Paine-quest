@@ -108,7 +108,13 @@ func is_room_pending(room_id: String) -> bool:
                 break
     if not pending:
         for container: SearchContainer in instance.find_children("*", "SearchContainer", true, false):
-            if container.puzzle != null and not PuzzleState.is_container_searched(container.puzzle.id):
+            if container.has_contents():
+                pending = true
+                break
+    if not pending:
+        # Un moribundo que todavía no entrega lo suyo (la escopeta de Fuentes, las balas de don Lucho).
+        for survivor: Node in instance.find_children("Survivor", "Interactable", true, false):
+            if not String(survivor.get("gives_item")).is_empty() and not GameState.has_flag("dying_gave:" + String(survivor.get("survivor_id"))):
                 pending = true
                 break
 

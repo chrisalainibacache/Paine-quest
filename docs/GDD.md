@@ -46,7 +46,7 @@ Te espero en Alameda.» El juego empieza con esa intro (se muestra una vez, al l
 | Tarde | Aviso oficial: «un tren de evacuación pasará esta noche». | Aviso de la estación |
 | 23:00 | Rosa escribe abajo: el tren no vendrá, cerraron la línea en Buin. | Aviso (2ª página) |
 | 23:40 | **Llega Isabella** con Leo. Capítulo 1. | Intro del andén norte |
-| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios. Final en suspenso: la radio de Jorge, «No bajen en Buin». | Intro de la vía norte, finales |
+| Medianoche → amanecer | Capítulo 2 por la vía hasta la casa de cambios y el vagón reventado. Termina en negro: CONTINUARÁ. | Intro de la vía norte, finales |
 
 Geografía (Línea Sur, de sur a norte): Hospital – **Paine** – Linderos – Buin – … – Alameda.
 Santiago queda al **norte**; todo el viaje es hacia el norte por la vía.
@@ -64,19 +64,27 @@ Isabella llega a la estación vacía buscando un tren a Santiago. La estación e
 Leo da señales y maúlla; la instrucción explícita se reserva para AYUDA. El capítulo termina cuando Isabella baja a la vía desde el andén sur.
 
 ### Capítulo 2 — Las vías
-Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre la reja del paso bajo nivel. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel de regreso está cerrado por escombros: no hay vuelta atrás. Las vías nunca terminan en una pared.
+Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tren de las 6:30 al fondo. Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, en el vagón), que abre el candado del galpón de carga. Sin puzles; el fuego es escenografía. La vía se divide en un desvío: el ramal termina en un tope de vía donde el último vagón quedó descarrilado. El túnel por donde llegaron se vino abajo apenas salieron: la boca queda libre y el derrumbe llena el tubo un metro adentro, hasta la bóveda (así se entiende por dónde pasaron y por qué no hay vuelta atrás). La primera vez que se entra, antes de la intro, retumba el derrumbe: golpe grave, polvo que sale por la boca y vibración del teléfono (sin mover la cámara, para no desfasar el fondo prerenderizado); la intro abre con «Detrás, el túnel se vino abajo.». Las vías nunca terminan en una pared.
 
 **Escalada en tres tiempos**
-- *Señal:* intro con el último mensaje de Paz; video de Skull; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
-- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, la pasarela: se ve a Skull a lo lejos y hay 3 infectados sobre ella.
+- *Señal:* intro con el último mensaje de Paz; junto a la entrada, Hernán y su señora («Contesta»); en la caseta, un café con el teniente Salinas («Café»); Skull cae en el tren; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
+- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, el galpón: Salinas la borra de su lista y el vagón lo parte contra el tope («La lista» y «El tope»); recién ahí Skull puede entrar. En la pasarela, Paz le escribe «No mires» y Skull está al fondo.
 - *Estallido 2:* paso bajo nivel en apagón: algo enorme camina sobre el techo; al cruzar la mitad aparecen 2 infectados más a la espalda.
-- *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.»); su radio portátil, sobre la cama, se enciende sola en el final: **«No bajen en Buin.»** El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
+- *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.») (su radio salió de la sala). Afuera hay un vagón cerrado, reventado desde adentro: la lista tachada, su nombre al final y una mano hundida en el fierro que calza con la suya («El vagón»). Skull entra, no la ve, y se lleva arrastrando a un miliciano vivo; el teléfono suena y la pantalla queda negra. El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
 
 ### Moribundos que hablan, gente que huye y la milicia (S5, diciembre)
 - **No hay «carabineros»: es la milicia** (parche MILICIA). Nombres internos (`corpse_carabinero`, `carabinero_notebook`) se mantienen; el texto visible dice milicia / miliciano.
-- **Moribundos que hablan** (`start_state = "dying"`, `actors/enemies/dying_survivor.gd`): un infectado en estado DYING es una persona viva, herida, que respira, tose y no recibe daño. Isabella lo interroga (ENTRAR), él habla, entrega su ítem una sola vez y muere; tras una cuenta regresiva (o la bandera de estallido, solo si ya habló) **se levanta infectado** (`turn()`, estado RISING). Si se recarga la sala tras hablar, queda tendido. Son tres: **cabo Fuentes** (bodega, sentado contra la pared, entrega la escopeta y la bandera `found:shotgun`), **sargento Rojas** (vagón, sentado en el asiento, Mauser) y **don Lucho** (cuarto de drenaje, tendido, 15 balas de 9 mm; no es sala segura).
-- **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y **la muchacha** (`convoy_side`; tras ella sube un infectado rápido). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí.
+- **Moribundos que hablan** (`start_state = "dying"`, `actors/enemies/dying_survivor.gd`): un infectado en estado DYING es una persona viva, herida, que respira, tose y no recibe daño. Isabella lo interroga (ENTRAR), él habla, entrega su ítem una sola vez y muere; tras una cuenta regresiva (o la bandera de estallido, solo si ya habló) **se levanta infectado** (`turn()`, estado RISING). Si se recarga la sala tras hablar, queda tendido. Son tres: **cabo Fuentes** (bodega, sentado contra la pared, entrega la escopeta y la bandera `found:shotgun`), **sargento Rojas** (vagón, sentado en el asiento, Mauser) y **don Lucho** (cuarto de drenaje, sentado contra la pared, 15 balas de 9 mm; no es sala segura).
+- **Gente viva que huye** (`levels/kit/fleeing_survivor.gd`, `k.runner`): al pisar una zona (`flag_zone`) un sobreviviente aparece y cruza la sala corriendo mientras grita (`Dialogue.shout`, subtítulo que no pausa ni quita el control). No es enemigo ni tiene colisión; una vez cruzada la sala no vuelve. **Arturo** (andén; su grito final es de infectado y su cadáver aparece boca abajo en `track_north`), **Hernán** (pasillo de servicio; su escena final y el teléfono en `derailed_train`) y un **ferroviario anónimo** en overol naranja (`convoy_side`; tras él sube un infectado rápido). Arturo, Hernán y la muchacha ya no corren: tienen escena de encuentro (más abajo). Pueden cruzar salas seguras, pero nunca se salvan vivos ahí.
 - Regla: nunca infectados en salas seguras; los moribundos y corredores no cuentan como tales.
+
+### Voz y tono de los capítulos 1 y 2 (decisiones de Chris, diciembre)
+- Guion de referencia: `docs/GUION_MEJORADO.md` (biblia de voz, reemplazos y su sección «DECISIONES DE CHRIS», que manda). Tono: tenso, triste y cansado.
+- **Sin humor negro.** Isabella puede soltar un chiste nervioso corto, nunca burlándose de muertos. Groserías moderadas en español de Chile («mierda», «chucha», «puta»; «conchetumadre» solo en un pico de terror): jamás insultos a grupos, sexuales ni en Leo. Se declaran en el cuestionario de clasificación de Play.
+- **Isabella habla más** (unas 25 líneas en dos capítulos, cortas). **Paz** usa estilo chat solo en su último mensaje («te quiero hermanita»).
+- **La muchacha es la hija de Arturo** (sale de la lista del tren sanitario del cap. 3). Mientras no exista la escena de la casa de cambios, el corredor del costado del convoy es un **ferroviario anónimo** que avisa del rápido.
+- **Caja de diálogo:** cada hablante sale con su nombre y su color (`Dialogue.SPEAKERS`): Isabella arena cálido, Raúl ocre, Fuentes y Rojas verde militar apagado, Jorge celeste frío, Lucho gris cálido, Arturo/Hernán/muchacha crema; Leo, Paz y Rosa como antes. Solo cambia el color del nombre (Leo, Paz y Rosa siguen tiñendo también el texto).
+- Límites: cada línea de diálogo ≤ 70 caracteres (con prefijo) y cada nota ≤ 4 frases; `tests/systems_test.gd` revisa el largo y que no aparezca «carabinero».
 
 ### Leo: guía y la última aventura (decisión de Chris)
 Leo es la gata de Isabella. **Este juego es su última aventura**: todo lo que hace Leo se
@@ -91,7 +99,7 @@ escribe con ese cariño.
 - **Aspecto y movimiento (S8, pedido de Chris: «que se vea más real»):** modelo en metros reales (antes
   armadura ×100 y nodo ×0,1; en el teléfono las patas no se movían), pelaje gris plomo liso (sin rayas, decisión de Chris) procedural con
   pecho y patas blancos (`shaders/leo_fur*.gdshader`) y 4 capas de pelo corto, ojos con iris verde y pupila
-  vertical que se dilata con poca luz o alerta, 3 bigotes por lado. Animaciones propias horneadas con
+  vertical que se dilata con poca luz o alerta, 3 bigotes finos y cortos por lado, que de lejos se desvanecen. Animaciones propias horneadas con
   `tools/bake_leo_animations.gd` (`leo_animations.res`): caminar, trotar, galopar (patas traseras juntas,
   espalda que se estira), sentarse, echarse (tras 25 s quieta), bufido (lomo arqueado, cola erizada) y
   acicalarse (sentada, cada 9–16 s). Velocidades de marcha 0,6 / 1,3 / 3,2 m/s = velocidad natural de cada
@@ -276,12 +284,14 @@ La primera entrega técnica añade una conexión de prueba LAN, no el modo coope
 - **Objetos arrojadizos (Claude):** algunos infectados traen un objeto en la mano derecha y lo **lanzan a media distancia (3–8 m)** con arco (gesto de lanzar: brazo atrás y adelante; el objeto sale a 0,5 s). Pálido: 2 **botellas** (6 de daño; se rompen en esquirlas de vidrio con sonido); obrero: 1 **ladrillo** (10 de daño; golpe sordo y polvo). Si Isabella se mueve, el tiro puede fallar y romperse contra el suelo o la pared; un disparo al infectado interrumpe el lanzamiento. De cerca prefieren atacar. Datos en `data/enemies/*.tres` (`throw_kind`, `throw_ammo`, `throw_damage`, `throw_cooldown`, rangos). Código: `actors/enemies/infected_thrower.gd` (decide y suelta), `thrown_object.gd` (vuelo, daño, efectos); sonidos sintetizados con `tools/audio/build_throwables.py`; revisión de arte: `tools/capture_throw.gd`.
 - **Heridas sin círculo y soldado rehecho (Claude, 2026-11-26):** las heridas de bala ahora son *decals* proyectados sobre el cuerpo (ya no un disco plano que sobresalía; máx. 6 por infectado). El soldado infectado se rehizo: uniforme de camuflaje boscoso mate, casco de combate sin ala (antes un "sombrero" verde), chaleco con bolsillos y cinturón (`actors/enemies/infected_soldier_kit.gd`, textura `tools/ui/build_camo.py`); en modo Retro usa el modelo vestido y teñido de oliva.
 - **Infectados que aguantan el daño (S4b, diciembre):** tras un derribo o al hacerse el muerto, el infectado queda tirado 0,6–1,4 s con espasmos y se levanta a cámara lenta (≈3,4 s); un disparo en los primeros 2/3 lo vuelve a botar. Las heridas de bala (hasta 8 por infectado) ahora se ven en el teléfono (shader en `material_overlay`; los Decal no se dibujan en Compatibility) y cada impacto lanza un chorro de sangre (pool de 4 emisores por sala, más grande en la cabeza). Con la mitad de la vida o menos queda «herido» (clip −20 %, cojera, trompicón); un tiro en la pierna lo hace cojear y lo frena 0,5 s; un tiro en la cabeza que no mata lo echa atrás y lo deja tambaleando 0,8 s. Código: `infected_rise.gd`, `infected_wounds.gd`, `infected_hurt.gd`, `blood_burst.gd`.
+- **Movimientos de verdad (Chris, 2026-12-25, tras jugar el dev-46: «se levantan como si levitaran», «corren como si fueran Usain Bolt», «movimientos torpes»):** levantarse, caer de espaldas y cuatro formas de andar son capturas de personas (CMU). Se sienta, apoya las manos, junta los pies y se para; el que muere en el suelo se queda en el suelo. El rápido va a 1,9 m/s (antes 3,2). Los heridos cojean. Entre una postura y otra hay un paso suave (`infected_melt.gd`). El moribundo del asiento del coche se para hacia el pasillo. Fuente: `criatura/fuente/infectados/` y `tools/bake_infected_mocap.gd`.
+- **Más movimiento (Chris, 2026-12-21: «Vinish y luego Mixamo»):** se suman el zarpazo (`Zombie_Attack`) y el golpe recibido (`Zombie_Hit`) que traían los modelos vinish sin usar. El ataque se sortea entre mordida y zarpazo con la misma duración (daño y enfriamiento iguales); un tiro al cuerpo alterna `Hit_Chest` y `Zombie_Hit`, y la escopeta también puede usarlo. Cabeza y empujón no cambian. No se suben polígonos: los vinish ya pesan 15–18 mil triángulos. Se quitó el modelo Brute (Chris: «parece un calamar, elimínalo»): el infectado pesado usa el de polera y jeans (Pixelhouse) al 112 % y Hernán, vivo y muerto, el Prisoner con overol gris-verde. Siguiente: animaciones de Mixamo (gatear, levantarse, más muertes), sin subir los archivos crudos a un repositorio público.
 - **En manos de ChatGPT (P14):** ruido de las armas, estado ALERT, alerta en grupo y tope de 3 agresores simultáneos.
 - **Pendiente (Claude):** más variedad de modelos y ropa, más tipos de proyectil (latas, tubos), sonido distinto por tipo, que se vean mejor en la oscuridad, gatear sin piernas. **Nota de producción:** la violencia fuerte tiene implicaciones de clasificación por edades en las tiendas (ver `docs/store/`).
 
 ### Pantalla de título (decisión de Chris, noviembre)
 Fondo: **bosque con niebla y la vía del tren al atardecer, con dos figuras caminando hacia el sol** (imagen aportada por Chris, `assets/ui/title_bg.jpg`; respaldo
-renderizado con `tools/prerender/render_title.gd`). Título «PAINE» en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
+renderizado con `tools/prerender/render_title.gd`). Título «PAINE QUEST» (el mismo nombre y la misma letra del tráiler, con una raya roja debajo; muestra del 29-12-2026) en **Josefin Sans** fina y espaciada; botones con borde fino y el principal (NUEVA PARTIDA) con
 **acento dorado**. Todo alineado a la **izquierda** y un acercamiento muy lento (22 s) del fondo.
 
 ### Capítulo 4 — La Maestranza (diseño aprobado por Chris; APROBADO D, 2026-11-21)
@@ -370,6 +380,23 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 - Al entrar Isabella en una `CameraZone`, esa cámara pasa a ser la actual (corte seco).
 - Opcional por zona: cámara que **sigue** a Isabella solo sobre un riel (pasillos largos).
 - La cámara nunca la controla el jugador. FOV 50–60, a 3–6 m de Isabella.
+- **Cámara estable (pedido de Chris, 21-12: "la cámara cambia mucho"):** el planificador elegía cada cámara por separado y en
+  los capítulos 1 y 2 había 30 cortes de 75 que daban vuelta la imagen (contraplano). Las salas en `STABLE_ROOMS` de
+  `tools/plan_cameras.gd` usan otra regla: todas sus cámaras miran hacia el mismo lado (±35°), van a 3,7 m o más con picado
+  de 25° a 62° y la sala se reparte en pocas zonas; un recodo que no se ve desde ahí usa una dirección de reserva a 90° como
+  máximo, nunca un contraplano; si ni así cabe (el extremo de un pasillo con el muro detrás), hasta 90°. Prueba: Tren
+  descarrilado (5 cámaras: 4 al oeste y la de la puerta al sur; Isabella se pierde en 4,6 % de los puntos, antes 1,9 %) y
+  Galpón de carga (7 cámaras al oeste y noroeste, piso y pasarelas; 4,4 %, antes 2,6 %). El Paso bajo nivel NO admite este
+  modo: es un túnel de 3 m con techo a 2,8 m y el tramo del fondo solo se ve mirando al revés.
+- **Parches de rincón (22-12):** en una sala estable, donde el reparto pierde a Isabella (un rincón sin salida con el muro detrás)
+  el planificador pone una zona chica con más prioridad y su cámara, a 90° o menos de la dirección de la sala y entre parches,
+  casi desde arriba si hace falta; se queda solo si deja menos puntos malos. Galpón de carga: 2,1 % (antes del modo estable
+  2,6 %). Tren descarrilado: su tramo este sin salida solo se ve mirando al este; Chris aceptó (22-12) ese contraplano solo
+  ahí (`STABLE_REVERSE_PATCH_ROOMS`): 1,1 % (antes 1,9 %).
+- **Trenes de Tren descarrilado:** las cajas de choque quedan invisibles y lo que se ve son los trenes del kit
+  (`levels/kit/props`, grupo «Trains»). Los fondos se renderizaron con ellos porque los modelos CC0 de
+  `fetch_trains.py` y Poly Haven no se pudieron bajar; con esos modelos en `render_src/`, `derailed_train_scene.py` vuelve
+  a usarlos solo (oculta el grupo «Trains»).
 
 ## 4. Controles (táctil)
 
@@ -383,6 +410,14 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
   mano y dice qué hace: RECOGER, LEER, ABRIR, USAR, EXAMINAR.
 - **MOCHILA**: arriba a la derecha. Pausa el juego.
 - Sin salto, sin cuerpo a cuerpo.
+- **Movimiento estilo RE3 (pedido de Chris, 2026-12-22, rama `feature/isabella-movimiento-re3`):** stick hacia
+  atrás (más de 135° del cuerpo), quieta o caminando = **giro rápido de 180°** en 0,22 s sin avanzar; trotando
+  frena y gira como antes. Quieta espera con los brazos abajo, con o sin arma: la pose armada (`Pistol_Idle`) se quitó el 2026-12-26 porque parecía que apuntaba siempre (Chris).
+  Apuntando, el arma y la cara **van al blanco**, a la altura en que esté (`weapon_hold.gd`), también con el culatazo.
+  **Precaución:** encorvada, brazo izquierdo al costado. **Peligro:** más encorvada, brazo al estómago y **cojera
+  de la pierna derecha** al caminar o trotar (`player_posture.gd`, sin clips nuevos). Un golpe alto (corredor,
+  pesado, embestida, objeto lanzado) usa `Hit_Head`; al recibir un golpe gira hacia el atacante rápido, no en un
+  cuadro. Sin esquiva ni control tanque (Chris eligió este paquete).
 
 ## 5. Armas (solo armas de fuego)
 
@@ -391,7 +426,7 @@ No se explica el motivo de la partida ni se convierte el momento en una escena d
 |---|---|---|---|
 | 1 Estación | Pistola 9 mm | Mesón de la boletería | Ninguno |
 | 1 Estación | Escopeta (+8 cartuchos) | Mesa de Raúl en la bodega, junto al miliciano moribundo (cabo Fuentes) | Ninguno |
-| 1 Estación | Metralleta (fusil de asalto, +45) | Casillero «H. SOTO» del pasillo de servicio | Candado 0712 (pistas: papel de Rosa, libro de la boletería, reloj de la sala de espera) |
+| 1 Estación | Metralleta (fusil de asalto, +30) | Atravesada en la puerta de la bodega, al fondo del pasillo de servicio: la entrega «SACAR FUSIL», que es paso obligatorio (2026-12-26: ni en el casillero ni en la banca la encontró) | Tener la pistola. El casillero «H. SOTO», al lado, guarda +60 balas: candado 0712 (papel de Rosa, libro de la boletería, reloj de la sala de espera) |
 | 2 Las vías | Mauser C96 (+20 de 9 mm) | Portaequipaje del vagón, junto al sargento Rojas, moribundo | Ninguno |
 | 3 Buin | Rifle de francotirador (+30) | Armero abierto del control militar, junto a un soldado muerto | Ninguno |
 | 4 Maestranza | Lanzagranadas (+6 granadas) | Taller, junto a un soldado muerto | Ninguno |
@@ -421,7 +456,7 @@ Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobr
 | --- | --- |
 | Salud | Bien / Precaución / Peligro (electrocardiograma en la mochila, cojea en Peligro). |
 | Curación | Comida, se come desde la mochila: sushi (+30) y handroll (+70). |
-| Mochila | 16 casillas. Las balas se apilan (60 por casilla); armas y comida ocupan casillas. Las llaves van en una lista separada sin límite y no consumen casillas. La munición de reserva es la que hay en la mochila. |
+| Mochila | 16 casillas. Cada tipo de munición (9 mm, fusil, cartuchos, granadas, cohetes), el sushi y el handroll ocupan una sola casilla cada uno, sin tope (pedidos de Chris, 23-12-2026); al abrir una partida anterior, lo repetido se junta solo. Las armas ocupan una casilla cada una. En los capítulos 1 y 2 se usan a lo más 9 casillas (4 armas, 3 municiones, 2 comidas). Las llaves van en una lista separada sin límite y no consumen casillas. La munición de reserva es la que hay en la mochila. |
 | Examinar | Cualquier ítem se ve en 3D y se gira con el dedo. |
 | Baúl | Inventario compartido de 24 casillas disponible junto a las máquinas de escribir; se puede guardar y retirar desde la cuadrícula de la mochila. |\n| Descartar | Confirmación y cantidades 1, 10 o todo. No se descartan llaves ni la única arma equipada. Si la mochila está llena al recoger, se ofrece elegir qué dejar. |\n| Guardado | Máquina de escribir (una ranura, sin cintas de tinta). Mochila, llaves y baúl persisten. Al morir, REINTENTAR vuelve a la última partida guardada. |
 | Documentos | Notas legibles (papel en pantalla) que cuentan qué pasó en Paine; quedan en NOTAS. |
@@ -447,15 +482,15 @@ Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobr
 Regla: **cada sala cabe en 1–3 cámaras** y está cerrada por todos lados.
 
 ### Capítulo 1 — Estación de Paine (completo)
-Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y un casillero opcional (código 0712, solo munición). Sin baúl. Hay dos máquinas de escribir (sala de espera y andén sur).
+Isabella empieza **sin arma**. Un solo objeto de paso (la llave del candado) y un casillero opcional (código 0712: el fusil y sus balas). Sin baúl. Hay dos máquinas de escribir (sala de espera y andén sur).
 
 | # | Sala (`levels/station/`) | Qué pasa |
 | --- | --- | --- |
 | 1 | Andén norte (`platform`) | Inicio tranquilo, nota en la banca. Al volver con la pistola llegan infectados de la vía. |
 | 2 | Sala de espera (`waiting_room`) | **Sala segura** (máquina de escribir). Aviso de la estación, reloj parado a las 7:12. Con la pistola: «algo pesado camina en el techo». Bolso con munición. |
-| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola** y **metralleta** de Rosa sobre el escritorio, balas, libro de la boletería, caja fuerte (0712). |
+| 3 | Boletería (`ticket_office`) | Sala segura. **Pistola** de don Héctor sobre el escritorio, balas, libro de la boletería, caja fuerte abierta con el papel de Rosa. |
 | 4 | Oficina del jefe (`oficina_jefe`) | Mapa en el estante. **Raúl tras la puerta «BAÑO PERSONAL»** (primera voz humana: mordido, no abre; dice dónde está la llave). |
-| 5 | Pasillo de servicio (`service_corridor`) | Barra caída; la puerta a la bodega está trancada y se oye arrastrar los pies. Casillero de Héctor (código 0712, opcional). |
+| 5 | Pasillo de servicio (`service_corridor`) | Barra caída; la puerta a la bodega está trancada y se oye arrastrar los pies. Casillero de Héctor (código 0712, opcional): **fusil de asalto** y 75 balas. |
 | 6 | Baños (`banos`) | Espejo con el mensaje de Rosa («ME FUI A BUIN POR LA VÍA»). |
 | 7 | Sala de máquinas (`sala_maquinas`) | Munición; une oficina, pasillo y andén sur. |
 | 8 | Cabina de señales (`cabina_senales`) | Caja de herramientas con balas; desde aquí se ve la linterna de Rosa en la vía. |
@@ -475,14 +510,14 @@ subirlo a 5 vuelve a ofrecer el resto).
 **Cambio de guion (diciembre, revisión de Opus):** el guion ya no es solo papeles. Hay una voz humana viva (Raúl), dos milicianos con nombre (cabo Fuentes y sargento Rojas), mensajes de Paz que cambian el objetivo, Skull visto desde la pasarela y Jorge golpeando tras una puerta. Texto final en `docs/REVISION_CAP1_2_OPUS.md` §3. Cada capítulo tiene tres tiempos: señal, amenaza, estallido, y después una sala segura. Se quitaron todos los baúles de la versión publicada (el código queda sin usarse).
 
 ### Capítulo 2 — Las vías (completo)
-Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre la reja del paso bajo nivel). Sin puzles; el fuego es escenografía.
+Se llega con CONTINUAR al terminar el capítulo 1 (punto de control). Un solo objeto de paso: la **llave del maquinista** (estuche del conductor, abre el candado del galpón de carga). La reja del paso bajo nivel solo se abre desde abajo: el recorrido es galpón, pasarela, drenaje y paso. Sin puzles; el fuego es escenografía.
 
 | # | Sala (`levels/tracks/`) | Qué pasa |
 | --- | --- | --- |
 | 1 | Vía norte (`track_north`) | Intro con el último mensaje de Paz. Video de Skull, primer infectado rápido. El túnel de regreso está cerrado por escombros y una reja caída. |
 | 2 | Tren descarrilado (`derailed_train`) | Locomotora volcada, vagón fuera de la vía, mapa de la zona en una maleta, rieles sueltos junto al coche. |
 | 3 | Interior del vagón (`wagon_interior`) | El **sargento Rojas** (cadáver sentado), **Mauser** en el portaequipaje, estuche con la llave. **Estallido 1:** al sacar la llave suben 3 infectados por el extremo este; un bolso deja balas. |
-| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Reja del paso bajo nivel (llave del maquinista); atajo al galpón. |
+| 4 | Costado del convoy (`convoy_side`) | Infectados entre los vagones. Puerta del galpón con candado (llave del maquinista). La reja del paso bajo nivel se tranca por dentro: se abre desde abajo y queda como atajo. |
 | 5 | Galpón de carga (`galpon_carga`) | Estiba con munición; sube a la pasarela. |
 | 6 | Pasarela del convoy (`pasarela_convoy`) | Sobre el patio: se ve a Skull a lo lejos. **3 infectados sobre la pasarela.** Atajo de regreso al patio. |
 | 7 | Cuarto de drenaje (`cuarto_drenaje`) | Pasillo del atajo; la escotilla baja al paso bajo nivel (una sola vía). |
@@ -614,8 +649,8 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 
 - **Proveedor actual:** `Ads` usa la interfaz `AdProvider`; `DebugAdProvider` muestra un anuncio simulado de tres segundos con botón SALTAR. No hay SDK publicitario real integrado en esta fase.
 - **Reglas antiabuso:** enfriamiento de 300 segundos entre anuncios, máximo 3 anuncios por capítulo y al menos 60 segundos de juego entre recompensas. No se muestran anuncios durante combate, diálogos ni cinemáticas.
-- **Recompensas:** munición cuando la reserva está vacía o bajo el 25 % del cargador; un Sushi (curación de 30 puntos) cuando Isabella está en Peligro y no lleva curativos; CONTINUAR desde el último guardado seguro con 50 % de salud, una vez por muerte.
-- **Cantidades configurables:** 12 balas de 9 mm, 6 cartuchos de escopeta, 12 de rifle, 2 granadas y 1 cohete. El recurso `data/ads_config.tres` concentra cantidades, límites y el recurso de curación.
+- **Recompensas:** un Sushi (curación de 30 puntos) cuando Isabella está en Peligro y no lleva curativos; CONTINUAR desde el último guardado seguro con 50 % de salud, una vez por muerte. (2026-12-25) El juego se guarda solo al entrar a cada sala, con 60 de vida como mínimo si vuelve de una muerte; CONTINUAR, en la muerte y en el título, vuelve a esa entrada. La máquina de escribir sigue guardando aparte. (2026-12-29) Ningún anuncio da munición: que falten balas es parte del miedo.
+- **Configuración:** el recurso `data/ads_config.tres` concentra los límites y el recurso de curación.
 - **Quitar anuncios:** `Ads.removed` se guarda en `user://ajustes.cfg`; si está activo, las recompensas se entregan sin mostrar anuncios.
 - **Privacidad:** la URL pública de la política sigue pendiente de confirmación. No se debe activar un SDK ni recopilar datos publicitarios hasta definir proveedor y política.
 
@@ -633,7 +668,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 
 5. **Skull jugable como jefe (prototipo, Claude):** `data/enemies/skull.tres` (120 de vida) + `actors/enemies/infected_skull_kit.gd` (≈2,5 m, brazos largos, garras, cráneo, púas) + `skull_charge.gd`: **embestida** (rugido de 0,9 s, carrera de 1,1 s a 6,5 m/s; se esquiva apartándose); si choca con una pared o un vagón **queda aturdido 3 s y recibe doble daño**; si alcanza a Isabella pega 45. Falta la arena (P18 deja los vagones y coberturas del patio) y el aspecto final. Revisión: `tools/capture_infected_closeup.gd … skull`.
 
-6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). **Se prueba desde el título con el botón «JEFE · PRUEBA»** (partida aparte con armas; no toca el guardado).
+6. **Encuentro con jefe como componente (Claude):** `levels/kit/boss_encounter.gd` (aparece el jefe al acercarse Isabella, barra de vida sin nombre, bandera al caer; reutilizable en el patio de maniobras del capítulo 4 y la sala final). Arena de prueba `levels/test/skull_arena.tscn` (`tools/level_gen/skull_arena.py`: vagones como cobertura; las embestidas contra un vagón aturden). El botón «JEFE · PRUEBA» del título se quitó el 29-12-2026 (Chris: «Jefe prueba sácalo»); la arena queda solo para `tests/enemies_test.gd`.
 
 7. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 4 no lineal (Claude, 2026-11-29):** `docs/zonas/cap4_maestranza.md`. Hub = patio de herramientas; sellos azul (guardia/oficina: llave → archivador → código 0427 → validar el parte), rojo (enfermería/vestuario/pasillo: llave del control → palancas ventilación→rejas→cierre; Tomás da el orden) y verde (taller/cuarto/fosa: fusibles A y B, manivela+eje, luz, panel con desvío y bloqueo). Dos sellos (`unlocked:maestranza_dos_sellos`, contador en `GameState`) abren el puesto sanitario; tres, el portón del patio de maniobras. Motor: `required_flag` opcional en `Lever` y `FuseBox`; `flag_light.gd` (luces que se encienden con la energía); `applause_scene.gd` (la mujer de chaqueta verde aplaude; sin rostro). Ítems propios `maestranza_*`. La salida del capítulo exige `unlocked:maestranza_jefe` y `talked:paz`.
    *(Reemplazado por la decisión 10.)* **Revisión de puzles (2026-12-02):** el código 0427 sale de una suma (el tren salió de Buin a las 4:10 + trayecto de 17 min de la pizarra de la garita), sin reloj. La llave administrativa abre el archivador de la oficina y los dos gabinetes de la garita (sin sello). Se eliminan las llaves del taller y del panel de la fosa (el panel solo exige la energía del taller); el casillero 07 lleva cinta amarilla; el orden de las palancas del cierre sale del diagrama y el del desvío, del diario de Jorge (jueves 13:35). El puesto sanitario es sala segura real: máquina de escribir + baúl.
@@ -643,7 +678,7 @@ muestra una imagen renderizada con calidad de película (como RE3) y los persona
 9. *(Puzzles reemplazados por la decisión 10.)* **Capítulo 5 implementado (Claude, 2026-11-30):** `docs/zonas/cap5_centro_nos.md` y `cap5_centro_nos_textos.md`. Hub = atrio; tres alas (Investigación, Atención, Contención) con su llave de paso; un solo panel exige las tres (`unlocked:nos_tres_llaves`) y abre el preaislamiento y la sala de aislamiento. Jefe final Rosa-Skull en tres fases (`final_boss.gd`), con respiro de Leo, decisión de cortar el gas y ventaja de Paz si se ayudó a Tomás. El juego termina con la pantalla de fin del capítulo 5.
 
 10. **Puzzles: diseño mínimo (pedido de Chris, 2026-12-08).** «Solo deja una llave que hay que encontrar y unas pistas para sacar la metralleta de un locker y la escopeta en una mesa al lado de un muerto.» El capítulo 1 es la plantilla de todos:
-   - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → reja del paso bajo nivel; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
+   - **Una llave por capítulo**, con un portón claro y una pista legible: cap. 1 llave del portón (cajón de la mesa de Raúl, bodega) → reja de la rampa; cap. 2 llave del maquinista (estuche del vagón) → puerta del galpón de carga; cap. 3 llave del galpón (tractor de la bodega agrícola) → galpón de la viña; cap. 4 llave del portón de maniobras (tablero de la garita) → patio del jefe; cap. 5 llave del preaislamiento (armario de módulos del control de contención) → preaislamiento.
    - **Un solo candado con clave en todo el juego:** el casillero de don Héctor («H. SOTO», pasillo de servicio) con la metralleta. Clave 0712 = la hora en que volvieron los pasajeros (papel de Rosa sobre la caja fuerte + libro de la boletería + reloj detenido de la sala de espera).
    - **Arma por hallazgo, sin puzle:** la escopeta en la mesa de Raúl del cabo Fuentes moribundo (cap. 1); en los capítulos siguientes, cada arma nueva junto a un muerto (ver §5).
    - **Fuera:** códigos 2100/0427/1708/16008, la caja fuerte con clave, fusibles (estación y taller), válvulas del fuego, palancas del canal y del vagón, batería de la radio, sellos azul/rojo/verde, suero de Tomás, llaves de oficina/rejilla/armero/frío/celda/archivo y las tres llaves de paso. Sus premios quedaron sueltos en los mismos muebles (ver `docs/ECONOMIA.md`). El resto de las puertas están abiertas (los atajos de un solo lado siguen igual).
@@ -677,7 +712,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 
 ## Ajustes tras la prueba en el teléfono (2026-12-09)
 - **Muerte:** el reintento vuelve al último punto de *esta* partida (inicio o máquina de escribir), nunca a un guardado viejo de otra partida (antes «Nueva partida» no borraba el guardado y morir te mandaba al capítulo 2). «VER ANUNCIO: SEGUIR AQUÍ» deja a Isabella en la misma sala, por su entrada, con vida llena y el mismo inventario.
-- **Dificultad:** la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código. El casillero de don Héctor guarda solo munición. Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
+- **Dificultad:** ~~la metralleta (con 30 balas de rifle) está junto a la pistola en la boletería, sin código~~ (cambiado el 2026-12-22: vuelve al casillero de don Héctor, ver «Sustos con sonido y fusil al casillero»). Cada capítulo (2, 4 y 5) deja 20 balas de rifle cerca de la entrada.
 - **Letreros:** se quitaron los carteles blancos con el destino sobre los dinteles de las puertas (`door_frame` ignora `sign`). Los carteles de pared del escenario se mantienen. Las flechas de puertas siguen apagadas por defecto.
 - **Objetos del suelo:** ya no brillan todo el rato; destellan ~0,5 s cada 4,5 s (`Pickup.FLASH_PERIOD`).
 
@@ -702,7 +737,7 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - Desmembrar a un infectado reparte las partes en cuadros distintos y ya no busca huesos por nombre vértice a vértice (congelaba el celular).
 
 ## Infectados «realistas» y puerta del coche (ronda siguiente)
-- Modo Moderno: civil, pálido, obrero, pesado y soldado usan los modelos de vinish.dev (Nurse, Office Worker, Woman, Prisoner, Brute, Soldier; CC BY 4.0, en CREDITS.md). El pack «caricatura» se borró: policía, quemado, rápido y bombero también usan estos modelos.
+- Modo Moderno: civil, pálido, obrero, pesado y soldado usan los modelos de vinish.dev (Nurse, Office Worker, Woman, Prisoner, Soldier; CC BY 4.0, en CREDITS.md; el Brute se quitó el 2026-12-21). El pack «caricatura» se borró: policía, quemado, rápido y bombero también usan estos modelos.
 - El desmembramiento funciona con modelos de varias superficies (piel, ropa, ojos…).
 - Tren descarrilado: la puerta del coche de pasajeros ya está donde el modelo tiene su puerta (extremo oeste, junto al túnel); antes el botón de entrar estaba en un punto sin puerta a la vista.
 - Combate más ágil: un golpe ya no cancela la recarga ni el apuntado (solo frena a Isabella 0,3 s si no está en combate; antes 0,55 s y bloqueaba apuntar, disparar y recargar, así que acorralada no podía defenderse). Recarga más corta (pistola 1,1 s, mauser 1,5 s, rifle 1,8 s, escopeta 1,9 s), giro al apuntar más rápido (16), el blanco se busca en cuanto se apunta, bajar el arma corta la pose de disparo y las transiciones de animación son más cortas.
@@ -729,6 +764,212 @@ Decisión de Chris: el modo cooperativo con Ignacia queda **fuera de la primera 
 - **Cinemáticas (todas):** `systems/cinematic_guard.gd` (`CinematicGuard.begin/end`, lo llama `SceneLoader` en la apertura y en cada cinemática de sala): Isabella no recibe daño (`Player.cinematic_immune`) ni se controla, y los nodos del grupo `enemies` quedan en `PROCESS_MODE_DISABLED` (no avanzan ni golpean). Al terminar vuelven con su modo anterior. Prueba en `systems_test.gd` (infectado pegado a Isabella, 3 s sin perder vida).
 - **Skull (cinemática de la vía norte):** pasos pesados (`creature_step_far`, 3 variantes, cada uno más fuerte), respiración grave (`creature_breath`, 3), rugido (`creature_roar_far`) y chillido distorsionado (`creature_scream_far`), sincronizados con el tiempo de `levels/kit/cinematic.gd`.
 - **Pasos por piso:** `actors/player/footsteps.gd` (Isabella -9 dB; infectados no pesados -17 dB). Detecta el contacto del pie con los huesos `foot` del esqueleto, lanza un rayo hacia abajo y lee el metadato **`surface`** del StaticBody del piso: `concrete`, `tiles`, `wood`, `gravel`, `metal`, `dirt` (sin metadato = concreto). Suena `step_<piso>_1..4` con tono al azar ±5 %. `tools/level_gen/roomkit.py` escribe `metadata/surface` en cada bloque según su material (concrete_floor/paving_floor/asphalt→concrete, tiles_wall→tiles, planks/wood→wood, gravel→gravel, metal/rust/iron_green→metal, dirt→dirt); salas se regeneran con su `.py`, nunca a mano.
-- **Impactos de bala:** sobre infectados, `hit_1..4` (golpe sordo y húmedo). Si el disparo no tiene blanco, `Footsteps.shot_impact` lanza un rayo al frente y suena `impact_wall_1..3`, `impact_wood_1..3` o `impact_metal_1..3` según `surface`.
+- **Impactos de bala:** sobre infectados suenan capas de carne sintetizadas (`tools/audio/build_impacts.py`): `hit_<clase>_1..5` al cuerpo y `head_<clase>_1..5` a la cabeza (suma el chasquido de hueso). La clase sale del arma (`WeaponData.impact`): `pistol` (seca y corta), `light` (subfusil/fusil, rápida y ligera) y `heavy` (escopeta y explosivos, grave y pesada). Tono ±8 %, volumen ±1,5 dB (`Sfx.play_varied`) y nunca la misma muestra dos veces seguidas. Si el disparo no tiene blanco, `Footsteps.shot_impact` lanza un rayo al frente y suena `impact_wall_1..3`, `impact_wood_1..3` o `impact_metal_1..3` según `surface`.
+- **Culatazo (2026-12-15, pedido de Chris: «el culatazo no se refleja en el personaje»):** `actors/player/recoil_kick.gd` (SkeletonModifier3D hijo del esqueleto de Isabella) empuja hacia atrás y arriba cadera, columna, pecho, cuello, cabeza, hombros y brazos en cada bala, con resorte amortiguado (pico rápido y retorno suave). Valores por arma en `data/weapons/*.tres` (`recoil`, `recoil_time`, `recoil_step`): pistola 0,8 / 0,18 s; Mauser 1,1 / 0,22 s; fusil 0,55 / 0,15 s (las ráfagas suman con tope 1,6×); escopeta 2,2 / 0,34 s con paso de 5 cm; francotirador 1,7 / 0,28 s; lanzagranadas 1,5 / 0,28 s; bazuca 2,4 / 0,34 s. Sin efecto en cinemáticas ni al morir. No añade sacudida de cámara, luz ni pausa de impacto (eso es G4).
 - **Isabella:** `hurt_1..4` más suaves; `isabella_death_1..2` al morir. **Pistola:** `shot_1..4` (crujido seco + cuerpo grave). Fusil y escopeta sin cambios.
 - **Fuentes (todas CC0, OpenGameArt; detalle en CREDITS.md):** `tools/audio/build_foley.py` (mono, 22,05 kHz, Vorbis; ~0,4 MB en total). Hay que aprobarlos por oído en el teléfono.
+
+## Notas y documentos con papel propio (2026-12-15, queja de Chris: «las notas tienen el mismo diseño»)
+- Cada documento (`data/documents/*.tres`) declara su **tipo de papel** (`style`): hoja lisa, libreta de espiral, agenda, cuaderno cuadriculado,
+  libro o manual, carta con membrete, formulario a máquina (y escrito a mano), papel arrugado, boleto (frente y reverso), nota adhesiva,
+  mensaje de celular y libro de registro con columnas. Cada uno trae su fondo dibujado por código, su color de papel, bordes, sombra, ángulo leve y su letra
+  (manuscrita según quien escribe, de imprenta en libros, de máquina en boletos y formularios). Catálogo: `ui/reader/document_styles.gd`.
+- **Regla de escritura:** la fecha y la hora NO encabezan una nota por obligación; solo llevan hora el boleto, la agenda, los libros de registro y
+  lo que sea un parte oficial. Un apunte apurado no lleva fecha. Los textos suenan a persona: tachones `[s]..[/s]`, abreviaturas, frases cortadas, letra que se
+  achica al apurarse, garabatos entre corchetes y alguna postdata. Nunca cambian los hechos, las llaves ni las pistas.
+- Cada documento relevante es **un objeto distinto en la sala** (agenda en el estante del jefe, libreta del cabo, boleto en la vía, nota adhesiva de Rosa, libro de
+  turnos y manual en la cabina de señales...), con su texto de botón (LEER LIBRO, LEER AGENDA...).
+- Rendimiento: la letra se precarga una vez; abrir un documento solo asigna recursos que ya existen. Texto largo con scroll táctil.
+- Se regenera con `tools/level_gen/data_documents.py` (caps. 1 a 3; presentación en `doc_presentation.py`), `data_maestranza.py` y `data_nos.py`; los objetos 3D con `doc_props.py`.
+
+## Escenas de encuentro con franjas (2026-12-15, EN0–EN2)
+- Las conversaciones con gente viva (Arturo, la muchacha) son **escenas con franjas negras** (12 % arriba y abajo, 0,25 s): el subtítulo va dentro de la franja inferior, sin tapar caras. El juego **no se pausa**; controles, HUD y stick quedan bloqueados y todo se restaura al terminar o abortar.
+- **No se pueden saltar** (decisión de Chris): el texto avanza por tiempo. Solo se aborta por seguridad (cambio de sala, muerte, carga).
+- Isabella camina sola a su marca (0,85 m/s) y la persona entra (~1 m/s) y sale por una puerta **fuera de cámara**: solo se oye abrir y cerrar. La cámara fija de la sala no cambia.
+- No empieza con un infectado vivo en la sala. La marca de «ya visto» se pone al **empezar la salida** y se guarda en la partida.
+- **La muchacha** (hija de Arturo, casa de cambios): al llegar del paso bajo nivel entra por la puerta de la vía (fuera de cámara, solo suena), habla 5 líneas con mochila y sigue a Paine. **Corregido el 23-12-2026:** viene de Buin, así que sale por el paso bajo nivel, el camino por el que llegó Isabella (la reja del patio se abre desde abajo); en la escena viva de respaldo todavía se va por donde vino, porque la puerta del paso está a la vista y una persona no la puede abrir en cámara. Una sola vez (`met:muchacha`). El ferroviario del convoy es otra persona (modelo preso, overol naranja) para no repetir su cara. En la escena nueva del 23-12 sí se ve: se va por el paso bajo nivel, hacia Paine.
+- **Video generado por IA como FMV (16-12-2026, primer caso):** la escena de la muchacha en la casa de cambios se muestra como un video de 10 s hecho en Nano Banana (`assets/video/muchacha_descubrimiento.ogv`), entre las franjas de cine, sin poder saltarse y con el audio del video en silencio (suenan el ambiente y los sonidos del juego); reemplaza a la escena viva, que queda de respaldo (interruptor `EncounterDirector.video_enabled`; si el archivo falla corre la viva). **Es una prueba:** depende de cómo corra la decodificación Theora en el teléfono (hay versión baja 640×360, `LOW_RES`) y de que Chris apruebe el resultado; si funciona se podría repetir con Arturo y Hernán. Detalle en `docs/PLAN_ENCUENTROS.md` («Video muchacha»).
+- **Reabierto (16-12, tras dev-16):** Chris dice que estas escenas «no son funcionales» y que los tres vivos se ven muy raros; pide una escena tipo Dario Rosso de RE3 (cortes, primeros planos, presencia). Se reabre «sin plano extra de cámara». Análisis y propuesta (subtítulos legibles, cortes entre las cámaras ya pintadas, «descubrir» a la persona en vez de hacerla entrar, modelos humanos nuevos, primeros planos con placa desenfocada) en `docs/ANALISIS_ESCENAS_CINE.md`; encargo P24 en `docs/CHATGPT_P24_ESCENAS_CINE_PROMPT.md`. **Decisiones de Chris (16-12-2026):** (1) se reabre «sin plano extra»: cortes secos entre las cámaras ya pintadas de la sala; (2) la persona **ya está en la sala** al llegar Isabella (se la «descubre», como Dario Rosso; la muchacha agachada); (3) **tocar la pantalla pasa a la línea siguiente** (solo tras 1,0 s de línea, nunca salta la escena); (4) modelos humanos nuevos sobre base Quaternius CC0 (los arma Claude); (5) Arturo no aparece apenas empieza el juego (queda de pie, empieza tras 6 s de juego libre y con la cámara del andén); (6) ChatGPT programa **solo T2 y T3**, Claude hace T4 (primeros planos) y los modelos, las imágenes las genera Chris en Nano Banana. Todo en `docs/CHATGPT_P24_ESCENAS_CINE_PROMPT.md` y `docs/NANOBANANA_PERSONAJES_PROMPTS.md`; capturas de hoy en `docs/capturas_escenas/`.
+- **Video de Arturo en el andén (20-12-2026):** segunda escena como FMV (`assets/video/arturo_anden.ogv`, 10 s): mismas condiciones de disparo que la escena viva (una vez, `met:arturo`), sin saltar, audio del video en silencio (suenan noche, pasos sobre adoquín y puerta lejana), con la escena viva de respaldo e interruptor `video_enabled`. Detalle en `docs/PLAN_ENCUENTROS.md` («Video Arturo»).
+
+## Cada sala dice qué es (2026-12-22, pedido de Chris: «no veo televisiones o nada con respecto a que corresponde a cada sala»)
+- **Regla:** cada sala lleva a la vista, en al menos una de sus cámaras, objetos que solo tendrían sentido en ella. Los muebles de relleno (escritorio, estante, archivador, cajón de madera al azar)
+  no cuentan. `detail.dress(..., furniture=False)` deja el zócalo y las luces y la sala pone sus muebles a mano; así nada tapa una pista ni queda atravesado.
+- **Primeras tres (rama de prueba):**
+  - *Sala de espera:* televisor encendido con el aviso del tren de evacuación, pizarra de salidas (todo suspendido y el tren especial atrasado), fila de asientos y equipaje abandonado.
+    El reloj de las 7:12 queda despejado y con el balazo dibujado que ya contaba su texto. Fuera el estante que lo tapaba, la ventana nocturna encima de la boletería y los cajones de madera.
+  - *Boletería:* puesto de venta con silla, computador, impresora de boletos y teléfono; computador en el escritorio del guardia; archivadores, calendario y avisos. Ventanillas, estantes y caja fuerte van pegados a su muro.
+  - *Cabina de señales:* tablero con el diagrama de la vía y lámparas de vía ocupada, palancas sobre un bastidor que llega al piso, silla mirando a la consola, teléfono y radio sobre ella,
+    computador de partes, banco de trabajo con la caja de herramientas encima y la ventana a la vía que el texto ya mencionaba.
+- **Televisor:** el mueble va en el fondo prerenderizado y la imagen (`tv_screen.tscn`, `shaders/tv_screen.gdshader`) dentro de `Interactables`, para que parpadee en vivo sin costo de luces ni script.
+- **Piezas nuevas** en `tools/level_gen/office_props.py`, hechas por código (sin modelos de terceros).
+
+## Sustos con sonido y fusil al casillero (2026-12-22, pedido de Chris)
+- **Los sustos se oyen, no se narran.** `levels/kit/sound_cues.gd` reproduce una secuencia de sonidos con lugar y tiempo; la usan los `StoryBeat` (hijo `Sounds`) o la intro de la sala (`with_intro`). Sala de espera: cinco pasos pesados cruzan el techo, paran encima de Isabella y recién ahí hablan. Paso bajo nivel: siete pasos más graves van de la entrada a la salida mientras se lee la intro. Bodega: la puerta revienta. Vagón: manotazos en cuatro ventanas y un vidrio que se quiebra.
+- **Las emboscadas no pausan el juego.** `StoryBeat.shout_only` dice las líneas como gritos (`Dialogue.shout`), sin cuadro y sin quitar el control. Regla: un susto en plena acción nunca abre un cuadro de diálogo.
+- **Silencio antes del golpe:** `AudioDirector.hush(segundos)` corta la música mientras está abierto el mensaje «Encontré…» y durante la secuencia; después vuelve de a poco.
+- **Los infectados oyen los disparos** (pendiente desde el 2026-11-24): `actors/enemies/infected_hearing.gd` y `noise_range` en cada arma: pistola 9 m, Mauser 10, fusil 12, escopeta 14, rifle con mira 16, lanzagranadas 18, bazuca 20. Reaccionan a destiempo (más tarde los más lejanos), solo en el mismo piso; los que se hacen los muertos oyen a la mitad de esa distancia.
+- **El fusil de asalto vuelve al casillero H. SOTO** (código 0712) con 75 balas: el total del capítulo no cambia (30 que estaban en la boletería + 45). Chris lo confirmó sabiendo que el comienzo queda más difícil. El libro de la boletería, el papel de Rosa y la pista de Leo dicen dónde está.
+- **Isabella cambia de aspecto** (decisión de Chris, 2026-12-22, tarde; reemplaza el «Déjala como está» de la mañana): cara 1 de pelo largo suelto, pelo rojizo, chaqueta de mezclilla, polerón mostaza, jeans, zapatillas y mochila chica. Ficha: `docs/ISABELLA.md`. Hay que rehacer los videos de Arturo y de la muchacha. En el juego desde el 23-12-2026 («Une las tres»); los dos videos siguen con la anterior hasta que entren sus escenas nuevas.
+- Pruebas: `tests/scares_test.gd`.
+
+## Escenas en vivo con personas descargadas: el teniente Salinas (2026-12-22, pedido de Chris: «movimientos reales, no inventarlos»)
+- **Estado: en el juego** (24-12-2026), en `levels/tracks/galpon_carga.tscn`. La sala de prueba y su botón del título ya no existen.
+- **«La lista» (23,6 s):** el teniente cuenta gente apoyado en el tope de la vía y arranca la hoja con el nombre de Isabella. **«El tope» (26,5 s, once planos):** se suelta el vagón, lo aprieta contra el tope y lo parte por la cintura, a la vista. Él no se da cuenta; Isabella sí: grita, retrocede, se tapa la boca, no puede mirar y le miente. Se tiene que entender sin leer (pedido de Chris: «la muerte no se entiende»). Entre las dos, TOMAR LA HOJA (o esperar 8 s).
+- **Cuerpo y movimiento:** Microsoft Rocketbox (MIT), captura de movimiento real; encima se calculan mirada, ojos, boca según el texto y manos apoyadas. Isabella usa su modelo nuevo (`docs/ISABELLA.md`), que mueve la boca y la cara.
+- **Reglas:** 18 a 27 s; cámaras propias; franjas y subtítulos de siempre; no se salta, un toque tras 1 s pasa a la línea siguiente; solo milicia; todo se restaura al terminar o cortar. Motor en `levels/kit/live/`, tubería en `tools/cinematics/README.md`.
+- Pruebas: `tests/live_scene_test.gd`.
+
+## Escenas en vivo del capítulo 1 (2026-12-23, Chris aprobó las fotos fijas: «Graba las escenas»)
+- **Estado: grabadas en su sala de verdad, en rama aparte. Todavía no parten solas al jugar:** falta el visto bueno de los videos y conectarlas (abajo).
+- **«¿Quién está contigo?» (boletería, 27 s):** no hay señal, entra Paz, pregunta por un vagón cerrado y oye respirar a alguien. La manilla baja sola y hay dos pies bajo la puerta de JEFATURA.
+- **«Cumplí» (bodega, 30 s):** el cabo Fuentes la frena («No me toque»), muestra la mordida, deja el recado para su teniente, entrega la escopeta y deja de respirar. Ella se queda un momento agachada antes de pararse.
+- **«Las manos» (andén sur, 31,4 s):** un infectado se le viene por detrás y lo bota un disparo ajeno; Salinas la encandila y pregunta por los suyos. Con `talked:fuentes` ella le dice dónde quedaron el cabo y el sargento; sin esa bandera, que hay uno mordido en la bodega. Él calla un segundo, le pide el nombre, lo anota en el 211 y se separan: él por la vía, ella por la reja.
+- **Regla del teléfono (Chris):** si hay que leer la pantalla, primera persona y de frente; visto desde afuera, mano cerrada y teléfono al oído.
+- **Cómo están hechas:** `tools/cinematics/escenas/<id>.py` escribe planos, actuación, objetos, luces, textos y sonidos en `data/live/<id>/`; las corre `levels/kit/live/live_reel.gd` con su elenco propio y al final la sala queda como estaba. Las manos con más forma solo se usan en primeros planos.
+- **Falta para conectarlas:** boletería después de tomar la pistola (reemplaza StoryPaz1) y el botón de aguantar la respiración; bodega al HABLAR con Fuentes, con el cuerpo nuevo también cuando se levanta; andén sur después de StoryPaz2, que cambia a «NO vengas a Alameda» y «Ya voy caminando, tonta», y el infectado caído queda tendido.
+- **Dedos (Chris, 2026-12-23: «doblados hacia atrás»):** la media falange de Isabella recibía mal el movimiento. Corregido en las cinco escenas; `tests/finger_bend_test.gd` falla si una articulación se dobla más que una mano real.
+- Pruebas: `tests/reel_scene_test.gd`.
+
+## Encuentros rehechos con la Isabella definitiva (2026-12-23, Chris: «Haz las tres cosas»)
+- **Estado: en rama aparte, sin conectar.** Mismo lugar y banderas (`met:arturo`, `met:muchacha`, `met:hernan`).
+- **Don Arturo (andén norte, 18,4 s)** y **la muchacha (casa de cambios, 24,4 s; 20 s si no se vio el cuerpo):** aprobadas para grabar. Al conectarlas reemplazan `arturo_anden.ogv` y `muchacha_descubrimiento.ogv`, y hay que ajustar `tests/encounters_test.gd`.
+- **La muchacha se va por el paso bajo nivel**, por donde entró Isabella: viene de Buin y va a Paine. Con `seen:arturo_dead` Isabella recuerda el cuerpo, calla y al quedar sola dice «Va a pasar al lado de él. No supe decírselo.»; solo con `met:arturo` le cuenta que su papá la anda buscando por la vía; sin nada, que no ha visto a nadie así.
+- **Hernán (oficina del jefe, 25,8 s):** antes salía de espaldas; ahora se le ve la cara y muestra la foto de su señora de abrigo rojo. En fotos fijas; grabarla espera el sí de Chris. Al conectarla, su cadáver del tren descarrilado tiene que usar este mismo cuerpo.
+
+## Primer encuentro con Skull, tren descarrilado (2026-12-23, Chris: «Sí, ármala así»)
+- **Estado: grabada, sin conectar.** `skull_tren`, 19,4 s (2026-12-25: sin el plano final en que ella giraba lento; dos líneas de lo que piensa); sigue el video que mandó Chris (2026-12-23: caída con peso, polvo, grito de frente con los brazos abiertos).
+- **Qué pasa:** Skull anda arriba del coche volcado rayando la lata con el gancho; Isabella levanta la vista; él le cae al frente, se agacha con el golpe, se endereza despacio entre el polvo, abre los brazos y ruge sin avanzar. Siempre lento (0,6 m/s): «no da miedo, es como si llegara volando». Archivo previsto: `skull_tren.ogv`, bandera `cinematic:skull_tren`.
+- **Parte** al recoger el fierro en (-3,4; 2,0), de vuelta de la caseta, para que no quede pegada a «Contesta». **Termina** en la puerta del vagón (2026-12-25), con Isabella en (-3,4; 1) mirando al oeste y Skull de pie en (4,8; 1): los dos entre los rieles, que van enterrados y solo asoman 4 cm. Correr y trabar la puerta lo hace el jugador.
+- En el túnel sigue apareciendo solo la sombra: aquí se le ve entero por primera vez. Nadie explica quién es.
+- **Trenes:** pintura remachada con óxido y fierro de bogie (`tools/make_train_textures.py`, a partir de las texturas CC0 del juego); cambia `train_blue`, `train_red` y suma `train_iron`. La forma y los recorridos no cambian.
+- **Capucha de Isabella:** `tools/isabella/capucha.py` quita del modelo las correas y el pelo que la atravesaban por atrás.
+- Skull actúa con sus propios movimientos (`levels/kit/live/live_beast.gd`), no se hornea como las personas.
+
+## «Contesta», tren descarrilado (2026-12-24)
+- **Estado: en ocho fotos fijas, sin grabar.** `contesta`, 20 s, siete planos. A las 00:20 Hernán escribió que la encontró helada y que le dejó su teléfono en el abrigo. Isabella lo llama para ubicarlos: «A ver si suena.» La luz late dentro del abrigo rojo; él está muerto a su lado, con la foto. Ella corta, la luz se apaga, y la mano de la señora se cierra sobre el bolsillo. El control vuelve mientras se levanta.
+- **Al conectarla:** los dos cuerpos pasan al rincón entre el túnel y la locomotora, ella en (-10,5; -0,24) y él en (-10,27; 0,34); se saca el celular botado; la infectada que se levanta tiene que usar este cuerpo (`assets/characters/senora`). Hoy la `Esposa` está en (-8,1; 3,9), dentro del volumen del coche: hay que revisar si se alcanza a ver.
+
+## Muñecas, caminatas y la muerte nueva de Salinas (2026-12-23, comentarios de Chris a los siete videos)
+- **Aprobadas, no se tocan:** «Cumplí» y don Arturo.
+- **Muñecas y codos «quebrados»:** todo el giro de la mano caía en la muñeca. Ahora se reparte con el antebrazo y el codo acompaña (`tools/cinematics/articulaciones.py`). `tests/joint_range_test.gd` mide muñeca, codo, hombro, pie, tronco y cabeza en cada cuadro, y falla con ángulos que una persona no hace o con saltos.
+- **Nadie gira con la cadera quieta ni aparece parado:** se dan pasos para darse vuelta (`girar`), se camina con un ciclo completo (`camina`) y la muchacha se levanta con una captura real.
+- **«El tope», idea de Chris:** una mano de vieja tira la palanca del freno, afuera del portón. No se le ve la cara, Isabella no la ve y nadie explica quién es. El tope es de acero, con dos postes y una viga a la cintura; Salinas intenta salirse y el corte va justo en la viga. **En catorce fotos fijas: no se graba sin el sí de Chris.**
+- **La herramienta avisa sola** (`Reel.revisar()` en `tools/cinematics/reel.py`): persona que aparece o desaparece en cámara, objeto en la mano a más de 2 cm de los dedos, cuerpos que se atraviesan.
+
+## Segunda revisión de las escenas (2026-12-23, Chris: «Decide tú los arreglos de lo que encuentres»)
+- **Textos según la partida:** en `escena.json` una línea puede traer `segun` (bandera → texto) y un plano o línea `si`/`no` (solo con, o sin, esa bandera). `banderas` dice con cuáles se graba el video. «La lista»: «Rojas habló con usted» solo con `talked:rojas`.
+- **Cuerpos y objetos:** el fusil de Salinas va terciado con correa (`tools/cinematics/correa.py`); Isabella guarda el teléfono antes de levantar las manos; al oído la pantalla va contra la mejilla y apagada; el infectado del andén sur es un obrero y cae con los brazos apoyados; las botas de Salinas se ven en «El tope»; la libreta es la misma en las dos escenas y tiene una persona por línea.
+- **Caras:** Isabella tiene gestos distintos para duda, miedo, pena, mentira y firmeza (`cast.her_face`); «La lista» y «El tope» conservan la cara que Chris aprobó (`her_face_salinas`). Fuentes tiene ojos café oscuro y cara de dolor. La muchacha se ve joven, de edad de estudiante.
+- **Largo:** hasta 32 s por escena.
+
+## Lógica de los capítulos 1 y 2 (2026-12-22, revisión pedida por Chris: «arregla todo»)
+- **Fin del capítulo 1:** la partida se guarda al llegar a la pantalla final, apuntando al capítulo 2. Cerrar el juego ahí ya no hace perder el capítulo.
+- **No se sale sin pistola:** la barra de la bodega solo se retira después de encontrar la pistola; Leo manda a la boletería. Vale también para partidas ya empezadas.
+- **Patio (cap. 2):** el candado de EFE pasó de la reja del paso a la puerta del galpón. La reja se tranca por dentro y se abre desde abajo. Orden único: vagón, llave, galpón, pasarela, drenaje, paso. Las partidas con la reja ya abierta quedan con ambas abiertas.
+- **Volver a una sala con infectados** (`actors/enemies/reentry_guard.gd`): nadie de pie espera a menos de 3 m de la puerta; pasa al punto de llegada más lejano. La primera visita no cambia.
+- **Los infectados conservan su estado al volver:** el muerto queda donde cayó y el herido sigue herido.
+- **Nada se pierde por mochila llena:** un moribundo espera a que haya espacio antes de hablar; un estuche entrega siempre la llave y guarda el resto. El mapa marca la sala pendiente mientras falte recibir el arma.
+- **Los textos respetan lo que Isabella vio:** Hernán, Arturo, Rojas y Raúl tienen una versión para quien no los conoció (`known_flag`, `known_item`). Paz 2 no llega sin Paz 1.
+- **Por qué hace falta la llave de la rampa:** otros saltaron a la vía; Isabella no, porque con un pie torcido no podría correr.
+- Prueba automática: `tests/logic_test.gd`.
+
+## Diálogos, gestos y cuerpos de los capítulos 1 y 2 (2026-12-23, segunda revisión: «qué cosas no tienen sentido, diálogos, personajes, actitudes, movimientos»)
+- **Isabella baja la pistola para conversar** (`Player.begin_talk()` / `end_talk()`): con un moribundo se agacha, salvo que esté en un asiento; en la puerta de Raúl queda de pie. Le mira la cara al herido (`actors/shared/face_look.gd`; el clip de agacharse mira al suelo). Al terminar recupera el arma.
+- **Nadie se congela al hablar:** el cuadro de diálogo pausa el juego, pero Isabella y el moribundo siguen respirando y él la mira. Muere a la vista: baja la cabeza mientras se leen las últimas líneas.
+- **Un moribundo vivo parece persona:** `civil=True` en `k.dying` le deja piel y ropa limpias hasta que se levanta. Don Lucho se sienta y se aprieta la pierna (`sit_leg`).
+- **Isabella le contesta a la muchacha según lo que sabe de don Arturo** (`line_variants` en `k.encounter`, primera bandera que calce): lo vio muerto (calla, y después lo piensa), habló con él o no lo conoció.
+- **`seen:arturo_dead`** se marca al mirar el cuerpo (`sets_flag` en `k.examine`); `also_requires` en `k.story_beat` pide una segunda bandera. Las líneas de sala esperan a que termine una escena en curso. Una escena que ya trae la línea final de la muchacha marca `beat:muchacha_gone`.
+- **Los cadáveres quedan enteros sobre el suelo** (`CORPSE_POSE.prone`): antes se daba vuelta la muerte de espaldas y la cabeza quedaba enterrada. El maletín de don Arturo es el mismo que lleva vivo.
+- **La sangre de la ropa son manchas, no lunares** (`TILED_CLOTH` en `infected_gore.gd`): los modelos de civil repiten su tela 20 veces por metro y la mancha salía cada 5 cm.
+- **Nadie nombra a quien no conoció**, y Paz pide siempre lo mismo: «No vengas a Alameda».
+- Prueba automática: `tests/people_test.gd`. También revisa que cada frase de `tests/bot/text_rules.gd` siga existiendo en el juego.
+
+## Reja de la rampa, salida del capítulo 1 (2026-12-22, pedido de Chris: «parece un pedazo de lata parado»)
+- La plancha lisa del andén sur es ahora un portón de fierro de dos hojas: pilares apernados al piso, barrotes con punta, argollas, bisagras, chapa «PROHIBIDO BAJAR A LA VÍA»,
+  cadena nueva y candado (los que ya contaba el texto). Antes desaparecía al usar la llave; ahora la cadena cae, suena y las hojas se abren hacia la vía mientras se lee el mensaje.
+- Es solo la imagen (`levels/kit/ramp_gate.gd`, pieza y mallas de `tools/level_gen/ramp_gate.py`): llave, textos, pregunta y paso siguen en `chapter_exit.gd`. Se dibuja en vivo dentro de
+  `Interactables`: los fondos prerenderizados del andén sur no cambian. Mallas propias, con las texturas CC0 del juego.
+
+## Objetos con sentido en los capítulos 1 y 2 (2026-12-23, pedido de Chris: «asientos azules chiquititos… que no tienen ningún sentido»)
+- La causa era el relleno: `METRO_ROOMS` ponía sillas de un paquete a menos de la mitad de su tamaño, `detail.dress` arrimaba muebles a un muro imaginario a 30 cm del real y varias salas
+  usaban piezas a escala 0,45. El mínimo de 40 objetos por sala empujaba a eso: se eliminó (`docs/ESTANDAR_DETALLE.md`, «Objetos con sentido»).
+- Cada sala lleva solo lo que es: **baños** con inodoros, lavamanos con su espejo, el espejo roto de Rosa y los zapatos del cubículo; **sala de máquinas** con tablero, canaleta y taller contra el
+  muro; **oficina** con un solo escritorio y la sangre de Raúl hasta el baño personal; **bodega** con sacos, el abrigo y la botella que nombra el texto (la mesa ya no tapa la puerta al andén);
+  **caseta de combustible** con el estanque y sus válvulas; **cuarto de drenaje** con canaleta, bomba y cañerías; **casa de cambios** con palancas de fierro y cama de campaña; **pasarela** con
+  ventanales al patio; **vagón** con el asiento del conductor y el estuche en el piso; **galpón** con carga y la planilla sobre un cajón; **andén sur** con carro de equipaje.
+- Los bolsos y mochilas con balas eran cajas azules: ahora tienen malla propia (`tools/level_gen/cloth_props.py`, con los sacos, el abrigo y la maleta del mapa del tren descarrilado). Se dibujan en vivo.
+- `tests/placement_test.gd` abre las 20 salas antes de cada APK y falla si algo flota, no mide lo real, está al revés, se mete en otra cosa, tapa una puerta o no va en esa sala.
+- Pendiente: el video de la muchacha en la casa de cambios muestra un sillón verde donde hay palancas; se corrige al rehacer esa cinemática.
+
+## Jugador automático (2026-12-23, pedido de Chris: «no puedo estar jugándolo cada rato»)
+- En cada versión la máquina juega sola los capítulos 1 y 2 completos, con los controles del teléfono y sin saberse el camino, de cuatro maneras: **completa** (lo recoge, lee y
+  conversa todo), **apurada** (directo a la salida, sin hablar con nadie y sin pistola mientras se pueda), **mochila** (siempre llena, y cerrando la app en cada sala nueva) y **porfiada**
+  (arranca y vuelve, muere una vez por capítulo y reintenta). Prueba: `tests/playthrough_test.gd`; piezas en `tests/bot/`.
+- Falla, y no sale el APK, si se queda pegada, si pierde avance, balas, llaves o notas, si un infectado la espera pegado a la puerta, o si un texto o una pista de Leo no calza con lo que
+  Isabella tiene, hizo o vio.
+- **Al escribir un texto que afirme algo sobre lo que Isabella tiene, hizo o vio, agrega su regla en `tests/bot/text_rules.gd`.** Sin regla, la máquina no sabe que el texto miente.
+- No mide si algo se ve bien, si asusta, ni la dificultad: pelea mal, y cuando le queda poca vida se la repone y lo cuenta.
+- **Rendijas trampa** (`tests/traps_test.gd`): un hueco de 0,56 m, el ancho justo de Isabella, la deja entrar y no salir. Pasaba entre los asientos del vagón; quedaron cerrados con una colisión
+  invisible. Todo hueco nuevo tiene que ser claramente más angosto o más ancho.
+- El botón AYUDA lee la primera pista activa que tenga explicación, aunque Leo esté mirando otra cosa.
+
+## La persecución de Skull, capítulo 2 (2026-12-23, diseño aprobado por Chris: «Estoy de acuerdo en todo» y «Sí, ármala así»)
+En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. Reglas:
+- **Primer encuentro (tren descarrilado), según el video de Chris (23-12).** Parte solo cuando ella vuelve de la caseta, camino al coche (o al tocar la puerta por segunda vez), con punto de
+  reintento (60 de vida como mínimo). Skull **cae de arriba con todo el peso**, levanta polvo y piedras, se endereza, abre los brazos y grita de frente. Cae **a su espalda**, al este,
+  y ella arranca hacia el vagón: nunca se cruzan. Los dos quedan donde los deja la cinemática (`ISABELLA_MARK` y `SKULL_MARK` en `tools/level_gen/derailed_train.py`). La cámara tiene el control 3,4 s. Si existe `assets/video/skull_tren.ogv` corre ese video en vez de la escena, sin tocar nada más
+  (`levels/kit/interact/stalker_train.gd`).
+- **Asedio del vagón** (`stalker_siege.gd`). Se la ve entrar, darse vuelta, cerrar la puerta y, con el botón, tomar el fierro apoyado al lado y calzarlo en los soportes: una sola hoja con bisagra y
+  un solo fierro de principio a fin (`wagon_door_scene.gd`), una sola cámara, y él afuera por la ventanilla. Hay 6 s para trabarla; si no, la hoja cede y el gancho pega un golpe si ella está cerca; no
+  entra. Trabada, la embiste mientras Rojas habla y se calla de golpe (al terminar la charla, al sacar la llave o a los 15 s). El fierro se saca desde adentro: nadie queda encerrado.
+- **Patio (costado del convoy).** Con la llave ya en la mano, un ferroviario llega corriendo por la reja del este y se cae; Skull **sale caminando** de lo oscuro de la misma reja, se planta, abre los brazos y grita, y se lo lleva
+  enganchado del pie. La cámara lo toma de frente y se le acerca; el control vuelve cuando grita.
+- **Persigue por** convoy, galpón, pasarela, drenaje y paso bajo nivel. **No entra** a la caseta, el vagón, la vía norte ni la casa de cambios.
+- **Entra por la misma puerta que ella**, entre 2,8 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
+- **No corre, salvo en la embestida** (Chris: «debe ser más lento y pausado»). Camina a 1,45 m/s, y a 2,5 cuando ella no lo ve y está lejos; la velocidad sale de la pisada, así no patina. Gira a 70° por segundo. Da miedo
+  porque no se cansa y entra detrás: ella trota a 3,8, así que lo que la mata es quedarse encerrada o parada.
+- **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
+- **La embestida** (convoy y galpón): abre los brazos y grita 2 s antes, y se tira a 3,5 m/s, derecho; si se estrella queda aturdido 2,8 s. Es lo que avisa la libreta de Jorge.
+- **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Para que nunca quede encerrada, después de pegarle (y al caer de rodillas) **retrocede**
+  de frente a ella hasta donde le deja libre el camino a una puerta (`stalker_way_out.gd`). `tests/pursuit_escape_test.gd` lo prueba partiendo arrinconada en las cinco salas.
+- **No muere.** Un escopetazo a menos de cinco metros, o varios tiros seguidos de pistola, lo dejan de rodillas 5,5 s. Al pararse no vuelve a caer durante 4 s.
+- **Pega** un tercio de la vida y la bota; en el suelo no le vuelve a pegar. Con 34 de vida o menos la agarra: la engancha del tobillo y se la lleva arrastrando, con una cámara baja propia. Cae hacia donde haya piso libre y Leo se aparta.
+- **Nunca la tapa en pantalla:** donde las cámaras están bajas (patio y paso bajo nivel), si se pega al lente la vista pasa al lado de Isabella y se lo ve venir por detrás (`stalker_lens.gd`). El stick va siempre con la cámara que se ve, también al terminar una escena (`player.gd` `_use_seen_camera`).
+- **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.
+- **Se entiende por dónde arrancar** (30-12, Chris: «skull te persigue no supe que hacer»). La primera vez en cada sala, Leo corre adelante por el camino, la espera
+  mirándola y grita por dónde es: al llegar o al volver el control, y mientras ella no avance (`levels/kit/way_out.gd`, `k.way_out(...)`). Las cámaras de la pasarela, del drenaje y del paso bajo nivel miran hacia la salida, que
+  se ve desde que se entra. Después de «El tope» ella recupera el control al pie de la escalera y él se demora siempre 16 s (`Pursuit.give_time`). En la pasarela, la puerta del medio (VOLVER AL TREN) tiene
+  el cerrojo pegado hasta conocer el drenaje, y nunca se abre con él detrás. Las puertas que devuelven dicen VOLVER. Lo mide `tests/way_out_test.gd`: una sala nueva con persecución se agrega ahí.
+- **Letreros:** todo nombre de un lugar (SALA DE ESPERA, BODEGA, ANDÉN 1…) va en una placa con marco y pernos (`levels/kit/wall_sign.gd`, `k.wall_sign(...)`),
+  nunca escrito en el muro. Cuelga de `Interactables` para dibujarse sobre la foto de la sala. Lo mide `tests/signs_test.gd`.
+- **Peso por cuadro:** con la foto de la sala, la pantalla completa se dibuja una sola vez: sin lienzo de fondo, sin ajuste de color y sin resplandor (el brillo elegido va
+  como exposición, `systems/prerendered_background.gd`). En el galpón, pasada la escena, queda una sola luz con sombra. MOCHILA → DIAG dice a cuántos cuadros por segundo
+  anda cada sala en ese teléfono. Lo que se agrega a una sala después de sacarle la foto va en `Interactables` o hay que rehacer la foto.
+- **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.
+- La libreta de Fuentes y la nota de Jorge calzan con él: camina lento y no se cansa, y cuando abre los brazos y grita hay que hacerse a un lado.
+- Números en `data/enemies/stalker.tres`; quién entra y cuándo, `systems/pursuit.gd`; cómo se mueve y pega, `actors/enemies/stalker/`; qué salas y con qué infectado, `k.stalker_room(...)`.
+- Pruebas: `tests/pursuit_test.gd` (reglas) y `tests/pursuit_escape_test.gd` (arrancar sin disparar desde puntos al azar). El jugador automático también le arranca (`tests/bot/bot_evade.gd`).
+
+## Escenas en vivo del capítulo 2 (2026-12-24, Chris: «Dale no más, tienes mi aprobación»)
+| Escena | Sala | Cuándo parte |
+|---|---|---|
+| Contesta | `derailed_train` | Al entrar, si conoció a Hernán en la oficina. Después su señora se levanta |
+| Café | `sala_locomotora` | Al acercarse a Salinas, que queda sentado y conversa (`live_person.gd`) |
+| Skull en el tren | `derailed_train` | Volviendo de la caseta hacia el vagón (`stalker_train.gd`); al terminar hay que correr |
+| Bórrese | `wagon_interior` | Al hablarle a Rojas; muere en la escena y se levanta |
+| La lista y El tope | `galpon_carga` | A 3 m de Salinas o al subir la escalera; entre las dos se toma la hoja (o sigue sola a los 8 s) |
+| No mires | `pasarela_convoy` | Al entrar, muerto Salinas |
+| El vagón | `vagon_reventado` | Al TOMAR LA LISTA. Termina en negro (`negro` en la escena) y pasa al fin del capítulo |
+
+- **Persecución:** durante una escena Skull no aparece (`Pursuit.hold`). En el galpón no entra mientras Salinas está vivo; con el vagón contra el tope se
+  recalcula por dónde camina (`Pursuit.room_changed_shape`).
+- **Galpón:** es la misma sala de la escena. Queda con el vagón cerrando el piso del este; las cámaras miran al este y se planifican así. Los infectados llegan con el choque.
+- **Cuerpos de las escenas como infectados:** `infected_rise.gd` les apoya los pies y la cadera en el piso.
+- **Salida de capítulo con escena** (`chapter_exit.gd`, `scene`): sin `question` no pregunta. Después del capítulo 2 van los créditos.
+- **Fin del capítulo 2 y créditos (2026-12-29, Chris: «Quiero ver cómo quedará»).** `ui/chapter_end/chapter_finale.gd`: tras el negro de El vagón, 1,2 s de
+  silencio; con el primer golpe de «A Lurking Evil» (la música del tráiler) sale FIN DEL CAPÍTULO 2, al compás siguiente CONTINUARÁ…, después tiempo, notas y
+  botones, y al tercer compás los créditos. `credits_roll.tscn`: suben solos 53 s a la derecha mientras al fondo pasan las salas vacías de vuelta hasta el andén,
+  y cierran con PAINE QUEST y «Gracias por jugar»; de ahí al título. SALTAR o «atrás» los corta. El texto es `credits_text.gd` (corto, con las atribuciones
+  obligatorias); la lista completa sigue siendo CREDITS.md, en CRÉDITOS del título. No se cuenta nada más de la historia. El fin del capítulo 1 no cambia.
+- La mano de vieja de «El tope», quién estuvo en el vagón y qué es Skull **no se explican**.

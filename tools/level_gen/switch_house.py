@@ -4,53 +4,79 @@ from roomkit import *
 import detail
 T = "res://levels/tracks/%s.tscn"
 # Casa de cambios: sala segura con máquina de escribir, la nota del
-# maquinista y la salida a la vía hacia Santiago (fin del capítulo 2).
+# maquinista y la salida al vagón cerrado de la vía (fin del capítulo 2: vagon_reventado.py).
 k = Kit("SwitchHouse", "Casa de cambios", ambience="switch_house")
 k.env((0.03, 0.03, 0.035), (0.4, 0.38, 0.35), 0.8, (0.06, 0.055, 0.05), 0.04)
 X0, X1, Z0, Z1, H = -3.0, 3.0, -2.5, 2.5, 2.8
 k.shell(X0, X1, Z0, Z1, H, floor="planks", wall="bricks_wall", ceiling="concrete_wall", wainscot="wood")
 k.door_frame("ToUnderpass", X0, 0.0, "z", width=1.0, wall_side=1, panel="planks")
 k.door_frame("ToTracks", X1, 0.6, "z", width=1.1, wall_side=-1, panel="metal")
-k.label("ExitSign", "Details", (2.96, 2.4, 0.6), "VÍA NORTE · SANTIAGO", 30, (0.85, 0.82, 0.7), rot=(0, -math.pi / 2, 0))
+k.wall_sign("ExitSign", (3.0, 2.44, 0.6), "VÍA NORTE · SANTIAGO", 0.12, "-x", least=(1.5, 0.26), depth=0.135)
 # Bastidor de palancas de cambios (muro norte).
-k.block("LeverFrame", "Details", (0.0, 0.45, -2.2), (3.6, 0.9, 0.4), "metal")
-for i in range(8):
-    color = "train_red" if i % 2 == 0 else "train_cream"
-    k.block("Lever%d" % i, "Details", (-1.5 + i * 0.43, 1.25, -2.15), (0.07, 0.8, 0.07), color, solid=False, rot=(0.25 if i % 3 else -0.25, 0, 0))
-k.block("TrackDiagram", "Details", (0.0, 1.95, -2.48), (2.4, 0.6, 0.03), "wood", solid=False)
+# Ocho palancas de fierro sobre su bastidor. Antes era una caja verde de 3,6 m que se leía como sillón.
+detail.against(k, "LeverFrame", "Details", "lever_frame", "+z", -0.4, wainscot=0.04)
+detail.against(k, "TrackDiagram", "Details", "track_diagram", "+z", -0.4, y=2.05)
 k.prop("Desk", "Props", "typewriter_desk", (2.5, 0, -1.4), rot=(0, -math.pi / 2, 0))
-k.block("Cot", "Props", (-2.2, 0.3, 1.6), (1.4, 0.3, 0.7), "seat_fabric")
-k.block("CotLegs", "Props", (-2.2, 0.08, 1.6), (1.3, 0.16, 0.6), "metal", solid=False)
+# Cama de campaña de tamaño real, con almohada (la nombra el texto), contra el muro sur.
+k.prop("Cot", "Props", "cot", (-1.85, 0, 2.04), rot=(0, math.pi / 2, 0))
 k.light("Lamp", "Lights", (0.0, 2.4, 0.0), (1.0, 0.8, 0.55), 1.0, 6.0, flicker=True)
 k.mesh("Bulb", "Lights", (0.1, 0.14, 0.1), k.emissive((1.0, 0.85, 0.6), 1.2), (0.0, H - 0.15, 0.0))
-k.decal("HandCot", "blood_handprint", (-2.98, 1.0, 1.4), 0.38, "+x", rot=0.2)
+k.decal("HandCot", "blood_handprint", (-2.98, 1.35, 1.7), 0.38, "+x", rot=0.2)
 k.decal("PoolCot", "blood_pool", (-1.6, 0.012, 1.4), 1.0, "up")
 # Interactuables.
-k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", reach=1.3)
+k.door("ToUnderpass", (-2.6, 0, 0.0), T % "underpass", "from_switch", prompt="VOLVER", reach=1.3)
 k.interact("Typewriter", "typewriter", (2.15, 0.8, -1.4), reach="1.4")
-k.note("EngineerNote", (-1.6, 0.47, 1.6), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4)
+k.note("EngineerNote", (-1.45, 0.6, 1.9), "engineer_note", paper_rot=(0, 0.4, 0), paper_scale=0.7, reach=1.4, kind="crumpled")
 k.pickup("Shells", (1.4, 0.0, 2.1), "ammo_shells", 6, rot=(0, 0.5, 0))
 k.pickup("Handroll", (2.5, 0.77, -1.0), "handroll", rot=(0, 0.3, 0))
-k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de los cambios está trabado en «vía libre al norte». Alguien lo dejó así antes de irse."], reach=1.4)
-k.interact("TrackExit", "chapter_exit", (2.6, 0, 0.6), reach="1.3", chapter="2",
-           question='"Afuera, la vía sigue hacia el norte, hacia Santiago. Empieza a aclarar.\\n¿Seguir caminando con Leo?"')
+k.examine("CotLook", (-2.0, 0, 0.95), ["Una cama de campaña. En la almohada, la forma de una cabeza.", "Todavía tibia."], reach=1.0)   # F10
+k.examine("Switchframe", (0.0, 0, -1.6), ["El bastidor de cambios, trabado en «vía libre al norte».", "Alguien dejó abierto el camino. Para quien viniera."], reach=1.4)
+k.door("ToWagon", (2.6, 0, 0.6), T % "vagon_reventado", "from_house", prompt="SALIR A LA VÍA", reach=1.3, marker="VAGÓN CERRADO")   # el capítulo termina en el vagón
+k.spawn("from_wagon", (1.9, 0.05, 0.6), (-1, 0))
 # Jorge, el maquinista, está encerrado en el cuarto de relés y golpea (ya no hay cadáver a la vista). Marco en vivo: no toca el fondo.
-JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es él, Isabella. El que detuvo el tren para que no llegara a la ciudad.', 'Leo: Déjalo descansar.']
-JORGE_REPEAT = ['(Silencio. Después, un solo golpe.)']
+JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la lata.)', 'En la puerta, con tiza: «JORGE MUÑOZ. NO ABRIR.»', 'Leo: Es el maquinista. El que no dejó llegar al tren.', 'Isabella: «Gracias, Jorge.»', 'Leo: Déjalo descansar.']
+JORGE_REPEAT = ['(Silencio. Después, un solo golpe. Como si contestara.)']
 with k.untracked():
     k.door_frame("RelayDoor", 0.6, 2.5, "x", width=1.0, wall_side=-1, panel="metal", group="Interactables")
-    k.label("RelaySign", "Interactables", (0.6, 2.05, 2.44), "CUARTO DE RELÉS", 14, (0.86, 0.78, 0.55), rot=(0, math.pi, 0))
+    k.wall_sign("RelaySign", (0.6, 2.29, 2.5), "CUARTO DE RELÉS", 0.085, "-z", least=(0.94, 0.18), depth=0.085)
     k.interact("JorgeDoor", "voice_door", (0.6, 0, 2.1), reach="1.4", prompt='"ESCUCHAR"', sets_flag='"heard:jorge"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")
-    # Su radio portátil sobre la cama, junto a la nota (objeto de historia, no abre nada).
-    k.pickup("JorgeRadio", (-2.3, 0.45, 1.85), "radio_jorge", rot=(0, 0.6, 0), sets_flag="found:radio_jorge")
+# La muchacha (hija de Arturo): escena de encuentro E3 (docs/PLAN_ENCUENTROS.md, GUION_MEJORADO §E3). Isabella llega del paso bajo nivel; la muchacha entra por la
+# puerta de la vía (x=3, detrás de las cámaras Cam1/Cam3: solo se oye), se detiene a 1,8 m, habla y vuelve por donde vino. Disparo, marca de Isabella y parada caen en la
+# franja donde se solapan Cam1 y Cam3 (|z| < 0,5, x < 0,5): no hay corte de cámara. Una sola vez (met:muchacha). Sin infectados en la sala (sala segura).
+_ASKS = ["Muchacha: ¡Ay! ¿Estái mordida? ¿Estái viva?", "Muchacha: Vengo de Buin. No bajes allá. Los cuentan.",
+         "Muchacha: ¿Viste a un caballero de terno gris? Con maletín."]
+_FATHER_WAITS = "Muchacha: Es mi papá. Me debe estar esperando en Paine."
+# Isabella sabía que estaba muerto y no se lo dijo: lo piensa cuando la muchacha ya salió hacia allá.
+k.story_beat("StoryMuchachaGone", ["Isabella: «Va a pasar al lado de él. No supe decírselo.»"], requires_flag="met:muchacha", also_requires="seen:arturo_dead",
+             once_flag="beat:muchacha_gone", play_now=True)
+k.flag_zone("ZoneMuchacha", (-1.9, 1.0, 0.0), (2.0, 2.0, 0.9), "zone:muchacha_house")
+k.encounter(
+    "Muchacha", "muchacha", "woman",
+    entry_path=[(2.62, 0.05, 0.6), (1.5, 0.05, 0.5), (0.3, 0.05, 0.2)],
+    isabella_mark=(-1.5, 0.05, 0.05),
+    door_pos=(3.0, 1.0, 0.6),
+    lines=_ASKS[:2] + ["Muchacha: ¿Viste a un caballero de terno gris? Con maletín.", "Isabella: «No he visto a nadie así.»", _FATHER_WAITS],
+    # Isabella contesta según lo que sabe de don Arturo: lo vio muerto en la vía norte (calla), habló con él en el andén, o no lo conoció.
+    line_variants={"seen:arturo_dead": _ASKS + ["Isabella: «…»", _FATHER_WAITS],
+                   "met:arturo": _ASKS + ["Isabella: «Se fue por la vía. Te anda buscando.»", "Muchacha: Es mi papá. Si anda por la vía, me lo topo."]},
+    seconds=[1.3, 1.7, 1.7, 1.3, 1.6],
+    actor_cues=["step_back;hands_front;look=player", "count@1:3;look=player", "hands_front;look=player", "look=player", "adjust_strap@1;head_tilt;look=player"],
+    isabella_cues=["look=actor", "look=actor", "look_down", "look_down", "self_hold;look=actor"],
+    arrive_cue="look_back@1", leave_cue="nod",
+    walk_speed=0.95, door_sfx="door_metal", close_sfx="door_metal", backpack=True,
+    cloth={"Blouse": (0.88, 0.88, 0.9), "Skirt": (0.1, 0.12, 0.3)},
+    trigger_flag="zone:muchacha_house", once_flag="met:muchacha", delay=1.0,
+    # La escena de verdad es tools/cinematics/escenas/muchacha.py (lo de arriba es el respaldo). Con el cuerpo visto ya trae la última línea de Isabella.
+    reel="muchacha", reel_flags=["beat:muchacha_gone"])
 # Cámaras.
 k.camera("West", (-1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (2.6, 2.5, 2.1), (-2.4, 0.4, -0.6), fov=64)
 k.camera("East", (1.5, 1.4, 0.0), (3.0, 2.8, 5.0), (-2.6, 2.5, -2.1), (2.4, 0.4, 0.8), fov=64)
 k.spawn("from_underpass", (-2.1, 0.05, 0.0), (1, 0))
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
-k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Ya casi amanece, Isabella.', 'Leo: Después de esa reja no hay vuelta atrás.', 'Leo: Guarda en la máquina de escribir antes de salir.'])
-detail.dress(k, -2.7, 2.7, -2.2, 2.2, H, theme="storage", seed=620, extra=0, avoid=[(0.0, 1.8, 1.3), (-0.6, 2.1, 1.3), (0.0, -1.6, 1.3)])
+k.leo_hint('LeoDawn', (2.0, 0, 0.6), ['Leo: Afuera hay un vagón cerrado. No huele a carga.', 'Leo: Guarda en la máquina de escribir antes de salir.', 'Leo: La puerta del otro lado sale a la vía. Ahí está el vagón.'])
+detail.dress(k, -3.0, 3.0, -2.5, 2.5, H, theme="storage", seed=620, windows=False, furniture=False, extinguisher=False, dado=False)
+detail.against(k, "Extinguisher", "Props", "extinguisher", "+x", 1.05, y=0.1, wainscot=0.04)
 k.save(REPO + "/levels/tracks/switch_house.tscn")
 print("switch house ok")

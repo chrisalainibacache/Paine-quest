@@ -32,6 +32,9 @@ extends Resource
 ## siendo damage_at), y de eso depende cuánto se empuja y si cae al suelo (infected_blast.gd).
 @export var pellets: int = 1
 
+## Hasta cuántos metros oyen el disparo los infectados de la sala (infected_hearing.gd).
+@export var noise_range: float = 9.0
+
 @export_group("Explosivo")
 ## Radio de la explosión (0 = bala normal). El daño baja hacia el borde.
 @export var explosive_radius: float = 0.0
@@ -47,6 +50,32 @@ extends Resource
 @export var flash_scale: float = 1.0
 ## Sonido del disparo (ver systems/sfx.gd).
 @export var sound: String = "shot"
+## Clase del impacto en carne: "pistol" (seco y corto), "light" (subfusil/fusil, rápido) o "heavy" (escopeta, grave).
+## Suenan hit_<clase>_N (cuerpo) y head_<clase>_N (cabeza); ver tools/audio/build_impacts.py.
+@export_enum("pistol", "light", "heavy") var impact: String = "pistol"
+
+@export_group("Manos")
+## Puntos del arma, en el espacio de la empuñadura (z hacia el cañón, y hacia arriba); los usa actors/player/weapon_hold.gd.
+## Centro de la empuñadura: ahí cierra la mano derecha.
+@export var handle := Vector3.ZERO
+## El gatillo: ahí llega la yema del índice (cero = no tiene).
+@export var trigger := Vector3.ZERO
+## Lo que se apoya en el hombro derecho (cero = se apunta con los brazos estirados).
+@export var butt := Vector3.ZERO
+## Dónde sujeta la mano izquierda.
+@export var support := Vector3.ZERO
+## Cómo sujeta: «forend» (la madera, por abajo), «vertical» (empuñadura o cargador parado) o «cup» (envuelve el puño derecho).
+@export_enum("forend", "vertical", "cup") var support_kind: String = "cup"
+## Por dónde entra la munición (armas largas).
+@export var port := Vector3.ZERO
+
+@export_group("Culatazo")
+## Fuerza del retroceso visible en Isabella (1 = pistola media; ver actors/player/recoil_kick.gd).
+@export_range(0.0, 4.0) var recoil: float = 1.0
+## Segundos que tarda el cuerpo en volver a su pose.
+@export_range(0.1, 0.5) var recoil_time: float = 0.22
+## Metros que da la cadera hacia atrás (el «paso» de la escopeta).
+@export_range(0.0, 0.2) var recoil_step: float = 0.0
 
 
 ## Daño de un impacto a cierta distancia.

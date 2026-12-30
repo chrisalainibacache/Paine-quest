@@ -63,16 +63,15 @@ for i, x in enumerate((-2.2, -0.2)):
     block("Frame%d" % i, "TicketOffice", (x, 2.1, -D / 2 + 0.04), (1.4, 0.08, 0.08), "wood", solid=False)
     for j in range(5):
         block("Bar%d_%d" % (i, j), "TicketOffice", (x - 0.5 + j * 0.25, 1.65, -D / 2 + 0.06), (0.03, 0.85, 0.03), "metal", solid=False)
-s.node("Sign", "Label3D", "TicketOffice", position=v3((-1.2, 2.55, -D / 2 + 0.03)), text='"BOLETERÍA"', font_size="72",
+block("SignBoard", "TicketOffice", (-1.2, 2.46, -D / 2 + 0.015), (2.5, 0.56, 0.03), "sign_board", solid=False)   # sin fondo, el horario no se leía
+s.node("Sign", "Label3D", "TicketOffice", position=v3((-1.2, 2.55, -D / 2 + 0.04)), text='"BOLETERÍA"', font_size="72",
        pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
-s.node("Hours", "Label3D", "TicketOffice", position=v3((-1.2, 2.3, -D / 2 + 0.03)), text='"Lunes a domingo · 6:00 a 22:00"', font_size="40",
-       pixel_size="0.004", modulate=col((0.6, 0.58, 0.5)), outline_size="0")
+s.node("Hours", "Label3D", "TicketOffice", position=v3((-1.2, 2.3, -D / 2 + 0.04)), text='"Lunes a domingo · 6:00 a 22:00"', font_size="40",
+       pixel_size="0.004", modulate=col((0.8, 0.78, 0.68)), outline_size="0")
 block("DoorPanel", "TicketOffice", (2.9, 1.1, -D / 2 + 0.04), (1.0, 2.2, 0.06), "planks", solid=False)
 block("DoorFrameL", "TicketOffice", (2.34, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
 block("DoorFrameR", "TicketOffice", (3.46, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
 block("DoorLintel", "TicketOffice", (2.9, 2.32, -D / 2 + 0.06), (1.22, 0.1, 0.1), "wood", solid=False)
-s.node("DoorSign", "Label3D", "TicketOffice", position=v3((2.9, 1.75, -D / 2 + 0.08)), text='"SOLO PERSONAL"', font_size="22",
-       pixel_size="0.004", modulate=col((0.75, 0.2, 0.15)), outline_size="0")
 # Tubo fluorescente frío sobre las ventanillas.
 tube = s.subres("StandardMaterial3D", {"albedo_color": col((0.8, 0.85, 0.9)), "emission_enabled": "true",
                                        "emission": col((0.75, 0.85, 1.0)), "emission_energy_multiplier": "1.4"})
@@ -87,9 +86,16 @@ block("DoorPanel", "SouthDetails", (-2.5, 1.1, D / 2 - 0.04), (1.2, 2.2, 0.06), 
 block("DoorFrameL", "SouthDetails", (-3.16, 1.2, D / 2 - 0.06), (0.12, 2.4, 0.12), "wood", solid=False)
 block("DoorFrameR", "SouthDetails", (-1.84, 1.2, D / 2 - 0.06), (0.12, 2.4, 0.12), "wood", solid=False)
 block("DoorLintel", "SouthDetails", (-2.5, 2.46, D / 2 - 0.06), (1.44, 0.12, 0.12), "wood", solid=False)
-s.node("ExitSign", "Label3D", "SouthDetails", position=v3((-2.5, 2.75, D / 2 - 0.03)), rotation=v3((0, math.pi, 0)),
-       text='"ANDÉN 1"', font_size="48", pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
 prop("Clock", "SouthDetails", "wall_clock", (0.6, 1.95, D / 2 - 0.03), rot=(0, math.pi, 0), scale=v3((1.7, 1.7, 1.7)))   # a la altura de los ojos y grande: es la pista de la caja fuerte
+# Balazo en el vidrio del reloj (lo cuenta el texto al examinarlo).
+hole = s.subres("StandardMaterial3D", {"albedo_color": col((0.03, 0.03, 0.03)), "roughness": "0.9"})
+crack = s.subres("StandardMaterial3D", {"albedo_color": col((0.36, 0.35, 0.32)), "roughness": "0.5"})
+HX, HY, HZ = 0.73, 2.08, D / 2 - 0.09
+s.node("ClockHole", "MeshInstance3D", "SouthDetails", position=v3((HX, HY, HZ)), rotation=v3((math.pi / 2, 0, 0)), material_override=hole,
+       mesh=s.subres("CylinderMesh", {"top_radius": "0.026", "bottom_radius": "0.026", "height": "0.006", "radial_segments": "9", "rings": "1"}))
+for i, (a, length) in enumerate([(0.3, 0.13), (1.3, 0.1), (2.2, 0.2), (3.3, 0.24), (4.2, 0.3), (5.3, 0.14)]):
+    s.node("ClockCrack%d" % i, "MeshInstance3D", "SouthDetails", position=v3((HX + math.cos(a) * length / 2, HY + math.sin(a) * length / 2, HZ + 0.001)),
+           rotation=v3((0, 0, a)), material_override=crack, mesh=s.subres("BoxMesh", {"size": v3((length, 0.006, 0.003))}))
 # Puerta a los baños (muro oeste): hoja, marco y dintel para que no sea solo una flecha en el aire.
 block("BathDoorPanel", "SouthDetails", (-W / 2 + 0.04, 1.1, -0.4), (0.06, 2.2, 1.0), "planks", solid=False)
 block("BathDoorFrameL", "SouthDetails", (-W / 2 + 0.06, 1.2, -0.96), (0.12, 2.4, 0.12), "wood", solid=False)
@@ -104,7 +110,12 @@ for i, (x, z) in enumerate([(-3.4, 0.7), (-1.5, 0.7), (-1.5, -1.0)]):
 prop("Vending", "Props", "vending_machine", (-4.08, 0, -2.6), rot=(0, math.pi / 2, 0))
 block("TrashBin", "Props", (-4.15, 0.4, 2.9), (0.42, 0.8, 0.42), "rust")
 prop("Desk", "Props", "typewriter_desk", (4.1, 0, 1.4), rot=(0, -math.pi / 2, 0))
-prop("CrateA", "Props", "crate", (3.9, 0, -1.4), rot=(0, 0.3, 0))
+# Sala de espera: asientos y pizarra de salidas al este, televisor con el aviso al oeste y equipaje que nadie volvió a buscar.
+prop("Seats", "Props", "seat_row", (4.18, 0, -1.3), rot=(0, -math.pi / 2, 0))
+prop("Departures", "Props", "departure_board", (W / 2, 1.95, -1.3), rot=(0, -math.pi / 2, 0))
+prop("LuggageA", "Props", "luggage", (-0.6, 0, 3.05), rot=(0, math.pi - 0.12, 0))
+TV_POS, TV_ROT = (-W / 2, 2.3, 1.73), (0, math.pi / 2 - 0.12, 0)
+prop("Television", "Props", "tv_crt", TV_POS, rot=TV_ROT)
 for i, (x, z, sz, seed) in enumerate([(1.2, -2.0, 1.6, 2.1), (2.3, -2.9, 1.0, 5.2), (-0.4, 1.9, 1.2, 8.3), (3.2, 2.6, 0.8, 1.7)]):
     prop("Stain%d" % i, "Props", "stain", (x, 0.012, z), rot=(0, seed, 0), scale=v3((sz, 1, sz)))
 
@@ -125,6 +136,10 @@ DC("DampCenter", "damp_stain", (0.9, 0.014, 1.5), 2.0, "up", rot=0.9)
 
 # --- Interactuables -------------------------------------------------------
 s.node("Interactables", "Node3D", ".")
+# Letreros de verdad (levels/kit/wall_sign.gd), encima del nombre que la foto traía escrito en la puerta y en el muro.
+SIGN = s.res("res://levels/kit/wall_sign.gd", "Script")
+s.node("DoorSign", "Node3D", "Interactables", position=v3((2.9, 1.72, -D / 2 + 0.07)), script=SIGN, text='"SOLO PERSONAL"', letters="0.085", least="Vector2(0.8, 0.17)", depth="0.02", kind="1")
+s.node("ExitSign", "Node3D", "Interactables", position=v3((-2.5, 2.75, D / 2)), rotation=v3((0, math.pi, 0)), script=SIGN, text='"ANDÉN 1"', letters="0.19", least="Vector2(1.05, 0.33)")
 interact("DoorToPlatform", "door", (-2.5, 0, D / 2 - 0.35), target_room='"res://levels/station/platform.tscn"',
          target_spawn='"from_waiting_room"', reach="1.3", prompt='"VOLVER"')
 interact("DoorToTicketOffice", "door", (2.9, 0, -D / 2 + 0.35), reach="1.3",
@@ -132,19 +147,22 @@ interact("DoorToTicketOffice", "door", (2.9, 0, -D / 2 + 0.35), reach="1.3",
 interact("door_espera_banos", "door", (-W / 2 + 0.35, 0, -0.4), reach="1.3",
          target_room='"res://levels/station/banos.tscn"', target_spawn='"from_waiting_room"')
 interact("Typewriter", "typewriter", (3.75, 0.8, 1.4), reach="1.4")
-interact("Notice", "note", (1.4, 1.45, -D / 2 + 0.03), document=s.res("res://data/documents/station_notice.tres", "Resource"), reach="1.4")
+interact("Notice", "note", (1.4, 1.45, -D / 2 + 0.03), document=s.res("res://data/documents/station_notice.tres", "Resource"), reach="1.4", prompt='"LEER AVISO"')
 s.node("Paper", None, "Interactables/Notice", instance=s.res("res://levels/kit/items/paper.tscn", "PackedScene"),
        rotation=v3((math.pi / 2, 0, 0.05)), scale=v3((1.6, 1.6, 1.6)))
 interact("Clock", "examine_spot", (0.6, 0, D / 2 - 0.2), reach="1.6",
-         lines=lines("Un reloj de pared. Se detuvo: la aguja corta en el 7 y la larga en el 12.", "Siete y doce. Una bala le rompió el vidrio justo a esa hora.", "Isabella: «7:12... eso debe estar anotado en otra parte.»"))
+         lines=lines("Un reloj de pared, parado. Las siete y doce.", "Tiene un balazo en el vidrio. Alguien le disparó a la hora.", "Isabella: «7:12. ¿Quién le dispara a un reloj?»"))
 interact("VendingLook", "examine_spot", (-3.6, 0, -2.6), reach="1.3",
-         lines=lines("La máquina de bebidas zumba sola.", "Hay sangre en el vidrio, a la altura de la boca."))
+         lines=lines("La máquina de bebidas zumba sola.", "Sangre en el vidrio, a la altura de una boca. Por dentro."))
 interact("Ticket", "examine_spot", (-1.2, 0, -D / 2 + 0.45), reach="1.5",
-         lines=lines("Las ventanillas tienen rejas.", "Adentro hay una lámpara encendida. Se entra por la puerta de SOLO PERSONAL."))
+         lines=lines("Las ventanillas tienen reja. Adentro hay una lámpara prendida.", "Isabella: «SOLO PERSONAL. Voy a entrar igual.»"))
 s.node("Sushi", "Node3D", "Interactables", position=v3((-1.0, 0.49, -1.0)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("sushi"), "Resource"), model_rotation=v3((0, 0.4, 0)))
 s.node("Ammo", "Node3D", "Interactables", position=v3((-3.0, 0.0, -2.3)), script=s.res(IA("pickup"), "Script"),
        item=s.res(ITEM("ammo_9mm"), "Resource"), count="15", model_rotation=v3((0, 0.9, 0)))
+
+# Imagen del televisor: en vivo (no va en el fondo prerenderizado) para que parpadee.
+prop("TelevisionPicture", "Interactables", "tv_screen", TV_POS, rot=TV_ROT)
 
 # Sala segura (máquina de escribir): sin infectados.
 s.node("Enemies", "Node3D", ".")
@@ -164,16 +182,21 @@ s.node("Spawns", "Node3D", ".")
 s.node("from_platform", "Marker3D", "Spawns", position=v3((-2.5, 0.05, D / 2 - 0.9)))
 s.node("from_ticket_office", "Marker3D", "Spawns", position=v3((2.9, 0.05, -D / 2 + 0.9)), rotation=v3((0, math.pi, 0)))
 s.node("from_banos", "Marker3D", "Spawns", position=v3((-W / 2 + 0.9, 0.05, -0.4)), rotation=v3((0, math.pi / 2, 0)))
-from roomkit import add_leo_hint, add_story_beat
+from roomkit import add_leo_hint, add_story_beat, roof_steps
 # Pistas de Leo: adonde guía a Isabella cuando se queda quieta y qué le explica.
 add_leo_hint(s, 'LeoTicketOffice', (2.6, 0, -2.6), ['Leo: La puerta de SOLO PERSONAL. Por ahí se llega a la boletería.', 'Leo: Aquí no hay nadie, Isabella. Todavía.', 'Leo: Entra por la puerta SOLO PERSONAL hacia la boletería.'], hide_if='found:pistol')
-add_story_beat(s, 'StoryTecho', ["Arriba, en el techo de la estación, algo pesado camina. Se detiene justo encima de mí.", "Leo: No es un pájaro, Isabella."], requires_flag='found:pistol', once_flag='beat:techo')
-add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Un mensaje de Paz, 23:52.", "«¿Ya estás arriba del tren? En Alameda cortaron la luz. Hay militares en la puerta y no dejan salir a nadie.»", "Le escribo que no hay ningún tren. El mensaje no sale. Una sola raya de señal.", "Leo: Va a llegar, Isabella. Las cosas que importan siempre encuentran el camino."], requires_flag='found:pistol', once_flag='beat:paz_1')
-add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Acércate a la máquina y elige GUARDAR cuando te pregunte. Así no perderemos lo que avanzamos.'], show_if='found:pistol')
+# Primero se oye: cinco pasos pesados cruzan el techo hasta quedar sobre la llegada desde la boletería, y un silencio. Recién ahí hablan.
+_steps = roof_steps([(-4.2, H + 0.2, 3.0), (-2.6, H + 0.2, 1.7), (-1.0, H + 0.2, 0.4), (0.6, H + 0.2, -0.9), (2.2, H + 0.2, -2.2)], start=0.4, db=3.0, pitch=0.95)
+add_story_beat(s, 'StoryTecho', ["Lo del techo se detuvo. Justo encima de mí.", "Leo: No es un pájaro.", "Isabella: «Ya sé, Leo. Ya sé.»"], requires_flag='found:pistol', once_flag='beat:techo',
+               sounds=dict(cues=_steps, tail=1.3, vibrate_ms=40))
+add_story_beat(s, 'StoryPaz1', ["El teléfono vibra. Paz, 23:52.", "Paz: «¿Ya estás arriba del tren? En Alameda se cortó la luz.»", "Paz: «Hay militares en la puerta. No dejan salir a nadie.»", "Le escribo: «No hay ningún tren.» Una raya de señal. No sale.", "Leo: Va a llegar. Lo que importa siempre encuentra el camino."], requires_flag='found:pistol', once_flag='beat:paz_1', phone=True)
+add_leo_hint(s, 'LeoTypewriter', (3.2, 0, 1.4), ['Leo: Esa máquina de escribir guarda lo que llevamos hecho.', 'Leo: Úsala cuando puedas. Yo no sé escribir, pero sé esperar.', 'Leo: Toca la máquina y elige GUARDAR. Así no perdemos nada.'], show_if='found:pistol')
 detail_adapter = SceneKitAdapter(s, block, prop)
 detail.dress(detail_adapter, -4.5, 4.5, -3.5, 3.5, H, theme="corridor", seed=506,
              avoid=[(-2.5, 3.15, 1.0), (2.9, -3.15, 1.0), (-4.2, -0.4, 0.9),
-                    (0.0, 0.0, 1.2), (3.2, 1.4, 1.0)])
+                    (0.0, 0.0, 1.2), (3.2, 1.4, 1.0)],
+             windows=False, furniture=False, extinguisher=False)   # muebles a mano: el relleno tapaba el reloj, la boletería y la sangre
+prop("Extinguisher", "Props", "extinguisher", (-3.75, 0.1, D / 2 - 0.06), rot=(0, math.pi, 0))
 # El zócalo, la moldura, las ventanas y las pilastras de detail.dress pasaban por delante de las puertas N y S (tapaban la hoja):
 # se abren los huecos con la misma rutina del kit, con hojas temporales en un grupo "Doors" que se quitan enseguida.
 import types

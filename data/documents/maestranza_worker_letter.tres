@@ -7,3 +7,5 @@ script = ExtResource("1_data")
 id = "maestranza_worker_letter"
 title = "Carta sin enviar — Operario de vía"
 pages = PackedStringArray("SÁBADO — 14:55\n\nEncontré una puerta de madera en el suelo, lejos del marco.\nEl pestillo seguía sujeto, pero los tornillos estaban arrancados hacia el pasillo.\nNo hay marcas de entrada desde el patio.\nLos perros no quisieron acercarse; una gata cruzó por encima sin detenerse.\nNo le conté esto al encargado.")
+style = "letter"
+hand = "molde"

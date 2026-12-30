@@ -9,8 +9,8 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = ROOT + "/ui/options/solucion_texto.gd"
-CHAPTERS = [("station", "CAPÍTULO 1 · ESTACIÓN PAINE"), ("tracks", "CAPÍTULO 2 · LAS VÍAS"), ("buin", "CAPÍTULO 3 · BUIN"),
-            ("maestranza", "CAPÍTULO 4 · MAESTRANZA"), ("centro_nos", "CAPÍTULO 5 · CENTRO DE NOS")]
+# Solo los capítulos que trae el juego publicado.
+CHAPTERS = [("station", "CAPÍTULO 1 · ESTACIÓN PAINE"), ("tracks", "CAPÍTULO 2 · LAS VÍAS")]
 EXT = re.compile(r'\[ext_resource [^\]]*path="([^"]+)" id="([^"]+)"')
 
 
@@ -69,6 +69,13 @@ for zone, _ in CHAPTERS:
         room = os.path.basename(path)[:-5]
         lines, exits = [], []
         for block in re.split(r"\n(?=\[node )", text):
+            # Moribundos que entregan un ítem al hablar (dying_survivor.gd, hijo «Survivor» de un infectado).
+            dm = re.match(r'\[node name="Survivor"[^\]]*parent="Enemies/([^"]+)"\]', block)
+            if dm:
+                dprops = dict(l.split(" = ", 1) for l in block.splitlines()[1:] if " = " in l)
+                if dprops.get("gives_item"):
+                    lines.append("• [b]%s[/b]: HABLAR con el moribundo → %s (después muere y se levanta)" % (dm.group(1), item_name(unq(dprops["gives_item"]))))
+                continue
             nm = re.match(r'\[node name="([^"]+)"[^\]]*parent="Interactables"\]', block)
             if not nm:
                 continue
@@ -88,7 +95,8 @@ for zone, _ in CHAPTERS:
             if kind == "pickup":
                 it = ref("item")
                 n = props.get("count", "1")
-                lines.append("• [b]%s[/b]: recoge %s%s" % (name, item_name(it), " x" + n if n != "1" else ""))
+                held = " (atranca una puerta: SACAR FUSIL, con la pistola en la mochila)" if "held_by" in props else ""
+                lines.append("• [b]%s[/b]: recoge %s%s%s" % (name, item_name(it), " x" + n if n != "1" else "", held))
             elif kind == "container":
                 got = ", ".join(item_name(i) for i in arr(props.get("content_item_ids", "")))
                 extra = " · necesita la llave «%s»" % item_name(key) if key else ""

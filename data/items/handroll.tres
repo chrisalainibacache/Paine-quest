@@ -10,6 +10,5 @@ display_name = "Handroll"
 description = "Handroll de salmón, queso crema y palta, todavía en su papel.
 Recupera bastante salud."
 kind = 2
-max_stack = 1
 heal_amount = 70
 model = ExtResource("2_model")

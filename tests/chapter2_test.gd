@@ -1,11 +1,11 @@
 extends "res://tests/test_case.gd"
-## Prueba (headless) del capítulo 2: sin puzles. Una sola llave (la del maquinista, en el estuche del vagón) abre la reja del paso
-## bajo nivel; el arma nueva es el Mauser del sargento Rojas (milicia), sobre el portaequipaje. El fuego del tren arde siempre (escenografía).
+## Prueba (headless) del capítulo 2: sin puzles. Una sola llave (la del maquinista, en el estuche del vagón) abre el galpón de
+## carga; el arma nueva es el Mauser del sargento Rojas (milicia), sobre el portaequipaje. El fuego del tren arde siempre (escenografía).
 ## Uso: godot --headless --path . -s res://tests/chapter2_test.gd
 
 const DIR := "res://levels/tracks/"
 const ROOMS := ["track_north", "derailed_train", "sala_locomotora", "wagon_interior", "convoy_side", "galpon_carga",
-    "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house"]
+    "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house", "vagon_reventado"]
 
 
 func _run() -> void:
@@ -48,6 +48,11 @@ func _no_puzzles() -> void:
     var north := _room("track_north")
     _check(north.get_node_or_null("Interactables/TunnelFire") != null and north.get_node("Interactables/TunnelFire").get_script() == null,
         "el fuego del túnel norte arde siempre")
+    var arrival := north.get_node_or_null("Interactables/SceneVeniaDetras") as LiveCue
+    var turn_back := north.get_node_or_null("Interactables/TunnelNoReturn")
+    _check(turn_back != null and "No debo volver por ahí" in turn_back.lines[0] and "La criatura ya viene. Debo irme" in turn_back.lines[1],
+        "el túnel oeste queda abierto e Isabella dice por qué no vuelve")
+    _check(arrival != null and arrival.on_arrival and arrival.id == "venia_detras", "el capítulo 2 abre con «El que venía detrás»")
     north.free()
     var shed := _room("galpon_carga")
     var stock: Interactable = shed.get_node("Interactables/CargoStock")
@@ -90,8 +95,19 @@ func _ambushes() -> void:
     under.free()
 
 
-## Recorre el grafo sin ningún objeto: las puertas de un solo lado y las que piden llave están cerradas hasta ganar el acceso.
+## Desde el inicio se llega a todo; sin la llave del maquinista el recorrido se corta en el patio (era posible terminar sin ella).
 func _reachability() -> void:
+    var reached := _reach("")
+    for name: String in ROOMS:
+        _check(reached.has(name), "alcanzable desde el inicio sin objetos previos: %s" % name)
+    var without_key := _reach("engineer_key")
+    for name: String in ["galpon_carga", "pasarela_convoy", "cuarto_drenaje", "underpass", "switch_house", "vagon_reventado"]:
+        _check(not without_key.has(name), "sin la llave del maquinista no se llega a: %s" % name)
+
+
+## Recorre el grafo sin ningún objeto: las puertas de un solo lado y las que piden llave están cerradas hasta ganar el acceso.
+## `missing` = objeto que nunca se encuentra.
+func _reach(missing: String) -> Dictionary:
     var reached := {"track_north": true}
     var keys := {}
     var opened := {}
@@ -104,7 +120,7 @@ func _reachability() -> void:
                 if node.get_script().resource_path.ends_with("container.gd") and str(node.required_flag).is_empty():
                     for item_id: String in node.content_item_ids:
                         var item := load("res://data/items/%s.tres" % item_id) as ItemData
-                        if item != null and item.kind == ItemData.Kind.KEY and not keys.has(item.id):
+                        if item != null and item.kind == ItemData.Kind.KEY and item_id != missing and not keys.has(item.id):
                             keys[item.id] = true
                             changed = true
             for door: Door in room.find_children("*", "Door", true, false):
@@ -122,15 +138,12 @@ func _reachability() -> void:
                 if door.one_way and door.one_way_origin:
                     opened[door.lock_id] = true     # se abre desde este lado
             room.free()
-    for name: String in ROOMS:
-        _check(reached.has(name), "alcanzable desde el inicio sin objetos previos: %s" % name)
-    # La llave del maquinista NO es imprescindible: el galpón y el drenaje dan otro camino al paso bajo nivel.
-    _check(reached.has("underpass") and reached.has("switch_house"), "el paso bajo nivel se alcanza también por la pasarela y el drenaje (sin la llave)")
+    return reached
 
 
-## La salida de la casa de cambios no exige banderas.
+## La lista del vagón (fin del capítulo 2) no exige banderas.
 func _exit_is_free() -> void:
-    var house := _room("switch_house")
+    var house := _room("vagon_reventado")
     root.add_child(house)
     var exit: Interactable = house.get_node("Interactables/TrackExit")
     _check(exit.required_flags.is_empty() and exit.call("requirements_met"), "la salida del capítulo 2 está libre")

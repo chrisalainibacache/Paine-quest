@@ -10,6 +10,10 @@ extends Interactable
 @export var model_rotation: Vector3 = Vector3.ZERO
 ## Bandera que se anota al recogerlo (p. ej. "found:pistol" hace aparecer infectados).
 @export var sets_flag: String = ""
+## Amarrado a una barra (`lock_id` de su BarLatch): se ve, pero se toma recién al retirarla. Vacío = suelto.
+@export var held_by: String = ""
+## Dónde queda si al soltarse no cupo en la mochila.
+@export var loose_position: Vector3 = Vector3.ZERO
 
 var _glint: MeshInstance3D
 ## Cada cuántos segundos destella el ítem y cuánto dura el destello.
@@ -30,21 +34,38 @@ func _ready() -> void:
         queue_free()
         return
     count = left
+    if not held_by.is_empty() and can_interact():
+        let_loose()
     if item and item.model:
         var model := item.model.instantiate() as Node3D
         model.rotation = model_rotation
         add_child(model)
-    _glint = _make_glint()
+    _glint = make_glint()
     add_child(_glint)
+
+
+func can_interact() -> bool:
+    return held_by.is_empty() or GameState.has_flag("unlocked:" + held_by)
+
+
+## Ya no cuelga de la barra: lo que no quepa en la mochila espera en `loose_position`.
+func let_loose() -> void:
+    if loose_position != Vector3.ZERO:
+        position = loose_position
+        rotation = Vector3.ZERO
 
 
 func _process(delta: float) -> void:
     _time += delta
-    # Destello breve cada pocos segundos (no un brillo fijo): se nota sin gritar «estoy aquí».
-    var phase := fmod(_time, FLASH_PERIOD)
-    var flash := sin(phase / FLASH_LENGTH * PI) if phase < FLASH_LENGTH else 0.0
-    _glint.visible = flash > 0.02
-    _glint.scale = Vector3.ONE * (0.35 + flash * 0.55)
+    flash(_glint, _time)
+
+
+## Destello breve cada pocos segundos (no un brillo fijo): se nota sin gritar «estoy aquí».
+static func flash(glint: MeshInstance3D, time: float) -> void:
+    var phase := fmod(time, FLASH_PERIOD)
+    var amount := sin(phase / FLASH_LENGTH * PI) if phase < FLASH_LENGTH else 0.0
+    glint.visible = amount > 0.02
+    glint.scale = Vector3.ONE * (0.35 + amount * 0.55)
 
 
 func interact(player: Player) -> void:
@@ -80,14 +101,15 @@ func interact(player: Player) -> void:
 
 
 func _describe(amount: int) -> String:
-    return item.display_name + (" (%d)" % amount if item.is_stackable() else "")
+    return item.display_name + item.amount_text(amount)
 
 
 func _flag_key() -> String:
     return "left:" + GameState.node_key(self)
 
 
-func _make_glint() -> MeshInstance3D:
+## Destello de lo que se puede recoger (también lo usa container.gd).
+static func make_glint() -> MeshInstance3D:
     var quad := QuadMesh.new()
     quad.size = Vector2(0.34, 0.34)
     var gradient := Gradient.new()

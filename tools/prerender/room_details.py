@@ -281,9 +281,9 @@ TRASH_ROOMS = {
 # piezas del metro (estación): sala -> [(pieza, cuántas, altura sobre el piso)]
 METRO_ROOMS = {
     "ticket_office": [("automatic_ticket_gate", 2, 0.0), ("ticket_machine", 1, 0.0), ("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
-    "waiting_room": [("Chair", 2, 0.0), ("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
-    "station": [("Vending_machine", 1, 0.0), ("ticket_machine", 1, 0.0), ("Chair", 1, 0.0)],
-    "south_platform": [("Chair", 2, 0.0), ("trash_can", 1, 0.0)],
+    # Sin "Chair": el pack la trae a menos de la mitad del tamaño real (4 asientos en 1 m) y quedaba junto a la máquina de escribir.
+    "waiting_room": [("Vending_machine", 1, 0.0), ("trash_can", 1, 0.0)],
+    "station": [("Vending_machine", 1, 0.0), ("ticket_machine", 1, 0.0)],
     "service_corridor": [("trash_can", 1, 0.0)],
 }
 

@@ -32,7 +32,31 @@ const GALLOP_SPEED := 3.2
 ## (delantera derecha, delantera izquierda, trasera izquierda, trasera derecha), amplitud (grados
 ## adelante/atrás) y flexión máxima al levantar, delanteras y traseras.
 ## Poses de reposo que se apoyan solas en el suelo: margen (m) del hueso más bajo.
-const GROUNDED := {"SitDown": 0.02, "SitIdle": 0.02, "LieDown": 0.02, "LieIdle": 0.02, "Groom": 0.02}
+const GROUNDED := {"SitDown": 0.02, "SitIdle": 0.02, "LieDown": 0.002, "LieIdle": 0.002, "Groom": 0.02}
+## Echada: panza en el suelo, codos y pies apoyados y la cola recogida. Calculada sobre la malla (no sobre los huesos: con ellos quedaba 8 cm en el aire).
+const LIE_POSE := {   # hueso: giro acumulado
+    0: Quaternion(-0.00000, -0.04362, -0.00000, 0.99905),
+    1: Quaternion(-0.00000, -0.06105, -0.00000, 0.99813),
+    2: Quaternion(0.00000, 0.06976, 0.00000, 0.99756),
+    3: Quaternion(0.00000, 0.06976, 0.00000, 0.99756),
+    4: Quaternion(-0.04984, 0.60729, 0.03473, 0.79216),
+    5: Quaternion(-0.16135, 0.98327, -0.00194, 0.08449),
+    6: Quaternion(-0.08452, 0.84766, -0.05338, 0.52105),
+    7: Quaternion(-0.00560, 0.87498, 0.00047, 0.48412),
+    8: Quaternion(0.00855, 0.98180, -0.00738, 0.18957),
+    9: Quaternion(0.00424, 0.62007, 0.01645, 0.78437),
+    10: Quaternion(0.04872, -0.86278, -0.10865, 0.49136),
+    11: Quaternion(0.25582, -0.00252, -0.20860, 0.94395),
+    12: Quaternion(0.19257, 0.43699, -0.44026, 0.76035),
+    13: Quaternion(0.64218, 0.76629, 0.01757, 0.01014),
+    14: Quaternion(-0.03964, -0.69274, 0.06412, 0.71724),
+    15: Quaternion(0.05151, 0.82676, -0.12261, 0.54661),
+    16: Quaternion(0.02513, -0.14983, 0.08615, 0.98463),
+    17: Quaternion(0.01344, -0.84110, -0.09602, 0.53212),
+    18: Quaternion(-0.02216, 0.83719, 0.13903, 0.52849),
+    19: Quaternion(-0.02645, -0.15215, -0.03248, 0.98747),
+}
+const LIE_DROP := Vector3(0.0000, 0.0, -0.1450)
 const GAITS := {
     "Walk": {"duty": 0.66, "off": [0.75, 0.25, 0.0, 0.5], "amp": [34.0, 36.0], "lift": [34.0, 38.0]},
     "Trot": {"duty": 0.52, "off": [0.0, 0.5, 0.0, 0.5], "amp": [36.0, 38.0], "lift": [40.0, 46.0]},
@@ -228,13 +252,13 @@ func _pose(anim_name: String, phase: float, length: float) -> Dictionary:
             _tail(rot, tau * 0.0, -10.0 * e, 6.0, 1.0, 8.0)
         "LieIdle":
             _lie_pose(rot, 1.0)
-            pos = _lie_offset(1.0)
-            _tail(rot, tau, 25.0, 6.0, 1.0, 8.0)
+            pos = LIE_DROP
             rot[HEAD] = rot[HEAD] * yaw(4.0 * sin(tau))
+            rot[TAIL[3]] = yaw(9.0 * sin(tau)) * rot[TAIL[3]]
         "LieDown":
             var e := _ease(phase)
             _lie_pose(rot, e)
-            pos = _lie_offset(e)
+            pos = LIE_DROP * e
         "Hiss":
             # Lomo arqueado, cola erizada y alzada, cabeza baja que se lanza hacia adelante.
             var thrust := maxf(sin(tau * 2.0), 0.0)
@@ -334,24 +358,10 @@ func _sit_offset(e: float) -> Vector3:
     return Vector3(-0.07 * e, 0.0, -0.105 * e)
 
 
-## Echada («esfinge»): pecho y vientre en el suelo, patas delanteras al frente.
+## Echada («esfinge»), mezclada con la de pie (e = 0..1).
 func _lie_pose(rot: Dictionary, e: float) -> void:
-    rot[HIPS] = pitch(-6.0 * e)
-    rot[SPINE] = pitch(2.0 * e)
-    rot[NECK] = pitch(-6.0 * e)
-    rot[HEAD] = pitch(2.0 * e)
-    for leg in [FRONT_L, FRONT_R]:
-        rot[leg[0]] = pitch(-82.0 * e) * roll(6.0 * e * (1.0 if leg == FRONT_L else -1.0))
-        rot[leg[1]] = pitch(70.0 * e)
-        rot[leg[2]] = pitch(-10.0 * e)
-    for leg in [HIND_L, HIND_R]:
-        rot[leg[0]] = pitch(-96.0 * e) * roll(20.0 * e * (1.0 if leg == HIND_L else -1.0))
-        rot[leg[1]] = pitch(100.0 * e)
-        rot[leg[2]] = pitch(-24.0 * e)
-
-
-func _lie_offset(e: float) -> Vector3:
-    return Vector3(-0.02 * e, 0.0, -0.17 * e)
+    for bone: int in LIE_POSE:
+        rot[bone] = Quaternion.IDENTITY.slerp(LIE_POSE[bone], e)
 
 
 # ---------------------------------------------------------------------------

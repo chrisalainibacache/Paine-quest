@@ -99,7 +99,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Paine 0.1.${{ github.run_number }}
+          name: PAINE QUEST 0.2.${{ github.run_number }}
           body: ${{ github.event.head_commit.message }}
           files: build/paine.apk
           make_latest: true

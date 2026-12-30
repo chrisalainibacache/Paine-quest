@@ -53,7 +53,7 @@ func _ready() -> void:
 
 ## Sale de la partida al menú principal (el avance sin guardar se pierde).
 func _back_to_title() -> void:
-    var choice: int = await Dialogue.ask("¿Volver al título? Perderás el avance desde la última máquina de escribir.", ["Volver al título", "Cancelar"])
+    var choice: int = await Dialogue.ask("¿Volver al título? CONTINUAR te devuelve a la entrada de esta sala.", ["Volver al título", "Cancelar"])
     if choice != 0:
         return
     SESSION_RESUME.clear_session()

@@ -60,9 +60,6 @@ lock = tidy(load(MW, "lock_open_01.ogg"), 0.8)
 key = tidy(load("item-pickup-key", "key-176034.mp3"), 0.6)
 put("unlock_1", mix([(key, 0.0, 0.8), (lock, 0.12, 1.0)]), -5.0, 0.1)
 put("unlock_2", mix([(lock, 0.0, 1.0), (key, 0.35, 0.5)]), -5.0, 0.1)
-chain_dir = os.path.join("chain-winch-sounds", "_x")
-put("gate_chain_1", tidy(band(load(chain_dir, "winch - Marker #2.wav"), 150, 9000), 1.6), -6.0, 0.2)
-put("gate_chain_2", tidy(band(load(chain_dir, "winch - Marker #7.wav"), 150, 9000), 1.6), -6.0, 0.2)
 
 # --- Objetos: recoger, páginas, máquina de escribir, menú, comer, radio ---
 for i, n in enumerate(["misc_02", "misc_08", "misc_04"], 1):

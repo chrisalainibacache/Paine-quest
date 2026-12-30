@@ -2,7 +2,7 @@ extends SceneTree
 ## Captura una fila con los modelos «vinish» (y el pack anterior para comparar), caminando.
 ## Uso: xvfb-run godot --path . --rendering-driver opengl3 -s res://tools/capture_zombies.gd -- <archivo.png>
 
-const NEW := ["nurse", "soldier", "brute", "office_worker", "prisoner", "woman"]
+const NEW := ["nurse", "soldier", "office_worker", "prisoner", "woman"]
 
 
 func _init() -> void:

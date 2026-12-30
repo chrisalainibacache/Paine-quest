@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.62, 0.58, 0.47, 1)
+roughness = 0.7
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.45, 0.42, 0.34, 1)
+roughness = 0.75
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.5
+metallic = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.44, 0.12, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.14, 0.018, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.14, 0.008, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.2, 0.9, 0.3, 1)
+roughness = 0.4
+metallic = 0
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.3, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.014, 0.014, 0.006)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.04
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.4, 0.34, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.3, 0.27, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.33, 0.265, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.01, 0.05, 0.03, 1)
+roughness = 0.2
+metallic = 0
+emission_enabled = true
+emission = Color(0.02, 0.16, 0.07, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.3, 0.235, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.44, 0.025, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.4, 0.014, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.4, 0.014, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.4, 0.014, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.4, 0.014, 0.026)
+
+[node name="CrtComputer" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, -0.06)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Drive" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.075, 0.143)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="DriveB" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.04, 0.143)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="PowerLed" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.04, 0.143)
+mesh = SubResource("BoxMesh_8")
+material_override = SubResource("StandardMaterial3D_7")
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.14, -0.06)
+mesh = SubResource("CylinderMesh_9")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Monitor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.33, 0.04)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Tube" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.33, -0.13)
+mesh = SubResource("BoxMesh_11")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Bezel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.345, 0.122)
+mesh = SubResource("BoxMesh_12")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.345, 0.126)
+mesh = SubResource("BoxMesh_14")
+material_override = SubResource("StandardMaterial3D_13")
+
+[node name="Row0" type="Label3D" parent="."]
+position = Vector3(0, 0.43, 0.131)
+text = "PAINE  VENTA DE BOLETOS"
+font_size = 11
+pixel_size = 0.002
+modulate = Color(0.45, 1, 0.55, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Row1" type="Label3D" parent="."]
+position = Vector3(0, 0.378, 0.131)
+text = "LINEA SUR"
+font_size = 11
+pixel_size = 0.002
+modulate = Color(0.45, 1, 0.55, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Row2" type="Label3D" parent="."]
+position = Vector3(0, 0.326, 0.131)
+text = "SERVICIO SUSPENDIDO"
+font_size = 11
+pixel_size = 0.002
+modulate = Color(0.45, 1, 0.55, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Row3" type="Label3D" parent="."]
+position = Vector3(0, 0.274, 0.131)
+text = "> _"
+font_size = 11
+pixel_size = 0.002
+modulate = Color(0.45, 1, 0.55, 1)
+outline_size = 0
+horizontal_alignment = 1
+
+[node name="Keyboard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.018, 0.27)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("BoxMesh_15")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Keys0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.036, 0.22)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("BoxMesh_16")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Keys1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.034, 0.253)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("BoxMesh_17")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Keys2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.032, 0.286)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("BoxMesh_18")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Keys3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0.319)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("BoxMesh_19")
+material_override = SubResource("StandardMaterial3D_2")

@@ -2,6 +2,7 @@ extends Node3D
 ## Objeto que lanza un infectado (botella, ladrillo). Vuela en arco; si toca a Isabella le hace daño,
 ## y al chocar con el mundo se rompe con sus efectos (esquirlas de vidrio, polvo, sonido).
 
+const SPECK := preload("res://actors/fx/speck.gd")
 const GRAVITY := 14.0
 const HIT_RADIUS := 0.5
 const SPEED := 9.0
@@ -107,17 +108,17 @@ func _impact(at: Vector3, hit_player: bool) -> void:
     var info: Dictionary = KINDS.get(kind, KINDS["bottle"])
     var parent := get_parent()
     Sfx.play(info["break_sound"], at, 0.0)
-    _burst(parent, at, info["color"], int(info["shards"]), 0.04 if kind == "bottle" else 0.06, kind == "bottle")
-    _burst(parent, at, info["dust"], 8, 0.1, false, 0.8)
+    _burst(parent, at, info["color"], int(info["shards"]), 0.07 if kind == "bottle" else 0.1, kind == "bottle", "astilla")
+    _burst(parent, at, info["dust"], 8, 0.16, false, "polvo", 0.8)
     if hit_player:
         Sfx.play("thrown_hit", at, -1.0)
         BloodBurst.spawn(parent, at, (at - _origin).normalized(), 0.8)
-        _target.take_damage(damage, _origin)
+        _target.take_damage(damage, _origin, true)
     queue_free()
 
 
 ## Salpicadura de partículas (esquirlas brillantes de vidrio, trozos de ladrillo o polvo).
-static func _burst(parent: Node, at: Vector3, color: Color, amount: int, size: float, glow: bool, speed_scale: float = 1.0) -> void:
+static func _burst(parent: Node, at: Vector3, color: Color, amount: int, size: float, glow: bool, shape: String, speed_scale: float = 1.0) -> void:
     var particles := CPUParticles3D.new()
     particles.one_shot = true
     particles.explosiveness = 0.95
@@ -132,12 +133,9 @@ static func _burst(parent: Node, at: Vector3, color: Color, amount: int, size: f
     particles.scale_amount_max = 1.3
     var quad := QuadMesh.new()
     quad.size = Vector2(size, size)
-    var material := StandardMaterial3D.new()
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    material.albedo_color = color.lightened(0.15) if glow else color
-    material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-    material.billboard_keep_scale = true
-    quad.material = material
+    quad.material = SPECK.material(shape, color.lightened(0.15) if glow else color)
+    particles.angle_min = -180.0
+    particles.angle_max = 180.0
     particles.mesh = quad
     parent.add_child(particles)
     particles.global_position = at

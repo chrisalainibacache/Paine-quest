@@ -23,7 +23,7 @@ func _ready() -> void:
     if resume_data.is_empty():
         resume_data = SESSION_RESUME.load_session()
     if not resume_data.is_empty():
-        GameState.from_data(resume_data.get("game_state", {}))
+        SESSION_RESUME.restore_game_state(resume_data)
         SESSION_RESUME.pending_session = resume_data
     elif not GameState.started:
         GameState.new_game()
@@ -50,10 +50,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
     if not get_tree().paused:
         GameState.play_time += delta
+        if loader.room != null and not SceneLoader.is_busy():
+            Diag.frame(loader.room.scene_file_path.get_file().get_basename() + (" (escena)" if Dialogue.holds() > 0 else ""), delta)
 
 
-## Tras morir: vuelve al último punto de ESTA partida (máquina de escribir o inicio),
-## nunca a un guardado viejo de otra partida.
+## Tras morir: vuelve al último punto de ESTA partida (la entrada de la sala, o la máquina de escribir si es más nueva), nunca a un
+## guardado viejo de otra partida.
 func retry() -> void:
     SESSION_RESUME.clear_session()
     if not GameState.restore_checkpoint():
@@ -90,6 +92,9 @@ func continue_after_reward() -> void:
 ## Android puede pausar la aplicación al abrir otra app. Guardamos una sesión
 ## temporal independiente del guardado manual de las máquinas de escribir.
 func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+        _go_back()
+        return
     if what == NOTIFICATION_APPLICATION_RESUMED:
         # Si seguimos en el mismo proceso, no necesitamos restaurar nada: la
         # escena y la UI siguen vivas. Borra el snapshot de la pausa anterior.
@@ -98,9 +103,24 @@ func _notification(what: int) -> void:
         return
     if what != NOTIFICATION_APPLICATION_PAUSED and what != NOTIFICATION_WM_CLOSE_REQUEST:
         return
-    if player != null and player.is_alive() and loader.room != null and not loader.busy and not Dialogue.is_open():
+    # Con un mensaje abierto también se guarda: lo que el mensaje cuenta (recoger, abrir,
+    # leer) ya quedó aplicado en GameState. Antes se borraba el snapshot y, si Android
+    # cerraba el juego, se volvía a la última máquina de escribir. Solo las escenas
+    # guionadas (Dialogue.hold) siguen sin foto, porque su estado no está en GameState.
+    if player != null and player.is_alive() and loader.room != null and not loader.busy \
+            and Dialogue.holds() == 0:
         var saved: bool = SESSION_RESUME.save_session(player, $InventoryMenu, loader.room)
         if not saved:
             SESSION_RESUME.clear_session()
     else:
         SESSION_RESUME.clear_session()
+
+
+## Botón o gesto «atrás» del teléfono: abre y cierra la mochila. Antes cerraba el juego de golpe, y con el gesto desde el borde eso pasaba
+## al mover el stick.
+func _go_back() -> void:
+    if $InventoryMenu.visible:
+        if not Dialogue.is_open():
+            $InventoryMenu.close()
+    elif player != null and player.is_alive() and not player.controls_locked and not Dialogue.is_open() and not loader.busy and not get_tree().paused:
+        $InventoryMenu.open(player)

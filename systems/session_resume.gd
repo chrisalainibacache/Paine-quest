@@ -34,6 +34,9 @@ static func save_session(player: Player, inventory_menu: Node, room: Room) -> bo
         "version": SESSION_VERSION,
         "saved_at": Time.get_unix_time_from_system(),
         "game_state": game_data,
+        # Punto de reintento de ESTA partida: sin él, morir tras un arranque en frío
+        # caía en GameState.new_game() y se perdía todo el avance.
+        "run_checkpoint": GameState.run_checkpoint.duplicate(true),
         "player_velocity": var_to_str(player.velocity),
         "inventory_ui": menu_state,
         "enemies": _capture_enemies(room),
@@ -71,6 +74,22 @@ static func load_session() -> Dictionary:
         clear_session()
         return {}
     return data
+
+
+## Reconstruye GameState desde un snapshot (arranque en frío) junto con su punto de
+## reintento. Snapshots viejos sin él: se usa la última máquina de escribir y, si no
+## hay, el estado reanudado.
+static func restore_game_state(data: Dictionary) -> void:
+    GameState.from_data(data.get("game_state", {}))
+    var checkpoint: Variant = data.get("run_checkpoint", {})
+    if checkpoint is Dictionary and not (checkpoint as Dictionary).is_empty():
+        GameState.run_checkpoint = (checkpoint as Dictionary).duplicate(true)
+        return
+    var manual := SaveSystem.read_data()
+    if not manual.is_empty():
+        GameState.run_checkpoint = manual
+    else:
+        GameState.mark_checkpoint()
 
 
 static func apply_pending(player: Player, room: Room, inventory_menu: Node) -> void:

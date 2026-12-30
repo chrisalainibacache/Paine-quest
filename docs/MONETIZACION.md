@@ -16,7 +16,8 @@
 | Sonidos (armas, infectados, puertas, ambientes) | `assets/audio/` | OpenGameArt, CC0 | 🟢 |
 | Zombi con polera | `infected_shirt.glb` | Pixelhouse, **CC-BY 3.0** | 🟡 crédito visible en el juego |
 | Música (6 pistas) | `assets/audio/music/` | Kevin MacLeod, **CC-BY 4.0** | 🟡 crédito visible en el juego |
-| Isabella (modelo «Erika Archer» + animación de trote) | `assets/characters/cony/` | **Mixamo (Adobe)** | 🟡 Se puede usar en un juego comercial, **no redistribuir los archivos sueltos** (el repositorio es público) |
+| Isabella (cuerpo) | `assets/characters/isabella/` | Microsoft Rocketbox, **MIT** | ✅ con su aviso en `LICENSE.txt` |
+| Trote de Isabella; modelo anterior («Erika Archer», fuera del APK) | `assets/characters/cony/`, `cony_jog.res` | **Mixamo (Adobe)** | 🟡 Se puede usar en un juego comercial, **no redistribuir los archivos sueltos** (el repositorio es público) |
 | Infectados PSX: común, pálido, obrero, quemado, pesado | `infected_psx_05`, `infected_pale`, `infected_worker`, `infected_burnt`, `character_monster_07` | Bajados gratis de itch.io; sin README en el Drive | 🟡 se conservan (riesgo aceptado) |
 | Calle: vehículos, barreras, conos | `assets/environment/atomic_realm_post_apocalyptic/` | Atomic Realm (itch.io): comercial ✔, redistribuir ✘ | 🟡 repositorio privado |
 | Armas: Mauser, lanzagranadas, bazuca | `mauser.glb`, `grenade_launcher.glb`, `bazooka.glb` | Heavy Weapons Pack, bajado gratis de itch.io, sin archivo de licencia | 🟡 se conservan por decisión de Chris (riesgo aceptado) |
@@ -49,8 +50,8 @@ limpiar el historial). Los packs *Character_Monster/Killer* (`infected_pale`, `i
 para este proyecto (no vienen de un pack con nombre de autor). Se tratan como propios; Chris confirma si los generó/pidió él.
 
 ### Decisiones de Chris y de Claude (2026-11-20)
-- **Modelo de ingresos:** juego gratis con **anuncios con recompensa opcionales** (munición, curativo, continuar) + compra
-  opcional «quitar anuncios». Decidido por Chris.
+- **Modelo de ingresos:** juego gratis con **anuncios con recompensa opcionales** (curativo, continuar) + compra
+  opcional «quitar anuncios». Decidido por Chris. **2026-12-29: sin anuncio de munición** (Chris): que falten balas es parte del miedo.
 - **Grafitis y murales:** son del proyecto (Chris) → 🟢.
 - **Armas pesadas (Mauser, lanzagranadas, bazuca) y modelos PSX sin README:** **Chris decide usarlos tal cual.** No se
   reemplaza ni se rearma nada. Riesgo residual conocido y aceptado por Chris: como no hay README de esos packs, si en el futuro
@@ -76,8 +77,8 @@ archivos del repositorio público**, porque casi todas las licencias de pago pro
 - **Repositorio:** si algo 🔴 estuvo público, hay que **limpiar el historial de git** o crear un repositorio nuevo sin él.
 
 ## 2. Cómo ganar dinero (recomendación)
-**Modelo A (recomendado para empezar): gratis + anuncios con recompensa, solo opcionales.** Botón «VER ANUNCIO → +munición» o
-«+curación» cuando quedan pocas. Sin anuncios obligatorios ni entre salas (rompen el miedo). Compra opcional **«Quitar anuncios y
+**Modelo A (recomendado para empezar): gratis + anuncios con recompensa, solo opcionales.** Dos lugares: la mochila («+1 CURATIVO» cuando
+está en Peligro y no lleva ninguno) y la pantalla de muerte (seguir en la misma sala). Nunca a cambio de balas. Sin anuncios obligatorios ni entre salas (rompen el miedo). Compra opcional **«Quitar anuncios y
 recibir un paquete de ayuda»** (pago único).
 **Modelo B: de pago** (pago único, sin anuncios). Más limpio y sin depender de que Google acepte anuncios en un juego con
 violencia, pero casi nadie baja un juego pagado de un desconocido.
@@ -86,7 +87,7 @@ En Latinoamérica un anuncio con recompensa paga **del orden de 1 a 3 dólares p
 viendo 2 anuncios, serían **~2 dólares al día**. Es un ingreso pequeño hasta que haya miles de jugadores; el ingreso depende de
 **traer jugadores**, no de los anuncios. *(Cifras orientativas, no garantizadas.)*
 **Sobre «anuncios de armas o munición»:** no se puede elegir qué anuncios salen, y Google **prohíbe anunciar venta de armas
-reales**. La munición y las armas **dentro del juego** se pueden vender/regalar como recompensa (eso sí es posible).
+reales**. Dar munición **del juego** como recompensa sí se puede, pero se decidió no hacerlo.
 **Riesgo de anuncios:** los juegos con violencia gráfica pueden recibir menos anuncios o de menor valor. Plan alternativo:
 otra red de anuncios (AppLovin, Unity Ads) o el modelo B.
 

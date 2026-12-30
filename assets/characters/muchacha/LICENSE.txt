@@ -1,0 +1,4 @@
+muchacha.glb: cuerpo "Female_Adult_15" y cabeza "Female_Adult_12" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Blusa, falda, corbata y mochila hechas por nosotros; texturas reducidas a 1024 px.
+La licencia pide conservar este aviso:
+Copyright (c) Microsoft Corporation. MIT License.

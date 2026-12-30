@@ -1,0 +1,4 @@
+hernan.glb: "Construction_Male_05" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Sin casco; ropa, zapatos, piel y ojos repintados por nosotros; texturas reducidas a 1024 px.
+La licencia pide conservar este aviso:
+Copyright (c) Microsoft Corporation. MIT License.

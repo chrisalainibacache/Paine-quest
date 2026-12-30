@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/dialogue/dialogue.tscn" id="5_dialogue"]
 [ext_resource type="PackedScene" path="res://ui/inventory/inventory_menu.tscn" id="6_inventory"]
 [ext_resource type="Script" path="res://systems/audio_director.gd" id="7_audio"]
+[ext_resource type="Script" path="res://systems/pursuit.gd" id="8_pursuit"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -38,3 +39,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="AudioDirector" type="Node" parent="."]
 script = ExtResource("7_audio")
+
+[node name="Pursuit" type="Node" parent="."]
+script = ExtResource("8_pursuit")

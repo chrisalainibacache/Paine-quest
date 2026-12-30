@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.78, 0.77, 0.72, 1)
+roughness = 0.3
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.6, 0.59, 0.54, 1)
+roughness = 0.35
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.6, 0.6, 0.58, 1)
+roughness = 0.25
+metallic = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+top_radius = 0.09
+bottom_radius = 0.11
+height = 0.66
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.56, 0.17, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.56, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.42, 0.006, 0.28)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.004
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.12
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.13
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.09, 0.014, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(0.56, 0.84, 0.44)
+
+[node name="Washbasin" type="Node3D"]
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.33, -0.1)
+mesh = SubResource("CylinderMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.74, 0)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Splash" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, -0.19)
+mesh = SubResource("BoxMesh_6")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Basin" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.827, 0.03)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Drain" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.832, 0.03)
+mesh = SubResource("CylinderMesh_8")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="TapPost" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.88, -0.14)
+mesh = SubResource("CylinderMesh_9")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.935, -0.08)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_10")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, -0.14)
+mesh = SubResource("BoxMesh_11")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Col" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.42, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Col"]
+shape = SubResource("BoxShape3D_12")

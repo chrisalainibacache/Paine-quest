@@ -27,14 +27,13 @@ Antes de trabajar, lee `docs/GDD.md` (diseño), `docs/ARCHITECTURE.md` (código)
 - Revisar el arte con `tools/capture_rooms.gd` (necesita xvfb).
 
 ## Verificación antes de cada commit
-- Ejecutar las 3 pruebas headless con `GODOT=... ./tools/run_tests.sh` (falla también ante "SCRIPT ERROR"; las pruebas sueltas pueden decir OK con un script roto): `tests/smoke_test.gd`, `tests/systems_test.gd`,
-  `tests/levels_test.gd` (las mismas que corre GitHub antes de publicar el APK).
+- Ejecutar `GODOT=<ruta> ./tools/run_tests.sh` (20 suites, ~6 min). Debe terminar en EXIT 0 y sin «SCRIPT ERROR»: las pruebas sueltas pueden decir OK con un script roto.
 - No subir archivos de `.godot/` ni builds.
 
 ## Plan vigente (memoria del equipo, diciembre)
 - **Publicar en Google Play solo los capítulos 1 y 2.** El capítulo 2 termina en suspenso (cartel BUIN). El 3 y el 4 llegan después.
 - Dirección de Chris: **pocos puzles, harto disparo, juego rápido, suspenso.** Sin baúl. No hay «carabineros»: es la **milicia** (parche MILICIA).
 - Plan maestro: `docs/REVISION_CAP1_2_OPUS.md` (límites, lógica de objetos, guion con textos finales, suspenso y acción, gráfica, quién hace qué). Los textos de ese documento se usan **tal cual**.
-- Reparto: Opus decide y revisa; **agentes Sonnet implementan en serie** (S1 motor + cap. 1, S2 cap. 2 + física, S3 gráfica); un **agente Haiku** verifica cada entrega; ChatGPT solo textos de tienda y revisión del habla (`docs/CHATGPT_P22_PROMPT.md`), nunca código.
+- Reparto: Opus decide y revisa; **agentes Sonnet implementan en serie** (S1 motor + cap. 1, S2 cap. 2 + física, S3 gráfica); un **agente Haiku** verifica cada entrega; ChatGPT hace textos de tienda y revisión del habla (`docs/CHATGPT_P22_PROMPT.md`) y **puede programar solo tareas acotadas con un prompt de encargo** (hoy: T2 subtítulos legibles y T3 cortes entre cámaras pintadas de `docs/CHATGPT_P24_ESCENAS_CINE_PROMPT.md`, en una rama `chatgpt/...`, nunca en `main`, y **siempre verificado por un agente Haiku y revisado por Claude** antes de fusionar); no genera imágenes (las hace Chris en Nano Banana, `docs/NANOBANANA_PERSONAJES_PROMPTS.md`).
 - Movimiento (Isabella e infectados) y gráfica: `docs/PLAN_MOVIMIENTO_GRAFICA.md` (encargos S4a, S4b y S3 con valores y comprobaciones). Orden: S1 → S2 → S4b (infectados, primero Z10–Z13) → S5 (moribundos que hablan, gente viva que huye + milicia) → S4a → S3 → re-render → APK, con verificación de Haiku entre etapas.
 - Las notas de avance de cada agente van al final de su documento (§5).

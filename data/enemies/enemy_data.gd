@@ -6,6 +6,10 @@ extends Resource
 @export var health: int = 5
 @export var walk_speed: float = 0.75
 @export var turn_speed: float = 3.0
+## Velocidad de giro en grados por segundo (Z2): constante, no un lerp. Comunes 150, rápido 300, pesado 90, Skull 120.
+@export var turn_deg_per_s: float = 150.0
+## Peso de cada perfil de andar en infected_gait.gd: arrastre, brazos caídos, sonámbulo, torcido (E2).
+@export var gait_weights: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
 ## Distancia a la que nota a Isabella (si la ve).
 @export var notice_range: float = 9.0
 @export var attack_range: float = 1.15
@@ -41,3 +45,7 @@ extends Resource
 @export var throw_max_range: float = 8.0
 ## Equipo especial que se arma por código sobre el modelo ("" = ninguno, "skull" = el jefe del capítulo 4).
 @export var kit: String = ""
+## Otra textura para un material del modelo, por nombre del material (la mordida del cabo Fuentes, el abrigo de la señora de Hernán).
+@export var skins: Dictionary[String, Texture2D] = {}
+## Lo mismo, pero recién cuando el moribundo se levanta (dying_survivor.gd).
+@export var turned_skins: Dictionary[String, Texture2D] = {}

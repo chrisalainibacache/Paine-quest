@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" path="res://data/documents/document_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "signal_manual"
+title = "Manual de enclavamientos"
+pages = PackedStringArray("4.2 Maniobras en el desvío. Antes de accionar la palanca 2 (DESVÍO), el cabinero confirma por teléfono que la vía está libre. La palanca 3 (BLOQUEO) no se suelta hasta que el tren haya pasado completo. Toda maniobra se anota en el libro de turnos, con la hora y el nombre de quien la hace.\n\n[i]En el margen, a lápiz: «Ya no se usa. Ahora lo manejan desde Santiago.»[/i]")
+style = "book"
+header = "Manual de enclavamientos · Cabina de señales"
+footer = "— 47 —"
+dated = false
