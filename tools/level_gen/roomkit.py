@@ -220,6 +220,20 @@ class Kit:
         p.update({"text": '"%s"' % text, "font_size": str(size), "pixel_size": "0.004", "modulate": col(color), "outline_size": "0"})
         self.s.node(name, "Label3D", parent, **p)
 
+    def wall_sign(self, name, pos, text, letters, wall, least=None, depth=0.03, kind=0):
+        """Letrero de verdad (levels/kit/wall_sign.gd): placa con pernos y el nombre encima. pos va en el muro; wall = hacia dónde mira:
+        '+z', '-z', '+x' o '-x'. Se dibuja encima de la foto de la sala: `least` (ancho, alto) tapa el nombre que la foto traía escrito.
+        kind: 0 azul, 1 roja, 2 tarjeta de casillero."""
+        self.group("Interactables")
+        p = {"position": v3(pos)}
+        turn = {"+z": 0, "-z": math.pi, "+x": math.pi / 2, "-x": -math.pi / 2}[wall]
+        if turn: p["rotation"] = v3((0, turn, 0))
+        p.update({"script": self.s.res("res://levels/kit/wall_sign.gd", "Script"), "text": '"%s"' % text, "letters": fmt(letters)})
+        if least: p["least"] = "Vector2(%s, %s)" % (fmt(least[0]), fmt(least[1]))
+        if depth != 0.03: p["depth"] = fmt(depth)
+        if kind: p["kind"] = str(kind)
+        self.s.node(name, "Node3D", "Interactables", **p)
+
     # --- Interactuables
     def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None, bolted=None):
         self.group("Interactables")

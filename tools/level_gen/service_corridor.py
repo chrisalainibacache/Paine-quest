@@ -10,7 +10,7 @@ k.shell(-6.0, 6.0, -1.0, 1.0, H, floor="concrete_floor", wall="concrete_wall", c
 k.door_frame("ToOffice", -6.0, 0.0, "z", width=1.0, wall_side=1)
 k.door_frame("ToBathrooms", -4.0, 1.0, "x", width=1.1, wall_side=-1)
 k.door_frame("ToStore", 6.0, 0.0, "z", width=1.1, wall_side=-1, panel="metal")
-k.label("StoreSign", "Details", (5.95, 2.3, 0.0), "BODEGA", 30, (0.8, 0.75, 0.6), rot=(0, -math.pi / 2, 0))
+k.wall_sign("StoreSign", (6.0, 2.3, 0.0), "BODEGA", 0.12, "-x", least=(1.04, 0.2), depth=0.085)
 # Casilleros, banca y cañerías.
 for i in range(4):
     k.block("Locker%d" % i, "Details", (-3.3 + i * 0.58, 0.95, -0.76), (0.55, 1.9, 0.44), "metal")
@@ -68,7 +68,7 @@ with k.untracked():
     k.container("HectorLocker", (-2.72, 0, -0.35), "station_locker", item_ids=("ammo_rifle", "ammo_9mm"), counts=(60, 20),
                 required_flag="puzzle:station_locker_code:code_solved", reach=1.1,
                 locked_text="Casillero «H. SOTO». Candado de cuatro números.")
-    k.label("HectorTag", "Interactables", (-2.72, 1.62, -0.52), "H. SOTO", 14, (0.92, 0.85, 0.6))
+    k.wall_sign("HectorTag", (-2.72, 1.62, -0.54), "H. SOTO", 0.05, "+z", least=(0.3, 0.1), depth=0.012, kind=2)
 k.leo_hint("LeoLocker", (-2.0, 0, 0.3), [
     "Leo: Casillero H. SOTO. Rosa guardó ahí las balas del arma larga.",
     "Leo: Rosa dejó la clave en un papel, en la boletería.",

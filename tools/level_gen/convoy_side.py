@@ -40,7 +40,7 @@ GX = X1 - 0.02
 k.block("GateFrame", "Walls", (GX, 1.3, 1.6), (0.1, 2.6, 2.2), "rust", solid=False)
 for j in range(6):
     k.block("GateBar%d" % j, "Walls", (GX - 0.05, 1.3, 0.65 + j * 0.38), (0.04, 2.5, 0.04), "metal", solid=False)
-k.label("UnderpassSign", "Walls", (GX - 0.03, 2.85, 1.6), "PASO BAJO NIVEL", 40, (0.85, 0.82, 0.7), rot=(0, -math.pi / 2, 0))
+k.wall_sign("UnderpassSign", (GX, 2.85, 1.6), "PASO BAJO NIVEL", 0.17, "-x", least=(2.0, 0.34), depth=0.045)
 for i, (x, z, r) in enumerate([(-9.5, 2.4, 0.3), (6.0, 2.7, 1.1), (-1.0, 1.0, 0.7)]):
     luggage(k, "Luggage%d" % i, (x, 0, z), r)
 k.decal("GraffitiRuta", "graffiti_ruta5", (-8.0, 2.0, 3.49), (3.0, 1.5), "-z", wear=0.35)

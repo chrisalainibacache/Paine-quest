@@ -15,30 +15,31 @@
 [ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="13_flicker_ligh"]
 [ext_resource type="PackedScene" path="res://levels/kit/props/stain.tscn" id="14_stain"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="15_concrete_flo"]
-[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="16_door"]
-[ext_resource type="Script" path="res://levels/kit/live/live_cue.gd" id="17_live_cue"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="18_pickup"]
-[ext_resource type="Resource" path="res://data/items/pistol.tres" id="19_pistol"]
-[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="20_ammo_9mm"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="21_note"]
-[ext_resource type="Resource" path="res://data/documents/ticket_log.tres" id="22_ticket_log"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/doc_ledger.tscn" id="23_doc_ledger"]
-[ext_resource type="Resource" path="res://data/puzzles/station_safe.tres" id="24_station_safe"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="25_container"]
-[ext_resource type="Resource" path="res://data/documents/station_safe_note.tres" id="26_station_safe"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/doc_sticky.tscn" id="27_doc_sticky"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="28_leo_hint"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="29_examine_spot"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="30_blood_smear"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="31_decal"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="32_blood_footpr"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="33_camera_zone"]
-[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="34_window_night"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/filing_cabinet.tscn" id="35_filing_cabin"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/wall_calendar.tscn" id="36_wall_calenda"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/notice_board.tscn" id="37_notice_board"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="38_extinguisher"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="39_travel_poste"]
+[ext_resource type="Script" path="res://levels/kit/wall_sign.gd" id="16_wall_sign"]
+[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="17_door"]
+[ext_resource type="Script" path="res://levels/kit/live/live_cue.gd" id="18_live_cue"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="19_pickup"]
+[ext_resource type="Resource" path="res://data/items/pistol.tres" id="20_pistol"]
+[ext_resource type="Resource" path="res://data/items/ammo_9mm.tres" id="21_ammo_9mm"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="22_note"]
+[ext_resource type="Resource" path="res://data/documents/ticket_log.tres" id="23_ticket_log"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_ledger.tscn" id="24_doc_ledger"]
+[ext_resource type="Resource" path="res://data/puzzles/station_safe.tres" id="25_station_safe"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="26_container"]
+[ext_resource type="Resource" path="res://data/documents/station_safe_note.tres" id="27_station_safe"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_sticky.tscn" id="28_doc_sticky"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="29_leo_hint"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="30_examine_spot"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_smear.png" id="31_blood_smear"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="32_decal"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_footprints.png" id="33_blood_footpr"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="34_camera_zone"]
+[ext_resource type="Material" path="res://levels/kit/materials/window_night.tres" id="35_window_night"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/filing_cabinet.tscn" id="36_filing_cabin"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/wall_calendar.tscn" id="37_wall_calenda"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/notice_board.tscn" id="38_notice_board"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="39_extinguisher"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/travel_poster.tscn" id="40_travel_poste"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -616,20 +617,20 @@ size = Vector3(0.26, 0.06, 1.24)
 surface = ExtResource("15_concrete_flo")
 solid = false
 
-[node name="CorridorSign" type="Label3D" parent="Office"]
-position = Vector3(3.95, 1.75, -0.6)
-rotation = Vector3(0, -1.5708, 0)
-text = "JEFATURA"
-font_size = 26
-pixel_size = 0.004
-modulate = Color(0.8, 0.75, 0.6, 1)
-outline_size = 0
-
 [node name="Interactables" type="Node3D" parent="."]
+
+[node name="CorridorSign" type="Node3D" parent="Interactables"]
+position = Vector3(4, 2.29, -0.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("16_wall_sign")
+text = "JEFATURA"
+letters = 0.11
+least = Vector2(0.94, 0.2)
+depth = 0.085
 
 [node name="DoorToWaitingRoom" type="Node3D" parent="Interactables"]
 position = Vector3(1.7, 0, 3.1)
-script = ExtResource("16_door")
+script = ExtResource("17_door")
 reach = 1.3
 target_room = "res://levels/station/waiting_room.tscn"
 target_spawn = "from_ticket_office"
@@ -637,7 +638,7 @@ prompt = "VOLVER"
 
 [node name="DoorToCorridor" type="Node3D" parent="Interactables"]
 position = Vector3(3.6, 0, -0.6)
-script = ExtResource("16_door")
+script = ExtResource("17_door")
 reach = 1.3
 target_room = "res://levels/station/oficina_jefe.tscn"
 target_spawn = "from_ticket_office"
@@ -645,13 +646,13 @@ marker_text = "JEFATURA"
 
 [node name="door_boleteria_cabina" type="Node3D" parent="Interactables"]
 position = Vector3(-3.6, 0, -2.2)
-script = ExtResource("16_door")
+script = ExtResource("17_door")
 reach = 1.3
 target_room = "res://levels/station/cabina_senales.tscn"
 target_spawn = "from_ticket_office"
 
 [node name="SceneBoleteria" type="Node3D" parent="Interactables"]
-script = ExtResource("17_live_cue")
+script = ExtResource("18_live_cue")
 id = "boleteria"
 requires_flags = PackedStringArray("found:pistol")
 forbid_flags = PackedStringArray("beat:paz_1")
@@ -660,41 +661,41 @@ delay = 0.8
 
 [node name="GuardPistol" type="Node3D" parent="Interactables"]
 position = Vector3(-3.25, 0.78, -0.3)
-script = ExtResource("18_pickup")
-item = ExtResource("19_pistol")
+script = ExtResource("19_pickup")
+item = ExtResource("20_pistol")
 count = 1
 model_rotation = Vector3(0, 0.5, 0)
 sets_flag = "found:pistol"
 
 [node name="GuardAmmo" type="Node3D" parent="Interactables"]
 position = Vector3(-3.2, 0.77, -0.65)
-script = ExtResource("18_pickup")
-item = ExtResource("20_ammo_9mm")
+script = ExtResource("19_pickup")
+item = ExtResource("21_ammo_9mm")
 count = 12
 model_rotation = Vector3(0, 0.5, 0)
 
 [node name="Ammo" type="Node3D" parent="Interactables"]
 position = Vector3(-3.25, 0.77, -0.05)
-script = ExtResource("18_pickup")
-item = ExtResource("20_ammo_9mm")
+script = ExtResource("19_pickup")
+item = ExtResource("21_ammo_9mm")
 count = 15
 model_rotation = Vector3(0, 1.2, 0)
 
 [node name="Log" type="Node3D" parent="Interactables"]
 position = Vector3(-1.3, 1.05, 2.55)
-script = ExtResource("21_note")
-document = ExtResource("22_ticket_log")
+script = ExtResource("22_note")
+document = ExtResource("23_ticket_log")
 reach = 1.4
 prompt = "LEER LIBRO"
 
-[node name="Paper" parent="Interactables/Log" instance=ExtResource("23_doc_ledger")]
+[node name="Paper" parent="Interactables/Log" instance=ExtResource("24_doc_ledger")]
 rotation = Vector3(0, 0.2, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
 [node name="SafeContents" type="Node3D" parent="Interactables"]
 position = Vector3(2.55, 0, -3)
-script = ExtResource("25_container")
-puzzle = ExtResource("24_station_safe")
+script = ExtResource("26_container")
+puzzle = ExtResource("25_station_safe")
 content_item_ids = PackedStringArray("ammo_9mm", "handroll")
 counts = PackedInt32Array(15, 1)
 reach = 1.2
@@ -702,40 +703,40 @@ focus_penalty = 0.6
 
 [node name="SignalDiagram" type="Node3D" parent="Interactables"]
 position = Vector3(2.8, 0.93, -3.15)
-script = ExtResource("21_note")
-document = ExtResource("26_station_safe")
+script = ExtResource("22_note")
+document = ExtResource("27_station_safe")
 reach = 1.2
 prompt = "LEER NOTA"
 focus_penalty = 0.6
 
-[node name="Paper" parent="Interactables/SignalDiagram" instance=ExtResource("27_doc_sticky")]
+[node name="Paper" parent="Interactables/SignalDiagram" instance=ExtResource("28_doc_sticky")]
 rotation = Vector3(0, 0.3, 0)
 scale = Vector3(1.6, 1.6, 1.6)
 
 [node name="LeoSafe" type="Marker3D" parent="."]
 position = Vector3(2.2, 0, -1.6)
-script = ExtResource("28_leo_hint")
+script = ExtResource("29_leo_hint")
 lines = PackedStringArray("Leo: Rosa dejó un papel sobre la caja fuerte. Es para Raúl.", "Leo: Rosa le dejó la clave a Raúl. Es una hora.", "Leo: La hora del reloj de la sala de espera. Está en el libro.")
 hide_if_flag = "puzzle:station_locker_code:code_solved"
 
 [node name="Windows" type="Node3D" parent="Interactables"]
 position = Vector3(-0.8, 0, 2.2)
-script = ExtResource("29_examine_spot")
+script = ExtResource("30_examine_spot")
 reach = 1
 lines = PackedStringArray("Por la ventanilla se ve la sala de espera.", "Rosa vendía boletos aquí. Veía llegar a todo el pueblo.")
 
 [node name="Decals" type="Node3D" parent="."]
 
-[node name="SmearDesk" parent="Decals" instance=ExtResource("31_decal")]
+[node name="SmearDesk" parent="Decals" instance=ExtResource("32_decal")]
 position = Vector3(-3.985, 1.5, 0.95)
 rotation = Vector3(0, 1.5708, -0.2)
-texture = ExtResource("30_blood_smear")
+texture = ExtResource("31_blood_smear")
 size = Vector2(1, 0.5)
 
-[node name="Footprints" parent="Decals" instance=ExtResource("31_decal")]
+[node name="Footprints" parent="Decals" instance=ExtResource("32_decal")]
 position = Vector3(2.2, 0.018, 1)
 rotation = Vector3(-1.5708, 1.57, 0)
-texture = ExtResource("32_blood_footpr")
+texture = ExtResource("33_blood_footpr")
 size = Vector2(1.6, 0.8)
 
 [node name="Cameras" type="Node3D" parent="."]
@@ -760,13 +761,13 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="LeoGuardDesk" type="Marker3D" parent="."]
 position = Vector3(-1.5, 0, -0.65)
-script = ExtResource("28_leo_hint")
+script = ExtResource("29_leo_hint")
 lines = PackedStringArray("Leo: El escritorio del guardia. Ahí quedó su pistola.", "Leo: Esa pistola era de don Héctor. A él ya no le sirve.", "Leo: Recoge la pistola y las balas del escritorio del guardia.")
 hide_if_flag = "found:pistol"
 
 [node name="LeoCorridor" type="Marker3D" parent="."]
 position = Vector3(1.6, 0, -0.6)
-script = ExtResource("28_leo_hint")
+script = ExtResource("29_leo_hint")
 lines = PackedStringArray("Leo: Esta puerta dice JEFATURA.", "Leo: Detrás de JEFATURA respira alguien. Despacio.", "Leo: JEFATURA da a la oficina. La bodega está al fondo del pasillo.")
 show_if_flag = "found:pistol"
 hide_if_item = "gate_key"
@@ -851,7 +852,7 @@ omni_range = 6.5
 [node name="NightWindow" type="MeshInstance3D" parent="Detail"]
 position = Vector3(1.75, 2.2, -3.48)
 mesh = SubResource("BoxMesh_8")
-material_override = ExtResource("34_window_night")
+material_override = ExtResource("35_window_night")
 
 [node name="NightWindowSill" type="StaticBody3D" parent="Detail"]
 position = Vector3(1.75, 1.66, -3.42)
@@ -902,21 +903,21 @@ size = Vector3(0.03, 1, 0.03)
 surface = ExtResource("8_metal")
 solid = false
 
-[node name="Archive" parent="Props" instance=ExtResource("35_filing_cabin")]
+[node name="Archive" parent="Props" instance=ExtResource("36_filing_cabin")]
 position = Vector3(1.4, 0, -3.18)
 
-[node name="Calendar" parent="Props" instance=ExtResource("36_wall_calenda")]
+[node name="Calendar" parent="Props" instance=ExtResource("37_wall_calenda")]
 position = Vector3(3, 1.75, -3.5)
 
-[node name="Avisos" parent="Props" instance=ExtResource("37_notice_board")]
+[node name="Avisos" parent="Props" instance=ExtResource("38_notice_board")]
 position = Vector3(3.96, 0.1, -2.2)
 rotation = Vector3(0, -1.5708, 0)
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("38_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("39_extinguisher")]
 position = Vector3(3.94, 0.1, 0.55)
 rotation = Vector3(0, -1.5708, 0)
 
-[node name="TravelPoster" parent="Props" instance=ExtResource("39_travel_poste")]
+[node name="TravelPoster" parent="Props" instance=ExtResource("40_travel_poste")]
 position = Vector3(-3.97, 1.85, 2.15)
 rotation = Vector3(0, 1.5708, 0)
 
@@ -978,7 +979,7 @@ solid = false
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-2, 1.35, 0)
-script = ExtResource("33_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_7")
@@ -992,7 +993,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(2, 1.35, 0)
-script = ExtResource("33_camera_zone")
+script = ExtResource("34_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_8")

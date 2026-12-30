@@ -43,7 +43,7 @@ k.prop("Stain0", "Props", "stain", (0.4, 0.012, -0.4), rot=(0, 2.3, 0), scale=v3
 # Puertas: a la sala de espera (sur) y al pasillo de servicio (este).
 k.door_frame("ToWaiting", 1.7, 3.5, "x", width=1.0, wall_side=-1)
 k.door_frame("ToCorridor", 4.0, -0.6, "z", width=1.0, wall_side=-1)
-k.label("CorridorSign", "Office", (3.95, 1.75, -0.6), "JEFATURA", 26, (0.8, 0.75, 0.6), rot=(0, -math.pi / 2, 0))
+k.wall_sign("CorridorSign", (4.0, 2.29, -0.6), "JEFATURA", 0.11, "-x", least=(0.94, 0.2), depth=0.085)
 k.door("DoorToWaitingRoom", (1.7, 0, 3.1), "res://levels/station/waiting_room.tscn", "from_ticket_office", prompt="VOLVER")
 k.door("DoorToCorridor", (3.6, 0, -0.6), "res://levels/station/oficina_jefe.tscn", "from_ticket_office", marker="JEFATURA")
 k.door("door_boleteria_cabina", (-3.6, 0, -2.2), "res://levels/station/cabina_senales.tscn", "from_ticket_office")

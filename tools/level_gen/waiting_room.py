@@ -72,8 +72,6 @@ block("DoorPanel", "TicketOffice", (2.9, 1.1, -D / 2 + 0.04), (1.0, 2.2, 0.06), 
 block("DoorFrameL", "TicketOffice", (2.34, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
 block("DoorFrameR", "TicketOffice", (3.46, 1.18, -D / 2 + 0.06), (0.1, 2.36, 0.1), "wood", solid=False)
 block("DoorLintel", "TicketOffice", (2.9, 2.32, -D / 2 + 0.06), (1.22, 0.1, 0.1), "wood", solid=False)
-s.node("DoorSign", "Label3D", "TicketOffice", position=v3((2.9, 1.75, -D / 2 + 0.08)), text='"SOLO PERSONAL"', font_size="22",
-       pixel_size="0.004", modulate=col((0.75, 0.2, 0.15)), outline_size="0")
 # Tubo fluorescente frío sobre las ventanillas.
 tube = s.subres("StandardMaterial3D", {"albedo_color": col((0.8, 0.85, 0.9)), "emission_enabled": "true",
                                        "emission": col((0.75, 0.85, 1.0)), "emission_energy_multiplier": "1.4"})
@@ -88,8 +86,6 @@ block("DoorPanel", "SouthDetails", (-2.5, 1.1, D / 2 - 0.04), (1.2, 2.2, 0.06), 
 block("DoorFrameL", "SouthDetails", (-3.16, 1.2, D / 2 - 0.06), (0.12, 2.4, 0.12), "wood", solid=False)
 block("DoorFrameR", "SouthDetails", (-1.84, 1.2, D / 2 - 0.06), (0.12, 2.4, 0.12), "wood", solid=False)
 block("DoorLintel", "SouthDetails", (-2.5, 2.46, D / 2 - 0.06), (1.44, 0.12, 0.12), "wood", solid=False)
-s.node("ExitSign", "Label3D", "SouthDetails", position=v3((-2.5, 2.75, D / 2 - 0.03)), rotation=v3((0, math.pi, 0)),
-       text='"ANDÉN 1"', font_size="48", pixel_size="0.004", modulate=col((0.85, 0.8, 0.65)), outline_size="0")
 prop("Clock", "SouthDetails", "wall_clock", (0.6, 1.95, D / 2 - 0.03), rot=(0, math.pi, 0), scale=v3((1.7, 1.7, 1.7)))   # a la altura de los ojos y grande: es la pista de la caja fuerte
 # Balazo en el vidrio del reloj (lo cuenta el texto al examinarlo).
 hole = s.subres("StandardMaterial3D", {"albedo_color": col((0.03, 0.03, 0.03)), "roughness": "0.9"})
@@ -140,6 +136,10 @@ DC("DampCenter", "damp_stain", (0.9, 0.014, 1.5), 2.0, "up", rot=0.9)
 
 # --- Interactuables -------------------------------------------------------
 s.node("Interactables", "Node3D", ".")
+# Letreros de verdad (levels/kit/wall_sign.gd), encima del nombre que la foto traía escrito en la puerta y en el muro.
+SIGN = s.res("res://levels/kit/wall_sign.gd", "Script")
+s.node("DoorSign", "Node3D", "Interactables", position=v3((2.9, 1.72, -D / 2 + 0.07)), script=SIGN, text='"SOLO PERSONAL"', letters="0.085", least="Vector2(0.8, 0.17)", depth="0.02", kind="1")
+s.node("ExitSign", "Node3D", "Interactables", position=v3((-2.5, 2.75, D / 2)), rotation=v3((0, math.pi, 0)), script=SIGN, text='"ANDÉN 1"', letters="0.19", least="Vector2(1.05, 0.33)")
 interact("DoorToPlatform", "door", (-2.5, 0, D / 2 - 0.35), target_room='"res://levels/station/platform.tscn"',
          target_spawn='"from_waiting_room"', reach="1.3", prompt='"VOLVER"')
 interact("DoorToTicketOffice", "door", (2.9, 0, -D / 2 + 0.35), reach="1.3",
