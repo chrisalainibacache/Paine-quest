@@ -120,7 +120,7 @@ def brick():
     random.seed(7)
     for v in o.data.vertices:   # cantos comidos
         v.co *= 1.0 - random.random() * 0.05
-    o.data.materials.append(plain("ladrillo", (0.30, 0.095, 0.055), 0.95))
+    o.data.materials.append(plain("ladrillo", (0.17, 0.05, 0.032), 0.95))
     save(o, "brick", False)
 
 

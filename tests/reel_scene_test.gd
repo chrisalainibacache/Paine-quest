@@ -160,6 +160,11 @@ func _changed(before: Array, after: Array) -> Array:
 func _state(room: Node3D) -> Array:
     var out := []
     for node: Node3D in room.find_children("*", "Node3D", true, false):
-        if node.find_parent("Elenco") == null and node.name != "Elenco" and node.get_script() != REEL and not String(node.name).begins_with("@"):   # sin los destellos, que laten solos
+        if node.find_parent("Elenco") == null and node.name != "Elenco" and node.get_script() != REEL and not String(node.name).begins_with("@") and not _is_thrown(node):   # sin los destellos, que laten solos
             out.append([String(room.get_path_to(node)), node.visible, node.is_processing() if node is Light3D else false])
     return out
+
+
+## La botella, la piedra o el fierro que un infectado alcanza a tirar antes o después de la escena: no es cosa de ella.
+func _is_thrown(node: Node) -> bool:
+    return (node.scene_file_path + node.get_parent().scene_file_path).contains("res://assets/props/thrown/")
