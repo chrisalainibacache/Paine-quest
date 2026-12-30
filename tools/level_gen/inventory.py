@@ -58,9 +58,8 @@ button("Examine", "Root/Info/Buttons", "EXAMINAR", 24, custom_minimum_size="Vect
 button("Combine", "Root/Info/Buttons", "COMBINAR", 24, custom_minimum_size="Vector2(0, 50)")
 button("Discard", "Root/Info/Buttons", "DESCARTAR", 24, custom_minimum_size="Vector2(0, 50)")
 button("Move", "Root/Info/Buttons", "GUARDAR", 24, custom_minimum_size="Vector2(0, 50)")
-s.node("RewardButtons", "HBoxContainer", "Root/Info", theme_override_constants_separation="14", **rect(left=24, top=220, right=856, bottom=276))
-button("RewardAmmo", "Root/Info/RewardButtons", "VER ANUNCIO: +MUNICIÓN", 19, size_flags_horizontal="3", custom_minimum_size="Vector2(0, 56)")
-button("RewardHeal", "Root/Info/RewardButtons", "VER ANUNCIO: +1 CURATIVO", 19, size_flags_horizontal="3", custom_minimum_size="Vector2(0, 56)")
+# Hasta 600, como la descripción: a todo el ancho tapaba DESCARTAR y GUARDAR.
+button("RewardHeal", "Root/Info", "VER ANUNCIO: +1 CURATIVO", 19, **rect(left=24, top=220, right=600, bottom=276))
 # Notas.
 s.node("Notes", "ScrollContainer", "Root", **rect(left=360, top=118, right=1240, bottom=694))
 # Cuadrícula de 2 columnas: caben 18 notas sin tener que arrastrar (con 10 en una
