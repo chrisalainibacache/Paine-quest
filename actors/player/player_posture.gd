@@ -110,7 +110,7 @@ func _process_modification_with_delta(delta: float) -> void:
     # Con el arma en las manos (apuntar, recargar o una acción) el brazo izquierdo sigue al clip.
     var busy: bool = _player.combat.aiming or _player.combat.reloading or _player.is_in_action()
     _arms = move_toward(_arms, 0.0 if busy else 1.0, ARM_RATE * dt)
-    var moving: bool = _player.get_speed() > 0.2 and not busy
+    var moving: bool = _player.get_speed() > 0.2 and not _player.is_in_action()   # también cojea si camina recargando
     _limp = move_toward(_limp, _danger * (_right_foot_planted() if moving else 0.0), ARM_RATE * dt)
     var turn := _player.quick_turn_progress()
     var turn_w := sin(PI * turn) if turn >= 0.0 else 0.0
