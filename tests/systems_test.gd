@@ -342,22 +342,19 @@ func _ads_inventory_offers(player: Player) -> void:
     var menu := (load("res://ui/inventory/inventory_menu.tscn") as PackedScene).instantiate()
     root.add_child(menu)
     menu.call("open", player)
-    var reward_ammo_button := menu.get_node("Root/Info/RewardButtons/RewardAmmo") as Button
-    var reward_heal_button := menu.get_node("Root/Info/RewardButtons/RewardHeal") as Button
+    var reward_heal_button := menu.get_node("Root/Info/RewardHeal") as Button
     Ads.reset_for_tests()
     Ads.configure_provider(provider)
-    _check(reward_ammo_button.visible, "mochila: aparece +MUNICIÓN cuando la reserva está vacía")
-    reward_ammo_button.pressed.emit()
-    _check(provider.pending.is_valid(), "mochila: +MUNICIÓN abre el proveedor")
-    provider.complete(true)
-    _check(GameState.inventory.count_of(AMMO) == Ads.config.pistol_ammo_reward,
-        "mochila: completar el anuncio entrega la cantidad configurada de balas")
+    menu.call("_refresh")
+    var offers := menu.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("VER ANUNCIO") and b.is_visible_in_tree())
+    _check(offers.is_empty(), "mochila: sin balas y sana, ningún anuncio las ofrece")
 
-    Ads.reset_for_tests()
     player.health = 20
     GameState.health = 20
     menu.call("_refresh")
     _check(reward_heal_button.visible, "mochila: aparece +1 CURATIVO en Peligro sin curativos")
+    for button: Button in menu.get_node("Root/Info/Buttons").get_children():
+        _check(not button.get_global_rect().intersects(reward_heal_button.get_global_rect()), "mochila: +1 CURATIVO no tapa %s" % button.text)
     reward_heal_button.pressed.emit()
     _check(provider.pending.is_valid(), "mochila: +1 CURATIVO abre el proveedor")
     provider.complete(true)
