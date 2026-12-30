@@ -134,7 +134,7 @@ func _escape(room: String, spawn: String, health: int, cornered := false, same :
         from = await _corner(isabella, same)
     var exits: Array[Door] = []
     for door: Door in body.room().find_children("*", "Door", true, false):
-        if not door.is_locked() or (door.one_way and door.one_way_origin):
+        if not door.is_bolted() and (not door.is_locked() or (door.one_way and door.one_way_origin)):
             exits.append(door)
     var start := body.frames
     var left := health

@@ -137,7 +137,7 @@ func _plan_room(path: String) -> Array:
     _doors = []
     for node in room.find_children("*", "Door", true, false):
         var door := node as Door
-        if not door.target_room.is_empty() and door.prompt != "VOLVER":
+        if not door.target_room.is_empty() and not door.prompt.begins_with("VOLVER"):
             _doors.append(door.global_position)
     var all_points: Array = Check.reachable(Check.walkable_points(space, Check.SEARCH_BOUNDS, STEP), Check.spawn_positions(room), STEP)
     # Dos niveles: el piso (cámaras de abajo) y los pisos elevados con sus escaleras (cámaras de arriba, con prioridad).

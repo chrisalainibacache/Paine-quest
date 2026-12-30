@@ -221,7 +221,7 @@ class Kit:
         self.s.node(name, "Label3D", parent, **p)
 
     # --- Interactuables
-    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None):
+    def door(self, name, pos, target_room, target_spawn, key=None, lock_id="", locked_text=None, prompt=None, reach=1.3, marker=None, metal_door=False, one_way=False, one_way_origin=True, requires_flag=False, one_way_locked_text=None, bolted=None):
         self.group("Interactables")
         p = {"position": v3(pos), "script": self.s.res(IA("door"), "Script"), "reach": fmt(reach)}
         if target_room: p["target_room"] = '"%s"' % target_room
@@ -237,6 +237,7 @@ class Kit:
             p["one_way_origin"] = "true" if one_way_origin else "false"
             if one_way_locked_text: p["one_way_locked_text"] = '"%s"' % one_way_locked_text
         if requires_flag: p["requires_flag"] = "true"
+        if bolted: p["bolted_until"], p["bolted_text"] = '"%s"' % bolted[0], '"%s"' % bolted[1]   # (sala que hay que conocer antes, lo que dice)
         self.s.node(name, "Node3D", "Interactables", **p)
 
     def pickup(self, name, pos, item, count=1, rot=(0, 0, 0), sets_flag=None, held_by=None, loose_position=None):
@@ -303,6 +304,14 @@ class Kit:
         self.group(parent) if "/" not in parent and parent != "." else None
         self.s.node(name, "OmniLight3D", parent, position=v3(pos), light_color=col(color), light_energy=fmt(energy), omni_range=fmt(rng),
                     script=self.s.res("res://levels/kit/flag_light.gd", "Script"), required_flag='"%s"' % flag, on_energy=fmt(energy))
+
+    def way_out(self, path, beyond, lines, after_flag=""):
+        """Por dónde se arranca de Skull la primera vez: Leo corre adelante y lo grita (levels/kit/way_out.gd). `path`: puntos por el piso."""
+        p = {"script": self.s.res("res://levels/kit/way_out.gd", "Script"),
+             "path": "PackedVector3Array(%s)" % ", ".join(fmt(float(n)) for at in path for n in at),
+             "beyond": '"%s"' % beyond, "lines": "PackedStringArray(%s)" % ", ".join('"Leo: %s"' % l for l in lines)}
+        if after_flag: p["after_flag"] = '"%s"' % after_flag
+        self.s.node("WayOut", "Node3D", ".", **p)
 
     def stalker_room(self, keep="", delay=0.0, overhead=False, charge=False, hold_intro=False):
         """Sala donde Skull puede perseguir a Isabella (levels/kit/stalker_room.gd). `keep`: infectado que se queda con él cerca."""

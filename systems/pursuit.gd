@@ -108,6 +108,12 @@ static func room_changed_shape() -> void:
     _instance.stalker.nav = _instance.nav
 
 
+## Pasó algo y recién vuelve el control: él la busca de nuevo, pero ella tiene estos segundos, viniera él como viniera.
+static func give_time(seconds: float) -> void:
+    if _instance != null and is_awake():
+        _instance._lose(seconds)
+
+
 static func release(who: String) -> void:
     _holds.erase(who)
 

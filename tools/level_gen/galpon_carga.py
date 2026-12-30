@@ -64,7 +64,11 @@ k.pickup("ShedShells", (2.2, 2.7, -2.4), "ammo_shells", 4)
 k.infected("Stowaway", (7.0, 0.05, -1.3), yaw=-math.pi / 2, appear_flag="salinas:muerto")   # lo atrajo el choque: antes, Salinas está solo
 k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
     "Leo: Lo pesado se guarda alto.",
-    "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben."])
+    "Leo: Lo pesado se guarda alto. Y lo que no quieres que roben."], hide_if="salinas:muerto")
+k.leo_hint("LeoStairs", (-6.4, 0, -1.9), [
+    "Leo: El vagón tapó la salida. Queda la de arriba.",
+    "Leo: Por la escalera se sube al altillo. Al final hay una puerta.",
+    "Leo: Sube la escalera y cruza el altillo. La puerta del final da a la pasarela."], show_if="salinas:muerto", hide_if="visited:pasarela_convoy")
 # --- Tope de vía de acero, del alto del bastidor del vagón (0,80 a 1,06): dos marcos de riel con tirante sobre un cimiento de hormigón y la viga que recibe
 # el golpe. El teniente escribe de pie, apoyado en la viga.
 blk("StopSill", "Stop", (2.20, 0.10, RZ), (0.44, 0.20, 2.30), "concrete_floor")
@@ -177,6 +181,10 @@ for name, x, y, z in (("WorkWest", -6.4, 3.6, 2.9), ("WorkMid", 0.2, 3.6, 2.9), 
     k.mesh(name + "Lens", "Lights/Work", (0.34, 0.16, 0.05), work, (x, y, z))
     k.mesh(name + "Hood", "Lights/Work", (0.42, 0.05, 0.2), k.s.res(M("metal"), "Material"), (x, y + 0.11, z - 0.06))
     k.light(name, "Lights/Work", (x, y - 0.1, z - 0.75), (1.0, 0.82, 0.58), 1.7, 6.5)
+# Y uno en el muro de la escalera: es por donde se arranca.
+k.mesh("WorkStairsLens", "Lights/Work", (0.34, 0.16, 0.05), work, (-4.4, 4.5, -2.9))
+k.mesh("WorkStairsHood", "Lights/Work", (0.42, 0.05, 0.2), k.s.res(M("metal"), "Material"), (-4.4, 4.61, -2.84))
+k.light("WorkStairs", "Lights/Work", (-4.4, 4.2, -2.1), (1.0, 0.82, 0.58), 1.5, 4.5)
 k.camera("West", (-5.0, 3.0, 0.0), (8.0, 6.0, 5.8), (-0.8, 3.6, 2.4), (-5.2, 0.5, -0.2), fov=60)
 k.camera("East", (3.5, 1.4, 0.0), (9.6, 2.8, 5.8), (-1.9, 3.3, 2.3), (2.4, 0.7, 0.4), fov=58)
 k.camera("Loft", (3.0, 4.3, -1.6), (10.5, 2.6, 2.6), (-1.6, 5.4, 2.2), (3.6, 2.8, -1.8), fov=60, priority=1)
@@ -185,6 +193,8 @@ for i, (x, z, r) in enumerate(((6.4, -2.3, 0.1), (5.1, -2.45, -0.2), (3.0, -2.4,
 k.s.nodes = [(h, p) for h, p in k.s.nodes if not ('parent="Detail"' in h and any('name="%s' % n in h for n in ("Dado", "Base")))]   # el zócalo del kit no va en un galpón de plancha
 for h, p in k.s.nodes:   # los estantes, pegados al muro
     if 'name="ShelfUnit' in h: x, y, z = map(float, p["position"][8:-1].split(",")); p["position"] = v3((x + (.4 if z < 0 else 0), y, math.copysign(2.66, z)))   # el del norte, hasta la escalera: la rendija entre ambos era una ratonera
+k.way_out([(-6.7, 0.0, -1.9), (-2.0, 2.7, -1.9), (6.9, 2.7, -1.9)], "pasarela_convoy",
+          ["¡Arriba, Isabella! ¡Por la escalera!", "¡La escalera! ¡Sube!", "¡Por acá arriba, sígueme!"], after_flag="salinas:muerto")
 k.stalker_room(keep="Stowaway", charge=True)
 k.save(REPO + "/levels/tracks/galpon_carga.tscn")
 print("galpon_carga ok")

@@ -17,6 +17,11 @@ const LEVER_OFF := deg_to_rad(-10.0)
 const WHEEL_RADIUS := 0.42
 const END_FLAG := "salinas:muerto"
 const HER_SPOT := Vector3(0.86, 0.05, 1.36)
+## Después de «El tope» retrocedió hasta el pie de la escalera y queda mirándola: es la única salida, y él entra por la puerta de al lado.
+const AFTER_SPOT := Vector3(-4.7, 0.05, 0.0)
+const STAIRS_FOOT := Vector3(-6.4, 0.0, -1.9)
+## Segundos antes de que Skull ande cerca (más lo que se demora en llegar a la puerta).
+const HEAD_START := 12.0
 
 @export var auto_start := true
 var step := Step.WAITING
@@ -95,6 +100,7 @@ func start_lista(player: Player) -> void:
 func start_tope(player: Player) -> void:
     step = Step.TOPE
     sheet.set("available", false)
+    _step_back()   # no se la ve hasta que termine: así la cámara de la sala ya es la de allá cuando vuelve el control
     tope.play(player, cast)
 
 
@@ -108,7 +114,7 @@ func _on_lista(completed: bool) -> void:
     if completed:
         _wait = 0.0
         sheet.set("available", true)
-        _place_player()
+        _place_player(HER_SPOT, PI * 0.5)
     scene_done.emit(&"lista")
 
 
@@ -116,21 +122,31 @@ func _on_tope(completed: bool) -> void:
     step = Step.DONE if completed else Step.SHEET
     if completed:
         GameState.set_flag(END_FLAG)
-        _place_player()
+        _step_back()
         _work_lights(true)
         Pursuit.room_changed_shape()
         _hold_pursuit()
+        Pursuit.give_time(HEAD_START)
     scene_done.emit(&"tope")
 
 
-## Isabella recupera el control donde la dejó el último plano.
-func _place_player() -> void:
+func _step_back() -> void:
+    var to := STAIRS_FOOT - AFTER_SPOT
+    _place_player(AFTER_SPOT, atan2(to.x, to.z))
+
+
+## Dónde recupera el control Isabella, y hacia dónde mira. Leo, a su lado.
+func _place_player(spot: Vector3, turn: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Player
-    if player != null:
-        player.global_position = to_global(HER_SPOT)
-        player.velocity = Vector3.ZERO
-        player.model.rotation.y = PI * 0.5
-        player.reset_motion()
+    if player == null:
+        return
+    player.global_position = to_global(spot)
+    player.velocity = Vector3.ZERO
+    player.model.rotation.y = turn
+    player.reset_motion()
+    var leo := get_tree().get_first_node_in_group("leo") as Node3D
+    if leo != null and spot != HER_SPOT:
+        leo.global_position = to_global(spot + Vector3(-0.8, 0.0, -0.7))
 
 
 ## roll: avance del vagón (1 = pegado a la viga); swing: ángulo de la lámpara; blood: avance de la sangre 0..1; lever: palanca del freno, 0 puesta y

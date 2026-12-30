@@ -23,11 +23,11 @@ for i, (x, z, s) in enumerate([(-3.5, 0.4, 1.8), (1.0, -0.5, 2.2), (4.6, 0.6, 1.
     k.decal("Water%d" % i, "damp_stain", (x, 0.013, z), s, "up", rot=i * 1.3)
 k.decal("Drag", "blood_drag", (2.0, 0.015, 0.2), (3.0, 1.0), "up", rot=3.1)
 # Interactuables.
-k.door("ToConvoy", (-6.6, 0, 0.0), T % "convoy_side", "from_underpass", prompt="SUBIR", reach=1.3,
+k.door("ToConvoy", (-6.6, 0, 0.0), T % "convoy_side", "from_underpass", prompt="VOLVER AL CONVOY", reach=1.3,
        lock_id="underpass_gate", one_way=True, one_way_origin=True, metal_door=True)   # al cruzarla queda abierta de los dos lados
 k.door("ToSwitchHouse", (6.6, 0, 0.0), T % "switch_house", "from_underpass", reach=1.3)
 # Escotilla al cuarto de drenaje: solo se abre desde el otro lado (atajo).
-k.door("ToDrain", (-3.0, 0, 1.4), T % "cuarto_drenaje", "from_underpass", prompt="SUBIR", reach=1.3,
+k.door("ToDrain", (-3.0, 0, 1.4), T % "cuarto_drenaje", "from_underpass", prompt="VOLVER", reach=1.3,
        lock_id="tracks_shortcut_drain", one_way=True, one_way_origin=False, metal_door=True)
 k.pickup("Ammo", (-1.5, 0.0, -1.5), "ammo_9mm", 15, rot=(0, 0.6, 0))
 k.pickup("Handroll", (3.6, 0.0, 1.5), "handroll", rot=(0, 1.0, 0))
@@ -56,6 +56,7 @@ k.door_frame("FrameDrain", -3.0, 1.8, "x", width=1.0, wall_side=-1, panel="metal
 # Los pasos del techo suenan mientras se lee la intro: siete, de la entrada hacia la salida, más graves y lentos que los de la estación.
 k.sound_cues("RoofSteps", roof_steps([(-7.0 + i * 2.0, H + 0.4, 0.0) for i in range(7)], start=0.3, gap=0.85, db=5.0, pitch=0.78),
              with_intro=True, tail=1.5, vibrate_ms=70)
+k.way_out([(-3.0, 0.0, 0.3), (-1.8, 0.0, 0.0), (6.0, 0.0, 0.0)], "switch_house", ["¡Derecho por el túnel! ¡Hasta la puerta del final!", "¡Por acá, sígueme!"])
 k.stalker_room(keep="Lying", hold_intro=True)
 k.save(REPO + "/levels/tracks/underpass.tscn")
 print("underpass ok")
