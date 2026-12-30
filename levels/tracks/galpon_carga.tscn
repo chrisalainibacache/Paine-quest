@@ -1612,7 +1612,7 @@ hide_if_flag = "salinas:muerto"
 [node name="LeoStairs" type="Marker3D" parent="."]
 position = Vector3(-6.4, 0, -1.9)
 script = ExtResource("22_leo_hint")
-lines = PackedStringArray("Leo: El vagón tapó la salida. Queda la de arriba.", "Leo: Por la escalera se sube al altillo. Al final hay una puerta.", "Leo: Sube la escalera y cruza el altillo. La puerta del final da a la pasarela.")
+lines = PackedStringArray("Leo: El vagón tapó la salida. Queda la de arriba.", "Leo: Por la escalera se sube al altillo. Al final hay una puerta.", "Leo: Sube la escalera. Al final del altillo está la pasarela.")
 show_if_flag = "salinas:muerto"
 hide_if_flag = "visited:pasarela_convoy"
 

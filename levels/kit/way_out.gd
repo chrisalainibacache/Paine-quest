@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
     _set_on(is_needed())
     if not _on:
         return
-    if not after_flag.is_empty() and _said == 0:   # recién vuelve el control
+    if not after_flag.is_empty() and _said == 0 and not Dialogue.is_shouting():   # recién vuelve el control
         _call()
     var body := Pursuit.body()
     if not is_instance_valid(body) or not body.visible or player.is_down():

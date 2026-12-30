@@ -68,7 +68,7 @@ k.leo_hint("LeoCargo", (-6.0, 0, 1.2), [
 k.leo_hint("LeoStairs", (-6.4, 0, -1.9), [
     "Leo: El vagón tapó la salida. Queda la de arriba.",
     "Leo: Por la escalera se sube al altillo. Al final hay una puerta.",
-    "Leo: Sube la escalera y cruza el altillo. La puerta del final da a la pasarela."], show_if="salinas:muerto", hide_if="visited:pasarela_convoy")
+    "Leo: Sube la escalera. Al final del altillo está la pasarela."], show_if="salinas:muerto", hide_if="visited:pasarela_convoy")
 # --- Tope de vía de acero, del alto del bastidor del vagón (0,80 a 1,06): dos marcos de riel con tirante sobre un cimiento de hormigón y la viga que recibe
 # el golpe. El teniente escribe de pie, apoyado en la viga.
 blk("StopSill", "Stop", (2.20, 0.10, RZ), (0.44, 0.20, 2.30), "concrete_floor")

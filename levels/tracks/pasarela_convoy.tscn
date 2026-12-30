@@ -556,7 +556,7 @@ model_rotation = Vector3(0, 0, 0)
 [node name="LeoWalkway" type="Marker3D" parent="."]
 position = Vector3(-6, 2.6, 0)
 script = ExtResource("16_leo_hint")
-lines = PackedStringArray("Leo: Desde aquí arriba se ve el patio entero.", "Leo: La puerta del medio devuelve al tren. La que sirve es la del fondo.", "Leo: Sigue hasta el fondo de la pasarela. Esa puerta baja al drenaje.")
+lines = PackedStringArray("Leo: Desde aquí arriba se ve el patio entero.", "Leo: La puerta del medio devuelve al tren. Sirve la del fondo.", "Leo: Sigue hasta el fondo de la pasarela. Esa puerta baja al drenaje.")
 hide_if_flag = "visited:cuarto_drenaje"
 
 [node name="Lights" type="Node3D" parent="."]
@@ -1110,17 +1110,18 @@ needs_calm = false
 [node name="StoryNoMires" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
 script = ExtResource("21_story_beat")
-lines = PackedStringArray("Leo: No lo mires, Isabella. Está esperando que lo mires.", "Isabella: «No miro. No miro.»", "Leo: Sigue hasta el fondo. Esa puerta baja al drenaje.")
+lines = PackedStringArray("Leo: No lo mires, Isabella. ¡Sigue hasta el fondo!", "Isabella: «No miro. No miro.»")
 requires_flag = "cinematic:no_mires"
 once_flag = "beat:no_mires"
 play_now = true
+shout_only = true
 
 [node name="WayOut" type="Node3D" parent="."]
 script = ExtResource("22_way_out")
 path = PackedVector3Array(-8.4, 2.6, 0, 8.7, 2.6, 0)
 beyond = "cuarto_drenaje"
 lines = PackedStringArray("Leo: ¡Al fondo, Isabella! ¡La puerta del final!", "Leo: ¡La del medio no! ¡Al fondo!", "Leo: ¡Por acá, sígueme!")
-after_flag = "beat:no_mires"
+after_flag = "cinematic:no_mires"
 
 [node name="StalkerRoom" type="Node3D" parent="."]
 script = ExtResource("23_stalker_room")
