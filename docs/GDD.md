@@ -448,7 +448,7 @@ packs: *Heavy Weapons Pack* (Mauser, lanzagranadas, bazuca) y Quaternius CC0
 | Lanzagranadas | Granadas 40 mm | 6 | Explota al impactar (radio 2,6 m). Cerca, daña a Isabella. |
 | Bazuca | Cohetes | 1 | Explosión grande (radio 4 m). Último recurso. |
 
-Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobre muebles, junto a cuerpos o dentro de contenedores, nunca como pickups desnudos en el suelo. Todas las armas tienen alcance máximo configurado de 40 m; daño y caída de daño siguen sus parámetros. Recarga automática al vaciar el cargador. Sin munición: "clic".
+Distribución progresiva: la tabla de arriba manda. Las armas se encuentran sobre muebles, junto a cuerpos o dentro de contenedores, nunca como pickups desnudos en el suelo. Todas las armas tienen alcance máximo configurado de 40 m; daño y caída de daño siguen sus parámetros. Recarga automática al vaciar el cargador; mientras recarga puede caminar y darse vuelta, también con APUNTAR apretado, pero no trotar (`actors/player/reload_arms.gd`, `tests/reload_test.gd`). Las balas salen de la mochila recién al terminar: si algo la interrumpe no se pierde ninguna. Sin munición: "clic".
 
 ## 6. Mecánicas
 
@@ -929,6 +929,8 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Entra por la misma puerta que ella**, entre 2,8 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
 - **No corre, salvo en la embestida** (Chris: «debe ser más lento y pausado»). Camina a 1,45 m/s, y a 2,5 cuando ella no lo ve y está lejos; la velocidad sale de la pisada, así no patina. Gira a 70° por segundo. Da miedo
   porque no se cansa y entra detrás: ella trota a 3,8, así que lo que la mata es quedarse encerrada o parada.
+- **Se da vuelta con pasos:** parado, cada bota queda clavada en el piso hasta que le toca y el peso se carga sobre la otra (`stalker_feet.gd`); en las escenas los pasos van escritos (`pasos`, función `vuelta` de `tools/cinematics/reel.py`).
+  Lo mide `tests/skull_feet_test.gd`, en todas las escenas donde sale y en el juego.
 - **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
 - **La embestida** (convoy y galpón): abre los brazos y grita 2 s antes, y se tira a 3,5 m/s, derecho; si se estrella queda aturdido 2,8 s. Es lo que avisa la libreta de Jorge.
 - **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Para que nunca quede encerrada, después de pegarle (y al caer de rodillas) **retrocede**

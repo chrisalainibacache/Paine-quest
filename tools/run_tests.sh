@@ -4,13 +4,13 @@
 GODOT="${GODOT:-godot}"
 status=0
 home=$(mktemp -d)
-tests="smoke clip_probe systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares live_scene reel_scene live_cue voices finger_bend joint_range logic traps placement bag_slots finale people isabella way_out signs pursuit pursuit_escape"
+tests="smoke clip_probe systems session_resume collisions levels credits splash enemies vertical chapter2 chapter3 chapter4 chapter5 doors_reach chase lines recoil impact_sound documents encounters progress_loss movement_re3 scares live_scene reel_scene live_cue voices finger_bend joint_range logic traps placement bag_slots finale people isabella reload skull_feet way_out signs pursuit pursuit_escape"
 
 # Una prueba, con su propia carpeta de guardado: así corren varias a la vez sin pisarse la partida.
 run_one() {
     local t=$1 speed=""
     # La persecución dura minutos de juego: va con el reloj acelerado, como el jugador automático.
-    case $t in pursuit*|way_out) speed="--fixed-fps 60" ;; esac
+    case $t in pursuit*|way_out|skull_feet) speed="--fixed-fps 60" ;; esac
     mkdir -p "$home/$t"
     XDG_DATA_HOME="$home/$t" "$GODOT" --headless $speed --path . -s "res://tests/${t}_test.gd" > "$home/$t.log" 2>&1
     echo $? > "$home/$t.code"
