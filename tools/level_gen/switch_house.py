@@ -11,7 +11,7 @@ X0, X1, Z0, Z1, H = -3.0, 3.0, -2.5, 2.5, 2.8
 k.shell(X0, X1, Z0, Z1, H, floor="planks", wall="bricks_wall", ceiling="concrete_wall", wainscot="wood")
 k.door_frame("ToUnderpass", X0, 0.0, "z", width=1.0, wall_side=1, panel="planks")
 k.door_frame("ToTracks", X1, 0.6, "z", width=1.1, wall_side=-1, panel="metal")
-k.label("ExitSign", "Details", (2.96, 2.4, 0.6), "VÍA NORTE · SANTIAGO", 30, (0.85, 0.82, 0.7), rot=(0, -math.pi / 2, 0))
+k.wall_sign("ExitSign", (3.0, 2.44, 0.6), "VÍA NORTE · SANTIAGO", 0.12, "-x", least=(1.5, 0.26), depth=0.135)
 # Bastidor de palancas de cambios (muro norte).
 # Ocho palancas de fierro sobre su bastidor. Antes era una caja verde de 3,6 m que se leía como sillón.
 detail.against(k, "LeverFrame", "Details", "lever_frame", "+z", -0.4, wainscot=0.04)
@@ -38,7 +38,7 @@ JORGE_LINES = ['(Tres golpes desde adentro. Lentos. Después, uñas contra la la
 JORGE_REPEAT = ['(Silencio. Después, un solo golpe. Como si contestara.)']
 with k.untracked():
     k.door_frame("RelayDoor", 0.6, 2.5, "x", width=1.0, wall_side=-1, panel="metal", group="Interactables")
-    k.label("RelaySign", "Interactables", (0.6, 2.05, 2.44), "CUARTO DE RELÉS", 14, (0.86, 0.78, 0.55), rot=(0, math.pi, 0))
+    k.wall_sign("RelaySign", (0.6, 2.29, 2.5), "CUARTO DE RELÉS", 0.085, "-z", least=(0.94, 0.18), depth=0.085)
     k.interact("JorgeDoor", "voice_door", (0.6, 0, 2.1), reach="1.4", prompt='"ESCUCHAR"', sets_flag='"heard:jorge"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in JORGE_REPEAT) + ")")

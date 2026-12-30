@@ -44,8 +44,8 @@ detail.against(k, "FilingCabinet1", "Props", "filing_cabinet", "-z", 1.1, wainsc
 detail.against(k, "Poster", "Props", "travel_poster", "-z", 3.0, y=1.95)
 k.prop("Plant", "Props", "plant_pot", (4.5, 0, 3.5))
 # Carteles: solo los que tienen sentido (sobre el archivo y sobre cada puerta), girados hacia el interior.
-k.wall_label("ArchiveSign", "Signs", (3.0, 2.55, -3.98), "ARCHIVO", 30, (0.86, 0.78, 0.55), "+z")
-k.wall_label("StationSign", "Signs", (-0.2, 2.65, 3.98), "ESTACIÓN DE PAINE", 30, (0.86, 0.78, 0.55), "-z")
+k.wall_sign("ArchiveSign", (3.0, 2.55, -4.0), "ARCHIVO", 0.13, "+z", least=(0.8, 0.24))
+k.wall_sign("StationSign", (-0.2, 2.65, 4.0), "ESTACIÓN DE PAINE", 0.13, "-z", least=(1.6, 0.26))
 # Iluminación cálida de escritorio y luz fría de emergencia.
 k.light("DeskLight", "Lights", (-1.5, 1.9, 0.8), (1.0, 0.72, 0.42), 1.25, 4.8)
 k.light("ArchiveLight", "Lights", (3.2, 2.5, -3.1), (0.6, 0.72, 1.0), 0.75, 4.0, flicker=True)
@@ -89,7 +89,7 @@ RAUL_REPEAT = ['(Nadie contesta. La respiración ya no lleva el ritmo.)']
 # Raúl, mordido, habla a través de la puerta del baño personal (marco dibujado en vivo: no cambia el fondo).
 with k.untracked():
     k.door_frame("BanoPersonal", -5.0, 2.3, "z", width=1.0, wall_side=1, panel="planks", group="Interactables")
-    k.label("BanoPersonalSign", "Interactables", (-4.94, 2.05, 2.3), "BAÑO PERSONAL", 14, (0.86, 0.78, 0.55), rot=(0, math.pi / 2, 0))
+    k.wall_sign("BanoPersonalSign", (-5.0, 2.29, 2.3), "BAÑO PERSONAL", 0.09, "+x", least=(0.94, 0.18), depth=0.085)
     k.interact("RaulDoor", "voice_door", (-4.55, 0, 2.3), reach="1.4", prompt='"LLAMAR"', sets_flag='"talked:raul"',
         lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_LINES) + ")",
         repeat_lines="PackedStringArray(" + ", ".join('"' + l + '"' for l in RAUL_REPEAT) + ")",
@@ -117,7 +117,7 @@ k.encounter(
     arrive_cue="hand_chest@1;look_down",
     walk_speed=1.4, exit_clip="Jog_Fwd", exit_speed=2.4,
     cloth={"Orange": (0.28, 0.36, 0.25)}, photo=True,
-    after_sfx="hurt", after_pos=(-5.0, 1.2, 2.3), after_delay=1.2, after_pitch=1.55, after_db=-9.0,
+    after_sfx="cough_man", after_pos=(-5.0, 1.2, 2.3), after_delay=1.2, after_db=-9.0,
     requires_flag="found:pistol", trigger_flag="zone:hernan_office", skip_if_flag="seen:hernan_runs", once_flag="met:hernan", delay=1.0,
     reel="hernan")   # la escena de verdad: tools/cinematics/escenas/hernan.py
 k.save(REPO + "/levels/station/oficina_jefe.tscn")

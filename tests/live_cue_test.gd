@@ -133,12 +133,21 @@ func _case(case: Array) -> void:
     var id: String = _reel(node).get("id")
     await _watch(node, label)
     await _after(room, label, REEL.read(id), case[5])
+    if label == "SceneCafe":
+        _seat(room)
     _check(not await _starts(node, 2.0), "%s: no se repite" % label)
     room = await _enter(case[0], case[1], case[3] + case[5] + ([case[4]] if case[4] != "" and not String(case[4]).begins_with("at:") else []))
     _check(not await _starts(room.get_node("Interactables/" + label), 2.5), "%s: tampoco al volver a la sala" % label)
 
 
 ## El cabo Fuentes: la escena parte al HABLAR, muere en ella y entrega la escopeta una vez.
+## Donde la sala muestra su foto, lo que se agregó después no sale en ella: el teniente terminaba el café sentado en el aire (dev-55).
+func _seat(room: Node3D) -> void:
+    for thing: String in ["SalinasSentado", "BenchTop", "CoffeeBox", "Termo", "Taza"]:
+        var node := room.get_node_or_null("Interactables/" + thing) as Node3D
+        _check(node != null and node.is_visible_in_tree(), "café: al terminar se ve %s sobre la foto de la sala" % thing)
+
+
 func _fuentes() -> void:
     var room: Node3D = await _enter("res://levels/station/storeroom.tscn", "from_corridor", ["found:pistol"])
     var survivor := room.get_node("Enemies/Fuentes/Survivor")

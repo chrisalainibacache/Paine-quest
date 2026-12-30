@@ -131,6 +131,8 @@ func _finish_tope() -> void:
     scene.set("clock", 29.7)
     await _seconds(0.7)
     _check(int(_flow.get("step")) == 4 and GameState.has_flag("salinas:muerto"), "termina «El tope» y queda anotado")
+    var casting: Array = (main.get("room") as Node).find_children("*", "Light3D", true, false).filter(func(light: Light3D) -> bool: return light.shadow_enabled and light.is_visible_in_tree())
+    _check(casting.size() <= 1, "cuando entra Skull queda a lo más una luz con sombra: cada una redibuja el galpón (%d)" % casting.size())
     _check(absf(wagon.position.x - 2.882) < 0.01, "el vagón rebota y deja el cuerpo a la vista")
     _check(not _player.controls_locked and _player.model.visible and not Dialogue.is_open(), "vuelve el control después de «El tope»")
     var cast := _flow.get_node("Cast")

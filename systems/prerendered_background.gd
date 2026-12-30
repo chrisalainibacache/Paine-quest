@@ -8,6 +8,9 @@ extends Node
 const SHADER := preload("res://shaders/prerendered_projection.gdshader")
 const DIR := "res://assets/backgrounds/%s/"
 const IMAGE_ASPECT := 1680.0 / 720.0
+## El brillo elegido se aplica como exposición: es luz (lineal) y no color de pantalla, por eso la potencia. Pedirlo como ajuste de color le
+## agrega al teléfono una pasada de pantalla completa en cada cuadro, y el lienzo de atrás otra más.
+const BRIGHTNESS_POWER := 2.1
 
 var room: Room
 var _material: ShaderMaterial
@@ -17,8 +20,7 @@ var _hidden := []
 var _shadow_lights := []
 var _env_node: WorldEnvironment
 var _saved_env: Environment
-var _canvas: CanvasLayer
-var _backdrop: TextureRect
+var _backdrop: MeshInstance3D   # la imagen detrás de todo, donde la sala no tiene geometría
 var _camera: Camera3D
 var _projecting := false
 var _brightness := 1.0
@@ -58,15 +60,13 @@ func setup(target: Room, brightness: float) -> void:
     _material.set_shader_parameter("image_aspect", IMAGE_ASPECT)
     _brightness = brightness
     _env_node = room.get_node_or_null("Environment") as WorldEnvironment
-    _canvas = CanvasLayer.new()
-    _canvas.layer = -1
-    _backdrop = TextureRect.new()
-    _backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-    _backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    _backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-    _backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _canvas.add_child(_backdrop)
-    add_child(_canvas)
+    _backdrop = MeshInstance3D.new()
+    _backdrop.name = "Backdrop"
+    _backdrop.mesh = QuadMesh.new()
+    _backdrop.material_override = _material
+    _backdrop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    _backdrop.visible = false
+    add_child(_backdrop)
     get_viewport().size_changed.connect(_update_aspect)
     _update_aspect()
     _check_camera()
@@ -89,7 +89,7 @@ func _check_camera() -> void:
         _set_projecting(false)
         return
     _material.set_shader_parameter("background", texture)
-    _backdrop.texture = texture
+    _hang_backdrop(camera)
     _set_projecting(true)
 
 
@@ -97,7 +97,7 @@ func _set_projecting(on: bool) -> void:
     if on == _projecting:
         return
     _projecting = on
-    _canvas.visible = on
+    _backdrop.visible = on
     if not on:
         _restore()
         return
@@ -112,15 +112,20 @@ func _set_projecting(on: bool) -> void:
         _saved_env = _env_node.environment
         var env := _saved_env.duplicate() as Environment
         env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-        env.tonemap_exposure = 1.0
+        env.tonemap_exposure = pow(_brightness, BRIGHTNESS_POWER)
         env.glow_enabled = false
-        env.adjustment_enabled = true
-        env.adjustment_brightness = _brightness
-        env.adjustment_contrast = 1.0
-        env.adjustment_saturation = 1.0
-        env.background_mode = Environment.BG_CANVAS
-        env.background_canvas_max_layer = -1
+        env.adjustment_enabled = false
+        env.background_mode = Environment.BG_COLOR
+        env.background_color = Color.BLACK
+        env.set_meta("photo", true)
         _env_node.environment = env
+
+
+## Al fondo de lo que ve la cámara y más ancha que el cuadro: qué pedazo de la imagen va en cada punto lo decide la pantalla, no la tela.
+func _hang_backdrop(camera: Camera3D) -> void:
+    var away := camera.far * 0.95
+    (_backdrop.mesh as QuadMesh).size = Vector2.ONE * away * 8.0
+    _backdrop.global_transform = camera.global_transform.translated_local(Vector3.FORWARD * away)
 
 
 func teardown() -> void:
@@ -153,7 +158,7 @@ func _restore() -> void:
 ## Todo lo fijo de la sala pasa a mostrar la imagen; lo que se mueve o se
 ## recoge (infectados, ítems, fuego) sigue en 3D normal.
 func _project_geometry(node: Node) -> void:
-    if node.name in ["Enemies", "Interactables"] or node is GPUParticles3D or node is CPUParticles3D:
+    if node == self or node.name in ["Enemies", "Interactables"] or node is GPUParticles3D or node is CPUParticles3D:
         return
     if node is Label3D or node is Sprite3D:
         if (node as Node3D).visible:
@@ -171,9 +176,6 @@ func _project_geometry(node: Node) -> void:
 func crop(center: Vector2, amount: float) -> void:
     _material.set_shader_parameter("crop_center", center)
     _material.set_shader_parameter("crop", amount)
-    var size := get_viewport().get_visible_rect().size
-    _backdrop.scale = Vector2.ONE / amount
-    _backdrop.position = size * 0.5 - center * size / amount
 
 
 func _update_aspect() -> void:

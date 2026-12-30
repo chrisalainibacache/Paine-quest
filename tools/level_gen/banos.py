@@ -37,8 +37,8 @@ for index, z in enumerate((-2.5, 0.5, 2.5)):
 # Puertas, spawns y conexión del hub.
 k.door_frame("ToWaiting", -4.5, 1.0, "z", width=1.1, wall_side=1)
 k.door_frame("ToService", 4.5, -0.1, "z", width=1.1, wall_side=-1, panel="metal")
-k.label("WaitingSign", "Signs", (-4.42, 2.25, 1.0), "SALA DE ESPERA", 24, (0.75, 0.68, 0.52), rot=(0, math.pi / 2, 0))
-k.label("ServiceSign", "Signs", (4.42, 2.25, -0.1), "SERVICIO", 24, (0.75, 0.68, 0.52), rot=(0, -math.pi / 2, 0))
+k.wall_sign("WaitingSign", (-4.5, 2.29, 1.0), "SALA DE ESPERA", 0.1, "+x", least=(1.04, 0.2), depth=0.085)
+k.wall_sign("ServiceSign", (4.5, 2.29, -0.1), "SERVICIO", 0.1, "-x", least=(1.04, 0.2), depth=0.085)
 k.door("door_banos_espera", (-4.1, 0, 1.0), "res://levels/station/waiting_room.tscn", "from_banos", prompt="VOLVER")
 k.door("door_banos_pasillo", (4.1, 0, -0.1), "res://levels/station/service_corridor.tscn", "from_banos")
 k.spawn("from_waiting_room", (-3.75, 0.05, 1.0), (1, 0))

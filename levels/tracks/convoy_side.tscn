@@ -43,6 +43,7 @@
 [ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="40_container"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_convoy_side_0.tres" id="41_supply_convo"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_convoy_side_1.tres" id="42_supply_convo"]
+[ext_resource type="Script" path="res://levels/kit/wall_sign.gd" id="43_wall_sign"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -433,6 +434,15 @@ visible = false
 
 [node name="Interactables" type="Node3D" parent="."]
 
+[node name="UnderpassSign" type="Node3D" parent="Interactables"]
+position = Vector3(12.98, 2.85, 1.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("43_wall_sign")
+text = "PASO BAJO NIVEL"
+letters = 0.17
+least = Vector2(2, 0.34)
+depth = 0.045
+
 [node name="BoardingStepWood" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, 0)
 
@@ -529,15 +539,6 @@ script = ExtResource("2_kit_block")
 size = Vector3(0.04, 2.5, 0.04)
 surface = ExtResource("6_metal")
 solid = false
-
-[node name="UnderpassSign" type="Label3D" parent="Walls"]
-position = Vector3(12.95, 2.85, 1.6)
-rotation = Vector3(0, -1.5708, 0)
-text = "PASO BAJO NIVEL"
-font_size = 40
-pixel_size = 0.004
-modulate = Color(0.85, 0.82, 0.7, 1)
-outline_size = 0
 
 [node name="Luggage0" type="StaticBody3D" parent="Props"]
 position = Vector3(-9.5, 0.2, 2.4)

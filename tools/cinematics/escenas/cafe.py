@@ -7,7 +7,7 @@ from PIL import Image
 
 ISA = "res://assets/characters/isabella/isabella.glb"; A = TENIENTE; SA = (.86, 2.95); YS = -152; IS = (-.62, 1.55); YI = 46
 E = Reel("cafe", 27.0, {"salinas": dict(model="res://assets/characters/salinas/salinas.glb"), "isabella": dict(model=ISA), "cerca": dict(model=ISA, close_up=True)}, {},
-         sala="res://levels/tracks/sala_locomotora.tscn", hide=["Props/Termo", "Props/Taza", "Interactables/SalinasSentado"], brazos=True)
+         sala="res://levels/tracks/sala_locomotora.tscn", hide=["Interactables/Termo", "Interactables/Taza", "Interactables/SalinasSentado"], brazos=True)
 P = E.d["props"]; fS, lS = dir_(YS); fI, lI = dir_(YI); CS = v(SA[0], 1.33, SA[1]) + fS * .06; CI = v(IS[0], 1.58, IS[1])
 P["Termo"] = dict(p=[-.10, .535, 3.10], piezas=[dict(escena="res://levels/kit/props/thermos.tscn", p=[0, -.115, 0])]); P["Taza"] = dict(piezas=[dict(escena="res://levels/kit/props/tin_cup.tscn", p=[0, -.036, 0])])
 P["Chorro"] = dict(cil=[.0035, .0022, .10], col=[.10, .045, .02], rug=.15, sombra=False)

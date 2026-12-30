@@ -36,7 +36,9 @@ func _ready() -> void:
 
 
 func _build_text() -> String:
-    var text := Diag.device_info() + "\n\n--- Últimos eventos (más nuevo abajo) ---\n"
+    var text := Diag.device_info() + "\n\n--- Cuadros por sala (la más lenta primero) ---\n"
+    text += "\n".join(Diag.pace_report()) if not Diag.pace_report().is_empty() else "(todavía sin medir)"
+    text += "\n\n--- Últimos eventos (más nuevo abajo) ---\n"
     text += "\n".join(Diag.lines) if not Diag.lines.is_empty() else "(sin eventos todavía)"
     text += "\n\n--- Errores del motor ---\n" + "\n".join(Diag.engine_errors())
     return text

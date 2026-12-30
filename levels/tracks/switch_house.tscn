@@ -8,30 +8,31 @@
 [ext_resource type="Material" path="res://levels/kit/materials/wood.tres" id="6_wood"]
 [ext_resource type="Material" path="res://levels/kit/materials/metal.tres" id="7_metal"]
 [ext_resource type="Material" path="res://levels/kit/materials/concrete_floor.tres" id="8_concrete_flo"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/lever_frame.tscn" id="9_lever_frame"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/track_diagram.tscn" id="10_track_diagra"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/typewriter_desk.tscn" id="11_typewriter_d"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/cot.tscn" id="12_cot"]
-[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="13_flicker_ligh"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_handprint.png" id="14_blood_handpr"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="15_decal"]
-[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="16_blood_pool"]
-[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="17_door"]
-[ext_resource type="Script" path="res://levels/kit/interact/typewriter.gd" id="18_typewriter"]
-[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="19_note"]
-[ext_resource type="Resource" path="res://data/documents/engineer_note.tres" id="20_engineer_not"]
-[ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="21_doc_crumpled"]
-[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="22_pickup"]
-[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="23_ammo_shells"]
-[ext_resource type="Resource" path="res://data/items/handroll.tres" id="24_handroll"]
-[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="25_examine_spot"]
-[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="26_voice_door"]
-[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="27_story_beat"]
-[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="28_flag_zone"]
-[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="29_encounter_di"]
-[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="30_camera_zone"]
-[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="31_leo_hint"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="32_extinguisher"]
+[ext_resource type="Script" path="res://levels/kit/wall_sign.gd" id="9_wall_sign"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/lever_frame.tscn" id="10_lever_frame"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/track_diagram.tscn" id="11_track_diagra"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/typewriter_desk.tscn" id="12_typewriter_d"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/cot.tscn" id="13_cot"]
+[ext_resource type="Script" path="res://levels/kit/flicker_light.gd" id="14_flicker_ligh"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_handprint.png" id="15_blood_handpr"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/decal.tscn" id="16_decal"]
+[ext_resource type="Texture2D" path="res://assets/environment/decals/blood_pool.png" id="17_blood_pool"]
+[ext_resource type="Script" path="res://levels/kit/interact/door.gd" id="18_door"]
+[ext_resource type="Script" path="res://levels/kit/interact/typewriter.gd" id="19_typewriter"]
+[ext_resource type="Script" path="res://levels/kit/interact/note.gd" id="20_note"]
+[ext_resource type="Resource" path="res://data/documents/engineer_note.tres" id="21_engineer_not"]
+[ext_resource type="PackedScene" path="res://levels/kit/items/doc_crumpled.tscn" id="22_doc_crumpled"]
+[ext_resource type="Script" path="res://levels/kit/interact/pickup.gd" id="23_pickup"]
+[ext_resource type="Resource" path="res://data/items/ammo_shells.tres" id="24_ammo_shells"]
+[ext_resource type="Resource" path="res://data/items/handroll.tres" id="25_handroll"]
+[ext_resource type="Script" path="res://levels/kit/interact/examine_spot.gd" id="26_examine_spot"]
+[ext_resource type="Script" path="res://levels/kit/interact/voice_door.gd" id="27_voice_door"]
+[ext_resource type="Script" path="res://levels/kit/story_beat.gd" id="28_story_beat"]
+[ext_resource type="Script" path="res://levels/kit/flag_zone.gd" id="29_flag_zone"]
+[ext_resource type="Script" path="res://levels/kit/encounter/encounter_director.gd" id="30_encounter_di"]
+[ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="31_camera_zone"]
+[ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="32_leo_hint"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/extinguisher.tscn" id="33_extinguisher"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -256,32 +257,34 @@ size = Vector3(0.26, 0.06, 1.34)
 surface = ExtResource("8_concrete_flo")
 solid = false
 
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="ExitSign" type="Node3D" parent="Interactables"]
+position = Vector3(3, 2.44, 0.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("9_wall_sign")
+text = "VÍA NORTE · SANTIAGO"
+letters = 0.12
+least = Vector2(1.5, 0.26)
+depth = 0.135
+
 [node name="Details" type="Node3D" parent="."]
 
-[node name="ExitSign" type="Label3D" parent="Details"]
-position = Vector3(2.96, 2.4, 0.6)
-rotation = Vector3(0, -1.5708, 0)
-text = "VÍA NORTE · SANTIAGO"
-font_size = 30
-pixel_size = 0.004
-modulate = Color(0.85, 0.82, 0.7, 1)
-outline_size = 0
-
-[node name="LeverFrame" parent="Details" instance=ExtResource("9_lever_frame")]
+[node name="LeverFrame" parent="Details" instance=ExtResource("10_lever_frame")]
 position = Vector3(-0.4, 0, -2.158)
 rotation = Vector3(0, 0, 0)
 
-[node name="TrackDiagram" parent="Details" instance=ExtResource("10_track_diagra")]
+[node name="TrackDiagram" parent="Details" instance=ExtResource("11_track_diagra")]
 position = Vector3(-0.4, 2.05, -2.468)
 rotation = Vector3(0, 0, 0)
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="Desk" parent="Props" instance=ExtResource("11_typewriter_d")]
+[node name="Desk" parent="Props" instance=ExtResource("12_typewriter_d")]
 position = Vector3(2.5, 0, -1.4)
 rotation = Vector3(0, -1.5708, 0)
 
-[node name="Cot" parent="Props" instance=ExtResource("12_cot")]
+[node name="Cot" parent="Props" instance=ExtResource("13_cot")]
 position = Vector3(-1.85, 0, 2.04)
 rotation = Vector3(0, 1.5708, 0)
 
@@ -292,7 +295,7 @@ position = Vector3(0, 2.4, 0)
 light_color = Color(1, 0.8, 0.55, 1)
 light_energy = 1
 omni_range = 6
-script = ExtResource("13_flicker_ligh")
+script = ExtResource("14_flicker_ligh")
 
 [node name="Bulb" type="MeshInstance3D" parent="Lights"]
 position = Vector3(0, 2.65, 0)
@@ -301,23 +304,21 @@ material_override = SubResource("StandardMaterial3D_2")
 
 [node name="Decals" type="Node3D" parent="."]
 
-[node name="HandCot" parent="Decals" instance=ExtResource("15_decal")]
+[node name="HandCot" parent="Decals" instance=ExtResource("16_decal")]
 position = Vector3(-2.98, 1.35, 1.7)
 rotation = Vector3(0, 1.5708, 0.2)
-texture = ExtResource("14_blood_handpr")
+texture = ExtResource("15_blood_handpr")
 size = Vector2(0.38, 0.38)
 
-[node name="PoolCot" parent="Decals" instance=ExtResource("15_decal")]
+[node name="PoolCot" parent="Decals" instance=ExtResource("16_decal")]
 position = Vector3(-1.6, 0.012, 1.4)
 rotation = Vector3(-1.5708, 0, 0)
-texture = ExtResource("16_blood_pool")
+texture = ExtResource("17_blood_pool")
 size = Vector2(1, 1)
-
-[node name="Interactables" type="Node3D" parent="."]
 
 [node name="ToUnderpass" type="Node3D" parent="Interactables"]
 position = Vector3(-2.6, 0, 0)
-script = ExtResource("17_door")
+script = ExtResource("18_door")
 reach = 1.3
 target_room = "res://levels/tracks/underpass.tscn"
 target_spawn = "from_switch"
@@ -325,49 +326,49 @@ prompt = "VOLVER"
 
 [node name="Typewriter" type="Node3D" parent="Interactables"]
 position = Vector3(2.15, 0.8, -1.4)
-script = ExtResource("18_typewriter")
+script = ExtResource("19_typewriter")
 reach = 1.4
 
 [node name="EngineerNote" type="Node3D" parent="Interactables"]
 position = Vector3(-1.45, 0.6, 1.9)
-script = ExtResource("19_note")
-document = ExtResource("20_engineer_not")
+script = ExtResource("20_note")
+document = ExtResource("21_engineer_not")
 reach = 1.4
 prompt = "LEER PAPEL"
 
-[node name="Paper" parent="Interactables/EngineerNote" instance=ExtResource("21_doc_crumpled")]
+[node name="Paper" parent="Interactables/EngineerNote" instance=ExtResource("22_doc_crumpled")]
 rotation = Vector3(0, 0.4, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
 [node name="Shells" type="Node3D" parent="Interactables"]
 position = Vector3(1.4, 0, 2.1)
-script = ExtResource("22_pickup")
-item = ExtResource("23_ammo_shells")
+script = ExtResource("23_pickup")
+item = ExtResource("24_ammo_shells")
 count = 6
 model_rotation = Vector3(0, 0.5, 0)
 
 [node name="Handroll" type="Node3D" parent="Interactables"]
 position = Vector3(2.5, 0.77, -1)
-script = ExtResource("22_pickup")
-item = ExtResource("24_handroll")
+script = ExtResource("23_pickup")
+item = ExtResource("25_handroll")
 count = 1
 model_rotation = Vector3(0, 0.3, 0)
 
 [node name="CotLook" type="Node3D" parent="Interactables"]
 position = Vector3(-2, 0, 0.95)
-script = ExtResource("25_examine_spot")
+script = ExtResource("26_examine_spot")
 reach = 1
 lines = PackedStringArray("Una cama de campaña. En la almohada, la forma de una cabeza.", "Todavía tibia.")
 
 [node name="Switchframe" type="Node3D" parent="Interactables"]
 position = Vector3(0, 0, -1.6)
-script = ExtResource("25_examine_spot")
+script = ExtResource("26_examine_spot")
 reach = 1.4
 lines = PackedStringArray("El bastidor de cambios, trabado en «vía libre al norte».", "Alguien dejó abierto el camino. Para quien viniera.")
 
 [node name="ToWagon" type="Node3D" parent="Interactables"]
 position = Vector3(2.6, 0, 0.6)
-script = ExtResource("17_door")
+script = ExtResource("18_door")
 reach = 1.3
 target_room = "res://levels/tracks/vagon_reventado.tscn"
 target_spawn = "from_house"
@@ -436,18 +437,18 @@ size = Vector3(1.24, 0.06, 0.26)
 surface = ExtResource("8_concrete_flo")
 solid = false
 
-[node name="RelaySign" type="Label3D" parent="Interactables"]
-position = Vector3(0.6, 2.05, 2.44)
+[node name="RelaySign" type="Node3D" parent="Interactables"]
+position = Vector3(0.6, 2.29, 2.5)
 rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("9_wall_sign")
 text = "CUARTO DE RELÉS"
-font_size = 14
-pixel_size = 0.004
-modulate = Color(0.86, 0.78, 0.55, 1)
-outline_size = 0
+letters = 0.085
+least = Vector2(0.94, 0.18)
+depth = 0.085
 
 [node name="JorgeDoor" type="Node3D" parent="Interactables"]
 position = Vector3(0.6, 0, 2.1)
-script = ExtResource("26_voice_door")
+script = ExtResource("27_voice_door")
 reach = 1.4
 prompt = "ESCUCHAR"
 sets_flag = "heard:jorge"
@@ -456,7 +457,7 @@ repeat_lines = PackedStringArray("(Silencio. Después, un solo golpe. Como si co
 
 [node name="StoryMuchachaGone" type="Node3D" parent="."]
 position = Vector3(0, 0, 0)
-script = ExtResource("27_story_beat")
+script = ExtResource("28_story_beat")
 lines = PackedStringArray("Isabella: «Va a pasar al lado de él. No supe decírselo.»")
 requires_flag = "met:muchacha"
 also_requires = "seen:arturo_dead"
@@ -465,14 +466,14 @@ play_now = true
 
 [node name="ZoneMuchacha" type="Area3D" parent="."]
 position = Vector3(-1.9, 1, 0)
-script = ExtResource("28_flag_zone")
+script = ExtResource("29_flag_zone")
 sets_flag = "zone:muchacha_house"
 
 [node name="Zone" type="CollisionShape3D" parent="ZoneMuchacha"]
 shape = SubResource("BoxShape3D_4")
 
 [node name="Muchacha" type="Node3D" parent="Interactables"]
-script = ExtResource("29_encounter_di")
+script = ExtResource("30_encounter_di")
 id = "muchacha"
 kind = "woman"
 entry_path = PackedVector3Array(2.62, 0.05, 0.6, 1.5, 0.05, 0.5, 0.3, 0.05, 0.2)
@@ -504,7 +505,7 @@ rotation = Vector3(0, -1.5708, 0)
 
 [node name="LeoDawn" type="Marker3D" parent="."]
 position = Vector3(2, 0, 0.6)
-script = ExtResource("31_leo_hint")
+script = ExtResource("32_leo_hint")
 lines = PackedStringArray("Leo: Afuera hay un vagón cerrado. No huele a carga.", "Leo: Guarda en la máquina de escribir antes de salir.", "Leo: La puerta del otro lado sale a la vía. Ahí está el vagón.")
 
 [node name="CeilLight0" type="OmniLight3D" parent="Lights"]
@@ -519,13 +520,13 @@ light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 0.9
 omni_range = 6.5
 
-[node name="Extinguisher" parent="Props" instance=ExtResource("32_extinguisher")]
+[node name="Extinguisher" parent="Props" instance=ExtResource("33_extinguisher")]
 position = Vector3(-2.913, 0.1, 1.05)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="Cam1" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, -1.25)
-script = ExtResource("30_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam1"]
 shape = SubResource("BoxShape3D_5")
@@ -539,7 +540,7 @@ far = 60.0
 
 [node name="Cam2" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, -1.25)
-script = ExtResource("30_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam2"]
 shape = SubResource("BoxShape3D_6")
@@ -553,7 +554,7 @@ far = 60.0
 
 [node name="Cam3" type="Area3D" parent="Cameras"]
 position = Vector3(-1.5, 1.5, 1.25)
-script = ExtResource("30_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam3"]
 shape = SubResource("BoxShape3D_7")
@@ -567,7 +568,7 @@ far = 60.0
 
 [node name="Cam4" type="Area3D" parent="Cameras"]
 position = Vector3(1.5, 1.5, 1.25)
-script = ExtResource("30_camera_zone")
+script = ExtResource("31_camera_zone")
 
 [node name="Zone" type="CollisionShape3D" parent="Cameras/Cam4"]
 shape = SubResource("BoxShape3D_8")
