@@ -938,7 +938,7 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Nunca la tapa en pantalla:** donde las cámaras están bajas (patio y paso bajo nivel), si se pega al lente la vista pasa al lado de Isabella y se lo ve venir por detrás (`stalker_lens.gd`). El stick va siempre con la cámara que se ve, también al terminar una escena (`player.gd` `_use_seen_camera`).
 - **Con él cabe un infectado más, no tres:** los otros no aparecen en esa visita (no cuentan como muertos). Mientras la persigue se apagan la silueta de la pasarela y los pasos del techo.
 - **Se entiende por dónde arrancar** (30-12, Chris: «skull te persigue no supe que hacer»). La primera vez en cada sala, Leo corre adelante por el camino, la espera
-  mirándola y grita por dónde es, al volver el control y mientras ella no avance (`levels/kit/way_out.gd`, `k.way_out(...)`). Las cámaras de la pasarela y del paso bajo nivel miran hacia la salida, que
+  mirándola y grita por dónde es: al llegar o al volver el control, y mientras ella no avance (`levels/kit/way_out.gd`, `k.way_out(...)`). Las cámaras de la pasarela, del drenaje y del paso bajo nivel miran hacia la salida, que
   se ve desde que se entra. Después de «El tope» ella recupera el control al pie de la escalera y él se demora siempre 16 s (`Pursuit.give_time`). En la pasarela, la puerta del medio (VOLVER AL TREN) tiene
   el cerrojo pegado hasta conocer el drenaje, y nunca se abre con él detrás. Las puertas que devuelven dicen VOLVER. Lo mide `tests/way_out_test.gd`: una sala nueva con persecución se agrega ahí.
 - **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.

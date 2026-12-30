@@ -7,7 +7,7 @@ const TR := "res://levels/tracks/"
 const LEO := preload("res://actors/companion/leo.gd")
 const SEEN := {"visited:sala_locomotora": true, "unlocked:shed_gate": true, "salinas:muerto": true, "cinematic:no_mires": true, "beat:no_mires": true, "stalker:mode": "hunt"}
 ## Sala, llegada, puerta por la que se sigue y cuántos metros se puede caminar sin haberla visto.
-const DOORS := [["pasarela_convoy", "from_shed", "ToDrain", 0.0], ["cuarto_drenaje", "from_walkway", "ToUnderpass", 3.5],
+const DOORS := [["pasarela_convoy", "from_shed", "ToDrain", 0.0], ["cuarto_drenaje", "from_walkway", "ToUnderpass", 0.0],
     ["underpass", "from_drain", "ToSwitchHouse", 0.0], ["underpass", "from_convoy", "ToSwitchHouse", 2.5], ["switch_house", "from_underpass", "ToWagon", 2.5]]
 ## Sala, llegada, sala de adelante y puerta: donde Leo corre adelante.
 const LEADS := [["convoy_side", "from_wagon", "galpon_carga", "ToShed"], ["galpon_carga", "from_convoy", "pasarela_convoy", "ToWalkway"],

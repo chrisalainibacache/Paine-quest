@@ -1,8 +1,8 @@
 class_name WayOut
 extends Node3D
 ## Por dónde se arranca de Skull (capítulo 2). La primera vez que Isabella pasa por una sala, Leo corre adelante por el camino, la espera
-## mirándola y grita por dónde es: al volver el control después de una escena, y con él en la sala mientras ella no avance. Apenas conoce la
-## sala de adelante, Leo la sigue como siempre. Se pone con roomkit `k.way_out(...)`; que la salida se vea en pantalla lo mide way_out_test.gd.
+## mirándola y grita por dónde es: al llegar (o al volver el control después de una escena), y con él en la sala mientras ella no avance.
+## Apenas conoce la sala de adelante, Leo la sigue como siempre. Se pone con roomkit `k.way_out(...)`; que la salida se vea en pantalla lo mide way_out_test.gd.
 
 ## Metros entre los puntos en que se parte el camino.
 const STEP := 0.25
@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
     _set_on(is_needed())
     if not _on:
         return
-    if not after_flag.is_empty() and _said == 0 and not Dialogue.is_shouting():   # recién vuelve el control
+    if _said == 0 and not Dialogue.is_shouting():   # recién llega, o recién vuelve el control
         _call()
     var body := Pursuit.body()
     if not is_instance_valid(body) or not body.visible or player.is_down():
