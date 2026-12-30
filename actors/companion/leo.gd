@@ -31,7 +31,8 @@ const LOOK_HINT_DELAY := 6.0
 ## Segundos sin progreso antes de la pista vaga.
 const VAGUE_HINT_DELAY := 40.0
 
-## Guiando a Isabella por un camino (levels/kit/way_out.gd): cuántos metros va adelante, a qué velocidad y cada cuánto la llama.
+## Guiando a Isabella por un camino (levels/kit/way_out.gd): cuántos metros va adelante, a qué velocidad y cada cuánto la llama
+## (si Isabella se queda, cada vez menos: hasta cuatro veces más espaciado).
 const LEAD_AHEAD := 3.0
 const LEAD_SPEED := 4.6
 const LEAD_CALL := 2.6
@@ -65,6 +66,7 @@ var _groom_timer := 10.0
 ## Quien le dice por dónde guiarla (way_out.gd); null = la sigue.
 var _guide: Node3D
 var _call_timer := 0.0
+var _calls := 0
 
 
 func _ready() -> void:
@@ -157,11 +159,13 @@ func _lead(delta: float) -> Vector3:
             _speed = 0.0
             _call_timer -= delta
             if _call_timer <= 0.0:
-                _call_timer = LEAD_CALL
+                _calls = mini(_calls + 1, 4)
+                _call_timer = LEAD_CALL * _calls
                 Sfx.play("meow", global_position + Vector3.UP * 0.3, -3.0, 0.08)
             return Vector3.ZERO
         to = _guide.at(minf(mine + 0.9, goal)) - global_position
         to.y = 0.0
+        _calls = 0
     _speed = move_toward(_speed, LEAD_SPEED, 14.0 * delta)
     return to.normalized() * _speed
 
