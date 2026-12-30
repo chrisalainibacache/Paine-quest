@@ -44,6 +44,7 @@
 [ext_resource type="Resource" path="res://data/puzzles/supply_convoy_side_0.tres" id="41_supply_convo"]
 [ext_resource type="Resource" path="res://data/puzzles/supply_convoy_side_1.tres" id="42_supply_convo"]
 [ext_resource type="Script" path="res://levels/kit/wall_sign.gd" id="43_wall_sign"]
+[ext_resource type="Resource" path="res://data/enemies/tools/shears.tres" id="60_shears"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -923,6 +924,7 @@ far = 60.0
 position = Vector3(-12.1, 0.05, 2.6)
 rotation = Vector3(0, -2.44, 0)
 data = ExtResource("32_infected_wor")
+tool = ExtResource("60_shears")
 
 [node name="Horde1" parent="Enemies" instance=ExtResource("31_infected")]
 position = Vector3(-9.4, 0.05, 0.5)

@@ -28,6 +28,7 @@ func _ready() -> void:
     # Ignacia solo existe en el cooperativo (en pausa): se oculta el selector.
     $Panel/Layout/Character.visible = false
     $Panel/Layout/DoorMarkers.pressed.connect(_toggle_door_markers)
+    $Panel/Layout/Vibration.pressed.connect(_toggle_vibration)
     $Panel/Layout/Buttons/Credits.pressed.connect(_show_credits)
     $Panel/Layout/Buttons/Privacy.pressed.connect(_open_privacy)
     $Panel/Layout/Buttons/Terms.pressed.connect(_open_terms)
@@ -65,6 +66,7 @@ func open() -> void:
     _sync_sliders()
     _refresh_character()
     _refresh_door_markers()
+    _refresh_vibration()
     message.text = ""
     visible = true
     Sfx.play("menu", null, -6.0)
@@ -92,6 +94,18 @@ func _toggle_door_markers() -> void:
 
 func _refresh_door_markers() -> void:
     ($Panel/Layout/DoorMarkers as Button).text = "FLECHAS EN LAS PUERTAS: " + ("SÍ" if GameSettings.get_door_markers() else "NO")
+
+
+## Al encenderla vibra un instante: así se sabe cómo se siente.
+func _toggle_vibration() -> void:
+    GameSettings.set_vibration(not GameSettings.get_vibration())
+    _refresh_vibration()
+    Sfx.play("menu", null, -6.0)
+    Sfx.vibrate(80, true)
+
+
+func _refresh_vibration() -> void:
+    ($Panel/Layout/Vibration as Button).text = "VIBRACIÓN: " + ("SÍ" if GameSettings.get_vibration() else "NO")
 
 
 func close() -> void:

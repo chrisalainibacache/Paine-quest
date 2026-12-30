@@ -125,7 +125,7 @@ static func _convert(animation_name: StringName, animation: Animation, skeleton:
         tracks[String(path.get_subname(0))] = t
     if tracks.is_empty():
         return
-    var fps := MOCAP_FPS if mocap else FPS
+    var fps := float(animation.get_meta("rate", MOCAP_FPS)) if mocap else FPS
     var steps := maxi(int(ceil(animation.length * fps)), 1)
     var times: Array[float] = []
     for s in steps + 1:

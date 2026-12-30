@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/enemies/tools/tool_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/props/infected_tools/axe.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+model = ExtResource("2_model")
+clip = "Axe_Chop"
+rate = 0.95
+hit_at = 1.12
+commit_at = 0.88
+damage = 30
+start_range = 1.35
+reach = 1.6
+half_angle = 24.0
+cooldown = 2.2
+hang_tilt = 26.0
+hang_wrist = 22.0
+strike_tilt = 26.0
+strike_wrist = 0.0
+support = Vector3(0, -0.16, 0.003)
+swing_pitch = 0.62

@@ -3,6 +3,7 @@ extends SceneTree
 ## levantarse del suelo, caer de espaldas y caminar. Lee el JSON de criatura/fuente/infectados/clips.py (giro de cada hueso en ejes de Godot
 ## respecto a la pose T, y la cadera en alturas de cadera) y lo deja sobre el esqueleto fuente, como los demás clips: a cada modelo lo pasa
 ## infected_retarget.gd. Metadatos: `root` (cuánto avanza el cuerpo en cada cuadro, en alturas de cadera) y `speed` (alturas/s del paso).
+## `rate`: cuadros por segundo con que se pasa a cada modelo (los golpes con herramienta bajan rápido y necesitan más que un paso lento).
 ## Uso, siempre después de bake_infected_animations.gd: godot --headless --path . -s res://tools/bake_infected_mocap.gd -- clips.json
 
 const LIBRARY := "res://actors/enemies/infected_animations.res"
@@ -72,6 +73,8 @@ func _bake(data: Dictionary, skeleton: Skeleton3D, path: String) -> Animation:
                 q = -q
             before = q
             animation.rotation_track_insert_key(track, f * step, q)
+    if data.has("rate"):
+        animation.set_meta("rate", float(data.rate))
     if data.has("speed"):
         animation.set_meta("speed", float(data.speed))
     else:

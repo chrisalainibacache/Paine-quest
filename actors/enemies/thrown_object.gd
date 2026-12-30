@@ -1,15 +1,19 @@
 extends Node3D
-## Objeto que lanza un infectado (botella, ladrillo). Vuela en arco; si toca a Isabella le hace daño,
-## y al chocar con el mundo se rompe con sus efectos (esquirlas de vidrio, polvo, sonido).
+## Objeto que lanza un infectado: botella, piedra, fierro o ladrillo (assets/props/thrown/). Vuela en arco; si toca a Isabella le hace
+## daño, y al chocar con el mundo suena y salta según lo que es: vidrio, chispas, tierra.
 
 const SPECK := preload("res://actors/fx/speck.gd")
 const GRAVITY := 14.0
 const HIT_RADIUS := 0.5
 const SPEED := 9.0
+## `curl`: cuánto cierra los dedos quien lo lleva. `stays`: no se rompe, queda botado un rato.
 const KINDS := {
-    "bottle": {"color": Color(0.16, 0.34, 0.2, 0.8), "break_sound": "glass_break", "shards": 26, "dust": Color(0.75, 0.9, 0.8)},
-    "brick": {"color": Color(0.5, 0.22, 0.16), "break_sound": "brick_thud", "shards": 14, "dust": Color(0.55, 0.5, 0.46)},
+    "bottle": {"model": preload("res://assets/props/thrown/bottle.glb"), "curl": 1.05, "color": Color(0.16, 0.34, 0.2, 0.8), "break_sound": "glass_break", "shards": 26, "size": 0.07, "shiny": true, "dust": Color(0.75, 0.9, 0.8)},
+    "stone": {"model": preload("res://assets/props/thrown/stone.glb"), "curl": 0.55, "color": Color(0.42, 0.4, 0.36), "break_sound": "brick_thud", "shards": 6, "size": 0.05, "stays": true, "dust": Color(0.5, 0.47, 0.42)},
+    "bar": {"model": preload("res://assets/props/thrown/bar.glb"), "curl": 1.05, "color": Color(1.0, 0.62, 0.25), "break_sound": "impact_metal", "shards": 10, "size": 0.035, "shiny": true, "stays": true, "dust": Color(0.45, 0.42, 0.4)},
+    "brick": {"model": preload("res://assets/props/thrown/brick.glb"), "curl": 0.6, "color": Color(0.5, 0.22, 0.16), "break_sound": "brick_thud", "shards": 14, "size": 0.1, "dust": Color(0.55, 0.5, 0.46)},
 }
+const REST_TIME := 6.0   # segundos que queda en el piso lo que no se rompe
 
 var kind := "bottle"
 var damage := 8
@@ -42,42 +46,7 @@ static func launch(parent: Node, object_kind: String, from: Vector3, target: Nod
 
 ## Aspecto del objeto (también el que lleva el infectado en la mano).
 static func make_visual(object_kind: String) -> Node3D:
-    var root := Node3D.new()
-    root.scale = Vector3.ONE * (0.85 if object_kind == "bottle" else 1.0)
-    var info: Dictionary = KINDS.get(object_kind, KINDS["bottle"])
-    var material := StandardMaterial3D.new()
-    material.albedo_color = info["color"]
-    material.roughness = 0.55 if object_kind == "bottle" else 0.9
-    if object_kind == "bottle":
-        material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-        material.metallic_specular = 0.3
-        var body := MeshInstance3D.new()
-        var cylinder := CylinderMesh.new()
-        cylinder.top_radius = 0.038
-        cylinder.bottom_radius = 0.04
-        cylinder.height = 0.17
-        cylinder.radial_segments = 10
-        body.mesh = cylinder
-        body.material_override = material
-        root.add_child(body)
-        var neck := MeshInstance3D.new()
-        var narrow := CylinderMesh.new()
-        narrow.top_radius = 0.013
-        narrow.bottom_radius = 0.025
-        narrow.height = 0.09
-        narrow.radial_segments = 8
-        neck.mesh = narrow
-        neck.material_override = material
-        neck.position = Vector3(0, 0.125, 0)
-        root.add_child(neck)
-    else:
-        var block := MeshInstance3D.new()
-        var box := BoxMesh.new()
-        box.size = Vector3(0.2, 0.06, 0.1)
-        block.mesh = box
-        block.material_override = material
-        root.add_child(block)
-    return root
+    return ((KINDS.get(object_kind, KINDS["bottle"]) as Dictionary)["model"] as PackedScene).instantiate() as Node3D
 
 
 func _physics_process(delta: float) -> void:
@@ -99,7 +68,7 @@ func _physics_process(delta: float) -> void:
     var query := PhysicsRayQueryParameters3D.create(from, to, 1)
     var hit := get_world_3d().direct_space_state.intersect_ray(query)
     if not hit.is_empty():
-        _impact(hit["position"] as Vector3, false)
+        _impact(hit["position"] as Vector3 + (hit["normal"] as Vector3) * 0.05, false)
         return
     global_position = to
 
@@ -108,13 +77,36 @@ func _impact(at: Vector3, hit_player: bool) -> void:
     var info: Dictionary = KINDS.get(kind, KINDS["bottle"])
     var parent := get_parent()
     Sfx.play(info["break_sound"], at, 0.0)
-    _burst(parent, at, info["color"], int(info["shards"]), 0.07 if kind == "bottle" else 0.1, kind == "bottle", "astilla")
+    _burst(parent, at, info["color"], int(info["shards"]), info["size"], info.has("shiny"), "astilla")
     _burst(parent, at, info["dust"], 8, 0.16, false, "polvo", 0.8)
     if hit_player:
         Sfx.play("thrown_hit", at, -1.0)
         BloodBurst.spawn(parent, at, (at - _origin).normalized(), 0.8)
         _target.take_damage(damage, _origin, true)
+    if info.has("stays"):
+        _leave(parent, at)
     queue_free()
+
+
+## La piedra y el fierro no se rompen: caen, dan un bote corto y quedan un rato en el piso.
+func _leave(parent: Node, at: Vector3) -> void:
+    var left := make_visual(kind)
+    parent.add_child(left)
+    left.global_transform = Transform3D(global_basis, at)
+    var ray := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.1, at + Vector3.DOWN * 4.0, 1)
+    var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+    var ground: Vector3 = hit["position"] if not hit.is_empty() else Vector3(at.x, _origin.y - 1.3, at.z)
+    var back := Vector3(_velocity.x, 0.0, _velocity.z).normalized() * -0.3
+    var spot := ground + back + Vector3.UP * (0.025 if kind == "bar" else 0.05)
+    var flat := Basis.from_euler(Vector3(PI * 0.5, randf_range(-PI, PI), 0.0))
+    var from := left.global_transform
+    var fall := left.create_tween()
+    fall.tween_method(func(t: float) -> void:
+        var place := from.origin.lerp(spot, t)
+        place.y = lerpf(from.origin.y, spot.y, t * t) + absf(sin(t * PI * 2.0)) * 0.06 * (1.0 - t)
+        left.global_transform = Transform3D(from.basis.orthonormalized().slerp(flat, t), place), 0.0, 1.0, 0.45)
+    fall.tween_interval(REST_TIME)
+    fall.tween_callback(left.queue_free)
 
 
 ## Salpicadura de partículas (esquirlas brillantes de vidrio, trozos de ladrillo o polvo).

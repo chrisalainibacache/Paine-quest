@@ -135,7 +135,10 @@ static func _pulse(ms: int) -> void:
 
 ## Toda vibración del juego pasa por aquí. En Android una vibración nueva corta la que está sonando: la de un paso o un golpe chico
 ## apagaba la larga de la puerta que revienta. Por eso la corta se omite si la otra todavía dura más; `cut` la impone igual.
+## Se apaga entera en Opciones.
 static func vibrate(ms: int, cut := false) -> void:
+    if not GameSettings.get_vibration():
+        return
     var now := Time.get_ticks_msec()
     if not cut and now + ms <= _vibrates_until:
         return

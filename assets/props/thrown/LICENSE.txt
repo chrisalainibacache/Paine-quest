@@ -1,0 +1,5 @@
+Todo CC0 1.0 (dominio público), aligerado con tools/make_thrown_props.py.
+Botella (bottle.glb): «Cups and bottles little pack» de DREAM_SEARCH_REPEAT, https://opengameart.org/content/cups-and-bottles-little-pack (sin sus etiquetas).
+Piedra (stone.glb): «Desert Rock» de floatvoid, https://opengameart.org/content/desert-rock
+Fierro (bar.glb): «crow bar» de Lewis W. Veasey, https://opengameart.org/content/crow-bar
+Ladrillo (brick.glb): propio.
