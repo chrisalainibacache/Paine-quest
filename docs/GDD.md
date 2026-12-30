@@ -941,6 +941,11 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
   mirándola y grita por dónde es: al llegar o al volver el control, y mientras ella no avance (`levels/kit/way_out.gd`, `k.way_out(...)`). Las cámaras de la pasarela, del drenaje y del paso bajo nivel miran hacia la salida, que
   se ve desde que se entra. Después de «El tope» ella recupera el control al pie de la escalera y él se demora siempre 16 s (`Pursuit.give_time`). En la pasarela, la puerta del medio (VOLVER AL TREN) tiene
   el cerrojo pegado hasta conocer el drenaje, y nunca se abre con él detrás. Las puertas que devuelven dicen VOLVER. Lo mide `tests/way_out_test.gd`: una sala nueva con persecución se agrega ahí.
+- **Letreros:** todo nombre de un lugar (SALA DE ESPERA, BODEGA, ANDÉN 1…) va en una placa con marco y pernos (`levels/kit/wall_sign.gd`, `k.wall_sign(...)`),
+  nunca escrito en el muro. Cuelga de `Interactables` para dibujarse sobre la foto de la sala. Lo mide `tests/signs_test.gd`.
+- **Peso por cuadro:** con la foto de la sala, la pantalla completa se dibuja una sola vez: sin lienzo de fondo, sin ajuste de color y sin resplandor (el brillo elegido va
+  como exposición, `systems/prerendered_background.gd`). En el galpón, pasada la escena, queda una sola luz con sombra. MOCHILA → DIAG dice a cuántos cuadros por segundo
+  anda cada sala en ese teléfono. Lo que se agrega a una sala después de sacarle la foto va en `Interactables` o hay que rehacer la foto.
 - **Para otras escenas:** `Pursuit.hold("quien")` y `Pursuit.release("quien")` lo sacan mientras dure una conversación o una cinemática.
 - La libreta de Fuentes y la nota de Jorge calzan con él: camina lento y no se cansa, y cuando abre los brazos y grita hay que hacerse a un lado.
 - Números en `data/enemies/stalker.tres`; quién entra y cuándo, `systems/pursuit.gd`; cómo se mueve y pega, `actors/enemies/stalker/`; qué salas y con qué infectado, `k.stalker_room(...)`.

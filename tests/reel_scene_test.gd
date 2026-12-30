@@ -101,7 +101,7 @@ func _plays(id: String, data: Dictionary) -> void:
     _check(root.get_camera_3d() == scene.get("_camera"), "%s: manda la cámara de la escena" % id)
     await _seconds(0.3)   # la sala suelta su imagen fija un par de cuadros después
     var air: Environment = (scene.get("_camera") as Camera3D).environment
-    _check(air == null or air.background_mode != Environment.BG_CANVAS, "%s: el primer plano no parte con el aire de la imagen fija" % id)
+    _check(air == null or not air.has_meta("photo"), "%s: el primer plano no parte con el aire de la imagen fija" % id)
     var tap := InputEventMouseButton.new()
     tap.pressed = true
     var line: Dictionary = data["lines"][0] if not (data["lines"] as Array).is_empty() else {"at": 1.0}   # la de Skull no tiene texto

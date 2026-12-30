@@ -604,6 +604,15 @@ func _documents_fit() -> void:
 ## Pantalla DIAG: junta los eventos del juego y los muestra sin errores.
 func _diagnostics() -> void:
     Diag.log("prueba de diagnóstico")
+    Diag.pace.clear()
+    for i in 240:   # cuatro segundos a 60; después cuatro a 20 en otra sala, y vuelve
+        Diag.frame("rápida", 1.0 / 60.0)
+    for i in 80:
+        Diag.frame("lenta", 0.05)
+    Diag.frame("rápida", 1.0 / 60.0)
+    var report := Diag.pace_report()
+    _check(report.size() == 2 and "lenta" in report[0] and " 20 por segundo" in report[0] and " 60 por segundo" in report[1] and "lento  60" in report[1],
+        "diagnóstico: dice a cuántos cuadros por segundo anda cada sala, la más lenta primero (%s)" % " | ".join(report))
     _check(Diag.lines.size() > 0 and "prueba de diagnóstico" in Diag.lines[-1], "diagnóstico: guarda los eventos")
     _check("Paine" in Diag.device_info() and "Ventana" in Diag.device_info(), "diagnóstico: informa del aparato")
     var panel := (load("res://ui/diag_panel.gd") as GDScript).new() as CanvasLayer
@@ -672,6 +681,7 @@ func _graphics_modes() -> void:
         "gráficos modernos: muros con shader HD y relieve")
     _check(not filter.visible, "gráficos modernos: sin filtro PS1")
     _check(mesh.mesh is ArrayMesh, "gráficos modernos: las cajas tienen las aristas biseladas")
+    _one_pass()
     _bevel_geometry()
     _diagnostics()
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
@@ -698,6 +708,24 @@ func _graphics_modes() -> void:
     for i in GraphicsSettings.BRIGHTNESS_LEVELS.size() - 1:
         GraphicsSettings.cycle_brightness(main.get_tree())
     _check(is_equal_approx(env.adjustment_brightness, before), "brillo: después del último nivel vuelve al primero")
+
+
+## Con el fondo pintado la pantalla completa se dibuja una sola vez: el lienzo de atrás, el brillo y el resplandor aparte la copiaban tres veces
+## más por cuadro, y el teléfono las paga aunque la sala esté vacía (dev-55: «anda lento todo»).
+func _one_pass() -> void:
+    var world := main.room.get_node("Environment") as WorldEnvironment
+    var photo: Node = main.room.get_node("PrerenderedBackground")
+    photo.call("_check_camera")
+    var air := world.environment
+    _check(bool(photo.get("_projecting")), "fondo pintado: la sala muestra su imagen")
+    _check(not air.adjustment_enabled and not air.glow_enabled and air.background_mode == Environment.BG_COLOR,
+        "fondo pintado: la pantalla se dibuja de una pasada")
+    var before := air.tonemap_exposure
+    GraphicsSettings.cycle_brightness(self)
+    main.room.get_node("PrerenderedBackground").call("_check_camera")
+    _check(world.environment.tonemap_exposure > before, "fondo pintado: el botón de brillo aclara la imagen")
+    for i in GraphicsSettings.BRIGHTNESS_LEVELS.size() - 1:
+        GraphicsSettings.cycle_brightness(self)
 
 
 func _pickup_and_note(player: Player) -> void:

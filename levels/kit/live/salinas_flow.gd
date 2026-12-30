@@ -22,6 +22,7 @@ const AFTER_SPOT := Vector3(-4.7, 0.05, 0.0)
 const STAIRS_FOOT := Vector3(-6.4, 0.0, -1.9)
 ## Segundos antes de que Skull ande cerca (más lo que se demora en llegar a la puerta).
 const HEAD_START := 12.0
+const UNSHADED_BOOST := 1.35
 
 @export var auto_start := true
 var step := Step.WAITING
@@ -67,6 +68,12 @@ func _work_lights(on: bool) -> void:
     var lights := get_parent().get_node_or_null("Lights/Work") as Node3D
     if lights != null:
         lights.visible = on
+    # Pasada la escena, la sombra de la lámpara no cuenta nada y cuesta un tercio del dibujo de la sala, justo cuando entra Skull. Sin
+    # sombra la misma luz cae más suave: se compensa.
+    var cone := lamp.get_node("Cone") as SpotLight3D
+    if on and cone.shadow_enabled:
+        cone.shadow_enabled = false
+        cone.light_energy *= UNSHADED_BOOST
 
 
 ## GraphicsSettings le da sombra (seis pasadas) a la luz redonda más fuerte de cada sala; aquí ya la dan la lámpara y la luna.

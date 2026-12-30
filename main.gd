@@ -50,6 +50,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
     if not get_tree().paused:
         GameState.play_time += delta
+        if loader.room != null and not SceneLoader.is_busy():
+            Diag.frame(loader.room.scene_file_path.get_file().get_basename() + (" (escena)" if Dialogue.holds() > 0 else ""), delta)
 
 
 ## Tras morir: vuelve al último punto de ESTA partida (la entrada de la sala, o la máquina de escribir si es más nueva), nunca a un

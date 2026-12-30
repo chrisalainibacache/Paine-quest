@@ -44,6 +44,12 @@ func _show_body() -> void:
     for mesh: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
         mesh.extra_cull_margin = 30.0
         mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+        for i in mesh.mesh.get_surface_count():   # se lo ve de lejos, con la cámara de la sala: el relieve no se nota y era la mitad de lo que cuesta dibujarlo
+            var material := mesh.get_active_material(i) as BaseMaterial3D
+            if material != null and material.normal_enabled:
+                material = material.duplicate() as BaseMaterial3D
+                material.normal_enabled = false
+                mesh.set_surface_override_material(i, material)
     var library := AnimationLibrary.new()
     var loop := (load(clip) as Animation).duplicate() as Animation
     loop.loop_mode = Animation.LOOP_PINGPONG
