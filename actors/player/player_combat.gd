@@ -12,6 +12,7 @@ signal target_changed(target: Node3D)
 const HELD_WEAPON_SCENE := preload("res://actors/player/held_weapon.tscn")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const HEARING := preload("res://actors/enemies/infected_hearing.gd")
+const RELOAD_ARMS := preload("res://actors/player/reload_arms.gd")
 const RECOIL_KICK := preload("res://actors/player/recoil_kick.gd")
 const WEAPON_HOLD := preload("res://actors/player/weapon_hold.gd")
 const AIM_TURN_SPEED := 16.0
@@ -91,6 +92,7 @@ func _attach_hand() -> void:
     if skeleton == null:
         push_warning("No se encontró GeneralSkeleton para montar el arma.")
         return
+    skeleton.add_child(RELOAD_ARMS.new().setup(player, skeleton))   # primero: lo demás se suma encima
     _recoil = RECOIL_KICK.new().setup(player, skeleton)
     skeleton.add_child(_recoil)
     const RIGHT_HAND_BONE := "RightHand"
@@ -122,6 +124,11 @@ func _refresh_held() -> void:
         held.setup(weapon)
     WEAPON_HOLD.fit(held, weapon)
     held.visible = aiming or reloading
+
+
+## Plantada: apuntando no camina. Mientras recarga sí, aunque siga apretado APUNTAR.
+func is_planted() -> bool:
+    return aiming and not reloading
 
 
 ## Avance de la recarga (0 a 1).
@@ -158,7 +165,7 @@ func _physics_process(delta: float) -> void:
     if _retarget_timer <= 0.0 or (target and not target.is_alive()):
         _retarget_timer = RETARGET_INTERVAL
         _set_target(_find_target())
-    if target:
+    if target and not (reloading and player.is_going_somewhere()):   # recargando puede arrancar: mira hacia donde camina
         var to_target := target.global_position - player.global_position
         player.face_direction(to_target, AIM_TURN_SPEED * delta)
 
@@ -282,7 +289,6 @@ func _start_reload() -> void:
     reloading = true
     _reload_timer = weapon.reload_time
     Sfx.play("reload", null, -3.0)
-    player.play_action("Pistol_Reload", weapon.reload_time)
 
 func _finish_reload() -> void:
     if weapon == null or not player.is_alive():

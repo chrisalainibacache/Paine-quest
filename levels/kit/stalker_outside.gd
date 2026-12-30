@@ -29,6 +29,7 @@ func _init(room: Room, door: Node3D, wall: Vector3) -> void:
     room.get_node("Enemies").add_child(_skull)
     _skull.hold_for_scene()
     _skull.visible = true
+    _skull.look.pose.on_his_feet = false
     _skull.face(_inward)
     _put(FAR)
     _skull.look.play("andar", 1.0, 0.0, 0.2)

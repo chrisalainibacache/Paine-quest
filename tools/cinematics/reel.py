@@ -254,4 +254,26 @@ class Reel:
         json.dump(s.d, open(s.out + "/escena.json", "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); print(s.name, len(s.d["shots"]), "planos", s.d["length"], "s")
 
 
+def vuelta(at, rumbo, *pasos, antes=.12):
+    """Skull se da vuelta parado: `pasos` (segundo en que levanta, segundo en que pisa, "l"/"r", rumbo adonde llega esa bota). El cuerpo mira siempre entre las dos botas, un poco adelantado;
+    el tronco y los brazos llegan después, como cosa pesada. -> dict(ruta, pasos, giros)"""
+    def bota(lado, t):
+        r = rumbo
+        for a, b, l, hasta in pasos:
+            if l == lado: u = np.clip((t - a) / (b - a), 0, 1); r = r + (hasta - r) * u * u * (3 - 2 * u)
+        return r
+    def atras(y, w, z):   # resorte: lo que le falta para alcanzar a la cadera
+        x, vel, out = y[0], 0., []
+        for g in y: vel += (w * w * (g - x) - 2 * z * w * vel) * h; x += vel * h; out.append(x - g)
+        return np.array(out)
+    h = .005; T = np.arange(0, pasos[-1][1] + 1.2, h); c = np.array([(bota("l", t + antes) + bota("r", t + antes)) / 2 for t in T]); n = np.hanning(33); c = np.convolve(np.pad(c, 16, "edge"), n / n.sum(), "valid")
+    def puntos(*x):   # solo los que hacen falta: entre uno y otro va parejo
+        x = np.stack(x, -1); K = [0]
+        for k in range(10, len(T), 10):
+            j = np.arange(K[-1], k + 1); w = ((j - j[0]) / (j[-1] - j[0]))[:, None]
+            if abs(x[j] - (x[j[0]] * (1 - w) + x[j[-1]] * w)).max() > .06: K.append(k - 10 if k - 10 > K[-1] else k)
+        return [[round(float(T[k]), 3), *[round(float(q), 2) for q in x[k]], 1.] for k in dict.fromkeys(K + [len(T) - 1])]
+    tr, br = atras(c, 13., .85), atras(c, 8., .5); o = 0 * T; g = lambda x, y, z: puntos(x, y, z)
+    return dict(ruta=puntos(*[o + q for q in at], c), pasos=[list(p) for p in pasos],
+                giros={"spine_01": g(o, .35 * tr, o), "spine_03": g(o, .5 * tr, o), "upperarm_l": g(.8 * br, .3 * tr, .25 * abs(br)), "upperarm_r": g(-.8 * br, .3 * tr, -.25 * abs(br)), "lowerarm_l": g(.5 * br, o, o), "lowerarm_r": g(-.5 * br, o, o)})
 def light(p, c, e, r=5, **k): return dict(p=quat(p), c=list(c), e=e, r=r, **k)

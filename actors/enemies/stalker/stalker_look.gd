@@ -63,6 +63,7 @@ func _ready() -> void:
         anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
     pose = POSE.new().setup(skeleton, anim)
     skeleton.add_child(pose)
+    pose.stomped.connect(_step.bind(-7.0))   # los pasos que da para darse vuelta
     for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
         mesh.extra_cull_margin = 1.5
         for i in mesh.mesh.get_surface_count():
@@ -225,12 +226,11 @@ func _update_steps() -> void:
     for at: float in STEPS[_clip]:
         var crossed := (_last_time < at and now >= at) if now >= _last_time else (at > _last_time or at <= now)
         if crossed:
-            _step()
+            _step(1.0 if _clip == "correr" else -4.0)
     _last_time = now
 
 
-func _step() -> void:
-    var loud := 1.0 if _clip == "correr" else -4.0
+func _step(loud: float) -> void:
     Sfx.play("heavy_step", global_position, loud, 0.06, 0.8)
     Sfx.play("gate_chain", global_position + Vector3.UP, loud - 15.0, 0.15, 1.15)
     var camera := get_viewport().get_camera_3d()
