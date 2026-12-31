@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## Prueba (headless) de los infectados: brazos al frente al caminar en todos los modelos y
-## modos gráficos, y objetos arrojadizos (botella, ladrillo): daño, munición y efectos.
+## modos gráficos, y objetos arrojadizos (botella, piedra, fierro, ladrillo): daño, munición y efectos.
 ## Uso: godot --headless --path . -s res://tests/enemies_test.gd
 
 const TYPES := ["infected", "infected_pale", "infected_worker", "infected_burnt", "infected_heavy", "infected_fast", "infected_soldier"]
@@ -19,8 +19,8 @@ func _run() -> void:
         for type_name: String in TYPES:
             await _arms_forward(type_name, modern)
     GraphicsSettings.set_modern(previous)
-    await _throwing("infected_pale", "bottle", 6)
-    await _throwing("infected_worker", "brick", 10)
+    await _throwing("infected_pale", 6)
+    await _throwing("infected_worker", 10)
     await _other_floor()
     await _shotgun_spread()
     await _blast_reaction()
@@ -414,7 +414,7 @@ func _arms_forward(type_name: String, modern: bool) -> void:
 
 
 ## El infectado lanza su objeto: el daño llega a Isabella una sola vez, gasta munición y suena.
-func _throwing(type_name: String, kind: String, damage: int) -> void:
+func _throwing(type_name: String, damage: int) -> void:
     var player := (load("res://actors/player/player.tscn") as PackedScene).instantiate() as Player
     stage.add_child(player)
     player.global_position = Vector3(0, 0.05, -2.5)
@@ -434,7 +434,8 @@ func _throwing(type_name: String, kind: String, damage: int) -> void:
     _check(infected._thrower != null and infected._thrower.ammo > 0, "%s: trae un objeto para lanzar" % type_name)
     var ammo_before: int = infected._thrower.ammo
     var health_before := player.health
-    var sound: String = "glass_break" if kind == "bottle" else "brick_thud"
+    var kind: String = infected._thrower.kind
+    var sound: String = load("res://actors/enemies/thrown_object.gd").KINDS[kind]["break_sound"]
     Sfx.reset_play_counts()
     infected._thrower._cooldown = 0.0
     for i in 90:

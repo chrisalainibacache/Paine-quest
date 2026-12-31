@@ -15,6 +15,7 @@ const STALKER := preload("res://actors/enemies/stalker/stalker.gd")
 const NAV := preload("res://actors/enemies/stalker/stalker_nav.gd")
 const DOOR := preload("res://actors/enemies/stalker/stalker_door.gd")
 const LINES := preload("res://systems/pursuit_lines.gd")
+const LEO_ALARM := preload("res://systems/pursuit_leo.gd")
 const DATA := preload("res://data/enemies/stalker.tres")
 ## Volver sobre sus pasos: él queda por lo menos a esta distancia.
 const RETURN_DISTANCE := 5.0
@@ -31,6 +32,7 @@ var stalker: Stalker
 var player: Player
 var config: StalkerRoom
 var nav: RefCounted
+var _leo_alarm: RefCounted = LEO_ALARM.new()
 ## Segundos para que entre a esta sala (-1 = no viene en camino).
 var pending := -1.0
 var _room: Room
@@ -233,6 +235,7 @@ func _physics_process(delta: float) -> void:
     if stalker.visible:
         _last_spot = stalker.global_position
         _scripted = false
+        _leo_alarm.tick(delta, stalker, player)
         return
     if _scripted:
         return

@@ -42,9 +42,10 @@
 [ext_resource type="Script" path="res://levels/kit/camera_zone.gd" id="40_camera_zone"]
 [ext_resource type="Script" path="res://levels/kit/leo_hint.gd" id="41_leo_hint"]
 [ext_resource type="Resource" path="res://data/enemies/infected_firefighter.tres" id="42_infected_fir"]
-[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="43_bag_mochila"]
-[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="44_container"]
-[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="45_supply_track"]
+[ext_resource type="Resource" path="res://data/enemies/tools/axe.tres" id="43_axe"]
+[ext_resource type="PackedScene" path="res://levels/kit/props/bag_mochila.tscn" id="44_bag_mochila"]
+[ext_resource type="Script" path="res://levels/kit/interact/container.gd" id="45_container"]
+[ext_resource type="Resource" path="res://data/puzzles/supply_track_north_0.tres" id="46_supply_track"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -963,20 +964,21 @@ start_state = "lying"
 position = Vector3(7.7, 0.05, -2.2)
 rotation = Vector3(0, -0.41, 0)
 data = ExtResource("42_infected_fir")
+tool = ExtResource("43_axe")
 
 [node name="Horde3" parent="Enemies" instance=ExtResource("36_infected")]
 position = Vector3(-3.4, 0.05, -0.1)
 rotation = Vector3(0, -2.18, 0)
 data = ExtResource("42_infected_fir")
 
-[node name="Supply0Body" parent="Interactables" instance=ExtResource("43_bag_mochila")]
+[node name="Supply0Body" parent="Interactables" instance=ExtResource("44_bag_mochila")]
 position = Vector3(0.2, 0, -1.9)
 rotation = Vector3(0, 1.97, 0)
 
 [node name="Supply0" type="Node3D" parent="Interactables"]
 position = Vector3(0.2, 0, -1.9)
-script = ExtResource("44_container")
-puzzle = ExtResource("45_supply_track")
+script = ExtResource("45_container")
+puzzle = ExtResource("46_supply_track")
 content_item_ids = PackedStringArray("ammo_shells")
 counts = PackedInt32Array(6)
 reach = 1.3

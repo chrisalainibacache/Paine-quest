@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Skull, el perseguidor del capítulo 2. Camina detrás de Isabella, lento y sin parar; pega con el gancho, donde hay espacio se detiene,
 ## abre los brazos, grita y se le va encima, y cae de rodillas si recibe mucho daño seguido, pero no muere. De entrar y salir de las salas se encarga
 ## systems/pursuit.gd; de cómo llega, stalker_entrance.gd; de lo que se ve y se oye, stalker_look.gd; de caminar, stalker_walk.gd; de pegar,
-## stalker_attacks.gd; de los cuerpos que engancha, stalker_grab.gd; de no dejarla encerrada, stalker_way_out.gd; de no
+## stalker_attacks.gd; de apurar y de los latidos, stalker_pressure.gd; de los cuerpos que engancha, stalker_grab.gd; de no dejarla encerrada, stalker_way_out.gd; de no
 ## taparla en pantalla, stalker_lens.gd.
 
 signal fell_to_knees
@@ -20,6 +20,7 @@ const WALK := preload("res://actors/enemies/stalker/stalker_walk.gd")
 const ATTACKS := preload("res://actors/enemies/stalker/stalker_attacks.gd")
 const ENTRANCE := preload("res://actors/enemies/stalker/stalker_entrance.gd")
 const WAY_OUT := preload("res://actors/enemies/stalker/stalker_way_out.gd")
+const PRESSURE := preload("res://actors/enemies/stalker/stalker_pressure.gd")
 const LENS := preload("res://actors/enemies/stalker/stalker_lens.gd")
 const DATA := preload("res://data/enemies/stalker.tres")
 const GRAVITY := 18.0
@@ -40,6 +41,7 @@ var attacks: RefCounted
 var entrance: RefCounted
 var way_out: RefCounted
 var lens: RefCounted
+var pressure: RefCounted
 var phase := Phase.WAIT
 var speed := 0.0
 ## Puede embestir en esta sala (hay largo y ancho).
@@ -91,6 +93,7 @@ func _ready() -> void:
     entrance = ENTRANCE.new(self)
     way_out = WAY_OUT.new(self)
     lens = LENS.new(self)
+    pressure = PRESSURE.new(self)
     floor_max_angle = deg_to_rad(50.0)
     floor_snap_length = 0.35
     _set_solid(false)
@@ -236,6 +239,7 @@ func _physics_process(delta: float) -> void:
     grace = maxf(grace - delta, 0.0)
     _immune = maxf(_immune - delta, 0.0)
     cooldown = maxf(cooldown - delta, 0.0)
+    pressure.tick(delta)
     attacks.charge_wait = maxf(attacks.charge_wait - delta, 0.0)
     _roar_wait = maxf(_roar_wait - delta, 0.0)
     _hurt = maxf(_hurt - data.damage_decay * delta, 0.0)
@@ -283,12 +287,12 @@ func _tick_hunt(delta: float) -> void:
     var spent := player.get_condition() == "Peligro"   # en las últimas: no se le va encima
     if attacks.try_start(to, gap, spent):
         return
-    var top: float = data.walk_speed
+    var top: float = pressure.pace(gap)
     var close: bool = level and gap < 1.6 and attacks.sees_player()
     if close and gap < 1.2:
         top = 0.0
     elif path_left > data.unseen_from and not look.on_screen():
-        top = data.unseen_speed
+        top = maxf(top, data.unseen_speed)
     MOVES.shove(self)
     walk.advance(delta, to if close else walk.wish(delta, to), top)   # encima de ella la mira a ella, no al camino
     look.pose.stoop = 1.0 if nav.ready and nav.headroom(global_position) < 2.62 else 0.0

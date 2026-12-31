@@ -13,6 +13,8 @@ const SKULL_KIT := preload("res://actors/enemies/infected_skull_kit.gd")
 const SKULL_CHARGE := preload("res://actors/enemies/skull_charge.gd")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const THROWER := preload("res://actors/enemies/infected_thrower.gd")
+const TOOL := preload("res://actors/enemies/infected_tool.gd")
+const TOOL_BLOW := preload("res://actors/enemies/tool_blow.gd")
 const SOLDIER_KIT := preload("res://actors/enemies/infected_soldier_kit.gd")
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const FIREFIGHTER_KIT := preload("res://actors/enemies/infected_firefighter_kit.gd")
@@ -106,6 +108,8 @@ const FEEDING_WAKE_RANGE := 4.0
 ## Ropa de un color propio (material del modelo -> color; listas paralelas): chaqueta de Hernán, abrigo rojo de su esposa.
 @export var cloth_names: PackedStringArray = []
 @export var cloth_colors: PackedColorArray = []
+## Herramienta con la que pega (data/enemies/tools/: hacha, tijera de podar). Vacío = a mordidas y zarpazos.
+@export var tool: Resource
 ## Cadáver que todavía aprieta su maletín en la mano derecha (don Arturo).
 @export var corpse_briefcase := false
 
@@ -116,6 +120,7 @@ var model: Node3D
 var _anim: AnimationPlayer
 var _state_time := 0.0
 var _cooldown := 0.0
+var _halted := false   # parado frente a ella, entre un golpe y otro
 var _attack_landed := false
 ## Diferencia de altura máxima para poder tocar a Isabella (más que eso: está en otro piso).
 const LEVEL_TOLERANCE := 1.3
@@ -170,6 +175,8 @@ var _hearing: RefCounted = preload("res://actors/enemies/infected_hearing.gd").n
 ## Andar propio de cada infectado (E2, infected_gait.gd): perfil, giro con pausa y clip de caminar; es hijo del esqueleto.
 var _gait: SkeletonModifier3D
 var _melt: SkeletonModifier3D
+var _tool: SkeletonModifier3D   # herramienta en la mano (infected_tool.gd); null si nunca llevó
+var _hit_time := 0.0   # segundo del golpe en curso en que llega
 var _hip_height := 0.92
 var _attack_length := 1.0
 var _daze_hold := 0.0   # tiempo extra tambaleando tras un tiro en la cabeza
@@ -259,7 +266,7 @@ func _ready() -> void:
     _rise = RISE.new()
     add_child(_rise)
     _rise.setup(self, skeleton)
-    if data.throw_kind != "" and data.throw_ammo > 0 and skeleton != null:
+    if data.throw_kind != "" and data.throw_ammo > 0 and skeleton != null and tool == null:
         _thrower = THROWER.new()
         add_child(_thrower)
         _thrower.setup(self, data, skeleton)
@@ -274,6 +281,10 @@ func _ready() -> void:
         var hips := skeleton.find_bone("Hips")
         if hips >= 0:
             _hip_height = maxf((skeleton.global_transform * skeleton.get_bone_global_rest(hips)).origin.y - global_position.y, 0.5)
+        if tool != null and start_state != "corpse" and not GameState.has_flag(_dead_flag()) and skeleton.find_bone("RightMiddleProximal") >= 0:
+            _tool = TOOL.new()
+            skeleton.add_child(_tool)
+            _tool.setup(self, tool, skeleton)
     _groan_timer = randf_range(2.0, 6.0)
     if start_state == "corpse" or GameState.has_flag(_dead_flag()):
         _lie_dead()
@@ -498,25 +509,37 @@ func _physics_process(delta: float) -> void:
                 _enter(State.IDLE)
             else:
                 _face(_steer.heading(to_target), delta, not _steer.detouring())
-                if same_level and distance <= data.attack_range and _cooldown <= 0.0:
+                if same_level and distance <= _reach() and _cooldown <= 0.0:
                     _enter(State.ATTACK)
                 elif same_level and _charger != null and _charger.wants_charge(distance) and _can_see_target():
                     _enter(State.CHARGE)
                 elif _thrower != null and _thrower.wants_throw(distance) and _can_see_target():
                     _enter(State.THROW)
-                elif distance > data.attack_range * 0.8 or not same_level:
+                elif distance > _reach() * (0.95 if _halted else 0.8) or not same_level:
+                    _halt(false)
                     move = _forward() * _chase_speed(delta) * _hurt.advance_factor(_walk_phase()) * _gait.advance_factor() * _gait.clip_scale
                     move = _steer.adjust(move, delta, same_level, distance)
+                else:
+                    _halt(true)
         State.ATTACK:
-            _face(to_target, delta * 0.5)
+            if not is_armed() or _state_time < tool.commit_at / tool.rate:   # ya bajando el hacha no corrige: quien se corre a un lado se salva
+                _face(to_target, delta * 0.5)
+            if is_armed():
+                var gone: Vector2 = _tool.lunge(_anim.get_animation("z/" + tool.clip), _state_time, delta) * _hip_height
+                move = Vector3(gone.x, 0.0, gone.y).rotated(Vector3.UP, model.rotation.y) / maxf(delta, 0.0001)
             var length := _attack_length
-            if not _attack_landed and _state_time > length * 0.45:
+            if not _attack_landed and _state_time > _hit_time:
                 _attack_landed = true
-                if target_alive and same_level and distance < data.attack_range + 0.35 and target.has_method("take_damage"):
-                    target.take_damage(data.attack_damage, global_position, data.sprint_speed > 0.0 or data.heavy)
-                    Sfx.play("bite", target.global_position + Vector3.UP * 1.4)
+                if target_alive and same_level and target.has_method("take_damage"):
+                    if is_armed():
+                        _strike_with_tool(to_target, distance)
+                    elif distance < data.attack_range + 0.35:
+                        target.take_damage(data.attack_damage, global_position, data.sprint_speed > 0.0 or data.heavy)
+                        Sfx.play("bite", target.global_position + Vector3.UP * 1.4)
+            if is_armed():
+                _swing_sounds(delta)
             if _state_time > length:
-                _cooldown = data.attack_cooldown
+                _cooldown = tool.cooldown if is_armed() else data.attack_cooldown
                 _enter(State.CHASE)
         State.THROW:
             _face(to_target, delta)
@@ -577,6 +600,43 @@ func _physics_process(delta: float) -> void:
             _play_groan(_is_offscreen())
 
 
+## Pegado a ella y esperando para volver a golpear se queda parado: antes seguía dando pasos en el mismo lugar.
+func _halt(on: bool) -> void:
+    if on == _halted:
+        return
+    _halted = on
+    if on:
+        _play(_clips.clip_for("idle"), 0.35, _gait.clip_scale)
+    else:
+        _play_gait(0.3)
+
+
+## ¿Lleva todavía la herramienta en la mano?
+func is_armed() -> bool:
+    return _tool != null and _tool.is_armed()
+
+
+## A qué distancia empieza a pegar.
+func _reach() -> float:
+    return tool.start_range if is_armed() else data.attack_range
+
+
+## El silbido al empezar a bajar y, si termina en el piso, el filo que se entierra.
+func _swing_sounds(delta: float) -> void:
+    var now: float = _state_time * tool.rate
+    var before: float = now - delta * tool.rate
+    if before < tool.commit_at and now >= tool.commit_at:
+        Sfx.play(tool.swing_sound, global_position + Vector3.UP * 1.4 + _forward() * 0.6, 1.0, 0.05, tool.swing_pitch)
+    if tool.floor_at > 0.0 and before < tool.floor_at and now >= tool.floor_at:
+        TOOL_BLOW.sink(self, tool, _tool.held)
+
+
+func _strike_with_tool(to_target: Vector3, distance: float) -> void:
+    var off := absf(angle_difference(model.rotation.y, atan2(to_target.x, to_target.z)))
+    if distance < tool.reach and off < deg_to_rad(tool.half_angle):
+        TOOL_BLOW.land(self, tool)
+
+
 ## Velocidad de persecución. Los rápidos alternan carreras cortas y pausas.
 func _chase_speed(delta: float) -> float:
     if data.sprint_speed <= 0.0 or _hurt.limp:   # cojo ya no corre
@@ -609,6 +669,8 @@ func _clip_speed(speed: float, clip: String) -> float:
 
 
 func _apply_clip_speed() -> void:
+    if _halted:
+        return
     if _walk_clip() != _anim.current_animation.trim_prefix("z/"):
         _play_gait(0.35)   # recién herido: pasa a cojear
     _anim.speed_scale = _gait_scale()
@@ -699,6 +761,9 @@ func _enter(new_state: State) -> void:
         _gait.on_state(new_state)
     var was_down := _is_down()
     state = new_state
+    _halted = false
+    if _tool != null and new_state in [State.LYING, State.DEAD]:
+        _tool.drop()   # al caer la suelta: si se vuelve a parar, sigue a mordidas
     _state_time = 0.0
     match new_state:
         State.IDLE:
@@ -720,9 +785,16 @@ func _enter(new_state: State) -> void:
                 Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -4.0, 0.15)
         State.ATTACK:
             _attack_landed = false
+            if is_armed():
+                _attack_length = _anim.get_animation("z/" + tool.clip).length / tool.rate
+                _hit_time = tool.hit_at / tool.rate
+                _play(tool.clip, 0.25, tool.rate)
+                Sfx.play("groan_short", global_position + Vector3.UP * 1.5, -2.0, 0.1)   # se oye antes de que baje
+                return
             # Mordida o zarpazo, con la misma duración que el rasguño: el daño y el enfriamiento no cambian.
             var bite: String = _clips.attack_clip(randf())
             _attack_length = _anim.get_animation("z/Zombie_Scratch").length
+            _hit_time = _attack_length * 0.45
             _play(bite, 0.15, _clips.speed_to_last(bite, _attack_length))
         State.THROW:
             _thrown = false

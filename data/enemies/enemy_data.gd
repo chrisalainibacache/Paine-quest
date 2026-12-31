@@ -33,8 +33,10 @@ extends Resource
 @export var helmet: bool = false
 ## Usa pasos pesados; es una propiedad del tipo de infectado, no del nombre visible.
 @export var heavy: bool = false
-## Objeto que lanza ("" = ninguno): "bottle" o "brick".
+## Objeto que lanza ("" = ninguno): "bottle", "stone", "bar" o "brick" (actors/enemies/thrown_object.gd).
 @export var throw_kind: String = ""
+## Otras cosas que puede traer en su lugar. Cada infectado trae una sola, y siempre la misma en cada partida.
+@export var throw_also: PackedStringArray = []
 ## Cuántos objetos trae (se acaban al lanzarlos).
 @export var throw_ammo: int = 0
 @export var throw_damage: int = 6

@@ -59,6 +59,20 @@ static func set_door_markers(enabled: bool) -> void:
         push_warning("No se pudo guardar el ajuste de flechas: %s" % error)
 
 
+## Vibración del teléfono (golpes, disparos, latidos, avisos de Leo). Encendida por defecto; se apaga en Opciones.
+static func get_vibration() -> bool:
+    _ensure_loaded()
+    return bool(_config.get_value("juego", "vibracion", true))
+
+
+static func set_vibration(enabled: bool) -> void:
+    _ensure_loaded()
+    _config.set_value("juego", "vibracion", enabled)
+    var error := _config.save(SETTINGS_PATH)
+    if error != OK:
+        push_warning("No se pudo guardar el ajuste de vibración: %s" % error)
+
+
 static func _ensure_loaded() -> void:
     if _loaded:
         return
