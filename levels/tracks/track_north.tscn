@@ -856,7 +856,7 @@ start_state = "corpse"
 
 [node name="Body2" parent="Enemies" instance=ExtResource("36_infected")]
 position = Vector3(2.2, 0.05, 2.5)
-rotation = Vector3(0, 2.4, 0)
+rotation = Vector3(0, 2.2, 0)
 start_state = "corpse"
 
 [node name="Arturo" parent="Enemies" instance=ExtResource("36_infected")]
