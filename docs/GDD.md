@@ -68,7 +68,7 @@ Isabella y Leo siguen la vía hacia el norte, de noche, con el resplandor del tr
 
 **Escalada en tres tiempos**
 - *Señal:* intro con el último mensaje de Paz; junto a la entrada, Hernán y su señora («Contesta»); en la caseta, un café con el teniente Salinas («Café»); Skull cae en el tren; en el vagón, el **sargento Rojas**, miliciano moribundo en su asiento (habla, da la pista y se levanta infectado).
-- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, el galpón: Salinas la borra de su lista y el vagón lo parte contra el tope («La lista» y «El tope»); recién ahí Skull puede entrar. En la pasarela, Paz le escribe «No mires» y Skull está al fondo.
+- *Estallido 1:* al sacar la llave del estuche suben 3 infectados por el extremo este del coche. Después, el galpón: Salinas la borra de su lista y el vagón lo parte contra el tope («La lista» y «El tope»); recién ahí Skull puede entrar. En la pasarela, Paz le escribe «No mires» y se oye a Skull detrás de la puerta por la que entró: en la escena no se lo ve (Chris, 31-12: «no tiene sentido porque después desaparece»), y entra por ahí al volver la luz.
 - *Estallido 2:* paso bajo nivel en apagón: algo enorme camina sobre el techo; al cruzar la mitad aparecen 2 infectados más a la espalda.
 - *Cierre:* casa de cambios (sala segura). **Jorge**, el maquinista, golpea tras la puerta del cuarto de relés («JORGE MUÑOZ. NO ABRIR.») (su radio salió de la sala). Afuera hay un vagón cerrado, reventado desde adentro: la lista tachada, su nombre al final y una mano hundida en el fierro que calza con la suya («El vagón»). Skull entra, no la ve, y se lleva arrastrando a un miliciano vivo; el teléfono suena y la pantalla queda negra. El capítulo 2 **no es el final**: sigue con Buin (capítulo 3), La Maestranza (4) y Santiago (5), que llegan después de la versión de Google Play.
 
@@ -929,8 +929,8 @@ En los capítulos 1 y 2 nadie dice su nombre ni explica quién es. No es Jorge. 
 - **Entra por la misma puerta que ella**, entre 2,8 y 9 s después según lo lejos que estaba, y se oye antes. Si ella sigue pegada a la puerta, golpea cuatro segundos y la bota sin quitarle vida.
 - **No corre, salvo en la embestida** (Chris: «debe ser más lento y pausado»). Camina a 1,45 m/s, y a 2,5 cuando ella no lo ve y está lejos; la velocidad sale de la pisada, así no patina. Gira a 70° por segundo. Da miedo
   porque no se cansa y entra detrás: ella trota a 3,8, así que lo que la mata es quedarse encerrada o parada.
-- **Se da vuelta con pasos:** parado, cada bota queda clavada en el piso hasta que le toca y el peso se carga sobre la otra (`stalker_feet.gd`); en las escenas los pasos van escritos (`pasos`, función `vuelta` de `tools/cinematics/reel.py`).
-  Lo mide `tests/skull_feet_test.gd`, en todas las escenas donde sale y en el juego.
+- **Se da vuelta con pasos:** parado, cada bota queda clavada en el piso hasta que le toca y el peso se carga sobre la otra (`stalker_feet.gd`). Lo mide `tests/skull_feet_test.gd`, en el juego
+  y en todas las escenas donde sale.
 - **Se lo pierde** cruzando una segunda puerta antes de que él entre, o saliendo mientras está en el suelo. Vuelve entre 35 y 55 s después, por la última puerta que ella usó, nunca por la de adelante.
 - **La embestida** (convoy y galpón): abre los brazos y grita 2 s antes, y se tira a 3,5 m/s, derecho; si se estrella queda aturdido 2,8 s. Es lo que avisa la libreta de Jorge.
 - **Es un cuerpo que choca:** ocupa 0,62 m de radio y ella no lo atraviesa. Para que nunca quede encerrada, después de pegarle (y al caer de rodillas) **retrocede**
