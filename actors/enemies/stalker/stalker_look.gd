@@ -5,6 +5,7 @@ extends Node3D
 const SCENE_PATH := "res://assets/characters/maquinista/maquinista.glb"
 const POSE := preload("res://actors/enemies/stalker/stalker_pose.gd")
 const SHADOW := preload("res://shaders/blob_shadow.gdshader")
+const FOOT_SHADOW := preload("res://actors/shared/foot_shadow.gd")
 ## Metros por segundo que cubre cada clip a ritmo normal, medidos con el pie apoyado.
 const NATURAL := {"andar": 1.21, "correr": 3.195, "arrastrar": 0.776}
 ## Segundos del clip en que cada bota toca el piso.
@@ -111,6 +112,7 @@ func _build_shadow() -> void:
     shadow.position.y = 0.025
     shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     add_child(shadow)
+    FOOT_SHADOW.attach(shadow, skeleton, ["foot_l", "", "foot_r", ""] as Array[String], 0.075)
 
 
 ## Cambia de clip (o solo de ritmo si ya va). `from`: segundo del clip en que parte.

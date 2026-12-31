@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://data/enemies/enemy_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_burnt.glb" id="2_model"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_city.glb" id="3_modern"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_office_worker.glb" id="n_office_worker"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/quemado/quemado.glb" id="n_quemado"]
 
 
 [resource]
@@ -18,5 +18,5 @@ attack_damage = 20
 attack_cooldown = 1.4
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
-tint = Color(0.62, 0.52, 0.46, 1)
-modern_variants = Array[PackedScene]([ExtResource("n_office_worker")])
+tint = Color(1, 1, 1, 1)
+modern_variants = Array[PackedScene]([ExtResource("n_quemado")])

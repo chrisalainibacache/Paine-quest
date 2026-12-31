@@ -1,0 +1,4 @@
+miliciano.glb: "Military_Male_06" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Cara, piel, heridas, sangre y ropa repintadas por nosotros (tools/infected_bodies/); texturas de 1024 px. Uniforme repintado con el camuflaje y el parche MILICIA del juego; sin insignias reales.
+La licencia pide conservar este aviso:
+Copyright (c) 2020 Microsoft Corporation. MIT License.

@@ -21,6 +21,9 @@ const JOG_SPEED := 3.8
 ## (no promediando todo el ciclo): 4,2 m/s. A 3,8 m/s el clip va a 0,9× y el pie de apoyo no patina.
 ## (Jog_Fwd a 2,7 m/s se veía «esquiando»: su pie apoyado retrocede a ~5,4 m/s.)
 const JOG_CLIP := "Sprint"
+## El trote despega las dos suelas hasta 23 cm del piso y ella parecía flotar: desde HOP_FREE metros, el cuerpo baja esta parte del salto.
+const HOP_FREE := 0.03
+const HOP_CUT := 0.65
 const JOG_NATURAL_SPEED := 4.2
 ## Con «Peligro» (cojea) el trote baja de este ritmo de clip: se queda en 0,8× como mínimo.
 const JOG_MIN_SCALE := 0.8
@@ -56,6 +59,7 @@ const BIG_BODIES := 16
 ## Mochila de Isabella que sigue la espalda al agacharse (tools/bake_backpack.gd); la del modelo es rígida.
 const KNEEL := "Kneel_Idle"   # junto a un herido
 const SOFT_PACK := preload("res://assets/characters/isabella/mochila_juego.res")
+const FOOT_SHADOW := preload("res://actors/shared/foot_shadow.gd")
 
 @onready var model: Node3D = $Model
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -100,6 +104,9 @@ var knockdown = KNOCKDOWN.new()
 var death_delay := 1.8
 ## En manos de Skull: él mueve su cuerpo (actors/enemies/stalker/stalker_grab.gd).
 var seized := false
+## Pies y sombra (foot_shadow.gd), y cuánto va hundido el cuerpo por el salto del trote (m).
+var _feet: Node
+var _hop := 0.0
 
 
 func _enter_tree() -> void:
@@ -131,11 +138,22 @@ func _ready() -> void:
     _attach_posture.call_deferred()
 
 
+func _settle_jog(delta: float) -> void:
+    if _feet == null:
+        return
+    var jogging: bool = anim.current_animation == "cony/" + JOG_CLIP
+    if not jogging and _hop <= 0.0:
+        return
+    _hop = maxf(_feet.gap + _hop - HOP_FREE, 0.0) * HOP_CUT if jogging else move_toward(_hop, 0.0, delta * 0.8)
+    model.position.y = -_hop
+
+
 func _attach_posture() -> void:
     var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
     if skeleton != null:
         skeleton.add_child(POSTURE.new().setup(self, skeleton))
         skeleton.add_child(WEAPON_HOLD.new().setup(self, skeleton))   # al final: las manos mandan sobre postura y culatazo
+        _feet = FOOT_SHADOW.attach($BlobShadow, skeleton)
 
 
 func set_camera(camera: Camera3D) -> void:
@@ -441,6 +459,7 @@ func _physics_process(delta: float) -> void:
     velocity.z = _move_direction.z * _speed
     velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
     move_and_slide()
+    _settle_jog(delta)
     _update_animation(_speed, aiming)
 
 

@@ -21,6 +21,8 @@ const ANIMS: Array[String] = ["z/Rise_Back_A", "z/Rise_Back_B"]
 const FALLBACK := "z/LayToIdle"
 ## Tendido, la cadera queda por lo menos a esta altura del piso: el clip hunde a los cuerpos más altos que el infectado común.
 const HIP_FLOOR := 0.13
+## Altura de la muñeca con la palma apoyada.
+const PALM := 0.03
 
 var delay := 1.0
 ## Clip de este infectado: siempre el mismo.
@@ -30,8 +32,9 @@ var _root := PackedVector2Array()
 var _body: Node3D
 var _skeleton: Skeleton3D
 var _hips := -1
-## Hueso del pie → altura en reposo, solo en los cuerpos de las escenas: con los pasos del infectado común andaban a 9 cm del piso.
+## Hueso del pie → altura en reposo: con los pasos capturados, sin esto, los infectados andaban entre 5 y 12 cm en el aire.
 var _soles: Dictionary[int, float] = {}
+var _palms: Array[int] = []
 var _sink := 0.0
 var _chest := -1
 var _base := Quaternion.IDENTITY
@@ -47,10 +50,12 @@ func setup(body: Node3D, skeleton: Skeleton3D) -> void:
     _skeleton = skeleton
     if skeleton != null:
         _hips = skeleton.find_bone("Hips")
-        if skeleton.has_meta("biped"):
-            for bone in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
-                if skeleton.find_bone(bone) >= 0:
-                    _soles[skeleton.find_bone(bone)] = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).origin.y
+        for bone in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+            if skeleton.find_bone(bone) >= 0:
+                _soles[skeleton.find_bone(bone)] = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).origin.y
+        for bone in ["LeftHand", "RightHand"]:
+            if skeleton.find_bone(bone) >= 0:
+                _palms.append(skeleton.find_bone(bone))
         _chest = skeleton.find_bone("Chest")
     set_physics_process(false)
 
@@ -129,28 +134,38 @@ func can_knock_down() -> bool:
     return _time - delay < _up_time() * KNOCK_WINDOW
 
 
-## Sube el cuerpo lo que el clip lo hunde en el piso; al levantarse, la cadera sube sola y esto llega a cero.
-func keep_on_floor(down: bool) -> void:
+## Tirado o levantándose: sube el cuerpo lo que el clip lo hunde en el piso y, cuando ya no se apoya en la cadera, lo baja hasta que una mano o
+## un pie toque el piso (los clips lo dejaban hasta 12 cm en el aire al pararse).
+func keep_on_floor(down: bool, delta: float) -> void:
     var model: Node3D = _body.get("model")
     if _hips < 0 or model == null:
         return
-    var height := (_skeleton.global_transform * _skeleton.get_bone_global_pose(_hips)).origin.y - _body.global_position.y - model.position.y
-    if down:
-        _sink = 0.0
-        model.position.y = clampf(HIP_FLOOR - height, 0.0, 0.2)
+    if not down:
+        model.position.y = 0.0
         return
-    model.position.y = 0.0
+    var height := (_skeleton.global_transform * _skeleton.get_bone_global_pose(_hips)).origin.y - _body.global_position.y - model.position.y
+    if height <= HIP_FLOOR:
+        _sink = 0.0
+        model.position.y = minf(HIP_FLOOR - height, 0.2)
+        return
+    var gap := (height - HIP_FLOOR) / model.scale.y
+    for bone in _palms:
+        gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - PALM)
+    _settle(gap, delta)
 
 
 ## De pie: baja hasta que el pie de apoyo toca el piso.
 func plant_feet(delta: float) -> void:
-    if _soles.is_empty():
-        return
-    var gap := 0.12
+    if not _soles.is_empty():
+        _settle(0.30, delta)
+
+
+func _settle(gap: float, delta: float) -> void:
     for bone in _soles:
         gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - _soles[bone])
     _sink = maxf(gap, 0.0) if gap < _sink else move_toward(_sink, gap, delta * 0.3)
-    (_body.get("model") as Node3D).position.y = -_sink
+    var model: Node3D = _body.get("model")
+    model.position.y = -_sink * model.scale.y
 
 
 ## A qué altura del suelo va el pecho mientras se levanta; de pie si el modelo no trae ese hueso.

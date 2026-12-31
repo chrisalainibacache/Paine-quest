@@ -35,6 +35,8 @@ const WALK_ANIM_SPEED := 0.9
 ## Correspondencia entre los nombres UAL de las animaciones y el perfil humanoide
 ## usado por los modelos Mixamo de infectados.
 const BIPED_NAMES := preload("res://actors/shared/biped_names.gd")
+const FLOOR_CONTACT := preload("res://actors/enemies/infected_floor.gd")
+const FOOT_SHADOW := preload("res://actors/shared/foot_shadow.gd")
 const UAL_TO_HUMANOID_BONES := {
     "pelvis": "Hips",
     "spine_01": "Spine",
@@ -172,6 +174,8 @@ var _clips: RefCounted   # clips propios de zombi con respaldo (infected_clips.g
 var _steer: Node
 ## Oído (infected_hearing.gd): los disparos cercanos lo despiertan.
 var _hearing: RefCounted = preload("res://actors/enemies/infected_hearing.gd").new()
+## Tirado o muerto, manos y pies no atraviesan el piso (infected_floor.gd).
+var _floor_contact: RefCounted
 ## Andar propio de cada infectado (E2, infected_gait.gd): perfil, giro con pausa y clip de caminar; es hijo del esqueleto.
 var _gait: SkeletonModifier3D
 var _melt: SkeletonModifier3D
@@ -266,6 +270,8 @@ func _ready() -> void:
     _rise = RISE.new()
     add_child(_rise)
     _rise.setup(self, skeleton)
+    _floor_contact = FLOOR_CONTACT.new()
+    _floor_contact.setup(self, skeleton, _anim)
     if data.throw_kind != "" and data.throw_ammo > 0 and skeleton != null and tool == null:
         _thrower = THROWER.new()
         add_child(_thrower)
@@ -276,6 +282,7 @@ func _ready() -> void:
     (skeleton if profiled else self).add_child(_gait)
     _gait.setup(self, skeleton, profiled)
     if skeleton != null:
+        FOOT_SHADOW.attach($BlobShadow, skeleton)
         _melt = MELT.new()
         skeleton.add_child(_melt)
         var hips := skeleton.find_bone("Hips")
@@ -472,7 +479,7 @@ func _physics_process(delta: float) -> void:
 
     if _hearing.tick(delta):
         _wake_by_noise()
-    _rise.keep_on_floor(state in [State.LYING, State.RISING])
+    _rise.keep_on_floor(state in [State.LYING, State.RISING], delta)
     if state in [State.IDLE, State.CHASE, State.ATTACK, State.STAGGER, State.SCREAM]:
         _rise.plant_feet(delta)
 

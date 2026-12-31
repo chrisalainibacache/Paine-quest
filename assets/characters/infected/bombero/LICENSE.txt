@@ -1,0 +1,4 @@
+bombero.glb: "Fire_Male_06" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Cara, piel, heridas, sangre y ropa repintadas por nosotros (tools/infected_bodies/); texturas de 1024 px. Sin el número ni las letras del casco y la espalda.
+La licencia pide conservar este aviso:
+Copyright (c) 2020 Microsoft Corporation. MIT License.

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/enemies/enemy_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_prisoner.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/overol/overol.glb" id="n_overol"]
 
 [resource]
 script = ExtResource("1_data")
@@ -14,5 +15,5 @@ attack_range = 1.15
 attack_damage = 20
 attack_cooldown = 1.4
 model_scene = ExtResource("2_model")
-modern_model_scene = ExtResource("2_model")
-modern_variants = Array[PackedScene]([ExtResource("2_model")])
+modern_model_scene = ExtResource("n_overol")
+modern_variants = Array[PackedScene]([ExtResource("n_overol")])

@@ -686,13 +686,13 @@ func _graphics_modes() -> void:
     _diagnostics()
     var zombie := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     main.room.add_child(zombie)
-    _check("/infected/vinish/" in zombie.model.scene_file_path and zombie._anim.has_animation("z/Zombie_Walk_Fwd"),
+    _check(_wears_variant(zombie) and zombie._anim.has_animation("z/Zombie_Walk_Fwd"),
         "gráficos modernos: infectado con modelo realista y sus animaciones")
     zombie.free()
     var worker := (load("res://actors/enemies/infected.tscn") as PackedScene).instantiate() as Infected
     worker.data = load("res://data/enemies/infected_worker.tres")
     main.room.add_child(worker)
-    _check("/infected/vinish/" in worker.model.scene_file_path and worker._anim.has_animation("z/Zombie_Walk_Fwd"),
+    _check(_wears_variant(worker) and worker._anim.has_animation("z/Zombie_Walk_Fwd"),
         "gráficos modernos: obrero con modelo realista y animaciones")
     worker.free()
     GraphicsSettings.set_modern(false)
@@ -1982,3 +1982,8 @@ func _audio_pro() -> void:
             _check(beat.phone, "sonido: el mensaje de Paz en %s llega con zumbido (%s)" % [path, beat.name])
         room.free()
     _check(ResourceLoader.exists("res://assets/audio/music/skull.ogg"), "sonido: existe el tema de persecución de Skull")
+
+
+## Lleva uno de los cuerpos realistas de su tipo.
+func _wears_variant(zombie: Infected) -> bool:
+    return zombie.data.modern_variants.any(func(scene: PackedScene) -> bool: return scene.resource_path == zombie.model.scene_file_path)

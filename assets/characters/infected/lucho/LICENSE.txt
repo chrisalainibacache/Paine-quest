@@ -1,0 +1,4 @@
+lucho.glb: "Construction_Male_02" de Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), licencia MIT.
+Don Lucho vivo (cuarto de drenaje): sin casco, overol repintado de naranjo; lucho_cabeza_muerto.jpg es su cara cuando muere (dying_survivor.gd). Pintado por nosotros (tools/infected_bodies/); texturas de 1024 px.
+La licencia pide conservar este aviso:
+Copyright (c) 2020 Microsoft Corporation. MIT License.

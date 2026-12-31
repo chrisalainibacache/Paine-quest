@@ -392,6 +392,9 @@ func _skin(body: Infected) -> Dictionary:
     for mi: MeshInstance3D in body.model.find_children("*", "MeshInstance3D", true, false):
         for i in mi.mesh.get_surface_count():
             var source := mi.mesh.surface_get_material(i)
+            if source != null and source.resource_name == "infectado_cabeza":   # los cuerpos nuevos llevan la cara en la textura
+                var face := (mi.get_active_material(i) as StandardMaterial3D).albedo_texture
+                return {"blood": face == body.data.turned_skins.get("infectado_cabeza"), "color": face.resource_path.get_file()}
             if source != null and String(source.resource_name).begins_with("Skin"):
                 var shown := mi.get_active_material(i) as StandardMaterial3D
                 return {"blood": shown == null or shown.vertex_color_use_as_albedo or shown.albedo_texture != null, "color": shown.albedo_color if shown != null else null}

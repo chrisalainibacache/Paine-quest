@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_psx_05.glb" id="2_model"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_city.glb" id="3_modern"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_nurse.glb" id="n_nurse"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_office_worker.glb" id="n_office_worker"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_woman.glb" id="n_woman"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_prisoner.glb" id="n_prisoner"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/enfermera/enfermera.glb" id="n_enfermera"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/oficina/oficina.glb" id="n_oficina"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/mujer/mujer.glb" id="n_mujer"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/joven/joven.glb" id="n_joven"]
 
 
 [resource]
@@ -22,4 +22,4 @@ attack_damage = 20
 attack_cooldown = 1.4
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
-modern_variants = Array[PackedScene]([ExtResource("n_nurse"), ExtResource("n_office_worker"), ExtResource("n_woman"), ExtResource("n_prisoner")])
+modern_variants = Array[PackedScene]([ExtResource("n_enfermera"), ExtResource("n_oficina"), ExtResource("n_mujer"), ExtResource("n_joven")])

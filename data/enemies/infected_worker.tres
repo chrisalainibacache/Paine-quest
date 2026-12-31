@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_worker.glb" id="2_model"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_prisoner.glb" id="n_prisoner"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_office_worker.glb" id="n_office_worker"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/obrero/obrero.glb" id="n_obrero"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/overol/overol.glb" id="n_overol"]
 
 
 [resource]
@@ -25,4 +25,4 @@ throw_also = PackedStringArray("bar", "brick", "bottle")
 throw_ammo = 1
 throw_damage = 10
 throw_cooldown = 6.0
-modern_variants = Array[PackedScene]([ExtResource("n_prisoner"), ExtResource("n_office_worker")])
+modern_variants = Array[PackedScene]([ExtResource("n_obrero"), ExtResource("n_overol")])

@@ -262,7 +262,8 @@ func _look_alive() -> void:
             for i in mi.mesh.get_surface_count():
                 _eyes.append([mi, i, mi.get_surface_override_material(i)])
         mi.material_overlay = null   # las manchas de infectado (InfectedGore.dress) vuelven solas en turn()
-    if not _skeleton.has_meta("biped"):   # las personas de las escenas ya tienen piel y ropa de persona
+    # Las personas de las escenas y don Lucho ya vienen con piel y ropa de persona; la cara de muerto entra en finish().
+    if not _skeleton.has_meta("biped") and _body.data.turned_skins.is_empty():
         LOOK.dress(_body.model, PackedStringArray(), PackedColorArray())
 
 

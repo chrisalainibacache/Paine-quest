@@ -22,6 +22,8 @@ static func dress(zombie: Node3D, min_strength := 0.45) -> void:
     var offset := Vector3(randf(), randf(), 0.0)
     var strength := randf_range(min_strength, 1.0)
     for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+        if _is_painted(mi.mesh):
+            continue
         var material := StandardMaterial3D.new()
         material.albedo_texture = overlay_texture
         material.albedo_color = Color(1, 1, 1, strength)
@@ -31,6 +33,12 @@ static func dress(zombie: Node3D, min_strength := 0.45) -> void:
         material.uv1_scale = Vector3(randf_range(0.9, 1.7), randf_range(0.9, 1.7), 1.0) * (TILED_CLOTH if _has_tiled_cloth(mi.mesh) else 1.0)
         material.cull_mode = BaseMaterial3D.CULL_BACK
         mi.material_overlay = material
+
+
+## Los cuerpos nuevos (Rocketbox) traen la sangre y la mugre pintadas en su textura: no llevan otra capa encima, que además cuesta una pasada.
+static func _is_painted(mesh: Mesh) -> bool:
+    var skin := mesh.surface_get_material(0) if mesh != null and mesh.get_surface_count() > 0 else null
+    return skin != null and skin.resource_name.begins_with("infectado_")
 
 
 ## Modelos vinish de civil (oficinista, preso, mujer, enfermera): la tela repite su textura unas 20 veces por metro. Con la escala normal la

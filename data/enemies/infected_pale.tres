@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_pale.glb" id="2_model"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/infected/infected_shirt.glb" id="3_modern"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_woman.glb" id="n_woman"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_nurse.glb" id="n_nurse"]
-[ext_resource type="PackedScene" path="res://assets/characters/infected/vinish/zombie_office_worker.glb" id="n_office_worker"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/mujer/mujer.glb" id="n_mujer"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/enfermera/enfermera.glb" id="n_enfermera"]
+[ext_resource type="PackedScene" path="res://assets/characters/infected/oficina/oficina.glb" id="n_oficina"]
 
 
 [resource]
@@ -25,4 +25,4 @@ throw_kind = "bottle"
 throw_ammo = 2
 throw_damage = 6
 throw_cooldown = 5.0
-modern_variants = Array[PackedScene]([ExtResource("n_woman"), ExtResource("n_nurse"), ExtResource("n_office_worker")])
+modern_variants = Array[PackedScene]([ExtResource("n_mujer"), ExtResource("n_enfermera"), ExtResource("n_oficina")])
