@@ -141,7 +141,7 @@ func _enters_everywhere() -> void:
         _check(hit, "%s: si ella se queda quieta la alcanza (%s)" % [where, _where_he_is()])
         _check(player.health == before[0] - int(skull.data.strike_damage), "%s: el golpe quita un tercio (vida %d)" % [where, player.health])
     # Pegada a la puerta: golpea avisando, la corre de ahí sin quitarle vida y recién entonces entra.
-    for entry: Array in [["convoy_side", "from_underpass"], ["underpass", "from_switch"], ["galpon_carga", "from_convoy"]]:
+    for entry: Array in [["convoy_side", "from_underpass"], ["underpass", "from_switch"], ["galpon_carga", "from_convoy"], ["cuarto_drenaje", "from_walkway"]]:
         await _go(entry[0], entry[1])
         Pursuit.start(0.5)
         await _until(_out, 14.0)

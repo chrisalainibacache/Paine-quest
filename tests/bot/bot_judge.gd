@@ -60,7 +60,8 @@ func _watch_skull(isabella: Player, body: RefCounted) -> void:
     if _skull_frames == 0:
         skull_visits += 1
         var gap := skull.global_position.distance_to(isabella.global_position)
-        if gap < 2.2:
+        # Si ella se queda pegada a la puerta aunque él la golpee avisando, la hoja la bota sin quitarle vida (pursuit.gd): ahí sí entra cerca.
+        if gap < 2.2 and not isabella.is_down():
             blame("%s: Skull aparece a %.1f m de ella" % [body.room_name(), gap])
     _skull_frames += 1
     if isabella.health < _health and isabella.is_down():
