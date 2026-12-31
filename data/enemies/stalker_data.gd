@@ -7,6 +7,11 @@ extends Resource
 ## Lejos y sin que lo muestre la cámara acorta camino: así siempre anda cerca, pero nunca se lo ve apurado.
 @export var unseen_speed := 2.5
 @export var unseen_from := 5.0
+## Apura el paso (sin correr) si ella se queda parada `hurry_after` segundos: a lo más `hurry_time`, y nunca dos veces seguidas sin `hurry_rest` de por medio.
+@export var hurry_speed := 2.1
+@export var hurry_after := 3.0
+@export var hurry_time := 4.5
+@export var hurry_rest := 10.0
 @export var acceleration := 1.8
 @export var brake := 5.0
 ## Giro (grados por segundo) andando y casi parado.
@@ -35,6 +40,15 @@ extends Resource
 @export var charge_cooldown := 14.0
 ## Aturdido tras estrellarse contra un muro.
 @export var stun_time := 2.8
+
+@export_group("Latidos")
+## Con él a menos de estos metros de camino se oye el corazón de Isabella: a lo más `heart_time` segundos y después `heart_rest` de silencio.
+@export var heart_from := 7.0
+@export var heart_time := 9.0
+@export var heart_rest := 9.0
+## Segundos entre latidos, lejos y pegado a ella.
+@export var heart_slow := 1.3
+@export var heart_fast := 0.66
 
 @export_group("Aguante")
 ## Daño seguido que lo pone de rodillas (la escopeta de cerca hace 5) y cuánto olvida por segundo.

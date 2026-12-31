@@ -451,7 +451,7 @@ class Kit:
                   reach=reach, one_way=True, one_way_origin=origin)
 
     # --- Infectados
-    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None, briefcase=False):
+    def infected(self, name, pos, yaw=0.0, state="idle", heavy=False, requires_flag=None, kind=None, pose=None, appear_flag=None, cloth=None, briefcase=False, tool=None):
         self.group("Enemies")
         p = {"position": v3(pos)}
         if yaw: p["rotation"] = v3((0, yaw, 0))
@@ -461,6 +461,7 @@ class Kit:
         if pose: p["corpse_pose"] = '"%s"' % pose
         if requires_flag: p["requires_flag"] = '"%s"' % requires_flag
         if appear_flag: p["appear_flag"] = '"%s"' % appear_flag
+        if tool: p["tool"] = self.s.res("res://data/enemies/tools/%s.tres" % tool, "Resource")   # hacha o tijera de podar en la mano
         if briefcase: p["corpse_briefcase"] = "true"   # cadáver que aprieta su maletín
         if cloth:   # {material: (r, g, b)}: ropa de un color propio (actors/enemies/cloth_tint.gd)
             p["cloth_names"] = "PackedStringArray(%s)" % ", ".join('"%s"' % n for n in cloth)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/enemies/tools/tool_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/props/infected_tools/shears.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+model = ExtResource("2_model")
+clip = "Shears_Stab"
+rate = 0.95
+hit_at = 0.75
+commit_at = 0.52
+damage = 16
+start_range = 1.5
+reach = 1.55
+half_angle = 24.0
+cooldown = 1.5
+hang_tilt = 28.0
+hang_wrist = 24.0
+strike_tilt = 40.0
+strike_wrist = 26.0
+curl = 0.95
+swing_pitch = 1.25

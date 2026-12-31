@@ -1,0 +1,4 @@
+Hacha (axe.glb): «FIRE AXE», OpenGameArt, https://opengameart.org/content/fire-axe — CC0 1.0 (dominio público).
+Tijera de podar (shears.glb): «Shears - GAP Assignment» de CamilleLeclercq, Sketchfab (conjunto Objaverse, c05eb5b2c53747698e8bf920d8025b07)
+— CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Cambios nuestros: cerrada, malla simplificada y texturas reducidas a 512 px.
+Se arman con tools/make_infected_tools.py. Golpes: CMU Graphics Lab Motion Capture Database (02_07 y 86_06), mocap.cs.cmu.edu, uso libre.

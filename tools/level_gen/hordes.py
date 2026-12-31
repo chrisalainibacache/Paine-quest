@@ -22,13 +22,13 @@ PLAN = {
     "waiting_room": ([(PALE, "lying")], [("handroll", 1), ("ammo_9mm", 10)]),
     "south_platform": ([(POL, "idle"), (POL, "idle"), (I, "lying")], [("ammo_shells", 4), ("ammo_rifle", 15)]),
     "storeroom": ([(WORK, "feeding")], []),
-    "sala_maquinas": ([(WORK, "idle"), (WORK, "lying")], [("ammo_9mm", 8)]),
+    "sala_maquinas": ([(WORK, "idle", "axe"), (WORK, "lying")], [("ammo_9mm", 8)]),
     "cabina_senales": ([(I, "idle")], [("ammo_shells", 4), ("ammo_9mm", 8)]),
     # Cap. 2 — Las vías (Mauser)
-    "track_north": ([(FIRE, "idle"), (BURNT, "lying"), (FIRE, "idle"), (FIRE, "idle")], [("ammo_shells", 6)]),
+    "track_north": ([(FIRE, "idle"), (BURNT, "lying"), (FIRE, "idle", "axe"), (FIRE, "idle")], [("ammo_shells", 6)]),
     "derailed_train": ([(BURNT, "idle")], []),     # franja angosta entre el tren y el muro: cabe uno
     "sala_locomotora": ([(FIRE, "idle"), (WORK, "lying"), (BURNT, "feeding")], [("sushi", 1)]),
-    "convoy_side": ([(WORK, "idle"), (FIRE, "idle"), (FAST, "idle"), (PALE, "idle")], [("ammo_shells", 6), ("ammo_9mm", 10)]),
+    "convoy_side": ([(WORK, "idle", "shears"), (FIRE, "idle"), (FAST, "idle"), (PALE, "idle")], [("ammo_shells", 6), ("ammo_9mm", 10)]),
     "galpon_carga": ([(WORK, "idle"), (I, "idle")], [("handroll", 1)]),
     "pasarela_convoy": ([(I, "idle"), (PALE, "idle"), (PALE, "idle")], [("ammo_9mm", 8), ("ammo_9mm", 10)]),
     "cuarto_drenaje": ([(PALE, "lying"), (I, "idle")], []),
@@ -104,12 +104,14 @@ def apply(scene, path):
     base_y = ELEVATION.get(room, 0.0)
     if foes and not any(h.startswith('[node name="Enemies"') for h, _ in scene.nodes):
         scene.node("Enemies", "Node3D", ".")
-    for i, (kind, state) in enumerate(foes):
+    for i, (kind, state, *tool) in enumerate(foes):   # tool: herramienta con que pega (data/enemies/tools/), en pocos
         x, z = spots[i]
         props = {"position": v3((x, base_y + 0.05, z)), "rotation": v3((0, round(rnd.uniform(-math.pi, math.pi), 2), 0)),
                  "data": scene.res("res://data/enemies/%s.tres" % kind, "Resource")}
         if state != "idle":
             props["start_state"] = '"%s"' % state
+        if tool:
+            props["tool"] = scene.res("res://data/enemies/tools/%s.tres" % tool[0], "Resource")
         if room in GATE:
             props["requires_flag"] = '"%s"' % GATE[room]
         scene.node("Horde%d" % i, None, "Enemies", instance=scene.res(INF, "PackedScene"), **props)

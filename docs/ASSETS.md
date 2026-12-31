@@ -18,6 +18,9 @@ Leyenda: ✅ lo tenemos · ⚠️ lo tenemos pero hay que revisar/adaptar · ❌
 | Infectados variados | ✅ | `infected_pale`, `infected_worker`, `infected_burnt` (PSX del Drive, textura "infectada" generada). Cada infectado varía al azar tono y estatura. |
 | Infectado detallado (modo Moderno) | ✅ | `infected/infected_city.glb`: Male City Zombie (OpenGameArt, CC0), 7k triángulos, re-teñido. |
 | Infectado con polera (modo Moderno) | ✅ | `infected/infected_shirt.glb`: Zombie de Pixelhouse (OpenGameArt, CC-BY 3.0, pide crédito), esqueleto Biped con `bone_maps/biped_bone_map.tres`. |
+| Hacha y tijera de los infectados | ✅ | `assets/props/infected_tools/` (386 y 1.099 triángulos): hacha CC0 y tijera de CamilleLeclercq, CC BY 4.0 (pide crédito). `tools/make_infected_tools.py`. |
+| Botella, piedra, fierro y ladrillo que lanzan | ✅ | `assets/props/thrown/` (44 a 288 triángulos), CC0 de OpenGameArt. `tools/make_thrown_props.py`. |
+| Maullidos de Leo | ✅ | `sfx/meow_1..3` y `meow_alarm_1..2`: gato de verdad, Kerzoven (OpenGameArt), CC0. |
 | Infectado rápido (cap. 2) | ⚠️ | Mismo rig con otra textura y animación de correr. |
 
 ## Escenarios (kits modulares)

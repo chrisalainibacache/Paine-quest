@@ -26,7 +26,11 @@
 - **Don Arturo** («Male_Adult_03»), **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12») y **Hernán** («Construction_Male_05»; su señora, en la foto y en la vía, es «Female_Adult_09»): **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft (ropa, pelo y accesorios cambiados por nosotros).
 - **Skull**, el maquinista mutado: cuerpo base de **MakeHuman** (CC0), modelado y pintado con las imágenes de Chris; movimientos de la **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu, uso libre).
-- **Infectados:** levantarse, caer de espaldas, andar y cojear también son capturas de personas de la **CMU Graphics Lab Motion Capture Database** (140_08, 140_09, 90_18, 120_22, 137_16, 91_24, 139_19, 91_26 y 137_32).
+- **Infectados:** levantarse, caer de espaldas, andar y cojear también son capturas de personas de la **CMU Graphics Lab Motion Capture Database** (140_08, 140_09, 90_18, 120_22, 137_16, 91_24, 139_19, 91_26 y 137_32); el hachazo junta 02_07 y 86_06, y la estocada con la tijera es 86_06.
+- **Hacha y tijera de podar de los infectados:** **«FIRE AXE»**, CC0 — https://opengameart.org/content/fire-axe · **«Shears - GAP Assignment»** de **CamilleLeclercq**
+  (Sketchfab, tomada del conjunto Objaverse), licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ (cerrada, malla simplificada y texturas reducidas por nosotros).
+- **Lo que lanzan los infectados** (todo **CC0**, OpenGameArt): botella de **DREAM_SEARCH_REPEAT** (/cups-and-bottles-little-pack), piedra de **floatvoid**
+  (/desert-rock) y fierro de **Lewis W. Veasey** (/crow-bar), aligerados por nosotros; el ladrillo es propio.
 - **El pasajero herido del túnel** («Male_Adult_08»): **Microsoft Rocketbox**, licencia MIT, Copyright (c) 2020 Microsoft (ropa y manos manchadas por nosotros).
 - **La salida del túnel** («El que venía detrás»): Isabella gatea y se para (133_02) y cae de espaldas (90_18), y el pasajero cae de boca (90_16), con capturas de personas de la **CMU Graphics Lab Motion Capture Database**; el resto, de **Microsoft Rocketbox** (MIT).
 - **El miliciano del vagón** («Military_Male_03»): **Microsoft Rocketbox**, licencia MIT, Copyright (c) 2020 Microsoft (uniforme repintado por nosotros).
@@ -83,6 +87,7 @@ Todos de OpenGameArt, licencia **CC0** (dominio público); se cortan, normalizan
   https://opengameart.org/content/37-hitspunches · /2-wooden-squish-splatter-sequences · /40-wet-towel-clubpoundhitattack-sounds ·
   /metal-interactions · /monster-sound-effects-pack · /monster-sound-effects-2 · /silent-beast-growls4 · /heartbeat-sounds ·
   /zombies-sound-pack · /the-free-firearm-sound-library
+- Maullidos de Leo: **«Cat Purr & Meow»** de **Kerzoven** (grabados de un gato de verdad), **CC0** — https://opengameart.org/content/cat-purr-meow (recortados y sin el zumbido de fondo).
 - Tema de persecución de Skull: **«Chase»** de **Adiutorium**, **CC0** — https://opengameart.org/content/chase-2
 - Ropa, respiraciones, toses, quejidos, cadenas y todo lo que se oye en «El que venía detrás» (**CC0**, freesound.org, tomados del conjunto FSD50K; armado con
   `tools/audio/build_real.py`). Entre paréntesis, quien lo grabó y el número en freesound:

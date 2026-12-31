@@ -29,6 +29,7 @@ func _run() -> void:
     await _fuentes()
     await _gate()
     await _skull()
+    await _no_mires()
     await _rojas()
     await _wagon()
     await _cut()
@@ -41,8 +42,8 @@ func _enter(room: String, spawn: String, flags: Array, armed := true) -> Node3D:
         main.queue_free()
         await _frames(3)
     await _start_game("user://live_cue_test.json", armed)
-    for flag: String in flags:
-        GameState.set_flag(flag)
+    for flag: String in flags:   # «bandera=valor» si no es solo sí o no
+        GameState.set_flag(flag.get_slice("=", 0), flag.get_slice("=", 1) if "=" in flag else true)
     if spawn.is_empty():
         var packed := (load(room) as PackedScene).instantiate()
         spawn = String(packed.get_node("Spawns").get_child(0).name)
@@ -172,6 +173,41 @@ func _gate() -> void:
     await _watch(cue, "Reja")
     await _seconds(0.3)
     _check(GameState.has_flag("cinematic:manos") and not _player.controls_locked, "Reja: después se puede salir")
+
+
+## La pasarela con Skull detrás: en la escena se lo oye y no se lo ve (antes estaba al fondo y al volver la luz ya no), y después entra por la
+## misma puerta que ella, a su espalda, nunca por delante.
+func _no_mires() -> void:
+    for shot: Dictionary in REEL.read("no_mires")["shots"]:
+        _check(not shot.has("bestia"), "No mires: Skull no sale en el plano de %.1f s" % shot["at"])
+    var room := await _enter("res://levels/tracks/pasarela_convoy.tscn", "from_shed", ["salinas:muerto", "stalker:mode=hunt"])
+    var cue := room.get_node("Interactables/SceneNoMires")
+    _check(_running(cue) or await _starts(cue, 2.0), "No mires: parte al entrar")
+    var seen := 0
+    var clock := 0.0
+    var length: float = _reel(cue).get("length")
+    while _running(cue):
+        clock += 0.4
+        _reel(cue).set("clock", clock)
+        await _frames(2)
+        for foe: Node in get_nodes_in_group("enemies"):
+            seen += 1 if foe is Stalker and foe.visible else 0
+        if clock > length + 2.0:
+            break
+    _check(seen == 0, "No mires: mientras dura la escena Skull no está en la sala")
+    await _seconds(0.3)
+    _check(not _player.controls_locked, "No mires: Isabella recupera el control")
+    var skull: Stalker = null
+    for i in 200:
+        await _seconds(0.1)
+        skull = Pursuit.body()
+        if is_instance_valid(skull) and skull.visible:
+            break
+    var came := is_instance_valid(skull) and skull.visible
+    _check(came, "No mires: después Skull entra a la sala")
+    if came:
+        _check(skull.global_position.distance_to(Vector3(-9.2, 2.6, 0.0)) < 2.2 and skull.global_position.x < _player.global_position.x,
+            "No mires: entra por la puerta de atrás, la que estaba a su espalda (%s; ella en %s)" % [skull.global_position.snapped(Vector3.ONE * 0.1), _player.global_position.snapped(Vector3.ONE * 0.1)])
 
 
 ## El primer encuentro: volviendo de la caseta parte la escena, y al terminar Skull está parado en su marca y ella puede correr.

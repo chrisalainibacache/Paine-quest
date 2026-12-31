@@ -35,6 +35,8 @@ TARGETS = {
     # Infectados.
     "groan": -17, "groan_short": -17, "chase": -16, "rise": -18, "death": -17, "bite": -16, "groan_far": -24,
     "fall": -19, "heavy_step": -19,
+    # Leo.
+    "meow_alarm": -14,
     # Skull.
     "creature_breath": -16, "creature_roar_far": -14, "creature_scream_far": -14, "creature_door_smash": -13,
     "creature_step_far": -20,
