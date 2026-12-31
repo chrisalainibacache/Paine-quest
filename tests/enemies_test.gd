@@ -1216,7 +1216,13 @@ func _no_clip() -> void:
     below.global_position = ORIGIN + Vector3(10, 0.05, 32.5)
     await _frames(2)
     below._enter(Infected.State.CHASE)
-    await _seconds(5.0)
+    # Cada infectado tiene su paso (0,4 a 0,9 m/s): se espera a que llegue, y recién ahí se mira qué hace.
+    await _seconds(2.0)
+    for i in 50:
+        await _seconds(0.2)
+        if below.velocity.length() < 0.05:
+            break
+    await _seconds(2.5)
     var flat := victim.global_position - below.global_position
     flat.y = 0.0
     _check(flat.length() < 1.0, "otro piso: queda debajo de Isabella (a %.2f m)" % flat.length())
