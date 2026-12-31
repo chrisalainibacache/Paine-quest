@@ -6,9 +6,9 @@ extends Node
 const SHADER := preload("res://actors/enemies/infected_wound.gdshader")
 const MAX_WOUNDS := 8
 const STEP := 0.05
-## Radio de la herida en metros (el agujero mide ~0,4 de esto).
-const RADIUS_MIN := 0.085
-const RADIUS_MAX := 0.12
+## Radio de la herida en metros (el agujero mide ~0,17 de esto).
+const RADIUS_MIN := 0.075
+const RADIUS_MAX := 0.11
 
 var count := 0
 var _body: Node3D

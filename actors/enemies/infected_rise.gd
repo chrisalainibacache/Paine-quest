@@ -29,12 +29,14 @@ var delay := 1.0
 var clip := FALLBACK
 var _start := 0.0
 var _root := PackedVector2Array()
-var _body: Node3D
+var _body: Infected
 var _skeleton: Skeleton3D
 var _hips := -1
 ## Hueso del pie → altura en reposo: con los pasos capturados, sin esto, los infectados andaban entre 5 y 12 cm en el aire.
 var _soles: Dictionary[int, float] = {}
 var _palms: Array[int] = []
+var _sole_gap := 0.0
+var _palm_gap := 0.0
 var _sink := 0.0
 var _chest := -1
 var _base := Quaternion.IDENTITY
@@ -57,6 +59,7 @@ func setup(body: Node3D, skeleton: Skeleton3D) -> void:
             if skeleton.find_bone(bone) >= 0:
                 _palms.append(skeleton.find_bone(bone))
         _chest = skeleton.find_bone("Chest")
+        skeleton.skeleton_updated.connect(_measure)
     set_physics_process(false)
 
 
@@ -148,10 +151,7 @@ func keep_on_floor(down: bool, delta: float) -> void:
         _sink = 0.0
         model.position.y = minf(HIP_FLOOR - height, 0.2)
         return
-    var gap := (height - HIP_FLOOR) / model.scale.y
-    for bone in _palms:
-        gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - PALM)
-    _settle(gap, delta)
+    _settle(minf((height - HIP_FLOOR) / model.scale.y, _palm_gap), delta)
 
 
 ## De pie: baja hasta que el pie de apoyo toca el piso.
@@ -160,9 +160,21 @@ func plant_feet(delta: float) -> void:
         _settle(0.30, delta)
 
 
-func _settle(gap: float, delta: float) -> void:
+## Altura de la suela y de la palma más bajas en la pose que se dibuja: el andar propio de cada infectado (infected_gait.gd) mueve la cadera
+## después de la animación, y sin contarlo el pie quedaba hasta 3 cm corrido.
+func _measure() -> void:
+    if _body.state == Infected.State.DEAD:
+        return
+    _sole_gap = 0.30
     for bone in _soles:
-        gap = minf(gap, _skeleton.get_bone_global_pose(bone).origin.y - _soles[bone])
+        _sole_gap = minf(_sole_gap, _skeleton.get_bone_global_pose(bone).origin.y - _soles[bone])
+    _palm_gap = 0.30
+    for bone in _palms:
+        _palm_gap = minf(_palm_gap, _skeleton.get_bone_global_pose(bone).origin.y - PALM)
+
+
+func _settle(gap: float, delta: float) -> void:
+    gap = minf(gap, _sole_gap)
     _sink = maxf(gap, 0.0) if gap < _sink else move_toward(_sink, gap, delta * 0.3)
     var model: Node3D = _body.get("model")
     model.position.y = -_sink * model.scale.y

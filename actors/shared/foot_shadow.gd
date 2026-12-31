@@ -48,10 +48,12 @@ static func attach(shadow: MeshInstance3D, skeleton: Skeleton3D, bones: Array[St
     node._heel = sole * 0.9
     shadow.material_override = node._material
     shadow.add_child(node)
+    skeleton.skeleton_updated.connect(node._follow)
     return node
 
 
-func _process(_delta: float) -> void:
+## Con la pose que se dibuja: después de los ajustes de cadera, postura y brazos (los SkeletonModifier3D), que no quedan guardados en los huesos.
+func _follow() -> void:
     if not _shadow.is_visible_in_tree():
         return
     var to_plane := _shadow.global_transform.affine_inverse()

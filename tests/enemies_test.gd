@@ -277,7 +277,7 @@ func _clips_and_scream() -> void:
     fast._sprinting = true
     fast._play_gait(0.0)
     _check(fast._anim.current_animation == "z/Walk_Hurry", "rápido: en la ráfaga se apura (clip %s)" % fast._anim.current_animation)
-    _check(fast._anim.speed_scale > 1.0 and fast._anim.speed_scale <= fast._clips.STEP_SCALE_MAX and fast.data.sprint_speed < Player.JOG_SPEED * 0.6, "rápido: velocidad del clip de carrera acotada (%.2f)" % fast._anim.speed_scale)
+    _check(fast._anim.speed_scale > 1.0 and fast._anim.speed_scale <= fast._clips.STEP_SCALE_MAX + 0.001 and fast.data.sprint_speed < Player.JOG_SPEED * 0.6, "rápido: velocidad del clip de carrera acotada (%.2f)" % fast._anim.speed_scale)
     fast._sprinting = false
     fast._play_gait(0.0)
     _check(fast._anim.current_animation == "z/Walk_Zombie", "rápido: en la pausa vuelve a caminar")

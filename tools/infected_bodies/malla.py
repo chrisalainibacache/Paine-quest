@@ -64,8 +64,8 @@ if 'cuello' in C['cara']:
     az=azar.fbm(Q*38,3); d=np.linalg.norm((Q-CUELLO)*np.array([1,1,.85]),axis=1)*(1+.35*(az-.5)*2); w=np.minimum(1,np.clip(1-d/.050,0,1)*2.2)*head; V-=N*(w*(.011+.008*az))[:,None]
 g=C.get('gordo',0)   # panza y pecho anchos
 if g:
-    tor=W[:,grupo('Spine','Pelvis')].sum(1)+.7*W[:,grupo('Clavicle')].sum(1)+.5*W[:,grupo('Thigh')].sum(1); f=np.exp(-((Q[:,2]-1.12)/.17)**2)*(.55+.45*np.clip(-N[:,1],0,1))+.45*np.exp(-((Q[:,2]-1.36)/.12)**2); V+=(N*np.array([1,1,.3]))*(tor*f*g)[:,None]
-    bz=W[:,grupo('UpperArm','Forearm')].sum(1)*(1-head); V+=N*(bz*.35*g)[:,None]; ck=head*np.exp(-((Q[:,2]-1.55)/.05)**2); V+=N*(ck*.25*g)[:,None]
+    tor=W[:,grupo('Spine','Pelvis')].sum(1)+.7*W[:,grupo('Clavicle')].sum(1)+.5*W[:,grupo('Thigh')].sum(1); f=np.exp(-((Q[:,2]-1.12)/.17)**2)*(.55+.45*np.clip(-N[:,1],0,1))+.45*np.exp(-((Q[:,2]-1.36)/.12)**2); V+=(N*np.array([.72,1.12,.3]))*(tor*f*g)[:,None]
+    bz=W[:,grupo('UpperArm','Forearm')].sum(1)*(1-head); V+=N*(bz*.35*g)[:,None]; ck=head*np.exp(-((Q[:,2]-1.55)/.05)**2); V+=N*(ck*.25*g)[:,None]; pn=W[:,grupo('Thigh','Pelvis')].sum(1)*np.clip((1.05-Q[:,2])/.10,0,1)*np.clip((Q[:,2]-.45)/.25,0,1)+.5*W[:,grupo('Calf')].sum(1)*np.clip((Q[:,2]-.15)/.2,0,1); V+=N*np.array([1,1,.2])*(pn*.38*g)[:,None]; pp=head*np.exp(-(((Q[:,2]-1.615)/.03)**2+((np.abs(Q[:,0])-.035)/.03)**2)); V+=N*(pp*.12*g)[:,None]
 for v,p in zip(me.vertices,V): v.co=p
 me.update()
 me.calc_loop_triangles(); TR=np.array([l.vertices[:] for l in me.loop_triangles]); fn=np.cross(V[TR[:,1]]-V[TR[:,0]],V[TR[:,2]]-V[TR[:,0]]); key=np.unique(np.round(V*4000).astype(int),axis=0,return_inverse=True)[1].reshape(-1); ac=np.zeros((key.max()+1,3))

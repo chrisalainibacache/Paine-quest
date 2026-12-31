@@ -21,6 +21,6 @@ attack_damage = 30
 attack_cooldown = 1.8
 model_scene = ExtResource("2_model")
 modern_model_scene = ExtResource("3_modern")
-body_scale = 1.12
+body_scale = 1.06
 tint = Color(1, 1, 1, 1)
 modern_variants = Array[PackedScene]([ExtResource("n_pesado")])
