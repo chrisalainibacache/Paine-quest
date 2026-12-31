@@ -14,6 +14,7 @@ const SKULL_CHARGE := preload("res://actors/enemies/skull_charge.gd")
 const FOOTSTEPS := preload("res://actors/player/footsteps.gd")
 const THROWER := preload("res://actors/enemies/infected_thrower.gd")
 const TOOL := preload("res://actors/enemies/infected_tool.gd")
+const TOOL_BLOW := preload("res://actors/enemies/tool_blow.gd")
 const SOLDIER_KIT := preload("res://actors/enemies/infected_soldier_kit.gd")
 const RETARGET := preload("res://actors/enemies/infected_retarget.gd")
 const FIREFIGHTER_KIT := preload("res://actors/enemies/infected_firefighter_kit.gd")
@@ -535,6 +536,8 @@ func _physics_process(delta: float) -> void:
                     elif distance < data.attack_range + 0.35:
                         target.take_damage(data.attack_damage, global_position, data.sprint_speed > 0.0 or data.heavy)
                         Sfx.play("bite", target.global_position + Vector3.UP * 1.4)
+            if is_armed():
+                _swing_sounds(delta)
             if _state_time > length:
                 _cooldown = tool.cooldown if is_armed() else data.attack_cooldown
                 _enter(State.CHASE)
@@ -618,12 +621,20 @@ func _reach() -> float:
     return tool.start_range if is_armed() else data.attack_range
 
 
+## El silbido al empezar a bajar y, si termina en el piso, el filo que se entierra.
+func _swing_sounds(delta: float) -> void:
+    var now: float = _state_time * tool.rate
+    var before: float = now - delta * tool.rate
+    if before < tool.commit_at and now >= tool.commit_at:
+        Sfx.play(tool.swing_sound, global_position + Vector3.UP * 1.4 + _forward() * 0.6, 1.0, 0.05, tool.swing_pitch)
+    if tool.floor_at > 0.0 and before < tool.floor_at and now >= tool.floor_at:
+        TOOL_BLOW.sink(self, tool, _tool.held)
+
+
 func _strike_with_tool(to_target: Vector3, distance: float) -> void:
-    Sfx.play(tool.swing_sound, global_position + Vector3.UP * 1.4 + _forward() * 0.6, 1.0, 0.05, tool.swing_pitch)
     var off := absf(angle_difference(model.rotation.y, atan2(to_target.x, to_target.z)))
     if distance < tool.reach and off < deg_to_rad(tool.half_angle):
-        target.take_damage(tool.damage, global_position, true)
-        Sfx.play(tool.hit_sound, target.global_position + Vector3.UP * 1.3, 1.0)
+        TOOL_BLOW.land(self, tool)
 
 
 ## Velocidad de persecución. Los rápidos alternan carreras cortas y pausas.

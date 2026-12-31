@@ -15,6 +15,9 @@ extends Resource
 @export var reach: float = 1.7
 @export var half_angle: float = 40.0
 @export var cooldown: float = 2.0
+## La bota al piso (el hacha) y con cuánta fuerza sale despedida.
+@export var knocks_down: bool = false
+@export var push: float = 1.0
 
 @export_group("Cómo la toma")
 ## Grados que la herramienta se inclina en el puño hacia el antebrazo, y que se quiebra la muñeca: caminando (cuelga) y al golpear.
@@ -31,3 +34,7 @@ extends Resource
 @export var swing_sound: String = "throw_whoosh"
 @export var swing_pitch: float = 0.8
 @export var hit_sound: String = "bite"
+## El filo termina enterrado en el piso: cómo suena, en qué segundo del clip (cero = no llega al piso) y dónde está el filo.
+@export var floor_sound: String = ""
+@export var floor_at: float = 0.0
+@export var blade := Vector3(0.0, 0.48, 0.2)

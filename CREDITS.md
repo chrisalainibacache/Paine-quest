@@ -26,7 +26,7 @@
 - **Don Arturo** («Male_Adult_03»), **la muchacha** («Female_Adult_15» con la cabeza de «Female_Adult_12») y **Hernán** («Construction_Male_05»; su señora, en la foto y en la vía, es «Female_Adult_09»): **Microsoft Rocketbox**, licencia MIT,
   Copyright (c) 2020 Microsoft (ropa, pelo y accesorios cambiados por nosotros).
 - **Skull**, el maquinista mutado: cuerpo base de **MakeHuman** (CC0), modelado y pintado con las imágenes de Chris; movimientos de la **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu, uso libre).
-- **Infectados:** levantarse, caer de espaldas, andar y cojear también son capturas de personas de la **CMU Graphics Lab Motion Capture Database** (140_08, 140_09, 90_18, 120_22, 137_16, 91_24, 139_19, 91_26 y 137_32); el hachazo y la estocada con la tijera, 02_07 y 86_06.
+- **Infectados:** levantarse, caer de espaldas, andar y cojear también son capturas de personas de la **CMU Graphics Lab Motion Capture Database** (140_08, 140_09, 90_18, 120_22, 137_16, 91_24, 139_19, 91_26 y 137_32); el hachazo junta 02_07 y 86_06, y la estocada con la tijera es 86_06.
 - **Hacha y tijera de podar de los infectados:** **«FIRE AXE»**, CC0 — https://opengameart.org/content/fire-axe · **«Shears - GAP Assignment»** de **CamilleLeclercq**
   (Sketchfab, tomada del conjunto Objaverse), licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ (cerrada, malla simplificada y texturas reducidas por nosotros).
 - **Lo que lanzan los infectados** (todo **CC0**, OpenGameArt): botella de **DREAM_SEARCH_REPEAT** (/cups-and-bottles-little-pack), piedra de **floatvoid**
