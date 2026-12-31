@@ -43,7 +43,7 @@ func _inside(at: Vector3, margin: float) -> bool:
 func _turn_back(player: Player) -> void:
     _busy = true
     _armed = false
-    player.controls_locked = true
+    CinematicGuard.begin(get_tree(), player)   # la parada es del juego, no de ella: mientras no la deja moverse nadie le pega
     for i in sounds.size():
         Sfx.play(sounds[i], to_global(looks_at), 2.0 - 5.0 * i, 0.04, 0.62 if i == 0 else 0.9)
     if not sounds.is_empty():
@@ -54,9 +54,8 @@ func _turn_back(player: Player) -> void:
         await Dialogue.say(Array(lines))
         player.end_talk()
         for i in int(TURN_TIME * Engine.physics_ticks_per_second):
-            if player.is_hurt() or not player.is_alive():
-                break
             player.face_direction(away, 0.14)
             await get_tree().physics_frame
+    CinematicGuard.end(get_tree(), player)
     player.controls_locked = false
     _busy = false

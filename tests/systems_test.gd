@@ -1313,6 +1313,7 @@ func _no_return() -> void:
         return
     await _until_free(loader)
     for attempt in 2:
+        var exposed := false   # sin controles y a merced de los infectados
         var breaths := Sfx.play_count("creature_breath")
         player.global_position = Vector3(-6.6, 0.05, 0.0)
         await _frames(6)
@@ -1322,6 +1323,7 @@ func _no_return() -> void:
             Input.action_press(&"move_right" if to_mouth.x > 0.0 else &"move_left", absf(to_mouth.x))
             Input.action_press(&"move_back" if to_mouth.y > 0.0 else &"move_forward", absf(to_mouth.y))
             await _frames(1)
+            exposed = exposed or (player.controls_locked and player.can_be_hit())
             if Dialogue.is_open():
                 break
         for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
@@ -1334,6 +1336,9 @@ func _no_return() -> void:
             await _frames(1)
             if not player.controls_locked:
                 break
+            exposed = exposed or player.can_be_hit()
+        _check(not exposed, "túnel: mientras no la deja moverse no le pueden pegar")
+        _check(not player.cinematic_immune, "túnel: al devolverle los controles vuelve a ser vulnerable")
         _check(not player.controls_locked and player.get_forward().x > 0.5, "túnel: vuelven los controles y queda mirando hacia afuera (%.2f)" % player.get_forward().x)
 
 
