@@ -37,10 +37,11 @@ t = E.time(9.2, 11.0); F = len(t); a_ = ease(t, .35, .85); e = isa(t, AD, eyes=m
 AP = .95
 E.shot((-5.30, PY + 1.50, .40), (-6.30, PY + 1.46, .10), 38, {"cerca": (e, her_face(t, [], (), fear=1., gasp=.6 * (1 - a_), firm=.3 * a_))}, {"Telefono": pose_of(c, U, N)}, (), OSC, [{**VEN[0], "curva": [[0, .55], [AP - .02, .55], [AP + .03, .16], [9, .16]]}, {**pantalla(.46), "curva": [[0, .46], [AP - .02, .46], [AP + .02, 0], [9, 0]]}], tiene={"Telefono": ("cerca", "R")}, screens=[[0, "Telefono", "mira.png"], [AP, "Telefono", "apagado.png"]], luna=.2, toca={("cerca", "R"): pe})
 
-# 5. A oscuras. Otro paso, más cerca, y un golpe en la hoja. Por debajo de la puerta, detrás de ella, se cuela la brasa. Ella no mira.
-t = E.time(11.0, 15.8); F = len(t); e = isa(t, AD, eyes=mix(many(AD, F), many(AT, F), (ease(t, .55, .67) * (1 - ease(t, 2.0, 2.15)) + ease(t, 3.72, 3.8))), start=16., max_head=.7, clip="f_idle_breathe_01"); c, U, N = tel(e, pe, unit(-fI * .95 + UP * .22), side="L")   # sin la mano en la boca: de cerca los dedos se veían larguísimos
+# 5. A oscuras. Otro paso, más cerca, y un golpe en la hoja. Por debajo de la puerta, detrás de ella, se cuela la brasa. Ella no mira: con el golpe se encoge y aprieta los ojos.
+t = E.time(11.0, 15.8); F = len(t); e = isa(t, AD, eyes=mix(many(AD, F), many(AT, F), (ease(t, .55, .67) * (1 - ease(t, 2.0, 2.15)) + ease(t, 3.72, 3.8))), start=16., max_head=.7, clip="f_idle_breathe_01")
+su = ease(t, 3.68, 3.80) * (1 - ease(t, 3.95, 4.7)); e = lean(e, ELLA, 3 * su); c, U, N = tel(e, pe, unit(-fI * .95 + UP * .22), side="L")   # sin la mano en la boca: de cerca los dedos se veían larguísimos
 BR = [[0, 0], [.5, 0], [.62, .10], [1.3, .14], [1.42, .55], [2.2, .75], [3.0, .9], [3.65, .7], [3.75, 1.3], [4.3, .9], [9, .9]]
-E.shot((-5.42, PY + 1.52, .52), (-6.32, PY + 1.52, .10), 38, {"cerca": (e, her_face(t, [], (2.6,), fear=1., shut=.0))}, {"Telefono": pose_of(c, U, N)}, (), OSC, [{**VEN[0], "e": .14}] + [light((PTA + .42, PY + .12, .12), FUE, 0, 2.7, esp=0, curva=[[a, b * 2.1] for a, b in BR])], to_fov=34, tiene={"Telefono": ("cerca", "L")}, screens=[[0, "Telefono", "apagado.png"]], luna=.2)
+E.shot((-5.42, PY + 1.52, .52), (-6.32, PY + 1.52, .10), 38, {"cerca": (e, her_face(t, [], (2.6,), fear=1., shut=.9 * ease(t, 3.68, 3.76) * (1 - ease(t, 3.86, 4.05)), gasp=.8 * ease(t, 3.80, 3.95) * (1 - ease(t, 4.3, 4.75))))}, {"Telefono": pose_of(c, U, N)}, (), OSC, [{**VEN[0], "e": .14}] + [light((PTA + .42, PY + .12, .12), FUE, 0, 2.7, esp=0, curva=[[a, b * 2.1] for a, b in BR])], to_fov=34, tiene={"Telefono": ("cerca", "L")}, screens=[[0, "Telefono", "apagado.png"]], luna=.2)
 
 # 6. Vuelve la luz. Adelante, Leo ya corre hacia la salida.
 t = E.time(15.8, 18.2); F = len(t); e = isa(t, v(3., PY + 1.5, 0), start=20.); LV = [[0, 0], [.35, 0], [.42, .9], [.55, .1], [.75, .1], [.82, .85], [9, .9]]
